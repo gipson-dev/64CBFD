@@ -1,5 +1,9 @@
 # Update Log
 
+## Game burst, camera and resource calls - 2026-12-26
+
+[Note 4293](WORKING_NOTES/4293-game-burst-calls-20261226.md) removes the 60 guards from five Game functions. Direct matches reach 4,683 of 5,919 (79.12%), including 4,073 of 5,246 Game functions (77.64%). All linked C functions and the complete US ROM match retail.
+
 ## Game source actor and fixed debug packets - 2026-12-26
 
 [Note 4292](WORKING_NOTES/4292-game-source-packets-20261226.md) removes the 39 guards from four Game functions. Direct matches reach 4,678 of 5,919 (79.03%), including 4,068 of 5,246 Game functions (77.54%). All linked C functions and the complete US ROM match retail.

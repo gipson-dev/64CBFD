@@ -66,6 +66,8 @@ EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game
                           $(SRC_DIR)/game/motion_sampler.c $(SRC_DIR)/game/ground_emitter.c $(SRC_DIR)/game/child_emission.c \
                           $(SRC_DIR)/game/owner_mode.c $(SRC_DIR)/game/actor_trail_effect.c \
                           $(SRC_DIR)/game/viewport_renderer.c $(SRC_DIR)/game/six_point_trail.c $(SRC_DIR)/game/timed_oscillation.c \
+                          $(SRC_DIR)/game/resource_matrix.c \
+                          $(SRC_DIR)/game/reversed_direction.c \
                           $(SRC_DIR)/game/update_source_actor.c \
                           $(SRC_DIR)/game/fixed_debug_packet.c $(SRC_DIR)/game/alternate_debug_packet.c \
                           $(SRC_DIR)/game/matrix_fixed.c $(SRC_DIR)/game/matrix_integer.c \
@@ -251,6 +253,28 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_EC420.c.o: RETAIL_RODATA_SYMBOL := D_800A
 $(BUILD_DIR)/$(SRC_DIR)/game_3DF10.c.o: RETAIL_RODATA_SYMBOL := D_800964A0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1A48C0.c.o: RETAIL_RODATA_SYMBOL := D_800A71C0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1A5440.c.o: RETAIL_RODATA_SYMBOL := D_800A71E4
+$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_actor_point_burst := D_800A4950
+$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: $(SRC_DIR)/game/translation_units/actor_point_burst.c
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_20A290.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_20A290.c.o: ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_20A290.c.o: private RETAIL_RODATA_SYMBOL := D_800AB558
+$(BUILD_DIR)/$(SRC_DIR)/game_14FF90.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game_14FF90.c.o: ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game_14FF90.c.o: private RETAIL_LITERAL_camera_target := D_800A352C
+$(BUILD_DIR)/$(SRC_DIR)/game_14FF90.c.o: $(SRC_DIR)/game/translation_units/camera_target.c
+$(BUILD_DIR)/$(SRC_DIR)/game_14FF90.c.o: private RETAIL_LITERAL_UNITS := camera_target
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_126F60.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_126F60.c.o: ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_126F60.c.o: private RETAIL_LITERAL_resource_matrix := D_800A1DC0
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_126F60.c.o: $(SRC_DIR)/game/resource_matrix.c
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_126F60.c.o: private RETAIL_LITERAL_UNITS := resource_matrix
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E2180.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E2180.c.o: ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E2180.c.o: private RETAIL_LITERAL_reversed_direction := D_800AA3D4
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E2180.c.o: $(SRC_DIR)/game/reversed_direction.c
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E2180.c.o: private RETAIL_LITERAL_UNITS := reversed_direction
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1CBE20.c.o: private RETAIL_LITERAL_UNITS := update_source_actor
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1CBE20.c.o: private RETAIL_RODATA_SYMBOL := D_800A8CD4
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1CBE20.c.o: private RETAIL_LITERAL_update_source_actor := D_800A8CD8
@@ -923,7 +947,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1D6E80.c.o \
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_F3270.c.o \
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_F3BA0.c.o: include/game/trail.h include/game/emitter.h include/game/moving_particle.inc
 # Keep the zero-width random multiplier in the joint particle path.
-$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_UNITS := actor_part_burst scaled_part_burst two_resource_burst impact_response
+$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_UNITS := actor_part_burst scaled_part_burst two_resource_burst impact_response actor_point_burst
 $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_actor_part_burst := D_800A48C4
 $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_scaled_part_burst := D_800A4900
 $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_two_resource_burst := D_800A4960
@@ -938,6 +962,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: \
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -Wo,-strictIEEE -o $@.compact $<
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -Wo,-no_const_in_reg -o $@.effects.compact $(SRC_DIR)/game/translation_units/161520_actor_point_effects.c
 	$(foreach unit,$(RETAIL_LITERAL_UNITS),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -Wo,-strictIEEE -o $@.$(unit).compact $(SRC_DIR)/game/translation_units/$(unit).c &&) :
+	$(PYTHON) ../tools/$(RETAIL_POOL_CHECK) $@.compact $(literal_objects)
 	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) game_161520 $@.padded.s \
 		--function-object func_15138BC0=$@.effects.compact --function-object func_15138C80=$@.effects.compact --word-patches retail_word_patches.us.csv \
 		--rodata-symbol $(RETAIL_RODATA_SYMBOL) $(literal_objects)

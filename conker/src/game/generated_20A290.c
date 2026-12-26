@@ -19,7 +19,7 @@ typedef struct {
     f32 scaleRange;
     f32 spread;
 } Configuration20A290;
-extern f32 D_800AB558, D_800AB55C, D_800AB560, D_800AB564;
+extern f32 D_800AB55C, D_800AB560, D_800AB564;
 extern s32 D_800AB550;
 extern f32 D_800AB554;
 void func_15152190(Configuration20A290 *, s32 *, f32 *, s32, f32, u8, u8, s32);
@@ -29,7 +29,7 @@ void func_15152190(Configuration20A290 *, s32 *, f32 *, s32, f32, u8, u8, s32);
 /* Submit the copied position with this burst's fixed configuration and channel. */
 void func_151DCDE0(Position20A290 *position, u8 channel, s32 context) {
     Configuration20A290 packet;
-    f32 scale = D_800AB558;
+    f32 scale = 0.2f;
 
     packet.count = 12;
     packet.countRange = 5;

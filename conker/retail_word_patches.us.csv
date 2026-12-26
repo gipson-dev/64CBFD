@@ -744,10 +744,6 @@ generated_11FF10,func_150F33B0,0x020,0x9099004F,0x9088004F,-,-,Load set-bit byte
 generated_11FF10,func_150F33B0,0x034,0x9099004F,0x9088004F,-,-,Keep unreachable duplicate load in retail temporary register,
 generated_11FF10,func_150F33B0,0x038,0x37280001,0x35090001,-,-,Set flag bit in retail result register,
 generated_11FF10,func_150F33B0,0x03C,0xA088004F,0xA089004F,-,-,Store set-bit result from retail temporary register,
-game_14FF90,func_151254F4,0x004,0xAFBF0014,0x3C010000,-,R_MIPS_HI16:D_800A352C,Schedule scale high half before frame saves,
-game_14FF90,func_151254F4,0x008,0xAFA5001C,0xC4200000,-,R_MIPS_LO16:D_800A352C,Schedule scale load before frame saves,
-game_14FF90,func_151254F4,0x00C,0x3C010000,0xAFBF0014,R_MIPS_HI16:D_800A352C,-,Save return address after scale load,
-game_14FF90,func_151254F4,0x010,0xC4200000,0xAFA5001C,R_MIPS_LO16:D_800A352C,-,Save second argument after scale load,
 game_83300,func_1505841C,0x0C0,0x460A0402,0x460A0002,-,-,Keep scaled denominator in retail floating-point register,
 game_83300,func_1505841C,0x0C4,0x46101003,0x46001403,-,-,Keep quotient in retail floating-point temporary,
 game_83300,func_1505841C,0x0CC,0x46120000,0x46128000,-,-,Add global offset from retail quotient temporary,
@@ -1213,23 +1209,6 @@ game_981E0,func_1506EF5C,0x040,0xA18A0284,0xA3190284,-,-,Store the high output b
 game_981E0,func_1506EF5C,0x044,0x8C8D0000,0x8CD90000,-,-,Reload the active object for the second indexed byte store,,,false
 game_981E0,func_1506EF5C,0x048,0x01A97021,0x032E4021,-,-,Address the second indexed byte through retail's t0 lifetime,,,false
 game_981E0,func_1506EF5C,0x04C,0xA1C20285,0xA1090285,-,-,Store the low output byte from the retained packed value,,,false
-generated_126F60,func_150FB188,0x04,0x44801000,0x3C010000,-,R_MIPS_HI16:D_800A1DC0,Schedule the shared scale address before zero materialization,,,false
-generated_126F60,func_150FB188,0x08,0xAFBF0014,0x44800000,-,-,Materialize zero in the retail floating-point lifetime,,,false
-generated_126F60,func_150FB188,0x0C,0x3C01C2BE,0xC4220000,-,R_MIPS_LO16:D_800A1DC0,Load the shared scale through the retail floating-point lifetime,,,false
-generated_126F60,func_150FB188,0x10,0x44812000,0xAFBF0014,-,-,Save the return address after the independent constants,,,false
-generated_126F60,func_150FB188,0x14,0x3C01C2A0,0x3C01C2BE,-,-,Materialize the first actor constant after the frame save,,,false
-generated_126F60,func_150FB188,0x18,0x44813000,0x44812000,-,-,Move the first actor constant into the retail register,,,false
-generated_126F60,func_150FB188,0x1C,0xE482005C,0x3C01C2A0,-,-,Materialize the second actor constant before actor stores,,,false
-generated_126F60,func_150FB188,0x20,0xE4840054,0x44813000,-,-,Move the second actor constant into the retail register,,,false
-generated_126F60,func_150FB188,0x24,0xE4860058,0xE480005C,-,-,Store zero through the retail floating-point lifetime,,,false
-generated_126F60,func_150FB188,0x28,0x3C010000,0xE4840054,R_MIPS_HI16:D_800A1DC0,-,Store the first actor constant before stack parameters,,,false
-generated_126F60,func_150FB188,0x2C,0xC4200000,0xE4860058,R_MIPS_LO16:D_800A1DC0,-,Store the second actor constant before stack parameters,,,false
-generated_126F60,func_150FB188,0x30,0xE7A2001C,0xE7A0001C,-,-,Store the first zero parameter through the retail lifetime,,,false
-generated_126F60,func_150FB188,0x34,0xE7A20020,0xE7A00020,-,-,Store the second zero parameter through the retail lifetime,,,false
-generated_126F60,func_150FB188,0x38,0xE7A20024,0xE7A00024,-,-,Store the third zero parameter through the retail lifetime,,,false
-generated_126F60,func_150FB188,0x3C,0x27A5001C,0xE7A20028,-,-,Store the first scale parameter through the retail lifetime,,,false
-generated_126F60,func_150FB188,0x40,0xE7A00028,0xE7A2002C,-,-,Store the second scale parameter through the retail lifetime,,,false
-generated_126F60,func_150FB188,0x48,0xE7A0002C,0x27A5001C,-,-,Form the parameter pointer in the call delay slot,,,false
 generated_131620,func_1510448C,0x30,0x0002C180,0x00022980,-,-,Form the scaled byte directly in the retail outgoing argument register,,,false
 generated_131620,func_1510448C,0x3C,0x87A8002A,0x87B9002A,-,-,Reload the signed gate through the retail temporary register,,,false
 generated_131620,func_1510448C,0x40,0x03022823,0x00A22823,-,-,Subtract from the retail outgoing argument register,,,false
@@ -23274,38 +23253,6 @@ generated_137ED0,func_1510ADD8,0x0B8,0xC4800080,0xC4220000,-,R_MIPS_LO16:D_800A2
 generated_137ED0,func_1510ADD8,0x0BC,0xC4220000,0xC4800080,R_MIPS_LO16:D_800A26B8,-,Derive closed cosine-motion FPR roles and adjacent phase/period reads,,,false
 generated_137ED0,func_1510ADD8,0x0D8,0x46020301,0x46020101,-,-,Derive closed cosine-motion FPR roles and adjacent phase/period reads,,,false
 generated_137ED0,func_1510ADD8,0x0E8,0xE48C0080,0xE4840080,-,-,Derive closed cosine-motion FPR roles and adjacent phase/period reads,,,false
-game_161520,func_1513A48C,0x004,0xAFBF0024,0x3C010000,-,R_MIPS_HI16:D_800A4950,Derive initial scale snapshot and independent packet store schedules,,,false
-game_161520,func_1513A48C,0x008,0xAFA40068,0xC4200000,-,R_MIPS_LO16:D_800A4950,Derive initial scale snapshot and independent packet store schedules,,,false
-game_161520,func_1513A48C,0x00C,0xAFA5006C,0xAFBF0024,-,-,Derive initial scale snapshot and independent packet store schedules,,,false
-game_161520,func_1513A48C,0x010,0xAFA60070,0xAFA40068,-,-,Derive initial scale snapshot and independent packet store schedules,,,false
-game_161520,func_1513A48C,0x014,0x8FB90068,0xAFA5006C,-,-,Derive initial scale snapshot and independent packet store schedules,,,false
-game_161520,func_1513A48C,0x018,0x3C010000,0xAFA60070,R_MIPS_HI16:D_800A4950,-,Derive initial scale snapshot and independent packet store schedules,,,false
-game_161520,func_1513A48C,0x01C,0x240E0008,0x8FB90068,-,-,Derive initial scale snapshot and independent packet store schedules,,,false
-game_161520,func_1513A48C,0x020,0x240F0004,0x240E0008,-,-,Derive initial scale snapshot and independent packet store schedules,,,false
-game_161520,func_1513A48C,0x024,0xC4200000,0x240F0004,R_MIPS_LO16:D_800A4950,-,Derive initial scale snapshot and independent packet store schedules,,,false
-game_161520,func_1513A48C,0x0B8,0xAFA90014,0xE7A0005C,-,-,Derive initial scale snapshot and independent packet store schedules,,,false
-game_161520,func_1513A48C,0x0BC,0x24C60000,0xE7A00060,R_MIPS_LO16:D_800A4264,-,Derive initial scale snapshot and independent packet store schedules,,,false
-game_161520,func_1513A48C,0x0C0,0x24A50000,0xAFA90014,R_MIPS_LO16:D_800A4260,-,Derive initial scale snapshot and independent packet store schedules,,,false
-game_161520,func_1513A48C,0x0C4,0x27A4002C,0x24C60000,-,R_MIPS_LO16:D_800A4264,Derive initial scale snapshot and independent packet store schedules,,,false
-game_161520,func_1513A48C,0x0C8,0x24070001,0x24A50000,-,R_MIPS_LO16:D_800A4260,Derive initial scale snapshot and independent packet store schedules,,,false
-game_161520,func_1513A48C,0x0CC,0xE7A0005C,0x27A4002C,-,-,Derive initial scale snapshot and independent packet store schedules,,,false
-game_161520,func_1513A48C,0x0D0,0xE7A00060,0x24070001,-,-,Derive initial scale snapshot and independent packet store schedules,,,false
-generated_20A290,func_151DCDE0,0x004,0xAFBF0024,0x3C010000,-,R_MIPS_HI16:D_800AB558,Derive initial scale snapshot and independent burst packet store schedules,,,false
-generated_20A290,func_151DCDE0,0x008,0xAFA40068,0xC4200000,-,R_MIPS_LO16:D_800AB558,Derive initial scale snapshot and independent burst packet store schedules,,,false
-generated_20A290,func_151DCDE0,0x00C,0xAFA5006C,0xAFBF0024,-,-,Derive initial scale snapshot and independent burst packet store schedules,,,false
-generated_20A290,func_151DCDE0,0x010,0xAFA60070,0xAFA40068,-,-,Derive initial scale snapshot and independent burst packet store schedules,,,false
-generated_20A290,func_151DCDE0,0x014,0x8FB90068,0xAFA5006C,-,-,Derive initial scale snapshot and independent burst packet store schedules,,,false
-generated_20A290,func_151DCDE0,0x018,0x3C010000,0xAFA60070,R_MIPS_HI16:D_800AB558,-,Derive initial scale snapshot and independent burst packet store schedules,,,false
-generated_20A290,func_151DCDE0,0x01C,0x240E000C,0x8FB90068,-,-,Derive initial scale snapshot and independent burst packet store schedules,,,false
-generated_20A290,func_151DCDE0,0x020,0x240F0005,0x240E000C,-,-,Derive initial scale snapshot and independent burst packet store schedules,,,false
-generated_20A290,func_151DCDE0,0x024,0xC4200000,0x240F0005,R_MIPS_LO16:D_800AB558,-,Derive initial scale snapshot and independent burst packet store schedules,,,false
-generated_20A290,func_151DCDE0,0x0B8,0x24C60000,0xE7A0005C,R_MIPS_LO16:D_800AB554,-,Derive initial scale snapshot and independent burst packet store schedules,,,false
-generated_20A290,func_151DCDE0,0x0BC,0x24A50000,0xE7A00060,R_MIPS_LO16:D_800AB550,-,Derive initial scale snapshot and independent burst packet store schedules,,,false
-generated_20A290,func_151DCDE0,0x0C0,0xAFA00014,0x24C60000,-,R_MIPS_LO16:D_800AB554,Derive initial scale snapshot and independent burst packet store schedules,,,false
-generated_20A290,func_151DCDE0,0x0C4,0x27A4002C,0x24A50000,-,R_MIPS_LO16:D_800AB550,Derive initial scale snapshot and independent burst packet store schedules,,,false
-generated_20A290,func_151DCDE0,0x0C8,0x24070001,0xAFA00014,-,-,Derive initial scale snapshot and independent burst packet store schedules,,,false
-generated_20A290,func_151DCDE0,0x0CC,0xE7A0005C,0x27A4002C,-,-,Derive initial scale snapshot and independent burst packet store schedules,,,false
-generated_20A290,func_151DCDE0,0x0D0,0xE7A00060,0x24070001,-,-,Derive initial scale snapshot and independent burst packet store schedules,,,false
 generated_49D30,func_1501E2F8,0x004,0xAFB1001C,0xAFB60030,-,-,Derive the closed sequence catch-up prologue scheduling permutation,,,false
 generated_49D30,func_1501E2F8,0x008,0x00808825,0xAFB5002C,-,-,Derive the closed sequence catch-up prologue scheduling permutation,,,false
 generated_49D30,func_1501E2F8,0x00C,0xAFBF0034,0xAFB40028,-,-,Derive the closed sequence catch-up prologue scheduling permutation,,,false
@@ -24463,13 +24410,6 @@ generated_1B5CC0,func_15188E48,0x104,0x92480001,0x924D0001,-,-,Normalize closed 
 generated_1B5CC0,func_15188E48,0x108,0x24490001,0x244E0001,-,-,Normalize closed cache-update temporary allocation and shared destination calculation,,,false
 generated_1B5CC0,func_15188E48,0x10c,0x51020003,0x51A20003,-,-,Normalize closed cache-update temporary allocation and shared destination calculation,,,false
 generated_1B5CC0,func_15188E48,0x114,0xA2490002,0xA24E0002,-,-,Normalize closed cache-update temporary allocation and shared destination calculation,,,false
-generated_1E2180,func_151B4EA4,0x4,0x44856000,0x3C010000,-,R_MIPS_HI16:D_800AA3D4,Normalize closed direction-effect scale-load and private prologue schedule,,,false
-generated_1E2180,func_151B4EA4,0x8,0x44867000,0x44856000,-,-,Normalize closed direction-effect scale-load and private prologue schedule,,,false
-generated_1E2180,func_151B4EA4,0xc,0xAFBF0044,0x44867000,-,-,Normalize closed direction-effect scale-load and private prologue schedule,,,false
-generated_1E2180,func_151B4EA4,0x10,0xAFA40070,0xC4200000,-,R_MIPS_LO16:D_800AA3D4,Normalize closed direction-effect scale-load and private prologue schedule,,,false
-generated_1E2180,func_151B4EA4,0x14,0xAFA7007C,0xAFBF0044,-,-,Normalize closed direction-effect scale-load and private prologue schedule,,,false
-generated_1E2180,func_151B4EA4,0x18,0x3C010000,0xAFA40070,R_MIPS_HI16:D_800AA3D4,-,Normalize closed direction-effect scale-load and private prologue schedule,,,false
-generated_1E2180,func_151B4EA4,0x1c,0xC4200000,0xAFA7007C,R_MIPS_LO16:D_800AA3D4,-,Normalize closed direction-effect scale-load and private prologue schedule,,,false
 game_43620,func_15016170,0x90,0x86090096,0x86080096,-,-,Normalize closed audio-state temporary allocation and reverse pan-curve address lowering,,,false
 game_43620,func_15016170,0x94,0x24197FFF,0x24097FFF,-,-,Normalize closed audio-state temporary allocation and reverse pan-curve address lowering,,,false
 game_43620,func_15016170,0x98,0xA619000E,0x24197FFF,-,-,Normalize closed audio-state temporary allocation and reverse pan-curve address lowering,,,false

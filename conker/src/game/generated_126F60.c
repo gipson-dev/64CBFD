@@ -16,7 +16,6 @@ void func_15110360(s32, f32 [4][4], f32, f32, f32);
 Gfx *func_15110544(Gfx *, s32, s32, s32, s32, u8, u8, u8);
 Gfx *func_150FB4C0(Gfx *, f32 [4][4]);
 extern u8 *D_800D3098;
-extern f32 D_800A1DC0;
 
 /* Restored functions and remaining placeholders for asm/126F60.s. */
 
@@ -823,30 +822,6 @@ void func_150FAE18(s16 lifetime, u8 channel, s32 context) {
     }
 }
 
-typedef struct {
-    f32 unk0;
-    f32 unk4;
-    f32 unk8;
-    f32 unkC;
-    f32 unk10;
-} struct_150FB188_params;
-
-void func_15157DEC(u8 *, void *);
-
-s32 func_150FB188(u8 *arg0) {
-    struct_150FB188_params params;
-
-    *(f32 *) (arg0 + 0x5C) = 0.0f;
-    *(f32 *) (arg0 + 0x54) = -95.0f;
-    *(f32 *) (arg0 + 0x58) = -80.0f;
-    params.unk0 = 0.0f;
-    params.unk4 = 0.0f;
-    params.unk8 = 0.0f;
-    params.unkC = D_800A1DC0;
-    params.unk10 = D_800A1DC0;
-    func_15157DEC(arg0, &params);
-    return 1;
-}
 
 Gfx *func_151D710C(Gfx *, u8 *, s32, s32, u8 *);
 s32 func_15157F80(s32, s32, s32, s32, s32);

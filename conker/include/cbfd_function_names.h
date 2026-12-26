@@ -525,4 +525,10 @@
 #define func_151A0E40 submitFixedDebugPacket
 #define func_151A0F28 submitAlternateFixedDebugPacket
 
+#define func_1513A48C submitActorPointBurst
+#define func_151DCDE0 submitRaisedPointBurst
+#define func_151254F4 bindCameraTargetAndResetAngles
+#define func_150FB188 initializeScaledResourceMatrix
+#define func_151B4EA4 spawnReversedDirectionEffect
+
 #endif

@@ -3,9 +3,6 @@
 #include "variables.h"
 
 #include "game/actor_parts.h"
-extern f32 D_800A4950, D_800A4954, D_800A4958, D_800A495C;
-extern s32 D_800A4260;
-extern f32 D_800A4264;
 
 typedef struct {
     u8 kind, identity, reserved02[10], priority, reserved0D[3];
@@ -2262,29 +2259,6 @@ void func_1513A24C(Position161520 *position, s32 *selectors, f32 *scales,
         6, 1, variant, transform, 5.0f, 1,
         D_800BE616 ? 1 : 0, channel, context);
     func_15133E3C(0, 0x45);
-}
-/* Submit a copied position and fixed effect parameters for this channel. */
-void func_1513A48C(Position161520 *position, u8 channel, s32 context) {
-    Configuration161520 packet;
-    f32 scale = D_800A4950;
-
-    packet.count = 8;
-    packet.countRange = 4;
-    packet.position = *position;
-    packet.angle = 0;
-    packet.angleRange = 255;
-    packet.pitch = -55;
-    packet.pitchRange = 32;
-    packet.speed = 10.0f;
-    packet.speedRange = 9.0f;
-    packet.vertical = D_800A4954;
-    packet.verticalRange = D_800A4958;
-    packet.lifetime = 40;
-    packet.lifetimeRange = 20;
-    packet.scale = scale;
-    packet.scaleRange = scale;
-    packet.spread = D_800A495C;
-    func_15152190(&packet, &D_800A4260, &D_800A4264, 1, 0.0f, 1, channel, context);
 }
 void func_1513A594(struct127 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
     func_1513A5E0((Position161520 *)arg1, arg3, arg4);
