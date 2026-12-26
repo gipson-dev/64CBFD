@@ -1113,7 +1113,7 @@ s32  func_150ADA20(void);
 void func_150ADACC(u32 arg0);
 f32  func_150ADA68(void);
 void func_150E2EA4(struct127*, s32, s32, s32, f32, f32, f32, f32, f32, f32, s32, s32, s32, f32, f32, s32, f32);
-void func_150EA904(s32 arg0, s32 arg1);
+void func_150EA904(void *position, s32 index);
 void func_1510B32C(s32 arg0, f32 arg1, f32 arg2, f32 arg3);
 void func_1510B958(s32 arg0);
 Gfx *func_1510B9D0(Gfx *arg0, s16 arg1);

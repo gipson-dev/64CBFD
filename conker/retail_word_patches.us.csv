@@ -939,14 +939,6 @@ generated_182C30,func_15155FD4,0x010,0x8C430140,0x8CA30140,-,-,Load the first li
 generated_182C30,func_15155FD4,0x014,0x244201A0,0x24A501A0,-,-,Advance the owner cursor through retail's a1 lifetime,,,false
 generated_182C30,func_15155FD4,0x040,0x5445FFF4,0x54A2FFF4,-,-,Compare owner cursor and end in retail operand order,,,false
 generated_182C30,func_15155FD4,0x044,0x8C430140,0x8CA30140,-,-,Load the next list head through retail's owner register,,,false
-generated_117490,func_150EA904,0x004,0x3C0F0000,0x3C0E0000,R_MIPS_HI16:D_800DBEF4,R_MIPS_HI16:D_800DBEF4,Load the global base through retail temporary register,
-generated_117490,func_150EA904,0x008,0x8DEF0000,0x8DCE0000,R_MIPS_LO16:D_800DBEF4,R_MIPS_LO16:D_800DBEF4,Retain the global base in retail temporary register,
-generated_117490,func_150EA904,0x00C,0x00057080,0x00057880,-,-,Start stride scaling in retail index register,
-generated_117490,func_150EA904,0x010,0x01C57021,0x01E57821,-,-,Accumulate stride in retail index register,
-generated_117490,func_150EA904,0x014,0x000E7140,0x000F7940,-,-,Finish stride scaling in retail index register,
-generated_117490,func_150EA904,0x02C,0x90590073,0x90480073,-,-,Load flags through retail byte temporary register,
-generated_117490,func_150EA904,0x030,0x37280003,0x35090003,-,-,Set flags through retail result register,
-generated_117490,func_150EA904,0x034,0xA0480073,0xA0490073,-,-,Store flags from retail result register,
 game_A28B0,func_150771F0,0x010,0x3C0F0000,0x3C060000,R_MIPS_HI16:D_800D1892,R_MIPS_HI16:D_800D1890,Hoist third argument high half before outer branch,
 game_A28B0,func_150771F0,0x014,0x3C040000,0x3C0F0000,R_MIPS_HI16:D_800D154C,R_MIPS_HI16:D_800D1892,Prepare selector high half after third argument,
 game_A28B0,func_150771F0,0x024,0x24050002,0x3C070000,-,R_MIPS_HI16:D_800D1891,Prepare fourth argument high half before selector branch under the recovered byte ABI,,,

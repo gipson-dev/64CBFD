@@ -397,4 +397,6 @@
 
 #define func_1515D520 appendLinkedEffectNode
 
+#define func_150EA904 activateLinkedEffect
+
 #endif

@@ -1,5 +1,9 @@
 # Update Log
 
+## Linked effect activation - 2026-12-26
+
+[Note 4245](WORKING_NOTES/4245-linked-effect-activation-20261226.md) removes eight guards and aligns the Game effect callback declarations with the expiry caller. Game reaches 3,996 direct matches. The total is 4,598 of 5,919 (77.68%), leaving 138 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Linked effect append - 2026-12-26
 
 [Note 4244](WORKING_NOTES/4244-linked-effect-append-20261226.md) removes four guards and a volatile temporary from the Game effect list allocator. Game reaches 3,995 direct matches. The total is 4,597 of 5,919 (77.67%), leaving 139 to reach 80%. All linked C functions and the full US ROM match retail.
