@@ -369,4 +369,6 @@
 
 #define func_150CFE98 advanceTextSegment
 
+#define func_150CFE3C copyActiveTextSegment
+
 #endif

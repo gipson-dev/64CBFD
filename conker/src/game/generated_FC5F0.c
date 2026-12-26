@@ -362,12 +362,11 @@ s32 func_150CFDB8(u8 *arg0) {
     return max;
 }
 
-void func_150CFE3C(u8 *arg0) {
-    TextDescriptorFC5F0 *state;
+void func_150CFE3C(u8 *owner) {
+    TextDescriptorFC5F0 *state = (TextDescriptorFC5F0 *)(owner + 0x28);
 
-    memcpy(*(void **) (arg0 + *(arg0 + 0x3D) * 4 + 0x40),
-           *(void **) (arg0 + 0x34), *(arg0 + 0x3C));
-    state = (TextDescriptorFC5F0 *) (arg0 + 0x28);
+    memcpy(state->buffers[state->index], state->start, state->length);
+    /* Read the live index and length again before terminating the active buffer. */
     state->buffers[state->index][state->length] = 0;
 }
 

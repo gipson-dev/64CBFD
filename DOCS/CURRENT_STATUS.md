@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Active text copy - 2026-12-26
+
+[Note 4232](WORKING_NOTES/4232-text-segment-20261226.md) removes the six guards from the active text copy routine. Game reaches 3,981 direct matches. The total is 4,583 of 5,919 (77.43%), leaving 153 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Text segment advance - 2026-12-26
 
 [Note 4231](WORKING_NOTES/4231-text-segment-20261226.md) removes the seven guards from the text segment advance routine. Game reaches 3,980 direct matches. The total is 4,582 of 5,919 (77.41%), leaving 154 to reach 80%. All linked C functions and the full US ROM match retail.

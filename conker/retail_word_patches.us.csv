@@ -1240,12 +1240,6 @@ generated_F4D20,func_150C7968,0x028,0x8C83007C,0x8C420000,-,R_MIPS_LO16:D_800DBE
 generated_F4D20,func_150C7968,0x02C,0x8C420000,0x8C83007C,R_MIPS_LO16:D_800DBEF4,-,Load the optional record after the global state pointer,,
 generated_F4D20,func_150C7968,0x030,0x10600003,0x8445021C,,,Read the signed source value before advancing the retained state pointer,0x244201E0,
 generated_F4D20,func_150C7968,0x034,0x8445021C,0x10600002,,,Test the optional record after the retained pointer advance,,
-generated_FC5F0,func_150CFE3C,0x01C,0x01E7C021,0x00EFC021,-,-,Add the object base before the scaled active buffer index,
-generated_FC5F0,func_150CFE3C,0x02C,0x8FA70018,0x8FA70018,-,-,Retain the nested buffer-state base after reloading the object pointer,0x24E20028
-generated_FC5F0,func_150CFE3C,0x030,0x90F9003D,0x90590015,-,-,Load the active buffer index from the nested state base,
-generated_FC5F0,func_150CFE3C,0x034,0x90EB003C,0x904B0014,-,-,Load the active buffer size from the nested state base,
-generated_FC5F0,func_150CFE3C,0x03C,0x00E84821,0x00484821,-,-,Index the active buffer pointer from the nested state base,
-generated_FC5F0,func_150CFE3C,0x040,0x8D2A0040,0x8D2A0018,-,-,Load the active buffer pointer from nested state offset 0x18,
 game_1944C0,func_15167010,0x000,0x27BDFFE0,0x27BDFFD8,-,-,Reserve retail's three-register callback traversal frame,
 game_1944C0,func_15167010,0x004,0xAFBF001C,0xAFBF0024,-,-,Save ra at the top of the expanded frame,
 game_1944C0,func_15167010,0x008,0xAFB10018,0xAFB20020,-,-,Save the table end pointer in s2,
