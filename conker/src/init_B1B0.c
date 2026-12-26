@@ -11,7 +11,7 @@ s32 func_1000BCBC(s32 arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4);
 s32 func_1000BF60(u32 arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4);
 s32 func_1000C350(s32 arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4);
 s32 func_1000C7E8(s32 arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4);
-s32 func_1000C934(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_1000C934(s32 previous, u8 channel, f32 x, f32 y, f32 z);
 s32 func_1000CAE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_1000CDA0(u8 arg0, struct137 *arg1);
 void func_1000CEAC(s32 arg0);
@@ -676,7 +676,7 @@ s32 func_1000C7E8(s32 arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4) {
     return arg0;
 }
 
-s32 func_1000C934(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 func_1000C934(s32 previous, u8 channel, f32 x, f32 y, f32 z) {
     s32 value;
     s32 limit;
     s32 enabled;
@@ -691,10 +691,12 @@ s32 func_1000C934(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     if ((D_800BE9F0 == 0x37) && (enabled == 0)) {
         func_100114D0(2200, 1066, -1600, limit, 3000, 1500, 0, &value, 0);
-        value = limit - (value & 0xFF00);
+        /* Retain only the high byte of the spatial query result. */
+        value &= 0xFF00;
+        value = limit - value;
     }
 
-    if ((value != arg0) & 0xFFFF) {
+    if ((u16)(value != previous)) {
         func_1000E40C(84, value);
     }
     return value | 0x80000000;

@@ -575,6 +575,7 @@
 #define func_16000B14 runDebuggerLoop
 
 #define func_10008CE8 replacePlayerSequence
+#define func_1000C934 updateSpatialChannelVolume
 
 #define func_15196438 createActorPresetEffect
 
