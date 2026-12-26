@@ -536,4 +536,6 @@
 
 #define func_16001044 drawDebuggerNumber
 
+#define func_15150400 emitPresetBurst
+
 #endif

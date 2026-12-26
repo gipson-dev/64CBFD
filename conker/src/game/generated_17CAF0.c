@@ -447,8 +447,8 @@ void func_15150400(EffectPresetEC420 *input, EffectAnglesEC420 *angles, u8 chann
     request.scale[1] = 1.0f;
     request.scale[2] = 1.0f;
     request.field40[1] = 0.0f;
-    /* Only bit 11 varies in the low half of the request flags. */
-    request.flags = (u16)((input->flags & 1) ? 0x800 : 0) | 0x21E9 | 0x10000;
+    /* Build the fixed flag bytes at word width. The preset supplies bit 11. */
+    request.flags = ((input->flags & 1) ? 0x800 : 0) | 0xE9 | 0x2100 | 0x10000;
     request.field58 = 0;
     request.spatialLeaf = 0;
     request.field60 = 255;

@@ -49592,7 +49592,6 @@ game_2D4B0,func_150006E0,0x210,0x3C0B0000,0x3C0E0000,R_MIPS_HI16:D_800D9AF8,R_MI
 game_2D4B0,func_150006E0,0x214,0x25620000,0x25C20000,R_MIPS_LO16:D_800D9AF8,R_MIPS_LO16:D_800D9AF8,Normalize closed reset-loop scratch register allocation,,,false
 game_2D4B0,func_150006E0,0x218,0x000560C0,0x000578C0,-,-,Normalize closed reset-loop scratch register allocation,,,false
 game_2D4B0,func_150006E0,0x21C,0x01821821,0x01E21821,-,-,Normalize closed reset-loop scratch register allocation,,,false
-generated_17CAF0,func_15150400,0x80,0x30b8ffff,0x00a0c025,-,-,Normalize redundant halfword mask on flag selected from zero and 0x800 to retail register copy,,,false
 generated_1FA770,func_151CFA4C,0x90,0x8e7001d4,0x8e6201d4,-,-,Preserve actor matrix temporary,,,false
 generated_1FA770,func_151CFA4C,0x9C,0x1200013c,0x1040013c,-,-,Preserve actor matrix temporary,,,false
 generated_1FA770,func_151CFA4C,0xA0,0x02002025,0x00402025,-,-,Preserve actor matrix temporary,,,false
