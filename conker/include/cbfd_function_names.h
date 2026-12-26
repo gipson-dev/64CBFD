@@ -663,4 +663,6 @@
 
 #define func_1518BBF4 releaseRecordsForOwner
 
+#define func_151DD9E4 validateMenuSettings
+
 #endif

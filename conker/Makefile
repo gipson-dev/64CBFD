@@ -452,6 +452,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_14EE80.c.o: RETAIL_RODATA_SYMBOL := D_800
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_11F780.c.o: Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_19E040.c.o: Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_209B50.c.o: RETAIL_RODATA_SYMBOL := D_800AB528
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_20AE20.c.o: private RETAIL_ORDERED_FUNCTIONS := func_151DD9E4
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_20AE20.c.o: private RETAIL_LITERAL_UNITS := settings_menu
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_20AE20.c.o: private RETAIL_LITERAL_settings_menu := jtbl_800AB9EC
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_20AE20.c.o: $(SRC_DIR)/game/settings_menu.c Makefile

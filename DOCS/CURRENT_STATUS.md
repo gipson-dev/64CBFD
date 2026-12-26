@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game settings validator - 2026-12-26
+
+[Note 4378](WORKING_NOTES/4378-game-settings-validator-guards-20261226.md) reduces validateMenuSettings from three guards to one. Direct C matches remain at 4,749 of 5,919 (80.23%), including 4,134 of 5,246 Game functions (78.80%). All linked C functions and the complete US ROM match retail.
+
 ## Game owner row cleanup - 2026-12-26
 
 [Note 4377](WORKING_NOTES/4377-game-owner-row-cleanup-guards-20261226.md) reduces releaseRecordsForOwner from eight guards to three and releaseEffectSlotsByHandle from four to two. Direct C matches remain at 4,749 of 5,919 (80.23%), including 4,134 of 5,246 Game functions (78.80%). All linked C functions and the complete US ROM match retail.
