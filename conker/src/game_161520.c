@@ -2018,7 +2018,7 @@ s32 func_15139578(ReboundEffect161520 *state, f32 previousX, f32 previousY,
         point.unk0 = state->position[0];
         point.unk4 = groundHeight;
         point.unk8 = state->position[2];
-        if (state->mode != 0.0f) kind = 1;
+        if (state->mode != 0) kind = 1;
         else kind = 0;
         noise = func_150ADA68();
         first = (u32)func_150ADA20();

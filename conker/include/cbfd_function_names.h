@@ -505,4 +505,6 @@
 
 #define func_15181DC8 resetPlayerOverlayState
 
+#define func_15139578 applyGroundReboundEffect
+
 #endif

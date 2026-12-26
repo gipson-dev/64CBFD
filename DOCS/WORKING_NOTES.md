@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game rebound mode - 2026-12-26
+
+[Note 4284](WORKING_NOTES/4284-game-rebound-mode-20261226.md) removes 24 guards from the ground rebound callback. Direct matches reach 4,666 of 5,919 (78.83%), including 4,059 of 5,246 Game functions (77.37%). All linked C functions and the complete US ROM match retail.
+
 ## Game overlay reset - 2026-12-26
 
 [Note 4283](WORKING_NOTES/4283-game-overlay-reset-20261226.md) removes both guards from the player overlay reset. Direct matches reach 4,665 of 5,919 (78.81%), including 4,058 of 5,246 Game functions (77.35%). All linked C functions and the complete US ROM match retail.
