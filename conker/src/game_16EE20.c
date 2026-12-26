@@ -1317,20 +1317,6 @@ f32 func_15144AA8(s32 arg0) {
 f32 *func_15144B34(s32 arg0) {
     return &D_800DBFF0[arg0].unk2F8;
 }
-f32 func_15144B68(f32 arg0) {
-    f32 ret = arg0;
-
-    while (D_800A56A4 < ret) {
-        ret -= D_800A56A4;
-    }
-
-    while (ret < 0.0f) {
-        ret += D_800A56A4;
-    }
-
-    return ret;
-}
-
 f32 func_15144BC8(f32 arg0) {
     f32 ret = arg0;
 
@@ -2081,14 +2067,6 @@ s32 func_1514654C(struct127 *actor, u8 *descriptor, s32 index,
     return 1;
 }
 // Matched with guarded opening-load scheduling normalization.
-s32 func_1514672C(struct17 *arg0) {
-    if ((D_800A56C4 < fabsf(arg0->unk0)) || (D_800A56C4 < fabsf(arg0->unk8)) || (D_800A56C4 < arg0->unk4) || (arg0->unk4 < D_800A56C8)) {
-        return 0;
-    } else {
-        return 1;
-    }
-}
-
 void func_151467A4(f32 *arg0, f32 arg1, f32 *arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 *arg7) {
     *arg0 = *arg0 - D_800BE9A4;
     if (*arg0 < 0.0f) {

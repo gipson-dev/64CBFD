@@ -20,8 +20,6 @@ extern u8 D_800DCD20[];
 extern u8 D_800DCD27;
 extern void (*D_8008B090[])();
 extern u8 *D_800DCD78;
-extern f32 D_800A6520;
-extern f32 D_800A6524;
 extern s32 D_800DCD10[];
 extern u8 D_800CC2D0[];
 
@@ -701,25 +699,6 @@ f32 func_1515F008(u8 *matrix, s32 index) {
     fixed = *(s16 *) (matrix + offset);
     fixed = *(u16 *) (matrix + offset + 0x20) | (fixed * 65536);
     return fixed * (1.0f / 65536.0f);
-}
-
-void func_1515F040(f32 arg0, s32 arg1) {
-    if (D_800A6520 <= arg0) {
-        arg0 = D_800A6520;
-    } else if (arg0 < -32768.0f) {
-        arg0 = -32768.0f;
-    }
-    arg0 *= 65536.0f;
-    D_800DCD10[arg1] = (s32) arg0;
-}
-
-void func_1515F0AC(f32 arg0, s32 arg1) {
-    if (D_800A6524 <= arg0) {
-        arg0 = D_800A6524;
-    } else if (arg0 < -32768.0f) {
-        arg0 = -32768.0f;
-    }
-    D_800DCD10[arg1] = (s32) arg0;
 }
 
 void *func_15105C24(s32 key);

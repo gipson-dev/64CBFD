@@ -1,0 +1,168 @@
+"""Check Game math literal bindings during Make and replay boundary cases standalone."""
+from pathlib import Path
+import struct
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from tools.pad_generated_object import ELF_HEADER, SECTION_HEADER, parse_object, read_c_string
+
+GAME = ROOT / "conker"
+# Unit, retail symbol, literal, entry point, extent.
+UNITS = [
+    ("wrap_radians", "D_800A56A4", 6.2831855, 0x15144B68, 96),
+    ("world_bounds", "D_800A56C4", 19500., 0x1514672C, 120),
+    ("matrix_fixed", "D_800A6520", 32767., 0x1515F040, 108),
+    ("matrix_integer", "D_800A6524", 32767., 0x1515F0AC, 96),
+]
+
+
+def check_pool(obj, value, entry, size):
+    data = obj.read_bytes()
+    header = ELF_HEADER.unpack_from(data)
+    if header[0][:6] != b"\x7fELF\x01\x02" or header[1:3] != (1, 8):
+        raise ValueError("Expected big-endian MIPS ELF32 object")
+    sections = [SECTION_HEADER.unpack_from(data, header[6] + i * header[11])
+                for i in range(header[12])]
+    names = sections[header[13]]
+    strings = data[names[4]:names[4] + names[5]]
+    pool, = [s for s in sections if read_c_string(strings, s[0]) == ".rodata"]
+    if (pool[1] != 1 or pool[2] & 3 != 2
+            or data[pool[4]:pool[4] + pool[5]] != struct.pack(">f12x", value)):
+        raise ValueError(f"Wrong literal pool for {entry:08X}")
+    text, symbols, refs = parse_object(obj)
+    fn = symbols[f"func_{entry:08X}"]
+    expected = {0: [("R_MIPS_HI16", ".rodata")], 4: [("R_MIPS_LO16", ".rodata")]}
+    actual = {i: v for i, v in refs.items() if any(n == ".rodata" for _, n in v)}
+    if (fn["value"] or fn["size"] != size or actual != expected
+            or any(text[i+2:i+4] != bytes(2) for i in expected)):
+        raise ValueError(f"Wrong extent or literal references for {entry:08X}")
+
+
+def check_bindings(owner, args):
+    targets = {"game_16EE20.c.o.compact": UNITS[:2],
+               "generated_18A8F0.c.o.compact": UNITS[2:]}
+    bindings = {}
+    for flag, pair in zip(args[::2], args[1::2], strict=True):
+        symbol, path = pair.split("=", 1)
+        if flag != "--literal-object" or symbol in bindings:
+            raise ValueError("Invalid literal binding")
+        bindings[symbol] = path
+    for unit, symbol, value, entry, size in targets[Path(owner).name]:
+        path = owner.removesuffix(".compact") + f".{unit}.compact"
+        if bindings[symbol] != path:
+            raise ValueError(f"Wrong object for {symbol}")
+        check_pool(Path(path), value, entry, size)
+
+
+def replay():
+    from itertools import product
+    from unicorn import Uc, UC_ARCH_MIPS, UC_MODE_MIPS32, UC_MODE_BIG_ENDIAN
+    from unicorn import mips_const as m
+    from tools.tests.test_game_projected_packet_draw import native_command
+
+    rom = (GAME / "conker.us.bin").read_bytes()
+    for _, symbol, value, _, _ in UNITS:
+        offset = int(symbol[2:], 16) - 0x80082B20 + 0x2275E0
+        if rom[offset:offset+4] != struct.pack(">f", value):
+            raise ValueError(f"Unexpected US literal at {symbol}")
+    u = Uc(UC_ARCH_MIPS, UC_MODE_MIPS32 | UC_MODE_BIG_ENDIAN)
+    u.mem_map(0, 0x100000)
+    u.mem_map(0x15140000, 0x20000)
+    u.mem_write(0x15140000, rom[0x16D4B0:0x18D4B0])
+    u.mem_write(0x82B20, rom[0x2275E0:0x2575E0])
+    u.reg_write(m.UC_MIPS_REG_RA, 0x15140000)
+    u.reg_write(m.UC_MIPS_REG_CP0_STATUS, u.reg_read(m.UC_MIPS_REG_CP0_STATUS) | 0x20000000)
+    cases = []
+
+    def run(entry):
+        u.emu_start(entry, 0x15140000, count=2000)
+        if u.reg_read(m.UC_MIPS_REG_PC) != 0x15140000:
+            raise ValueError("Guest did not return")
+
+    def bits(x):
+        return struct.unpack(">I", struct.pack(">f", x))[0]
+
+    # Compare native outputs bit for bit with the corresponding retail call.
+    period = struct.unpack(">f", struct.pack(">f", UNITS[0][2]))[0]
+    for x in [i / 8 for i in range(-256, 257)] + [-0., -period, period, period * 2]:
+        u.reg_write(m.UC_MIPS_REG_F12, bits(x))
+        run(UNITS[0][3])
+        cases.append((0, bits(x), 0, 0, u.reg_read(m.UC_MIPS_REG_F0) & 0xffffffff))
+    limits = [-19501., -19500., -9501., -9500., 0., 19500., 19501.]
+    for x, y, z in product(limits, repeat=3):
+        u.mem_write(0x1000, struct.pack(">fff", x, y, z))
+        u.reg_write(m.UC_MIPS_REG_A0, 0x1000)
+        run(UNITS[1][3])
+        cases.append((1, bits(x), bits(y), bits(z), u.reg_read(m.UC_MIPS_REG_V0)))
+    for kind, index in [(2, 0), (2, 1), (2, 2), (3, 3)]:
+        for x in [-65536., -32769., -32768., -32767.5, -1.75, -0., 0., 0.5,
+                  1.75, 32766.5, 32767., 32768., 65536.]:
+            u.mem_write(0xDCD10, bytes(16))
+            u.reg_write(m.UC_MIPS_REG_F12, bits(x))
+            u.reg_write(m.UC_MIPS_REG_A1, index)
+            run(UNITS[kind][3])
+            result = struct.unpack(">4I", u.mem_read(0xDCD10, 16))
+            if any(v for i, v in enumerate(result) if i != index):
+                raise ValueError("Guest modified another slot")
+            cases.append((kind, bits(x), index, 0, result[index]))
+
+    harness = """
+#include <ultra64.h>
+#include "structs.h"
+f32 func_15144B68(f32);
+s32 func_1514672C(struct17 *);
+void func_1515F040(f32, s32);
+void func_1515F0AC(f32, s32);
+s32 D_800DCD10[4];
+f32 D_800A56C8 = -9500.0f;
+f32 fabsf(f32 x) { return __builtin_fabsf(x); }
+typedef union { u32 bits; f32 value; } Word;
+static const u32 cases[][5] = {
+""" + "".join("{%u,%uu,%uu,%uu,%uu},\n" % row for row in cases) + """
+};
+static int exercise(void) {
+    u32 i, j;
+    for (i = 0; i < sizeof(cases)/sizeof(*cases); ++i) {
+        const u32 *p = cases[i];
+        Word x = {p[1]}, y = {p[2]}, z = {p[3]}, result;
+        struct17 point;
+        if (p[0] == 0) {
+            result.value = func_15144B68(x.value);
+        } else if (p[0] == 1) {
+            point.unk0 = x.value; point.unk4 = y.value; point.unk8 = z.value;
+            result.bits = func_1514672C(&point);
+        } else {
+            for (j = 0; j < 4; ++j) D_800DCD10[j] = 0;
+            if (p[0] == 2) func_1515F040(x.value, p[2]);
+            else func_1515F0AC(x.value, p[2]);
+            result.bits = D_800DCD10[p[2]];
+            for (j = 0; j < 4; ++j) if (j != p[2] && D_800DCD10[j]) return 5;
+        }
+        if (result.bits != p[4]) return p[0] + 1;
+    }
+    return 0;
+}
+__attribute__((force_align_arg_pointer)) void _start(void) {
+    __asm__ volatile("int $0x80" : : "a"(1), "b"(exercise()) : "memory");
+}
+"""
+    sources = [GAME / "src/game" / ("translation_units" if i < 2 else "") / (row[0] + ".c")
+               for i, row in enumerate(UNITS)]
+    with tempfile.TemporaryDirectory() as folder:
+        src = Path(folder) / "test.c"
+        src.write_text(harness)
+        exe = src.with_suffix(".out")
+        for opt in ("-O0", "-O2", "-O3"):
+            subprocess.run(native_command(opt) + [*sources, src, "-o", exe], cwd=ROOT, check=True)
+            subprocess.run([exe], check=True)
+    print(f"{len(cases)} retail cases matched under all three native profiles")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 1:
+        replay()
+    else:
+        check_bindings(sys.argv[1], sys.argv[2:])

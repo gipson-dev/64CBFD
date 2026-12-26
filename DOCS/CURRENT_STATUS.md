@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game math literal pools - 2026-12-26
+
+[Note 4291](WORKING_NOTES/4291-game-math-pools-20261226.md) removes the 11 guards from four Game functions. Direct matches reach 4,674 of 5,919 (78.97%), including 4,064 of 5,246 Game functions (77.47%). All linked C functions and the complete US ROM match retail.
+
 ## Game timed oscillation - 2026-12-26
 
 [Note 4290](WORKING_NOTES/4290-game-timed-oscillation-20261226.md) removes the 20 timed oscillation guards. Direct matches reach 4,670 of 5,919 (78.90%), including 4,060 of 5,246 Game functions (77.39%). All linked C functions and the complete US ROM match retail.

@@ -515,4 +515,9 @@
 
 #define func_151B9214 updateTimedOscillation
 
+#define func_15144B68 wrapRadiansInclusive
+#define func_1514672C isPointWithinWorldBounds
+#define func_1515F040 storeClampedMatrixFixedPoint
+#define func_1515F0AC storeClampedMatrixInteger
+
 #endif

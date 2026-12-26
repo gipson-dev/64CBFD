@@ -66,6 +66,7 @@ EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game
                           $(SRC_DIR)/game/motion_sampler.c $(SRC_DIR)/game/ground_emitter.c $(SRC_DIR)/game/child_emission.c \
                           $(SRC_DIR)/game/owner_mode.c $(SRC_DIR)/game/actor_trail_effect.c \
                           $(SRC_DIR)/game/viewport_renderer.c $(SRC_DIR)/game/six_point_trail.c $(SRC_DIR)/game/timed_oscillation.c \
+                          $(SRC_DIR)/game/matrix_fixed.c $(SRC_DIR)/game/matrix_integer.c \
                           $(SRC_DIR)/game/ring_motion.c $(SRC_DIR)/game/impact_spread.c $(SRC_DIR)/game/marker_tint.c \
                           $(SRC_DIR)/game/script_effect_matrix13.c $(SRC_DIR)/game/script_effect_matrix9.c
 C_FILES   = $(filter-out $(RADIAL_LITERAL_SOURCES) $(EMITTER_LITERAL_SOURCES) $(SRC_DIR)/game/actor_visibility.c $(SRC_DIR)/game/settings_menu.c $(SRC_DIR)/game/scene_sound.c,$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
@@ -410,7 +411,13 @@ $(BUILD_DIR)/$(SRC_DIR)/game_169510.c.o: private QUAD_BASIS := -Wo,-no_const_in_
 $(BUILD_DIR)/$(SRC_DIR)/game_169510.c.o: Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game_169510.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A5188_game
 # Actor classification emits the original two-table pool at one fixed anchor.
-$(BUILD_DIR)/$(SRC_DIR)/game_16EE20.c.o: private RETAIL_LITERAL_UNITS := texture_resolver output_mode secondary_output
+$(BUILD_DIR)/$(SRC_DIR)/game_16EE20.c.o: private RETAIL_LITERAL_wrap_radians := D_800A56A4
+$(BUILD_DIR)/$(SRC_DIR)/game_16EE20.c.o: $(SRC_DIR)/game/translation_units/wrap_radians.c
+$(BUILD_DIR)/$(SRC_DIR)/game_16EE20.c.o: private RETAIL_LITERAL_world_bounds := D_800A56C4
+$(BUILD_DIR)/$(SRC_DIR)/game_16EE20.c.o: $(SRC_DIR)/game/translation_units/world_bounds.c
+$(BUILD_DIR)/$(SRC_DIR)/game_16EE20.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game_16EE20.c.o: ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game_16EE20.c.o: private RETAIL_LITERAL_UNITS := texture_resolver output_mode secondary_output wrap_radians world_bounds
 $(BUILD_DIR)/$(SRC_DIR)/game_16EE20.c.o: private RETAIL_LITERAL_texture_resolver := jtbl_800A562C_game
 $(BUILD_DIR)/$(SRC_DIR)/game_16EE20.c.o: private RETAIL_LITERAL_output_mode := jtbl_800A5648_game
 $(BUILD_DIR)/$(SRC_DIR)/game_16EE20.c.o: private RETAIL_LITERAL_secondary_output := jtbl_800A565C_game
@@ -678,6 +685,13 @@ endif
 ifeq ($(VERSION),us)
 .SECONDEXPANSION:
 # Keep the point-color shader loops intact. Share the normal-unroll pass between light selection and replay.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_18A8F0.c.o: private RETAIL_LITERAL_UNITS := matrix_fixed matrix_integer
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_18A8F0.c.o: private RETAIL_LITERAL_matrix_fixed := D_800A6520
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_18A8F0.c.o: $(SRC_DIR)/game/matrix_fixed.c
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_18A8F0.c.o: private RETAIL_LITERAL_matrix_integer := D_800A6524
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_18A8F0.c.o: $(SRC_DIR)/game/matrix_integer.c
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_18A8F0.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_18A8F0.c.o: ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_18A8F0.c.o: RETAIL_PRIMARY_FLAGS := -Wo,-loopunroll,0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_18A8F0.c.o: RETAIL_UNROLLED_FUNCTIONS := func_1515D914 func_1515E544
 
@@ -960,6 +974,7 @@ $(RETAIL_PAD_PLAIN_O_FILES): $(BUILD_DIR)/%.c.o: %.c $(RETAIL_LAYOUT) ../tools/p
 	$(if $(QUAD_BASIS),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(QUAD_BASIS) $(MIPSBIT) -o $@.basis.compact $<)
 	$(if $(RETAIL_LITERAL_UNITS),$(foreach unit,$(RETAIL_LITERAL_UNITS),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.$(unit).compact $(RETAIL_LITERAL_DIR)/$(unit).c &&) :)
 	$(if $(HUD_UPDATE),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(HUD_UPDATE) $(MIPSBIT) -o $@.hud.compact $<)
+	$(if $(RETAIL_POOL_CHECK),$(PYTHON) ../tools/$(RETAIL_POOL_CHECK) $@.compact $(literal_objects))
 	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) $(basename $(notdir $<)) $@.padded.s --word-patches retail_word_patches.us.csv $(if $(QUAD_BASIS),--function-object func_1513D6FC=$@.basis.compact) $(if $(HUD_UPDATE),--function-object func_1508F9F4=$@.hud.compact) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL)) $(foreach fn,$(RETAIL_ORDERED_FUNCTION) $(RETAIL_ORDERED_FUNCTIONS),--preserve-relocation-order $(fn)) $(foreach pair,$(RETAIL_SLOT_TAILS),--slot-tail $(pair)) $(if $(RETAIL_FINAL_ALIGNMENT),--retain-final-alignment) $(literal_objects)
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $(if $(QUAD_BASIS),$@.basis.compact) $(if $(HUD_UPDATE),$@.hud.compact) $@.padded.s $(foreach unit,$(RETAIL_LITERAL_UNITS),$@.$(unit).compact)
