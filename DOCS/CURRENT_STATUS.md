@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game snapshot trail emitter - 2026-12-26
+
+[Note 4323](WORKING_NOTES/4323-game-snapshot-trail-direct-20261226.md) recovers the snapshot trail emitter directly from C and removes eight guards. Direct matches reach 4,707 of 5,919 (79.52%), including 4,095 of 5,246 Game functions (78.06%). All linked C functions and the complete US ROM match retail.
+
 ## Game scene initialization - 2026-12-26
 
 [Note 4322](WORKING_NOTES/4322-game-scene-selection-guards-20261226.md) reduces the scene initializer from 52 guards to 49. Direct matches remain at 4,706 of 5,919 (79.51%), including 4,094 of 5,246 Game functions (78.04%). All linked C functions and the complete US ROM match retail.

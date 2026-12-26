@@ -32861,14 +32861,6 @@ generated_1D92F0,func_151AEAB4,0x1A0,0xAFB90018,0xAFB80018,-,-,"Normalize proved
 generated_1D92F0,func_151AEAB4,0x1A8,0x27A5008C,0x27A50088,-,-,"Normalize proved random trail captures, byte arguments and scheduling",,,false
 generated_1D92F0,func_151AEAB4,0x1C4,0xAFAB0040,0xAFAA0040,-,-,"Normalize proved random trail captures, byte arguments and scheduling",,,false
 generated_1D92F0,func_151AEAB4,0x1CC,0xAFA8001C,0xAFB9001C,-,-,"Normalize proved random trail captures, byte arguments and scheduling",,,false
-generated_1DD500,func_151B0050,0x068,0xE7A00058,0xE7A00050,-,-,Normalize proved private trail capture homes without changing exposed vectors,,,false
-generated_1DD500,func_151B0050,0x070,0xAFA2005C,0xAFA20054,-,-,Normalize proved private trail capture homes without changing exposed vectors,,,false
-generated_1DD500,func_151B0050,0x078,0xAFA20060,0xAFA20058,-,-,Normalize proved private trail capture homes without changing exposed vectors,,,false
-generated_1DD500,func_151B0050,0x080,0xE7A00064,0xE7A0005C,-,-,Normalize proved private trail capture homes without changing exposed vectors,,,false
-generated_1DD500,func_151B0050,0x08C,0x8FA7005C,0x8FA70054,-,-,Normalize proved private trail capture homes without changing exposed vectors,,,false
-generated_1DD500,func_151B0050,0x0A8,0x8FB90060,0x8FB90058,-,-,Normalize proved private trail capture homes without changing exposed vectors,,,false
-generated_1DD500,func_151B0050,0x0AC,0xC7B20058,0xC7B20050,-,-,Normalize proved private trail capture homes without changing exposed vectors,,,false
-generated_1DD500,func_151B0050,0x0C4,0xC7B00064,0xC7B0005C,-,-,Normalize proved private trail capture homes without changing exposed vectors,,,false
 generated_1DD500,func_151B01B8,0x0A8,0x03281021,0x03281821,-,-,Normalize proved actor trail temporary roles and private pointer home and instruction schedule,,,false
 generated_1DD500,func_151B01B8,0x0AC,0x9049000E,0x9069000E,-,-,Normalize proved actor trail temporary roles and private pointer home and instruction schedule,,,false
 generated_1DD500,func_151B01B8,0x0DC,0xAFA20028,0xAFA30020,-,-,Normalize proved actor trail temporary roles and private pointer home and instruction schedule,,,false

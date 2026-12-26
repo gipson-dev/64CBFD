@@ -40,13 +40,24 @@ s32 func_151B0050(s32 kind, s16 index, f32 x, f32 y, f32 z,
     f32 unused10, s32 unused11, f32 unused12, s32 unused13, u8 slot) {
     TrailPoint151B0050 position;
     TrailPoint151B0050 direction;
+    f32 speedSample;
+#if !defined(__sgi) || defined(__GNUC__)
     struct { f32 extentSample; u32 durationSample, colorSample; f32 timeSample; } captures;
+#endif
 
     position.x = x;
     position.y = y;
     position.z = z;
+    speedSample = func_150ADA68();
     func_15143794(heading, pitch,
-        func_150ADA68() * D_800AA28C + D_800AA290, &direction);
+        speedSample * D_800AA28C + D_800AA290, &direction);
+    /* IDO evaluates these draws left to right. Sequence them explicitly on other compilers. */
+#if defined(__sgi) && !defined(__GNUC__)
+    func_151DA6F8(&position, &direction,
+        func_150ADA68() * (f32)(s32)0 + D_800AA294,
+        (s16)((u32)func_150ADA20() % 20U + 31), (u8)((u32)func_150ADA20() % 101U + 155),
+        func_150ADA68() * D_800AA298 + D_800AA29C,
+#else
     captures.extentSample = func_150ADA68();
     captures.durationSample = (u32)func_150ADA20();
     captures.colorSample = (u32)func_150ADA20();
@@ -55,6 +66,7 @@ s32 func_151B0050(s32 kind, s16 index, f32 x, f32 y, f32 z,
         captures.extentSample * (f32)(s32)0 + D_800AA294, /* Retain the explicit zero multiply. */
         (s16)(captures.durationSample % 20U + 31), (u8)(captures.colorSample % 101U + 155),
         captures.timeSample * D_800AA298 + D_800AA29C,
+#endif
         ((u32)func_150ADA20() & 1) + 3, 1, 1.0f, 1.0f,
         0, 0, 0, 16, 15, 0, slot, 1);
     return 1;
