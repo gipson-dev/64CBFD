@@ -306,6 +306,13 @@ void func_150C2290(u8 channel) {
     descriptor.field32 = 0;
     descriptor.field34 = 0x30;
     descriptor.field36 = 0x15;
+    descriptor.z = D_800A025C;
+    descriptor.field1C = 100.0f;
+    descriptor.field20 = 57.5f;
+    descriptor.field0C = D_800A0260;
+    descriptor.field10 = 39.0f;
+    descriptor.field14 = D_800A0264;
+    descriptor.field18 = 1.0f;
     descriptor.field38 = 0xB;
     descriptor.field39 = 1;
     descriptor.field3A = 0x28;
@@ -331,13 +338,6 @@ void func_150C2290(u8 channel) {
     descriptor.field7D = 7;
     descriptor.field80 = 0xC;
     descriptor.field82 = 0x15;
-    descriptor.z = D_800A025C;
-    descriptor.field1C = 100.0f;
-    descriptor.field20 = 57.5f;
-    descriptor.field0C = D_800A0260;
-    descriptor.field10 = 39.0f;
-    descriptor.field14 = D_800A0264;
-    descriptor.field18 = 1.0f;
     func_15151A38(&descriptor, channel, 1);
 }
 
@@ -389,6 +389,12 @@ s32 func_150C2558(
     descriptor.field32 = 3;
     descriptor.field34 = 40;
     descriptor.field36 = 21;
+    descriptor.field1C = 200.0f;
+    descriptor.field20 = 150.0f;
+    descriptor.field0C = 22.0f;
+    descriptor.field14 = 0.0f;
+    descriptor.field18 = 0.0f;
+    descriptor.field10 = 44.0f;
     descriptor.field38 = 11;
     descriptor.field39 = 1;
     descriptor.field3A = 40;
@@ -414,12 +420,6 @@ s32 func_150C2558(
     descriptor.field7D = 7;
     descriptor.field80 = 12;
     descriptor.field82 = 21;
-    descriptor.field1C = 200.0f;
-    descriptor.field20 = 150.0f;
-    descriptor.field0C = 22.0f;
-    descriptor.field14 = 0.0f;
-    descriptor.field18 = 0.0f;
-    descriptor.field10 = 44.0f;
     func_15151A38(&descriptor, channel, 1);
     return 1;
 }
