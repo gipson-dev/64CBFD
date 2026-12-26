@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Sequential point trail - 2026-12-26
+
+[Note 4274](WORKING_NOTES/4274-sequential-point-trail-20261226.md) removes two multiply guards from the sequential trail emitter. Game reaches 4,040 of 5,246 direct matches (77.01%) and the total reaches 4,646 of 5,919 (78.49%). Another 90 reach 80%. All linked C functions and the complete US ROM match retail.
+
 ## Region burst - 2026-12-26
 
 [Note 4273](WORKING_NOTES/4273-region-burst-20261226.md) removes four stack guards from the Game region burst constructor. Game reaches 4,039 of 5,246 direct matches (76.99%) and the total reaches 4,645 of 5,919 (78.48%). Another 91 reach 80%. All linked C functions and the complete US ROM match retail.

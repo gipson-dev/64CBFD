@@ -434,6 +434,26 @@ typedef struct {
 
 void func_15143794(s16, s16, f32, vertex *);
 
+/* IDO draws heading, pitch and radius left to right. Other compilers
+ * need explicit sequencing before reading the live parameter ranges. */
+#if defined(__sgi) && !defined(__GNUC__)
+#define drawTrailDirection(p, out) \
+    func_15143794((s16)(func_150ADA20() & 255), \
+                  (s16)((u32)func_150ADA20() % ((u32)(p)->angleRange + 1) - \
+                        ((p)->angleRange >> 1) - 64), \
+                  func_150ADA68() * (p)->radiusRange + (p)->radiusBase, (out))
+#else
+static void drawTrailDirection(TrailEmitterParameters151072BC *p, vertex *out) {
+    u32 first = func_150ADA20();
+    u32 second = func_150ADA20();
+    f32 sample = func_150ADA68();
+
+    func_15143794((s16)(first & 255),
+                  (s16)(second % ((u32)p->angleRange + 1) - (p->angleRange >> 1) - 64),
+                  sample * p->radiusRange + p->radiusBase, out);
+}
+#endif
+
 /* Emit the next randomized trail between adjacent control points when idle. */
 void func_151072BC(u8 *owner) {
     TrailEmitterState151072BC *state = (TrailEmitterState151072BC *)(owner + 0x28);
@@ -441,8 +461,10 @@ void func_151072BC(u8 *owner) {
     u8 *capturedOwner;
     vertex direction;
     TrailEmitterParameters151072BC *parameters;
+#if !defined(__sgi) || defined(__GNUC__)
     f32 sample;
-    u32 second, first;
+    u32 draw;
+#endif
 
     if (state->active != NULL) return;
     if (state->index >= state->pointCount - 1) {
@@ -454,47 +476,51 @@ void func_151072BC(u8 *owner) {
     packet.enabled = 1;
     packet.flag = -1;
     parameters = &state->parameters;
+#if defined(__sgi) && !defined(__GNUC__)
     packet.spread = func_150ADA68() * parameters->spreadRange + parameters->spreadBase;
+#else
+    sample = func_150ADA68();
+    packet.spread = sample * parameters->spreadRange + parameters->spreadBase;
+#endif
     packet.width = parameters->width;
     packet.minimum = parameters->minimum;
     packet.maximum = parameters->maximum;
     packet.points[0] = state->points[state->index];
     packet.points[3] = state->points[state->index + 1];
-    first = func_150ADA20();
-    second = func_150ADA20();
-    sample = func_150ADA68();
-    func_15143794((s16)(first & 255),
-                  (s16)(second % ((u32)parameters->angleRange + 1) -
-                        (parameters->angleRange >> 1) - 64),
-                  sample * parameters->radiusRange + parameters->radiusBase, &direction);
+    drawTrailDirection(parameters, &direction);
     packet.points[1].x = packet.points[0].x + direction.x;
     packet.points[1].y = packet.points[0].y + direction.y;
     packet.points[1].z = packet.points[0].z + direction.z;
-    first = func_150ADA20();
-    second = func_150ADA20();
-    sample = func_150ADA68();
-    func_15143794((s16)(first & 255),
-                  (s16)(second % ((u32)parameters->angleRange + 1) -
-                        (parameters->angleRange >> 1) - 64),
-                  sample * parameters->radiusRange + parameters->radiusBase, &direction);
+    drawTrailDirection(parameters, &direction);
     packet.points[2].x = packet.points[3].x + direction.x;
     packet.points[2].y = packet.points[3].y + direction.y;
     packet.points[2].z = packet.points[3].z + direction.z;
     packet.red = parameters->red;
     packet.green = parameters->green;
     packet.blue = parameters->blue;
-    first = func_150ADA20();
-    packet.duration = first % ((u32)parameters->durationRange + 1) + parameters->durationBase;
-    first = func_150ADA20();
-    packet.alpha = first % ((u32)parameters->alphaRange + 1) + parameters->alphaBase;
+#if defined(__sgi) && !defined(__GNUC__)
+    packet.duration = (u32)func_150ADA20() % ((u32)parameters->durationRange + 1) + parameters->durationBase;
+    packet.alpha = (u32)func_150ADA20() % ((u32)parameters->alphaRange + 1) + parameters->alphaBase;
     packet.state = 1;
-    first = func_150ADA20();
-    packet.pieces = first % ((u32)parameters->piecesRange + 1) + parameters->piecesBase;
+    packet.pieces = (u32)func_150ADA20() % ((u32)parameters->piecesRange + 1) + parameters->piecesBase;
+#else
+    draw = func_150ADA20();
+    packet.duration = draw % ((u32)parameters->durationRange + 1) + parameters->durationBase;
+    draw = func_150ADA20();
+    packet.alpha = draw % ((u32)parameters->alphaRange + 1) + parameters->alphaBase;
+    packet.state = 1;
+    draw = func_150ADA20();
+    packet.pieces = draw % ((u32)parameters->piecesRange + 1) + parameters->piecesBase;
+#endif
     state->active = func_15105CE0(&packet, 4, owner[0xC], owner[1]);
     if (state->active != NULL) memcpy(state->active->extra, &capturedOwner, 4);
     state->index++;
 }
 
+
+#ifdef drawTrailDirection
+#undef drawTrailDirection
+#endif
 
 void func_15107604(u8 *arg0) {
     u8 *temp_v0 = *(u8 **)(arg0 + 0x60);

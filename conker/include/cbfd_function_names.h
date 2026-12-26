@@ -474,4 +474,6 @@
 
 #define func_151A5D58 submitRegionBurst
 
+#define func_151072BC emitNextPointTrail
+
 #endif
