@@ -379,4 +379,6 @@
 
 #define func_1502F264 updateActorAttachment
 
+#define func_151B9F00 createOwnerMaskEffect
+
 #endif

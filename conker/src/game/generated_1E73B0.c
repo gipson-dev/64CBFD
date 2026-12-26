@@ -68,9 +68,12 @@ void func_1516972C(struct102 *arg0);
 
 /* Create an owner effect and select its player-state render mask. */
 void *func_151B9F00(MaskEffectOwner1E73B0 *owner, u8 priority, s32 context) {
-    u8 *created;
+    typedef struct {
+        u8 retained00[0x50];
+        s32 payloadOffset;
+    } MaskEffectHeader;
+    MaskEffectHeader *created;
     MaskEffectScratch scratch;
-    s32 index;
 
     if (owner == NULL) {
         return NULL;
@@ -84,12 +87,14 @@ void *func_151B9F00(MaskEffectOwner1E73B0 *owner, u8 priority, s32 context) {
     scratch.descriptor.field30 = 9;
     scratch.descriptor.field34 = 429;
     scratch.descriptor.mask = 255;
-    index = owner - D_800CC2D0;
-    if (index < 2 && D_800E0BCE[index] != 0) {
-        if (D_8008FD90 == 2) {
-            scratch.descriptor.mask = 253;
-        } else if (D_8008FD90 == 4) {
-            scratch.descriptor.mask = index == 0 ? 251 : 247;
+    {
+        s32 index = owner - D_800CC2D0;
+        if (index < 2 && D_800E0BCE[index] != 0) {
+            if (D_8008FD90 == 2) {
+                scratch.descriptor.mask = 253;
+            } else if (D_8008FD90 == 4) {
+                scratch.descriptor.mask = index == 0 ? 251 : 247;
+            }
         }
     }
     scratch.descriptor.field8 = 1;
@@ -102,9 +107,10 @@ void *func_151B9F00(MaskEffectOwner1E73B0 *owner, u8 priority, s32 context) {
     scratch.descriptor.field1C = 128;
     scratch.descriptor.field20 = 32;
     scratch.descriptor.field38 = 2;
-    created = (u8 *)(u32)func_1513B5E0(&scratch.descriptor, 1, 8, priority, context);
+    created = (MaskEffectHeader *)(u32)func_1513B5E0(&scratch.descriptor, 1, 8, priority, context);
     if (created != NULL) {
-        memcpy(created + *(s32 *)(created + 0x50) + 0xF8, &scratch, 8);
+        /* Copy the owner and identity prefix after the variable-size effect data. */
+        memcpy((u8 *)created + created->payloadOffset + 0xF8, &scratch, 8);
     }
     return created;
 }
