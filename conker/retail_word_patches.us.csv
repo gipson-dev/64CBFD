@@ -52630,8 +52630,6 @@ generated_113D60,func_150E93DC,0x29C,0x46122200,0x46049200,-,-,Exchange f4 and f
 generated_113D60,func_150E93DC,0x2DC,0xC6040014,0xC6120014,-,-,Exchange f4 and f18 in the extended emitter,,,false
 generated_113D60,func_150E93DC,0x2E0,0x461C2481,0x461C9101,-,-,Exchange f4 and f18 in the extended emitter,,,false
 generated_113D60,func_150E93DC,0x2E4,0xE6120014,0xE6040014,-,-,Exchange f4 and f18 in the extended emitter,,,false
-generated_11FF10,func_150F2A60,0x3C,0x00008025,0x26940000,-,R_MIPS_LO16:D_800DBF94,Schedule mask table address before independent frame layer counter reset,,,false
-generated_11FF10,func_150F2A60,0x44,0x26940000,0x00008025,R_MIPS_LO16:D_800DBF94,-,Schedule independent frame layer counter reset after mask table address,,,false
 generated_121A20,func_150F4570,0x15C,0xC7AC0034,0xE7A00054,-,-,Store cosine before calling sinf with the same angle,,,false
 generated_121A20,func_150F4570,0x164,0xE7A00054,0xC7AC0034,-,-,Reload the saved angle in the sinf delay slot,,,false
 generated_126F60,func_150FA1B8,0x054,0x3C0D0000,0x27A80088,R_MIPS_HI16:D_800A1CCC,-,Schedule independent output addresses before input table highs,,,false

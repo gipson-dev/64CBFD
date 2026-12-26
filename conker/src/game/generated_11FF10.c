@@ -159,8 +159,8 @@ void func_150F2A60(s32 view) {
 
     /* D_800CC5EC is the first actor's state pointer at +0x31C. */
     if (*(u8 **)(D_800CC2D0 + 0x31C) != NULL && D_800CC5EC[0x120] == 0) {
-        i = 0;
-        do {
+        /* Probe 250 then 249. The mask keeps IDO's signed immediate comparison. */
+        for (i = 0; (s32)(i & 0xFFFFFFFFU) < 2; i++) {
 #if defined(__sgi)
             index = (FrameLayerRecord2A60 *)func_151149AC(250 - i) - D_800DBEF4;
 #else
@@ -178,9 +178,7 @@ void func_150F2A60(s32 view) {
                 func_1507CD64((struct struct127 *)actor, 6);
                 break;
             }
-            i++;
-            /* Keep IDO's signed immediate comparison instead of a saved loop bound. */
-        } while ((s32)(i & 0xFFFFFFFFU) < 2);
+        }
 
         source = func_15083E90(14);
         offset = source != NULL ? *(s32 *)(source + 0x2E4) : 0;

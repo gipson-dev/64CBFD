@@ -496,4 +496,6 @@
 #define func_1509CA98 findActiveRecordByKey
 #define func_151E9D18 drawTeamCounterPanel
 
+#define func_150F2A60 updateFrameLayer22Offsets
+
 #endif

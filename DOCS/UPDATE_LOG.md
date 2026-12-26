@@ -1,5 +1,9 @@
 # Update Log
 
+## Frame layer 22 offsets - 2026-12-26
+
+[Note 4280](WORKING_NOTES/4280-frame-layer-22-direct-20261226.md) removes both scheduling guards from the frame layer 22 callback. Game reaches 4,055 of 5,246 direct matches (77.30%) and the total reaches 4,662 of 5,919 (78.76%). Another 74 reach 80%. All linked C functions and the complete US ROM match retail.
+
 ## Game table loops and team counters - 2026-12-26
 
 [Note 4279](WORKING_NOTES/4279-game-table-loops-20261226.md) removes ten scheduling guards from four Game functions. Game reaches 4,054 of 5,246 direct matches (77.28%) and the total reaches 4,661 of 5,919 (78.75%). Another 75 reach 80%. All linked C functions and the complete US ROM match retail.
