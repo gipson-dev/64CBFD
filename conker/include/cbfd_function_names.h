@@ -351,4 +351,6 @@
 
 #define func_15159230 classifyOwnerPositionChange
 
+#define func_1510F820 normalizePlanarDirection
+
 #endif

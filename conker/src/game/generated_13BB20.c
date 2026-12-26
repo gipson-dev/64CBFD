@@ -437,15 +437,18 @@ void func_1510F820(void *indirectVertices, void *packedVertices,
                    f32 *directionA, f32 *directionB, f32 *unusedOutput,
                    f32 *rawA, f32 *rawB) {
     f32 first, second, length;
+    f32 zero = 0.0f;
 
     func_1510E388(indirectVertices, packedVertices, &first, &second);
     length = sqrtf(first * first + second * second);
     *rawA = first;
     *rawB = second;
     length *= D_800A2D9C;
-    if (length == 0.0f) {
+
+    /* A flat plane uses the first axis and leaves the fifth argument untouched. */
+    if (zero == length) {
         *directionA = 1.0f;
-        *directionB = 0.0f;
+        *directionB = zero;
     } else {
         *directionA = first / length;
         *directionB = second / length;

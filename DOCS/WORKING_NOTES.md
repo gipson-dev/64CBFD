@@ -1,5 +1,9 @@
 # Working Notes
 
+## Planar direction normalization - 2026-12-26
+
+[Note 4223](WORKING_NOTES/4223-planar-direction-20261226.md) removes the last word guard from planar direction normalization. Game reaches 3,974 direct matches. The total is 4,574 of 5,919 (77.28%), leaving 162 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Owner position classification - 2026-12-26
 
 [Note 4222](WORKING_NOTES/4222-owner-position-class-20261226.md) removes 11 word guards from the owner position classifier. Game reaches 3,973 direct matches. The total is 4,573 of 5,919 (77.26%), leaving 163 to reach 80%. All linked C functions and the full US ROM match retail.
