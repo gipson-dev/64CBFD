@@ -368,6 +368,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_5D2C0.c.o: RETAIL_RODATA_SYMBOL := jtbl_8
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_61490.c.o: RETAIL_RODATA_SYMBOL := jtbl_80097C80_game
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_61490.c.o: Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_90840.c.o: RETAIL_RODATA_SYMBOL := jtbl_800997A0
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_AEB40.c.o: private RETAIL_ORDERED_FUNCTIONS := func_15084558
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_AEB40.c.o: RETAIL_RODATA_SYMBOL := D_8009CC30
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1BFCB0.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A8160_game
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1C1150.c.o: private RETAIL_LITERAL_UNITS := actor_trail_effect

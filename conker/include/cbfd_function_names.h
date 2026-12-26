@@ -665,4 +665,6 @@
 
 #define func_151DD9E4 validateMenuSettings
 
+#define func_15084558 releaseUnsharedActorResources
+
 #endif

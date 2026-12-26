@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game shared resource release - 2026-12-26
+
+[Note 4379](WORKING_NOTES/4379-game-shared-resource-release-guards-20261226.md) reduces releaseUnsharedActorResources from 23 guards to 11. Direct C matches remain at 4,749 of 5,919 (80.23%), including 4,134 of 5,246 Game functions (78.80%). All linked C functions and the complete US ROM match retail.
+
 ## Game settings validator - 2026-12-26
 
 [Note 4378](WORKING_NOTES/4378-game-settings-validator-guards-20261226.md) reduces validateMenuSettings from three guards to one. Direct C matches remain at 4,749 of 5,919 (80.23%), including 4,134 of 5,246 Game functions (78.80%). All linked C functions and the complete US ROM match retail.
