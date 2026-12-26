@@ -1134,6 +1134,7 @@ Gfx *func_150A50C0(Gfx *, Gfx *, u8 *, s32, s32, u32);
 Gfx *func_151137D4(Gfx *gfx, u8 *actor, Mtx *matrix, s32 view, s32 parameter, s32 pass) {
     s32 alpha;
     Gfx *start;
+    Gfx *command;
 
     start = gfx;
     if (*(actor + view + 0x8B) == 255 && actor[0x8A] == 255) {
@@ -1178,7 +1179,7 @@ Gfx *func_151137D4(Gfx *gfx, u8 *actor, Mtx *matrix, s32 view, s32 parameter, s3
     gfx = func_1510CDB8(gfx, 255, alpha, view);
     gfx = func_1510D8C0(gfx, actor);
     if (!pass) {
-        gSPSetGeometryMode(gfx++, 0x110000);
+        gSPSetGeometryMode(gfx++, G_LOD | G_FOG);
     }
     gSPSegment(gfx++, 1, ((Vtx **)(actor + 0x20))[D_800BE9C0]);
     gSPMatrix(gfx++, matrix, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
@@ -1190,9 +1191,22 @@ Gfx *func_151137D4(Gfx *gfx, u8 *actor, Mtx *matrix, s32 view, s32 parameter, s3
     } else {
         gSPDisplayList(gfx++, *(Gfx **)(actor + 0x1C));
     }
-    gSPClearGeometryMode(gfx++, 0x110000);
-    gDPPipeSync(gfx++);
-    if ((D_800BEBA4 < gfx - D_800BE9C8[D_800BE9C0]) ? 1 : 0) return start;
+
+    /* Keep each command on one IDO source line and reuse the packet temporary. */
+#define EMIT_DRAW_COMMAND(opcode) \
+    do { \
+        command = gfx++; \
+        command->words.w0 = (opcode); \
+        command->words.w1 = 0; \
+    } while (0)
+    EMIT_DRAW_COMMAND(_SHIFTL(G_GEOMETRYMODE, 24, 8) | _SHIFTL(~(u32)(G_LOD | G_FOG), 0, 24));
+    EMIT_DRAW_COMMAND(_SHIFTL(G_RDPPIPESYNC, 24, 8));
+#undef EMIT_DRAW_COMMAND
+
+    {
+        s32 overflow = (D_800BEBA4 < gfx - D_800BE9C8[D_800BE9C0]) ? 1 : 0;
+        if (overflow) return start;
+    }
     return gfx;
 }
 

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game actor pass - 2026-12-26
+
+[Note 4361](WORKING_NOTES/4361-game-actor-pass-direct-20261226.md) removes all three guards from drawActorPass. Direct matches reach 4,736 of 5,919 (80.01%), including 4,122 of 5,246 Game functions (78.57%). All linked C functions and the complete US ROM match retail.
+
 ## Game view actors - 2026-12-26
 
 [Note 4360](WORKING_NOTES/4360-game-view-actors-direct-20261226.md) removes all nine guards from drawViewActors. Direct matches reach 4,735 of 5,919 (79.9966%, one short of 80%), including 4,121 of 5,246 Game functions (78.56%). All linked C functions and the complete US ROM match retail.

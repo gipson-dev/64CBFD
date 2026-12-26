@@ -628,4 +628,6 @@
 
 #define func_151135C4 drawViewActors
 
+#define func_151137D4 drawActorPass
+
 #endif
