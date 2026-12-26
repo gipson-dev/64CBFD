@@ -1,5 +1,9 @@
 # Working Notes
 
+## Scaled record adjustment - 2026-12-26
+
+[Note 4247](WORKING_NOTES/4247-scaled-record-adjustment-20261226.md) removes the multiply guard from the Game record adjustment using the existing actor type. Game reaches 3,999 direct matches. The total is 4,601 of 5,919 (77.73%), leaving 135 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Motion decay callbacks - 2026-12-26
 
 [Note 4246](WORKING_NOTES/4246-motion-decay-20261226.md) removes the last multiply guard from each of two Game motion decay callbacks. Game reaches 3,998 direct matches. The total is 4,600 of 5,919 (77.72%), leaving 136 to reach 80%. All linked C functions and the full US ROM match retail.

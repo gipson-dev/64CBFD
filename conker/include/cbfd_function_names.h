@@ -402,4 +402,6 @@
 #define func_1514A498 updateMotionDecay
 #define func_1518F108 updateShiftedMotionDecay
 
+#define func_15034EB4 adjustScaledRecordValues
+
 #endif

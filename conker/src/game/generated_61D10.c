@@ -252,16 +252,19 @@ s32 func_15034860(u8 *output, u8 *actor, s32 first, s32 second) {
     return (s32)output;
 }
 
-void func_15034EB4(u8 *arg0, s32 arg1, s32 arg2) {
+/* Apply the actor's XZ scale to both selected records. A second index of
+ * -1 selects only the first record. Equal indices apply the adjustment twice. */
+void func_15034EB4(u8 *actorData, s32 first, s32 second) {
+    struct127 *actor = (struct127 *)actorData;
     u8 *records;
     f32 amount;
 
     if (D_800C3EF0 != 0) {
-        amount = (f32) D_800C3EF0 * D_80097D60 * *(f32 *) (arg0 + 0x14C);
-        records = *(u8 **) (arg0 + 0x1D4);
-        *(f32 *) (records + arg1 * 0x40 + 0x34) -= amount;
-        if (arg2 != -1) {
-            *(f32 *) (records + arg2 * 0x40 + 0x34) -= amount;
+        amount = (f32)D_800C3EF0 * D_80097D60 * actor->xz_scale;
+        records = (u8 *)actor->unk1D4;
+        *(f32 *)(records + first * 0x40 + 0x34) -= amount;
+        if (second != -1) {
+            *(f32 *)(records + second * 0x40 + 0x34) -= amount;
         }
     }
 }
