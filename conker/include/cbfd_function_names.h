@@ -367,4 +367,6 @@
 
 #define func_151D75C4 updateActorJointPosition
 
+#define func_150CFE98 advanceTextSegment
+
 #endif

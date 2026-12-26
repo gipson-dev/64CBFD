@@ -96,14 +96,6 @@ extern s32 D_800BE9E4;
 extern s32 (*D_800888A0[])(u8 *arg0);
 extern s32 (*D_800888B0[])(u8 *arg0, u8 *arg1, u8 arg2);
 
-typedef struct {
-    u8 pad0[0x14];
-    u8 size;
-    u8 index;
-    u8 pad16[2];
-    u8 *buffers[2];
-} BufferState;
-
 typedef struct
 #ifdef __GNUC__
 __attribute__((__may_alias__))
@@ -371,24 +363,24 @@ s32 func_150CFDB8(u8 *arg0) {
 }
 
 void func_150CFE3C(u8 *arg0) {
-    BufferState *state;
+    TextDescriptorFC5F0 *state;
 
     memcpy(*(void **) (arg0 + *(arg0 + 0x3D) * 4 + 0x40),
            *(void **) (arg0 + 0x34), *(arg0 + 0x3C));
-    state = (BufferState *) (arg0 + 0x28);
-    state->buffers[state->index][state->size] = 0;
+    state = (TextDescriptorFC5F0 *) (arg0 + 0x28);
+    state->buffers[state->index][state->length] = 0;
 }
 
-void func_150CFE98(u8 *arg0) {
-    u8 *sub = arg0 + 0x28;
+void func_150CFE98(u8 *owner) {
+    TextDescriptorFC5F0 *state = (TextDescriptorFC5F0 *)(owner + 0x28);
 
-    if (**(u8 **) (arg0 + 0x38) != 0) {
-        *(sub + 0x14) = (u8) func_150CFD84(
-            *(u8 **) (sub + 0xC) = *(u8 **) (sub + 0x10) + 1,
-            (u8 **) (sub + 0x10));
-        *(sub + 0x15) ^= 1;
-        func_150CFE3C(arg0);
-        *(sub + 0x8) |= 1;
+    /* Skip the current separator and copy the next segment into the other buffer. */
+    if (*state->next != 0) {
+        state->start = state->next + 1;
+        state->length = (u8)func_150CFD84(state->start, &state->next);
+        state->index ^= 1;
+        func_150CFE3C(owner);
+        state->active |= 1;
     }
 }
 
