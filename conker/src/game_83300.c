@@ -3817,48 +3817,54 @@ void func_1506045C(struct127 *actor, u32 buttons, u32 flags, f32 height, s32 sec
     }
 }
 /* Original actor sound adapter: cached handles, material effect and spatial updates. */
-void func_15060778(s32 arg0, struct127 *arg1, u16 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    s32 handle = 0;
-    u16 result;
-    u16 *slot = NULL;
-    s32 effect = (arg6 & 8) ? 0 : (((u32)arg1->unk184 >> 3) & 0x30);
+void func_15060778(s32 soundId, struct127 *actor, u16 volume, s32 pitch, s32 nearDistance, s32 farDistance, s32 flags) {
+    s32 effect;
+    s32 handle;
+    u16 *slot;
 
-    switch (arg6 & 3) {
+    handle = 0;
+    slot = NULL;
+    effect = (flags & 8) ? 0 : (((u32)actor->unk184 >> 3) & 0x30);
+
+    /* Mode 3 updates the second slot when the sound already matches. */
+    switch (flags & 3) {
         case 1:
-            slot = &arg1->unk8C;
+            slot = &actor->unk8C;
             handle = *slot;
             break;
         case 2:
         case 3:
-            slot = &arg1->unk8E;
+            slot = &actor->unk8E;
             handle = *slot;
-            if ((arg6 & 3) == 2) {
+            if ((flags & 3) == 2) {
                 break;
             }
-            if ((func_1001147C(handle) == arg0) & 0x7FFF) {
-                if (arg6 & 4) {
-                    func_1000F91C(handle, arg2 + effect * 50, arg3 + arg1->unk13F * 10,
-                        effect, 0, (s32)arg1->x_position, (s32)arg1->y_position,
-                        (s32)arg1->z_position, arg4, arg5);
+            if ((func_1001147C(handle) == soundId) & 0x7FFF) {
+                if (flags & 4) {
+                    func_1000F91C(handle, volume + effect * 50, pitch + actor->unk13F * 10,
+                        effect, 0, (s32)actor->x_position, (s32)actor->y_position,
+                        (s32)actor->z_position, nearDistance, farDistance);
                 } else {
-                    func_1000F85C(handle, 0x10, arg3);
+                    func_1000F85C(handle, 0x10, pitch);
                     /* Command 8 consumes the full sum, unlike the spatial helpers. */
-                    func_1000F85C(handle, 8, arg2 + effect * 50);
+                    func_1000F85C(handle, 8, volume + effect * 50);
                 }
                 return;
             }
-            arg0 |= 0x8000;
+            soundId |= 0x8000;
             break;
     }
-    if (arg6 & 4) {
-        result = func_10010E78(handle, arg0, arg2 + effect * 50, arg3, effect, 0,
-            (s32)arg1->x_position, (s32)arg1->y_position,
-            (s32)arg1->z_position, arg4, arg5);
+
+    /* The old handle is consumed before the helper returns its replacement. */
+    if (flags & 4) {
+        handle = func_10010E78(handle, soundId, volume + effect * 50, pitch, effect, 0,
+            (s32)actor->x_position, (s32)actor->y_position,
+            (s32)actor->z_position, nearDistance, farDistance);
     } else {
-        result = func_10010BE8(handle, arg0, arg2 + effect * 50, 0x40, arg3, effect, 1);
+        handle = func_10010BE8(handle, soundId, volume + effect * 50, 0x40, pitch, effect, 1);
     }
     if (slot != NULL) {
-        *slot = result;
+        *slot = handle;
     }
 }
 void func_15060A30(s32 arg0, struct127 *arg1) {

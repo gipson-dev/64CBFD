@@ -1,5 +1,9 @@
 # Update Log
 
+## Game actor audio - 2026-12-26
+
+[Note 4350](WORKING_NOTES/4350-game-actor-audio-direct-20261226.md) removes all eight guards from playOrUpdateActorSound. Direct matches reach 4,729 of 5,919 (79.90%), including 4,115 of 5,246 Game functions (78.44%). All linked C functions and the complete US ROM match retail.
+
 ## Init audio channel state - 2026-12-26
 
 [Note 4349](WORKING_NOTES/4349-init-channel-state-20261226.md) reduces initializeAudioChannelState from 29 guards to 27. Direct matches remain at 4,728 of 5,919 (79.88%), including 434 of 492 Init functions (88.21%). All linked C functions and the complete US ROM match retail.

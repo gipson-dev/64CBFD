@@ -24837,14 +24837,6 @@ game_83300,func_150585F0,0x240,0x3C014080,0x34217FFF,-,-,"Normalize water-stun f
 game_83300,func_150585F0,0x244,0x44819000,0x01415824,-,-,"Normalize water-stun float argument register, gravity schedule and unused argument home",,,false
 game_83300,func_1505A3A8,0x020,0x46007382,0x4600A502,-,-,Normalize two independent motion-rate multiplies,,,false
 game_83300,func_1505A3A8,0x028,0x4600A502,0x46007382,-,-,Normalize two independent motion-rate multiplies,,,false
-game_83300,func_15060778,0x098,0xAFA40040,0xAFA40044,-,-,Normalize actor audio private spill homes,,,false
-game_83300,func_15060778,0x09C,0xAFA80048,0xAFA80054,-,-,Normalize actor audio private spill homes,,,false
-game_83300,func_15060778,0x0AC,0x8FA40040,0x8FA40044,-,-,Normalize actor audio private spill homes,,,false
-game_83300,func_15060778,0x0B0,0x8FA80048,0x8FA80054,-,-,Normalize actor audio private spill homes,,,false
-game_83300,func_15060778,0x174,0xAFA40040,0xAFA40044,-,-,Normalize actor audio private spill homes,,,false
-game_83300,func_15060778,0x17C,0xAFA80048,0xAFA80054,-,-,Normalize actor audio private spill homes,,,false
-game_83300,func_15060778,0x180,0x8FA80048,0x8FA80054,-,-,Normalize actor audio private spill homes,,,false
-game_83300,func_15060778,0x188,0x8FA40040,0x8FA40044,-,-,Normalize actor audio private spill homes,,,false
 game_83300,func_15060BE0,0x74,0x44804000,0x44800000,-,-,Preserve equivalent positive-zero initialization and a closed FP temporary-register cycle,,,false
 game_83300,func_15060BE0,0xD4,0x44804000,0x44800000,-,-,Preserve equivalent positive-zero initialization and a closed FP temporary-register cycle,,,false
 game_83300,func_15060BE0,0xD8,0x44800000,0x00000000,-,-,Preserve equivalent positive-zero initialization and a closed FP temporary-register cycle,,,false
