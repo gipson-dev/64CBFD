@@ -1,5 +1,9 @@
 # Update Log
 
+## Target facing branch - 2026-12-26
+
+[Note 4228](WORKING_NOTES/4228-target-facing-20261226.md) removes the 16 guards from the target facing branch. Game reaches 3,977 direct matches. The total is 4,579 of 5,919 (77.36%), leaving 157 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Height phase update - 2026-12-26
 
 [Note 4227](WORKING_NOTES/4227-height-phase-20261226.md) removes the 52 guards from the height phase callback. Game reaches 3,976 direct matches. The total is 4,578 of 5,919 (77.34%), leaving 158 to reach 80%. All linked C functions and the full US ROM match retail.

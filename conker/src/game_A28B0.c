@@ -510,12 +510,14 @@ void func_15076768(void) {
 }
 
 
-// NON-MATCHING: JUSTREG
+/* Script 0x4A checks the target facing after computing the bearing to this actor. */
 void func_150767F4(void) {
-    struct127 *tmp = &D_800CC2D0[D_800D154C->unk222];
-    s32 tmp0 = func_1505A630(tmp->x_position - D_800D154C->x_position, D_800D154C->z_position - tmp->z_position, 0) >> 8;
+    struct127 *target = &D_800CC2D0[D_800D154C->unk222];
+    u16 bearing = func_1505A630(target->x_position - D_800D154C->x_position,
+                                D_800D154C->z_position - target->z_position, 0) >> 8;
 
-    if (((tmp0 - (D_800CC34A[D_800D154C->unk222 * 0x196] >> 8)) + D_800D1891 & 0xFF) < (D_800D1891 * 2)) {
+    if (((bearing - (*(u16 *)((u8 *)D_800CC34A +
+            D_800D154C->unk222 * sizeof(struct127)) >> 8) + D_800D1891) & 0xFF) < D_800D1891 * 2) {
         func_15075400(D_800D1890);
     }
 }

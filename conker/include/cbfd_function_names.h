@@ -361,4 +361,6 @@
 
 #define func_1511F788 updateHeightPhase
 
+#define func_150767F4 branchIfTargetFacingActor
+
 #endif
