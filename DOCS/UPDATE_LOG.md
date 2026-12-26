@@ -1,5 +1,9 @@
 # Update Log
 
+## Debugger saved stack pointer - 2026-12-26
+
+[Note 4288](WORKING_NOTES/4288-debugger-saved-stack-pointer-20261226.md) removes the final 13 memory viewer guards. Direct matches reach 4,668 of 5,919 (78.86%), including 177 of 181 Debugger functions (97.79%). All linked C functions and the complete US ROM match retail.
+
 ## Debugger memory view - 2026-12-26
 
 [Note 4287](WORKING_NOTES/4287-debugger-memory-view-20261226.md) corrects stack highlighting in C and reduces the memory viewer from 25 guards to 13. Direct matches remain at 4,667 of 5,919 (78.85%), including 176 of 181 Debugger functions (97.24%). All linked C functions and the complete US ROM match retail.

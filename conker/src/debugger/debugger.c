@@ -249,7 +249,8 @@ void func_1600078C(void) {
     u32 address;
     s32 row;
 
-    stackPointer = *(u32 *)((u8 *)D_1600389C + 0xF4);
+    /* The saved register is 64-bit. The viewer walks its low 32-bit address. */
+    stackPointer = (u32)((OSThread *)D_1600389C)->context.sp;
     func_16001338(0, 255, 0);
     func_160012B0(11, &D_160047B0);
     address = ((u32)D_16003B4C * 4) + stackPointer;

@@ -56,23 +56,7 @@ def images(tmp):
     assert len(refs) == len(bindings) == 38 and refs == bindings
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
-    assert len(rows) == 13
-    diffs = {
-        i
-        for i in range(0, 720, 4)
-        if code[i : i + 4] != fitted[i : i + 4] or refs.get(i) != bindings.get(i)
-    }
-    assert diffs == {int(row["offset"], 16) for row in rows}
-    for row in rows:
-        i = int(row["offset"], 16)
-        for field, data, rel in [
-            ("expected", code, refs),
-            ("replacement", fitted, bindings),
-        ]:
-            assert int(row[field], 16) == struct.unpack_from(">I", data, i)[0]
-            assert row[field + "_relocations"] == (
-                "|".join(":".join(item) for item in rel.get(i, [])) or "-"
-            )
+    assert not rows and len(code) == 720 and code == fitted
     sections, _ = runpy.run_path(
         str(Path(__file__).with_name("verify-assembly-inventory.py"))
     )["read_elf"]((GAME / "build/conker.us.elf").read_bytes())
@@ -140,7 +124,12 @@ def guest(image, body):
     ):
         for offset in (0, 1, 17, 199, 200):
             trace.clear()
-            cpu.mem_write(ctx + 0xF4, struct.pack(">I", address - 4 * offset))
+            cpu.mem_write(
+                ctx + 0xF0,
+                struct.pack(
+                    ">II", 0xFFFFFFFF if offset else 0x12345678, address - 4 * offset
+                ),
+            )
             cpu.mem_write(BASE + 0x3B4C, struct.pack(">I", offset))
             want = [(color, 0, 255, 0), (text, 11, BASE + 0x47B0)]
             if address % 4 == 0 and 0x80000000 <= address <= 0x80800000:
@@ -192,8 +181,10 @@ DRIVER = r"""
 static s32 ram[0x20000/4] __attribute__((section(".ram"),aligned(4096)));
 #define D_8002D4B0 ram[0xd4b0/4]
 #define D_8002D8B0 ram[0xd8b0/4]
-static u32 context[64];
-static u32 *D_1600389C=context;
+static OSThread thread;
+static OSThread *D_1600389C=&thread;
+_Static_assert(__builtin_offsetof(OSThread,context.sp)==0xf0,"saved SP offset");
+_Static_assert(sizeof(thread.context.sp)==8,"saved SP width");
 static s32 D_16003B4C;
 static u8 D_160047B0,D_160047BC,D_160047C0;
 static int colors[80],nc,nt,nn,err;
@@ -220,7 +211,7 @@ static int run(void){
     if((u32)ram!=0x80020000)return 2;
     for(int j=0;j<7;j++)for(int offset=0;offset<=200;offset+=100){
         start=addresses[j];
-        context[61]=start-4*offset;
+        thread.context.sp=((offset?0xffffffffULL:0x12345678ULL)<<32)|(start-4*offset);
         D_16003B4C=offset;
         for(int i=0;i<22;i++)ram[(start-0x80020000)/4+i]=0x80000000U+i;
         nc=nt=nn=err=0;
@@ -244,9 +235,14 @@ def native(tmp):
     wrong = body.replace(
         "(u32)&D_8002D4B0", "((u32)&D_8002D4B0 - (D_16003B4C ? 0x2B50 : 0))"
     )
+    upper = body.replace(
+        "(u32)((OSThread *)D_1600389C)->context.sp",
+        "(u32)(((OSThread *)D_1600389C)->context.sp >> 32)",
+    )
     for n, variant in enumerate(
         [
             body,
+            upper,
             wrong,
             body.replace("i != 22", "i != 21"),
             body.replace("prefix == 0x80", "prefix == 0x81"),
@@ -267,7 +263,7 @@ def native(tmp):
                 check=True,
             )
             assert subprocess.run([exe], timeout=5).returncode == int(n != 0)
-    print("21 SDK32 cases and three controls per profile")
+    print("21 SDK32 cases and four controls per profile")
 
 
 if __name__ == "__main__":
