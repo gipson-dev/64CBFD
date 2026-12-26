@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from unicorn import UC_ARCH_MIPS, UC_HOOK_CODE, UC_MODE_BIG_ENDIAN, UC_MODE_MIPS32, Uc
+from unicorn import UC_ARCH_MIPS, UC_HOOK_CODE, UC_HOOK_MEM_WRITE, UC_MODE_BIG_ENDIAN, UC_MODE_MIPS32, Uc
 from unicorn import mips_const as reg
 
 from verify_ido_slots import GAME, payload
@@ -32,23 +32,19 @@ def images(tmp):
     subprocess.run(cmd[:-2] + [raw, cmd[-1]], cwd=GAME, check=True)
     code, refs = payload(raw, NAME)
     fitted, linked_refs = payload(GAME / obj, NAME)
-    assert len(code) == len(fitted) == 1144 and len(refs) == 59 and len(linked_refs) == 61
+    assert len(code) == len(fitted) == 1144 and len(refs) == 61 and len(linked_refs) == 61
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         offsets = [int(row[2], 0) for row in csv.reader(stream) if row[1] == NAME]
-    assert len(offsets) == 44
+    assert len(offsets) == 15
     assert sorted(offsets) == [i for i in range(0, 1144, 4)
                                if refs.get(i) != linked_refs.get(i) or code[i:i+4] != fitted[i:i+4]]
     elf = (GAME / "build/conker.us.elf").read_bytes()
     rom = (GAME / "conker.us.bin").read_bytes()
     symbols = {name: r[1] for _, name, r, _ in symbol_rows(elf) if name}
     words = bound_blob(code, refs, symbols)
-    # Retail clears the exception flag before conditionally setting it.
-    # That extra store accounts for the additional HI16/LO16 pair.
-    def inventory(sites):
-        return Counter(binding for entries in sites.values() for binding in entries)
-
-    extra = Counter((kind, "D_160038A4") for kind in ("R_MIPS_HI16", "R_MIPS_LO16"))
-    assert inventory(linked_refs) == inventory(refs) + extra
+    # Both flag stores now come directly from C, with the retail bindings.
+    assert Counter(binding for entries in linked_refs.values() for binding in entries) == Counter(
+        binding for entries in refs.values() for binding in entries)
     for hi, lo in ((0x278, 0x27C), (0x2A4, 0x2A8)):
         assert linked_refs[hi] == [("R_MIPS_HI16", "D_160038A4")]
         assert linked_refs[lo] == [("R_MIPS_LO16", "D_160038A4")]
@@ -58,8 +54,8 @@ def images(tmp):
         assert struct.unpack_from(">H", fitted, offset + 2)[0] == addend
     linked = bound_blob(fitted, linked_refs, symbols)
     assert offsets == [4 * i for i, (x, y) in enumerate(zip(words, linked)) if x != y]
-    # The four-way unroll and the full input loop now come directly from IDO.
-    assert not any(0x128 <= offset < 0x224 or offset >= 0x2B0 for offset in offsets)
+    # Only the saved registers and page-pair setup still require guards.
+    assert all(0x90 <= offset <= 0x124 for offset in offsets)
     at = elf_slot_offset(elf, ENTRY, 1144)
     assert elf[at:at+1144] == struct.pack(">286I", *linked) == rom[0x256394:0x25680C]
     at = elf_slot_offset(elf, 0x10008070, 4)
@@ -71,13 +67,20 @@ def images(tmp):
     return struct.pack(">286I", *words), struct.pack(">286I", *linked)
 
 
-def simulate(code, gate, pc, cause, valid, stick, same_buffer):
+def simulate(code, gate, pc, cause, valid, stick, same_buffer, status):
     cpu = Uc(UC_ARCH_MIPS, UC_MODE_BIG_ENDIAN | UC_MODE_MIPS32)
     cpu.mem_map(0, 0x100000)
     cpu.mem_map(0x16000000, 0x6000)
     cpu.mem_map(CACHE & ~4095, 4096)
     cpu.mem_write(ENTRY, code)
     trace = []
+    flag_writes = []
+
+    def record_flag(machine, access, address, size, value, user):
+        assert size == 1
+        flag_writes.append(value)
+
+    cpu.hook_add(UC_HOOK_MEM_WRITE, record_flag, begin=0x160038A4, end=0x160038A4)
     states = iter([0, 3, 4])
 
     def store(addr, value):
@@ -97,6 +100,9 @@ def simulate(code, gate, pc, cause, valid, stick, same_buffer):
     store(0x2AAEC, 0x80360000)
     store(0x2BDE0, 0x40000)
     store(0x40004, 0x80360000 if same_buffer else 0x80350000)
+    store(0x3C8E0, status)
+    store(0x31AE0 + 0x11C, 0x150AD770)
+    store(0x31AE0 + 0x120, 32)
     store(0x5011C, pc)
     store(0x50120, cause)
     store(0x160039AC, pc & ~0x1FFF)
@@ -111,22 +117,32 @@ def simulate(code, gate, pc, cause, valid, stick, same_buffer):
     assert cpu.reg_read(reg.UC_MIPS_REG_PC) == 0x60000
     assert cpu.reg_read(reg.UC_MIPS_REG_SP) == 0x70000
     retry = pc >> 24 == 0x15 and not valid
+    alternate = status >> 24 == 0x0C
+    if alternate:
+        pc, cause = 0x150AD770, 32
     advance = not retry and cause == 32 and pc != 0x150AD770
     assert cpu.reg_read(reg.UC_MIPS_REG_V0) == int(not gate and (retry or advance))
+    expected_flags = [0, 1] if cause == 32 and pc == 0x150AD770 else [0]
+    assert flag_writes == ([] if gate else expected_flags)
     if not gate:
+        # The CPU stores the KSEG0 pointer. Unicorn maps its physical backing above.
+        context = 0x80031AE0 if alternate else 0x50000
+        assert cpu.mem_read(0x1600389C, 4) == struct.pack(">I", context)
         assert cpu.mem_read(0x16003888, 1)[0] == same_buffer
     assert trace.count(INPUT) == (0 if gate else 3)
     assert trace.count(0x16001678) == (0 if gate else 1)
-    return trace, cpu.mem_read(0x160036F0, 0x430), cpu.mem_read(0x50000, 0x124), cpu.mem_read(0x2AAE8, 8)
+    return (trace, cpu.mem_read(0x31AE0, 0x124), cpu.mem_read(0x160036F0, 0x430),
+            cpu.mem_read(0x50000, 0x124), cpu.mem_read(0x2AAE8, 8))
 
 
 def guest(tmp):
     raw, retail = images(tmp)
     pcs = (0x10001000, 0x150AD770, 0x15001000, 0x15002000, 0x15000FFC, 0x15FFFFFC)
     for case in itertools.product(range(3), pcs,
-                                  (0, 32), (0, 1), (-51, -50, 50, 51), (0, 1)):
+                                  (0, 32), (0, 1), (-51, -50, 50, 51), (0, 1),
+                                  (0, 0x0CFFFFFF, 0x8CFFFFFF)):
         assert simulate(raw, *case) == simulate(retail, *case)
-    print("576 raw and retail debugger cases passed")
+    print("1728 raw and retail debugger cases passed")
 
 
 DRIVER = r"""

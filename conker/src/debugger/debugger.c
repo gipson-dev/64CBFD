@@ -372,17 +372,22 @@ s32 func_16000B14(struct118 *arg0) {
         }
     }
 
-    if (((u32)D_8003C8E0 >> 24) == 0xC) {
+    if ((u8)((u32)D_8003C8E0 >> 24) == 0xC) {
         arg0 = (struct118 *)&D_80031AE0;
     }
     {
         s32 activeBuffer = D_8002BDE0[1];
         if (activeBuffer == D_8002AAE8[1]) {
-            D_16003888 = 1;
+            /* Signed byte stores let IDO reuse the page scan's constant one. */
+            *(s8 *)&D_16003888 = 1;
         }
     }
     D_1600389C = arg0;
-    D_160038A4 = (arg0->unk120 == 0x20) && ((s32)func_150AD770 == arg0->unk11C);
+    /* Clear the exception flag even when the saved PC matches. */
+    D_160038A4 = 0;
+    if ((arg0->unk120 == 0x20) && (arg0->unk11C == (s32)func_150AD770)) {
+        *(s8 *)&D_160038A4 = 1;
+    }
 
     do {
         if ((firstPass == 0) && (state & 2)) {
