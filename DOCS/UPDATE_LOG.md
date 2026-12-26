@@ -1,5 +1,9 @@
 # Update Log
 
+## Game vertex texture scrolling - 2026-12-26
+
+[Note 4386](WORKING_NOTES/4386-game-vertex-scroll-guards-20261226.md) records six fewer guards for scrollVertexTextureCoordinates. Fifteen register guards remain. Direct matches remain at 4,754 of 5,919 (80.32%), including 4,139 of 5,246 Game functions (78.90%). All linked C functions and the complete US ROM match retail.
+
 ## Game water physics and stun recovery - 2026-12-26
 
 [Note 4385](WORKING_NOTES/4385-game-water-stun-direct-20261226.md) records the compiler-only match for updateActorWaterStun. All eleven guards were removed. Direct matches reached 4,754 of 5,919 (80.32%), including 4,139 of 5,246 Game functions (78.90%). All linked C functions and the complete US ROM match retail.

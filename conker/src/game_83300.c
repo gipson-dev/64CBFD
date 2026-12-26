@@ -4709,10 +4709,11 @@ void func_15062FC0(struct127 *owner, s32 part, s32 unusedWord,
     s32 partIndex;
     s32 index;
     u32 sSpan = sPeriod;
-    bank = D_800BE9C0;
+    /* Each mesh has two vertex pointers. A nonzero selector reads bank zero as the source. */
     bankBase = (u8 *)owner + owner->pad1C8 * 8;
-    current = *(Vtx **)(bankBase + bank * 4 + 0x28C);
-    previous = *(Vtx **)(bankBase + (bank == 0) * 4 + 0x28C);
+    bank = D_800BE9C0;
+    current = ((Vtx **)(bankBase + 0x28C))[bank];
+    previous = ((Vtx **)(bankBase + 0x28C))[(bank == 0)];
     if (current != NULL) {
         if (part != -1) {
             partIndex = ((s32 *)D_800C4020[owner->id])[part];
@@ -4721,16 +4722,16 @@ void func_15062FC0(struct127 *owner, s32 part, s32 unusedWord,
         }
         if (sOffset != 0) {
             if (current->v.tc[0] > (s32)sSpan) {
-                sOffset = sOffset - sSpan;
+                sOffset -= sSpan;
             } else if (current->v.tc[0] < 0) {
-                sOffset = sOffset + sSpan;
+                sOffset += sSpan;
             }
         }
         if (tOffset != 0) {
             if (current->v.tc[1] > tPeriod) {
-                tOffset = tOffset - tPeriod;
+                tOffset -= tPeriod;
             } else if (current->v.tc[1] < 0) {
-                tOffset = tOffset + tPeriod;
+                tOffset += tPeriod;
             }
         }
         for (index = 0; index < count; index++) {

@@ -677,4 +677,6 @@
 
 #define func_150585F0 updateActorWaterStun
 
+#define func_15062FC0 scrollVertexTextureCoordinates
+
 #endif
