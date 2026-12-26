@@ -1582,17 +1582,7 @@ init_B1B0,func_1000C7E8,0x138,0x8FBF0014,0x8FA20018,-,-,Normalize the recovered 
 init_B1B0,func_1000C7E8,0x13C,0x27BD0018,0x8FBF0014,-,-,Normalize the recovered spatial-volume callback to retail register allocation and instruction schedule,,,false
 init_B1B0,func_1000C7E8,0x140,0x03E00008,0x27BD0018,-,-,Normalize the recovered spatial-volume callback to retail register allocation and instruction schedule,,,false
 init_B1B0,func_1000C7E8,0x144,0x00000000,0x03E00008,-,-,Normalize the recovered spatial-volume callback to retail register allocation and instruction schedule,,,false
-init_EB00,func_1000F568,0x040,0x1000003E,0x1000003F,-,-,Normalize the recovered nonrepeating random selector for the inserted reset instruction,,,false
-init_EB00,func_1000F568,0x054,0x10000039,0x1000003A,-,-,Normalize the recovered nonrepeating random selector for the inserted reset instruction,,,false
-init_EB00,func_1000F568,0x068,0x10400033,0x10400034,-,-,Normalize the recovered nonrepeating random selector for the inserted reset instruction,,,false
-init_EB00,func_1000F568,0x070,0x1020002F,0x10200030,-,-,Normalize the recovered nonrepeating random selector for the inserted reset instruction,,,false
-init_EB00,func_1000F568,0x090,0x00C4C024,0x0086C024,-,-,Normalize the recovered nonrepeating random selector to retail operand order,,,false
-init_EB00,func_1000F568,0x094,0x57000006,0x57000007,-,-,Normalize the recovered nonrepeating random selector for the inserted reset instruction,,,false
-init_EB00,func_1000F568,0x0A4,0x24C6FFFF,0x24C6FFFF,-,-,Restore retail's retained raw-mask reset assignment,0x240400FF,-,false
-init_EB00,func_1000F568,0x0B4,0x01826824,0x004C6824,-,-,Normalize the recovered nonrepeating random selector to retail operand order,,,false
-init_EB00,func_1000F568,0x0D4,0x0302C824,0x0058C824,-,-,Normalize the recovered nonrepeating random selector to retail operand order,,,false
-init_EB00,func_1000F568,0x108,0x01822026,0x004C2026,-,-,Normalize the recovered nonrepeating random selector to retail operand order,,,false
-init_EB00,func_1000F568,0x120,0x00C27826,0x00467826,-,-,Normalize the recovered nonrepeating random selector to retail operand order,,,false
+init_EB00,func_1000F568,0x0B8,0x008C6824,0x004C6824,-,-,Use the identical availability copy in v0 instead of a0 for the initial bit test,,,false
 init_A420,func_1000B060,0x044,0xA7A5001E,0xA7A5001C,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false
 init_A420,func_1000B060,0x060,0x46328082,0x46328102,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false
 init_A420,func_1000B060,0x064,0x44803000,0x44804000,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false

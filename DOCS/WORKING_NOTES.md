@@ -1,5 +1,9 @@
 # Working Notes
 
+## Init sound selector - 2026-12-26
+
+[Note 4315](WORKING_NOTES/4315-init-sound-selector-20261226.md) reduces the Init sound selector from eleven guards to one. IDO now emits the full 84-word slot. Direct C stays at 4,701 of 5,919 (79.42%). All linked functions and the complete US ROM match retail.
+
 ## Debugger page scan - 2026-12-26
 
 [Note 4314](WORKING_NOTES/4314-debugger-loop-page-scan-20261226.md) reduces the Debugger loop from 164 to 44 guards. The compiler now emits the four-way page scan and the input loop directly. Direct C stays at 4,701 of 5,919 (79.42%). All linked functions and the complete US ROM match retail.

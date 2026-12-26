@@ -355,49 +355,50 @@ s32 func_1000F4D8(u16 arg0) {
 
     return 0;
 }
-s32 func_1000F568(s32 arg0, u32 arg1) {
+s32 func_1000F568(s32 baseIndex, u32 choiceCount) {
     s32 choices;
     u32 random;
     u32 selected;
     u8 *state;
-    u32 raw;
+    s32 raw;
     u32 updated;
-    u32 available;
+    s32 available;
 
-    random = func_150ADA20() % arg1;
+    random = func_150ADA20() % choiceCount;
     selected = random;
-    if (arg0 >= 0x6E2) {
+    if (baseIndex >= 0x6E2) {
         return 1;
     }
-    if ((s32)arg1 < 2) {
-        return arg0;
+    if ((s32)choiceCount < 2) {
+        return baseIndex;
     }
 
-    state = (u8 *)D_80041F5C + arg0;
     if (D_80041F5C != NULL) {
+        state = (u8 *)D_80041F5C + baseIndex;
         raw = *state;
-        if ((s32)arg1 < 8) {
+        if ((s32)choiceCount < 8) {
+            /* Keep both mask copies for the initial test and cyclic search. */
             available = raw;
             if (((raw & 0x80) == 0) ||
-                ((choices = (1 << arg1) - 1, (raw & choices) == 0))) {
-                choices = (1 << arg1) - 1;
-                raw = available = 0xFF;
+                ((choices = (1 << choiceCount) - 1, (raw & choices) == 0))) {
+                choices = (1 << choiceCount) - 1;
+                available = raw = 0xFF;
             }
-            if ((available & (1 << random)) == 0) {
+            if ((raw & (1U << random)) == 0) {
                 do {
-                    selected = (s32)(selected + 1) % (s32)arg1;
-                } while ((available & (1 << selected)) == 0);
+                    selected = (s32)(selected + 1) % (s32)choiceCount;
+                } while ((available & (1U << selected)) == 0);
             }
-            updated = available ^ (1 << selected);
+            updated = available ^ (1U << selected);
             *state = updated;
             if ((updated & 0xFF & choices) == 0) {
-                *((u8 *)D_80041F5C + arg0) = available ^ choices;
+                *((u8 *)D_80041F5C + baseIndex) = available ^ choices;
             }
         } else {
             *state = random + 1;
         }
     }
-    return arg0 + selected;
+    return baseIndex + selected;
 }
 s32 func_1000F6B8(s32 arg0, s16 arg1, s16 arg2, s16 arg3, void *arg4, s16 arg5, s16 arg6) {
     struct00 *entry;

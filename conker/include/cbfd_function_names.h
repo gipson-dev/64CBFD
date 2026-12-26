@@ -573,4 +573,6 @@
 
 #define func_151462C8 dispatchDisplayListLighting
 
+#define func_1000F568 selectSoundVariant
+
 #endif
