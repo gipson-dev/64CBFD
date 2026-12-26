@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game effect scheduling - 2026-12-26
+
+[Note 4308](WORKING_NOTES/4308-game-effect-pairs-direct-20261226.md) removes four scheduling guards from the radial burst and owner lookup. Direct matches reach 4,696 of 5,919 (79.34%), including 4,084 of 5,246 Game functions (77.85%). All linked C functions and the complete US ROM match retail.
+
 ## Game actor effect ring - 2026-12-26
 
 [Note 4307](WORKING_NOTES/4307-game-effect-ring-direct-20261226.md) recovers all 257 instructions of `updateActorEffectRing` directly from C. Direct matches reach 4,694 of 5,919 (79.30%), including 4,082 of 5,246 Game functions (77.81%). All linked C functions and the complete US ROM match retail.

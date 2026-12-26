@@ -54,8 +54,8 @@ void *func_1518BA90(u8 *owner, u8 priority, s32 context) {
     if (owner == NULL) {
         return NULL;
     }
-    row = D_800DCE50;
-    end = (u8 *)&D_800DD190;
+    /* Keep this pair on one line for IDO -g3 scheduling. */
+    row = D_800DCE50; end = (u8 *)&D_800DD190;
     do {
         record = *(u8 **)(row + 0x7C);
         while (record != NULL) {

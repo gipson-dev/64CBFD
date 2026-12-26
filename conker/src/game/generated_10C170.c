@@ -240,8 +240,8 @@ void func_150DF4B8(Position150DF4B8 *origin, s32 unused1, s32 unused2, u8 channe
     p.delta0 = 57.969f * delta;
     p.delta1 = 42.714f * delta;
     p.delta2 = 118.763f * delta;
-    p.code0 = 0x6231;
-    p.code1 = 0x1A4D;
+    /* Keep this pair on one line for IDO -g3 scheduling. */
+    p.code0 = 0x6231; p.code1 = 0x1A4D;
     p.duration = (u32)func_150ADA20() % 151 + 150;
     p.firstColor[0] = 0;
     p.firstColor[1] = 0;

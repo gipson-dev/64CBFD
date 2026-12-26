@@ -23395,8 +23395,6 @@ generated_1B8F40,func_1518C69C,0x124,0x01836821,0x006C6821,-,-,"Normalize proved
 generated_1B8F40,func_1518C69C,0x140,0x01E3C021,0x006FC021,-,-,"Normalize proved unused impact frame tail, argument homes and closed schedules",,,false
 generated_1B8F40,func_1518C69C,0x18C,0x8FA70114,0x8FA7010C,-,-,"Normalize proved unused impact frame tail, argument homes and closed schedules",,,false
 generated_1B8F40,func_1518C69C,0x1A8,0x27BD0100,0x27BD00F8,-,-,"Normalize proved unused impact frame tail, argument homes and closed schedules",,,false
-generated_1B8F40,func_1518BA90,0x2C,0x24420000,0x24840000,R_MIPS_LO16:D_800DCE50,R_MIPS_LO16:D_800DD190,Exchange independent row/end ADDIU completions and their LO16 bindings,,,false
-generated_1B8F40,func_1518BA90,0x30,0x24840000,0x24420000,R_MIPS_LO16:D_800DD190,R_MIPS_LO16:D_800DCE50,Exchange independent row/end ADDIU completions and their LO16 bindings,,,false
 generated_1B8F40,func_1518BD60,0x50,0x4480E000,0x4480D000,-,-,Normalize proved owner-pair register roles and private setup schedule,,,false
 generated_1B8F40,func_1518BD60,0x54,0xC43A0000,0x26B50000,R_MIPS_LO16:D_800A7440,R_MIPS_LO16:D_800BE9E4,Normalize proved owner-pair register roles and private setup schedule,,,false
 generated_1B8F40,func_1518BD60,0x58,0x00009825,0x36F70600,-,-,Normalize proved owner-pair register roles and private setup schedule,,,false
@@ -54537,8 +54535,6 @@ generated_DE5A0,func_150B1484,0x2C8,0x25E84000,0x25CF4000,-,-,Normalize height t
 generated_DE5A0,func_150B1484,0x2CC,0x0008CC00,0x000FC400,-,-,Normalize height tracker temporary register lifetimes,,,false
 generated_DE5A0,func_150B1484,0x2D0,0x00194C03,0x00184403,-,-,Normalize height tracker temporary register lifetimes,,,false
 generated_DE5A0,func_150B1484,0x2D4,0x44892000,0x44882000,-,-,Normalize height tracker temporary register lifetimes,,,false
-generated_10C170,func_150DF4B8,0x0DC,0xA7B900A8,0xA7A800AA,-,-,Order the independent radial packet code stores,,,false
-generated_10C170,func_150DF4B8,0x0E0,0xA7A800AA,0xA7B900A8,-,-,Order the independent radial packet code stores,,,false
 generated_FECC0,func_150D1810,0x1E4,0xC7A00110,0x3C19DA38,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
 generated_FECC0,func_150D1810,0x1E8,0x3C19DA38,0x37390007,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
 generated_FECC0,func_150D1810,0x1EC,0x37390007,0x02001825,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false

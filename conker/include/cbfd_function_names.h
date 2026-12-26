@@ -561,4 +561,7 @@
 
 #define func_15196748 updateActorEffectRing
 
+#define func_150DF4B8 emitRadialPacketCluster
+#define func_1518BA90 findOrCreateOwnerEffect
+
 #endif
