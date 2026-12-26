@@ -585,6 +585,7 @@
 #define func_150C2700 submitEffectBandPacket
 #define func_150C308C updatePlanarMotionState
 #define func_150C3D5C emitActorExitEffects
+#define func_150C2C00 emitMotionGatedEffects
 
 #define func_15196438 createActorPresetEffect
 

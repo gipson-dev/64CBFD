@@ -1284,7 +1284,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1B0740.c.o: RETAIL_RODATA_SYMBOL := jtbl_
 ifeq ($(VERSION),us)
 # Verify the compiler pool before binding it to the retained retail block.
 $(BUILD_DIR)/$(SRC_DIR)/game_EF410.c.o: RETAIL_RODATA_SYMBOL := D_800A02C0
-$(BUILD_DIR)/$(SRC_DIR)/game_EF410.c.o: RETAIL_POOL_CHECK := check_motion_effect_150c2c00_pool.py
+$(BUILD_DIR)/$(SRC_DIR)/game_EF410.c.o: RETAIL_POOL_CHECK := check_motion_effect_150c2c00_pool.py --motion-xz
 $(BUILD_DIR)/$(SRC_DIR)/game_EF410.c.o: ../tools/check_motion_effect_150c2c00_pool.py ../tools/experiments/game_motion_effect_150c2c00_manifest.json
 endif
 

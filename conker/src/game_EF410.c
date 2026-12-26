@@ -556,7 +556,7 @@ void func_150C2C00(u8 *owner) {
     RadialEffectPacket150C29F0 packet;
     f32 *motion;
     f32 heading;
-    f32 angleLimit, headingBase, headingScale, effectScale;
+    f32 motionX, motionZ, lengthSquared, effectScale;
     void *created;
 
     accumulator = (f32 *)(owner + 0x28);
@@ -565,20 +565,16 @@ void func_150C2C00(u8 *owner) {
         (((firstScale * 20.0f) * 9.99999972e-10f) * D_800BE9A4) * 36447764.0f;
     if (1.0f < *accumulator) {
         motion = func_15144B34(D_80082FA4);
-        /* Reuse the draw scalars for the motion gate before their size values. */
-        secondScale = motion[0];
-        firstScale = motion[2];
-        secondScale = secondScale * secondScale + firstScale * firstScale;
-        if (2500000.0f < secondScale) {
-            packet.y = -390.0f;
-            packet.value40 = 0.0450000018f;
-            packet.value44 = 0.699999988f;
-            angleLimit = 0.400000006f;
-            headingBase = 0.957203984f;
-            headingScale = 5.86594248f;
-            packet.value3C = 0.0f;
+        motionX = motion[0];
+        motionZ = motion[2];
+        lengthSquared = motionX * motion[0] + motionZ * motionZ;
+        if (2500000.0f < lengthSquared) {
             packet.code0 = 0x6231;
             packet.code1 = 0x1A4D;
+            packet.y = -390.0f;
+            packet.value3C = 0.0f;
+            packet.value40 = 0.0450000018f;
+            packet.value44 = 0.699999988f;
             packet.firstColor[0] = 0;
             packet.firstColor[1] = 0;
             packet.firstColor[2] = 0;
@@ -593,10 +589,10 @@ void func_150C2C00(u8 *owner) {
             effectScale = 0.00100000005f;
             do {
                 heading = func_150ADA68();
-                heading = heading * headingScale + headingBase;
+                heading = heading * 5.86594248f + 0.957203984f;
                 secondScale = func_150484A0(motion[0], motion[2]);
                 secondScale = func_15144C8C(secondScale, heading);
-                if (secondScale < angleLimit) {
+                if (secondScale < 0.400000006f) {
                     secondScale = func_150ADA68();
                     func_1514373C(heading,
                         secondScale * 1278.0f + 3900.0f,
