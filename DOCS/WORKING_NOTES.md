@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game script node dispatcher - 2026-12-26
+
+[Note 4330](WORKING_NOTES/4330-game-script-dispatch-direct-20261226.md) recovers the script node dispatcher directly from C and removes two guards. Direct matches reach 4,714 of 5,919 (79.64%), including 4,102 of 5,246 Game functions (78.19%). All linked C functions and the complete US ROM match retail.
+
 ## Game player sequence advance - 2026-12-26
 
 [Note 4329](WORKING_NOTES/4329-game-player-sequence-direct-20261226.md) recovers the player sequence advance directly from C and removes six guards. Direct matches reach 4,713 of 5,919 (79.62%), including 4,101 of 5,246 Game functions (78.17%). All linked C functions and the complete US ROM match retail.

@@ -237,7 +237,6 @@ void func_1509BA04(s32 force) {
     s32 index;
     s32 flags;
     s32 key;
-    s32 byteIndex;
     s32 bit;
     s32 mask = 0xFFFF03FF;
 
@@ -250,10 +249,9 @@ void func_1509BA04(s32 force) {
     for (index = 0; index < count; index++) {
         flags = node->kind;
         key = flags & mask;
-        byteIndex = key >> 3;
         bit = 1 << (key & 7);
         next = node->next;
-        if ((((u8 *)D_800D2E4C)[byteIndex] & bit) != 0 && force == 0) {
+        if ((*((key >> 3) + (u8 *)D_800D2E4C) & bit) != 0 && force == 0) {
             func_1509B764(node);
             ((u8 *)&D_800D2E70)[key] = 3;
         } else if (force != 0 || (flags & 0x8000) != 0 ||
@@ -262,7 +260,7 @@ void func_1509BA04(s32 force) {
             func_150ADAF0(node, 3);
             D_8003C8E0 = 0;
             func_1509B764(node);
-            if ((((u8 *)D_800D2E4C)[byteIndex] & bit) == 0) {
+            if ((*((key >> 3) + (u8 *)D_800D2E4C) & bit) == 0) {
                 ((u8 *)&D_800D2E70)[key] = 0;
             } else {
                 ((u8 *)&D_800D2E70)[key] = 3;

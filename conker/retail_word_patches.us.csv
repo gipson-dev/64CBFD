@@ -38899,8 +38899,6 @@ game_83300,func_15062E24,0x134,0x8FAA0074,0x8FAA006C,-,-,"Normalize proved priva
 game_83300,func_15062E24,0x150,0x8FA60070,0x8FA60068,-,-,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
 game_83300,func_15062E24,0x164,0x1637FFC8,0x1635FFC8,-,-,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
 game_83300,func_15062E24,0x198,0x27BD0068,0x27BD0060,-,-,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
-game_C8950,func_1509BA04,0x98,0x01325021,0x02495021,-,-,Normalize proved commutative ADDU operand order; all other words and bindings emit directly,,,false
-game_C8950,func_1509BA04,0x138,0x01726021,0x024B6021,-,-,Normalize proved commutative ADDU operand order; all other words and bindings emit directly,,,false
 game_981E0,func_1506E2CC,0xc,0xAFB70064,0x27DE0000,-,R_MIPS_LO16:D_800D154C,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
 game_981E0,func_1506E2CC,0x10,0x27B70084,0xAFBF006C,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
 game_981E0,func_1506E2CC,0x14,0x27DE0000,0xAFB70064,R_MIPS_LO16:D_800D154C,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
