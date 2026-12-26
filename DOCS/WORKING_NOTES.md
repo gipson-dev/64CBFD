@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game two-owner lookup - 2026-12-26
+
+[Note 4372](WORKING_NOTES/4372-game-two-owner-lookup-direct-20261226.md) removes all eight guards from findOwnerNodeByKey. Direct matches reach 4,748 of 5,919 (80.22%), including 4,133 of 5,246 Game functions (78.78%). All linked C functions and the complete US ROM match retail.
+
 ## Game dependency walks - 2026-12-26
 
 [Note 4371](WORKING_NOTES/4371-game-dependency-walks-direct-20261226.md) removes all 28 guards from areResourceDependenciesReady and visitAndMarkDependencies. Direct matches reach 4,747 of 5,919 (80.20%), including 4,132 of 5,246 Game functions (78.76%). All linked C functions and the complete US ROM match retail.

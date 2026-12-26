@@ -17,7 +17,6 @@ typedef struct {
 } LookupOwner15155FD4;
 
 extern LookupOwner15155FD4 D_800DCE50[];
-extern LookupOwner15155FD4 D_800DD190[];
 extern u8 D_800CC37D;
 void *func_15167A68(s32, s32, s32, s32, u8, u8);
 s32 func_1518C900(s32);
@@ -237,20 +236,19 @@ void func_15155F90(void) {
 }
 
 s32 func_15155FD4(s32 key) {
-    LookupOwner15155FD4 *owner = D_800DCE50;
     LookupNode15155FD4 *node;
+    s32 i;
 
-    do {
-        node = owner->head;
-        owner++;
+    /* Owner order decides which node wins when both lists contain the key. */
+    for (i = 0; i < 2; i++) {
+        node = D_800DCE50[i].head;
         while (node != NULL) {
             if (node->key == key) {
                 return (s32)node;
             }
             node = node->next;
         }
-    } while (owner != D_800DD190);
-
+    }
     return 0;
 }
 

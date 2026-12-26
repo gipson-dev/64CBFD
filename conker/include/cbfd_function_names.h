@@ -651,4 +651,6 @@
 #define func_1509CBD4 areResourceDependenciesReady
 #define func_1509CE64 visitAndMarkDependencies
 
+#define func_15155FD4 findOwnerNodeByKey
+
 #endif

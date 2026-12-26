@@ -444,14 +444,6 @@ generated_FA360,func_150CDB6C,0x038,0x00000000,0x03E00008,-,-,Move return after 
 game_161520,func_1513A594,0x030,0x8FAF0018,0x8FA20018,-,-,Reload wrapper object through retail pointer register,
 game_161520,func_1513A594,0x038,0x8DE001D4,0x8C4F01D4,-,-,Load retained field through retail pointer register,0x11E00001
 game_161520,func_1513A594,0x03C,0x03E00008,0x00000000,-,-,Restore redundant branch delay slot before return,0x03E00008
-generated_182C30,func_15155FD4,0x000,0x3C020000,0x3C050000,R_MIPS_HI16:D_800DCE50,R_MIPS_HI16:D_800DCE50,Keep the owner-array address in retail's a1 lifetime,,,false
-generated_182C30,func_15155FD4,0x004,0x3C050000,0x3C020000,R_MIPS_HI16:D_800DD190,R_MIPS_HI16:D_800DD190,Keep the owner-array end in retail's v0 lifetime,,,false
-generated_182C30,func_15155FD4,0x008,0x24420000,0x24420000,R_MIPS_LO16:D_800DCE50,R_MIPS_LO16:D_800DD190,Complete the owner-array end address before the owner base,,,false
-generated_182C30,func_15155FD4,0x00C,0x24A50000,0x24A50000,R_MIPS_LO16:D_800DD190,R_MIPS_LO16:D_800DCE50,Complete the owner-array base through retail's a1 lifetime,,,false
-generated_182C30,func_15155FD4,0x010,0x8C430140,0x8CA30140,-,-,Load the first list head through retail's owner register,,,false
-generated_182C30,func_15155FD4,0x014,0x244201A0,0x24A501A0,-,-,Advance the owner cursor through retail's a1 lifetime,,,false
-generated_182C30,func_15155FD4,0x040,0x5445FFF4,0x54A2FFF4,-,-,Compare owner cursor and end in retail operand order,,,false
-generated_182C30,func_15155FD4,0x044,0x8C430140,0x8CA30140,-,-,Load the next list head through retail's owner register,,,false
 game_A28B0,func_150771F0,0x010,0x3C0F0000,0x3C060000,R_MIPS_HI16:D_800D1892,R_MIPS_HI16:D_800D1890,Hoist third argument high half before outer branch,
 game_A28B0,func_150771F0,0x014,0x3C040000,0x3C0F0000,R_MIPS_HI16:D_800D154C,R_MIPS_HI16:D_800D1892,Prepare selector high half after third argument,
 game_A28B0,func_150771F0,0x024,0x24050002,0x3C070000,-,R_MIPS_HI16:D_800D1891,Prepare fourth argument high half before selector branch under the recovered byte ABI,,,
