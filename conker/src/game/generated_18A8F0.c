@@ -67,34 +67,25 @@ void func_1515D4D4(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
     }
 }
 
+/* Append a cleared effect node without disturbing the existing chain. */
 u8 *func_1515D520(void) {
-    LinkedNode *node = (LinkedNode *) allocate_memory(0x34, 1, 2, 2);
-    LinkedNode *ptr;
-    LinkedNode *prev;
-    LinkedNode *head;
-    LinkedNode * volatile saved;
+    LinkedNode *node = (LinkedNode *)allocate_memory(sizeof(LinkedNode), 1, 2, 2);
+    LinkedNode *tail;
 
-    if (node != 0) {
-        saved = node;
-        bzero(node, 0x34);
-        node = saved;
-        head = (LinkedNode *) D_800DCD78;
-        if (head != 0) {
-            ptr = head->next;
-            prev = head;
-            if (ptr != 0) {
-                do {
-                    prev = ptr;
-                    ptr = ptr->next;
-                } while (ptr != 0);
+    if (node != NULL) {
+        bzero(node, sizeof(LinkedNode));
+        if (D_800DCD78 != NULL) {
+            tail = (LinkedNode *)D_800DCD78;
+            while (tail->next != NULL) {
+                tail = tail->next;
             }
-            prev->next = node;
+            tail->next = node;
         } else {
-            D_800DCD78 = (u8 *) node;
+            D_800DCD78 = (u8 *)node;
         }
-        node->next = 0;
+        node->next = NULL;
     }
-    return (u8 *) node;
+    return (u8 *)node;
 }
 
 struct226 *func_1515D5AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, u8 arg9) {

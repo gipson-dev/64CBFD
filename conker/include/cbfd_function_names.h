@@ -395,4 +395,6 @@
 
 #define func_15044380 dispatchActorContexts
 
+#define func_1515D520 appendLinkedEffectNode
+
 #endif

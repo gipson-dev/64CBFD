@@ -1,5 +1,9 @@
 # Update Log
 
+## Linked effect append - 2026-12-26
+
+[Note 4244](WORKING_NOTES/4244-linked-effect-append-20261226.md) removes four guards and a volatile temporary from the Game effect list allocator. Game reaches 3,995 direct matches. The total is 4,597 of 5,919 (77.67%), leaving 139 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Actor context dispatch - 2026-12-26
 
 [Note 4243](WORKING_NOTES/4243-actor-context-dispatch-20261226.md) removes 15 guards from the Game actor context dispatcher. Game reaches 3,994 direct matches. The total is 4,596 of 5,919 (77.65%), leaving 140 to reach 80%. All linked C functions and the full US ROM match retail.
