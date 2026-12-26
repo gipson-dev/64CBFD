@@ -1,0 +1,9 @@
+# Packed cosine motion directly from C
+
+[Note 1959](1959-packed-cosine-motion-guarded-match-20261101.md) recorded six guards for func_151163C0. The native alias is updatePackedCosineMotion. Declaring the amplitude before the first phase step preserves the stack slots. Assigning the first step before the amplitude recovers the retail register order. Both phase steps and amplitudes are captured before either cosine call. All 83 instructions and eight relocation sites match directly.
+
+Run python3 -B scripts/verify-game-packed-cosine-motion.py with the tools submodule available. It checks fresh standalone and full-file compilation against the fitted object, compares the linked slot with US bytes and exercises three link addresses and four global layouts. The motion oracle passed 6,144 guest cases, 140 fault prefixes, 1,024 cases with the original cosine routine, 96 cases across the two indirect call sites and the installer for table row 59. SDK32 passed 2,048 cases per profile and rejected eight incorrect variants at each of -O0, -O2 and -O3. Two negative controls deliberately leave saved values unused, so the native fixture disables that warning. No complete parent or live gameplay run.
+
+The 82 neighboring functions retained their raw instructions and relative relocations. Independent padding and assembly with the scene sound jump table reproduced the entire fitted object. Focused Make preserved all 1,475 object hashes, ELF, map, binary and progress CSV. Existing duplicate recipe warnings remain. All 5,919 linked C functions match without drift. The retention audit passed for 132 assembly slots. The complete 67,108,864-byte US ROM matched SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a.
+
+91,315 guard rows remain across 1,198 functions, including 1,139 Game, 58 Init and one Debugger function.

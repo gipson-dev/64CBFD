@@ -560,13 +560,21 @@ extern f32 D_800A2FB0, D_800A2FB4;
 
 /* Apply the packed cosine amplitudes and phase steps, then publish both deltas. */
 void func_151163C0(u8 *state) {
-    f32 amplitude = (f32)((*(s32 *)(state + 0x3C)) & 0xFF);
-    u32 firstStep = ((*(s32 *)(state + 0x3C)) >> 16) & 0xFF;
-    u32 secondStep = ((*(s32 *)(state + 0x3C)) >> 24) & 0xFF;
-    f32 angleAmplitude = (f32)(u32)(((*(s32 *)(state + 0x3C)) >> 8) & 0xFF) * 1.40625f;
-    s16 previousY = *(s16 *)(state + 0x12);
-    f32 previousAngle = *(f32 *)state;
+    f32 amplitude;
+    u32 firstStep;
+    u32 secondStep;
+    f32 angleAmplitude;
+    s16 previousY;
+    f32 previousAngle;
     f32 angle;
+
+    /* Capture both phase steps and amplitudes before either cosine call. */
+    firstStep = ((*(s32 *)(state + 0x3C)) >> 16) & 0xFF;
+    amplitude = (f32)((*(s32 *)(state + 0x3C)) & 0xFF);
+    secondStep = ((*(s32 *)(state + 0x3C)) >> 24) & 0xFF;
+    angleAmplitude = (f32)(u32)(((*(s32 *)(state + 0x3C)) >> 8) & 0xFF) * 1.40625f;
+    previousY = *(s16 *)(state + 0x12);
+    previousAngle = *(f32 *)state;
 
     *(f32 *)(state + 0x18) = cosf((f32)*(s32 *)(state + 0x7C) * D_800A2FB0) * amplitude;
     angle = cosf((f32)*(s32 *)(state + 0x80) * D_800A2FB4) * angleAmplitude;
