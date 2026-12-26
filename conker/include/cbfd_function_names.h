@@ -426,4 +426,8 @@
 #define func_151D9B8C emitSurfaceSplash
 #define func_1000DF68 setChannelTransition
 
+#define func_150C5F94 createSmallHeightEffect
+#define func_150C68C4 createLargeHeightEffect
+#define func_16001390 fillDebuggerRectangle
+
 #endif

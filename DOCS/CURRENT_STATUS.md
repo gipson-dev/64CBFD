@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Height effects and debugger rectangle - 2026-12-26
+
+[Note 4256](WORKING_NOTES/4256-height-effects-and-debugger-rectangle-20261226.md) removes 58 Game guards and two Debugger guards. Direct matches reach 4,013 of 5,246 in Game (76.50%), 175 of 181 in Debugger (96.69%) and 4,618 of 5,919 overall (78.02%). Another 118 reach 80%. All linked C functions and the complete US ROM match retail.
+
 ## Splash and channel transition - 2026-12-26
 
 [Note 4255](WORKING_NOTES/4255-splash-and-channel-transition-20261226.md) removes 17 Game guards and 12 Init guards. Direct matches reach 4,011 of 5,246 in Game (76.46%), 430 of 492 in Init (87.40%) and 4,615 of 5,919 overall (77.97%). Another 121 reach 80%. All linked C functions and the complete US ROM match retail.

@@ -103,7 +103,9 @@ typedef struct {
 extern f32 D_800A0450, D_800A0454, D_800A0458;
 s32 func_15045800(f32 *, u16, f32, void *);
 void *func_1513418C(void *, s32, u8, s32);
-void *memcpy(void *, const void *, u32); /* Attach the ground-height payload to a new owner effect. */
+void *memcpy(void *, const void *, u32);
+
+/* Attach the ground-height payload to a new owner effect. */
 s32 func_150C68C4(u8 *owner, u8 *context) {
     HeightDescriptor desc;
     struct { f32 point[3]; u32 gap; HeightPayload payload; } local;
@@ -118,24 +120,29 @@ s32 func_150C68C4(u8 *owner, u8 *context) {
     } else {
         local.payload.height = *(f32 *)(owner + 0x18) + D_800A0454;
     }
-    desc.zero0 = 0;
-    desc.zero4 = 0;
-    desc.color = owner[0x3B];
-    desc.owner = owner;
-    desc.flag = 0;
-    desc.x = 0.0f;
-    desc.y = 0.0f;
-    desc.z = 0.0f;
-    desc.size = 80.0f;
-    desc.rate = D_800A0458;
-    desc.duration = 300;
-    desc.kind = 10;
-    desc.variant = 5;
-    desc.mode = 2;
-    desc.extra = 3;
-    effect = func_1513418C(&desc, 12, 255, 0);
-    if (effect != 0) memcpy(effect + 0x58, &local.payload, 12);
-    return (s32)effect;
+
+    {
+        enum { EFFECT_KIND = 10 };
+
+        desc.zero0 = 0;
+        desc.zero4 = 0;
+        desc.color = owner[0x3B];
+        desc.owner = owner;
+        desc.flag = 0;
+        desc.x = 0.0f;
+        desc.y = 0.0f;
+        desc.z = 0.0f;
+        desc.size = 80.0f;
+        desc.rate = D_800A0458;
+        desc.duration = 300;
+        desc.kind = EFFECT_KIND;
+        desc.variant = 5;
+        desc.mode = 2;
+        desc.extra = 3;
+        effect = func_1513418C(&desc, 12, 255, 0);
+        if (effect != 0) memcpy(effect + 0x58, &local.payload, 12);
+        return (s32)effect;
+    }
 }
 
 extern f32 D_800A0460, D_800A0464, D_800A0468;

@@ -578,17 +578,20 @@ void func_16001390(s16 x0, s16 y0, register s16 x1, s16 y1) {
     dst += x0 + (y0 * D_160038A8);
     x1 -= x0;
     y1 -= y0;
-    if (y1 > 0) {
-        do {
+    while (y1 > 0) {
+        {
             s32 count = x1;
+
             if (x1 > 0) {
                 do {
                     *dst++ = D_1600388C;
                     count--;
                 } while (count != 0);
             }
-        } while ((y1 -= 1, dst += D_160038A8 - x1, y1) > 0);
         }
+        y1--;
+        dst += D_160038A8 - x1;
+    }
 }
 
 // Matched with guarded scheduling and register-allocation normalization.
