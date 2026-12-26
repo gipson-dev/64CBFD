@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Threshold record callbacks - 2026-12-26
+
+[Note 4240](WORKING_NOTES/4240-threshold-records-20261226.md) removes the 22 guard rows from two Game record callbacks. Game reaches 3,991 direct matches. The total is 4,593 of 5,919 (77.60%), leaving 143 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Threshold effect callbacks - 2026-12-26
 
 [Note 4239](WORKING_NOTES/4239-threshold-effects-20261226.md) removes the 42 guard rows from two Game threshold callbacks. Game reaches 3,989 direct matches. The total is 4,591 of 5,919 (77.56%), leaving 145 to reach 80%. All linked C functions and the full US ROM match retail.

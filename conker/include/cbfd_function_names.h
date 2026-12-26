@@ -386,4 +386,7 @@
 #define func_151A77C0 updateThresholdEffectFlags
 #define func_151A787C updateThresholdEffectIntensity
 
+#define func_151A483C advanceThresholdEffect
+#define func_151A4900 updateThresholdEffectOutputs
+
 #endif

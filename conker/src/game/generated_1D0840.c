@@ -634,6 +634,12 @@ void func_151A4638(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, u8 *owner) {
 }
 
 
+typedef struct {
+    s16 switchLimit, secondScale;
+    s16 firstLimit, firstScale;
+    s16 growthLimit, growthRate;
+} ThresholdParams1D0840;
+
 /* Update lifetime-scaled outputs and switch to the next update callback. */
 typedef struct {
     u8 reserved00[0x18];
@@ -650,61 +656,53 @@ typedef struct {
     u8 secondMode;
     u8 updateSelector;
     u8 reserved73[0x35];
-    s16 parameters[6];
+    ThresholdParams1D0840 parameters;
 } ThresholdEffectRecord1D0840;
 
 s32 func_151A483C(ThresholdEffectRecord1D0840 *record, void *unusedContext) {
-    s16 *parameters = record->parameters;
-    s32 counter = record->counter;
-    f32 increment;
+    ThresholdParams1D0840 *parameters = &record->parameters;
+    s16 counter = record->counter;
 
-    if (counter < parameters[2]) {
-        record->firstOutput = counter * parameters[3];
+    if (counter < parameters->firstLimit) {
+        record->firstOutput = counter * parameters->firstScale;
     }
-    if (counter < parameters[4]) {
-        increment = (s32)((u32)parameters[5] * (u32)D_800BE9E4);
-        record->firstValue += increment;
-        record->secondValue += increment;
+    if (counter < parameters->growthLimit) {
+        /* Wrap the tick product to 32 bits before converting it to float. */
+        {
+            f32 increment = (s32)((u32)parameters->growthRate * (u32)D_800BE9E4);
+            record->firstValue += increment;
+            record->secondValue += increment;
+        }
         counter = record->counter;
     }
-    if (counter < parameters[0]) {
+    if (counter < parameters->switchLimit) {
+        /* Switch to the continuous output callback for subsequent ticks. */
         record->updateSelector = 1;
         record->firstMode = 2;
         record->secondMode = 2;
-        record->secondOutput = counter * parameters[1];
+        record->secondOutput = counter * parameters->secondScale;
         record->state = 0x5203;
     }
     return 1;
 }
 
-typedef struct {
-    u8 pad0[0x1A];
-    s16 counter;
-    u8 pad1[0xF];
-    u8 firstOutput;
-    u8 secondOutput;
-    u8 pad2[0xB];
-    f32 firstValue;
-    f32 secondValue;
-    u8 pad3[0x68];
-    s16 parameters[6];
-} UpdateRecord1D0840;
+s32 func_151A4900(ThresholdEffectRecord1D0840 *record, void *unusedContext) {
+    ThresholdParams1D0840 *parameters = &record->parameters;
+    s16 counter = record->counter;
 
-s32 func_151A4900(UpdateRecord1D0840 *arg0, s32 arg1) {
-    s16 *parameters = arg0->parameters;
-    s32 counter = arg0->counter;
-    f32 increment;
-
-    if (counter < parameters[2]) {
-        arg0->firstOutput = counter * parameters[3];
+    if (counter < parameters->firstLimit) {
+        record->firstOutput = counter * parameters->firstScale;
     }
-    if (counter < parameters[4]) {
-        increment = (s32)((u32)parameters[5] * (u32)D_800BE9E4);
-        arg0->firstValue += increment;
-        arg0->secondValue += increment;
-        counter = arg0->counter;
+    if (counter < parameters->growthLimit) {
+        /* Wrap the tick product to 32 bits before converting it to float. */
+        {
+            f32 increment = (s32)((u32)parameters->growthRate * (u32)D_800BE9E4);
+            record->firstValue += increment;
+            record->secondValue += increment;
+        }
+        counter = record->counter;
     }
-    arg0->secondOutput = counter * parameters[1];
+    record->secondOutput = counter * parameters->secondScale;
     return 1;
 }
 
