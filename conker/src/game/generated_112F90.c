@@ -8,7 +8,7 @@ typedef struct {
 extern View112F90 *D_800DBFF0;
 extern s32 D_80088A04, D_800BE9E4;
 extern s32 D_800D9A04, D_800D9A08, D_800D9A0C, D_800D9A10, D_800D9A14;
-extern const f32 D_800A1170, D_800A1174, D_800A1178, D_800A117C, D_800A1180, D_800A1184;
+extern const f32 D_800A1174, D_800A1178, D_800A117C, D_800A1180, D_800A1184;
 s32 func_151EF610(void);
 void func_150E4514(s32);
 f32 sinf(f32);
@@ -63,7 +63,7 @@ void func_150E5AE0(void) {
                 } else {
                     angleB += 180.0f;
                 }
-                radiansA = angleA * D_800A1170;
+                radiansA = angleA * 0.017453292f;
                 x = sinf(radiansA) * D_800A1174;
                 z = cosf(radiansA) * D_800A1178;
                 radiansB = angleB * D_800A117C;

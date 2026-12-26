@@ -44,6 +44,7 @@ def check_pool(obj, value, entry, size):
     fn = symbols[f"func_{entry:08X}"]
     hi, lo = {
         0x1519EB8C: (12, 32), 0x151A0E40: (4, 8), 0x151A0F28: (4, 8),
+        0x150E5AE0: (844, 848), 0x150EBC80: (300, 304),
         0x1513A48C: (4, 8), 0x151DCDE0: (4, 8), 0x151254F4: (4, 8),
         0x150FB188: (4, 12), 0x151B4EA4: (4, 16),
     }.get(entry, (0, 4))
@@ -60,6 +61,8 @@ def check_bindings(owner, args):
                "generated_18A8F0.c.o.compact": UNITS[2:],
                "generated_1CBE20.c.o.compact": PACKETS[:2],
                "generated_1CC440.c.o.compact": PACKETS[2:],
+               "generated_112F90.c.o.compact": [("primary", "D_800A1170", 0.017453292, 0x150E5AE0, 1252)],
+               "generated_1188E0.c.o.compact": [("resource_effect_pair", "D_800A14FC", 1.640999913, 0x150EBC80, 568)],
                "game_161520.c.o.compact": [("actor_point_burst", "D_800A4950", 0.07, 0x1513A48C, 264)],
                "generated_20A290.c.o.compact": [("primary", "D_800AB558", 0.2, 0x151DCDE0, 264)],
                "game_14FF90.c.o.compact": [("camera_target", "D_800A352C", 0.017453292, 0x151254F4, 160)],

@@ -66,7 +66,7 @@ EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game
                           $(SRC_DIR)/game/motion_sampler.c $(SRC_DIR)/game/ground_emitter.c $(SRC_DIR)/game/child_emission.c \
                           $(SRC_DIR)/game/owner_mode.c $(SRC_DIR)/game/actor_trail_effect.c \
                           $(SRC_DIR)/game/viewport_renderer.c $(SRC_DIR)/game/six_point_trail.c $(SRC_DIR)/game/timed_oscillation.c \
-                          $(SRC_DIR)/game/resource_matrix.c \
+                          $(SRC_DIR)/game/resource_matrix.c $(SRC_DIR)/game/resource_effect_pair.c \
                           $(SRC_DIR)/game/reversed_direction.c \
                           $(SRC_DIR)/game/update_source_actor.c \
                           $(SRC_DIR)/game/fixed_debug_packet.c $(SRC_DIR)/game/alternate_debug_packet.c \
@@ -378,6 +378,14 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_11C2B0.c.o: private RETAIL_LITERAL_ring_m
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_11C2B0.c.o: $(SRC_DIR)/game/ring_motion.c include/structs.h
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_11C2B0.c.o: RETAIL_RODATA_SYMBOL := D_800A1878
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1199D0.c.o: RETAIL_RODATA_SYMBOL := D_800A1578
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_112F90.c.o: private RETAIL_RODATA_SYMBOL := D_800A1170
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_112F90.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_112F90.c.o: ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1188E0.c.o: private RETAIL_LITERAL_UNITS := resource_effect_pair
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1188E0.c.o: private RETAIL_LITERAL_resource_effect_pair := D_800A14FC
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1188E0.c.o: $(SRC_DIR)/game/resource_effect_pair.c include/game/resource_effect_pair.h
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1188E0.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1188E0.c.o: ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1188E0.c.o: RETAIL_RODATA_SYMBOL := D_800A14EC
 # Each moving particle callback binds its 0.2f literal to its own retail word.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_117490.c.o: RETAIL_RODATA_SYMBOL := D_800A143C

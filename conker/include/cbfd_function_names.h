@@ -531,4 +531,7 @@
 #define func_150FB188 initializeScaledResourceMatrix
 #define func_151B4EA4 spawnReversedDirectionEffect
 
+#define func_150E5AE0 updateTimedQuadEmitter
+#define func_150EBC80 emitPairedResourceEffects
+
 #endif
