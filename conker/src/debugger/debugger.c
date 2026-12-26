@@ -332,10 +332,10 @@ s32 func_16000A5C(void) {
 // symbol addresses. Guards still correct instruction order and register choices.
 s32 func_16000B14(struct118 *arg0) {
     s32 state = 0;
-    s32 cur;
-    s32 hasOddPage;
+    s32 address;
+    u16 oddPageBit;
     s32 firstPass = 1;
-    s32 maskedPc;
+    s32 pageBase;
     s32 i;
     void (*drawFunc)(void);
     s32 (*inputFunc)(void);
@@ -356,24 +356,17 @@ s32 func_16000B14(struct118 *arg0) {
     D_160039E8 = D_8003C8E8[2];
     D_16003A68 = D_8003C8E8[3];
 
-    cur = arg0->unk11C;
-    if ((cur & 0xFF000000) != 0x15000000) {
+    address = arg0->unk11C;
+    if ((address & 0xFF000000) != 0x15000000) {
         D_16003AF0 = 1;
     } else {
-        maskedPc = cur & ~0x1FFF;
-        hasOddPage = cur & 0x1000;
+        /* Select the even or odd page, then compare the base of the 8 KiB pair. */
+        pageBase = address & ~0xFFF;
+        oddPageBit = pageBase & 0x1000;
+        address = pageBase ^ oddPageBit;
         D_16003AF0 = 0;
-        for (i = 0; i < 32; i += 4) {
-            if ((maskedPc == D_160039AC[i + 0]) && ((hasOddPage ? D_1600392C[i + 0] : D_160038AC[i + 0]) & 2)) {
-                D_16003AF0 = 1;
-            }
-            if ((maskedPc == D_160039AC[i + 1]) && ((hasOddPage ? D_1600392C[i + 1] : D_160038AC[i + 1]) & 2)) {
-                D_16003AF0 = 1;
-            }
-            if ((maskedPc == D_160039AC[i + 2]) && ((hasOddPage ? D_1600392C[i + 2] : D_160038AC[i + 2]) & 2)) {
-                D_16003AF0 = 1;
-            }
-            if ((maskedPc == D_160039AC[i + 3]) && ((hasOddPage ? D_1600392C[i + 3] : D_160038AC[i + 3]) & 2)) {
+        for (i = 0; i < 32; i++) {
+            if ((address == D_160039AC[i]) && ((oddPageBit ? D_1600392C[i] : D_160038AC[i]) & 2)) {
                 D_16003AF0 = 1;
             }
         }
@@ -382,11 +375,14 @@ s32 func_16000B14(struct118 *arg0) {
     if (((u32)D_8003C8E0 >> 24) == 0xC) {
         arg0 = (struct118 *)&D_80031AE0;
     }
-    if (D_8002BDE0[1] == D_8002AAE8[1]) {
-        D_16003888 = 1;
+    {
+        s32 activeBuffer = D_8002BDE0[1];
+        if (activeBuffer == D_8002AAE8[1]) {
+            D_16003888 = 1;
+        }
     }
     D_1600389C = arg0;
-    D_160038A4 = (arg0->unk120 == 0x20) && (arg0->unk11C == (s32)func_150AD770);
+    D_160038A4 = (arg0->unk120 == 0x20) && ((s32)func_150AD770 == arg0->unk11C);
 
     do {
         if ((firstPass == 0) && (state & 2)) {

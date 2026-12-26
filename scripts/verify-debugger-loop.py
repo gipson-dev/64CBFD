@@ -35,7 +35,7 @@ def images(tmp):
     assert len(code) == len(fitted) == 1144 and len(refs) == 59 and len(linked_refs) == 61
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         offsets = [int(row[2], 0) for row in csv.reader(stream) if row[1] == NAME]
-    assert len(offsets) == 164
+    assert len(offsets) == 44
     assert sorted(offsets) == [i for i in range(0, 1144, 4)
                                if refs.get(i) != linked_refs.get(i) or code[i:i+4] != fitted[i:i+4]]
     elf = (GAME / "build/conker.us.elf").read_bytes()
@@ -58,6 +58,8 @@ def images(tmp):
         assert struct.unpack_from(">H", fitted, offset + 2)[0] == addend
     linked = bound_blob(fitted, linked_refs, symbols)
     assert offsets == [4 * i for i, (x, y) in enumerate(zip(words, linked)) if x != y]
+    # The four-way unroll and the full input loop now come directly from IDO.
+    assert not any(0x128 <= offset < 0x224 or offset >= 0x2B0 for offset in offsets)
     at = elf_slot_offset(elf, ENTRY, 1144)
     assert elf[at:at+1144] == struct.pack(">286I", *linked) == rom[0x256394:0x25680C]
     at = elf_slot_offset(elf, 0x10008070, 4)
@@ -69,7 +71,7 @@ def images(tmp):
     return struct.pack(">286I", *words), struct.pack(">286I", *linked)
 
 
-def simulate(code, gate, pc, cause, valid, stick):
+def simulate(code, gate, pc, cause, valid, stick, same_buffer):
     cpu = Uc(UC_ARCH_MIPS, UC_MODE_BIG_ENDIAN | UC_MODE_MIPS32)
     cpu.mem_map(0, 0x100000)
     cpu.mem_map(0x16000000, 0x6000)
@@ -94,7 +96,7 @@ def simulate(code, gate, pc, cause, valid, stick):
     store(0x2AAE8, 0 if gate == 2 else 0x80350000)
     store(0x2AAEC, 0x80360000)
     store(0x2BDE0, 0x40000)
-    store(0x40004, 0x80360000)
+    store(0x40004, 0x80360000 if same_buffer else 0x80350000)
     store(0x5011C, pc)
     store(0x50120, cause)
     store(0x160039AC, pc & ~0x1FFF)
@@ -111,6 +113,8 @@ def simulate(code, gate, pc, cause, valid, stick):
     retry = pc >> 24 == 0x15 and not valid
     advance = not retry and cause == 32 and pc != 0x150AD770
     assert cpu.reg_read(reg.UC_MIPS_REG_V0) == int(not gate and (retry or advance))
+    if not gate:
+        assert cpu.mem_read(0x16003888, 1)[0] == same_buffer
     assert trace.count(INPUT) == (0 if gate else 3)
     assert trace.count(0x16001678) == (0 if gate else 1)
     return trace, cpu.mem_read(0x160036F0, 0x430), cpu.mem_read(0x50000, 0x124), cpu.mem_read(0x2AAE8, 8)
@@ -118,10 +122,11 @@ def simulate(code, gate, pc, cause, valid, stick):
 
 def guest(tmp):
     raw, retail = images(tmp)
-    for case in itertools.product(range(3), (0x10001000, 0x150AD770, 0x15001000, 0x15002000),
-                                  (0, 32), (0, 1), (-51, -50, 50, 51)):
+    pcs = (0x10001000, 0x150AD770, 0x15001000, 0x15002000, 0x15000FFC, 0x15FFFFFC)
+    for case in itertools.product(range(3), pcs,
+                                  (0, 32), (0, 1), (-51, -50, 50, 51), (0, 1)):
         assert simulate(raw, *case) == simulate(retail, *case)
-    print("192 raw and retail debugger cases passed")
+    print("576 raw and retail debugger cases passed")
 
 
 DRIVER = r"""
@@ -147,11 +152,13 @@ void osWritebackDCacheAll(void) {}
 @body
 static int run(void) {
     struct118 ctx = {0};
-    int slot, odd, valid, cause;
+    int slot, odd, valid, cause, same;
     D_8002AAE8[0] = D_8002AAE8[1] = 1;
     for (slot = 0; slot < 32; slot++) for (odd = 0; odd <= 1; odd++)
-    for (valid = 0; valid <= 1; valid++) for (cause = 0; cause <= 32; cause += 32) {
-        int pc = 0x15000000 + (slot << 13) + (odd << 12);
+    for (valid = 0; valid <= 1; valid++) for (cause = 0; cause <= 32; cause += 32)
+    for (same = 0; same <= 1; same++) {
+        int pc = 0x15000000 + (slot << 13) + (odd << 12) + (same ? 0xFFC : 0);
+        D_8002BDE0[1] = same;
         ctx.unk11C = pc;
         ctx.unk120 = cause;
         ctx.unk10 = ctx.unk12 = 7;
@@ -164,6 +171,7 @@ static int run(void) {
         if (func_16000B14(&ctx) != (!valid || cause == 32)) return 1;
         if (ctx.unk11C != pc + (valid && cause ? 4 : 0)) return 1;
         if (ctx.unk10 != (valid ? 7 : 4) || ctx.unk12 != (valid ? 7 : 0)) return 1;
+        if (D_16003888 != same) return 1;
         if (draws != 2 || polls != 3 || resets != 1) return 1;
     }
     return 0;
@@ -182,14 +190,18 @@ def native(tmp):
         types.append(header[header.rindex("typedef struct {", 0, end):end])
     driver = DRIVER.replace("@types", "\n".join(types))
     path, exe = tmp / "test.c", tmp / "test"
-    for variant in (body, body.replace("cur & 0x1000", "cur & 0x800"),
-                    body.replace("unk11C += 4", "unk11C += 8")):
+    controls = (body.replace("pageBase & 0x1000", "pageBase & 0x800"),
+                body.replace("unk11C += 4", "unk11C += 8"),
+                body.replace("activeBuffer = D_8002BDE0[1]", "activeBuffer = D_8002BDE0[0]"),
+                body.replace("address & ~0xFFF", "address & ~0x7FF"))
+    assert len(set((body, *controls))) == 5
+    for variant in (body, *controls):
         path.write_text(driver.replace("@body", variant) + START)
         for opt in ("-O0", "-O2", "-O3"):
             subprocess.run(native_command(opt) + ["-mstackrealign", str(path), "-o", str(exe)],
                            cwd=GAME.parent, check=True)
             assert subprocess.run([exe], timeout=5).returncode == int(variant != body)
-    print("256 SDK32 cases and two negative controls at O0/O2/O3 passed")
+    print("512 SDK32 cases and four negative controls at O0/O2/O3 passed")
 
 
 if __name__ == "__main__":

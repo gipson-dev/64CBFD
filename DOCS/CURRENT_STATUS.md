@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Debugger page scan - 2026-12-26
+
+[Note 4314](WORKING_NOTES/4314-debugger-loop-page-scan-20261226.md) reduces the Debugger loop from 164 to 44 guards. The compiler now emits the four-way page scan and the input loop directly. Direct C stays at 4,701 of 5,919 (79.42%). All linked functions and the complete US ROM match retail.
+
 ## Debugger loop relocations - 2026-12-26
 
 [Note 4313](WORKING_NOTES/4313-debugger-loop-relocations-20261226.md) removes 30 fixed-address guards from the Debugger loop. All 164 remaining guards cover instruction differences after linking. Direct C stays at 4,701 of 5,919 (79.42%). All linked functions and the complete US ROM match retail.
