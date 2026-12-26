@@ -165,14 +165,12 @@ void func_16000424(struct118 *arg0) {
 }
 
 void func_16000590(void *savedContext) {
-    register u8 *context = savedContext;
+    register s32 *context = savedContext;
     s32 firstRegister = 0;
-    s32 status = *(s32 *)(context + 0x12C);
+    s32 status = context[0x4B]; /* FPCSR at byte offset 0x12C. */
     s32 row;
     s32 i;
     s32 wordOffset;
-    s32 number;
-    u8 *regSlot;
 
     func_160012B0(3, D_160047A4);
     func_16001044(0xA, 0, status);
@@ -197,16 +195,14 @@ void func_16000590(void *savedContext) {
         firstRegister = 0x10;
     }
     /* Each page shows the low words of 16 big-endian register slots. */
-    number = firstRegister;
-    regSlot = context + wordOffset * 4;
-    for (; i != 16; i++) {
+    do {
         func_160012B0(row, D_160047AC);
-        func_16001044(row + 2, 1, number);
-        func_16001044(row + 5, 2, *(s32 *)(regSlot + 4));
-        regSlot += 8;
+        func_16001044(row + 2, 1, i + firstRegister);
+        func_16001044(row + 5, 2, context[wordOffset + 1]);
+        wordOffset += 2;
         row += 0x20;
-        number += 1;
-    }
+        i++;
+    } while (i < 16);
 }
 
 typedef struct {

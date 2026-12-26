@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Debugger floating-point register pages - 2026-12-26
+
+[Note 4295](WORKING_NOTES/4295-debugger-register-pages-direct-20261226.md) removes all 18 guards from `drawFloatingPointRegisters`. Direct matches reach 4,686 of 5,919 (79.17%), including 178 of 181 Debugger functions (98.34%). All linked C functions and the complete US ROM match retail.
+
 ## Game timed quad emitter and paired resource effects - 2026-12-26
 
 [Note 4294](WORKING_NOTES/4294-game-emitter-effects-20261226.md) removes the nine guards from two Game functions. Direct matches reach 4,685 of 5,919 (79.15%), including 4,075 of 5,246 Game functions (77.68%). All linked C functions and the complete US ROM match retail.

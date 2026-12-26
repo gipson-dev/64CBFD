@@ -1,4 +1,4 @@
-"""Check the two floating-point register pages before and after scheduling guards."""
+"""Check the two floating-point register pages directly from IDO through the linked image."""
 
 import csv
 import re
@@ -56,23 +56,8 @@ def images(tmp):
     assert len(refs) == len(bindings) == 14
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
-    assert len(rows) == 18
-    diffs = {
-        i
-        for i in range(0, 316, 4)
-        if code[i : i + 4] != fitted[i : i + 4] or refs.get(i) != bindings.get(i)
-    }
-    assert diffs == {int(row["offset"], 16) for row in rows}
-    for row in rows:
-        i = int(row["offset"], 16)
-        for field, data, rel in [
-            ("expected", code, refs),
-            ("replacement", fitted, bindings),
-        ]:
-            assert int(row[field], 16) == struct.unpack_from(">I", data, i)[0]
-            assert row[field + "_relocations"] == (
-                "|".join(":".join(item) for item in rel.get(i, [])) or "-"
-            )
+    assert not rows
+    assert code == fitted and refs == bindings
     sections, _ = runpy.run_path(
         str(Path(__file__).with_name("verify-assembly-inventory.py"))
     )["read_elf"]((GAME / "build/conker.us.elf").read_bytes())
@@ -199,9 +184,9 @@ def native(tmp):
     path = tmp / "registers.c"
     exe = tmp / "registers"
     for wrong_half in (False, True):
-        variant = body.replace("regSlot + 4", "regSlot") if wrong_half else body
+        variant = body.replace("context[wordOffset + 1]", "context[wordOffset]") if wrong_half else body
         path.write_text(DRIVER.replace("@body", variant) + START)
-        for opt in ("-O0", "-O2"):
+        for opt in ("-O0", "-O2", "-O3"):
             subprocess.run(
                 native_command(opt) + ["-mstackrealign", str(path), "-o", str(exe)],
                 cwd=GAME.parent,
@@ -218,5 +203,4 @@ if __name__ == "__main__":
         tmp = Path(folder)
         image, raw = images(tmp)
         guest(image, raw)
-        guest(image, image[0x590:0x6CC])
         native(tmp)

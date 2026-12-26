@@ -377,24 +377,6 @@ debugger,func_16000F8C,0x40,0x00411824,0x00611024,,,Mask raw float bits from v1 
 debugger,func_16000F8C,0x44,0x0003CDC2,0x0002CDC2,,,Shift exponent mask from v0
 debugger,func_16000F8C,0x54,0x00024040,0x00031040,,,Double raw float bits from v1 into v0
 debugger,func_16000F8C,0x58,0x11000006,0x10400006,,,Test doubled float bits in v0
-debugger,func_16000590,0xC0,0x02809025,0x02349021,-,-,Initialize the displayed index in s2
-debugger,func_16000590,0xC4,0x00025080,0x3C140000,-,R_MIPS_HI16:D_160047AC,Load the row-label high half into s4
-debugger,func_16000590,0xC8,0x01559821,0x00025080,-,-,Use t2 for the context-table offset
-debugger,func_16000590,0xCC,0x3C140000,0x02AA9821,R_MIPS_HI16:D_160047AC,-,Form the context-table pointer from s5 and t2
-debugger,func_16000590,0xD4,0x24150010,0x02002025,-,-,Start the display loop with its row coordinate
-debugger,func_16000590,0xD8,0x02002025,0x0C000000,-,R_MIPS_26:func_160012B0,Schedule the row-label call
-debugger,func_16000590,0xDC,0x0C000000,0x02802825,R_MIPS_26:func_160012B0,-,Fill the row-label call delay slot
-debugger,func_16000590,0xE0,0x02802825,0x26040002,-,-,Prepare the index column
-debugger,func_16000590,0xE4,0x26040002,0x24050001,-,-,Select decimal formatting for the index
-debugger,func_16000590,0xE8,0x24050001,0x0C000000,-,R_MIPS_26:func_16001044,Schedule the index draw call
-debugger,func_16000590,0xEC,0x0C000000,0x02403025,R_MIPS_26:func_16001044,-,Fill the index draw call delay slot
-debugger,func_16000590,0xF0,0x02403025,0x26040005,-,-,Prepare the value column
-debugger,func_16000590,0xF4,0x26040005,0x24050002,-,-,Select hexadecimal formatting for the value
-debugger,func_16000590,0xF8,0x24050002,0x0C000000,-,R_MIPS_26:func_16001044,Schedule the value draw call
-debugger,func_16000590,0xFC,0x0C000000,0x8E660004,R_MIPS_26:func_16001044,-,Fill the value draw call delay slot
-debugger,func_16000590,0x100,0x8E660004,0x26310001,-,-,Advance the display-loop counter
-debugger,func_16000590,0x104,0x26310001,0x2A210010,-,-,Test the display-loop counter
-debugger,func_16000590,0x110,0x1635FFF1,0x1420FFF0,-,-,Branch to the display-loop head
 debugger,func_16001044,0x0,0x27BDFF40,0x27BDFF48,-,-,Match retail formatter allocation and schedule
 debugger,func_16001044,0x4,0xAFB50030,0xAFB30028,-,-,Match retail formatter allocation and schedule
 debugger,func_16001044,0x8,0xAFB30028,0xAFB20024,-,-,Match retail formatter allocation and schedule
