@@ -586,6 +586,7 @@
 #define func_150C308C updatePlanarMotionState
 #define func_150C3D5C emitActorExitEffects
 #define func_150C2C00 emitMotionGatedEffects
+#define func_150C29F0 emitRadialEffectAndResetTimer
 
 #define func_15196438 createActorPresetEffect
 

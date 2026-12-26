@@ -504,16 +504,17 @@ void func_150C2898(f32 x, f32 y, f32 z, f32 dx, f32 dy, f32 dz, u8 *owner) {
 void func_150C29F0(u8 *volatile owner) {
     u8 *position;
     RadialEffectPacket150C29F0 packet;
-    f32 firstScale, secondScale;
+    f32 firstScale;
+    u8 *sender;
     u8 angle;
     f32 directionX, directionZ, radius;
 
-    angle = func_150ADA20();
+    angle = func_150ADA20() & 0xFF;
     directionX = func_151423D8((u8)(angle - 64));
     directionZ = func_151423D8(angle);
     radius = func_150ADA68();
     position = owner;
-    radius = radius * *(f32 *)(position + 0x30);
+    radius *= *(f32 *)(position + 0x30);
     packet.code0 = 0x6231;
     packet.code1 = 0x1A4D;
     packet.firstColor[0] = 0;
@@ -538,15 +539,16 @@ void func_150C29F0(u8 *volatile owner) {
     packet.value3C = D_800A02A8;
     firstScale = func_150ADA68();
     firstScale = firstScale * 0.5f + 1.0f;
-    secondScale = func_150ADA68();
-    secondScale = secondScale * 0.5f + 1.0f;
+    /* The position is complete. Reuse the radius local for the delta scale. */
+    radius = func_150ADA68();
+    radius = radius * 0.5f + 1.0f;
     packet.size0 = D_800A02AC * firstScale;
     packet.size1 = D_800A02B0 * firstScale;
-    packet.delta0 = D_800A02B4 * secondScale;
-    packet.delta1 = D_800A02B8 * secondScale;
-    packet.delta2 = D_800A02BC * secondScale;
-    position = owner;
-    func_15149550(&packet, 10, 1, 0, position[0xC], position[1]);
+    packet.delta0 = D_800A02B4 * radius;
+    packet.delta1 = D_800A02B8 * radius;
+    packet.delta2 = D_800A02BC * radius;
+    sender = owner;
+    func_15149550(&packet, 10, 1, 0, sender[0xC], sender[1]);
     *(s16 *)(owner + 0xE) = (u32)func_150ADA20() % 51U + 25;
 }
 /* Consume motion-gated emission attempts and copy each successful heading. */

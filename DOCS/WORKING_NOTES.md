@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game radial effect - 2026-12-26
+
+[Note 4346](WORKING_NOTES/4346-game-radial-effect-guard-reduction-20261226.md) reduces emitRadialEffectAndResetTimer from 11 guards to four. Direct matches remain at 4,728 of 5,919 (79.88%), including 4,114 of 5,246 Game functions (78.42%). All linked C functions and the complete US ROM match retail.
+
 ## Game motion effect - 2026-12-26
 
 [Note 4345](WORKING_NOTES/4345-game-motion-effect-guard-reduction-20261226.md) reduces emitMotionGatedEffects from 22 guards to nine. Direct matches remain at 4,728 of 5,919 (79.88%), including 4,114 of 5,246 Game functions (78.42%). All linked C functions and the complete US ROM match retail.
