@@ -351,6 +351,7 @@
 
 #define func_1518F89C initializeAttachmentEmitter
 
+#define func_150489B0 lookupQuarterWaveCosine
 #define func_15048A40 lookupSineByByteAngle
 #define func_15086D48 findRouteNodeByKey
 #define func_100043B4 setHeapBlockTag

@@ -3,24 +3,34 @@
 #include "functions.h"
 #include "variables.h"
 
-f32 func_150489B0(u8 arg0) {
-    f32 ret;
+f32 func_150489B0(u8 angle) {
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Retail addresses the same quarter-wave table from four linker anchors.
+     * Scale first, then negate the byte offset on the reflected quadrants. */
+    s32 offset = angle * (s32)sizeof(f32);
+    f32 result;
 
-    if (arg0 >= 65) {
-        if (arg0 >= 129) {
-            if (arg0 >= 193) {
-                ret = D_8009A620[-arg0];
+    if (angle >= 65) {
+        if (angle >= 129) {
+            if (angle >= 193) {
+                result = *(f32 *)((u32)D_8009A620 + (-offset));
             } else {
-                ret = -D_8009A020[arg0];
+                result = -*(f32 *)((u32)D_8009A020 + offset);
             }
         } else {
-            ret = -D_8009A420[-arg0];
+            result = -*(f32 *)((u32)D_8009A420 + (-offset));
         }
     } else {
-        ret = D_8009A220[arg0];
+        result = D_8009A220[angle];
     }
-
-    return ret;
+    return result;
+#else
+    /* Keep native reads within the table and preserve negative zero at 192. */
+    if (angle <= 64) return D_8009A220[angle];
+    if (angle <= 128) return -D_8009A220[128 - angle];
+    if (angle <= 192) return -D_8009A220[angle - 128];
+    return D_8009A220[256 - angle];
+#endif
 }
 
 f32 func_15048A40(u8 angle) {

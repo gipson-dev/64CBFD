@@ -1,4 +1,4 @@
-"""Check the route lookup, byte sine wrapper and heap tag through retail callers."""
+"""Check the route lookup, byte sine and cosine and heap tag through retail callers."""
 import itertools
 from pathlib import Path
 import re
@@ -15,9 +15,9 @@ from tools.tests.test_game_projected_packet_draw import native_command
 from tools.tests.test_game_row_destination_fill import START
 
 BASE, STOP, SP = 0x15000000, 0x15001000, 0x180000
-SINE, LOOKUP, TAG = 0x15048A40, 0x15086D48, 0x100043B4
+COSINE, SINE, LOOKUP, TAG = 0x150489B0, 0x15048A40, 0x15086D48, 0x100043B4
 TARGETS = {
-    "build/src/game_75E60.c.o": [("func_15048A40", 48, 1)],
+    "build/src/game_75E60.c.o": [("func_150489B0", 144, 8), ("func_15048A40", 48, 1)],
     "build/src/game/generated_B3020.c.o": [("func_15086D48", 76, 4)],
     "build/src/init_3C40.c.o": [("func_100043B4", 88, 2)],
 }
@@ -48,14 +48,10 @@ def guest(text, data, init):
         return read(reg.UC_MIPS_REG_V0)
 
     for angle in range(256):
-        run(SINE, 0xA5A50000 | angle)
-        phase = (angle - 64) & 255
-        distance = min(phase, 256 - phase)
-        offset = 0x9A220 - 0x82B20 + 4 * min(distance, 128 - distance)
-        bits, = struct.unpack_from(">I", data, offset)
-        if 65 <= phase <= 192:  # Phase 192 returns negative zero.
-            bits ^= 0x80000000
-        assert read(reg.UC_MIPS_REG_F0) & 0xFFFFFFFF == bits, (angle, hex(bits), hex(read(reg.UC_MIPS_REG_F0)))
+        for target, phase in ((COSINE, angle), (SINE, (angle - 64) & 255)):
+            run(target, 0xA5A50000 | angle)
+            bits = expected_cosine(data, phase)
+            assert read(reg.UC_MIPS_REG_F0) & 0xFFFFFFFF == bits, (target, angle, hex(bits))
 
     table = 0x110000
     keys = bytes((i * 17 + 7) & 255 for i in range(260))
@@ -103,14 +99,31 @@ def guest(text, data, init):
     assert cpu.mem_read(0xCBE00, 4) == bytes(4)
 
 
-def native():
+def expected_cosine(data, phase):
+    distance = min(phase, 256 - phase)
+    offset = 0x9A220 - 0x82B20 + 4 * min(distance, 128 - distance)
+    bits, = struct.unpack_from(">I", data, offset)
+    return bits ^ 0x80000000 if 65 <= phase <= 192 else bits
+
+
+def native(data):
+    samples = [expected_cosine(data, i) for i in range(65)]
+    expected = [expected_cosine(data, i) for i in range(256)]
+    assert samples[0] == 0x3F800000 and samples[64] == 0 and expected[192] == 0x80000000
     source = r"""
 #include <ultra64.h>
 #include "structs.h"
 #include "cbfd_function_names.h"
 static s16 D_80087290;
 static u8 rows[260 * 16], *D_800D2350 = rows;
-static f32 func_150489B0(u8 angle) { return (f32)angle; }
+static f32 D_8009A220[65];
+static const u32 samples[65] = { @samples };
+static const u32 expectedBits[256] = { @expected };
+static u32 asBits(f32 value) {
+    u32 bits;
+    __builtin_memcpy(&bits, &value, sizeof(bits));
+    return bits;
+}
 static struct54 block;
 static int stage, bad;
 static u32 expected;
@@ -121,14 +134,21 @@ OSIntMask osSetIntMask(OSIntMask mask) {
     return 0x4321;
 }
 """
-    for obj, ((name, _, _),) in TARGETS.items():
+    source = source.replace("@samples", ", ".join(map(hex, samples)))
+    source = source.replace("@expected", ", ".join(map(hex, expected)))
+    for obj, targets in TARGETS.items():
         unit = (GAME / obj.removeprefix("build/").removesuffix(".o")).read_text()
-        source += re.search(r"^\w+ " + name + r"\([^;{}]*\) \{.*?^}", unit, re.M | re.S)[0] + "\n"
+        for name, _, _ in targets:
+            source += re.search(r"^\w+ " + name + r"\([^;{}]*\) \{.*?^}", unit, re.M | re.S)[0] + "\n"
     source += r"""
 static int run(void) {
+    __builtin_memcpy(D_8009A220, samples, sizeof(samples));
     for (int i = 0; i < 260; i++) rows[16*i+7] = (u8)(255-i);
     for (int i = 0; i < 256; i++) {
-        if (lookupSineByByteAngle(i) != (f32)((i+192)&255)) return 1;
+        if (asBits(lookupQuarterWaveCosine(i)) != expectedBits[i]) return 4;
+    }
+    for (int i = 0; i < 256; i++) {
+        if (asBits(lookupSineByByteAngle(i)) != expectedBits[(i+192)&255]) return 1;
         D_80087290 = -1;
         if (findRouteNodeByKey(i) != 255) return 2;
         D_80087290 = 260;
@@ -152,7 +172,8 @@ static int run(void) {
 
         for opt in ("-O0", "-O2", "-O3"):
             assert run(opt, source) == 0
-        for old, new, code in [("angle - 0x40", "angle + 0x40", 1),
+        for old, new, code in [("angle <= 192", "angle < 192", 4),
+                               ("angle - 0x40", "angle + 0x40", 1),
                                ("0x10 + 7", "0x10 + 6", 2),
                                ("tag << 24", "tag << 16", 3)]:
             assert old in source and run("-O2", source.replace(old, new)) == code
@@ -170,5 +191,5 @@ if __name__ == "__main__":
     assert linked == retail
     guest(*retail)
     guest(*linked)
-    native()
-    print("256 sine, 3612 route and 1537 heap checks per image, three profiles and controls")
+    native(retail[1])
+    print("256 cosine, 256 sine, 3612 route and 1537 heap checks per image, three profiles and controls")

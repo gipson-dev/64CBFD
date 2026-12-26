@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game byte-angle cosine lookup - 2026-12-26
+
+[Note 4328](WORKING_NOTES/4328-game-quarter-wave-cosine-direct-20261226.md) recovers the byte-angle cosine lookup directly from C and removes five guards. Direct matches reach 4,712 of 5,919 (79.61%), including 4,100 of 5,246 Game functions (78.15%). All linked C functions and the complete US ROM match retail.
+
 ## Game actor spin and resource pair update - 2026-12-26
 
 [Note 4327](WORKING_NOTES/4327-game-actor-spin-direct-20261226.md) recovers the actor spin and resource pair update directly from C and removes seven guards. Direct matches reach 4,711 of 5,919 (79.59%), including 4,099 of 5,246 Game functions (78.14%). All linked C functions and the complete US ROM match retail.
