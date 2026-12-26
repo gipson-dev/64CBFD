@@ -338,6 +338,7 @@ s32 func_15044B78(PositionScaleRecord71820 *record) {
     f32 x;
     f32 y;
     f32 z;
+    f32 verticalDistance;
     f32 rotatedX;
     u8 *dimensions = *(u8 **)(player + 0x31C);
     s32 halfHeight = *(s16 *)(dimensions + 0x114) >> 1;
@@ -352,7 +353,8 @@ s32 func_15044B78(PositionScaleRecord71820 *record) {
     rotatedX = z * second + x * first;
     x = x * second - z * first;
 
-    if (fabsf(y) < (f32)(record->scaleZ + halfHeight) &&
+    verticalDistance = fabsf(y);
+    if (verticalDistance < (f32)(record->scaleZ + halfHeight) &&
         fabsf(x) < (f32)(record->scaleY + extentZ) &&
         fabsf(rotatedX) < (f32)(record->scaleX + extentX)) {
         return 1;

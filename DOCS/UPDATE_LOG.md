@@ -1,5 +1,9 @@
 # Update Log
 
+## Oriented player overlap - 2026-12-26
+
+[Note 4215](WORKING_NOTES/4215-oriented-player-overlap-20261226.md) removes six word guards from `testOrientedPlayerOverlap`. Game reaches 3,963 direct matches. The total is 4,562 of 5,919 (77.07%), leaving 174 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Angular state update - 2026-12-26
 
 [Note 4214](WORKING_NOTES/4214-angular-state-20261226.md) removes three word guards from `updateAngularState`. Game reaches 3,962 direct matches. The total is 4,561 of 5,919 (77.06%), leaving 175 to reach 80%. All linked C functions and the full US ROM match retail.
