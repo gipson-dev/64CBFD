@@ -1,5 +1,9 @@
 # Update Log
 
+## Game effect record constructor - 2026-12-26
+
+[Note 4317](WORKING_NOTES/4317-game-effect-record-direct-20261226.md) recovers the effect record constructor directly from C and removes two scheduling guards. Direct matches reach 4,703 of 5,919 (79.46%), including 4,091 of 5,246 Game functions (77.98%). All linked C functions and the complete US ROM match retail.
+
 ## Game live group actor walk - 2026-12-26
 
 [Note 4316](WORKING_NOTES/4316-game-live-actors-direct-20261226.md) recovers the live group actor walk directly from C and removes four scheduling guards. Direct matches reach 4,702 of 5,919 (79.44%), including 4,090 of 5,246 Game functions (77.96%). All linked C functions and the complete US ROM match retail.

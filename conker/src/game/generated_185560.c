@@ -148,7 +148,12 @@ s32 func_151580B0(data, entryCount, extra, alternate, bytes, mode, parameter) s3
     *(s32 *)(record + 0xD8) = entryCount;
     *(s32 *)(record + 0xF4) = extra;
     record[0xDC] = 0;
-    for (i = 0; i < 4; i++) *(s32 *)(record + 0xE0 + i * 4) = 0;
+    /* Clear the four entry pointers at 0xE0 through 0xEC. */
+    i = 0;
+    do {
+        ++i;
+        *(s32 *)(record + 0xDC + i * 4) = 0;
+    } while (i < 4);
     *(s32 *)(record + 0xF0) = 0;
     if (entryCount != 0) {
         for (i = 0; i <= D_80082FA0; i++) {

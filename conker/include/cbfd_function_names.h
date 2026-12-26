@@ -15,6 +15,7 @@
 
 #define func_1518F058 advancePairedEndpoints
 #define func_151423D8 lookupCosineByByteAngle
+#define func_151580B0 createEffectRecord
 #define func_151581D8 createEffectWithoutExtraEntries
 #define func_151AFC88 submitRadialEffect
 #define func_1509CCF4 activateListedDependencies
