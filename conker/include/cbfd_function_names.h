@@ -642,4 +642,6 @@
 
 #define func_15116D7C updateAngularVelocity
 
+#define func_150229E4 queryActorGroupMembership
+
 #endif

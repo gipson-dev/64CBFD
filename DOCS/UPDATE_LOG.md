@@ -1,5 +1,9 @@
 # Update Log
 
+## Game actor membership query - 2026-12-26
+
+[Note 4368](WORKING_NOTES/4368-game-actor-membership-direct-20261226.md) removes all 55 guards from queryActorGroupMembership. Direct matches reach 4,743 of 5,919 (80.13%), including 4,128 of 5,246 Game functions (78.69%). All linked C functions and the complete US ROM match retail.
+
 ## Game angular velocity update - 2026-12-26
 
 [Note 4367](WORKING_NOTES/4367-game-angular-velocity-direct-20261226.md) removes all fourteen guards from updateAngularVelocity. Direct matches reach 4,742 of 5,919 (80.11%), including 4,127 of 5,246 Game functions (78.67%). All linked C functions and the complete US ROM match retail.

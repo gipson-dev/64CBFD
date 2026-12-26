@@ -2020,31 +2020,26 @@ s32 func_150229E4(struct127 *actor) {
     s32 group = 0;
     s32 index;
     s32 ownerSlot;
+    u16 **enabled;
     u8 identity;
-    u16 *enabled;
-    GroupActorRecord15022528 *record;
 
     if (actor == NULL) return 0;
     if (actor->interaction_state == 0) return 0;
     if (D_800C35C8[0] == NULL) return 0;
     if (actor->unk5 == 4) group = 1;
+    enabled = &D_800C35C8[group];
     ownerSlot = actor->unk65;
     if (ownerSlot != 0) identity = D_800CBFDF[ownerSlot * sizeof(struct127)];
     else identity = actor->unique_id;
-    index = 0;
-    if (D_800C363A[group] > 0) {
-        enabled = D_800C35C8[group];
-        do {
-            if (*enabled != 0) {
-                record = (GroupActorRecord15022528 *)(D_800C35F0[group] + index * 8);
-                if (record->kind == 2 && record->actorId == identity) {
-                    if (ownerSlot == 0) return 1;
-                    return 2;
-                }
+
+    for (index = 0; index < D_800C363A[group]; index++) {
+        if ((*enabled)[index] != 0) {
+            if (((GroupActorRecord15022528 *)D_800C35F0[group])[index].kind == 2 &&
+                ((GroupActorRecord15022528 *)D_800C35F0[group])[index].actorId == identity) {
+                if (ownerSlot == 0) return 1;
+                return 2;
             }
-            index++;
-            enabled++;
-        } while (index < D_800C363A[group]);
+        }
     }
     return 0;
 }
