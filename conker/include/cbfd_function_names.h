@@ -564,4 +564,6 @@
 #define func_150DF4B8 emitRadialPacketCluster
 #define func_1518BA90 findOrCreateOwnerEffect
 
+#define func_15138120 submitActorSoundEffect
+
 #endif

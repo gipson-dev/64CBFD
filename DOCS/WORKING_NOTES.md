@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game actor sound effect - 2026-12-26
+
+[Note 4309](WORKING_NOTES/4309-game-actor-sound-direct-20261226.md) recovers the actor sound effect directly from C and removes two scheduling guards. Direct matches reach 4,697 of 5,919 (79.35%), including 4,085 of 5,246 Game functions (77.87%). All linked C functions and the complete US ROM match retail.
+
 ## Game effect scheduling - 2026-12-26
 
 [Note 4308](WORKING_NOTES/4308-game-effect-pairs-direct-20261226.md) removes four scheduling guards from the radial burst and owner lookup. Direct matches reach 4,696 of 5,919 (79.34%), including 4,084 of 5,246 Game functions (77.85%). All linked C functions and the complete US ROM match retail.

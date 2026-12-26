@@ -40870,8 +40870,6 @@ generated_13D350,func_15113C88,0x138,0x00001025,0x00001025,-,-,Normalize proved 
 generated_13D350,func_15113C88,0x198,0x5420FFB1,0x5420FFB2,-,-,Normalize proved resource-activation branch layout and operand order; omit one unreachable Boolean clear,,,false
 generated_159940,func_1512D070,0x13c,0x46001382,0x46020382,-,-,Normalize finite binary32 matrix-pulse multiply operand order,,,false
 generated_159940,func_1512D070,0x168,0x46001282,0x46020282,-,-,Normalize finite binary32 matrix-pulse multiply operand order,,,false
-game_161520,func_15138120,0xb8,0x24190078,0x240800F0,-,-,Restore independent actor-effect lifetime constant-load schedule,,,false
-game_161520,func_15138120,0xbc,0x240800F0,0x24190078,-,-,Restore independent actor-effect lifetime constant-load schedule,,,false
 generated_13D350,func_15114188,0x2c,0x3C020000,0x3C030000,R_MIPS_HI16:D_800DBEF0,R_MIPS_HI16:D_800DBEF0,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
 generated_13D350,func_15114188,0x30,0x8C420000,0x8C630000,R_MIPS_LO16:D_800DBEF0,R_MIPS_LO16:D_800DBEF0,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
 generated_13D350,func_15114188,0x34,0x0000A825,0x00009825,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false

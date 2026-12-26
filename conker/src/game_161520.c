@@ -1738,11 +1738,7 @@ void func_15138120(struct102 *actor, s32 type, u8 attached) {
     packet.activeFrames = 40;
     packet.restartDelay = 16;
     if (descriptor == D_800A4058 || descriptor == D_800A4068) {
-        if (*(u32 *)((u8 *)actor + 0x94) & 0xE) {
-            packet.lifetime = 120;
-        } else {
-            packet.lifetime = 240;
-        }
+        packet.lifetime = (*(u32 *)((u8 *)actor + 0x94) & 0xE) ? 120 : 240;
     } else {
         packet.lifetime = 600;
     }
