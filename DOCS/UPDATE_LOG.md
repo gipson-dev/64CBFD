@@ -1,5 +1,9 @@
 # Update Log
 
+## Game clip planes - 2026-12-26
+
+[Note 4365](WORKING_NOTES/4365-game-clip-planes-direct-20261226.md) removes all seven guards from applyPendingClipPlanes. Direct matches reach 4,740 of 5,919 (80.08%), including 4,125 of 5,246 Game functions (78.63%). All linked C functions and the complete US ROM match retail.
+
 ## Game pending views - 2026-12-26
 
 [Note 4364](WORKING_NOTES/4364-game-pending-views-direct-20261226.md) removes all three guards from applyPendingViewSettings. Direct matches reach 4,739 of 5,919 (80.06%), including 4,124 of 5,246 Game functions (78.61%). All linked C functions and the complete US ROM match retail.

@@ -12799,13 +12799,6 @@ generated_138520,func_1510B128,0x160,0x46106032,0x460C8032,-,-,Preserve certifie
 generated_138520,func_1510B128,0x168,0x45010003,0x45030004,-,-,Preserve certified sequenced projection load roles and emitted schedule,,,false
 generated_138520,func_1510B128,0x16C,0x00000000,0x46100032,-,-,Preserve certified sequenced projection load roles and emitted schedule,,,false
 generated_138520,func_1510B128,0x1A0,0x46100032,0x46008032,-,-,Preserve certified sequenced projection load roles and emitted schedule,,,false
-generated_138520,func_1510B51C,0x48,0xC6020000,0xC6000000,-,-,Preserve complete clipping-queue float temporary roles,,,false
-generated_138520,func_1510B51C,0x4C,0x4602A032,0x4600A032,-,-,Preserve complete clipping-queue float temporary roles,,,false
-generated_138520,func_1510B51C,0x64,0xC6000004,0xC6040004,-,-,Preserve complete clipping-queue float temporary roles,,,false
-generated_138520,func_1510B51C,0x7C,0xE7A20010,0xE7A00010,-,-,Preserve complete clipping-queue float temporary roles,,,false
-generated_138520,func_1510B51C,0x80,0xE7A00014,0xE7A40014,-,-,Preserve complete clipping-queue float temporary roles,,,false
-generated_138520,func_1510B51C,0x84,0xC4440084,0xC4460084,-,-,Preserve complete clipping-queue float temporary roles,,,false
-generated_138520,func_1510B51C,0x94,0xE7A40018,0xE7A60018,-,-,Preserve complete clipping-queue float temporary roles,,,false
 generated_138520,func_1510B690,0x68,0x8EA80000,0x8EAF0000,-,-,Preserve closed per-view matrix-pass temporary allocation,,,false
 generated_138520,func_1510B690,0x6C,0x928A0000,0x92880000,-,-,Preserve closed per-view matrix-pass temporary allocation,,,false
 generated_138520,func_1510B690,0x70,0x00107880,0x0010C080,-,-,Preserve closed per-view matrix-pass temporary allocation,,,false

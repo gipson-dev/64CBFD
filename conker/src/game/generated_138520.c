@@ -127,17 +127,14 @@ void func_1510B458(s32 index, f32 nearPlane, f32 farPlane) {
 
 /* Consume pending clip planes using each view's current projection. */
 void func_1510B51C(void) {
-    f32 *pending = D_800D9AF8[0];
-    f32 farPlane;
     s32 index;
 
-    for (index = 0; index <= D_80082FA0; index++, pending += 2) {
-        if (pending[0] != -1.0f) {
-            farPlane = pending[1];
+    for (index = 0; index <= D_80082FA0; index++) {
+        if (D_800D9AF8[index][0] != -1.0f) {
             func_1510B5F8(index, (u16 *)(D_800BE628 + index * 0x180 + 0xB8),
                 PROJECTION_VIEWS_138520[index].fovY, PROJECTION_VIEWS_138520[index].fovX,
-                pending[0], farPlane, PROJECTION_VIEWS_138520[index].matrixScale);
-            pending[0] = -1.0f;
+                D_800D9AF8[index][0], D_800D9AF8[index][1], PROJECTION_VIEWS_138520[index].matrixScale);
+            D_800D9AF8[index][0] = -1.0f;
         }
     }
     D_800D9B18 = 0;

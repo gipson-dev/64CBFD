@@ -636,4 +636,6 @@
 
 #define func_1510B3B0 applyPendingViewSettings
 
+#define func_1510B51C applyPendingClipPlanes
+
 #endif
