@@ -370,6 +370,11 @@ void func_1512B1B8(u8 *actor, s32 column, s32 row, s32 reference) {
 
 /* Reset each active slot marker while the actor's refresh counter is nonzero. */
 s32 func_1512B53C(u8 *actor) {
+    typedef struct {
+        u32 reserved;
+        f32 count;
+        u8 tail[0x178];
+    } SlotSetting;
     s32 index;
     u32 offset;
 
@@ -378,7 +383,8 @@ s32 func_1512B53C(u8 *actor) {
         *(s16 *)(actor + 0x5F8) = 1;
         index = 0;
         offset = 0;
-        while ((f32)index < *(f32 *)((u32)D_800BE628 + actor[0x23D] * 0x180 + 4)) {
+        /* Reload the selected count after each marker store. */
+        while ((f32)index < ((SlotSetting *)D_800BE628)[actor[0x23D]].count) {
             *(u16 *)(*(u8 **)(actor + 0x8BC) + offset) = 0xFFFC;
             index = (s32)((u32)index + 1);
             offset += 2;

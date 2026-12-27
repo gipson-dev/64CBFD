@@ -983,4 +983,6 @@
 
 #define func_1512ABF8 initializeCoordinateTable
 
+#define func_1512B53C refillActorSlotMarkers
+
 #endif

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game actor slot refill - 2026-12-27
+
+[Note 4539](WORKING_NOTES/4539-game-actor-slot-refill-20261227.md) records 11 guards removed from refillActorSlotMarkers. Ten remain. Compiler-only matches hold at 4,875 of 5,919 (82.36%). All linked C functions and the complete US ROM match retail.
+
 ## Game coordinate table - 2026-12-27
 
 [Note 4538](WORKING_NOTES/4538-game-coordinate-table-20261227.md) records the direct match for initializeCoordinateTable. Removing six guards brings compiler-only matches to 4,875 of 5,919 (82.36%). All linked C functions and the complete US ROM match retail.
