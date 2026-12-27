@@ -1,5 +1,9 @@
 # Update Log
 
+## Game descriptor subtype appearance - 2026-12-26
+
+[Note 4417](WORKING_NOTES/4417-game-subtype-appearance-guards-20261226.md) records 45 fewer guards. Direct matches remain at 4,782 of 5,919 (80.79%), including 4,167 of 5,246 Game functions (79.43%). All linked C functions and the complete US ROM match retail.
+
 ## Game motion threshold pair - 2026-12-26
 
 [Note 4416](WORKING_NOTES/4416-game-motion-threshold-pair-direct-20261226.md) records two direct matches and 26 fewer guards. Direct matches reach 4,782 of 5,919 (80.79%), including 4,167 of 5,246 Game functions (79.43%). All linked C functions and the complete US ROM match retail.

@@ -740,4 +740,6 @@
 #define func_150CC638 updateMotionAccumulatorsF9430
 #define func_151AFC08 updateMotionAccumulators1DCA70
 
+#define func_1518A214 applyDescriptorSubtypeAppearance
+
 #endif

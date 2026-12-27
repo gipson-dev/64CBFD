@@ -70,11 +70,14 @@ success:
 
 /* Apply the descriptor subtype's scale/color and report its active gate. */
 s32 func_1518A214(u8 *object, u8 *enabled) {
-    switch (*(u8 *)(*(u8 **)(object + 0x188) + 0x68) - 15) {
-    default: {
-        f32 scale = D_800A73C0;
-        f32 *attributes = (f32 *)(object + 0x110);
+    f32 *attributes = (f32 *)object;
+    f32 scale;
+    s32 subtype = *(u8 *)(*(u8 **)(object + 0x188) + 0x68);
 
+    switch (subtype - 15) {
+    default:
+        scale = D_800A73C0;
+        attributes += 0x110 / sizeof(f32);
         attributes[6] = scale;
         attributes[7] = scale;
         object[0x2A] = 0;
@@ -82,35 +85,30 @@ s32 func_1518A214(u8 *object, u8 *enabled) {
         object[0x28] = 255;
         *enabled = 1;
         break;
-    }
     case 0:
         *(u32 *)(object + 0x58) &= ~2;
         *enabled = 0;
         break;
-    case 1: {
-        f32 scale = D_800A73C4;
-        f32 *attributes = (f32 *)(object + 0x110);
-
+    case 1:
+        scale = D_800A73C4;
+        attributes += 0x110 / sizeof(f32);
         attributes[6] = scale;
         attributes[7] = scale;
-        object[0x2A] = 0;
-        object[0x29] = 0;
         object[0x28] = 128;
+        object[0x29] = 0;
+        object[0x2A] = 0;
         *enabled = 1;
         break;
-    }
-    case 2: {
-        f32 scale = D_800A73C8;
-        f32 *attributes = (f32 *)(object + 0x110);
-
+    case 2:
+        scale = D_800A73C8;
+        attributes += 0x110 / sizeof(f32);
         attributes[6] = scale;
         attributes[7] = scale;
-        object[0x2A] = 0;
-        object[0x29] = 0;
         object[0x28] = 255;
+        object[0x29] = 0;
+        object[0x2A] = 0;
         *enabled = 1;
         break;
-    }
     }
     return 1;
 }
