@@ -939,4 +939,6 @@
 
 #define func_151707E0 applyRandomizedRecordDrag
 
+#define func_1516EED4 emitCounterGatedPreset
+
 #endif

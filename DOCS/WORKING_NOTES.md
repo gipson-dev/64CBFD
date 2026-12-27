@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game counter-gated effect preset - 2026-12-27
+
+[Note 4515](WORKING_NOTES/4515-game-counter-preset-20261227.md) records the direct match for emitCounterGatedPreset. Removing 38 guard rows brings compiler-only matches to 4,857 of 5,919 (82.06%). All linked C functions and the complete US ROM match retail.
+
 ## Game randomized record drag - 2026-12-27
 
 [Note 4514](WORKING_NOTES/4514-game-record-random-drag-20261227.md) records the direct match for applyRandomizedRecordDrag. Removing 117 guard rows brings compiler-only matches to 4,856 of 5,919 (82.04%). All linked C functions and the complete US ROM match retail.
