@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game ground splashes update - 2026-12-27
+
+[Note 4457](WORKING_NOTES/4457-game-ground-splashes-20261227.md) records two fewer guards for scatterActorGroundSplashes. Two register edits remain. Direct counts stay at 4,815 of 5,919 (81.35%) overall and 4,200 of 5,246 (80.06%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game directional impact burst update - 2026-12-27
 
 [Note 4456](WORKING_NOTES/4456-game-directional-impact-burst-20261227.md) records a compiler-only match for emitDirectionalImpactBurst and removal of sixteen guards. Direct counts reach 4,815 of 5,919 (81.35%) overall and 4,200 of 5,246 (80.06%) in Game. All linked functions and the complete US ROM match retail.

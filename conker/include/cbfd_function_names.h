@@ -820,4 +820,6 @@
 
 #define func_15136F50 emitDirectionalImpactBurst
 
+#define func_15136404 scatterActorGroundSplashes
+
 #endif
