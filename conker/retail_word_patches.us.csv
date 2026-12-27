@@ -52127,16 +52127,6 @@ generated_124920,func_150F81BC,0x1FC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R
 generated_124920,func_150F81BC,0x230,0xC4380014,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1BF4,Bind verified trail literal,,,false
 generated_124920,func_150F81BC,0x384,0xC7A8014C,0xC7A80094,-,-,Contract trail frame and relocate age step spill,,,false
 generated_124920,func_150F81BC,0x3E0,0x27BD0158,0x27BD0150,-,-,Contract trail frame and relocate age step spill,,,false
-generated_EEE70,func_150C1A40,0x0AC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A0210,Bind verified attachment particle constant,,,false
-generated_EEE70,func_150C1A40,0x0B0,0xC4260000,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A0210,Bind verified attachment particle constant,,,false
-generated_EEE70,func_150C1A40,0x16C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A0214,Bind verified attachment particle constant,,,false
-generated_EEE70,func_150C1A40,0x170,0xC4280004,0xC4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A0214,Bind verified attachment particle constant,,,false
-generated_EEE70,func_150C1A40,0x174,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A0218,Bind verified attachment particle constant,,,false
-generated_EEE70,func_150C1A40,0x17C,0xC4300008,0xC4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A0218,Bind verified attachment particle constant,,,false
-generated_EEE70,func_150C1A40,0x214,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A021C,Bind verified attachment particle constant,,,false
-generated_EEE70,func_150C1A40,0x218,0xC43E000C,0xC43E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A021C,Bind verified attachment particle constant,,,false
-generated_EEE70,func_150C1A40,0x21C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A0220,Bind verified attachment particle constant,,,false
-generated_EEE70,func_150C1A40,0x220,0xC43C0010,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A0220,Bind verified attachment particle constant,,,false
 generated_EEE70,func_150C1A40,0x294,0xC7B00124,0xC7B20124,-,-,Exchange independent position and product registers f16 and f18,,,false
 generated_EEE70,func_150C1A40,0x29C,0x46160482,0x46160402,-,-,Exchange independent position and product registers f16 and f18,,,false
 generated_EEE70,func_150C1A40,0x2B4,0x46180482,0x46180402,-,-,Exchange independent position and product registers f16 and f18,,,false
@@ -52149,30 +52139,12 @@ generated_11C2B0,func_150F03F8,0x218,0xAFA200DC,0x240BFFFF,-,-,Preserve first ef
 generated_11C2B0,func_150F03F8,0x328,0xAFA20094,0xAFA20088,-,-,Restore attachment RNG spill offset,,,false
 generated_11C2B0,func_150F03F8,0x330,0x00000000,0xAFA20094,-,-,Restore discarded intensity draw spill,,,false
 generated_11C2B0,func_150F03F8,0x334,0x8FA80094,0x8FA80088,-,-,Restore attachment RNG spill offset,,,false
-generated_1E6260,func_151B8DB0,0x004,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AA540,Bind verified oscillator constant,,,false
-generated_1E6260,func_151B8DB0,0x00C,0xC4200000,0xC4200000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AA540,Bind verified oscillator constant,,,false
-generated_1E6260,func_151B8DB0,0x038,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AA544,Bind verified oscillator constant,,,false
-generated_1E6260,func_151B8DB0,0x03C,0xC42C0004,0xC42C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AA544,Bind verified oscillator constant,,,false
-generated_1E6260,func_151B8DB0,0x04C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AA548,Bind verified oscillator constant,,,false
-generated_1E6260,func_151B8DB0,0x050,0xC4240008,0xC4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AA548,Bind verified oscillator constant,,,false
 generated_1E6260,func_151B8DB0,0x1F4,0xAFA0010C,0xAFA30108,-,-,Restore independent oscillator descriptor scheduling,,,false
 generated_1E6260,func_151B8DB0,0x1F8,0xAFA30108,0xAFA0010C,-,-,Restore independent oscillator descriptor scheduling,,,false
 generated_1E6260,func_151B8DB0,0x254,0xAFA20104,0xAFA40040,-,-,Save payload address instead of record base for child store,,,false
 generated_1E6260,func_151B8DB0,0x258,0x8FAC0044,0x3C0142C8,-,-,Restore independent oscillator descriptor scheduling,,,false
 generated_1E6260,func_151B8DB0,0x25C,0x3C0142C8,0x44817000,-,-,Restore independent oscillator descriptor scheduling,,,false
 generated_1E6260,func_151B8DB0,0x260,0x44817000,0x8FAC0044,-,-,Restore independent oscillator descriptor scheduling,,,false
-generated_1E6260,func_151B8DB0,0x268,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AA54C,Bind verified oscillator constant,,,false
-generated_1E6260,func_151B8DB0,0x26C,0xC430000C,0xC4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AA54C,Bind verified oscillator constant,,,false
-generated_1E6260,func_151B8DB0,0x270,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AA550,Bind verified oscillator constant,,,false
-generated_1E6260,func_151B8DB0,0x274,0xC4320010,0xC4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AA550,Bind verified oscillator constant,,,false
-generated_1E6260,func_151B8DB0,0x278,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AA554,Bind verified oscillator constant,,,false
-generated_1E6260,func_151B8DB0,0x27C,0xC4240014,0xC4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AA554,Bind verified oscillator constant,,,false
-generated_1E6260,func_151B8DB0,0x28C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AA558,Bind verified oscillator constant,,,false
-generated_1E6260,func_151B8DB0,0x294,0xC4280018,0xC4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AA558,Bind verified oscillator constant,,,false
-generated_1E6260,func_151B8DB0,0x298,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AA55C,Bind verified oscillator constant,,,false
-generated_1E6260,func_151B8DB0,0x29C,0xC42A001C,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AA55C,Bind verified oscillator constant,,,false
-generated_1E6260,func_151B8DB0,0x2A0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AA560,Bind verified oscillator constant,,,false
-generated_1E6260,func_151B8DB0,0x2A4,0xC4300020,0xC4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AA560,Bind verified oscillator constant,,,false
 generated_1E6260,func_151B8DB0,0x36C,0x27A90168,0xE7AE0060,-,-,Restore independent oscillator descriptor scheduling,,,false
 generated_1E6260,func_151B8DB0,0x370,0xE7AE0060,0xE7AE0064,-,-,Restore independent oscillator descriptor scheduling,,,false
 generated_1E6260,func_151B8DB0,0x374,0xE7AE0064,0x27A90168,-,-,Restore independent oscillator descriptor scheduling,,,false
@@ -85577,8 +85549,6 @@ generated_113D60,func_150E8470,0x1B4,0xC43C0004,0xC43C0000,R_MIPS_LO16:.rodata,R
 generated_113D60,func_150E8470,0x1CC,0x4481A000,0x4481A000,-,-,Group the first velocity clear with the other five clears,0xE7A000D8,-,false
 game_2062D0,func_151DA368,0xCC,0x0C000000,0xE6260030,R_MIPS_26:func_150ADA68,-,Store height before the random draw and restore its empty delay slot,,,false
 game_2062D0,func_151DA368,0xD0,0xE6260030,0x0C000000,-,R_MIPS_26:func_150ADA68,Store height before the random draw and restore its empty delay slot,0x00000000,-,false
-game_2062D0,func_151DA368,0x144,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB488,Bind surface animation literal to its verified retail slot,,,false
-game_2062D0,func_151DA368,0x148,0xC4320000,0xC4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB488,Bind surface animation literal to its verified retail slot,,,false
 game_2062D0,func_151DA368,0x1B4,0x46140182,0x46140202,-,-,Exchange the two single-use operands of the horizontal position sum,,,false
 game_2062D0,func_151DA368,0x1B8,0xC6280034,0xC6260034,-,-,Exchange the two single-use operands of the horizontal position sum,,,false
 game_2062D0,func_151DA368,0x1D8,0xE7B800B8,0x46065200,-,-,Schedule the last coordinate before clearing the velocity vector,,,false
@@ -85586,12 +85556,6 @@ game_2062D0,func_151DA368,0x1DC,0xE7B800BC,0xE7A800CC,-,-,Schedule the last coor
 game_2062D0,func_151DA368,0x1E0,0x46065200,0xE7B800B8,-,-,Schedule the last coordinate before clearing the velocity vector,,,false
 game_2062D0,func_151DA368,0x1E4,0xE7B800C0,0xE7B800BC,-,-,Schedule the last coordinate before clearing the velocity vector,,,false
 game_2062D0,func_151DA368,0x1EC,0xE7A800CC,0xE7B800C0,-,-,Schedule the last coordinate before clearing the velocity vector,,,false
-game_2062D0,func_151DA368,0x228,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB48C,Bind surface animation literal to its verified retail slot,,,false
-game_2062D0,func_151DA368,0x22C,0xC4320004,0xC4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB48C,Bind surface animation literal to its verified retail slot,,,false
-game_2062D0,func_151DA368,0x230,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB490,Bind surface animation literal to its verified retail slot,,,false
-game_2062D0,func_151DA368,0x234,0xC42A0008,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB490,Bind surface animation literal to its verified retail slot,,,false
-game_2062D0,func_151DA368,0x24C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB494,Bind surface animation literal to its verified retail slot,,,false
-game_2062D0,func_151DA368,0x254,0xC42A000C,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB494,Bind surface animation literal to its verified retail slot,,,false
 game_2062D0,func_151DB5D0,0x174,0x87A400DE,0x87A300DE,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
 game_2062D0,func_151DB5D0,0x1A0,0x14820004,0x14620004,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
 game_2062D0,func_151DB5D0,0x1B4,0xA7A4005A,0xA7A3005A,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false

@@ -200,6 +200,13 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_E4070.c.o: OPT_FLAGS := -O2 -g3 -Wo,-loop
 $(BUILD_DIR)/$(SRC_DIR)/game_36680.c.o: RETAIL_RODATA_SYMBOL := jtbl_80095B78_game
 $(BUILD_DIR)/$(SRC_DIR)/game_3BA70.c.o: RETAIL_RODATA_SYMBOL := jtbl_800961D0_game
 $(BUILD_DIR)/$(SRC_DIR)/game_DBA60.c.o: RETAIL_RODATA_SYMBOL := D_8009F774
+EFFECT_POOL_OBJECTS := $(addprefix $(BUILD_DIR)/$(SRC_DIR)/,game/generated_EEE70.c.o game/generated_1E6260.c.o game_2062D0.c.o)
+$(EFFECT_POOL_OBJECTS): ../scripts/verify-game-effect-pools.py
+$(EFFECT_POOL_OBJECTS): private RETAIL_EFFECT_POOL := 1
+# Keep compiler float offsets relative to each retail constant pool.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_EEE70.c.o: RETAIL_RODATA_SYMBOL := D_800A0210
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E6260.c.o: RETAIL_RODATA_SYMBOL := D_800AA540
+$(BUILD_DIR)/$(SRC_DIR)/game_2062D0.c.o: RETAIL_RODATA_SYMBOL := D_800AB488
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_157840.c.o: RETAIL_RODATA_SYMBOL := D_800A3678
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1A6360.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A71F0_game
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1B81D0.c.o: RETAIL_RODATA_SYMBOL := D_800A73E0
@@ -926,6 +933,7 @@ $(STANDARD_GENERATED_SLICE_O_FILES): $(BUILD_DIR)/$(SRC_DIR)/game/generated_%.c.
 	$(if $(RETAIL_UNROLLED_FUNCTIONS),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.unrolled.compact $<)
 	$(if $(RETAIL_PAIRED_FUNCTION),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(RETAIL_PAIR_FLAGS) $(MIPSBIT) -o $@.paired.compact $<)
 	$(if $(RETAIL_LITERAL_UNITS),$(foreach unit,$(RETAIL_LITERAL_UNITS),$(CC) -c -32 $(CFLAGS) $(RETAIL_PRIMARY_FLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.$(unit).compact $(SRC_DIR)/game/$(unit).c &&) :)
+	$(if $(RETAIL_EFFECT_POOL),$(PYTHON) ../scripts/verify-game-effect-pools.py $(RETAIL_RODATA_SYMBOL) $@.compact)
 	$(if $(RETAIL_POOL_CHECK),$(PYTHON) ../tools/$(RETAIL_POOL_CHECK) $@.compact $(literal_objects))
 	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,$*) $@.padded.s --word-patches retail_word_patches.us.csv --filename $(basename $(notdir $<)) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL)) $(foreach fn,$(RETAIL_UNROLLED_FUNCTIONS),--function-object $(fn)=$@.unrolled.compact) $(if $(RETAIL_PAIRED_FUNCTION),--function-object $(RETAIL_PAIRED_FUNCTION)=$@.paired.compact) $(foreach fn,$(RETAIL_ORDERED_FUNCTIONS),--preserve-relocation-order $(fn)) $(literal_objects)
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
@@ -1073,6 +1081,7 @@ $(RETAIL_PAD_PLAIN_O_FILES): $(BUILD_DIR)/%.c.o: %.c $(RETAIL_LAYOUT) ../tools/p
 	$(if $(QUAD_BASIS),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(QUAD_BASIS) $(MIPSBIT) -o $@.basis.compact $<)
 	$(if $(RETAIL_LITERAL_UNITS),$(foreach unit,$(RETAIL_LITERAL_UNITS),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.$(unit).compact $(RETAIL_LITERAL_DIR)/$(unit).c &&) :)
 	$(if $(HUD_UPDATE),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(HUD_UPDATE) $(MIPSBIT) -o $@.hud.compact $<)
+	$(if $(RETAIL_EFFECT_POOL),$(PYTHON) ../scripts/verify-game-effect-pools.py $(RETAIL_RODATA_SYMBOL) $@.compact)
 	$(if $(RETAIL_POOL_CHECK),$(PYTHON) ../tools/$(RETAIL_POOL_CHECK) $@.compact $(literal_objects))
 	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) $(basename $(notdir $<)) $@.padded.s --word-patches retail_word_patches.us.csv $(if $(QUAD_BASIS),--function-object func_1513D6FC=$@.basis.compact) $(if $(HUD_UPDATE),--function-object func_1508F9F4=$@.hud.compact) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL)) $(foreach fn,$(RETAIL_ORDERED_FUNCTION) $(RETAIL_ORDERED_FUNCTIONS),--preserve-relocation-order $(fn)) $(foreach pair,$(RETAIL_SLOT_TAILS),--slot-tail $(pair)) $(if $(RETAIL_FINAL_ALIGNMENT),--retain-final-alignment) $(literal_objects)
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
