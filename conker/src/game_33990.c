@@ -17,7 +17,7 @@ s32 func_151DCEF0(OSMesgQueue *, u8, void *, s32);
 s32 func_151DD3A0(OSMesgQueue *, u8, u8 *, s32);
 s32 func_151DD4E0(OSMesgQueue *, u8, u8 *);
 extern u8 D_8008FE30;
-s32 func_151DD9E4();
+void func_151DD9E4(void);
 void func_151E7EF8(void);
 
 /* Save page operations. */

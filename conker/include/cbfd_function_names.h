@@ -664,6 +664,7 @@
 #define func_1518BBF4 releaseRecordsForOwner
 
 #define func_151DD9E4 validateMenuSettings
+#define func_151E22BC loadSelectedChapterSettings
 
 #define func_15084558 releaseUnsharedActorResources
 

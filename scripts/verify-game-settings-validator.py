@@ -31,10 +31,8 @@ def verify(tmp):
     fitted, bindings = payload(GAME / OBJ, NAME)
     assert list(refs.items()) == list(bindings.items()) and len(refs) == 38
     with (GAME / 'retail_word_patches.us.csv').open() as f:
-        guard, = [r for r in csv.DictReader(f) if r['function'] == NAME]
-    assert guard['omit'] == 'true' and int(guard['offset'], 0) == 424
-    assert len(code) == 436 and code[424:428] == bytes.fromhex('24020017')
-    assert code[:424] + code[428:] == fitted
+        assert not any(r['function'] == NAME for r in csv.DictReader(f))
+    assert len(code) == 432 and code == fitted
     elf = (game / 'build/conker.us.elf').read_bytes()
     pos = elf_slot_offset(elf, 0x151DD9E4, 432)
     assert elf[pos:pos+432] == (game / 'conker.us.bin').read_bytes()[0x20AE94:0x20B044]

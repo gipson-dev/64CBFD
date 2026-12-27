@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game menu settings validator - 2026-12-27
+
+[Note 4446](WORKING_NOTES/4446-game-menu-settings-validator-20261227.md) records a compiler-only match for validateMenuSettings and removal of its last guard. Direct counts reach 4,806 of 5,919 (81.20%) overall and 4,191 of 5,246 (79.89%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game actor distance scale - 2026-12-27
 
 [Note 4445](WORKING_NOTES/4445-game-actor-distance-scale-20261227.md) records a compiler-only match for updateActorDistanceScale and eleven fewer guard rows. Direct counts reach 4,805 of 5,919 (81.18%) overall and 4,190 of 5,246 (79.87%) in Game. All linked functions and the complete US ROM match retail.

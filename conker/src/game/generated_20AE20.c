@@ -143,7 +143,8 @@ void func_151DD970(void) {
 /* Signed per-setting bounds and reset defaults occupy separate retail tables. */
 extern s8 D_8008FE6C[23];
 extern s8 D_8008FE84[23];
-s32 func_151DD9E4(void) {
+/* Both callers use the corrected bytes. The final loop index in v0 is incidental. */
+void func_151DD9E4(void) {
     s32 i;
 
     for (i = 0; i < 23; i++) {
@@ -151,7 +152,6 @@ s32 func_151DD9E4(void) {
             D_800E0BE0[i] = D_8008FE54[i];
         }
     }
-    return 23; /* Retail leaves the completed loop index in the return register. */
 }
 
 s32 func_151DDB94(s32 arg0) {
@@ -975,7 +975,7 @@ extern s8 D_800AB68C[];
 extern s32 D_800AB844, D_800AB848;
 extern char D_800AB84C[];
 extern f32 D_8008FDE8, D_800AB990;
-s32 func_151E22BC(void);
+void func_151E22BC(void);
 
 void func_15042D94(s32, s32, u8, u8 *, ...);
 
@@ -1640,7 +1640,7 @@ void func_151E2284(void) {
 
 
 /* Load the selected menu record, then validate the active settings. */
-s32 func_151E22BC(void) {
+void func_151E22BC(void) {
     s32 index;
     s8 *record;
     s8 value;
@@ -1667,7 +1667,7 @@ s32 func_151E22BC(void) {
     }
     D_800E0BE0[0x16]=record[8];
     D_800E0BE0[6]=record[9];
-    return func_151DD9E4();
+    func_151DD9E4();
 }
 
 
