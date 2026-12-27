@@ -48,7 +48,12 @@ void func_150C4D20(AnglePhaseRecord *state) {
     }
     state->phase = phase;
     oscillation = func_15048A40((u8)phase);
+    /* IDO loads the shared oscillation and flag increment from its pool. */
+#ifdef __sgi
+    scale = 0.1f;
+#else
     scale = D_800A03F4;
+#endif
     velocity += oscillation * scale;
     if ((state->flags & 4) == 4) {
         velocity += scale;

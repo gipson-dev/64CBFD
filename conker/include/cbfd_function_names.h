@@ -703,4 +703,7 @@
 
 #define func_1501B0A0 transferViewportFov
 
+#define func_150C4D20 updateAngularSpring
+#define func_1501D044 resetSequenceState
+
 #endif

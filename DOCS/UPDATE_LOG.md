@@ -1,5 +1,9 @@
 # Update Log
 
+## Game angular spring and sequence reset - 2026-12-26
+
+[Note 4399](WORKING_NOTES/4399-game-spring-and-reset-direct-20261226.md) records direct matches for updateAngularSpring and resetSequenceState, removing 19 guards. Direct matches reach 4,760 of 5,919 (80.42%), including 4,145 of 5,246 Game functions (79.01%). All linked C functions and the complete US ROM match retail.
+
 ## Game viewport FOV transfer - 2026-12-26
 
 [Note 4398](WORKING_NOTES/4398-game-viewport-fov-direct-20261226.md) records a direct match for transferViewportFov and removes all 13 guards. Direct matches reach 4,758 of 5,919 (80.39%), including 4,143 of 5,246 Game functions (78.97%). All linked C functions and the complete US ROM match retail.

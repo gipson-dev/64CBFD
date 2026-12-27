@@ -343,6 +343,9 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1B8F40.c.o: private RETAIL_ORDERED_FUNCTI
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1104D0.c.o: private RETAIL_ORDERED_FUNCTIONS := func_150E35DC
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1B8F40.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A7410
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_B21B0.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009D970
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_F21D0.c.o: private RETAIL_RODATA_SYMBOL := D_800A03F4
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_F21D0.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_F21D0.c.o: ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_49D30.c.o: OPT_FLAGS := -O2 -g3 -Wo,-loopunroll,0
 # Keep the record table and its one-past address paired across the HI16 carry.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_C9EC0.c.o: private RETAIL_ORDERED_FUNCTIONS := func_1509CB68
@@ -1361,12 +1364,14 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_EEE70.c.o: include/effect_descriptor_1518
 ifeq ($(VERSION),us)
 # Preserve this owner's established no-unroll neighbors. The coordinate-key
 # window uses the retail four-record unrolled loop in its own selected object.
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_49D30.c.o: $(SRC_DIR)/game/generated_49D30.c $$(call generated_slice_asm,49D30) ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_49D30.c.o: $(SRC_DIR)/game/generated_49D30.c include/game/sequence_reset.h $(SRC_DIR)/game/translation_units/sequence_reset.c ../scripts/verify-game-math-pools.py $$(call generated_slice_asm,49D30) ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<
 	$(CC) -c -32 $(CFLAGS) -O2 -g3 $(MIPSBIT) -o $@.unrolled.compact $<
-	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,49D30) $@.padded.s --function-object func_1501FFE8=$@.unrolled.compact --function-object func_15020878=$@.unrolled.compact --word-patches retail_word_patches.us.csv --filename generated_49D30 $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL))
+	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.sequence_reset.compact $(SRC_DIR)/game/translation_units/sequence_reset.c
+	$(PYTHON) ../scripts/verify-game-math-pools.py $@.compact --literal-object D_800969C0=$@.sequence_reset.compact
+	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,49D30) $@.padded.s --function-object func_1501FFE8=$@.unrolled.compact --function-object func_15020878=$@.unrolled.compact --literal-object D_800969C0=$@.sequence_reset.compact --word-patches retail_word_patches.us.csv --filename generated_49D30 $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL))
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
-	rm -f $@.compact $@.unrolled.compact $@.padded.s
+	rm -f $@.sequence_reset.compact $@.compact $@.unrolled.compact $@.padded.s
 endif
 
 ifeq ($(VERSION),us)

@@ -46,6 +46,7 @@ def check_pool(obj, value, entry, size):
         0x1519EB8C: (12, 32), 0x151A0E40: (4, 8), 0x151A0F28: (4, 8),
         0x150E5AE0: (844, 848), 0x150EBC80: (300, 304),
         0x1513A48C: (4, 8), 0x151DCDE0: (4, 8), 0x151254F4: (4, 8),
+        0x150C4D20: (224, 228), 0x1501D044: (4, 12),
         0x1501B0A0: (4, 8), 0x15076D3C: (8, 12), 0x150FB188: (4, 12), 0x151B4EA4: (4, 16),
     }.get(entry, (0, 4))
     expected = {hi: [("R_MIPS_HI16", ".rodata")], lo: [("R_MIPS_LO16", ".rodata")]}
@@ -63,6 +64,8 @@ def check_bindings(owner, args):
                "generated_1CC440.c.o.compact": PACKETS[2:],
                "generated_112F90.c.o.compact": [("primary", "D_800A1170", 0.017453292, 0x150E5AE0, 1252)],
                "generated_1188E0.c.o.compact": [("resource_effect_pair", "D_800A14FC", 1.640999913, 0x150EBC80, 568)],
+               "generated_F21D0.c.o.compact": [("primary", "D_800A03F4", 0.1, 0x150C4D20, 380)],
+               "generated_49D30.c.o.compact": [("sequence_reset", "D_800969C0", 999., 0x1501D044, 400)],
                "game_476D0.c.o.compact": [("primary", "D_800968F4", 0.008726646, 0x1501B0A0, 396)],
                "game_A28B0.c.o.compact": [("packed_scale", "D_8009A144", 0.01, 0x15076D3C, 184)],
                "game_161520.c.o.compact": [("actor_point_burst", "D_800A4950", 0.07, 0x1513A48C, 264)],

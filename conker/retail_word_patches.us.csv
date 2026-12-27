@@ -14194,19 +14194,6 @@ generated_49D30,func_1501CE54,0x178,0x8727FFFE,0x85A7FFFE,-,-,Normalize record m
 generated_49D30,func_1501CE54,0x190,0x0105782A,0x0105082A,-,-,Normalize record maximum temporary register allocation,,,false
 generated_49D30,func_1501CE54,0x194,0x15E0FFE5,0x1420FFE5,-,-,Normalize record maximum temporary register allocation,,,false
 generated_49D30,func_1501CE54,0x198,0x254A0002,0x25290002,-,-,Normalize record maximum temporary register allocation,,,false
-generated_49D30,func_1501D044,0x4,0x44801000,0x3C010000,-,R_MIPS_HI16:D_800969C0,Normalize sequence reset opening independent schedule and F0/F2 roles,,,false
-generated_49D30,func_1501D044,0x8,0xAFBF0014,0x44800000,-,-,Normalize sequence reset opening independent schedule and F0/F2 roles,,,false
-generated_49D30,func_1501D044,0xC,0x2403FFFF,0xC4220000,-,R_MIPS_LO16:D_800969C0,Normalize sequence reset opening independent schedule and F0/F2 roles,,,false
-generated_49D30,func_1501D044,0x10,0x3C010000,0xAFBF0014,R_MIPS_HI16:D_800969C0,-,Normalize sequence reset opening independent schedule and F0/F2 roles,,,false
-generated_49D30,func_1501D044,0x14,0xC4200000,0x2403FFFF,R_MIPS_LO16:D_800969C0,-,Normalize sequence reset opening independent schedule and F0/F2 roles,,,false
-generated_49D30,func_1501D044,0x18,0x3C010000,0x00041080,R_MIPS_HI16:D_800C35B8,-,Normalize sequence reset opening independent schedule and F0/F2 roles,,,false
-generated_49D30,func_1501D044,0x1C,0x00041080,0x3C010000,-,R_MIPS_HI16:D_800C35B8,Normalize sequence reset opening independent schedule and F0/F2 roles,,,false
-generated_49D30,func_1501D044,0x7C,0xE4220000,0xE4200000,R_MIPS_LO16:D_800C3648,R_MIPS_LO16:D_800C3648,Normalize sequence reset closed F0/F2 allocation,,,false
-generated_49D30,func_1501D044,0x84,0xE4220000,0xE4200000,R_MIPS_LO16:D_800C364C,R_MIPS_LO16:D_800C364C,Normalize sequence reset closed F0/F2 allocation,,,false
-generated_49D30,func_1501D044,0x8C,0xE4220000,0xE4200000,R_MIPS_LO16:D_800C3650,R_MIPS_LO16:D_800C3650,Normalize sequence reset closed F0/F2 allocation,,,false
-generated_49D30,func_1501D044,0x11C,0xE4220000,0xE4200000,R_MIPS_LO16:D_800C35A4,R_MIPS_LO16:D_800C35A4,Normalize sequence reset closed F0/F2 allocation,,,false
-generated_49D30,func_1501D044,0x134,0xE4200000,0xE4220000,R_MIPS_LO16:D_800C3674,R_MIPS_LO16:D_800C3674,Normalize sequence reset closed F0/F2 allocation,,,false
-generated_49D30,func_1501D044,0x13C,0xE4200000,0xE4220000,R_MIPS_LO16:D_800C3678,R_MIPS_LO16:D_800C3678,Normalize sequence reset closed F0/F2 allocation,,,false
 generated_49D30,func_1501D348,0x4C,0x104101BD,0x104101BC,-,-,Normalize certified setup cursor-one induction and closed scratch roles,,,false
 generated_49D30,func_1501D348,0x60,0x172001B8,0x172001B7,-,-,Normalize certified setup cursor-one induction and closed scratch roles,,,false
 generated_49D30,func_1501D348,0xA4,0x240E0001,0x24020001,-,-,Normalize certified setup cursor-one induction and closed scratch roles,,,false
@@ -24477,12 +24464,6 @@ game_A28B0,func_150768DC,0x23C,0xA0430232,0xA0440232,-,-,Normalize proximity-con
 game_A28B0,func_150768DC,0x240,0xA0550222,0xA05E0222,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
 game_83300,func_1505A3A8,0x020,0x46007382,0x4600A502,-,-,Normalize two independent motion-rate multiplies,,,false
 game_83300,func_1505A3A8,0x028,0x4600A502,0x46007382,-,-,Normalize two independent motion-rate multiplies,,,false
-generated_F21D0,func_150C4D20,0xE0,0x3C0143B4,0x3C010000,-,R_MIPS_HI16:D_800A03F4,Preserve independent post-helper constant scheduling and unchanged memory access order,,,false
-generated_F21D0,func_150C4D20,0xE4,0x44817000,0xC42C0000,-,R_MIPS_LO16:D_800A03F4,Preserve independent post-helper constant scheduling and unchanged memory access order,,,false
-generated_F21D0,func_150C4D20,0xE8,0x3C010000,0x920B004F,R_MIPS_HI16:D_800A03F4,-,Preserve independent post-helper constant scheduling and unchanged memory access order,,,false
-generated_F21D0,func_150C4D20,0xEC,0xC42C0000,0x3C0143B4,R_MIPS_LO16:D_800A03F4,-,Preserve independent post-helper constant scheduling and unchanged memory access order,,,false
-generated_F21D0,func_150C4D20,0xF0,0x920B004F,0x460C0182,-,-,Preserve independent post-helper constant scheduling and unchanged memory access order,,,false
-generated_F21D0,func_150C4D20,0xF8,0x460C0182,0x44817000,-,-,Preserve independent post-helper constant scheduling and unchanged memory access order,,,false
 game_2DDF0,func_15000940,0x30,0x3C190000,0x3C180000,R_MIPS_HI16:D_800A2CD0,R_MIPS_HI16:D_800A2CD0,"Normalize closed palette cursor register roles, invariant end addresses and equivalent pointer-update schedule",,,false
 game_2DDF0,func_15000940,0x34,0x27390000,0x27180000,R_MIPS_LO16:D_800A2CD0,R_MIPS_LO16:D_800A2CD0,"Normalize closed palette cursor register roles, invariant end addresses and equivalent pointer-update schedule",,,false
 game_2DDF0,func_15000940,0x38,0x91CF0029,0x91CA0029,-,-,"Normalize closed palette cursor register roles, invariant end addresses and equivalent pointer-update schedule",,,false
