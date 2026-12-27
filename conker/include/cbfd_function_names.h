@@ -1047,4 +1047,6 @@
 
 #define func_1516A3F4 updateGroundContactEffect
 
+#define func_15104C44 emitTimedMapTrails
+
 #endif

@@ -138,10 +138,10 @@ void func_15104C44(struct260 *record) {
         packet.points[0].x = emitter->position.x;
         packet.points[0].y = emitter->position.y + emitter->height;
         packet.points[0].z = emitter->position.z;
+        packet.points[1].y = emitter->position.y + emitter->height - 180.0f;
         packet.red = 0x61;
         packet.green = 0xF2;
         packet.blue = 0xFF;
-        packet.points[1].y = emitter->position.y + emitter->height - 180.0f;
         do {
             angle = func_150ADA20();
             randomValue = func_150ADA68();
@@ -162,8 +162,8 @@ void func_15104C44(struct260 *record) {
                 packet.points[3].y = emitter->surface.height;
                 packet.points[3].z = sample.z;
                 packet.points[2].x = packet.points[3].x + endOffset.x;
-                packet.points[2].z = packet.points[3].z + endOffset.z;
                 packet.points[2].y = packet.points[3].y + 180.0f;
+                packet.points[2].z = packet.points[3].z + endOffset.z;
                 packet.duration = (u32)func_150ADA20() % 13 + 8;
                 packet.alpha = (u32)func_150ADA20() % 156 + 100;
                 packet.pieces = (u32)func_150ADA20() % 3 + 5;

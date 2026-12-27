@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game timed map trails - 2026-12-27
+
+[Note 4568](WORKING_NOTES/4568-game-map-trail-schedule-20261227.md) records the reduction from 52 guards to eight in emitTimedMapTrails. Compiler-only matches remain at 4,911 of 5,919 (82.97%). All linked C functions and the complete US ROM match retail.
+
 ## Game ground contact effect - 2026-12-27
 
 [Note 4567](WORKING_NOTES/4567-game-ground-contact-20261227.md) records the direct compiler match for updateGroundContactEffect and removal of all 17 guards. Game reached 4,295 of 5,246 compiler-only matches (81.87%). The total reached 4,911 of 5,919 (82.97%). All linked C functions and the complete US ROM match retail.
