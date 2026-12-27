@@ -687,4 +687,6 @@
 
 #define func_1505DADC selectVisibleActorTarget
 
+#define func_15060BE0 updateActorAnchor
+
 #endif

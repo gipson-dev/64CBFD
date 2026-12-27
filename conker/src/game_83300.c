@@ -3935,7 +3935,8 @@ void func_15060BE0(struct127 *actor) {
             y = direction_y * length;
             z = direction_z * length;
         } else {
-            z = y = x = 0.0f;
+            /* Share one positive zero across all three offsets. */
+            x = y = z = 0;
         }
         /* Reserved actor bytes 0x1BC..0x1C1 contain three signed coordinates. */
         ((s16 *)&actor->pad1BC)[0] = (s16)(s32)(transform[12] + x);

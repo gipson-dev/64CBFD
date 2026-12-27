@@ -1,5 +1,9 @@
 # Update Log
 
+## Game actor anchor - 2026-12-26
+
+[Note 4391](WORKING_NOTES/4391-game-actor-anchor-direct-20261226.md) records the compiler-only match for updateActorAnchor. All 27 guards were removed. Direct matches reached 4,755 of 5,919 (80.33%), including 4,140 of 5,246 Game functions (78.92%). All linked C functions and the complete US ROM match retail.
+
 ## Game target selection - 2026-12-26
 
 [Note 4390](WORKING_NOTES/4390-game-target-selection-guards-20261226.md) records eight fewer guards for selectVisibleActorTarget. Thirty-one guards remain. Direct matches remain at 4,754 of 5,919 (80.32%), including 4,139 of 5,246 Game functions (78.90%). All linked C functions and the complete US ROM match retail.
