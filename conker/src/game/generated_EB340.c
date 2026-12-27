@@ -157,11 +157,14 @@ void func_150BE2E8(s16 *p) {
     f32 step = p[0x3c/2] * (1.0f / 16384.0f);
     f32 t = p[0x3e/2] * (1.0f / 16384.0f);
     step = step - step * D_800A0068;
-    t = t + step * D_800BE9E4;
+    t += step * D_800BE9E4;
     p[0x10/2] = (s32)((x1-x0)*t+x0);
     p[0x12/2] = (s32)((y1-y0)*t+y0);
     p[0x14/2] = (s32)((z1-z0)*t+z0);
-    if (1.0f < t) t = 1.0f;
+    /* Interpolate before clamping the stored Q14 progress. */
+    if (t > 1.0f) {
+        t = 1.0;
+    }
     p[0x3c/2] = (s32)(step * 16384.0f);
     p[0x3e/2] = (s32)(t * 16384.0f);
 }

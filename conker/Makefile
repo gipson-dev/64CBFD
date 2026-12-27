@@ -131,8 +131,7 @@ MIXED_PROFILE_GENERATED_SLICE_O_FILES := \
 	$(BUILD_DIR)/$(SRC_DIR)/game/generated_B3020.c.o \
 	$(BUILD_DIR)/$(SRC_DIR)/game/generated_12DAB0.c.o \
 	$(BUILD_DIR)/$(SRC_DIR)/game/generated_6E770.c.o \
-	$(BUILD_DIR)/$(SRC_DIR)/game/generated_197C20.c.o \
-	$(BUILD_DIR)/$(SRC_DIR)/game/generated_EB340.c.o
+	$(BUILD_DIR)/$(SRC_DIR)/game/generated_197C20.c.o
 ISOLATED_WRAPPER_GENERATED_SLICE_O_FILES := $(BUILD_DIR)/$(SRC_DIR)/game/generated_10EF60.c.o
 GLOBAL_ASM_GENERATED_SLICE_O_FILES := $(filter-out $(BUILD_DIR)/$(SRC_DIR)/game/generated_B3020.c.o $(BUILD_DIR)/$(SRC_DIR)/game/generated_90840.c.o,$(filter $(GLOBAL_ASM_O_FILES),$(GENERATED_SLICE_O_FILES)))
 STANDARD_GENERATED_SLICE_O_FILES := \
@@ -1331,16 +1330,6 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_197C20.c.o: $(SRC_DIR)/game/generated_197
 	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,197C20) $@.padded.s --function-object func_1516A7B0=$@.window.compact --word-patches retail_word_patches.us.csv --filename generated_197C20 $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL))
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $@.window.compact $@.padded.s
-endif
-
-ifeq ($(VERSION),us)
-# Select the interpolation callback's retail floating-constant profile only.
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_EB340.c.o: $(SRC_DIR)/game/generated_EB340.c $$(call generated_slice_asm,EB340) ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
-	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<
-	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) -Wo,-no_const_in_reg $(MIPSBIT) -o $@.float.compact $<
-	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,EB340) $@.padded.s --function-object func_150BE2E8=$@.float.compact --word-patches retail_word_patches.us.csv --filename generated_EB340 $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL))
-	$(AS) $(ASFLAGS) -o $@ $@.padded.s
-	rm -f $@.compact $@.float.compact $@.padded.s
 endif
 
 ifeq ($(VERSION),us)

@@ -1,5 +1,9 @@
 # Update Log
 
+## Game actor position interpolation update - 2026-12-27
+
+[Note 4467](WORKING_NOTES/4467-game-position-interpolation-20261227.md) records a direct match for advanceActorPositionInterpolation and removes the final ten guards from this function. Direct counts reach 4,825 of 5,919 (81.52%) overall and 4,210 of 5,246 (80.25%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game effect overlap scanner update - 2026-12-27
 
 [Note 4466](WORKING_NOTES/4466-game-effect-overlap-20261227.md) reduces hasTaggedEffectOverlap from 81 to 24 guards. Direct counts remain 4,824 of 5,919 (81.50%) overall and 4,209 of 5,246 (80.23%) in Game. All linked functions and the complete US ROM match retail.

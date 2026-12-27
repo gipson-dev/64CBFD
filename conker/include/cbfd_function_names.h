@@ -841,4 +841,6 @@
 
 #define func_151555AC hasTaggedEffectOverlap
 
+#define func_150BE2E8 advanceActorPositionInterpolation
+
 #endif
