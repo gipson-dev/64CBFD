@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game record texture schedule - 2026-12-27
+
+[Note 4557](WORKING_NOTES/4557-game-record-texture-schedule-20261227.md) records 31 removed guards in drawRecordDisplayList. Ten remain. Compiler-only matches remain at 4,903 of 5,919 (82.83%). All linked C functions and the complete US ROM match retail.
+
 ## Game actor and callback particles - 2026-12-27
 
 [Note 4556](WORKING_NOTES/4556-game-actor-callback-particles-20261227.md) records one direct match and 70 removed guards. Three callback pointer corrections remain. Compiler-only matches reached 4,903 of 5,919 (82.83%). All linked C functions and the complete US ROM match retail.

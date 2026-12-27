@@ -1027,4 +1027,6 @@
 #define func_151B7144 emitRandomizedActorParticle
 #define func_151B7328 createCallbackParticleRecord
 
+#define func_151582C8 drawRecordDisplayList
+
 #endif

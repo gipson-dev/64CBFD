@@ -255,9 +255,10 @@ Gfx *func_151582C8(Gfx *output, RenderRecord151582C8 *record, s16 view) {
     output = func_15142C10(output, primitiveR, primitiveG, primitiveB, primitiveA, &sync);
     output = func_15142CF0(output, 0, 0, environmentR, environmentG, environmentB, environmentA, &sync);
     output = func_1513F4E4(output, record->material, &sync);
+    /* Keep the low and high texture bits separate for IDO. */
     output = func_15142FBC(output,
-        record->textureFlags | 0x82C00 | record->textureFlags0 | record->textureFlags1,
-        D_800A4AC8[record->textureIndex * 2 + 1] | D_800A4AC8[record->textureIndex * 2], &sync);
+        record->textureFlags | 0x2C00 | 0x80000 | record->textureFlags0 | record->textureFlags1,
+        D_800A4AC8[record->textureIndex * 2] | D_800A4AC8[record->textureIndex * 2 + 1], &sync);
     if (record->flags & 2) {
         output = func_151462C8(output, record->lightingDescriptor,
             record->lightingMode, record->lightingActor, record->lightingSlot, view,
