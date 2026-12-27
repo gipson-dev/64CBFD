@@ -1,5 +1,9 @@
 # Update Log
 
+## Game mesh centroid rotation - 2026-12-27
+
+[Note 4532](WORKING_NOTES/4532-game-mesh-centroid-rotation-20261227.md) records the direct match for groupAndRotateMeshVertices. Removing its 52 guards brings compiler-only matches to 4,873 of 5,919 (82.33%). All linked C functions and the complete US ROM match retail.
+
 ## Game angle bounce step - 2026-12-27
 
 [Note 4531](WORKING_NOTES/4531-game-angle-bounce-step-20261227.md) records the direct match for stepActorAngleBounce. Removing its 73 guards brings compiler-only matches to 4,872 of 5,919 (82.31%). All linked C functions and the complete US ROM match retail.

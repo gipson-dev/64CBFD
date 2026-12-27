@@ -969,4 +969,6 @@
 
 #define func_15117518 stepActorAngleBounce
 
+#define func_151196D4 groupAndRotateMeshVertices
+
 #endif

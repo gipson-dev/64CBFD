@@ -1926,8 +1926,6 @@ void func_151196D4(u8 *mesh) {
     s32 index;
     s32 group;
     s32 threshold;
-    s32 pointX;
-    s32 pointZ;
     s32 x;
     s32 z;
     s32 angle;
@@ -1938,8 +1936,8 @@ void func_151196D4(u8 *mesh) {
     f32 oldX;
     f32 oldZ;
 
-    threshold = 100;
     cursor = *(Vtx **)(mesh + 0x28);
+    threshold = 100;
     if (*(u16 *)(mesh + 0x54) == 0x21 || *(u16 *)(mesh + 0x54) == 0x22) {
         threshold = 400;
     }
@@ -1947,9 +1945,11 @@ void func_151196D4(u8 *mesh) {
     group = 0;
     for (index = 0; index < *(u16 *)(mesh + 0x16); index++, cursor++) {
         if (cursor->v.flag == 0) {
-            pointX = cursor->v.ob[0];
-            pointZ = cursor->v.ob[2];
-            if (threshold < (s32)((u32)(pointZ * pointZ) + (u32)(pointX * pointX))) {
+            x = cursor->v.ob[0];
+            z = cursor->v.ob[2];
+            /* Reuse X for the squared radius, preserving the signed comparison. */
+            x = (s32)((u32)(z * z) + (u32)(x * x));
+            if (threshold < x) {
                 group++;
                 cursor->v.flag = group;
                 func_151194D4(mesh, cursor->v.ob, threshold, group);
@@ -1965,13 +1965,16 @@ void func_151196D4(u8 *mesh) {
             for (index = 0, cursor = vertices;
                  index < *(u16 *)(mesh + 0x16); index++, cursor++) {
                 if (cursor->v.flag == group) {
-                    x = (s32)((u32)x + (u32)cursor->v.ob[0]);
-                    z = (s32)((u32)z + (u32)cursor->v.ob[2]);
+                    x += cursor->v.ob[0];
+                    z += cursor->v.ob[2];
                 }
             }
             if (x != 0 || z != 0) {
                 cursor = vertices;
-                angle = (u8)(s32)(func_150484A0((f32)x, (f32)z) * scale);
+                /* The coordinate sums give the centroid direction without division. */
+                oldZ = z;
+                oldX = x;
+                angle = (u8)(s32)(func_150484A0(oldX, oldZ) * scale);
                 if (group < angle) {
                     inverseAngle = -angle;
                     sine = func_15048A40(inverseAngle);
@@ -1979,9 +1982,10 @@ void func_151196D4(u8 *mesh) {
                     for (index = 0;
                          index < *(u16 *)(mesh + 0x16); index++, cursor++) {
                         if (cursor->v.flag == group) {
-                            oldZ = cursor->v.ob[2];
-                            oldX = cursor->v.ob[0];
+                            x = cursor->v.ob[0];
+                            oldX = x;
                             cursor->v.flag = (((group - 1) & 3) << 8) | angle;
+                            oldZ = cursor->v.ob[2];
                             cursor->v.ob[0] = (s32)(oldZ * sine + oldX * cosine);
                             cursor->v.ob[2] = (s32)(oldZ * cosine - oldX * sine);
                         }
