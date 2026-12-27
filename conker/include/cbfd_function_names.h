@@ -833,4 +833,6 @@
 
 #define func_151539B4 emitRandomizedWidePackets
 
+#define func_15153298 emitRandomizedShortPackets
+
 #endif

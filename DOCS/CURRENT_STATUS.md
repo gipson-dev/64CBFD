@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game short packet emitter update - 2026-12-27
+
+[Note 4463](WORKING_NOTES/4463-game-short-packet-factory-20261227.md) records a direct match for emitRandomizedShortPackets and removes the final 103 guards from this function. Direct counts reach 4,822 of 5,919 (81.47%) overall and 4,207 of 5,246 (80.19%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game wide packet emitter update - 2026-12-27
 
 [Note 4462](WORKING_NOTES/4462-game-wide-packet-factory-20261227.md) records a direct match for emitRandomizedWidePackets and removes the final 25 guards from this function. Direct counts reach 4,821 of 5,919 (81.45%) overall and 4,206 of 5,246 (80.18%) in Game. All linked functions and the complete US ROM match retail.
