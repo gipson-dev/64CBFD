@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game viewport FOV transfer - 2026-12-26
+
+[Note 4398](WORKING_NOTES/4398-game-viewport-fov-direct-20261226.md) records a direct match for transferViewportFov and removes all 13 guards. Direct matches reach 4,758 of 5,919 (80.39%), including 4,143 of 5,246 Game functions (78.97%). All linked C functions and the complete US ROM match retail.
+
 ## Game packed actor scale - 2026-12-26
 
 [Note 4397](WORKING_NOTES/4397-game-packed-scale-direct-20261226.md) records a direct match for applyPackedActorScale and removes all 25 guards. Direct matches reach 4,757 of 5,919 (80.37%), including 4,142 of 5,246 Game functions (78.96%). All linked C functions and the complete US ROM match retail.

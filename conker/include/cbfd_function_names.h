@@ -701,4 +701,6 @@
 
 #define func_15076D3C applyPackedActorScale
 
+#define func_1501B0A0 transferViewportFov
+
 #endif

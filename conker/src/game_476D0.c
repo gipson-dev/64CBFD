@@ -333,12 +333,19 @@ void func_1501AF44(f32 *ulx, f32 *uly, f32 *lrx, f32 *lry) {
     *lry = lryClamped;
 }
 
+/* Half-angle conversion in radians per degree, stored at D_800968F4. */
+#ifdef __sgi
+#define HALF_RADIANS_PER_DEGREE 0.008726646f
+#else
+#define HALF_RADIANS_PER_DEGREE D_800968F4
+#endif
+
 /* Transfer the reference viewport's projection into this view's FOV offsets. */
 void func_1501B0A0(s32 index, s32 reference) {
     f32 halfX, halfY, tangentX, tangentY, extentX, extentY, offsetX, offsetY;
 
-    halfX = VIEW_PROJECTIONS_476D0[index].baseFovX * D_800968F4;
-    halfY = VIEW_PROJECTIONS_476D0[index].baseFovY * D_800968F4;
+    halfX = VIEW_PROJECTIONS_476D0[index].baseFovX * HALF_RADIANS_PER_DEGREE;
+    halfY = VIEW_PROJECTIONS_476D0[index].baseFovY * HALF_RADIANS_PER_DEGREE;
     tangentX = sinf(halfX) / cosf(halfX);
     tangentY = sinf(halfY) / cosf(halfY);
     extentX = ((s32 *)&D_800BE638)[reference] / (tangentX + tangentX);
@@ -349,6 +356,8 @@ void func_1501B0A0(s32 index, s32 reference) {
               D_800968FC - VIEW_PROJECTIONS_476D0[reference].baseFovY;
     func_1510B128(index, offsetX, offsetY, 1.0f, 0.0f);
 }
+
+#undef HALF_RADIANS_PER_DEGREE
 
 /* Build the selected view's four half-FOV side-plane normals. */
 void func_1501B22C(s32 index) {
