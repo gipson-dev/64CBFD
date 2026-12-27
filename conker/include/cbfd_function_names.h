@@ -731,4 +731,6 @@
 
 #define func_150142EC initializeScaledRecordEffect
 
+#define func_150849CC readActorSelectorByte
+
 #endif

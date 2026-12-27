@@ -1,5 +1,9 @@
 # Update Log
 
+## Game actor selector byte - 2026-12-26
+
+[Note 4412](WORKING_NOTES/4412-game-actor-selector-byte-direct-20261226.md) records one direct match and three fewer guards. Direct matches reach 4,777 of 5,919 (80.71%), including 4,162 of 5,246 Game functions (79.34%). All linked C functions and the complete US ROM match retail.
+
 ## Game scaled record effect - 2026-12-26
 
 [Note 4411](WORKING_NOTES/4411-game-scaled-record-effect-direct-20261226.md) records one direct match and three fewer guards. Direct matches reach 4,776 of 5,919 (80.69%), including 4,161 of 5,246 Game functions (79.32%). All linked C functions and the complete US ROM match retail.

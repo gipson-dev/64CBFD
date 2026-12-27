@@ -1421,25 +1421,27 @@ s32 func_150849A0(u8 *arg0) {
     return **(u8 **) (arg0 + 0x2C4);
 }
 
-s32 func_150849CC(u8 *arg0, s32 *arg1) {
+s32 func_150849CC(u8 *actor, s32 *outIndex) {
     s32 index;
     s32 value;
 
-    value = arg0[0x1C9];
+    /* Both selectors are one-based. Two zero bytes select the first entry. */
+    value = actor[0x1C9];
     if (value != 0) {
         index = value - 1;
     } else {
-        value = arg0[0x2C8];
-        index = 0;
+        value = actor[0x2C8];
         if (value != 0) {
             index = value - 1;
+        } else {
+            index = 0;
         }
     }
 
-    if (arg1 != NULL) {
-        *arg1 = index;
+    if (outIndex != NULL) {
+        *outIndex = index;
     }
-    return (*(u8 **) (arg0 + 0x2C4))[index];
+    return (*(u8 **) (actor + 0x2C4))[index];
 }
 
 
