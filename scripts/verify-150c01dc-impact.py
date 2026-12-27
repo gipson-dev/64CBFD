@@ -75,6 +75,22 @@ def verify(entry, source, words, relocations, limit, recovered):
     offsets = {int(row["offset"], 16) for row in guards}
     assert len(offsets) == len(guards) <= limit
     assert offsets.isdisjoint(recovered)
+    if entry == 0x151C2F48:
+        # Six manifest rows move three instructions, shifting the intervening
+        # offsets. Check the permutation and the scale spill independently.
+        assert raw[7] == linked[7] == (bytes.fromhex("E7A0004C"), ())
+        assert raw[23] == linked[23] == (bytes.fromhex("C7A4004C"), ())
+        assert offsets == {0x180, 0x210, 0x2B0, 0x2B4, 0x324, 0x328}
+        for row in guards:
+            verify_guard(raw[int(row["offset"], 16) // 4], row, "expected")
+        ordered = raw.copy()
+        ordered.insert(97, ordered.pop(132))
+        stores = ordered[201:203]
+        del ordered[201:203]
+        ordered[174:174] = stores
+        assert ordered == linked
+        print(f"{name}: {words} words, {len(guards)} scheduling rows, {relocations} relocations")
+        return
     assert offsets == {4*i for i in range(words) if raw[i] != linked[i]}
     for row in guards:
         i = int(row["offset"], 16) // 4
@@ -91,3 +107,4 @@ if __name__ == "__main__":
     verify(0x150AF738, "src/game/generated_DC6B0.c", 22, 1, 0, set())
     verify(0x150B06B0, "src/game/generated_DDB60.c", 236, 47, 27, range(0x2A4, 0x2FC, 4))
     verify(0x150C0C38, "src/game/generated_EDE60.c", 344, 19, 17, {0x454, 0x458})
+    verify(0x151C2F48, "src/game/generated_1EF500.c", 213, 16, 6, {0x1C, 0x5C})

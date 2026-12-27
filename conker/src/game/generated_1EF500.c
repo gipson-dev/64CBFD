@@ -495,11 +495,15 @@ void func_151C2F48(void *owner) {
     Header header;
     Header2 coordinates;
     CompositeEffectInput packet;
-    f32 scale;
 
-    /* Draw the scale before the integer roll on every compiler. */
-    scale = func_150ADA68();
+    /* IDO draws the scale before the integer roll. Make that order explicit
+     * on native builds, where the argument order can be reversed. */
+#if defined(__sgi) && !defined(__GNUC__)
+    func_15102920(func_150ADA68() * 30.0f + 8.0f, 255, trace->surface, &trace->point,
+#else
+    f32 scale = func_150ADA68();
     func_15102920(scale * 30.0f + 8.0f, 255, trace->surface, &trace->point,
+#endif
                   (u32)func_150ADA20() % 46U + 25, 1, 1, trace->tag,
                   ((u8 *)owner)[0xC], ((u8 *)owner)[1]);
     if (func_150ADA68() < D_800AAA3C * D_800DCA24) {

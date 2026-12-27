@@ -896,4 +896,6 @@
 
 #define func_15141478 updateTimedInterpolation
 
+#define func_151C2F48 emitProjectileExpiryEffects
+
 #endif

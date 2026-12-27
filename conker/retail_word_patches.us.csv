@@ -83277,8 +83277,6 @@ generated_1EF500,func_151C2734,0x2B8,0x27AE00A8,0x27AE00A4,-,-,Place flyby pan a
 generated_1EF500,func_151C2734,0x308,0x8FA600AC,0x8FA600A8,-,-,Place flyby pan and volume output slots four bytes lower,,,false
 generated_1EF500,func_151C2734,0x30C,0x8FA200AC,0x8FA200A8,-,-,Place flyby pan and volume output slots four bytes lower,,,false
 generated_1EF500,func_151C2734,0x354,0x8FA600AC,0x8FA600A8,-,-,Place flyby pan and volume output slots four bytes lower,,,false
-generated_1EF500,func_151C2F48,0x01C,0xE7A00050,0xE7A0004C,-,-,Place explicitly sequenced random scale in retail spill slot,,,false
-generated_1EF500,func_151C2F48,0x05C,0xC7A40050,0xC7A4004C,-,-,Place explicitly sequenced random scale in retail spill slot,,,false
 generated_1EF500,func_151C2F48,0x180,0xAFAF0028,0xAFAF0028,-,-,Schedule zero float and two independent expiration packet stores,0x44800000,-,false
 generated_1EF500,func_151C2F48,0x210,0x44800000,0x44800000,-,-,Schedule zero float and two independent expiration packet stores,,,true
 generated_1EF500,func_151C2F48,0x2B0,0x240BFFFF,0x240BFFFF,-,-,Schedule zero float and two independent expiration packet stores,0x240EFFFF,-,false
