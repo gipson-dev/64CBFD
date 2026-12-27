@@ -335,10 +335,11 @@ void func_150F337C(u8 *arg0, s16 arg1) {
 
 /* Clear bit zero below the threshold. Equality and unordered Z values set it. */
 void func_150F33B0(u8 *record) {
+    /* Explicit masks preserve IDO register allocation on both paths. */
     if (*(f32 *)(D_800DBFF0 + 0x300) < -2000.0f) {
-        record[0x4F] = (u16)(record[0x4F] & ~1);
+        record[0x4F] &= 0xFFFE;
     } else {
-        record[0x4F] |= 1;
+        record[0x4F] = (record[0x4F] & 0xFF) | 1;
     }
 }
 

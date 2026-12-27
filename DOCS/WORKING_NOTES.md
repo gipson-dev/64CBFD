@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game player Z flag callback - 2026-12-27
+
+[Note 4522](WORKING_NOTES/4522-game-player-z-flag-20261227.md) records the direct match for updatePlayerZFlag. Removing two guard rows brings compiler-only matches to 4,864 of 5,919 (82.18%). All linked C functions and the complete US ROM match retail.
+
 ## Game timed HUD panel - 2026-12-27
 
 [Note 4521](WORKING_NOTES/4521-game-timed-hud-20261227.md) records the direct match for drawTimedHudPanel. Removing 10 guard rows brings compiler-only matches to 4,863 of 5,919 (82.16%). All linked C functions and the complete US ROM match retail.

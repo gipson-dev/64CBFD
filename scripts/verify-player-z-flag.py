@@ -10,6 +10,7 @@ from unicorn import Uc, UC_ARCH_MIPS, UC_MODE_BIG_ENDIAN, UC_MODE_MIPS32
 from unicorn import mips_const as reg
 from verify_ido_slots import GAME, payload
 from tools.experiments.game_actor_state_tick_integration import elf_slot_offset
+from tools.experiments.game_path_heading_turn_roles import bound_blob
 from tools.tests.test_game_projected_packet_draw import native_command
 from tools.tests.test_game_row_destination_fill import START
 
@@ -30,12 +31,8 @@ def compiler(folder):
     assert refs == expected and len(refs) == 2 and len(code) == len(target) == 72
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == SYMBOL]
-    diff = [(i, x, y) for i, (x, y) in enumerate(zip(struct.unpack(">18I", code),
-                                                   struct.unpack(">18I", target))) if x != y]
-    assert diff == [(10, 0x31F9FFFE, 0x31F8FFFE), (12, 0xA099004F, 0xA098004F)]
-    assert diff == [(int(r["offset"], 0)//4, int(r["expected"], 0),
-                     int(r["replacement"], 0)) for r in rows]
-    return code
+    assert not rows and code == target
+    return struct.pack(">18I", *bound_blob(code, refs, {"D_800DBFF0": 0x800DBFF0}))
 
 
 def guest(code):
@@ -47,7 +44,8 @@ def guest(code):
     assert elf[offset:offset+72] == retail
     assert rom[0x22DB40:0x22DB44] == struct.pack(">I", ENTRY)
     assert retail[:8] == bytes.fromhex("3c0e800e 8dcebff0")
-    for body in (retail, retail[:8] + code[8:]):
+    assert code == retail
+    for body in (retail, code):
         cpu = Uc(UC_ARCH_MIPS, UC_MODE_MIPS32 | UC_MODE_BIG_ENDIAN)
         cpu.mem_map(0, 0x200000)
         cpu.mem_map(0x15000000, 0x200000)
@@ -97,7 +95,7 @@ static int run(void) {
 
     for opt in ("-O0", "-O2", "-O3"):
         assert run(code, opt) == 0
-    for old, new in [("< -2000", "<= -2000"), ("& ~1", "& ~3"), ("|= 1", "|= 2")]:
+    for old, new in [("< -2000", "<= -2000"), ("0xFFFE", "0xFFFC"), ("| 1;", "| 2;")]:
         assert old in body and run(code.replace(old, new), "-O2") == 1
     print("1280 native cases per profile, three negative controls")
 
