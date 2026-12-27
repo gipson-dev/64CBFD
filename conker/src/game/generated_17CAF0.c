@@ -1,3 +1,4 @@
+#include "game/angular_trail.h"
 #include <ultra64.h>
 #include "structs.h"
 typedef struct {
@@ -2216,7 +2217,7 @@ void func_15153CCC(void *arg0, LocalizedTrailInput *arg1, s32 arg2,
 /* Emit angular localized trails from a complete live configuration. */
 #define TRAIL_ANGLES ((AngularTrailInput *)angles)
 #define TRAIL_SETTINGS ((LocalizedTrailInput *)settings)
-void func_15153F18(void *angles, void *settings, s32 arg2, s32 arg3, s32 arg4) {
+void func_15153F18(void *angles, void *settings, s32 arg2, u32 channel, s32 arg4) {
     s32 remaining;
     f32 velocity[3];
 
@@ -2261,7 +2262,7 @@ void func_15153F18(void *angles, void *settings, s32 arg2, s32 arg3, s32 arg4) {
                 TRAIL_SETTINGS->firstValue,
                 TRAIL_SETTINGS->secondValue,
                 TRAIL_SETTINGS->requestValue,
-                TRAIL_CHANNEL(arg3),
+                TRAIL_CHANNEL(channel),
                 arg4);
             remaining--;
         } while (remaining != 0);

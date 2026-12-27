@@ -1,3 +1,4 @@
+#include "game/angular_trail.h"
 #include <ultra64.h>
 #include "structs.h"
 extern s32 D_80082FA4;
@@ -460,7 +461,6 @@ typedef struct HeightResult71820 {
 } HeightResult71820;
 typedef struct HeightActor71820 HeightActor71820;
 void func_1504715C(HeightResult71820 *, HeightActor71820 *);
-void func_15153F18(void *, void *, s32, s32, s32);
 void func_15150178(void *, void *, s32, u8, s32);
 f32 func_150ADA68(void);
 void *func_15130280(void *, u8, void *, s32, u8, s32);

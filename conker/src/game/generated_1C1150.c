@@ -1,3 +1,4 @@
+#include "game/angular_trail.h"
 #include <ultra64.h>
 
 extern f32 D_800A8708;
@@ -165,7 +166,6 @@ typedef struct {
 } Trail15194408;
 extern f32 D_800A8294, D_800A8298, D_800A829C;
 void *func_151AE7B0(u8 *, f32, s16, u8, s32);
-void func_15153F18(void *, void *, s32, s32, s32);
 
 /* Submit the surface-aligned angular effect for actor kinds zero through four. */
 void func_15194408(u8 *unused, u8 *actor) {

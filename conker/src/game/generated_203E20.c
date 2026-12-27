@@ -1,3 +1,4 @@
+#include "game/angular_trail.h"
 #include <ultra64.h>
 #include "structs.h"
 #include <string.h>
@@ -81,7 +82,6 @@ typedef struct {
 extern f32 D_800AB25C, D_800AB260, D_800AB264, D_800AB268;
 extern f32 D_800AB26C, D_800AB270, D_800AB274;
 void func_1504715C(HeightResult71820 *, HeightActor71820 *);
-void func_15153F18(void *, void *, s32, s32, s32);
 void func_15150178(void *, void *, s32, u8, s32);
 
 /* Build the actor height record and emit two separately sampled effects. */

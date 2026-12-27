@@ -1513,3 +1513,20 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_CBDB0.c.o: private RETAIL_LITERAL_script_
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_CBDB0.c.o: $(SCRIPT_RECORD_SOURCES)
 
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_AC030.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009BBFC_game
+
+# Rebuild trail callers when the channel or surface interface changes.
+ANGULAR_TRAIL_OWNERS := game/generated_126F60.c \
+	game/generated_17CAF0.c \
+	game/generated_1C1150.c \
+	game/generated_1D6E80.c \
+	game/generated_1D92F0.c \
+	game/generated_1DD500.c \
+	game/generated_203E20.c \
+	game/generated_50D80.c \
+	game/generated_DDB60.c \
+	game/generated_EB340.c \
+	game_161520.c \
+	game_16EE20.c \
+	game_2062D0.c
+$(addprefix $(BUILD_DIR)/$(SRC_DIR)/,$(addsuffix .o,$(ANGULAR_TRAIL_OWNERS))): include/game/angular_trail.h
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_50D80.c.o: include/structs.h

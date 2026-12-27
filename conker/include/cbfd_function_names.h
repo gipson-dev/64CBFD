@@ -822,4 +822,8 @@
 
 #define func_15136404 scatterActorGroundSplashes
 
+#define func_151382E0 submitPointTrailByType
+#define func_151DBAA8 submitLocalizedTrailPreset
+#define func_15153F18 emitAngularTrails
+
 #endif

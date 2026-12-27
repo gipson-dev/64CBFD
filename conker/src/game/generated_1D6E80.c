@@ -1,3 +1,4 @@
+#include "game/angular_trail.h"
 #include <ultra64.h>
 #include "structs.h"
 #include "game/emitter.h"
@@ -552,7 +553,6 @@ void func_15142314(u8 *, s32, f32 *);
 void func_1504715C(HeightResult71820 *, HeightActor71820 *);
 s32 func_1504697C(f32 *, u16, f32, HeightResult71820 *);
 void func_151DBCBC(u8, f32, s16, s32, void *, u8, s32);
-void func_15153F18(void *, void *, s32, s32, s32);
 
 /* Query the selected actor bone, then emit the hit and its angular trails. */
 void func_151AABC4(u8 *actor, u8 bone) {

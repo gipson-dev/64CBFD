@@ -1,3 +1,4 @@
+#include "game/angular_trail.h"
 #include <ultra64.h>
 #include "functions.h"
 #include "variables.h"
@@ -32,7 +33,7 @@ void func_15136F50(f32 *, f32 *, f32 *, u8, u8, s32);
 void func_15137F30(f32 *, f32 *, f32 *, f32 *, f32, void *,
     f32 *, f32 *, f32 *, f32 *, s16 *, u8 *, f32 *);
 void func_15138120(struct102 *, s32, u8);
-void func_151382E0(Position161520 *, s32, struct ActorEffectSurface *, u8, s32);
+void func_151382E0(vertex *, s32, struct ActorEffectSurface *, u8, s32);
 s32 func_151389A8(ReboundEffect161520 *, f32, f32, f32, f32, s32);
 void func_15138BC0(struct102 *actor, u8 group, s32 context);
 void func_15138C80(u8 *, u8, s32);
@@ -1538,7 +1539,7 @@ void func_15138120(struct102 *actor, s32 type, u8 attached) {
 
 /* Point effect descriptor passed to the trail factory. */
 typedef struct {
-    Position161520 position;
+    vertex position;
     f32 timeBase, timeRange, scaleBase, scaleRange, radiusBase, radiusRange;
     s16 countBase, countRange, requestSelectorBase, requestSelectorRange;
     s16 durationBase, durationRange, modeBase, modeRange;
@@ -1551,14 +1552,11 @@ typedef struct { s16 firstAngleBase, firstAngleRange, secondAngleBase, secondAng
 typedef struct { AngularTrailInput angular; LocalizedTrailInput localized; } PointEffectDescriptor161520;
 extern u8 D_800A3FE6[];
 extern f32 D_800A4830, D_800A4834, D_800A4838, D_800A483C, D_800A4840;
-void func_15153F18(void *, void *, s32, s32, s32);
 
 /* Submit the point descriptor unless the selected effect type is disabled. */
-void func_151382E0(Position161520 *position, s32 type, struct ActorEffectSurface *surface, u8 group, s32 context) {
-    u32 channel = group;
-    u8 category = D_800A3FE6[type * 16];
+void func_151382E0(vertex *position, s32 type, struct ActorEffectSurface *surface, u8 group, s32 context) {
     PointEffectDescriptor161520 descriptor;
-    if (category != 2) {
+    if (D_800A3FE6[type * 16] != 2) {
         descriptor.localized.position = *position;
         descriptor.localized.timeBase = D_800A4830;
         descriptor.localized.timeRange = D_800A4834;
@@ -1582,8 +1580,8 @@ void func_151382E0(Position161520 *position, s32 type, struct ActorEffectSurface
         descriptor.localized.secondValue = 15;
         descriptor.localized.requestValue = 0;
         descriptor.localized.opaqueChance = D_800A4840;
-        descriptor.localized.selector = category == 1 ? 1 : 0;
-        func_15153F18(&descriptor.angular, &descriptor.localized, (s32)surface, channel, context);
+        descriptor.localized.selector = D_800A3FE6[type * 16] == 1 ? 1 : 0;
+        func_15153F18(&descriptor.angular, &descriptor.localized, (s32)surface, group, context);
     }
 }
 

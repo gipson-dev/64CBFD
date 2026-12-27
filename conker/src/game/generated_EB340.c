@@ -236,7 +236,7 @@ void func_15152190(BurstConfiguration15152190 *, s32 *, f32 *, s32, f32, u8, u8,
 void func_15153F18(void *, void *, HeightResult71820 *, u8, s32);
 #define TRAIL_SURFACE_150BE494(p) (p)
 #else
-void func_15153F18(void *, void *, s32, s32, s32);
+#include "game/angular_trail.h"
 #define TRAIL_SURFACE_150BE494(p) ((s32)(p))
 #endif
 

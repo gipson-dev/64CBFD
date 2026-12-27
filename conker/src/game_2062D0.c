@@ -1,3 +1,4 @@
+#include "game/angular_trail.h"
 #include <ultra64.h>
 
 #include "functions.h"
@@ -1209,7 +1210,7 @@ s32 func_151DB97C(OscillatingEffect2062D0 *effect, s32 context) {
     return 1;
 }
 
-/* Localized trail preset; retail instructions use guarded normalization. */
+/* Localized trail preset shared by the sequence event paths. */
 typedef struct {
     s16 firstAngleBase, firstAngleRange, secondAngleBase, secondAngleRange;
 } AngularTrailInput151DBAA8;
@@ -1222,14 +1223,13 @@ typedef struct {
 } LocalizedTrailInput151DBAA8;
 typedef struct { AngularTrailInput151DBAA8 angular; LocalizedTrailInput151DBAA8 localized; } TrailPreset151DBAA8;
 extern f32 D_800AB4C0, D_800AB4C4, D_800AB4C8, D_800AB4CC;
-void func_15153F18(void *, void *, s32, s32, s32);
 
 /* Emit a localized trail with the preset angle, timing, and radius ranges. */
 void func_151DBAA8(struct17 *point, s32 count, u8 selector, u8 mode, s32 request) {
     TrailPreset151DBAA8 preset;
-    preset.localized.position.unk0 = point->unk0;
-    preset.localized.position.unk4 = point->unk4;
-    preset.localized.position.unk8 = point->unk8;
+    preset.localized.position = *point;
+    preset.localized.countBase = count;
+    preset.localized.countRange = 0;
     preset.angular.firstAngleBase = 0;
     preset.angular.firstAngleRange = 255;
     preset.angular.secondAngleBase = -64;
@@ -1240,19 +1240,17 @@ void func_151DBAA8(struct17 *point, s32 count, u8 selector, u8 mode, s32 request
     preset.localized.scaleRange = D_800AB4C8;
     preset.localized.radiusBase = 10.0f;
     preset.localized.radiusRange = D_800AB4CC;
-    preset.localized.countBase = count;
-    preset.localized.countRange = 0;
     preset.localized.requestSelectorBase = 3;
     preset.localized.requestSelectorRange = 2;
     preset.localized.durationBase = 30;
     preset.localized.durationRange = 30;
     preset.localized.modeBase = 155;
     preset.localized.modeRange = 100;
-    preset.localized.selector = selector;
     preset.localized.opaqueChance = 0.5f;
     preset.localized.firstValue = 16;
     preset.localized.secondValue = 15;
     preset.localized.requestValue = 0;
+    preset.localized.selector = selector;
     func_15153F18(&preset.angular, &preset.localized, 0, mode, request);
 }
 // typedef struct {

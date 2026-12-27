@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game trail submissions update - 2026-12-27
+
+[Note 4458](WORKING_NOTES/4458-game-trail-submissions-20261227.md) records direct matches for submitPointTrailByType and submitLocalizedTrailPreset, removing 72 guards. Direct counts reach 4,817 of 5,919 (81.38%) overall and 4,202 of 5,246 (80.10%) in Game. The linked image and full US ROM remain byte-exact.
+
 ## Game ground splashes update - 2026-12-27
 
 [Note 4457](WORKING_NOTES/4457-game-ground-splashes-20261227.md) records two fewer guards for scatterActorGroundSplashes. Two register edits remain. Direct counts stay at 4,815 of 5,919 (81.35%) overall and 4,200 of 5,246 (80.06%) in Game. All linked functions and the complete US ROM match retail.

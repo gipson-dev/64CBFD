@@ -1,3 +1,4 @@
+#include "game/angular_trail.h"
 #include <ultra64.h>
 #include "structs.h"
 void func_151D9B8C(u8, f32, u8, s16 *, f32 *, s16, u8, u8, u8, u8, s32);
@@ -1257,7 +1258,6 @@ typedef struct {
     u8 selector, private35[3]; f32 opaqueChance; s16 firstValue, secondValue; s32 requestValue;
 } ActorTrail151B01B8;
 void func_1504715C(HeightResult71820 *, HeightActor71820 *);
-void func_15153F18(void *, void *, s32, s32, s32);
 void func_15143874(s16, f32, f32 *, f32 *);
 s32 func_15046C80(f32 *, u16, f32, HeightResult71820 *);
 void *func_15136698(f32, f32, u8, u8, s16, s16 *, vertex *, s32, s32, u8, s32);

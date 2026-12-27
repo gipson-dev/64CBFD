@@ -58,7 +58,7 @@ void func_1504715C(HeightResult71820 *, HeightActor71820 *);
 void func_15153F18(void *, void *, HeightResult71820 *, u8, s32);
 #define TRAIL_SURFACE_150B06B0(p) (p)
 #else
-void func_15153F18(void *, void *, s32, s32, s32);
+#include "game/angular_trail.h"
 #define TRAIL_SURFACE_150B06B0(p) ((s32)(p))
 #endif
 s16 func_15143E24(struct127 *);

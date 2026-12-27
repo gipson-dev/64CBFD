@@ -1,4 +1,6 @@
+#include "game/angular_trail.h"
 #include <ultra64.h>
+#include "structs.h"
 
 /* Retail C recoveries and remaining placeholders for asm/50D80.s. */
 
@@ -1530,7 +1532,6 @@ s32 func_1514654C(u8 *, u8 *, s32, f32 **, f32 **, s32);
 u8 * func_15148F1C(u8, f32, f32, f32, s32, s32, s32, f32, s16, f32, f32, u8);
 u8 * func_15149130(s16, s8, s8, s8, u8, u8, u8 *, u8, s32);
 s32 func_1514D4B8(s16, s16);
-void func_15153F18(void *, void *, s32, s32, s32);
 u8 * func_151619A0(s32, s16, u8, s32);
 void func_15165F80(s32, s32, s32, s32, s32, s32, s32, u8, s32);
 void func_15167AD8(void *, u8, s32);
@@ -1569,7 +1570,7 @@ void func_151CC290(u8 *);
 void func_151CFA4C(u8 *, u8, s32);
 void func_151D5648(f32 *, u8, s32);
 u8 * func_151D8868(u8 *, s32, u8, s32);
-void func_151DBAA8(u8 *, s32, u8, u8, s32);
+void func_151DBAA8(struct17 *, s32, u8, u8, s32);
 void func_151DC8BC(u8 *, s16, u8, u8, u8, s32);
 void func_151F2BA8(void);
 void func_151F2BE8(void);
@@ -1771,7 +1772,7 @@ s32 func_150265CC(SequenceSearchRecord50D80 *event, s32 channel, s32 parameter, 
         SequenceTable418 sp418;
     } ids;
     struct {
-        SequencePoint50D80 effectOrigin;
+        struct17 effectOrigin;
         AngularTrailInput angles;
         LocalizedTrailInput trail;
         ActorBurstPacket97AA0 burst78;
@@ -1837,7 +1838,7 @@ s32 func_150265CC(SequenceSearchRecord50D80 *event, s32 channel, s32 parameter, 
         f32 scaleSample;
         u8 gapF4[4];
         s32 spF8;
-        SequencePoint50D80 alternateOrigin;
+        struct17 alternateOrigin;
         SequenceEvent49D30 *sp10C;
         u8 gap110[4];
     } low;
@@ -2753,9 +2754,9 @@ block_58:
                 }
                 if (temp_v1 == 0x24) {
 
-                    lower.effectOrigin.x = (*(f32 *)((u8 *)record+0x0));
-                    lower.effectOrigin.y = (*(f32 *)((u8 *)record+0x4));
-                    lower.effectOrigin.z = (*(f32 *)((u8 *)record+0x8));
+                    lower.effectOrigin.unk0 = (*(f32 *)((u8 *)record+0x0));
+                    lower.effectOrigin.unk4 = (*(f32 *)((u8 *)record+0x4));
+                    lower.effectOrigin.unk8 = (*(f32 *)((u8 *)record+0x8));
                     temp_v0_22 = event->filter4;
                     if (temp_v0_22 != 0) {
                         var_a1_4 = temp_v0_22;
@@ -2764,7 +2765,7 @@ block_58:
                     if ((s32) var_v0_6 >= 0xD) {
                         var_v0_6 = 0;
                     }
-                    func_151DBAA8((u8 *) &lower.effectOrigin, (s32) var_a1_4, var_v0_6, (u8) flags, 0);
+                    func_151DBAA8(&lower.effectOrigin, (s32) var_a1_4, var_v0_6, (u8) flags, 0);
                     goto block_374;
                 }
                 if (temp_v1 == 0x10) {
@@ -2909,16 +2910,16 @@ block_58:
                     }
                     if (temp_v1 == 0x3A) {
 
-                        low.alternateOrigin.x = (*(f32 *)((u8 *)record+0x0));
-                        low.alternateOrigin.y = (*(f32 *)((u8 *)record+0x4));
-                        low.alternateOrigin.z = (*(f32 *)((u8 *)record+0x8));
+                        low.alternateOrigin.unk0 = (*(f32 *)((u8 *)record+0x0));
+                        low.alternateOrigin.unk4 = (*(f32 *)((u8 *)record+0x4));
+                        low.alternateOrigin.unk8 = (*(f32 *)((u8 *)record+0x8));
                         temp_v0_22 = event->filter4;
                         if (temp_v0_22 != 0) {
                             var_a1_4 = temp_v0_22;
                         } else {
                             var_a1_4 = 0xA;
                         }
-                        func_151DBAA8((u8 *) &low.alternateOrigin, (s32) var_a1_4, 6U, (u8) flags, 0);
+                        func_151DBAA8(&low.alternateOrigin, (s32) var_a1_4, 6U, (u8) flags, 0);
                         goto block_374;
                     }
                     return 0;
