@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game motion threshold pair - 2026-12-26
+
+[Note 4416](WORKING_NOTES/4416-game-motion-threshold-pair-direct-20261226.md) records two direct matches and 26 fewer guards. Direct matches reach 4,782 of 5,919 (80.79%), including 4,167 of 5,246 Game functions (79.43%). All linked C functions and the complete US ROM match retail.
+
 ## Game actor high half - 2026-12-26
 
 [Note 4415](WORKING_NOTES/4415-game-actor-high-half-direct-20261226.md) records one direct match and seven fewer guards. Direct matches reach 4,780 of 5,919 (80.76%), including 4,165 of 5,246 Game functions (79.39%). All linked C functions and the complete US ROM match retail.

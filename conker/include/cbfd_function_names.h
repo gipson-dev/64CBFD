@@ -737,4 +737,7 @@
 
 #define func_150C78E0 applyNegatedStateHighHalf
 
+#define func_150CC638 updateMotionAccumulatorsF9430
+#define func_151AFC08 updateMotionAccumulators1DCA70
+
 #endif

@@ -194,28 +194,24 @@ void func_150CBF80(u8 *actor, u8 index, s32 group, u8 alpha) {
 }
 
 /* Note 527: flag-gated motion threshold and paired accumulator update. */
-s32 func_150CC638(GeneratedF9430MotionObject *arg0) {
+s32 func_150CC638(GeneratedF9430MotionObject *object) {
+    u8 *record = (u8 *)object;
     s32 scaled;
-    s32 value;
     f32 delta;
 
-    if (arg0->flags & 1) {
-        GeneratedF9430MotionRecord *record;
-
-        value = arg0->value;
-        if (value < 0x20) {
-            scaled = value << 3;
-            if (scaled < arg0->limit) {
-                arg0->limit = scaled;
-                value = arg0->value;
+    if (object->flags & 1) {
+        if (object->value < 0x20) {
+            scaled = object->value * 8;
+            if (scaled < object->limit) {
+                object->limit = scaled;
             }
         }
 
-        record = &arg0->motion;
-        if (record->threshold < value) {
-            delta = record->rate * D_800BE9A4;
-            arg0->accumulator0 += delta;
-            arg0->accumulator1 += delta;
+        /* Both accumulators use the same step once the motion threshold is crossed. */
+        if (((GeneratedF9430MotionRecord *)(record += 0x128))->threshold < object->value) {
+            delta = ((GeneratedF9430MotionRecord *)record)->rate * D_800BE9A4;
+            object->accumulator0 += delta;
+            object->accumulator1 += delta;
         }
     }
     return 1;
