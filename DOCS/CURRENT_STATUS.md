@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Init VI manager - 2026-12-27
+
+[Note 4551](WORKING_NOTES/4551-init-vi-manager-20261227.md) records the removal of ten relocation guards from viMgrMain. Compiler-only matches reached 4,892 of 5,919 (82.65%). All linked C functions and the complete US ROM match retail.
+
 ## Game angle motion - 2026-12-27
 
 [Note 4550](WORKING_NOTES/4550-game-angle-motion-20261227.md) records two switch-table guards removed. Six register corrections remain. Compiler-only matches remain at 4,891 of 5,919 (82.63%). All linked C functions and the complete US ROM match retail.

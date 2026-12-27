@@ -70,6 +70,7 @@ void viMgrMain(void *arg) {
     __OSViContext *vc;
     OSDevMgr *dm;
     OSIoMesg *mb;
+    /* Persistent countdown shared across retrace messages (D_80037E30). */
     static u16 retrace;
     s32 first;
     u32 count;

@@ -942,6 +942,9 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_156160.c.o: RETAIL_PAIR_FLAGS := -Wo,-reg
 
 literal_objects = $(foreach unit,$(RETAIL_LITERAL_UNITS),--literal-object $(RETAIL_LITERAL_$(unit))=$@.$(unit).compact)
 
+# viMgrMain's function-local retrace counter starts the discarded BSS section.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_vimgr.c.o: private RETAIL_BSS_SYMBOL := D_80037E30
+
 $(STANDARD_GENERATED_SLICE_O_FILES): $(BUILD_DIR)/$(SRC_DIR)/game/generated_%.c.o: \
 		$(SRC_DIR)/game/generated_%.c $$(call generated_slice_asm,$$*) ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
 	$(CC) -c -32 $(CFLAGS) $(RETAIL_PRIMARY_FLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<
@@ -950,7 +953,7 @@ $(STANDARD_GENERATED_SLICE_O_FILES): $(BUILD_DIR)/$(SRC_DIR)/game/generated_%.c.
 	$(if $(RETAIL_LITERAL_UNITS),$(foreach unit,$(RETAIL_LITERAL_UNITS),$(CC) -c -32 $(CFLAGS) $(RETAIL_PRIMARY_FLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.$(unit).compact $(SRC_DIR)/game/$(unit).c &&) :)
 	$(if $(RETAIL_EFFECT_POOL),$(PYTHON) ../scripts/verify-game-effect-pools.py $(RETAIL_RODATA_SYMBOL) $@.compact)
 	$(if $(RETAIL_POOL_CHECK),$(PYTHON) ../tools/$(RETAIL_POOL_CHECK) $@.compact $(literal_objects))
-	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,$*) $@.padded.s --word-patches retail_word_patches.us.csv --filename $(basename $(notdir $<)) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL)) $(foreach fn,$(RETAIL_UNROLLED_FUNCTIONS),--function-object $(fn)=$@.unrolled.compact) $(if $(RETAIL_PAIRED_FUNCTION),--function-object $(RETAIL_PAIRED_FUNCTION)=$@.paired.compact) $(foreach fn,$(RETAIL_ORDERED_FUNCTIONS),--preserve-relocation-order $(fn)) $(literal_objects)
+	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,$*) $@.padded.s --word-patches retail_word_patches.us.csv --filename $(basename $(notdir $<)) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL)) $(if $(RETAIL_BSS_SYMBOL),--bss-symbol $(RETAIL_BSS_SYMBOL)) $(foreach fn,$(RETAIL_UNROLLED_FUNCTIONS),--function-object $(fn)=$@.unrolled.compact) $(if $(RETAIL_PAIRED_FUNCTION),--function-object $(RETAIL_PAIRED_FUNCTION)=$@.paired.compact) $(foreach fn,$(RETAIL_ORDERED_FUNCTIONS),--preserve-relocation-order $(fn)) $(literal_objects)
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $@.padded.s $(if $(RETAIL_UNROLLED_FUNCTIONS),$@.unrolled.compact) $(if $(RETAIL_PAIRED_FUNCTION),$@.paired.compact) $(foreach unit,$(RETAIL_LITERAL_UNITS),$@.$(unit).compact)
 
