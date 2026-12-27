@@ -596,8 +596,7 @@ void func_1514AB5C(f32 x, f32 y, f32 coordinateZ, f32 radiusRange, s16 count,
     s32 span;
 
     if (count > 0) {
-        params.resource0 = 0x6231;
-        params.resource1 = 0x1A4D;
+        params.resource0 = 0x6231; params.resource1 = 0x1A4D;
         params.red = 0;
         params.green = 0;
         params.blue = 0;
@@ -615,7 +614,7 @@ void func_1514AB5C(f32 x, f32 y, f32 coordinateZ, f32 radiusRange, s16 count,
         params.coefficient1 = 0.7f;
         span = lifetimeRange + 1;
         do {
-            angle = func_150ADA20();
+            angle = func_150ADA20() & 255;
             quarter = func_151423D8((u8)(angle - 64));
             sample = func_151423D8(angle);
             radius = func_150ADA68() * radiusRange;

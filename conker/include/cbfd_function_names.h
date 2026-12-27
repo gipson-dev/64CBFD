@@ -862,4 +862,6 @@
 
 #define func_150F03F8 emitPairedAttachmentEffects
 
+#define func_1514AB5C emitRandomRadialBurst
+
 #endif
