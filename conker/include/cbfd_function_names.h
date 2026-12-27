@@ -753,4 +753,8 @@
 
 #define func_15039CC8 updateActorCategoryFlags
 
+#define func_15031E2C advanceMirroredNodeValue
+#define func_150337E4 toggleTimedNodeValue
+#define func_15033E00 rejectNodeForActorStateThree
+
 #endif

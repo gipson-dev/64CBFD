@@ -1035,20 +1035,17 @@ void func_15031C14(u8 *node) {
     }
 }
 
-s32 func_15031E2C(u8 *arg0, s32 arg1) {
-    s32 temp_v1 = *(s32 *) (arg0 + 0x38);
-    s32 idx = temp_v1;
-    s32 val;
+s32 func_15031E2C(u8 *node, u8 *actor) {
+    s32 index = *(s32 *)(node + 0x38);
 
-    if (idx >= 3) {
-        idx = 5 - idx;
+    /* The six steps visit entries 0, 1, 2, 2, 1, 0. */
+    if (index >= 3) {
+        index = 5 - index;
     }
-    val = D_800902BC[idx];
-    temp_v1 = temp_v1 + 1;
-    *(s32 *) (arg0 + 0x38) = temp_v1;
-    *(s16 *) (arg0 + 0x18) = val;
-    if (temp_v1 >= 6) {
-        *(s32 *) (arg0 + 0x38) = 0;
+    *(s16 *)(node + 0x18) = D_800902BC[index];
+    ++*(s32 *)(node + 0x38);
+    if (*(s32 *)(node + 0x38) >= 6) {
+        *(s32 *)(node + 0x38) = 0;
     }
     return 0;
 }
@@ -1880,13 +1877,13 @@ s32 func_1503378C(u8 *arg0, u8 *arg1) {
     return 1;
 }
 
-s32 func_150337E4(u8 *arg0, s32 arg1) {
-    *(s32 *) (arg0 + 0x38) += D_800BE9E4;
-    if (*(s32 *) (arg0 + 0x38) >= 0x10) {
-        *(s32 *) (arg0 + 0x38) = 0;
-        *(s32 *) (arg0 + 0x3C) = *(s32 *) (arg0 + 0x3C) ^ 1;
+s32 func_150337E4(u8 *node, u8 *actor) {
+    *(s32 *)(node + 0x38) += D_800BE9E4;
+    if (*(s32 *)(node + 0x38) >= 0x10) {
+        *(s32 *)(node + 0x38) = 0;
+        *(s32 *)(node + 0x3C) ^= 1;
     }
-    *(s16 *) (arg0 + 0x18) = D_800902FC[*(s32 *) (arg0 + 0x3C)];
+    *(s16 *)(node + 0x18) = D_800902FC[*(s32 *)(node + 0x3C)];
     return 0;
 }
 
@@ -2039,8 +2036,8 @@ s32 func_15033BDC(u8 *packet, s32 *value, s32 *volume, s32 *pan,
     return 1;
 }
 
-s32 func_15033E00(s32 arg0, u8 *arg1) {
-    if (arg1[5] == 3) {
+s32 func_15033E00(u8 *node, u8 *actor) {
+    if (actor[5] == 3) {
         return 1;
     }
     return 0;

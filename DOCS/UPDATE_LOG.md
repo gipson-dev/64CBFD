@@ -1,5 +1,9 @@
 # Update Log
 
+## Game scene node callbacks - 2026-12-26
+
+[Note 4424](WORKING_NOTES/4424-game-scene-node-callbacks-20261226.md) records one new direct match and 12 fewer guards. Direct counts reach 4,785 of 5,919 (80.84%) overall and 4,170 of 5,246 (79.49%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game actor category flags - 2026-12-26
 
 [Note 4423](WORKING_NOTES/4423-game-actor-category-flags-20261226.md) records 24 fewer guards in updateActorCategoryFlags. Direct counts remain 4,784 of 5,919 (80.82%) overall and 4,169 of 5,246 (79.47%) in Game. All linked functions and the complete US ROM match retail.
