@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game scene node pass - 2026-12-26
+
+[Note 4426](WORKING_NOTES/4426-game-scene-node-pass-20261226.md) records a direct match for renderSceneNodePass and 100 fewer guards. Direct counts reach 4,788 of 5,919 (80.89%) overall and 4,173 of 5,246 (79.55%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game scene node resources - 2026-12-26
 
 [Note 4425](WORKING_NOTES/4425-game-scene-node-resources-20261226.md) records two new direct matches and 19 fewer guards. Direct counts reach 4,787 of 5,919 (80.88%) overall and 4,172 of 5,246 (79.53%) in Game. All linked functions and the complete US ROM match retail.

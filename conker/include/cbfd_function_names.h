@@ -760,4 +760,6 @@
 #define func_1502FFD8 initializeSceneNodeResources
 #define func_150333A8 updateAttachedNodeOpacity
 
+#define func_15030E08 renderSceneNodePass
+
 #endif

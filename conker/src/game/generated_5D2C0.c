@@ -590,6 +590,13 @@ void func_15030D54(register u8 *node, f32 x, f32 y, f32 z, f32 angle_x, f32 angl
 s32 func_1506196C(u8 *, s32);
 Gfx *func_150311C4(Gfx *, u8 *, u8 *, s32, s32);
 
+/* SLLV uses the low five bits of the view or display-list index. */
+#if defined(__sgi) && !defined(__GNUC__)
+#define NODE_LIST_BIT(index) (1U << (index))
+#else
+#define NODE_LIST_BIT(index) (1U << ((u32)(index) & 31))
+#endif
+
 /* Filter the scene list, preserving each next link across provider calls. */
 Gfx *func_15030E08(Gfx *cursor, s32 view, s32 mode) {
     u8 *node;
@@ -607,7 +614,7 @@ Gfx *func_15030E08(Gfx *cursor, s32 view, s32 mode) {
             }
             actor = func_15083E90(node[0]);
             if (actor == NULL || *(u32 *)(actor + 0x1D4) == 0 ||
-                ((u32)actor[0x74] & (1U << (view & 31))) == (1U << (view & 31))) {
+                ((u32)actor[0x74] & NODE_LIST_BIT(view)) == NODE_LIST_BIT(view)) {
                 node = next;
                 continue;
             }
@@ -710,13 +717,6 @@ struct ProjectionDisplayDescriptor61D10;
 Gfx *func_15035D6C(Gfx *, struct ProjectionDisplayDescriptor61D10 *, s32, s32, s32);
 
 #define NODE_ACTOR_SLOT(actor) ((s32)((u32)(actor) - (u32)D_800CC2D0) / 0x32C)
-
-/* SLLV uses the low five bits of the display-list index. */
-#if defined(__sgi)
-#define NODE_LIST_BIT(index) (1U << (index))
-#else
-#define NODE_LIST_BIT(index) (1U << ((u32)(index) & 31))
-#endif
 
 /* Render one scene node using the actor's matrices and per-view lights. */
 Gfx *func_150311C4(Gfx *cursor, u8 *node, u8 *actor, s32 view, s32 mode) {
