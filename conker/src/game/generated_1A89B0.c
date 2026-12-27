@@ -76,7 +76,8 @@ s32 func_1517B6E8(s16 *input, s16 *output, s32 *counter, u8 *alpha) {
     s32 scaled;
 
     if (current >= 0x600) {
-        output[1] = (current >> 6) + input[1] - 24;
+        /* Use the initial count for Y, then re-read the counter after each store. */
+        output[1] = input[1] + (scaled = current >> 6) - 24;
         output[0] = input[0] + (*counter >> 8) - 6;
         scaled = ((*alpha << 7) / ((*counter >> 6) - 23)) >> 4;
         if (scaled < *alpha) {

@@ -725,4 +725,6 @@
 
 #define func_150EF910 handleOwnerLinkEvent
 
+#define func_1517B6E8 adjustVertexPositionAndAlpha
+
 #endif
