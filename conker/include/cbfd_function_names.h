@@ -864,4 +864,7 @@
 
 #define func_1514AB5C emitRandomRadialBurst
 
+#define func_1514E00C attachSize20EffectPacket
+#define func_1514E194 attachSize16EffectPacket
+
 #endif
