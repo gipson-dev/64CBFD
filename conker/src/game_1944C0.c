@@ -934,51 +934,62 @@ Gfx *func_15168C4C(Gfx *output, void *record, s16 view) {
     gSPDisplayList(output++, state->displayList);
     return output;
 }
-void func_15168E34(s32 *arg0, s32 arg1) {
-    s32 temp_v0;
-
-    temp_v0 = *arg0;
-    if (!(temp_v0 & 0x0F000000)) {
-        *arg0 = temp_v0 + arg1;
-    }
-}
-void func_15168E54(void *arg0, void *arg1) {
-    s8 *cur;
-    s32 i = 0;
+typedef struct {
     s8 opcode;
+    u8 arguments[2];
+    u8 selector;
+    s32 address;
+} ResourceCommand;
 
-    cur = arg0;
-    if (*(volatile s8 *)cur != -0x21) {
-        opcode = *(volatile s8 *)cur;
-        do {
-            if ((1 == opcode) || ((-0x24 == opcode) && (0xE == ((u8 *)cur)[3]))) {
-                func_15168E34((s32 *)(cur + 4), (s32)arg1);
-            }
-            i++;
-            cur = (s8 *)((i << 3) + (s32)arg0);
-            opcode = *(volatile s8 *)cur;
-        } while (-0x21 != opcode);
+
+// Signed opcodes 0x01 and 0xDC (selector 0x0E) carry addresses. 0xDF ends the list.
+#define RESOURCE_COMMAND_AT(data, index) ((ResourceCommand *)(((index) << 3) + (s8 *)(data)))
+
+/* Add the resource base only when the segment nibble is clear. */
+void func_15168E34(s32 *address, s32 base) {
+    s32 value = *address;
+
+    if (!(value & 0x0F000000)) {
+        *address = (u32)value + (u32)base;
     }
 }
-void func_15168F08(s8 *arg0, s32 arg1) {
-    s8 *cur;
-    s32 i = 0;
-    s8 opcode;
 
-    cur = arg0;
-    if (*(volatile s8 *)cur != -0x21) {
-        opcode = *(volatile s8 *)cur;
+void func_15168E54(void *data, void *resource) {
+    ResourceCommand *command;
+    s32 index = 0;
+
+    if (*(s8 *)data != -0x21) {
         do {
-            i++;
-            if ((1 == opcode) || ((-0x24 == opcode) && (0xE == ((u8 *)cur)[3]))) {
-                *(s32 *)(cur + 4) &= 0xFFFFFF;
-                *(s32 *)(cur + 4) += arg1;
+            command = RESOURCE_COMMAND_AT(data, index);
+            if (command->opcode == 1 ||
+                (command->opcode == -0x24 && command->selector == 0xE)) {
+                func_15168E34(&command->address, (s32)resource);
             }
-            cur = arg0 + (i << 3);
-            opcode = *(volatile s8 *)cur;
-        } while (opcode != -0x21);
+            index++;
+        } while (RESOURCE_COMMAND_AT(data, index)->opcode != -0x21);
     }
 }
+
+/* This pass discards the full high byte before rebasing every selected address. */
+void func_15168F08(s8 *data, s32 base) {
+    ResourceCommand *command;
+    s32 index = 0;
+
+    if (*(s8 *)data != -0x21) {
+        do {
+            command = RESOURCE_COMMAND_AT(data, index);
+            if (command->opcode == 1 ||
+                (command->opcode == -0x24 && command->selector == 0xE)) {
+                command->address &= 0xFFFFFF;
+                command->address += (u32)base;
+            }
+            index++;
+        } while (RESOURCE_COMMAND_AT(data, index)->opcode != -0x21);
+    }
+}
+
+#undef RESOURCE_COMMAND_AT
+
 /* Return the inclusive index range for the selected group. */
 void func_15168F84(s32 group, s32 *first, s32 *last) {
     if (group == 0) {

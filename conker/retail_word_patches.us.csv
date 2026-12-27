@@ -867,24 +867,6 @@ game_A28B0,func_1507A4D4,0x03C,0x010A5825,0x014D7025,-,-,Combine the first three
 game_A28B0,func_1507A4D4,0x040,0x016C1025,0x01D91025,-,-,Combine the fourth packed byte into v0,,,false
 game_A28B0,func_1507A4D4,0x044,0x01A27025,0x0102C025,-,-,Set the packed bits through retail's t8 lifetime,,,false
 game_A28B0,func_1507A4D4,0x048,0xAC6E0094,0xAC780094,-,-,Store the updated actor mask from t8,,,false
-game_1944C0,func_15168F08,0x004,0x2408FFDF,0x2407FFDF,-,-,Keep the command terminator in retail's a3 lifetime,,,false
-game_1944C0,func_15168F08,0x014,0x110E0017,0x10EE0017,-,-,Test the opening opcode against retail's a3 terminator,,,false
-game_1944C0,func_15168F08,0x018,0x3C0C00FF,0x3C0B00FF,-,-,Materialize the command-address mask through retail's t3 lifetime,,,false
-game_1944C0,func_15168F08,0x020,0x358CFFFF,0x356BFFFF,-,-,Complete the command-address mask through retail's t3 lifetime,,,false
-game_1944C0,func_15168F08,0x024,0x240B000E,0x240A000E,-,-,Keep the secondary command byte in retail's t2 lifetime,,,false
-game_1944C0,func_15168F08,0x028,0x240AFFDC,0x2409FFDC,-,-,Keep the extended command opcode in retail's t1 lifetime,,,false
-game_1944C0,func_15168F08,0x02C,0x24090001,0x24080001,-,-,Keep the direct command opcode in retail's t0 lifetime,,,false
-game_1944C0,func_15168F08,0x030,0x10A90006,0x11050006,-,-,Compare the direct opcode using retail's t0 and a1 operands,,,false
-game_1944C0,func_15168F08,0x038,0x54AA000A,0x5525000A,-,-,Compare the extended opcode using retail's t1 and a1 operands,,,false
-game_1944C0,func_15168F08,0x03C,0x000278C0,0x000270C0,-,-,Scale the command index through retail's t6 lifetime,,,false
-game_1944C0,func_15168F08,0x044,0x556F0007,0x554F0007,-,-,Compare the secondary byte from retail's t2 lifetime,,,false
-game_1944C0,func_15168F08,0x048,0x000278C0,0x000270C0,-,-,Scale the command index through retail's t6 branch-delay lifetime,,,false
-game_1944C0,func_15168F08,0x050,0x030CC824,0x030BC824,-,-,Apply the address mask from retail's t3 lifetime,,,false
-game_1944C0,func_15168F08,0x058,0x03267021,0x03266821,-,-,Add the relocation base through retail's t5 lifetime,,,false
-game_1944C0,func_15168F08,0x05C,0xAC6E0004,0xAC6D0004,-,-,Store the relocated word from retail's t5 lifetime,,,false
-game_1944C0,func_15168F08,0x060,0x000278C0,0x000270C0,-,-,Scale the next command index through retail's t6 lifetime,,,false
-game_1944C0,func_15168F08,0x064,0x01E41821,0x01C41821,-,-,Advance the command cursor from retail's t6 lifetime,,,false
-game_1944C0,func_15168F08,0x06C,0x14A8FFF0,0x14E5FFF0,-,-,Test the loop opcode against retail's a3 terminator,,,false
 generated_1E37D0,func_151B70B4,0x010,0x00C03825,0x00C04025,-,-,Keep the normalized event byte in retail's t0 lifetime,0x2401002D,-,false
 generated_1E37D0,func_151B70B4,0x014,0x14C00009,0x8C470000,-,-,Load the current pointer before the zero-event branch,0x14C0000A,-,false
 generated_1E37D0,func_151B70B4,0x018,0x8C430000,0x00E01825,-,-,Copy the current pointer into the zero-event comparison lifetime,,,false
@@ -8165,15 +8147,6 @@ generated_B3020,func_15086BD0,0x040,0x84490002,0x84CA0002,-,-,Normalize sentinel
 generated_B3020,func_15086BD0,0x058,0x84CD0004,0x846C0004,-,-,Normalize sentinel-gated coordinate distance schedule,,,false
 generated_B3020,func_15086BD0,0x05C,0x844C0004,0x84CD0004,-,-,Normalize sentinel-gated coordinate distance schedule,,,false
 generated_B3020,func_15086BD0,0x090,0x00000000,0x00000000,-,-,Retain duplicate coordinate distance return,0x03E00008,-,false
-game_1944C0,func_15168E54,0x38,0x02203025,0x02201825,-,-,Normalize closed attachment cursor-opcode register allocation,,,false
-game_1944C0,func_15168E54,0x44,0x82230000,0x82220000,-,-,Normalize closed attachment cursor-opcode register allocation,,,false
-game_1944C0,func_15168E54,0x50,0x10740006,0x12820006,-,-,Normalize closed attachment register allocation and equality operand order,,,false
-game_1944C0,func_15168E54,0x54,0x24C40004,0x24640004,-,-,Normalize closed attachment cursor-opcode register allocation,,,false
-game_1944C0,func_15168E54,0x58,0x54750007,0x56A20007,-,-,Normalize closed attachment register allocation and equality operand order,,,false
-game_1944C0,func_15168E54,0x60,0x90CF0003,0x906F0003,-,-,Normalize closed attachment cursor-opcode register allocation,,,false
-game_1944C0,func_15168E54,0x7C,0x03113021,0x03111821,-,-,Normalize closed attachment cursor-opcode register allocation,,,false
-game_1944C0,func_15168E54,0x80,0x80C30000,0x80620000,-,-,Normalize closed attachment cursor-opcode register allocation,,,false
-game_1944C0,func_15168E54,0x84,0x1473FFF2,0x1662FFF2,-,-,Normalize closed attachment register allocation and equality operand order,,,false
 game_57FA0,func_1502B4A8,0xA0,0x000278C0,0x000270C0,-,-,Normalize closed resource-relocation bulk temporary register allocation,,,false
 game_57FA0,func_1502B4A8,0xA4,0x0005C0C0,0x000578C0,-,-,Normalize closed resource-relocation bulk temporary register allocation,,,false
 game_57FA0,func_1502B4A8,0xA8,0x03043021,0x01E43021,-,-,Normalize closed resource-relocation bulk temporary register allocation,,,false

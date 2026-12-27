@@ -1,5 +1,9 @@
 # Update Log
 
+## Game resource command relocation - 2026-12-27
+
+[Note 4543](WORKING_NOTES/4543-game-resource-command-relocation-20261227.md) records two new direct matches and 27 guards removed from the command walkers. Compiler-only matches reach 4,883 of 5,919 (82.50%). All linked C functions and the complete US ROM match retail.
+
 ## Game object list links - 2026-12-27
 
 [Note 4542](WORKING_NOTES/4542-game-object-list-links-20261227.md) records four guards removed from prependObjectToList. Compiler-only matches reach 4,881 of 5,919 (82.46%). All linked C functions and the complete US ROM match retail.

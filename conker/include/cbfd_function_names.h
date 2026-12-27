@@ -998,4 +998,8 @@
 #define func_15168A9C unlinkObjectFromList
 #define func_15168B10 moveObjectToColumn
 
+#define func_15168E34 rebaseUnsegmentedAddress
+#define func_15168E54 relocateResourceCommands
+#define func_15168F08 rebaseDisplayListOffsets
+
 #endif
