@@ -105,7 +105,8 @@ void func_151082D0(struct260 *record) {
                 particle.position.x += state->region[0];
                 particle.position.z += state->region[2];
                 particle.position.y = state->region[1] + state->region[4] * func_150ADA68();
-                particle.renderFlags = ((func_150ADA20() & 1) ? 0x40 : 0) | 0xC000;
+                /* Keep the filter and callback flags separate for IDO's register allocation. */
+                particle.renderFlags = ((func_150ADA20() & 1) ? 0x40 : 0) | 0x8000 | 0x4000;
                 particle.color1B = (func_150ADA20() & 127) + 128;
                 created = func_15130280(&particle, 2, NULL, sizeof(extra), record->pad0[12], record->pad0[1]);
                 if (created != NULL) {

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game region emitter - 2026-12-27
+
+[Note 4438](WORKING_NOTES/4438-game-region-emitter-20261227.md) records a direct match for emitRegionParticles and nine fewer guard rows. Direct counts reach 4,800 of 5,919 (81.09%) overall and 4,185 of 5,246 (79.78%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game trail and box - 2026-12-27
 
 [Note 4437](WORKING_NOTES/4437-game-trail-and-box-20261227.md) records direct matches for sampleTimedTrail and setBoxDimensionsAndRatios with 31 fewer guard rows. Direct counts reach 4,799 of 5,919 (81.08%) overall and 4,184 of 5,246 (79.76%) in Game. All linked functions and the complete US ROM match retail.
