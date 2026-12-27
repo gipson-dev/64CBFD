@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game effect overlap scanner update - 2026-12-27
+
+[Note 4466](WORKING_NOTES/4466-game-effect-overlap-20261227.md) reduces hasTaggedEffectOverlap from 81 to 24 guards. Direct counts remain 4,824 of 5,919 (81.50%) overall and 4,209 of 5,246 (80.23%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game randomized model burst update - 2026-12-27
 
 [Note 4465](WORKING_NOTES/4465-game-model-burst-20261227.md) records a direct match for emitRandomizedModelBurst and removes the final 69 guards from this function. Direct counts reach 4,824 of 5,919 (81.50%) overall and 4,209 of 5,246 (80.23%) in Game. All linked functions and the complete US ROM match retail.

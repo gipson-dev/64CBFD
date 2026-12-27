@@ -839,4 +839,6 @@
 
 #define func_15152190 emitRandomizedModelBurst
 
+#define func_151555AC hasTaggedEffectOverlap
+
 #endif
