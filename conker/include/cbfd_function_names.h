@@ -723,4 +723,6 @@
 
 #define func_150BBB5C emitActorBurstAndTrails
 
+#define func_150EF910 handleOwnerLinkEvent
+
 #endif

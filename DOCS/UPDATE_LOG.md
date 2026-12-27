@@ -1,5 +1,9 @@
 # Update Log
 
+## Game owner link event - 2026-12-26
+
+[Note 4408](WORKING_NOTES/4408-game-owner-link-event-direct-20261226.md) records one direct match and one fewer guard. Direct matches reach 4,773 of 5,919 (80.64%), including 4,158 of 5,246 Game functions (79.26%). All linked C functions and the complete US ROM match retail.
+
 ## Game actor burst - 2026-12-26
 
 [Note 4407](WORKING_NOTES/4407-game-actor-burst-direct-20261226.md) records one direct match and two fewer guards. Direct matches reach 4,772 of 5,919 (80.62%), including 4,157 of 5,246 Game functions (79.24%). All linked C functions and the complete US ROM match retail.

@@ -505,12 +505,12 @@ void func_150EF910(u8 *owner, s32 eventAddress, u8 command) {
             func_1516972C((struct102 *)owner);
         }
     } else if (command == 0x2D) {
-        u8 *current = links[0].owner;
-        u8 *first = event->before;
-        if (first == current) {
+        /* Re-read the event after updating the first link in case the records overlap. */
+        u8 *first;
+        if ((first = event->before) == links[0].owner) {
             links[0].owner = event->after;
             links[0].identity = event->after_identity;
-        } else if (event->after == current) {
+        } else if (event->after == links[0].owner) {
             links[0].owner = event->before;
             links[0].identity = event->before_identity;
         }
