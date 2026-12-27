@@ -19359,26 +19359,6 @@ game_C8950,func_1509B950,0x40,0xA6030004,0xA6020004,-,-,Normalize closed zero ta
 game_1FFF60,func_151D3130,0x8C,0x0011402B,0x02208025,-,-,Normalize closed child-chain loop backedge and next-kind preload,,,false
 game_1FFF60,func_151D3130,0x90,0x1500FFF1,0x5620FFF2,-,-,Normalize closed child-chain loop backedge and next-kind preload,,,false
 game_1FFF60,func_151D3130,0x94,0x02208025,0x8202002A,-,-,Normalize closed child-chain loop backedge and next-kind preload,,,false
-generated_142560,func_1511617C,0x000,0x27BDFFE0,0x27BDFFD8,-,-,Normalize height response closed private frame and FP allocation,,,false
-generated_142560,func_1511617C,0x024,0xAFA40020,0xAFA40028,-,-,Normalize height response closed private frame and FP allocation,,,false
-generated_142560,func_1511617C,0x03C,0x8FA40020,0x8FA40028,-,-,Normalize height response closed private frame and FP allocation,,,false
-generated_142560,func_1511617C,0x094,0xC4280000,0xC42A0000,R_MIPS_LO16:D_800A2FA8,R_MIPS_LO16:D_800A2FA8,Normalize height response closed private frame and FP allocation,,,false
-generated_142560,func_1511617C,0x0A0,0x44825000,0x44823000,-,-,Normalize height response closed private frame and FP allocation,,,false
-generated_142560,func_1511617C,0x0A4,0x468021A0,0x46802020,-,-,Normalize height response closed private frame and FP allocation,,,false
-generated_142560,func_1511617C,0x0A8,0x46805420,0x46803220,-,-,Normalize height response closed private frame and FP allocation,,,false
-generated_142560,func_1511617C,0x0AC,0x46083002,0x460A0402,-,-,Normalize height response closed private frame and FP allocation,,,false
-generated_142560,func_1511617C,0x0B0,0x46008480,0x46104480,-,-,Normalize height response closed private frame and FP allocation,,,false
-generated_142560,func_1511617C,0x0E4,0xC42A0000,0xC4300000,R_MIPS_LO16:D_800A2FAC,R_MIPS_LO16:D_800A2FAC,Normalize height response closed private frame and FP allocation,,,false
-generated_142560,func_1511617C,0x0F0,0x44828000,0x44825000,-,-,Normalize height response closed private frame and FP allocation,,,false
-generated_142560,func_1511617C,0x0F4,0x46803220,0x46803020,-,-,Normalize height response closed private frame and FP allocation,,,false
-generated_142560,func_1511617C,0x0F8,0x468084A0,0x46805220,-,-,Normalize height response closed private frame and FP allocation,,,false
-generated_142560,func_1511617C,0x0FC,0x460A4002,0x46100482,-,-,Normalize height response closed private frame and FP allocation,,,false
-generated_142560,func_1511617C,0x100,0x46009100,0x46124100,-,-,Normalize height response closed private frame and FP allocation,,,false
-generated_142560,func_1511617C,0x118,0xC490007C,0xC48A007C,-,-,Normalize height response closed private frame and FP allocation,,,false
-generated_142560,func_1511617C,0x11C,0x44984000,0x44988000,-,-,Normalize height response closed private frame and FP allocation,,,false
-generated_142560,func_1511617C,0x124,0x468042A0,0x46808220,-,-,Normalize height response closed private frame and FP allocation,,,false
-generated_142560,func_1511617C,0x128,0x46105480,0x46085480,-,-,Normalize height response closed private frame and FP allocation,,,false
-generated_142560,func_1511617C,0x154,0x27BD0020,0x27BD0028,-,-,Normalize height response closed private frame and FP allocation,,,false
 generated_1B8F40,func_1518BBF4,0x020,0x12000025,0x12000026,-,-,Retarget null-owner exit across the closed loop-rotation word,,,false
 generated_1B8F40,func_1518BBF4,0x0B0,0x1674FFE4,0xA22E0000,-,-,Place the depth decrement store before the rotated back edge,,,false
 generated_1B8F40,func_1518BBF4,0x0B4,0xA22E0000,0x5674FFE4,-,-,Rotate the next-row depth load into the likely back-edge delay slot,0x822E0000,,false

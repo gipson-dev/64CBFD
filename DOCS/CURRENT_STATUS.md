@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game height offset direct match - 2026-12-27
+
+[Note 4528](WORKING_NOTES/4528-game-height-offset-direct-20261227.md) records the direct match for updateHeightOffsetResponse. Removing its final 20 guards brings compiler-only matches to 4,869 of 5,919 (82.26%). All linked C functions and the complete US ROM match retail.
+
 ## Game height offset response - 2026-12-27
 
 [Note 4527](WORKING_NOTES/4527-game-height-offset-response-20261227.md) records seven fewer guards for updateHeightOffsetResponse. Compiler-only matches remain at 4,868 of 5,919 (82.24%). All linked C functions and the complete US ROM match retail.

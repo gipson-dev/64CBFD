@@ -1,4 +1,4 @@
-"""Check the height response before and after stack and FP register guards."""
+"""Check the height response directly against the linked US image."""
 import csv
 from pathlib import Path
 import shlex
@@ -17,9 +17,7 @@ OWNER = 'src/game/generated_142560.c'
 
 def verify(tmp, source, manifest):
     with manifest.open() as stream:
-        guards = [(int(r['offset'], 0), int(r['expected'], 0), int(r['replacement'], 0))
-                  for r in csv.DictReader(stream) if r['function'] == core.FUNCTION]
-    assert len(guards) == 20
+        assert not any(r['function'] == core.FUNCTION for r in csv.DictReader(stream))
     obj = f'build/{OWNER}.o'
     plan = subprocess.check_output(['make', '-Bn', obj], cwd=GAME, text=True)
     line, = [l for l in plan.splitlines() if f' -o {obj}.compact ' in l]
@@ -28,8 +26,7 @@ def verify(tmp, source, manifest):
     code, refs = core.payload(raw)
     target, bindings = core.payload(GAME / obj)
     assert len(code) == len(target) == 344 and refs == bindings == core.BINDINGS
-    assert guards == [(i * 4, a, b) for i, (a, b) in enumerate(zip(
-        struct.unpack('>86I', code), struct.unpack('>86I', target))) if a != b]
+    assert code == target
     text = source.read_text()
     start = text.index('void ' + core.FUNCTION + '(')
     # The native fixture exposes element zero of the type table as a scalar.
@@ -50,15 +47,10 @@ def verify(tmp, source, manifest):
         direct = oracle.link(raw, 'direct', entry, symbols)
         if not i and not alias:
             assert tuple(padded) == retail
-        normalized = direct.copy()
-        for offset, old, new in guards:
-            mask = 0xFFFF0000 if offset in refs else 0xFFFFFFFF
-            word = direct[offset // 4]
-            assert word & mask == old
-            normalized[offset // 4] = (word & ~mask) | new
-        assert normalized == padded
-        # The existing oracle reserves four slots for exact forms and slot five for raw IDO.
-        return symbols, entry, [padded, normalized, padded, normalized, direct]
+        assert direct == padded
+        # Both streams use the retail 40-byte frame. The historical fifth slot
+        # models the old 32-byte frame and no longer applies.
+        return symbols, entry, [padded, direct]
 
     with patch.multiple(oracle, r=GAME.parent, o=tmp, source=config, programs=programs):
         print(oracle.installer())
