@@ -1,5 +1,9 @@
 # Update Log
 
+## Game menu radial packet - 2026-12-27
+
+[Note 4498](WORKING_NOTES/4498-game-menu-radial-packet-20261227.md) records 35 fewer guards for emitMenuRadialPacket. Compiler-only matches remain at 4,845 of 5,919 (81.86%). All 5,919 linked C functions and the complete US ROM match retail.
+
 ## Game ground impact sound - 2026-12-27
 
 [Note 4497](WORKING_NOTES/4497-game-ground-impact-sound-20261227.md) records the direct match for probeGroundAndPlayImpactSound. Removing all 11 guards brings compiler-only matches to 4,845 of 5,919 (81.86%). All 5,919 linked C functions and the complete US ROM match retail.

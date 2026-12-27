@@ -904,4 +904,6 @@
 
 #define func_151AE6B0 probeGroundAndPlayImpactSound
 
+#define func_150B879C emitMenuRadialPacket
+
 #endif

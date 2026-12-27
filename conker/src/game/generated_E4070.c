@@ -1011,11 +1011,11 @@ s32 func_150B879C(s32 kind, s16 index, f32 x, f32 y, f32 z,
                     f32 unused5, f32 unused6, f32 unused7, s16 heading, u8 unused9,
                     f32 unused10, s32 unused11, f32 unused12, s32 unused13, u8 slot) {
     f32 bonus;
+    void *allocated;
     MenuRadialPacketE4070 packet;
     f32 sample;
     s32 secondFlag;
     s32 firstFlag;
-    void *allocated;
 
     bonus = D_8009FD8C;
     packet.field1D = 41;
