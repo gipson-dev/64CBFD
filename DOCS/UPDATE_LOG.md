@@ -1,5 +1,9 @@
 # Update Log
 
+## Game actor render dispatch - 2026-12-26
+
+[Note 4430](WORKING_NOTES/4430-game-actor-render-dispatch-20261226.md) records a direct match for dispatchActorRender and 177 fewer guard rows. Direct counts reach 4,791 of 5,919 (80.94%) overall and 4,176 of 5,246 (79.60%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game sound mask - 2026-12-26
 
 [Note 4429](WORKING_NOTES/4429-game-sound-mask-20261226.md) records a direct match for playRandomMaskedSound and 31 fewer guard rows. Direct counts reach 4,790 of 5,919 (80.93%) overall and 4,175 of 5,246 (79.58%) in Game. All linked functions and the complete US ROM match retail.

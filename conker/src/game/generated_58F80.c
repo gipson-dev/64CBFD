@@ -51,7 +51,7 @@ extern Gfx D_80084160[], D_80084190[];
 extern s32 D_8003C8E0;
 s32 func_1506196C(ActorDisplay58F80 *actor, s32 view);
 Gfx *func_1502C408(Gfx *, s32);
-Gfx *func_1502C974();
+Gfx *func_1502C974(Gfx *, s32, s32, s32, s32);
 Gfx *func_150368C4(Gfx *commands, s32 slot, s32 view);
 Gfx *func_15030E08(Gfx *commands, s32 view, s32 mode);
 
@@ -578,13 +578,21 @@ void func_1502D54C(s32, s32 *);
 void func_1502D630(u8 *, s32 *, s32);
 Gfx *func_1502CCFC(Gfx *, s32, s32, u8 *, s32, s32 *, s32, s32);
 
+/* SLLV masks the view index on MIPS. Keep the full signed view for callbacks. */
+#if defined(__sgi) && !defined(__GNUC__)
+#define ACTOR_VIEW_BIT(view) (1U << (view))
+#else
+#define ACTOR_VIEW_BIT(view) (1U << ((u32)(view) & 31))
+#endif
+
+/* Select the actor matrix and alpha, then submit the display list. */
 Gfx *func_1502C974(Gfx *commands, s32 slot, s32 view, s32 mode, s32 extra) {
-    Gfx *original;
-    u8 *actor;
-    u8 *matrix;
-    s32 parameters[4];
     s32 tier;
+    u8 *actor;
+    s32 parameters[4];
     s32 alpha;
+    u8 *matrix;
+    Gfx *original;
     s32 overflow;
 
     original = commands;
@@ -594,7 +602,7 @@ Gfx *func_1502C974(Gfx *commands, s32 slot, s32 view, s32 mode, s32 extra) {
         }
     }
     actor = (u8 *)D_800CC2D0 + (u32)slot * 0x32C;
-    if ((actor[0x74] & (1U << (view & 31))) == (1U << (view & 31))) {
+    if ((actor[0x74] & ACTOR_VIEW_BIT(view)) == ACTOR_VIEW_BIT(view)) {
         return commands;
     }
     if (func_1506196C((ActorDisplay58F80 *)actor, view) == 0) {
@@ -617,26 +625,28 @@ Gfx *func_1502C974(Gfx *commands, s32 slot, s32 view, s32 mode, s32 extra) {
     }
     alpha = func_1506196C((ActorDisplay58F80 *)actor, view);
     if (alpha < 255) {
-        u8 *owner = *(u8 **)(actor + 0x318);
-        if (owner != NULL && *(s32 *)(owner + 0x2C) == 0x100 && view != actor[0x127]) {
+        if (*(u8 **)(actor + 0x318) != NULL &&
+            *(s32 *)(*(u8 **)(actor + 0x318) + 0x2C) == 0x100 &&
+            view != actor[0x127]) {
             alpha = 255;
         }
     }
     if (mode == 4) {
-        matrix = D_800DF7C0;
         alpha = (s32)((u32)D_800DF7C4 * (u32)alpha) >> 8;
+        matrix = D_800DF7C0;
     } else {
         matrix = *(u8 **)(actor + 0x1D4);
     }
     commands = (Gfx *)func_1502CCFC(commands, slot, view, matrix, alpha, parameters, mode, extra);
     overflow = (D_800BEBA4 < ((s32)((u32)commands - (u32)D_800BE9C8[D_800BE9C0]) >> 3)) ? 1 : 0;
-    if (overflow == 0) {
-        return commands;
-    } else {
+    /* Roll back only the cursor if the renderer exceeded the active buffer. */
+    if (overflow) {
         return original;
     }
     return commands;
 }
+
+#undef ACTOR_VIEW_BIT
 
 extern u8 D_800D9B68[], D_800D9B78[];
 void func_1502EC34(u8 *, s32 *, s32 *, s32 *, s32 *);

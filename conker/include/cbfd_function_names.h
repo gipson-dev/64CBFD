@@ -768,4 +768,6 @@
 
 #define func_1509F354 playRandomMaskedSound
 
+#define func_1502C974 dispatchActorRender
+
 #endif
