@@ -129,6 +129,7 @@ void func_150B06B0(u8 *actor, struct127 *direction, u8 channel, s32 context) {
         func_15152190(&normal, D_8009F818, D_8009F81C, 1, 0.0f, 0, channel, context);
 
         /* Reuse the surface and position for both trail selectors. */
+        trail.selector = 0;
         trail.point = origin;
         trail.timeBase = D_8009F848;
         trail.timeRange = D_8009F84C;
@@ -149,9 +150,8 @@ void func_150B06B0(u8 *actor, struct127 *direction, u8 channel, s32 context) {
         trail.modeBase = 155;
         trail.modeRange = 100;
         trail.first = 16;
-        trail.second = 15;
         trail.request = 0;
-        trail.selector = 0;
+        trail.second = 15;
         trail.chance = 0.5f;
         func_15153F18(angles, &trail, TRAIL_SURFACE_150B06B0(&surface), channel, context);
         trail.selector = 1;

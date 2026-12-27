@@ -890,4 +890,6 @@
 
 #define func_150AF738 createTimedEffectRecord
 
+#define func_150B06B0 emitImpactBurstAndTrails
+
 #endif

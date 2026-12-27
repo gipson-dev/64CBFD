@@ -42,6 +42,8 @@ def verify(entry, source, words, relocations, limit, recovered):
         raw = schedule(GAME / obj, name, words, relocations)
     padded = GAME / "build" / (source + ".o")
     linked = schedule(padded, name, words, relocations)
+    if entry == 0x150B06B0:
+        assert [refs for _, refs in raw] == [refs for _, refs in linked]
     assert Counter(raw) == Counter(linked)
     with (GAME / "conker.us.bin").open("rb") as image:
         image.seek(0x2D4B0 + entry - 0x15000000)
@@ -73,3 +75,4 @@ if __name__ == "__main__":
     verify(0x151AABC4, "src/game/generated_1D6E80.c", 126, 18, 18, range(0x11C, 0x148, 4))
     verify(0x151A4590, "src/game/generated_1D0840.c", 42, 3, 11, range(0x3C, 0x6C, 4))
     verify(0x150AF738, "src/game/generated_DC6B0.c", 22, 1, 0, set())
+    verify(0x150B06B0, "src/game/generated_DDB60.c", 236, 47, 27, range(0x2A4, 0x2FC, 4))

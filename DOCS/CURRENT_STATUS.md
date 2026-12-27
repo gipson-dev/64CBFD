@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game impact trail schedule - 2026-12-27
+
+[Note 4490](WORKING_NOTES/4490-game-impact-trail-schedule-20261227.md) records seven fewer guards in emitImpactBurstAndTrails. All 47 relocation sites now match directly. Compiler-only matches remain at 4,843 of 5,919 (81.82%). All 5,919 linked C functions and the complete US ROM match retail.
+
 ## Game timed effect record - 2026-12-27
 
 [Note 4489](WORKING_NOTES/4489-game-timed-effect-direct-20261227.md) records the removal of all 15 guards from createTimedEffectRecord. Compiler-only matches now total 4,843 of 5,919 (81.82%), including 4,228 of 5,246 Game functions (80.59%). All 5,919 linked C functions and the complete US ROM match retail.
