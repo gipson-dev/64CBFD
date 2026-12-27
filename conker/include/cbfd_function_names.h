@@ -837,4 +837,6 @@
 
 #define func_15152520 emitRandomizedParticlesFromPoint
 
+#define func_15152190 emitRandomizedModelBurst
+
 #endif

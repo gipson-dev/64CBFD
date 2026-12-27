@@ -1224,13 +1224,14 @@ void *func_15132A4C(void *, s32, s32, s32, u8, s32);
  * defaults once; the other members remain unwritten unless a callback sets them. */
 void func_15152190(BurstConfiguration15152190 *input, s32 *resources, f32 *scales,
     s32 variants, f32 radius, u8 mode, u8 priority, s32 context) {
-    BurstModelDescriptor15152190 descriptor;
     u32 remaining;
-    u32 random;
+    BurstModelDescriptor15152190 descriptor;
     s16 angle;
     s16 pitch;
-    u32 selected;
+#if !defined(__sgi) || defined(__GNUC__)
+    u32 random;
     f32 sample;
+#endif
 
     descriptor.field00 = 1.0f;
     descriptor.field04 = 1.0f;
@@ -1255,36 +1256,58 @@ void func_15152190(BurstConfiguration15152190 *input, s32 *resources, f32 *scale
     descriptor.field70 = 0;
     descriptor.field72 = 12;
     descriptor.field74 = 21;
+#if !defined(__sgi) || defined(__GNUC__)
     random = (u32)func_150ADA20();
-    remaining = random % ((u32)input->countRange + 1U) + (u32)input->count;
+#endif
+    remaining = TRAIL_INTEGER(random) % ((u32)input->countRange + 1U) + (u32)input->count;
     while (remaining != 0) {
+#if !defined(__sgi) || defined(__GNUC__)
         random = (u32)func_150ADA20();
-        angle = (s16)(random % (u32)(input->angleRange + 1) + input->angle);
+#endif
+        angle = (s16)(TRAIL_INTEGER(random) % (u32)(input->angleRange + 1) + input->angle);
+#if !defined(__sgi) || defined(__GNUC__)
         random = (u32)func_150ADA20();
-        pitch = (s16)(random % (u32)(input->pitchRange + 1) + input->pitch);
+#endif
+        pitch = (s16)(TRAIL_INTEGER(random) % (u32)(input->pitchRange + 1) + input->pitch);
         descriptor.rotation[0] = func_150ADA68() * 360.0f;
         descriptor.rotation[1] = func_150ADA68() * 360.0f;
         descriptor.rotation[2] = func_150ADA68() * 360.0f;
+#if !defined(__sgi) || defined(__GNUC__)
         sample = func_150ADA68();
-        func_15143794(angle, pitch, sample * input->speedRange + input->speed, descriptor.velocity);
+#endif
+        func_15143794(angle, pitch, TRAIL_REAL(sample) * input->speedRange + input->speed, descriptor.velocity);
+#if !defined(__sgi) || defined(__GNUC__)
         sample = func_150ADA68();
-        descriptor.field40[0] = sample * (input->spread + input->spread) - input->spread;
+#endif
+        descriptor.field40[0] = TRAIL_REAL(sample) * (input->spread + input->spread) - input->spread;
+#if !defined(__sgi) || defined(__GNUC__)
         sample = func_150ADA68();
-        descriptor.field40[2] = sample * (input->spread + input->spread) - input->spread;
+#endif
+        descriptor.field40[2] = TRAIL_REAL(sample) * (input->spread + input->spread) - input->spread;
+#if !defined(__sgi) || defined(__GNUC__)
         sample = func_150ADA68();
-        descriptor.field4C = sample * input->verticalRange + input->vertical;
+#endif
+        descriptor.field4C = TRAIL_REAL(sample) * input->verticalRange + input->vertical;
+#if !defined(__sgi) || defined(__GNUC__)
         random = (u32)func_150ADA20();
-        descriptor.duration = (s16)(random % (u32)(input->lifetimeRange + 1) + input->lifetime);
+#endif
+        descriptor.duration = (s16)(TRAIL_INTEGER(random) % (u32)(input->lifetimeRange + 1) + input->lifetime);
         func_15143794(angle, pitch, radius, (f32 *)&descriptor.position);
         descriptor.position.unk0 += input->position[0];
         descriptor.position.unk4 += input->position[1];
         descriptor.position.unk8 += input->position[2];
-        random = (u32)func_150ADA20();
-        selected = random % (u32)variants;
-        descriptor.resource = (s16)resources[selected];
-        sample = func_150ADA68();
-        descriptor.field0C = scales[selected] * (input->scale + sample * input->scaleRange);
-        descriptor.field08 = descriptor.field0C;
+        /* Read the resource before the last draw, then read the live scale table. */
+        {
+            u32 selected;
+
+            selected = (u32)func_150ADA20() % (u32)variants;
+            descriptor.resource = (s16)resources[selected];
+#if !defined(__sgi) || defined(__GNUC__)
+            sample = func_150ADA68();
+#endif
+            descriptor.field0C = (input->scale + TRAIL_REAL(sample) * input->scaleRange) * scales[selected];
+            descriptor.field08 = descriptor.field0C;
+        }
         func_15132A4C(&descriptor, 3, 255, 0, priority, context);
         remaining--;
     }

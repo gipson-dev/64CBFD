@@ -1,5 +1,9 @@
 # Update Log
 
+## Game randomized model burst update - 2026-12-27
+
+[Note 4465](WORKING_NOTES/4465-game-model-burst-20261227.md) records a direct match for emitRandomizedModelBurst and removes the final 69 guards from this function. Direct counts reach 4,824 of 5,919 (81.50%) overall and 4,209 of 5,246 (80.23%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game point particle factory update - 2026-12-27
 
 [Note 4464](WORKING_NOTES/4464-game-point-particle-factory-20261227.md) records a direct match for emitRandomizedParticlesFromPoint and removes the final 66 guards from this function. Direct counts reach 4,823 of 5,919 (81.48%) overall and 4,208 of 5,246 (80.21%) in Game. All linked functions and the complete US ROM match retail.
