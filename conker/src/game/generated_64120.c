@@ -1291,8 +1291,9 @@ void func_15039CC8(struct struct127 *actor) {
     category = actor->id;
     if ((category == 0x53 && actor->unk84.uh == 0x15) ||
         D_800BE9B4 != 0) {
-        channel = descriptor;
-        for (index = 0; index < 3; index++) {
+        /* Initialize three channels in each of the descriptor arrays. */
+        index = 0;
+        for (channel = descriptor; index < 3; index++) {
             channel++;
             channel[0x2F] = 40;
             channel[0x32] = 0;
@@ -1304,8 +1305,8 @@ void func_15039CC8(struct struct127 *actor) {
         return;
     }
     selection--;
-    count = D_80098050[selection];
     types = D_80084380[selection];
+    count = D_80098050[selection];
     for (index = 0; index < count; index++) {
         if (actor->unk84.uh == types[index]) {
             actor->unk2FB |= 4;

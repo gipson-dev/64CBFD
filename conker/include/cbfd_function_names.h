@@ -751,4 +751,6 @@
 
 #define func_151B8DB0 createSegmentedOscillator
 
+#define func_15039CC8 updateActorCategoryFlags
+
 #endif
