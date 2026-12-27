@@ -229,6 +229,8 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_90840.c.o: $(SRC_DIR)/game/translation_un
 $(BUILD_DIR)/$(SRC_DIR)/game_A9D90.c.o: private RETAIL_LITERAL_UNITS := actor_response
 $(BUILD_DIR)/$(SRC_DIR)/game_A9D90.c.o: private RETAIL_LITERAL_actor_response := jtbl_8009B884_game
 $(BUILD_DIR)/$(SRC_DIR)/game_A9D90.c.o: $(SRC_DIR)/game/translation_units/actor_response.c Makefile
+$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_impact_burst := D_800A4634
+$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: $(SRC_DIR)/game/translation_units/impact_burst.c include/functions.h include/variables.h
 $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_impact_response := jtbl_800A4650_game
 $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: $(SRC_DIR)/game/translation_units/impact_response.c Makefile
 
@@ -1021,7 +1023,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1D6E80.c.o \
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_F3270.c.o \
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_F3BA0.c.o: include/game/trail.h include/game/emitter.h include/game/moving_particle.inc
 # Keep the zero-width random multiplier in the joint particle path.
-$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_UNITS := actor_part_burst scaled_part_burst two_resource_burst impact_response actor_point_burst
+$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_UNITS := actor_part_burst scaled_part_burst two_resource_burst impact_response impact_burst actor_point_burst
 $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_actor_part_burst := D_800A48C4
 $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_scaled_part_burst := D_800A4900
 $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_two_resource_burst := D_800A4960

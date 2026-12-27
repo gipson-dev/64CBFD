@@ -54,6 +54,7 @@ def check_pool(obj, value, entry, size):
         0x150F4570: (328, 332), 0x151AF388: (4, 16), 0x151B50F4: (4, 16),
     }.get(entry, (0, 4))
     pairs = {
+        0x15136F50: [(316, 320), (324, 328), (568, 572), (576, 580), (988, 992), (1000, 1004)],
         0x151B4B78: [(8, 12)],
         0x15074A94: [(44, 48), (108, 116), (68, 120), (128, 156), (164, 168), (196, 212)],
         0x1503ECA0: [(112, 124), (152, 160)],
@@ -100,7 +101,9 @@ def check_bindings(owner, args):
                "generated_49D30.c.o.compact": [("sequence_reset", "D_800969C0", 999., 0x1501D044, 400)],
                "game_476D0.c.o.compact": [("primary", "D_800968F4", 0.008726646, 0x1501B0A0, 396)],
                "game_A28B0.c.o.compact": [("packed_scale", "D_8009A144", 0.01, 0x15076D3C, 184)],
-               "game_161520.c.o.compact": [("actor_point_burst", "D_800A4950", 0.07, 0x1513A48C, 264)],
+               "game_161520.c.o.compact": [("actor_point_burst", "D_800A4950", 0.07, 0x1513A48C, 264),
+                    ("impact_burst", "D_800A4634", (0.0929, 0.0643, 1.033617973, 0.959544003,
+                     1.30000007, 1.9), 0x15136F50, 1728)],
                "generated_20A290.c.o.compact": [("primary", "D_800AB558", 0.2, 0x151DCDE0, 264)],
                "game_14FF90.c.o.compact": [("camera_target", "D_800A352C", 0.017453292, 0x151254F4, 160)],
                "generated_126F60.c.o.compact": [("resource_matrix", "D_800A1DC0", 0.3, 0x150FB188, 96)],

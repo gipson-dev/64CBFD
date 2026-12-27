@@ -818,4 +818,6 @@
 
 #define func_151CDB94 fadeTrailByHeight
 
+#define func_15136F50 emitDirectionalImpactBurst
+
 #endif

@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game directional impact burst update - 2026-12-27
+
+[Note 4456](WORKING_NOTES/4456-game-directional-impact-burst-20261227.md) records a compiler-only match for emitDirectionalImpactBurst and removal of sixteen guards. Direct counts reach 4,815 of 5,919 (81.35%) overall and 4,200 of 5,246 (80.06%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game trail height fade update - 2026-12-27
 
 [Note 4455](WORKING_NOTES/4455-game-trail-height-fade-20261227.md) records a compiler-only match for fadeTrailByHeight and removal of seven guards. Direct counts reach 4,814 of 5,919 (81.33%) overall and 4,199 of 5,246 (80.04%) in Game. All linked functions and the complete US ROM match retail.

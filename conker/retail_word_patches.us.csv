@@ -84630,22 +84630,6 @@ game_161520,func_15135DD0,0x47C,0x1A400058,0x1A400059,-,-,Preserve joint particl
 game_161520,func_15135DD0,0x518,0x460A8100,0x460A8100,-,-,Restore the setup instruction before the random draw,0xE7A400D4,-,false
 game_161520,func_15135DD0,0x520,0xE7A400D4,0x00000000,-,-,Restore the empty call delay slot,,,false
 game_161520,func_15135DD0,0x5D8,0x1640FFAF,0x1640FFAE,-,-,Preserve joint particle loop and exit destinations,,,false
-game_161520,func_15136F50,0x13C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4634,Bind impact burst parameter to retail literal,,,false
-game_161520,func_15136F50,0x140,0xC428028C,0xC4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4634,Bind impact burst parameter to retail literal,,,false
-game_161520,func_15136F50,0x144,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4638,Bind impact burst parameter to retail literal,,,false
-game_161520,func_15136F50,0x148,0xC4300290,0xC4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4638,Bind impact burst parameter to retail literal,,,false
-game_161520,func_15136F50,0x238,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A463C,Bind impact burst parameter to retail literal,,,false
-game_161520,func_15136F50,0x23C,0xC42A0294,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A463C,Bind impact burst parameter to retail literal,,,false
-game_161520,func_15136F50,0x240,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4640,Bind impact burst parameter to retail literal,,,false
-game_161520,func_15136F50,0x244,0xC4280298,0xC4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4640,Bind impact burst parameter to retail literal,,,false
-game_161520,func_15136F50,0x3DC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4644,Bind impact burst parameter to retail literal,,,false
-game_161520,func_15136F50,0x3E0,0xC426029C,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4644,Bind impact burst parameter to retail literal,,,false
-game_161520,func_15136F50,0x3E8,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4648,Bind impact burst parameter to retail literal,,,false
-game_161520,func_15136F50,0x3EC,0xC43202A0,0xC4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4648,Bind impact burst parameter to retail literal,,,false
-game_161520,func_15136F50,0x4B4,0x27B200B8,0x3C01430C,-,-,Schedule surface pointer after radius and point setup,,,false
-game_161520,func_15136F50,0x4B8,0x3C01430C,0x4481B000,-,-,Schedule surface pointer after radius and point setup,,,false
-game_161520,func_15136F50,0x4BC,0x4481B000,0x27B300AC,-,-,Schedule surface pointer after radius and point setup,,,false
-game_161520,func_15136F50,0x4C0,0x27B300AC,0x27B200B8,-,-,Schedule surface pointer after radius and point setup,,,false
 game_161520,func_15139D74,0x004,0xAFBE0080,0xAFB7007C,-,-,Rotate saved registers for actor mask slot and context,,,false
 game_161520,func_15139D74,0x008,0xAFB60078,0xAFB50074,-,-,Rotate saved registers for actor mask slot and context,,,false
 game_161520,func_15139D74,0x00C,0x0080B025,0x0080A825,-,-,Rotate saved registers for actor mask slot and context,,,false
@@ -84670,14 +84654,14 @@ game_161520,func_15139D74,0x280,0xC6C40150,0xC6A40150,-,-,Rotate saved registers
 game_161520,func_15139D74,0x284,0xC6D2014C,0xC6B2014C,-,-,Rotate saved registers for actor mask slot and context,,,false
 game_161520,func_15139D74,0x2E8,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4928,Bind default part motion to retail literal,,,false
 game_161520,func_15139D74,0x320,0xAFB60110,0xAFB50110,-,-,Rotate saved registers for actor mask slot and context,,,false
-game_161520,func_15139D74,0x324,0xC43C02A4,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4928,Bind default part motion to retail literal,,,false
+game_161520,func_15139D74,0x324,0xC43C028C,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4928,Bind default part motion to retail literal,,,false
 game_161520,func_15139D74,0x328,0x92D9003B,0x92B9003B,-,-,Rotate saved registers for actor mask slot and context,,,false
 game_161520,func_15139D74,0x334,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A492C,Bind default part motion to retail literal,,,false
-game_161520,func_15139D74,0x338,0xC43802A8,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A492C,Bind default part motion to retail literal,,,false
+game_161520,func_15139D74,0x338,0xC4380290,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A492C,Bind default part motion to retail literal,,,false
 game_161520,func_15139D74,0x33C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4930,Bind default part motion to retail literal,,,false
-game_161520,func_15139D74,0x340,0xC43602AC,0xC4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4930,Bind default part motion to retail literal,,,false
+game_161520,func_15139D74,0x340,0xC4360294,0xC4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4930,Bind default part motion to retail literal,,,false
 game_161520,func_15139D74,0x348,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4934,Bind default part motion to retail literal,,,false
-game_161520,func_15139D74,0x364,0xC43402B0,0xC4340000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4934,Bind default part motion to retail literal,,,false
+game_161520,func_15139D74,0x364,0xC4340298,0xC4340000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4934,Bind default part motion to retail literal,,,false
 game_161520,func_15139D74,0x36C,0x92EE0000,0x92CE0000,-,-,Rotate saved registers for actor mask slot and context,,,false
 game_161520,func_15139D74,0x394,0x8EC601D4,0x8EA601D4,-,-,Rotate saved registers for actor mask slot and context,,,false
 game_161520,func_15139D74,0x464,0xAFBE0014,0xAFB70014,-,-,Rotate saved registers for actor mask slot and context,,,false
@@ -84706,14 +84690,14 @@ game_161520,func_1513A6E0,0x280,0xC6C40150,0xC6A40150,-,-,Rotate saved registers
 game_161520,func_1513A6E0,0x284,0xC6D2014C,0xC6B2014C,-,-,Rotate saved registers for actor mask slot and context,,,false
 game_161520,func_1513A6E0,0x2E8,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4978,Bind four-part motion to retail literal,,,false
 game_161520,func_1513A6E0,0x320,0xAFB60110,0xAFB50110,-,-,Rotate saved registers for actor mask slot and context,,,false
-game_161520,func_1513A6E0,0x324,0xC43C02B4,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4978,Bind four-part motion to retail literal,,,false
+game_161520,func_1513A6E0,0x324,0xC43C029C,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4978,Bind four-part motion to retail literal,,,false
 game_161520,func_1513A6E0,0x328,0x92D9003B,0x92B9003B,-,-,Rotate saved registers for actor mask slot and context,,,false
 game_161520,func_1513A6E0,0x334,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A497C,Bind four-part motion to retail literal,,,false
-game_161520,func_1513A6E0,0x338,0xC43802B8,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A497C,Bind four-part motion to retail literal,,,false
+game_161520,func_1513A6E0,0x338,0xC43802A0,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A497C,Bind four-part motion to retail literal,,,false
 game_161520,func_1513A6E0,0x33C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4980,Bind four-part motion to retail literal,,,false
-game_161520,func_1513A6E0,0x340,0xC43602BC,0xC4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4980,Bind four-part motion to retail literal,,,false
+game_161520,func_1513A6E0,0x340,0xC43602A4,0xC4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4980,Bind four-part motion to retail literal,,,false
 game_161520,func_1513A6E0,0x348,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4984,Bind four-part motion to retail literal,,,false
-game_161520,func_1513A6E0,0x364,0xC43402C0,0xC4340000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4984,Bind four-part motion to retail literal,,,false
+game_161520,func_1513A6E0,0x364,0xC43402A8,0xC4340000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4984,Bind four-part motion to retail literal,,,false
 game_161520,func_1513A6E0,0x36C,0x92EE0000,0x92CE0000,-,-,Rotate saved registers for actor mask slot and context,,,false
 game_161520,func_1513A6E0,0x394,0x8EC601D4,0x8EA601D4,-,-,Rotate saved registers for actor mask slot and context,,,false
 game_161520,func_1513A6E0,0x464,0xAFBE0014,0xAFB70014,-,-,Rotate saved registers for actor mask slot and context,,,false
@@ -84737,14 +84721,14 @@ game_161520,func_1513ABB8,0x28C,0xC6E40150,0xC6C40150,-,-,Align saved registers 
 game_161520,func_1513ABB8,0x290,0xC6F2014C,0xC6D2014C,-,-,Align saved registers for two-part actor effects,,,false
 game_161520,func_1513ABB8,0x2F4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4990,Bind two-part motion to retail literal,,,false
 game_161520,func_1513ABB8,0x32C,0xAFB70110,0xAFB60110,-,-,Align saved registers for two-part actor effects,,,false
-game_161520,func_1513ABB8,0x330,0xC43C02C4,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4990,Bind two-part motion to retail literal,,,false
+game_161520,func_1513ABB8,0x330,0xC43C02AC,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4990,Bind two-part motion to retail literal,,,false
 game_161520,func_1513ABB8,0x334,0x92EA003B,0x92CA003B,-,-,Align saved registers for two-part actor effects,,,false
 game_161520,func_1513ABB8,0x340,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4994,Bind two-part motion to retail literal,,,false
-game_161520,func_1513ABB8,0x344,0xC43802C8,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4994,Bind two-part motion to retail literal,,,false
+game_161520,func_1513ABB8,0x344,0xC43802B0,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4994,Bind two-part motion to retail literal,,,false
 game_161520,func_1513ABB8,0x348,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4998,Bind two-part motion to retail literal,,,false
-game_161520,func_1513ABB8,0x34C,0xC43602CC,0xC4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4998,Bind two-part motion to retail literal,,,false
+game_161520,func_1513ABB8,0x34C,0xC43602B4,0xC4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4998,Bind two-part motion to retail literal,,,false
 game_161520,func_1513ABB8,0x354,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A499C,Bind two-part motion to retail literal,,,false
-game_161520,func_1513ABB8,0x370,0xC43402D0,0xC4340000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A499C,Bind two-part motion to retail literal,,,false
+game_161520,func_1513ABB8,0x370,0xC43402B8,0xC4340000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A499C,Bind two-part motion to retail literal,,,false
 game_161520,func_1513ABB8,0x378,0x93D90000,0x92F90000,-,-,Align saved registers for two-part actor effects,,,false
 game_161520,func_1513ABB8,0x3B0,0x8EE601D4,0x8EC601D4,-,-,Align saved registers for two-part actor effects,,,false
 game_161520,func_1513ABB8,0x48C,0xAFB60014,0xAFBE0014,-,-,Align saved registers for two-part actor effects,,,false
@@ -84756,13 +84740,13 @@ game_161520,func_1513B0F8,0x180,0x008FA821,0x008FB021,-,-,Align saved registers 
 game_161520,func_1513B0F8,0x198,0x92B80000,0x92D80000,-,-,Align saved registers for two-part actor effects,,,false
 game_161520,func_1513B0F8,0x1B8,0xAFB60010,0xAFB50010,-,-,Align saved registers for two-part actor effects,,,false
 game_161520,func_1513B0F8,0x2EC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A49A8,Bind two-part motion to retail literal,,,false
-game_161520,func_1513B0F8,0x324,0xC43C02D4,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A49A8,Bind two-part motion to retail literal,,,false
+game_161520,func_1513B0F8,0x324,0xC43C02BC,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A49A8,Bind two-part motion to retail literal,,,false
 game_161520,func_1513B0F8,0x338,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A49AC,Bind two-part motion to retail literal,,,false
-game_161520,func_1513B0F8,0x33C,0xC43802D8,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A49AC,Bind two-part motion to retail literal,,,false
+game_161520,func_1513B0F8,0x33C,0xC43802C0,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A49AC,Bind two-part motion to retail literal,,,false
 game_161520,func_1513B0F8,0x340,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A49B0,Bind two-part motion to retail literal,,,false
-game_161520,func_1513B0F8,0x344,0xC43602DC,0xC4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A49B0,Bind two-part motion to retail literal,,,false
+game_161520,func_1513B0F8,0x344,0xC43602C4,0xC4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A49B0,Bind two-part motion to retail literal,,,false
 game_161520,func_1513B0F8,0x34C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A49B4,Bind two-part motion to retail literal,,,false
-game_161520,func_1513B0F8,0x368,0xC43402E0,0xC4340000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A49B4,Bind two-part motion to retail literal,,,false
+game_161520,func_1513B0F8,0x368,0xC43402C8,0xC4340000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A49B4,Bind two-part motion to retail literal,,,false
 game_161520,func_1513B0F8,0x370,0x92AD0000,0x92CD0000,-,-,Align saved registers for two-part actor effects,,,false
 game_161520,func_1513B0F8,0x468,0xAFB60014,0xAFB50014,-,-,Align saved registers for two-part actor effects,,,false
 game_83300,func_15055E50,0x120,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_8009943C,Bind boundary distance bias to retail literal,,,false
