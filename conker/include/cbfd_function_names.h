@@ -882,4 +882,6 @@
 
 #define func_150C01DC submitDualImpactEffects
 
+#define func_150F802C createOwnerPositionEffect
+
 #endif

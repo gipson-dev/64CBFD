@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game owner position effect scheduling - 2026-12-27
+
+[Note 4485](WORKING_NOTES/4485-game-owner-position-schedule-20261227.md) records 26 fewer guards in createOwnerPositionEffect. The function now emits 77 of 100 words directly. Compiler-only matches remain at 4,842 of 5,919 (81.80%). All 5,919 linked C functions and the complete US ROM match retail.
+
 ## Game impact callback scheduling - 2026-12-27
 
 [Note 4484](WORKING_NOTES/4484-game-impact-schedule-20261227.md) records three fewer guards in submitDualImpactEffects. The callback now emits 125 of 185 words directly. Compiler-only matches remain at 4,842 of 5,919 (81.80%). All 5,919 linked C functions and the complete US ROM match retail.

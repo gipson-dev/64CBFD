@@ -109,8 +109,8 @@ void func_150F802C(OwnerEffectRecord150F802C *source,s16 parameter,u8 slot,s32 c
     tail.owner=source;
     tail.position[0]=source->position[0];
     tail.position[1]=source->position[1];
-    tail.position[2]=source->position[2];
     tail.zero10=0.0f;
+    tail.position[2]=source->position[2];
     descriptor.scale[0]=1.0f;
     descriptor.scale[1]=1.0f;
     descriptor.direction[0]=source->direction[0];

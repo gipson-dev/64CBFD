@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare the impact callback's raw and padded schedules against US Game text."""
+"""Compare two effect builders' raw and padded schedules against US Game text."""
 from collections import Counter
 import csv
 from pathlib import Path
@@ -13,13 +13,10 @@ sys.path.insert(0, str(GAME.parent))
 from tools.experiments.game_paired_ground_constructor_match import payload
 from tools.experiments.game_path_heading_turn_roles import bound_blob
 
-NAME = "func_150C01DC"
-SOURCE = "src/game/generated_EC420.c"
 
-
-def schedule(obj):
-    code, refs = payload(obj, NAME)
-    assert len(code) == 740 and len(refs) == 24
+def schedule(obj, name, words, relocations):
+    code, refs = payload(obj, name)
+    assert len(code) == words * 4 and len(refs) == relocations
     return [(code[i:i+4], tuple(refs.get(i, ()))) for i in range(0, len(code), 4)]
 
 
@@ -29,7 +26,8 @@ def verify_guard(pair, row, field):
     assert ("+".join(f"{kind}:{symbol}" for kind, symbol in refs) or "-") == row[field + "_relocations"]
 
 
-def main():
+def verify(entry, source, words, relocations, limit, recovered):
+    name = f"func_{entry:08X}"
     flags = """
         -c -32 -G 0 -Xfullwarn -Xcpluscomm -signed -nostdinc -non_shared
         -Wab,-r4300_mul -D_LANGUAGE_C -D_FINALROM -DF3DEX_GBI_2 -D_MIPS_SZLONG=32
@@ -40,27 +38,35 @@ def main():
     with tempfile.TemporaryDirectory(dir=GAME / "build") as temp:
         obj = Path(temp).relative_to(GAME) / "impact.o"
         subprocess.run(["../ido/ido5.3_recomp/cc", *flags, "-o", obj,
-                        SOURCE], cwd=GAME, check=True)
-        raw = schedule(GAME / obj)
-    padded = GAME / "build" / (SOURCE + ".o")
-    linked = schedule(padded)
+                        source], cwd=GAME, check=True)
+        raw = schedule(GAME / obj, name, words, relocations)
+    padded = GAME / "build" / (source + ".o")
+    linked = schedule(padded, name, words, relocations)
     assert Counter(raw) == Counter(linked)
     with (GAME / "conker.us.bin").open("rb") as image:
-        image.seek(0x2D4B0 + 0xC01DC)
-        assert list(bound_blob(*payload(padded, NAME), None)) == list(struct.unpack(">185I", image.read(740)))
+        image.seek(0x2D4B0 + entry - 0x15000000)
+        expected = struct.unpack(f">{words}I", image.read(words * 4))
+    code, refs = payload(padded, name)
+    symbols = {"memcpy": 0x10022EC0}
+    for bindings in refs.values():
+        for _, symbol in bindings:
+            if symbol not in symbols:
+                symbols[symbol] = int(symbol.split("_")[1], 16)
+    assert tuple(bound_blob(code, refs, symbols)) == expected
 
     with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
-        guards = [row for row in csv.DictReader(stream) if row["function"] == NAME]
+        guards = [row for row in csv.DictReader(stream) if row["function"] == name]
     offsets = {int(row["offset"], 16) for row in guards}
-    assert len(offsets) == len(guards) <= 60
-    assert offsets.isdisjoint({0x15C, 0x160, 0x164})
-    assert offsets == {4*i for i in range(185) if raw[i] != linked[i]}
+    assert len(offsets) == len(guards) <= limit
+    assert offsets.isdisjoint(recovered)
+    assert offsets == {4*i for i in range(words) if raw[i] != linked[i]}
     for row in guards:
         i = int(row["offset"], 16) // 4
         verify_guard(raw[i], row, "expected")
         verify_guard(linked[i], row, "replacement")
-    print(f"{NAME}: {185-len(guards)} direct words, {len(guards)} guarded, 24 relocations")
+    print(f"{name}: {words-len(guards)} direct words, {len(guards)} guarded, {relocations} relocations")
 
 
 if __name__ == "__main__":
-    main()
+    verify(0x150C01DC, "src/game/generated_EC420.c", 185, 24, 60, {0x15C, 0x160, 0x164})
+    verify(0x150F802C, "src/game/generated_124920.c", 100, 6, 23, range(0x6C, 0xE4, 4))
