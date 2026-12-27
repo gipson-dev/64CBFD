@@ -535,7 +535,6 @@ void func_151A4590(u8 * volatile owner, u8 variant) {
 
     if (owner != NULL) {
         descriptor.zero0 = 0;
-        descriptor.zero4 = 0;
         descriptor.owner = owner;
         descriptor.ownerSelector = descriptor.owner[0x3B];
         descriptor.attachment = 1;
@@ -549,6 +548,7 @@ void func_151A4590(u8 * volatile owner, u8 variant) {
         descriptor.value2B = 1;
         descriptor.value2C = -1;
         descriptor.value2D = 0;
+        descriptor.zero4 = 0;
         func_1513418C(&descriptor, 0, variant, 0);
     }
 }

@@ -886,4 +886,6 @@
 
 #define func_151AABC4 emitBoneGroundHitAndTrail
 
+#define func_151A4590 submitOwnerDescriptorPreset
+
 #endif

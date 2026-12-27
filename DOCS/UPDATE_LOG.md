@@ -1,5 +1,9 @@
 # Update Log
 
+## Game owner descriptor scheduling - 2026-12-27
+
+[Note 4487](WORKING_NOTES/4487-game-owner-preset-schedule-20261227.md) records seven fewer guards in submitOwnerDescriptorPreset. The function now emits 31 of 42 words directly. Compiler-only matches remain at 4,842 of 5,919 (81.80%). All 5,919 linked C functions and the complete US ROM match retail.
+
 ## Game bone hit and trail scheduling - 2026-12-27
 
 [Note 4486](WORKING_NOTES/4486-game-bone-hit-schedule-20261227.md) records 12 fewer guards in emitBoneGroundHitAndTrail. The function now emits 108 of 126 words directly. Compiler-only matches remain at 4,842 of 5,919 (81.80%). All 5,919 linked C functions and the complete US ROM match retail.

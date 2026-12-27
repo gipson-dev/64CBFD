@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare three effect builders' raw and padded schedules against US Game text."""
+"""Compare effect builders' raw and padded schedules against US Game text."""
 from collections import Counter
 import csv
 from pathlib import Path
@@ -71,3 +71,4 @@ if __name__ == "__main__":
     verify(0x150C01DC, "src/game/generated_EC420.c", 185, 24, 60, {0x15C, 0x160, 0x164})
     verify(0x150F802C, "src/game/generated_124920.c", 100, 6, 23, range(0x6C, 0xE4, 4))
     verify(0x151AABC4, "src/game/generated_1D6E80.c", 126, 18, 18, range(0x11C, 0x148, 4))
+    verify(0x151A4590, "src/game/generated_1D0840.c", 42, 3, 11, range(0x3C, 0x6C, 4))
