@@ -35478,16 +35478,6 @@ generated_185560,func_1515AB88,0x378,0x9269000c,0x926a000c,-,-,Bind verified pai
 generated_185560,func_1515AB88,0x384,0xafa90010,0xafaa0010,-,-,Bind verified paired-emitter literals and normalize one proved caller-saved register cycle,,,false
 generated_185560,func_1515AB88,0x388,0x92680001,0x926b0001,-,-,Bind verified paired-emitter literals and normalize one proved caller-saved register cycle,,,false
 generated_185560,func_1515AB88,0x394,0xafa80014,0xafab0014,-,-,Bind verified paired-emitter literals and normalize one proved caller-saved register cycle,,,false
-generated_185560,func_151582C8,0x1b0,0x8E0D0018,0x8E0A0024,-,-,Restore record texture load order and temporary register schedule,,,false
-generated_185560,func_151582C8,0x1b4,0x8E0A0024,0x8E0D0018,-,-,Restore record texture load order and temporary register schedule,,,false
-generated_185560,func_151582C8,0x1c0,0x35AE2C00,0x3C010008,-,-,Restore record texture load order and temporary register schedule,,,false
-generated_185560,func_151582C8,0x1c8,0x8E18002C,0x8E19002C,-,-,Restore record texture load order and temporary register schedule,,,false
-generated_185560,func_151582C8,0x1d0,0x3C010008,0x01A17825,-,-,Restore record texture load order and temporary register schedule,,,false
-generated_185560,func_151582C8,0x1d4,0x01C17825,0x8C6D0004,-,-,Restore record texture load order and temporary register schedule,,,false
-generated_185560,func_151582C8,0x1dc,0x8C6D0004,0x8E090030,-,-,Restore record texture load order and temporary register schedule,,,false
-generated_185560,func_151582C8,0x1e0,0x8E080030,0x35F82C00,-,-,Restore record texture load order and temporary register schedule,,,false
-generated_185560,func_151582C8,0x1e4,0x01F8C825,0x03194025,-,-,Restore record texture load order and temporary register schedule,,,false
-generated_185560,func_151582C8,0x1f8,0x03282825,0x01092825,-,-,Restore record texture load order and temporary register schedule,,,false
 generated_188F90,func_1515BBF0,0x1d4,0x920B002B,0x920D002B,-,-,Restore proved packet renderer register/schedule roles; omit redundant argument move and retain unreachable retail return,,,false
 generated_188F90,func_1515BBF0,0x1d8,0x3C0D0000,0x8D080000,R_MIPS_HI16:D_800A4AC8,R_MIPS_LO16:D_800D2C9C,Restore proved packet renderer register/schedule roles; omit redundant argument move and retain unreachable retail return,,,false
 generated_188F90,func_1515BBF0,0x1dc,0x8D080000,0x3C0F0000,R_MIPS_LO16:D_800D2C9C,R_MIPS_HI16:D_800A4AC8,Restore proved packet renderer register/schedule roles; omit redundant argument move and retain unreachable retail return,,,false

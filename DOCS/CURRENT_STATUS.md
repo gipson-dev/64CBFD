@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game record texture direct match - 2026-12-27
+
+[Note 4563](WORKING_NOTES/4563-game-record-texture-direct-20261227.md) records all ten remaining guards removed from drawRecordDisplayList. Compiler-only matches reached 4,909 of 5,919 (82.94%). All linked C functions and the complete US ROM match retail.
+
 ## Game scaled sprite - 2026-12-27
 
 [Note 4562](WORKING_NOTES/4562-game-scaled-sprite-20261227.md) records all 31 guards removed from drawScaledSprite. Compiler-only matches reached 4,908 of 5,919 (82.92%). All linked C functions and the complete US ROM match retail.

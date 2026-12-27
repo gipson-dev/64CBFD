@@ -218,7 +218,7 @@ __attribute__((__may_alias__))
 } RenderRecord151582C8;
 extern s32 (*D_8008AE0C[])(Mtx *, void *);
 extern Gfx *D_8008AFB8[];
-extern u32 D_800A4AC8[];
+extern u32 D_800A4AC8[][2];
 extern u8 D_800BE9C0;
 Gfx *func_15142B7C(Gfx *, u32, u32);
 void func_151441A4(s16 *, s16 *, s16 *, s16 *,
@@ -255,10 +255,10 @@ Gfx *func_151582C8(Gfx *output, RenderRecord151582C8 *record, s16 view) {
     output = func_15142C10(output, primitiveR, primitiveG, primitiveB, primitiveA, &sync);
     output = func_15142CF0(output, 0, 0, environmentR, environmentG, environmentB, environmentA, &sync);
     output = func_1513F4E4(output, record->material, &sync);
-    /* Keep the low and high texture bits separate for IDO. */
+    /* Each texture index selects a pair of render-mode words. */
     output = func_15142FBC(output,
-        record->textureFlags | 0x2C00 | 0x80000 | record->textureFlags0 | record->textureFlags1,
-        D_800A4AC8[record->textureIndex * 2] | D_800A4AC8[record->textureIndex * 2 + 1], &sync);
+        record->textureFlags | 0x80000 | 0x400 | 0x2800 | record->textureFlags0 | record->textureFlags1,
+        D_800A4AC8[record->textureIndex][0] | D_800A4AC8[record->textureIndex][1], &sync);
     if (record->flags & 2) {
         output = func_151462C8(output, record->lightingDescriptor,
             record->lightingMode, record->lightingActor, record->lightingSlot, view,
