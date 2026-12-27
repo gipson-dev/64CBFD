@@ -685,4 +685,6 @@
 
 #define func_1505B9C4 applyActorHitResponse
 
+#define func_1505DADC selectVisibleActorTarget
+
 #endif

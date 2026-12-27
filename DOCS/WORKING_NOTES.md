@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game target selection - 2026-12-26
+
+[Note 4390](WORKING_NOTES/4390-game-target-selection-guards-20261226.md) records eight fewer guards for selectVisibleActorTarget. Thirty-one guards remain. Direct matches remain at 4,754 of 5,919 (80.32%), including 4,139 of 5,246 Game functions (78.90%). All linked C functions and the complete US ROM match retail.
+
 ## Game hit response - 2026-12-26
 
 [Note 4389](WORKING_NOTES/4389-game-hit-response-guards-20261226.md) records 24 fewer guards for applyActorHitResponse. Thirty guards remain. Direct matches remain at 4,754 of 5,919 (80.32%), including 4,139 of 5,246 Game functions (78.90%). All linked C functions and the complete US ROM match retail.

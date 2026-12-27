@@ -2796,13 +2796,19 @@ s32 func_1505DADC(struct127 *actor, u16 *outHeading, s32 pitch, u8 excluded, u8 
             if ((u8)(((heading - actor->unk7A) >> 8) + range) < range * 2) {
                 if ((u8)((u8)(func_1505A630(sqrtf(horizontalSquared), -height, 0) >> 8) -
                          (u8)pitch + 16) >= 32) continue;
-                if (func_150AC9C0(actor->x_position, actor->y_position + 80.0f, actor->z_position,
-                                  target->x_position - actor->x_position,
-                                  target->y_position - actor->y_position,
-                                  target->z_position - actor->z_position,
-                                  &surface, plane, &x, &y, &z, &hitDistance, NULL, 0, 0.0f)) {
-                    hitDistance *= hitDistance;
-                    if (hitDistance < distance) continue;
+                {
+                    /* The sight ray starts above the actor, but uses the unraised Y delta. */
+                    f32 originX = actor->x_position;
+                    f32 targetZ = target->z_position;
+
+                    if (func_150AC9C0(originX, actor->y_position + 80.0f, actor->z_position,
+                                      target->x_position - originX,
+                                      target->y_position - actor->y_position,
+                                      targetZ - actor->z_position,
+                                      &surface, plane, &x, &y, &z, &hitDistance, NULL, 0, 0.0f)) {
+                        hitDistance *= hitDistance;
+                        if (hitDistance < distance) continue;
+                    }
                 }
                 stunned = target->stunned;
                 best = i;
