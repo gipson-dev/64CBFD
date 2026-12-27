@@ -945,4 +945,6 @@
 
 #define func_1516FBCC updateRecordColorFade
 
+#define func_15170500 emitDirectionalBurst
+
 #endif

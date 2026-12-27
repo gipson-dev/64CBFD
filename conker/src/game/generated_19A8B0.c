@@ -1176,45 +1176,47 @@ void func_151700D8(f32 *vertices, f32 originX, f32 originZ, s32 preset,
 }
 
 /* Emit a directional burst using the compact or extended record factory.
- * Guards retain the checked value graph and omit a duplicate zero transfer. */
+ * Extended bursts snapshot the global angle before drawing the polar angle. */
 void func_15170500(s16 x, s32 y, s16 z, s32 angle, s32 compact,
                   u8 flags, s32 context) {
-    f32 yawCosine;
     f32 vx;
-    f32 negativeYawSine;
     f32 vy;
     f32 vz;
     s32 fx;
     s32 fz;
     s32 fy;
     f32 polarCosine;
+    f32 scaledX;
+    f32 scaledZ;
     s32 polar;
-    u8 yawByte;
 
     if (compact == 0) {
         angle = D_800CC34A;
     }
-    vy = 0.0f;
     polar = func_151EF610() % 50;
-    yawByte = angle;
-    yawCosine = func_150489B0((u8)yawByte);
-    negativeYawSine = -func_15048A40((u8)yawByte);
-    polarCosine = func_150489B0((u8)(&polar)[0]);
-    vx = yawCosine * polarCosine;
-    vz = negativeYawSine * polarCosine;
+    vx = func_150489B0((u8)angle);
+    vz = -func_15048A40((u8)angle);
+    vy = 0.0f;
+    polarCosine = func_150489B0((u8)polar);
+    vx *= polarCosine;
+    vz *= polarCosine;
     vx *= 2.0f;
     vy *= 2.0f;
     vz *= 2.0f;
     if (compact != 0) {
-        fx = (s32)(vx * 256.0f);
-        fz = (s32)(vz * 256.0f);
+        scaledX = vx * 256.0f;
+        fx = (s32)scaledX;
+        scaledZ = vz * 256.0f;
+        fz = (s32)scaledZ;
         fy = (s32)(vy * 256.0f);
         func_1516D4E8(x, y, z, 0x2A, 0, 255, 255, 255, 0, 0, 0, 0, 6,
             fx >> 8, fx & 255, fz >> 8, fz & 255, 0, 0, 0, 0, 0, 1,
             0x200, 0x166, 255, fy - 50, 0, 0, flags, context);
     } else {
-        fx = (s32)(vx * 256.0f);
-        fz = (s32)(vz * 256.0f);
+        scaledX = vx * 256.0f;
+        fx = (s32)scaledX;
+        scaledZ = vz * 256.0f;
+        fz = (s32)scaledZ;
         fy = (s32)(vy * 256.0f);
         func_1516D99C(x, y, z, 0x2A, 0, 255, 255, 255, 0, 0, 0, 0, 6,
             fx >> 8, fx & 255, fz >> 8, fz & 255, 0, 0, 0, 0, 0, 0, 0, 0,
