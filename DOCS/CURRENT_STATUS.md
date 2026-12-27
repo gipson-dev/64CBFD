@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game display-list resource constructor - 2026-12-27
+
+[Note 4525](WORKING_NOTES/4525-game-display-list-resource-20261227.md) records the direct match for createDisplayListResource. Removing 39 guard rows brings compiler-only matches to 4,867 of 5,919 (82.23%). All linked C functions and the complete US ROM match retail.
+
 ## Game tile fade callback - 2026-12-27
 
 [Note 4524](WORKING_NOTES/4524-game-tile-fade-20261227.md) records the direct match for updateTileFade. Removing 31 guard rows brings compiler-only matches to 4,866 of 5,919 (82.21%). All linked C functions and the complete US ROM match retail.

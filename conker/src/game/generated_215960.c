@@ -1873,8 +1873,7 @@ ResourceOwner215960 *func_151ED90C(s32 kind, s32 selector, s32 mode, f32 scale) 
     u32 *destination;
     s32 index;
     s32 bytes;
-    u32 command;
-    u8 opcode;
+    s32 opcode;
 
     owner = allocate_memory(0xA8, 1, 0, 1);
     if (owner == NULL) return NULL;
@@ -1895,7 +1894,7 @@ ResourceOwner215960 *func_151ED90C(s32 kind, s32 selector, s32 mode, f32 scale) 
         source = ((u32 **)owner->sourceLists)[index];
         bytes = 0;
         do {
-            opcode = *source >> 24;
+            opcode = (u8)(*source >> 24);
             source += 2;
             bytes = (s32)((u32)bytes + 8u);
         } while (opcode != 0xDF);
@@ -1913,12 +1912,12 @@ ResourceOwner215960 *func_151ED90C(s32 kind, s32 selector, s32 mode, f32 scale) 
         source = ((u32 **)owner->sourceLists)[index];
         destination = owner->entries[index];
         do {
-            command = source[0];
-            destination[0] = command;
+            destination[0] = source[0];
             destination[1] = source[1];
-            opcode = command >> 24;
+            /* Patch only the copied render-mode and combine commands. */
+            opcode = (u8)(destination[0] >> 24);
             if (opcode == 0xEF) {
-                destination[0] = command & 0xFFFEFFFF;
+                destination[0] &= 0xFFFEFFFF;
                 destination[1] = 0x005041C8;
             }
             if (opcode == 0xFC) destination[0] = 0;

@@ -957,4 +957,6 @@
 
 #define func_150DFDD0 updateTileFade
 
+#define func_151ED90C createDisplayListResource
+
 #endif
