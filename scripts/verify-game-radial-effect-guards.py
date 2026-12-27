@@ -1,4 +1,4 @@
-"""Verify radial effect emission and the four surviving stack/store guards."""
+"""Verify radial effect emission and the two remaining pointer spill guards."""
 import csv
 import itertools
 import shlex
@@ -103,12 +103,11 @@ def verify(tmp):
     linked = list(bound_blob(fitted, bindings, symbols))
     offset = elf_slot_offset(elf, source.ENTRY, 528)
     assert truth == linked == list(struct.unpack_from('>132I', elf, offset))
-    expected = {0x6C: (0xA7AF005C, 0xA7B8005E), 0x70: (0xA7B8005E, 0xA7AF005C),
-                0x9C: (0xAFA30084, 0xAFA30020), 0xD0: (0x8FA30084, 0x8FA30020)}
+    expected = {0x9C: (0xAFA30084, 0xAFA30020), 0xD0: (0x8FA30084, 0x8FA30020)}
     assert {4*i: (x, y) for i, (x, y) in enumerate(zip(actual, truth)) if x != y} == expected
     with (GAME / 'retail_word_patches.us.csv').open() as stream:
         rows = [r for r in csv.DictReader(stream) if r['function'] == source.NAME]
-    assert len(rows) == 4 and expected.keys().isdisjoint(refs)
+    assert len(rows) == 2 and expected.keys().isdisjoint(refs)
     assert {int(r['offset'], 16): (int(r['expected'], 16), int(r['replacement'], 16))
             for r in rows} == expected
 

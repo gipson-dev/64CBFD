@@ -515,8 +515,8 @@ void func_150C29F0(u8 *volatile owner) {
     radius = func_150ADA68();
     position = owner;
     radius *= *(f32 *)(position + 0x30);
-    packet.code0 = 0x6231;
-    packet.code1 = 0x1A4D;
+    /* Keep the two codes on one line for IDO's retail halfword store order. */
+    packet.code0 = 0x6231; packet.code1 = 0x1A4D;
     packet.firstColor[0] = 0;
     packet.firstColor[1] = 0;
     packet.firstColor[2] = 0;
