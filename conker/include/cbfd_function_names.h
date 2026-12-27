@@ -1031,4 +1031,6 @@
 
 #define func_15132B80 drawActiveActorDisplayList
 
+#define func_150BD070 emitPairedSourceEffects
+
 #endif

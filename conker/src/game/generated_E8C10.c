@@ -679,7 +679,8 @@ void func_150BD070(u8 slot, s32 context) {
         b.rotation = D_800A5480;
         heading = (func_150ADA20() & 1) ? 64 : 0;
         pitch = (func_150ADA20() & 1) ? 128 : 0;
-        b.mode = pitch | 7 | heading | 0xCE00 | 0x20000 | 0x800000;
+        /* Separate the fixed mode bits so IDO keeps the two random flags live. */
+        b.mode = pitch | 7 | heading | 0x200 | 0x400 | 0x800 | 0x4000 | 0x8000 | 0x20000 | 0x800000;
         b.field5C = 0;
         b.field60 = 8;
         b.field61 = 6;
