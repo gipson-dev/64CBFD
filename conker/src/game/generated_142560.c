@@ -3423,7 +3423,8 @@ void func_1511D394(u8 *record) {
     s16 *existing;
 
     f32 target;
-    s32 shiftS, packed;
+    s32 shiftS;
+    s16 stateId;
     s32 rangeS, baseS, rangeT;
     s32 i;
     s16 *coords;
@@ -3435,8 +3436,8 @@ void func_1511D394(u8 *record) {
     s32 phase;
     f32 delta;
 
-    packed = *(s32 *)(record + 0x3C);
-    state = func_151149AC(packed & 0xFF);
+    stateId = (u8)*(s32 *)(record + 0x3C);
+    state = func_151149AC(stateId);
     if (state == NULL) return;
     state = *(u8 **)(state + 0x7C);
     if (state == NULL) return;
@@ -3452,8 +3453,9 @@ void func_1511D394(u8 *record) {
     existing = *(s16 **)(record + 0x7C);
 
     if (existing == NULL) {
-        coords = (s16 *)allocate_memory(*(u16 *)(record + 0x16) * 2, 1, 0, 0);
-        *(s16 **)(record + 0x7C) = coords;
+        /* Cache original S once, before either render buffer is updated. */
+        *(s16 **)(record + 0x7C) = coords =
+            (s16 *)allocate_memory(*(u16 *)(record + 0x16) * 2, 1, 0, 0);
         for (i = 0; i < *(u16 *)(record + 0x16); i++) {
             coords[i] = (*(Vtx **)(record + 0x28))[i].v.tc[0];
         }
@@ -3483,7 +3485,8 @@ void func_1511D394(u8 *record) {
         *(f32 *)(record + 0x84) += *(f32 *)(record + 0x80);
     }
 
-    shiftS = (s32)(*(f32 *)(record + 0x84) * rangeS) + baseS;
+    shiftS = (s32)(*(f32 *)(record + 0x84) * rangeS);
+    shiftS += baseS;
     rangeT = (s32)(rangeT * vertical);
     if ((*(Vtx **)(record + 0x20 + D_800BE9C0 * 4))->v.tc[1] > 2048) rangeT -= 2048;
     for (i = 0; i < *(u16 *)(record + 0x16); i++) {

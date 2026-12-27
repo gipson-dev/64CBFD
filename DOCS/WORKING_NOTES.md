@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game vertex UV wave - 2026-12-27
+
+[Note 4533](WORKING_NOTES/4533-game-vertex-uv-wave-20261227.md) records 41 guards removed from updateVertexUVWave. Six remain, keeping compiler-only matches at 4,873 of 5,919 (82.33%). All linked C functions and the complete US ROM match retail.
+
 ## Game mesh centroid rotation - 2026-12-27
 
 [Note 4532](WORKING_NOTES/4532-game-mesh-centroid-rotation-20261227.md) records the direct match for groupAndRotateMeshVertices. Removing its 52 guards brings compiler-only matches to 4,873 of 5,919 (82.33%). All linked C functions and the complete US ROM match retail.

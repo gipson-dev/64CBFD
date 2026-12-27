@@ -971,4 +971,6 @@
 
 #define func_151196D4 groupAndRotateMeshVertices
 
+#define func_1511D394 updateVertexUVWave
+
 #endif
