@@ -872,4 +872,6 @@
 
 #define func_1507CD64 startActorDeathTransition
 
+#define func_15000AD0 initializeSceneSky
+
 #endif

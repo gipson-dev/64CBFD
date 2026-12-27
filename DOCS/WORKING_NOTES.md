@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game sky gradient scheduling - 2026-12-27
+
+[Note 4480](WORKING_NOTES/4480-game-sky-gradient-schedule-20261227.md) records 28 fewer guard rows in initializeSceneSky. The function now has 484 unguarded words and 128 guards. The compiler-only count holds at 4,840 of 5,919 (81.77%) and all linked functions and the complete US ROM match retail.
+
 ## Game death transition scheduling - 2026-12-27
 
 [Note 4479](WORKING_NOTES/4479-game-death-transition-schedule-20261227.md) records 16 fewer guard rows in startActorDeathTransition. Eight remain. The compiler-only count holds at 4,840 of 5,919 (81.77%) and all linked functions and the complete US ROM match retail.

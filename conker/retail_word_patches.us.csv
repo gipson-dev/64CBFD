@@ -87909,34 +87909,8 @@ generated_11A680,func_150ED748,0x1520,0x00197823,0x000D5823,-,-,Align camera ray
 generated_11A680,func_150ED748,0x1524,0xA60F02E6,0xA60B02E6,-,-,Align camera ray and joint angle registers,,,false
 game_2DF70,func_15000AD0,0x210,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_80091A50_game,Bind sky gradient jump table,,,false
 game_2DF70,func_15000AD0,0x218,0x8C380000,0x8C380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80091A50_game,Bind sky gradient jump table,,,false
-game_2DF70,func_15000AD0,0x238,0xAFB90070,0xAFA00068,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
-game_2DF70,func_15000AD0,0x23C,0xAFA00068,0xAFA0006C,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
-game_2DF70,func_15000AD0,0x240,0xAFA0006C,0xAFB90070,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
-game_2DF70,func_15000AD0,0x248,0xAFB80064,0xAFAE005C,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
-game_2DF70,func_15000AD0,0x254,0xAFAE005C,0xAFB80064,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
-game_2DF70,func_15000AD0,0x26C,0xAFB90064,0xAFA0005C,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
-game_2DF70,func_15000AD0,0x270,0xAFA0005C,0xAFA00060,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
-game_2DF70,func_15000AD0,0x278,0xAFA00060,0xAFB90064,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
-game_2DF70,func_15000AD0,0x290,0xAFAE0064,0xAFA0005C,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
-game_2DF70,func_15000AD0,0x294,0xAFA0005C,0xAFA00060,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
-game_2DF70,func_15000AD0,0x29C,0xAFA00060,0xAFAE0064,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
-game_2DF70,func_15000AD0,0x2AC,0x240F002E,0x241900C8,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
-game_2DF70,func_15000AD0,0x2B0,0x241900C8,0x240E00D5,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
-game_2DF70,func_15000AD0,0x2B4,0x240E00D5,0x240F002E,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
-game_2DF70,func_15000AD0,0x2B8,0xAFB80070,0xAFA00068,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
-game_2DF70,func_15000AD0,0x2BC,0xAFA00068,0xAFB80070,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
-game_2DF70,func_15000AD0,0x2C4,0xAFAE0060,0xAFB9005C,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
-game_2DF70,func_15000AD0,0x2C8,0xAFB9005C,0xAFAE0060,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
 game_2DF70,func_15000AD0,0x3AC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_80091A84_game,Bind sky gradient jump table,,,false
 game_2DF70,func_15000AD0,0x3B4,0x8C380034,0x8C380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80091A84_game,Bind sky gradient jump table,,,false
-game_2DF70,func_15000AD0,0x3E0,0x24190019,0x24180012,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
-game_2DF70,func_15000AD0,0x3E8,0x24180012,0x24190019,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
-game_2DF70,func_15000AD0,0x41C,0x24180093,0x2419001C,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
-game_2DF70,func_15000AD0,0x424,0x2419001C,0x24180093,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
-game_2DF70,func_15000AD0,0x458,0x24190036,0x24180003,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
-game_2DF70,func_15000AD0,0x460,0x24180003,0x24190036,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
-game_2DF70,func_15000AD0,0x494,0x24180012,0x241900FF,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
-game_2DF70,func_15000AD0,0x49C,0x241900FF,0x24180012,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
 game_2DF70,func_15000AD0,0x4C0,0x00027900,0x0002C900,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
 game_2DF70,func_15000AD0,0x4C4,0x016F4821,0x01794821,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
 game_2DF70,func_15000AD0,0x4E8,0x8C590000,0x8C4E0000,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
@@ -88001,8 +87975,6 @@ game_2DF70,func_15000AD0,0x668,0xAFAF0070,0xAFB90070,-,-,Schedule sky gradient e
 game_2DF70,func_15000AD0,0x66C,0x8FAF005C,0x8FB9005C,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
 game_2DF70,func_15000AD0,0x670,0x8FAE0060,0x8FB80060,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
 game_2DF70,func_15000AD0,0x674,0x8FB80064,0x8FAF0064,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
-game_2DF70,func_15000AD0,0x680,0xAFA00064,0xAFA0005C,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
-game_2DF70,func_15000AD0,0x688,0xAFA0005C,0xAFA00064,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
 game_2DF70,func_15000AD0,0x68C,0xAFAF0068,0xAFB90068,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
 game_2DF70,func_15000AD0,0x690,0xAFAE006C,0xAFB8006C,-,-,Schedule sky gradient endpoints and channel interpolation,,,false
 game_2DF70,func_15000AD0,0x694,0xAFB80070,0xAFAF0070,-,-,Schedule sky gradient endpoints and channel interpolation,,,false

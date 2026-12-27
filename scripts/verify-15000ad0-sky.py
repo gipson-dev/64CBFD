@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Compare the raw sky setup and its scene caller with the US image."""
+import csv
 from pathlib import Path
 import struct
 import subprocess
@@ -128,10 +129,26 @@ def execute(image, code):
             yield calls, read(0x800DBE80, 52), read(0x80110000, 32), read(HEAP, 65536)
 
 
+def check_schedule(raw, image):
+    with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
+        guards = [r for r in csv.DictReader(stream) if r["function"] == "func_15000AD0"]
+    offsets = {int(r["offset"], 0) for r in guards}
+    assert len(offsets) == len(guards) <= 128
+    assert all(0 <= off < len(raw) and off % 4 == 0 for off in offsets)
+    # The bound raw code already resolves the three table bases.
+    # Every instruction outside the guarded schedule must match independently.
+    for off in range(0, len(raw), 4):
+        if off not in offsets:
+            assert raw[off:off+4] == image[OFFSET+off:OFFSET+off+4], hex(off)
+    print(f"{len(raw)//4 - len(offsets)} unguarded sky words match retail")
+
+
 if __name__ == "__main__":
     image = (GAME / "conker.us.bin").read_bytes()
     source = Path(sys.argv[1]) if len(sys.argv) > 1 else GAME / "src/game_2DF70.c"
     raw, tables = compile_raw(source.resolve(), "func_15000AD0", 2448)
+    if len(sys.argv) == 1:
+        check_schedule(raw, image)
     assert tables == struct.unpack_from(">39I", image, 0x2275E0 + TABLE - 0x80082B20)
     game = image[0x2D4B0:0x2275E0]
     assert game.count(pack("I", 0x0D4002B4)) == 1

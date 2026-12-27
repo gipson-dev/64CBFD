@@ -61,24 +61,40 @@ void func_15000AD0(s32 scene) {
         rows = D_800DBE80 = (void *)allocate_memory(4096, 1, 1, 0);
         switch (D_800BE9F0) {
             case 0: case 41: case 45: case 48:
-                start[0] = 0; start[1] = 0; start[2] = 191;
+                start[0] = 0;
+                start[1] = 0;
+                start[2] = 191;
                 end = 167;
-                finish[0] = 208; finish[1] = 213; finish[2] = 255;
+                finish[0] = 208;
+                finish[1] = 213;
+                finish[2] = 255;
                 break;
             case 43:
-                start[0] = 0; start[1] = 0; start[2] = 0;
+                start[0] = 0;
+                start[1] = 0;
+                start[2] = 0;
                 end = 133;
-                finish[0] = 0; finish[1] = 0; finish[2] = 93;
+                finish[0] = 0;
+                finish[1] = 0;
+                finish[2] = 93;
                 break;
             case 36:
-                start[0] = 0; start[1] = 0; start[2] = 0;
+                start[0] = 0;
+                start[1] = 0;
+                start[2] = 0;
                 end = 123;
-                finish[0] = 0; finish[1] = 0; finish[2] = 31;
+                finish[0] = 0;
+                finish[1] = 0;
+                finish[2] = 31;
                 break;
             default:
-                start[0] = 0; start[1] = 103; start[2] = 56;
+                start[0] = 0;
+                start[1] = 103;
+                start[2] = 56;
                 end = 35;
-                finish[0] = 200; finish[1] = 213; finish[2] = 46;
+                finish[0] = 200;
+                finish[1] = 213;
+                finish[2] = 46;
                 break;
         }
         for (i = 0; i < end; i++) {
@@ -89,28 +105,44 @@ void func_15000AD0(s32 scene) {
         }
         switch (D_800BE9F0) {
             case 0: case 41: case 45: case 48:
-                start[0] = finish[0]; start[1] = finish[1]; start[2] = finish[2];
+                start[0] = finish[0];
+                start[1] = finish[1];
+                start[2] = finish[2];
                 first = end;
                 end = 177;
-                finish[0] = 18; finish[1] = 78; finish[2] = 25;
+                finish[0] = 18;
+                finish[1] = 78;
+                finish[2] = 25;
                 break;
             case 43:
-                start[0] = finish[0]; start[1] = finish[1]; start[2] = finish[2];
+                start[0] = finish[0];
+                start[1] = finish[1];
+                start[2] = finish[2];
                 first = end;
                 end = 156;
-                finish[0] = 28; finish[1] = 21; finish[2] = 147;
+                finish[0] = 28;
+                finish[1] = 21;
+                finish[2] = 147;
                 break;
             case 36:
-                start[0] = finish[0]; start[1] = finish[1]; start[2] = finish[2];
+                start[0] = finish[0];
+                start[1] = finish[1];
+                start[2] = finish[2];
                 first = end;
                 end = 162;
-                finish[0] = 3; finish[1] = 28; finish[2] = 54;
+                finish[0] = 3;
+                finish[1] = 28;
+                finish[2] = 54;
                 break;
             default:
-                start[0] = finish[0]; start[1] = finish[1]; start[2] = finish[2];
+                start[0] = finish[0];
+                start[1] = finish[1];
+                start[2] = finish[2];
                 first = end;
                 end = 99;
-                finish[0] = 255; finish[1] = 62; finish[2] = 18;
+                finish[0] = 255;
+                finish[1] = 62;
+                finish[2] = 18;
                 break;
         }
         for (i = first; i < end; i++) {
@@ -121,28 +153,38 @@ void func_15000AD0(s32 scene) {
         }
         switch (D_800BE9F0) {
             case 0: case 41: case 45: case 48:
-                start[0] = finish[0]; start[1] = finish[1]; start[2] = finish[2];
+                start[0] = finish[0];
+                start[1] = finish[1];
+                start[2] = finish[2];
                 first = end;
                 end = 221;
                 finish[0] = 0; finish[1] = 199; finish[2] = 0;
                 break;
             case 43:
-                start[0] = finish[0]; start[1] = finish[1]; start[2] = finish[2];
+                start[0] = finish[0];
+                start[1] = finish[1];
+                start[2] = finish[2];
                 first = end;
                 end = 180;
                 finish[0] = 10; finish[1] = 34; finish[2] = 255;
                 break;
             case 36:
-                start[0] = finish[0]; start[1] = finish[1]; start[2] = finish[2];
+                start[0] = finish[0];
+                start[1] = finish[1];
+                start[2] = finish[2];
                 first = end;
                 end = 183;
                 finish[0] = 33; finish[1] = 36; finish[2] = 49;
                 break;
             default:
-                start[0] = finish[0]; start[1] = finish[1]; start[2] = finish[2];
+                start[0] = finish[0];
+                start[1] = finish[1];
+                start[2] = finish[2];
                 first = end;
                 end = 200;
-                finish[0] = 0; finish[1] = 0; finish[2] = 0;
+                finish[0] = 0;
+                finish[1] = 0;
+                finish[2] = 0;
                 break;
         }
         for (i = first; i < end; i++) {
