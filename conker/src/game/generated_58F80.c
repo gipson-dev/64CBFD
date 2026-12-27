@@ -1496,16 +1496,19 @@ void func_1502EC34(u8 *object, s32 *red, s32 *green, s32 *blue, s32 *opacity) {
     }
 }
 
-s32 func_1502EE8C(s32 arg0, s32 arg1) {
-    s32 value = D_800CC33A[arg0 * 0x32C + arg1];
+/* Control pairs 0/2 and 1/3 step the channel down and up. Higher values reset it. */
+s32 func_1502EE8C(s32 slot, s32 channel) {
+    s32 value = D_800CC33A[slot * 0x32C + channel];
     s32 result;
 
-    if (value < 2) {
-        result = value;
-    } else if (value < 4) {
-        result = value - 2;
+    if (value >= 2) {
+        if (value >= 4) {
+            result = 2;
+        } else {
+            result = value - 2;
+        }
     } else {
-        result = 2;
+        result = value;
     }
     return result;
 }

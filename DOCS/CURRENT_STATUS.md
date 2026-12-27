@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game actor channel step - 2026-12-26
+
+[Note 4432](WORKING_NOTES/4432-game-actor-channel-step-20261226.md) records a direct match for classifyActorChannelStep and six fewer guard rows. Direct counts reach 4,793 of 5,919 (80.98%) overall and 4,178 of 5,246 (79.64%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game actor parts - 2026-12-26
 
 [Note 4431](WORKING_NOTES/4431-game-actor-parts-20261226.md) records a direct match for renderActorParts and 531 fewer guard rows. Direct counts reach 4,792 of 5,919 (80.96%) overall and 4,177 of 5,246 (79.62%) in Game. All linked functions and the complete US ROM match retail.

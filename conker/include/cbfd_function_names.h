@@ -772,4 +772,6 @@
 
 #define func_1502CCFC renderActorParts
 
+#define func_1502EE8C classifyActorChannelStep
+
 #endif
