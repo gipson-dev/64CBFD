@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game object render modes - 2026-12-27
+
+[Note 4505](WORKING_NOTES/4505-game-object-render-modes-20261227.md) records eleven fewer register corrections for writeCapturedObjectRenderModes. Compiler-only matches remain at 4,849 of 5,919 (81.92%). All 5,919 linked C functions and the complete US ROM match retail.
+
 ## Game point particle flags - 2026-12-27
 
 [Note 4504](WORKING_NOTES/4504-game-point-particle-flags-20261227.md) records four retired stack guards across two Game emitters. Compiler-only matches remain at 4,849 of 5,919 (81.92%). All 5,919 linked C functions and the complete US ROM match retail.

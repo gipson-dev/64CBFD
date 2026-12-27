@@ -919,4 +919,6 @@
 #define func_151C329C emitPointImpactEffects
 #define func_151C36D8 emitShortPointBurstEffects
 
+#define func_151B4A14 writeCapturedObjectRenderModes
+
 #endif

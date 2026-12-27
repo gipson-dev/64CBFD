@@ -637,11 +637,11 @@ s32 func_151B4A14(u8 *owner, s32 *mode1, s32 *mode2, s32 *envR, s32 *envG,
                   s32 *envB, s32 *alpha, s32 *primR, s32 *primG, s32 *primB,
                   s32 *primA, s32 *renderMode, u8 *bank, u8 *combine) {
     u8 result;
-    /* Retain retail scratch allocation; reserved words are never accessed. */
+    /* Two reserved words preserve the captured object and color output homes. */
     s32 reserved1, reserved2;
     u8 *object;
     s32 red, green, blue, opacity;
-    s32 reserved3;
+    s32 intensity;
 
     result = 1;
     object = *(u8 **)(owner + 0x150);
@@ -653,9 +653,10 @@ s32 func_151B4A14(u8 *owner, s32 *mode1, s32 *mode2, s32 *envR, s32 *envG,
         *envG = green;
         *envB = blue;
         *alpha = 0xFF;
-        *primB = opacity;
-        *primG = opacity;
-        *primR = opacity;
+        /* Capture opacity once after alpha, then write the shared intensity in BGR order. */
+        *primB = intensity = opacity;
+        *primG = intensity;
+        *primR = intensity;
         *primA = 0xFF;
         *renderMode = 0x100000;
         *bank = 5;
