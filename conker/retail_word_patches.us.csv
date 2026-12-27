@@ -53842,8 +53842,6 @@ generated_142560,func_1511E780,0x11C,0x01801025,0x01801825,-,-,Normalize angle m
 generated_142560,func_1511E780,0x124,0x00026880,0x00036880,-,-,Normalize angle motion mode register from v0 to v1,,,false
 generated_142560,func_1511E780,0x154,0x2C41000E,0x2C61000E,-,-,Normalize angle motion mode register from v0 to v1,,,false
 generated_142560,func_1511E780,0x164,0x2C41000E,0x2C61000E,-,-,Normalize angle motion mode register from v0 to v1,,,false
-generated_142560,func_1511E780,0x16C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A331C_game,Bind angle motion dispatch to fourteen retail entries,,,false
-generated_142560,func_1511E780,0x174,0x8C2D0124,0x8C2D0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A331C_game,Bind angle motion dispatch to fourteen retail entries,,,false
 generated_1A48C0,func_15177A94,0x034,0x3C030000,0x3C020000,R_MIPS_HI16:D_800DD418,R_MIPS_HI16:D_800DD418,Normalize vertex job temporary register allocation,,,false
 generated_1A48C0,func_15177A94,0x038,0x90630000,0x90420000,R_MIPS_LO16:D_800DD418,R_MIPS_LO16:D_800DD418,Normalize vertex job temporary register allocation,,,false
 generated_1A48C0,func_15177A94,0x03C,0x3C0E0000,0x0000F025,R_MIPS_HI16:D_800DD410,-,Normalize vertex job opening schedule,,,false

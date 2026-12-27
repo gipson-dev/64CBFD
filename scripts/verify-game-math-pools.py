@@ -124,6 +124,12 @@ def check_bindings(owner, args):
         if flag != "--literal-object" or symbol in bindings:
             raise ValueError("Invalid literal binding")
         bindings[symbol] = path
+    if Path(owner).name == "generated_142560.c.o.compact":
+        from verify_angle_table import TABLE, check
+        angle = owner.removesuffix(".compact") + ".angle_motion.compact"
+        if bindings.get(TABLE) != angle:
+            raise ValueError("Wrong angle motion table binding")
+        check(Path(angle))
     for unit, symbol, value, entry, size in targets[Path(owner).name]:
         if unit == "primary":
             check_pool(Path(owner), value, entry, size)

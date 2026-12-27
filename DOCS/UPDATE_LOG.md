@@ -1,5 +1,9 @@
 # Update Log
 
+## Game angle motion - 2026-12-27
+
+[Note 4550](WORKING_NOTES/4550-game-angle-motion-20261227.md) records two switch-table guards removed. Six register corrections remain. Compiler-only matches remain at 4,891 of 5,919 (82.63%). All linked C functions and the complete US ROM match retail.
+
 ## Game wave surface literals - 2026-12-27
 
 [Note 4549](WORKING_NOTES/4549-game-wave-surface-literals-20261227.md) records one direct match and four guard rows removed. Compiler-only matches reach 4,891 of 5,919 (82.63%). All linked C functions and the complete US ROM match retail.

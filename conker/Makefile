@@ -75,7 +75,7 @@ EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game
                           $(SRC_DIR)/game/script_effect_matrix13.c $(SRC_DIR)/game/script_effect_matrix9.c $(SRC_DIR)/game/actor_distance_scale.c
 SCRIPT_RECORD_UNITS := script_record_query script_record_update
 SCRIPT_RECORD_SOURCES := $(addprefix $(SRC_DIR)/game/,$(addsuffix .c,$(SCRIPT_RECORD_UNITS)))
-C_FILES   = $(filter-out $(SCRIPT_RECORD_SOURCES) $(SRC_DIR)/game/linked_emission.c $(SRC_DIR)/game/ground_collision.c $(SRC_DIR)/game/reverse_effect_a.c $(SRC_DIR)/game/reverse_effect_b.c $(RADIAL_LITERAL_SOURCES) $(EMITTER_LITERAL_SOURCES) $(SRC_DIR)/game/actor_visibility.c $(SRC_DIR)/game/actor_defaults.c $(SRC_DIR)/game/path_steering.c $(SRC_DIR)/game/mode_angle_pair.c $(SRC_DIR)/game/fixed_span_points.c $(SRC_DIR)/game/directed_model.c $(SRC_DIR)/game/settings_menu.c $(SRC_DIR)/game/scene_sound.c $(SRC_DIR)/game/wave_surface.c,$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
+C_FILES   = $(filter-out $(SCRIPT_RECORD_SOURCES) $(SRC_DIR)/game/linked_emission.c $(SRC_DIR)/game/ground_collision.c $(SRC_DIR)/game/reverse_effect_a.c $(SRC_DIR)/game/reverse_effect_b.c $(RADIAL_LITERAL_SOURCES) $(EMITTER_LITERAL_SOURCES) $(SRC_DIR)/game/actor_visibility.c $(SRC_DIR)/game/actor_defaults.c $(SRC_DIR)/game/path_steering.c $(SRC_DIR)/game/mode_angle_pair.c $(SRC_DIR)/game/fixed_span_points.c $(SRC_DIR)/game/directed_model.c $(SRC_DIR)/game/settings_menu.c $(SRC_DIR)/game/scene_sound.c $(SRC_DIR)/game/wave_surface.c $(SRC_DIR)/game/angle_motion.c,$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
 H_FILES   = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.h))
 BIN_FILES = $(foreach dir,$(BIN_DIRS),$(wildcard $(dir)/*.bin))
 
@@ -219,11 +219,12 @@ $(BUILD_DIR)/$(SRC_DIR)/game_30E90.c.o: OPT_FLAGS := -O2 -g3 -Wo,-noheurAB
 $(BUILD_DIR)/$(SRC_DIR)/game_70200.c.o: RETAIL_RODATA_SYMBOL := jtbl_80098B98_game
 $(BUILD_DIR)/$(SRC_DIR)/game_40490.c.o: RETAIL_RODATA_SYMBOL := jtbl_800965E4_game
 # Vertical motion reuses the two adjacent retail 0.05f literal slots.
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_142560.c.o: private RETAIL_LITERAL_UNITS := scene_sound wave_surface
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_142560.c.o: private RETAIL_LITERAL_UNITS := scene_sound wave_surface angle_motion
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_142560.c.o: private RETAIL_LITERAL_angle_motion := jtbl_800A331C_game
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_142560.c.o: private RETAIL_LITERAL_wave_surface := D_800A3200
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_142560.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_142560.c.o: private RETAIL_LITERAL_scene_sound := jtbl_800A3218_game
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_142560.c.o: $(SRC_DIR)/game/scene_sound.c $(SRC_DIR)/game/wave_surface.c ../scripts/verify-game-math-pools.py Makefile
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_142560.c.o: $(SRC_DIR)/game/scene_sound.c $(SRC_DIR)/game/wave_surface.c $(SRC_DIR)/game/angle_motion.c ../scripts/verify_angle_table.py ../scripts/verify-game-math-pools.py Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_90840.c.o: private RETAIL_LITERAL_UNITS := pending_action
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_90840.c.o: private RETAIL_LITERAL_pending_action := jtbl_800996D8_game
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_90840.c.o: $(SRC_DIR)/game/translation_units/pending_action.c Makefile

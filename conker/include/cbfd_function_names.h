@@ -1012,4 +1012,6 @@
 #define func_151C94D4 releaseResourcesAndDestroyOwner
 #define func_151C95D8 releaseResourcesAndDestroyAlternateOwner
 
+#define func_1511E780 updateCommandedAngleMotion
+
 #endif
