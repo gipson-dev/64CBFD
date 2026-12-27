@@ -1795,47 +1795,64 @@ void func_151193AC(u8 *arg0, u8 *arg1) {
 
 /* Approach the scaled signed halfword target and mark an already reached target. */
 void func_151193F4(u8 *record) {
+    typedef struct
+#ifdef __GNUC__
+        __attribute__((__may_alias__))
+#endif
+    {
+        u8 pad00[0x12];
+        s16 value;
+        u8 pad14[0x28];
+        s32 packed;
+        u8 pad40[0x33];
+        u8 flags;
+        u8 pad74[8];
+        s32 step;
+        s32 scale;
+        s32 origin;
+    } ApproachRecord151193F4;
+#define APPROACH ((ApproachRecord151193F4 *)record)
+
     s32 step;
     s32 scale;
     s32 origin;
     s32 rate;
     s32 target;
-    s32 current;
     s32 difference;
 
-    if (*(s32 *)(record + 0x84) == 0) {
-        current = *(s16 *)(record + 0x12);
-        *(s32 *)(record + 0x84) = current | 0x80000000;
+    if (APPROACH->origin == 0) {
+        APPROACH->origin = APPROACH->value | 0x80000000;
     }
-    step = *(s32 *)(record + 0x7C);
+    step = APPROACH->step;
     if (step != 0) {
-        scale = *(s32 *)(record + 0x80);
-        origin = *(s32 *)(record + 0x84);
-        origin = (s16)origin;
-        rate = (*(s32 *)(record + 0x3C) >> 16) & 0xFFFF;
-        current = *(s16 *)(record + 0x12);
-        record[0x73] &= ~3;
+        scale = APPROACH->scale;
+        /* The high bit marks initialization. Only the signed low half is used. */
+        origin = (s16)(APPROACH->origin & 0xFFFF);
+        rate = (APPROACH->packed >> 16) & 0xFFFF;
+        APPROACH->flags &= ~3;
         target = (s32)((u32)rate * (u32)scale) / 256 + origin;
-        if (target != current) {
-            difference = current - target;
+        if (target != APPROACH->value) {
+            difference = APPROACH->value - target;
             if (difference < 0) {
                 if (-difference < step) {
-                    *(s16 *)(record + 0x12) = target;
+                    APPROACH->value = target;
                 } else {
-                    *(s16 *)(record + 0x12) = (u32)current + (u32)step;
+                    APPROACH->value = (u32)APPROACH->value + (u32)step;
                 }
             } else {
                 if (difference < step) {
-                    *(s16 *)(record + 0x12) = target;
+                    APPROACH->value = target;
                 } else {
-                    *(s16 *)(record + 0x12) = (u32)current - (u32)step;
+                    APPROACH->value = (u32)APPROACH->value - (u32)step;
                 }
             }
-            record[0x73] |= 0;
+            /* Arrival is reported on the next update. Keep the retail flag store. */
+            APPROACH->flags |= 0;
         } else {
-            record[0x73] |= 3;
+            APPROACH->flags |= 3;
         }
     }
+#undef APPROACH
 }
 
 /* Propagate a group through connected mesh vertices beyond the XZ threshold.

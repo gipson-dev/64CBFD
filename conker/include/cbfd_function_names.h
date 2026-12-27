@@ -959,4 +959,6 @@
 
 #define func_151ED90C createDisplayListResource
 
+#define func_151193F4 approachRecordValue
+
 #endif
