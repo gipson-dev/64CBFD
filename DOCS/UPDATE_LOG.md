@@ -1,5 +1,9 @@
 # Update Log
 
+## Game registered list walkers - 2026-12-27
+
+[Note 4541](WORKING_NOTES/4541-game-registered-list-walkers-20261227.md) records two new compiler-only matches and 70 guards removed. Compiler-only matches reach 4,880 of 5,919 (82.45%). All linked C functions and the complete US ROM match retail.
+
 ## Game object command queue - 2026-12-27
 
 [Note 4540](WORKING_NOTES/4540-game-object-command-queue-20261227.md) records three new compiler-only matches and 59 guards removed. All four queue routines now compile directly. Compiler-only matches reach 4,878 of 5,919 (82.41%). All linked C functions and the complete US ROM match retail.

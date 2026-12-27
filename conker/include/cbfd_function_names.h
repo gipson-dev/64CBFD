@@ -990,4 +990,7 @@
 #define func_1512D66C resetObjectCommandQueue
 #define func_1512D6B0 isObjectCommandQueueEmpty
 
+#define func_151670C0 walkRegisteredObjectUpdates
+#define func_151671E8 walkSecondaryObjectCallbacks
+
 #endif

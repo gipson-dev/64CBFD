@@ -150,49 +150,46 @@ void func_1516706C(void) {
     } while (func != end);
 }
 
+/* Each row has 104 pointer slots. Only the first 101 have descriptors. */
+typedef struct102 *ObjectListRow[104];
+
 /* Walk registered update lists, retaining the next node across callbacks. */
 void func_151670C0(void) {
     s32 row, column;
-    struct115 *descriptor;
     struct102 *node;
 
     for (row = 0; row < 2; row++) {
-        descriptor = D_8008B4A8;
         for (column = 0; column < 101; column++) {
-            if (descriptor->unk0 != NULL) {
-                node = *(struct102 **)(D_800DCE50 + row * 0x1A0 + column * 4);
+            if (D_8008B4A8[column].unk0 != NULL) {
+                node = ((ObjectListRow *)D_800DCE50)[row][column];
                 D_800DD190++;
                 while (node != NULL) {
                     D_800DD198[D_800DD190] = *(void **)((u8 *)node + 8);
-                    descriptor->unk0(node);
+                    D_8008B4A8[column].unk0(node);
                     node = D_800DD198[D_800DD190];
                 }
                 D_800DD190--;
             }
-            descriptor++;
         }
     }
 }
 /* Walk secondary callbacks, retaining the next node across each call. */
 void func_151671E8(void) {
     s32 row, column;
-    struct115 *descriptor;
     struct102 *node;
 
     for (row = 0; row < 2; row++) {
-        descriptor = D_8008B4A8;
         for (column = 0; column < 101; column++) {
-            if (descriptor->unk4 != NULL) {
-                node = *(struct102 **)(D_800DCE50 + row * 0x1A0 + column * 4);
+            if (D_8008B4A8[column].unk4 != NULL) {
+                node = ((ObjectListRow *)D_800DCE50)[row][column];
                 D_800DD190++;
                 while (node != NULL) {
                     D_800DD198[D_800DD190] = *(void **)((u8 *)node + 8);
-                    descriptor->unk4((u8 *)node);
+                    D_8008B4A8[column].unk4((u8 *)node);
                     node = D_800DD198[D_800DD190];
                 }
                 D_800DD190--;
             }
-            descriptor++;
         }
     }
 }
