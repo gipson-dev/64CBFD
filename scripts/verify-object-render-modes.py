@@ -1,5 +1,7 @@
 """Verify the captured-object adapter's complete IDO body and output aliases."""
+import ast
 import csv
+import inspect
 import json
 from pathlib import Path
 import struct
@@ -29,16 +31,7 @@ def verify(tmp, source, manifest):
                                324: [('R_MIPS_26', 'func_151B498C')]}
     with manifest.open() as stream:
         rows = [r for r in csv.DictReader(stream) if r['function'] == adapter.FUNCTION]
-    assert len(rows) == 89
-    for i, row in enumerate(rows):
-        assert int(row['offset'], 0) == 4 * i
-        old, new = struct.unpack_from('>I', code, i * 4)[0], struct.unpack_from('>I', fitted, i * 4)[0]
-        assert (old, new) == (int(row['expected'], 0), int(row['replacement'], 0))
-        if i in (46, 48, 50, 52):
-            # The opacity load and its three stores rename only t8 to v0.
-            assert old >> 16 & 31 == 24 and new == old ^ ((24 ^ 2) << 16)
-        else:
-            assert old == new
+    assert not rows and code == fitted
 
     case = GameOwnerMetadataAdapterMatchTests()
     case.root, case.out = ROOT, tmp
@@ -54,6 +47,20 @@ def verify(tmp, source, manifest):
     case.test_02_all_modes_callback_values_flags_and_complete_memory()
     case.test_03_output_aliases_private_status_and_effective_full_negatives()
     case.test_04_every_private_and_public_fault_prefix_and_unused_words()
+    # Use the native fixture without running its historical guarded build.
+    setup = inspect.getsource(inspect.getmodule(GameOwnerMetadataAdapterMatchTests))
+    literals = [n.value for n in ast.walk(ast.parse(setup))
+                if isinstance(n, ast.Constant) and isinstance(n.value, str)]
+    prefix, = [v for v in literals if 'static void reset(' in v]
+    suffix, = [v for v in literals if 'static void reference(' in v]
+    fixture = prefix + adapter.DECLARATIONS + '\ns32 func_151B498C(' + adapter.SIGNATURE + suffix
+    text = source.read_text()
+    start = text.index('s32 func_151B4A14(u8 *owner')
+    body = text[start:text.index('\n}', start) + 2]
+    case.fixture = fixture.replace('static int invoke(void){', body + '\nstatic int invoke(void){')
+    case.path = tmp
+    case.test_05_actual_native32_full_C_widths_mutations_and_aliases()
+    print((tmp / 'native32.json').read_text())
     print(case.cases, 'cases per stream', json.loads((tmp / 'faults.json').read_text()))
 
 

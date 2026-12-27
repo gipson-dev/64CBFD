@@ -654,7 +654,8 @@ s32 func_151B4A14(u8 *owner, s32 *mode1, s32 *mode2, s32 *envR, s32 *envG,
         *envB = blue;
         *alpha = 0xFF;
         /* Capture opacity once after alpha, then write the shared intensity in BGR order. */
-        *primB = intensity = opacity;
+        /* The unsigned zero mask keeps the shared word in v0 under IDO. */
+        *primB = (intensity = opacity) | 0U;
         *primG = intensity;
         *primR = intensity;
         *primA = 0xFF;

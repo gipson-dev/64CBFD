@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game object render modes - 2026-12-27
+
+[Note 4548](WORKING_NOTES/4548-game-object-render-modes-20261227.md) records one direct match and 89 guard rows removed. Compiler-only matches reach 4,890 of 5,919 (82.62%). All linked C functions and the complete US ROM match retail.
+
 ## Game owner cleanup - 2026-12-27
 
 [Note 4547](WORKING_NOTES/4547-game-owner-cleanup-20261227.md) records two direct matches and eight guards removed. Compiler-only matches reach 4,889 of 5,919 (82.60%). All linked C functions and the complete US ROM match retail.
