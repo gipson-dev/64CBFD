@@ -1292,8 +1292,7 @@ void func_15039CC8(struct struct127 *actor) {
     if ((category == 0x53 && actor->unk84.uh == 0x15) ||
         D_800BE9B4 != 0) {
         /* Initialize three channels in each of the descriptor arrays. */
-        index = 0;
-        for (channel = descriptor; index < 3; index++) {
+        for (index = 0, channel = descriptor; index < 3; index++) {
             channel++;
             channel[0x2F] = 40;
             channel[0x32] = 0;

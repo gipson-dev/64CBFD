@@ -428,11 +428,11 @@ void func_15115EDC(u8 *arg0, u8 *arg1) {
 }
 
 /* Advance the packed scalar, clamp it, and consume its pending offsets. */
+/* The packed word holds two signed step parameters and two signed limits. */
 void func_15115F68(u8 *state) {
-    s8 divisor = (s8)(*(s32 *)(state + 0x3C));
-    s8 increment = (s8)((*(s32 *)(state + 0x3C)) >> 16);
-    s8 upper = (s8)((*(s32 *)(state + 0x3C)) >> 8);
-    s8 lower = (s8)((*(s32 *)(state + 0x3C)) >> 24);
+    s8 divisor = (s8)(*(s32 *)(state + 0x3C)), increment = (s8)((*(s32 *)(state + 0x3C)) >> 16);
+    s8 upper = (s8)((*(s32 *)(state + 0x3C)) >> 8), lower = (s8)((*(s32 *)(state + 0x3C)) >> 24);
+
     if (divisor != 0) {
         *(f32 *)state += *(f32 *)(state + 0x7C) / (f32)divisor + (f32)increment;
     } else {

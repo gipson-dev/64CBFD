@@ -808,4 +808,6 @@
 
 #define func_151B4B78 initializeFixedSpanPoints
 
+#define func_15115F68 updateClampedPackedScalar
+
 #endif

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game actor channels and packed scalar - 2026-12-27
+
+[Note 4450](WORKING_NOTES/4450-game-actor-channels-packed-scalar-20261227.md) records compiler-only matches for updateActorCategoryFlags and updateClampedPackedScalar and removal of six guards. Direct counts reach 4,810 of 5,919 (81.26%) overall and 4,195 of 5,246 (79.97%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game fixed-span points - 2026-12-27
 
 [Note 4449](WORKING_NOTES/4449-game-fixed-span-points-20261227.md) records the recovered spacing literal for initializeFixedSpanPoints. Its 41 guard rows fell to 17. Compiler-only counts remain 4,808 of 5,919 (81.23%) overall and 4,193 of 5,246 (79.93%) in Game. All linked functions and the complete US ROM match retail.

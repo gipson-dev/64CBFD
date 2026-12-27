@@ -21995,10 +21995,6 @@ generated_CDE80,func_150A25D4,0x158,0xA62E00B2,0xA62B00B2,-,-,Normalize dispatch
 generated_CDE80,func_150A25D4,0x15c,0xA62F00B2,0xA62C00B2,-,-,Normalize dispatcher address allocation and return scheduling; preserve narrow provider argument padding,,,false
 generated_CDE80,func_150A25D4,0x160,0x1000000E,0x3C010000,-,R_MIPS_HI16:D_800D3090,Normalize dispatcher address allocation and return scheduling; preserve narrow provider argument padding,0xA0200000,R_MIPS_LO16:D_800D3090,false
 generated_CDE80,func_150A25D4,0x164,0xA2000000,0x1000000F,-,-,Normalize dispatcher address allocation and return scheduling; preserve narrow provider argument padding,0x8FBF0024,-,false
-generated_142560,func_15115F68,0x1c,0x00027603,0x00057E00,-,-,Normalize two independent packed-byte shift scheduling pairs,,,false
-generated_142560,func_15115F68,0x20,0x00057E00,0x00027603,-,-,Normalize two independent packed-byte shift scheduling pairs,,,false
-generated_142560,func_15115F68,0x24,0x0006CE00,0x00074E00,-,-,Normalize two independent packed-byte shift scheduling pairs,,,false
-generated_142560,func_15115F68,0x28,0x00074E00,0x0006CE00,-,-,Normalize two independent packed-byte shift scheduling pairs,,,false
 game_77AD0,func_1504ADD0,0x38,0x00008825,0x00008025,-,-,Normalize closed actor-context register lifetimes and invariant setup,,,false
 game_77AD0,func_1504ADD0,0x40,0x3C100000,0x3C110000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Normalize closed actor-context register lifetimes and invariant setup,,,false
 game_77AD0,func_1504ADD0,0x44,0x3C160000,0x3C170000,R_MIPS_HI16:D_800BE728,R_MIPS_HI16:D_800BE728,Normalize closed actor-context register lifetimes and invariant setup,,,false
@@ -36657,8 +36653,6 @@ generated_64120,func_15039ED0,0x168,0x460E003C,0x4602003C,-,-,Normalize proved r
 generated_64120,func_15039ED0,0x174,0x460E003C,0x4602003C,-,-,Normalize proved redundant return traffic FP allocation and independent load/home schedules,,,false
 generated_64120,func_15039ED0,0x188,0xE60E0000,0xE6020000,-,-,Normalize proved redundant return traffic FP allocation and independent load/home schedules,,,false
 generated_64120,func_15039ED0,0x1ac,0x00A01025,0x00A01025,-,-,Normalize proved redundant return traffic FP allocation and independent load/home schedules,,,true
-generated_64120,func_15039CC8,0x03C,0x00002825,0x24020028,-,-,Schedule channel level and index initialization,,,false
-generated_64120,func_15039CC8,0x040,0x24020028,0x00002825,-,-,Schedule channel level and index initialization,,,false
 game_83300,func_15062E24,0x58,0x00008825,0x01C0F025,-,-,Schedule texture rotation loop setup,,,false
 game_83300,func_15062E24,0x5c,0x01C0F025,0x00008825,-,-,Schedule texture rotation loop setup,,,false
 game_83300,func_15062E24,0x68,0x3C150000,0x3C160000,R_MIPS_HI16:D_800C5338,R_MIPS_HI16:D_800C5338,"Schedule actor and texture table addresses",,,false

@@ -27,9 +27,7 @@ def compile_actor(tmp):
     assert len(code) == len(padded) == 520 and refs == fitted_refs and len(refs) == 8
     with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
-    assert [int(r["offset"], 16) for r in rows] == [0x3C, 0x40]
-    assert code[:60] == padded[:60] and code[68:] == padded[68:]
-    assert code[60:68] == padded[64:68] + padded[60:64]
+    assert not rows and code == padded
     return [list(bound_blob(data, refs, SYMBOLS)) for data in (code, padded)]
 
 
@@ -46,7 +44,7 @@ def replay(tmp):
 
     raw, padded = compile_actor(tmp)
     original = list(struct.unpack(">130I", retail(ref.ENTRY, 520)))
-    assert original == padded and raw != padded
+    assert original == padded == raw
     # Supply the existing oracle with current retail fixtures in a disposable directory.
     (tmp / "original-caller.bin").write_bytes(retail(ref.CALLER, 44))
     rows = []
@@ -79,6 +77,63 @@ def replay(tmp):
     print(f"{len(cases)} cases including {sum(c.caller for c in cases)} caller cases passed")
 
 
+def native(tmp):
+    from tools.tests.test_game_projected_packet_draw import native_command
+    from tools.tests.test_game_row_destination_fill import START
+
+    source = (GAME / "src/game/generated_64120.c").read_text()
+    start = source.index("void func_15039CC8(struct struct127 *actor) {")
+    body = source[start:source.index("\n}", start)+2]
+    code = """
+#include <ultra64.h>
+#include "functions.h"
+u8 D_800BE9B4, D_80097E7C[256], D_80098050[256];
+u16 *D_80084380[256];
+static struct127 actor;
+static u8 descriptor[64];
+static u16 ids[] = { 1, 0x15 };
+""" + body + """
+int run(void) {
+    D_80084380[0] = ids;
+    D_80098050[0] = 2;
+    actor.health = 1;
+    for (int i = 0; i < 64; i++) {
+        for (int k = 0; k < 64; k++) descriptor[k] = 0xAA;
+        actor.id = (i & 1) ? 0x53 : 3;
+        actor.unk84.uh = (i & 2) ? 0x15 : 2;
+        actor.channel_descriptor = (i & 4) ? descriptor : NULL;
+        actor.unk2FB = 0x81;
+        D_800BE9B4 = i & 8;
+        D_80097E7C[actor.id] = !!(i & 16);
+        actor.health = !(i & 32);
+        func_15039CC8(&actor);
+        int hit = (i & 4) && (i & 16) && (i & (2 | 32));
+        if (actor.unk2FB != (hit ? 0x85 : 0x81)) return 1;
+        for (int k = 0; k < 64; k++) {
+            int expected = 0xAA;
+            if ((i & 4) && ((i & 8) || (i & 3) == 3) && k >= 48 && k < 57)
+                expected = k < 51 ? 40 : k < 54 ? 0 : 4;
+            if (descriptor[k] != expected) return 1;
+        }
+    }
+    return 0;
+}
+""" + START.replace("void _start", "__attribute__((force_align_arg_pointer)) void _start")
+    path, exe = tmp / "actor.c", tmp / "actor"
+
+    def run(text, opt):
+        path.write_text(text)
+        subprocess.run(native_command(opt) + [path, "-o", exe], check=True)
+        return subprocess.run([exe]).returncode
+
+    for opt in ("-O0", "-O2", "-O3"):
+        assert run(code, opt) == 0
+    for old, new in [("index < 3", "index < 2"), ("= 40;", "= 39;"), ("|= 4;", "|= 8;")]:
+        assert old in body and run(code.replace(body, body.replace(old, new)), "-O2") == 1
+    print("64 native cases per profile and three negative controls")
+
+
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory(dir="/tmp") as folder:
+        native(Path(folder))
         replay(Path(folder))
