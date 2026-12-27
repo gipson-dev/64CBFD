@@ -172,79 +172,86 @@ void func_15153634(Emission150D85AC *, u8, u8, s32);
 /* Use the actor's stored height unless the probe finds a flagged surface. */
 void func_150D85AC(HeightActor71820 *actor) {
     struct17 position;
-    f32 probe[3];
-    HeightResult71820 ground;
-    Emission150D85AC emission;
-    u32 lifetime, shade;
-    f32 sample;
 
     position.unk0 = actor->x;
     position.unk4 = actor->height;
     position.unk8 = actor->z;
-    probe[0] = position.unk0;
-    probe[1] = position.unk4 + 100.0f;
-    probe[2] = position.unk8;
-    func_1504715C(&ground, actor);
-    if (func_15046C80(probe, 0, position.unk4 - 200.0f, &ground) && (ground.flags & 1)) {
-        position.unk0 = probe[0];
-        position.unk4 = ground.height;
-        position.unk8 = probe[2];
-        /* Draw in retail order before scaling either integer. */
-        sample = func_150ADA68();
-        shade = func_150ADA20();
-        lifetime = func_150ADA20();
-        func_150E7FEC(sample * 109.0f + 140.0f, shade % 86U + 170U,
-                      ground.vertices, &position, lifetime % 251U + 500U,
-                      0, 1, 0, 0, 0, 255, 0);
-    }
-    func_150E83AC(&position, (u32)func_150ADA20() % 62U + 120U, 255, 1);
 
-    /* The packet leaves the reserved bytes untouched. */
-    emission.count = 26;
-    emission.countRange = 7;
-    emission.kind = 108;
-    emission.field06 = 0x5103;
-    emission.header = 0x200005;
-    emission.field0C = 0;
-    emission.field10 = 30;
-    emission.field12 = 10;
-    emission.field14 = 0;
-    emission.field18 = 0;
-    emission.field1F = 255;
-    emission.field1C = 185;
-    emission.field1D = 199;
-    emission.field1E = 196;
-    emission.field20 = 149;
-    emission.field21 = 145;
-    emission.field22 = 126;
-    emission.field23 = 100;
-    emission.field24 = 155;
-    emission.field25 = 255;
-    emission.field26 = 30;
-    emission.field28 = 8;
-    emission.field2A = 30;
-    emission.field2C = D_800A0B18;
-    emission.field30 = 150.0f;
-    emission.field34 = 298.0f;
-    emission.position.unk0 = position.unk0;
-    emission.position.unk4 = position.unk4 + 35.0f;
-    emission.position.unk8 = position.unk8;
-    emission.field44 = 0;
-    emission.field46 = -16;
-    emission.field48 = 255;
-    emission.field4A = 20;
-    emission.flags = 0x840E07;
-    emission.field60 = 16;
-    emission.field61 = -1;
-    emission.field62 = 8;
-    emission.field63 = 6;
-    emission.field64 = 1;
-    emission.field4C = 18.0f;
-    emission.field50 = 18.0f;
-    emission.field54 = D_800A0B1C;
-    emission.field58 = D_800A0B20;
-    emission.payloadValue = D_800A0B24;
-    func_15153634(&emission, 255, 255, 1);
+    {
+        f32 probe[3];
+        HeightResult71820 ground;
+        Emission150D85AC emission;
+
+        {
+            u32 lifetime, shade;
+            f32 sample;
+
+            probe[0] = position.unk0;
+            probe[1] = position.unk4 + 100.0f;
+            probe[2] = position.unk8;
+            func_1504715C(&ground, actor);
+            if (func_15046C80(probe, 0, position.unk4 - 200.0f, &ground) && (ground.flags & 1)) {
+                position.unk0 = probe[0];
+                position.unk4 = ground.height;
+                position.unk8 = probe[2];
+                /* Draw in retail order before scaling either integer. */
+                sample = func_150ADA68();
+                shade = func_150ADA20();
+                lifetime = func_150ADA20();
+                func_150E7FEC(sample * 109.0f + 140.0f, shade % 86U + 170U,
+                              ground.vertices, &position, lifetime % 251U + 500U,
+                              0, 1, 0, 0, 0, 255, 0);
+            }
+            func_150E83AC(&position, (u32)func_150ADA20() % 62U + 120U, 255, 1);
+        }
+
+        /* The packet leaves the reserved bytes untouched. */
+        emission.count = 26;
+        emission.countRange = 7;
+        emission.kind = 108;
+        emission.field06 = 0x5103;
+        emission.header = 0x200005;
+        emission.field0C = 0;
+        emission.field10 = 30;
+        emission.field12 = 10;
+        emission.field14 = 0;
+        emission.field18 = 0;
+        emission.field1F = 255;
+        emission.field1C = 185;
+        emission.field1D = 199;
+        emission.field1E = 196;
+        emission.field20 = 149;
+        emission.field21 = 145;
+        emission.field22 = 126;
+        emission.field23 = 100;
+        emission.field24 = 155;
+        emission.field25 = 255;
+        emission.field26 = 30;
+        emission.field28 = 8;
+        emission.field2A = 30;
+        emission.field2C = D_800A0B18;
+        emission.field30 = 150.0f;
+        emission.field34 = 298.0f;
+        emission.position.unk0 = position.unk0;
+        emission.position.unk4 = position.unk4 + 35.0f;
+        emission.position.unk8 = position.unk8;
+        emission.field44 = 0;
+        emission.field46 = -16;
+        emission.field48 = 255;
+        emission.field4A = 20;
+        emission.field4C = 18.0f;
+        emission.field50 = 18.0f;
+        emission.flags = 0x840E07;
+        emission.field60 = 16;
+        emission.field61 = -1;
+        emission.field62 = 8;
+        emission.field63 = 6;
+        emission.field64 = 1;
+        emission.field54 = D_800A0B1C;
+        emission.field58 = D_800A0B20;
+        emission.payloadValue = D_800A0B24;
+        func_15153634(&emission, 255, 255, 1);
+    }
 }
 
 s32 func_150D88AC(u8 *arg0) {

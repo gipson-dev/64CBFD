@@ -1058,4 +1058,7 @@
 
 #define func_150F81BC emitTrailSamples
 
+#define func_150CBF80 emitJointSurfaceEffects
+#define func_150D85AC emitActorContactEffects
+
 #endif

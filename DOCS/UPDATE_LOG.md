@@ -1,5 +1,9 @@
 # Update Log
 
+## Game surface effects - 2026-12-27
+
+[Note 4577](WORKING_NOTES/4577-game-surface-effects-20261227.md) records the removal of 88 guards across two surface effects. emitActorContactEffects is compiler-only and emitJointSurfaceEffects retains two guards. Game now has 4,301 of 5,246 compiler-only matches (81.99%). The total is 4,917 of 5,919 (83.07%). All linked C functions and the complete US ROM match retail.
+
 ## Game startup motion direct match - 2026-12-27
 
 [Note 4576](WORKING_NOTES/4576-game-startup-motion-direct-20261227.md) records the removal of all 48 guards from startMotionPresetAndSound. Game now has 4,300 of 5,246 compiler-only matches (81.97%). The total is 4,916 of 5,919 (83.05%). All linked C functions and the complete US ROM match retail.
