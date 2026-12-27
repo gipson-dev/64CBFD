@@ -963,4 +963,6 @@
 
 #define func_1511617C updateHeightOffsetResponse
 
+#define func_15117DA4 transformLocalVectorToWorld
+
 #endif

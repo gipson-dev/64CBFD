@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game local vector transform - 2026-12-27
+
+[Note 4529](WORKING_NOTES/4529-game-local-vector-transform-20261227.md) records the direct match for transformLocalVectorToWorld. Removing its 15 guards brings compiler-only matches to 4,870 of 5,919 (82.28%). All linked C functions and the complete US ROM match retail.
+
 ## Game height offset direct match - 2026-12-27
 
 [Note 4528](WORKING_NOTES/4528-game-height-offset-direct-20261227.md) records the direct match for updateHeightOffsetResponse. Removing its final 20 guards brings compiler-only matches to 4,869 of 5,919 (82.26%). All linked C functions and the complete US ROM match retail.

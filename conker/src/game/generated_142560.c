@@ -1261,7 +1261,6 @@ void func_15117DA4(TransformState15117DA4 *record, f32 x, f32 y, f32 z, f32 out[
     f32 cosine;
     f32 oldZ;
     f32 oldX;
-    f32 translationZ;
 
     if (record->type == 0x8006 && D_800BE9F0 == 0x35) {
         record = (TransformState15117DA4 *)func_151149AC(0xFD);
@@ -1284,12 +1283,10 @@ void func_15117DA4(TransformState15117DA4 *record, f32 x, f32 y, f32 z, f32 out[
     oldZ = out[2];
     out[0] = oldZ * sine + oldX * cosine;
     out[2] = oldZ * cosine + (-oldX) * sine;
-    oldX = (f32)record->position[0] + ((volatile f32 *)out)[0];
-    oldZ = ((volatile f32 *)out)[2];
-    out[0] = oldX;
+    /* Reload the rotated X component before translating the output in place. */
+    ((volatile f32 *)out)[0] += (f32)record->position[0];
     out[1] += (f32)record->position[1];
-    translationZ = (f32)record->position[2];
-    out[2] = oldZ + translationZ;
+    out[2] += (f32)record->position[2];
 }
 
 
