@@ -742,4 +742,6 @@
 
 #define func_1518A214 applyDescriptorSubtypeAppearance
 
+#define func_1514143C copyObjectPositionToVertex
+
 #endif

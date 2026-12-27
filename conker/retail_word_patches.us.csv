@@ -577,19 +577,11 @@ game_A28B0,func_1507A3E8,0x028,0x01F94025,0x03095025,-,-,Merge the first two pac
 game_A28B0,func_1507A3E8,0x02C,0x00095200,0x000C6A00,-,-,Shift the third packed byte from t4 into t5,
 game_A28B0,func_1507A3E8,0x030,0x010A5825,0x014D7025,-,-,Merge the first three packed bytes into t6,
 game_A28B0,func_1507A3E8,0x034,0x016C1025,0x01D91025,-,-,Merge the fourth packed byte into the return value,
-game_16DC80,func_1514143C,0x000,0x8C820154,0x8C8E0154,-,-,Load the output vertex into t6 for the null check,
-game_16DC80,func_1514143C,0x004,0x10400009,0x11C0000B,-,-,Branch on the retained t6 value across the retail-sized body,
-game_16DC80,func_1514143C,0x008,0x00000000,0x00000000,-,-,Materialize the embedded object base after the branch delay slot,0x24820110
-game_16DC80,func_1514143C,0x00C,0xC4840034,0x8C4F0044,-,-,Reload the output vertex through the embedded base into t7,
-game_16DC80,func_1514143C,0x010,0xE4440000,0xC4840034,-,-,Load the source x component after its destination pointer,
-game_16DC80,func_1514143C,0x014,0x8C8E0154,0xE5E40000,-,-,Store the x component through t7,
-game_16DC80,func_1514143C,0x018,0xC4860038,0x8C580044,-,-,Reload the output vertex through the embedded base into t8,
-game_16DC80,func_1514143C,0x01C,0xE5C60004,0xC4860038,-,-,Load the source y component after its destination pointer,
-game_16DC80,func_1514143C,0x020,0x8C8F0154,0xE7060004,-,-,Store the y component through t8,
-game_16DC80,func_1514143C,0x024,0xC488003C,0x8C590044,-,-,Reload the output vertex through the embedded base into t9,
-game_16DC80,func_1514143C,0x028,0xE5E80008,0xC488003C,-,-,Load the source z component after its destination pointer,
-game_16DC80,func_1514143C,0x02C,0x03E00008,0xE7280008,-,-,Store the z component through t9,
-game_16DC80,func_1514143C,0x030,0x00000000,0x03E00008,-,-,Move the return into the final retail instruction pair,0x00000000
+game_16DC80,func_1514143C,0x004,0x24820110,0x11C0000B,-,-,Schedule the record advance after the null branch and load the destination before X,,,false
+game_16DC80,func_1514143C,0x008,0x11C0000A,0x00000000,-,-,Schedule the record advance after the null branch and load the destination before X,,,false
+game_16DC80,func_1514143C,0x00C,0x00000000,0x24820110,-,-,Schedule the record advance after the null branch and load the destination before X,,,false
+game_16DC80,func_1514143C,0x010,0xC4840034,0x8C4F0044,-,-,Schedule the record advance after the null branch and load the destination before X,,,false
+game_16DC80,func_1514143C,0x014,0x8C4F0044,0xC4840034,-,-,Schedule the record advance after the null branch and load the destination before X,,,false
 game_D5030,func_150A7B80,0x000,0x24020001,0x24080001,-,-,Use retail diagonal constant register t0,,,false
 game_D5030,func_150A7B80,0x024,0xA4820000,0xA4880000,-,-,Use retail diagonal constant register t0,,,false
 game_D5030,func_150A7B80,0x028,0xA482000A,0xA488000A,-,-,Use retail diagonal constant register t0,,,false

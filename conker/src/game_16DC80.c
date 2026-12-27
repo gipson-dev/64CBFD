@@ -292,11 +292,17 @@ void func_151412BC(void) {
     } while (row != (u8 *)&D_800DD190);
 }
 
-void func_1514143C(struct210 *arg0) {
-    if (arg0->unk154 != NULL) {
-        arg0->unk154->x = arg0->unk34;
-        arg0->unk154->y = arg0->unk38;
-        arg0->unk154->z = arg0->unk3C;
+void func_1514143C(struct210 *object) {
+    u8 *record = (u8 *)object;
+    vertex **destination;
+
+    if (object->unk154 != NULL) {
+        /* Reload the destination between components, as the stores can overlap the object. */
+        record += 0x110;
+        destination = (vertex **)(record + 0x44);
+        (*destination)->x = object->unk34;
+        (*destination)->y = object->unk38;
+        (*destination)->z = object->unk3C;
     }
 }
 
