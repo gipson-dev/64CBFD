@@ -55,17 +55,20 @@ void func_151511FC(void *, u8, s32);
 
 /* Check the position gates, query the surface, and submit impact descriptors. */
 void func_150B9ED0(u8 *point, f32 oldX, f32 oldZ, u8 mode, s32 tag) {
-    f32 dx, dy, dz;
+    u32 *limit;
+    u32 *cursor;
+    u32 checksum;
+    s32 blocked, found, emitBurst;
+    f32 height;
+    f32 dz, dy, dx;
     SurfacePointE7380 position;
     SurfaceContextE7380 context;
     s32 hit;
     SurfaceBurstE7380 burst;
     SurfaceSprayE7380 spray;
-    f32 firstScale, secondScale;
     u32 firstRandom, secondRandom, thirdRandom;
-    u32 *limit;
-    u32 *cursor;
-    u32 checksum;
+    f32 secondScale, firstScale;
+
     if (point == NULL) return;
     limit = (u32 *)func_151E7F60;
     cursor = (u32 *)func_151E7EF8;
@@ -75,19 +78,28 @@ void func_150B9ED0(u8 *point, f32 oldX, f32 oldZ, u8 mode, s32 tag) {
     }
     if (checksum != 0x3843095EU) D_80084060 = 255;
 
-    if (func_150A3058(2, (s16)(s32)*(f32 *)(point + 0x14),
-            (s16)(s32)*(f32 *)(point + 0x18), (s16)(s32)*(f32 *)(point + 0x1C))) return;
-    if (func_150A3058(1, (s16)(s32)*(f32 *)(point + 0x14),
-            (s16)(s32)*(f32 *)(point + 0x18), (s16)(s32)*(f32 *)(point + 0x1C))) return;
+    blocked = func_150A3058(2, (s16)(s32)*(f32 *)(point + 0x14),
+            (s16)(s32)*(f32 *)(point + 0x18), (s16)(s32)*(f32 *)(point + 0x1C));
+    if (blocked) return;
+    blocked = func_150A3058(1, (s16)(s32)*(f32 *)(point + 0x14),
+            (s16)(s32)*(f32 *)(point + 0x18), (s16)(s32)*(f32 *)(point + 0x1C));
+    if (blocked) return;
 
-    dy = 0.0f;
-    dx = -(*(f32 *)(point + 0x14) - oldX);
-    dz = -(*(f32 *)(point + 0x1C) - oldZ);
-    if (!func_150AC9C0(*(f32 *)(point + 0x14), *(f32 *)(point + 0x18) + 80.0f,
+    {
+        enum { PROBE_RISE = 80 };
+
+        height = *(f32 *)(point + 0x18) + (f32)PROBE_RISE;
+        dy = 0.0f;
+        dx = -(*(f32 *)(point + 0x14) - oldX);
+        dz = -(*(f32 *)(point + 0x1C) - oldZ);
+        found = func_150AC9C0(*(f32 *)(point + 0x14), height,
             *(f32 *)(point + 0x1C), dx, dy, dz, 0, &context,
-            &position.x, &position.y, &position.z, NULL, &hit, 0, 0.0f)) return;
+            &position.x, &position.y, &position.z, NULL, &hit, 0, 0.0f);
+    }
+    if (!found) return;
 
-    if (func_15145C90(hit)) {
+    emitBurst = func_15145C90(hit);
+    if (emitBurst) {
         burst.category = 6;
         burst.field07 = 0;
         burst.flags = 0x9F01;

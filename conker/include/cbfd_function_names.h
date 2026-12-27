@@ -910,4 +910,6 @@
 
 #define func_150DE7C0 emitTimedFlightBetweenEndpoints
 
+#define func_150B9ED0 querySurfaceAndEmitImpactEffects
+
 #endif

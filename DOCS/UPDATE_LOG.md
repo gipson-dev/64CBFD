@@ -1,5 +1,9 @@
 # Update Log
 
+## Game surface impact effects - 2026-12-27
+
+[Note 4501](WORKING_NOTES/4501-game-surface-impact-effects-20261227.md) records the direct match for querySurfaceAndEmitImpactEffects. Removing all 103 guards brings compiler-only matches to 4,847 of 5,919 (81.89%). All 5,919 linked C functions and the complete US ROM match retail.
+
 ## Game timed flight - 2026-12-27
 
 [Note 4500](WORKING_NOTES/4500-game-timed-flight-20261227.md) records 72 fewer guards for emitTimedFlightBetweenEndpoints. Compiler-only matches remain at 4,846 of 5,919 (81.87%). All 5,919 linked C functions and the complete US ROM match retail.
