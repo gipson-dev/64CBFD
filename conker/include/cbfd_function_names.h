@@ -762,4 +762,6 @@
 
 #define func_15030E08 renderSceneNodePass
 
+#define func_15035D6C drawFilteredProjectionLists
+
 #endif

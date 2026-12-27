@@ -583,6 +583,13 @@ void func_15035808(s32 mode, s32 actorIndex, f32 x, f32 y, f32 z,
     }
 }
 
+/* IDO emits SLLV. Portable shifts need the same five-bit count for lists 32..254. */
+#if defined(__sgi) && !defined(__GNUC__)
+#define PROJECTION_LIST_BIT(list) (1u << (list))
+#else
+#define PROJECTION_LIST_BIT(list) (1u << ((list) & 31))
+#endif
+
 /* Draw matching projection records through the descriptor's enabled lists. */
 Gfx *func_15035D6C(Gfx *commands, ProjectionDisplayDescriptor61D10 *descriptor,
     s32 red, s32 green, s32 blue) {
@@ -610,7 +617,7 @@ Gfx *func_15035D6C(Gfx *commands, ProjectionDisplayDescriptor61D10 *descriptor,
                 gSPSegment(commands++, 8, D_80083140);
             }
             for (list = 0; list < descriptor->displayListCount; list++) {
-                if ((descriptor->disabledLists & (1u << (list & 31))) == 0) {
+                if ((descriptor->disabledLists & PROJECTION_LIST_BIT(list)) == 0) {
                     gSPDisplayList(commands++, descriptor->displayLists[list]);
                 }
             }
@@ -622,6 +629,8 @@ next_record:
     gSPClearGeometryMode(commands++, G_CULL_FRONT);
     return commands;
 }
+
+#undef PROJECTION_LIST_BIT
 
 /* Draw queued records with their matrix, opacity and color parameters. */
 Gfx *func_15035FE8(Gfx *commands, s32 view) {
