@@ -1,5 +1,9 @@
 # Update Log
 
+## Game scene node resources - 2026-12-26
+
+[Note 4425](WORKING_NOTES/4425-game-scene-node-resources-20261226.md) records two new direct matches and 19 fewer guards. Direct counts reach 4,787 of 5,919 (80.88%) overall and 4,172 of 5,246 (79.53%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game scene node callbacks - 2026-12-26
 
 [Note 4424](WORKING_NOTES/4424-game-scene-node-callbacks-20261226.md) records one new direct match and 12 fewer guards. Direct counts reach 4,785 of 5,919 (80.84%) overall and 4,170 of 5,246 (79.49%) in Game. All linked functions and the complete US ROM match retail.

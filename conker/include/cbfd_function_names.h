@@ -757,4 +757,7 @@
 #define func_150337E4 toggleTimedNodeValue
 #define func_15033E00 rejectNodeForActorStateThree
 
+#define func_1502FFD8 initializeSceneNodeResources
+#define func_150333A8 updateAttachedNodeOpacity
+
 #endif

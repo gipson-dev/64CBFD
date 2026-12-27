@@ -127,9 +127,10 @@ s32 func_1502FFD8(u8 *node, u8 *actor) {
                 return 1;
             }
         }
+        /* Only mode 8 with transform data needs two writable copies. */
+        actorFlags = actor[0x66] & 0xC;
         size = (u32)*(u8 **)(node + 0x24) - (u32)source;
-        actorFlags = actor[0x66];
-        if (!(node[4] & 0x10) && (actorFlags & 0xC) == 8 && *(u8 **)(node + 0x30) != 0) {
+        if (!(node[4] & 0x10) && actorFlags == 8 && *(u8 **)(node + 0x30) != 0) {
             *(u8 **)(node + 0x28) = allocate_memory(size, 1, 2, 2);
             if (*(u8 **)(node + 0x28) == 0) {
                 return 1;
@@ -1707,28 +1708,27 @@ s32 func_15033328(u8 *arg0, u8 *arg1) {
     return result;
 }
 
-s32 func_150333A8(u8 *arg0, u8 *arg1) {
+s32 func_150333A8(u8 *node, u8 *actor) {
     u8 *attached;
-    f32 reference;
 
     if (D_800C35EA == 1) {
         return 0;
     }
 
-    if (arg1[0xAD] != 0) {
-        attached = *(u8 **)(arg1 + 0x31C);
+    if (actor[0xAD] != 0) {
+        attached = *(u8 **)(actor + 0x31C);
         if (attached != NULL) {
             attached[0x11A] = 0;
         }
         return 1;
     }
 
-    reference = *(f32 *)(arg1 + 0x118);
-    if ((reference == D_80097B68) ||
-        !(*(f32 *)(arg1 + 0x18) < reference + 300.0f)) {
-        arg0[3] = 0xFF;
+    /* The sentinel and unordered comparisons both leave the node opaque. */
+    if (*(f32 *)(actor + 0x118) != D_80097B68 &&
+        *(f32 *)(actor + 0x18) < *(f32 *)(actor + 0x118) + 300.0f) {
+        node[3] = 0;
     } else {
-        arg0[3] = 0;
+        node[3] = 0xFF;
     }
     return 0;
 }
