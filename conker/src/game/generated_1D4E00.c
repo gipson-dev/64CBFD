@@ -84,12 +84,10 @@ void func_151450B4(struct17 *,struct17 *,struct17 *);
 /* Run lifecycle checks, refresh expired geometry and transform the vertex outputs. */
 void func_151A7A90(struct102 *record) {
     DirectionState151A7A90 *state;
-    u8 *loopOwner;
     u8 dead;
-    struct17 cross, side, delta;
+
+    /* Callbacks can change the vertex array and count. Read both from the live record. */
     state = (DirectionState151A7A90 *)record;
-    /* Keep the original count owner live across the callbacks and vertex writes. */
-    loopOwner = (u8 *)record;
     dead = 0;
     if (state->flags & 1) {
         state->lifetime = (s16)((u32)(s32)state->lifetime - (u32)D_800BE9E4);
@@ -106,30 +104,35 @@ void func_151A7A90(struct102 *record) {
             state->timer = state->timer * state->range + state->minimum;
         }
         if (state->flags & 2) {
-            DirectionVertex151A7A90 *vertex;
-            s32 index;
+            struct17 cross, side, delta;
+
             delta.unk0 = state->end.unk0 - state->start.unk0;
             delta.unk4 = state->end.unk4 - state->start.unk4;
             delta.unk8 = state->end.unk8 - state->start.unk8;
             side = state->direction;
             func_151450B4(&delta, &side, &cross);
-            cross.unk0 *= state->reciprocal;
-            cross.unk4 *= state->reciprocal;
-            cross.unk8 *= state->reciprocal;
-            index = 0;
-            vertex = state->vertices;
-            if (state->count > 0) {
-                do {
-                    vertex->outX = state->start.unk0 + vertex->x * cross.unk0 + vertex->y * side.unk0 + vertex->z * delta.unk0;
-                    vertex->outY = state->start.unk4 + vertex->x * cross.unk4 + vertex->y * side.unk4 + vertex->z * delta.unk4;
-                    vertex->outZ = state->start.unk8 + vertex->x * cross.unk8 + vertex->y * side.unk8 + vertex->z * delta.unk8;
-                    index++;
-                    vertex++;
-                } while (index < *(s16 *)(loopOwner + 0x12));
+            {
+                DirectionVertex151A7A90 *vertex;
+                s32 index;
+
+                cross.unk0 *= state->reciprocal;
+                cross.unk4 *= state->reciprocal;
+                cross.unk8 *= state->reciprocal;
+                index = 0;
+                vertex = state->vertices;
+                if (state->count > 0) {
+                    do {
+                        vertex->outX = state->start.unk0 + vertex->x * cross.unk0 + vertex->y * side.unk0 + vertex->z * delta.unk0;
+                        vertex->outY = state->start.unk4 + vertex->x * cross.unk4 + vertex->y * side.unk4 + vertex->z * delta.unk4;
+                        vertex->outZ = state->start.unk8 + vertex->x * cross.unk8 + vertex->y * side.unk8 + vertex->z * delta.unk8;
+                        index++;
+                        vertex++;
+                    } while (index < state->count);
+                }
             }
         }
     }
-    if (dead) func_1516972C((struct102 *)record);
+    if (dead) func_1516972C(record);
 }
 
 

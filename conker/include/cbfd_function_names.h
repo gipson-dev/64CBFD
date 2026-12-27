@@ -845,4 +845,6 @@
 
 #define func_151A87F8 refreshAttachedDirection
 
+#define func_151A7A90 updateDirectionVertices
+
 #endif

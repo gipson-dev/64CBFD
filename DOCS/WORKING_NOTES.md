@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game direction vertex update - 2026-12-27
+
+[Note 4469](WORKING_NOTES/4469-game-direction-update-20261227.md) records a direct match for updateDirectionVertices and removes the final 36 guards from this function. Direct counts reach 4,827 of 5,919 (81.55%) overall and 4,212 of 5,246 (80.29%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game attached direction update - 2026-12-27
 
 [Note 4468](WORKING_NOTES/4468-game-attached-direction-20261227.md) records a direct match for refreshAttachedDirection and removes the final 18 guards from this function. Direct counts reach 4,826 of 5,919 (81.53%) overall and 4,211 of 5,246 (80.27%) in Game. All linked functions and the complete US ROM match retail.
