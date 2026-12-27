@@ -1705,10 +1705,9 @@ Gfx *func_151ED09C(Gfx *commands) {
     gDPSetEnvColor(commands++, 255, 255, 255, alpha);
     commands = func_151ED430(commands, D_8009181C, 146, 108, 8, 3, 1.0f, 0);
     gDPPipeSync(commands++);
-    commands->words.w0 = 0xFCFFD3FF;
-    commands->words.w1 = 0xFFA6FF7F;
-    commands++;
-    gDPSetEnvColor(commands++, 255, 128, 32, ((s32)((u32)D_800E0B97 * ((u32)alpha + 1u)) >> 8) & 255);
+    gDPSetCombine(commands++, 0xFFD3FF, 0xFFA6FF7F);
+    /* Sample the live fade after the draw. The SDK packs the low eight bits. */
+    gDPSetEnvColor(commands++, 255, 128, 32, ((s32)((u32)D_800E0B97 * ((u32)alpha + 1u)) >> 8));
     commands = func_151ED430(commands, D_80091828, 146, 108, 8, 3, 1.0f, 0);
     return (Gfx *)func_15096934((u8 *)commands);
 }

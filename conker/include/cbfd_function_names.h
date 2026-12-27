@@ -949,4 +949,6 @@
 
 #define func_151ED29C emitTextureTile
 
+#define func_151ED09C drawTwoLayerFade
+
 #endif

@@ -1,5 +1,9 @@
 # Update Log
 
+## Game two-layer fade renderer - 2026-12-27
+
+[Note 4520](WORKING_NOTES/4520-game-two-layer-fade-20261227.md) records the direct match for drawTwoLayerFade. Removing 10 guard rows brings compiler-only matches to 4,862 of 5,919 (82.14%). All linked C functions and the complete US ROM match retail.
+
 ## Game texture tile builder - 2026-12-27
 
 [Note 4519](WORKING_NOTES/4519-game-texture-tile-20261227.md) records the direct match for emitTextureTile. Removing 88 guard rows brings compiler-only matches to 4,861 of 5,919 (82.13%). All linked C functions and the complete US ROM match retail.
