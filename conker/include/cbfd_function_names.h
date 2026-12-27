@@ -874,4 +874,6 @@
 
 #define func_15000AD0 initializeSceneSky
 
+#define func_150FAE18 createModelAndGlyphRow
+
 #endif

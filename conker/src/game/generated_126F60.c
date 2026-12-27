@@ -753,12 +753,12 @@ void func_150FAE18(s16 lifetime, u8 channel, s32 context) {
     model.mode = 1;
     model.width = 56;
     model.alpha = 128;
-    model.count = 32;
-    model.firstColor[0] = 255;
     model.field04 = 0;
     model.lifetime = lifetime;
     model.flags10 = 0;
     model.field2C = 0;
+    model.count = 32;
+    model.firstColor[0] = 255;
     model.firstColor[1] = 255;
     model.firstColor[2] = 255;
     model.firstColor[3] = 255;
