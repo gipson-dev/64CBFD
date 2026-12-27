@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game menu particle burst - 2026-12-27
+
+[Note 4552](WORKING_NOTES/4552-game-menu-particle-burst-20261227.md) records the removal of all 44 guards from emitMenuParticleBurst. Compiler-only matches reached 4,893 of 5,919 (82.67%). All linked C functions and the complete US ROM match retail.
+
 ## Init VI manager - 2026-12-27
 
 [Note 4551](WORKING_NOTES/4551-init-vi-manager-20261227.md) records the removal of ten relocation guards from viMgrMain. Compiler-only matches reached 4,892 of 5,919 (82.65%). All linked C functions and the complete US ROM match retail.

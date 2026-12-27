@@ -1,5 +1,6 @@
 """Verify the menu radial callback with retail stack offsets on all paths."""
 import csv
+import shlex
 from pathlib import Path
 import struct
 import subprocess
@@ -32,11 +33,18 @@ def verify(tmp):
     assert differences == [int(row['offset'], 16)//4 for row in rows]
 
     # Rebuild the complete production object, including its jump table.
+    plan = subprocess.check_output(['make', '-Bn', 'build/src/game/generated_E4070.c.o'],
+                                   cwd=GAME, text=True)
+    cmd = next(shlex.split(line) for line in plan.splitlines()
+               if '/cc -c ' in line and 'generated_E4070.c.o.compact ' in line)
+    burst = tmp / 'burst.o'
+    subprocess.run(cmd[:-2] + [burst.relative_to(GAME), 'src/game/menu_particle_burst.c'], cwd=GAME, check=True)
     assembly = tmp / 'packet.s'
     padded = tmp / 'padded-generated.o'
     subprocess.run([sys.executable, '../tools/pad_generated_object.py', obj, 'asm/E4070.s',
                     assembly, '--word-patches', 'retail_word_patches.us.csv',
-                    '--filename', 'generated_E4070', '--rodata-symbol', 'jtbl_8009FD00_game'],
+                    '--filename', 'generated_E4070', '--rodata-symbol', 'jtbl_8009FD00_game',
+                    '--literal-object', 'D_8009FD68=' + str(burst)],
                    cwd=GAME, check=True)
     subprocess.run(['mips-linux-gnu-as', '-EB', '-mtune=vr4300', '-march=vr4300', '-mabi=32',
                     '-I', 'include', '-o', padded, assembly], cwd=GAME, check=True)

@@ -1014,4 +1014,6 @@
 
 #define func_1511E780 updateCommandedAngleMotion
 
+#define func_150B82D0 emitMenuParticleBurst
+
 #endif
