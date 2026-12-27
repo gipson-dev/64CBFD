@@ -935,4 +935,6 @@
 
 #define func_150F97EC emitRandomizedActorEffect
 
+#define func_151709B4 emitScaledRandomSpray
+
 #endif
