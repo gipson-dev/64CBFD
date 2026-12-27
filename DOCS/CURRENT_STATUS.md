@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game active actor renderer - 2026-12-27
+
+[Note 4558](WORKING_NOTES/4558-game-active-actor-renderer-20261227.md) records all 69 guards removed from drawActiveActorDisplayList. Compiler-only matches reached 4,904 of 5,919 (82.85%). All linked C functions and the complete US ROM match retail.
+
 ## Game record texture schedule - 2026-12-27
 
 [Note 4557](WORKING_NOTES/4557-game-record-texture-schedule-20261227.md) records 31 removed guards in drawRecordDisplayList. Ten remain. Compiler-only matches remain at 4,903 of 5,919 (82.83%). All linked C functions and the complete US ROM match retail.

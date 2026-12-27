@@ -411,10 +411,9 @@ Gfx *func_15132B80(Gfx *commands, void *inputActor, s16 view) {
     u8 sync;
     u32 flags;
 
-    flags = actor->flags;
-    if (!(flags & 0x200000)) return commands;
-    if (flags & 0x20000) return commands;
-    if (!(flags & 0x40000)) return commands;
+    if (!(actor->flags & 0x200000)) return commands;
+    if (actor->flags & 0x20000) return commands;
+    if (!(actor->flags & 0x40000)) return commands;
     sync = 1;
     if (actor->alpha < 255) {
         gSPSegment(commands++, 8, D_80083740);
@@ -425,10 +424,11 @@ Gfx *func_15132B80(Gfx *commands, void *inputActor, s16 view) {
         commands = D_800899A4[actor->callback](commands, (u8 *)actor, view);
     }
     commands = func_15142C10(commands, 0, 0, 0, actor->alpha, &sync);
-    flags = actor->flags;
+
+    /* Re-read the actor after the callback and keep the two fixed bits separate. */
     commands = func_15142B7C(commands,
-        ((flags & 0x800) ? 0x20000 : 0) | ((flags & 0x1000) ? 0x400000 : 0) | 5 | 0x200000,
-        ((flags & 0x800) ? 0 : 0x20000) | ((flags & 0x1000) ? 0 : 0x400000) | 0x600 | 0x10000 | 0x40000 | 0x80000);
+        ((actor->flags & 0x800) ? 0x20000 : 0) | ((actor->flags & 0x1000) ? 0x400000 : 0) | 1 | 4 | 0x200000,
+        ((actor->flags & 0x800) ? 0 : 0x20000) | ((actor->flags & 0x1000) ? 0 : 0x400000) | 0x600 | 0x10000 | 0x40000 | 0x80000);
     flags = actor->flags;
     if (flags & 0x800) {
         commands = func_151462C8(commands, &actor->lighting,

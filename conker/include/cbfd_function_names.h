@@ -1029,4 +1029,6 @@
 
 #define func_151582C8 drawRecordDisplayList
 
+#define func_15132B80 drawActiveActorDisplayList
+
 #endif
