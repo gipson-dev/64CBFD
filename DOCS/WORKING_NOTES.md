@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game timed HUD panel - 2026-12-27
+
+[Note 4521](WORKING_NOTES/4521-game-timed-hud-20261227.md) records the direct match for drawTimedHudPanel. Removing 10 guard rows brings compiler-only matches to 4,863 of 5,919 (82.16%). All linked C functions and the complete US ROM match retail.
+
 ## Game two-layer fade renderer - 2026-12-27
 
 [Note 4520](WORKING_NOTES/4520-game-two-layer-fade-20261227.md) records the direct match for drawTwoLayerFade. Removing 10 guard rows brings compiler-only matches to 4,862 of 5,919 (82.14%). All linked C functions and the complete US ROM match retail.

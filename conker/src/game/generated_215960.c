@@ -1402,18 +1402,18 @@ u8 *func_15096934(u8 *);
 /* Draw the timed HUD panels and update the following fade after submission. */
 Gfx *func_151EC1F0(Gfx *commands) {
     s32 alpha;
-    s32 timer;
 
     if (D_800BE9F0 == 0x21) {
         return commands;
     }
     gSPDisplayList(commands++, &D_80090028);
-    timer = D_800E0A90;
-    if (timer >= 301) {
-        alpha = (s32)((428u - (u32)timer) << 1);
+    alpha = D_800E0A90;
+    if (D_800E0A90 >= 301) {
+        alpha = (s32)(428u - (u32)alpha);
+        alpha = (s32)((u32)alpha << 1);
         if (alpha < 0) alpha = 0;
     } else {
-        alpha = (s32)((u32)timer << 3);
+        alpha = (s32)((u32)D_800E0A90 << 3);
         if (alpha >= 256) alpha = 255;
     }
     if (alpha != 0) {
@@ -1426,6 +1426,7 @@ Gfx *func_151EC1F0(Gfx *commands) {
     gDPSetEnvColor(commands++, 32, 255, 32, D_800E0B97);
     commands = func_151ED430(commands, D_80091810, 146, 203, 5, 2, 1.0f, 0);
     commands = (Gfx *)func_15096934((u8 *)commands);
+    /* The finalizer may advance the counter. Read it after the call. */
     alpha = (s32)(490u - (u32)D_800E0A74);
     if (alpha < 0) {
         alpha = 0;
@@ -1433,7 +1434,8 @@ Gfx *func_151EC1F0(Gfx *commands) {
         alpha = (s32)((u32)alpha << 4);
         if (alpha >= 256) alpha = 255;
     }
-    D_800E0B96 = 255u - (u32)alpha;
+    alpha = (s32)(255u - (u32)alpha);
+    D_800E0B96 = alpha;
     return commands;
 }
 

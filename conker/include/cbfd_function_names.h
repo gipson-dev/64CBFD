@@ -951,4 +951,6 @@
 
 #define func_151ED09C drawTwoLayerFade
 
+#define func_151EC1F0 drawTimedHudPanel
+
 #endif
