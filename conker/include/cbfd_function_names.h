@@ -884,4 +884,6 @@
 
 #define func_150F802C createOwnerPositionEffect
 
+#define func_151AABC4 emitBoneGroundHitAndTrail
+
 #endif

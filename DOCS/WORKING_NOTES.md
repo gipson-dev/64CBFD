@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game bone hit and trail scheduling - 2026-12-27
+
+[Note 4486](WORKING_NOTES/4486-game-bone-hit-schedule-20261227.md) records 12 fewer guards in emitBoneGroundHitAndTrail. The function now emits 108 of 126 words directly. Compiler-only matches remain at 4,842 of 5,919 (81.80%). All 5,919 linked C functions and the complete US ROM match retail.
+
 ## Game owner position effect scheduling - 2026-12-27
 
 [Note 4485](WORKING_NOTES/4485-game-owner-position-schedule-20261227.md) records 26 fewer guards in createOwnerPositionEffect. The function now emits 77 of 100 words directly. Compiler-only matches remain at 4,842 of 5,919 (81.80%). All 5,919 linked C functions and the complete US ROM match retail.

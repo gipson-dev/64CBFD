@@ -579,10 +579,10 @@ void func_151AABC4(u8 *actor, u8 bone) {
             position.xyz[2] = bonePosition.xyz[2];
             func_151DBCBC(selector, 40.0f, 150, (s32)surface.vertices, &position, 255, 1);
             /* The first emitter may update the exposed hit position. */
+            angles.firstAngleBase = 0;
             trail.position = position;
             trail.countBase = 3;
             trail.countRange = 3;
-            angles.firstAngleBase = 0;
             angles.firstAngleRange = 255;
             angles.secondAngleBase = -64;
             angles.secondAngleRange = 26;
