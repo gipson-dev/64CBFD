@@ -1439,7 +1439,8 @@ void func_1515AB88(struct260 *record) {
             workspace.request.channel[7] = (u32)func_150ADA20() % (emitter->channelRange + 1U) + emitter->minimumChannel;
             firstOption = (func_150ADA20() & 1) ? 0x40 : 0;
             secondOption = (func_150ADA20() & 1) ? 0x80 : 0;
-            workspace.request.options = secondOption | 6 | firstOption | 0xF000;
+            /* Keep the fixed option bits separate from the two random choices. */
+            workspace.request.options = secondOption | 6 | firstOption | 0x1000 | 0x2000 | 0x4000 | 0x8000;
             created = func_15130280(&workspace.request, 2, 0, sizeof(workspace.payload), ((u8 *)record)[0xC], ((u8 *)record)[1]);
             if (created != 0) memcpy(created + 0xA8, &workspace.payload, sizeof(workspace.payload));
             emitter->accumulator -= 1.0f;

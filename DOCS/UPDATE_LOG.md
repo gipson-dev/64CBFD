@@ -1,5 +1,9 @@
 # Update Log
 
+## Game paired oscillations - 2026-12-27
+
+[Note 4565](WORKING_NOTES/4565-game-paired-oscillations-20261227.md) records seven register guards removed from emitPairedOscillations. Six literal guards remain. Compiler-only matches remain at 4,910 of 5,919 (82.95%). All linked C functions and the complete US ROM match retail.
+
 ## Game registered model renderer - 2026-12-27
 
 [Note 4564](WORKING_NOTES/4564-game-registered-model-renderer-20261227.md) records all 103 guards removed from drawRegisteredModel. Compiler-only matches reached 4,910 of 5,919 (82.95%). All linked C functions and the complete US ROM match retail.

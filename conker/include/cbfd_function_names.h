@@ -1041,4 +1041,6 @@
 
 #define func_15157420 drawRegisteredModel
 
+#define func_1515AB88 emitPairedOscillations
+
 #endif
