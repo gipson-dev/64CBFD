@@ -880,4 +880,6 @@
 
 #define func_151CCF08 createPairedSpriteRows
 
+#define func_150C01DC submitDualImpactEffects
+
 #endif

@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game impact callback scheduling - 2026-12-27
+
+[Note 4484](WORKING_NOTES/4484-game-impact-schedule-20261227.md) records three fewer guards in submitDualImpactEffects. The callback now emits 125 of 185 words directly. Compiler-only matches remain at 4,842 of 5,919 (81.80%). All 5,919 linked C functions and the complete US ROM match retail.
+
 ## Game paired sprite rows - 2026-12-27
 
 [Note 4483](WORKING_NOTES/4483-game-paired-sprite-rows-direct-20261227.md) records the removal of all 66 guards from createPairedSpriteRows. Compiler-only matches now total 4,842 of 5,919 (81.80%), including 4,227 of 5,246 Game functions (80.58%). All 5,919 linked C functions and the complete US ROM match retail.

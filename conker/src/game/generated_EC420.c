@@ -536,12 +536,12 @@ s32 func_150C01DC(u8 *owner, f32 unusedX, f32 unusedY, f32 unusedZ,
     sharedScale = D_800A0160;
     emission.field2C = D_800A0164;
     emission.field30 = 218.0f;
-    emission.field34 = D_800A0168;
     emission.count = 5;
     emission.countRange = 8;
     emission.kind = 108;
     emission.field06 = 0x5103;
     emission.header = 0x200005;
+    emission.field34 = D_800A0168;
     emission.field10 = 30;
     emission.field12 = 15;
     emission.field1F = 255;
