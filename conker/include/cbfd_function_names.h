@@ -721,4 +721,6 @@
 
 #define func_1512D070 applyActorPulseMatrix
 
+#define func_150BBB5C emitActorBurstAndTrails
+
 #endif

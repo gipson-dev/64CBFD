@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game actor burst - 2026-12-26
+
+[Note 4407](WORKING_NOTES/4407-game-actor-burst-direct-20261226.md) records one direct match and two fewer guards. Direct matches reach 4,772 of 5,919 (80.62%), including 4,157 of 5,246 Game functions (79.24%). All linked C functions and the complete US ROM match retail.
+
 ## Game actor pulse matrix - 2026-12-26
 
 [Note 4406](WORKING_NOTES/4406-game-actor-pulse-direct-20261226.md) records one direct match and two fewer guards. Direct matches reach 4,771 of 5,919 (80.60%), including 4,156 of 5,246 Game functions (79.22%). All linked C functions and the complete US ROM match retail.

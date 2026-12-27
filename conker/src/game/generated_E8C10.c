@@ -154,6 +154,7 @@ s32 func_150BBB5C(u8 *actor) {
     s32 durationDraw;
     s32 alphaDraw;
     u8 angle;
+    s32 burstCountDraw;
 
     if (actor[4] != 0x20) {
         return 1;
@@ -161,7 +162,8 @@ s32 func_150BBB5C(u8 *actor) {
     if ((actor != NULL) && (*(s32 *)actor != 0)) {
         width = (f32) *(s16 *)(actor + 0xE4);
         height = (f32) *(s16 *)(actor + 0xE6);
-        remaining = (func_150ADA20() & 3) + 6;
+        burstCountDraw = func_150ADA20();
+        remaining = (burstCountDraw & 3) + 6;
         trails = (func_150ADA20() & 3) + 0xA;
         sample = func_151423D8((s32) *(u16 *)(actor + 0x76) >> 8);
         directionCos = func_151423D8(((s32) *(u16 *)(actor + 0x76) >> 8) + 0x40);
@@ -312,7 +314,8 @@ s32 func_150BBB5C(u8 *actor) {
         packet.field74 = 0xF;
         packet.field0C = packet.field08;
         for (index = 0; index < 2; index++) {
-            speed = func_150ADA68() * 30.0f * *(f32 *)(actor + 0x150) + 10.0f;
+            /* Scale the final pair of sparks by the actor field after the random draw. */
+            speed = *(f32 *)(actor + 0x150) * (func_150ADA68() * 30.0f) + 10.0f;
             heading = func_150ADA20() & 0x7F;
             pitch = -0x20 - (func_150ADA20() & 0x1F);
             headingSin = func_151423D8(heading);
