@@ -123,41 +123,47 @@ void func_15189900(MotionEffectDescriptor15189900 *, u8);
 
 /* Stage both startup channels, submit the motion preset and start its sound. */
 void func_1500E8C0(void) {
-    StartupMotionFields1500E8C0 preset;
-    s32 soundPosition;
-
     func_15195AA8(D_800B0E00[0], D_800902E8, 0, -1, 0, 0, 0, -6);
     func_15195AA8(D_800B0E04, D_800902E8, 0, -1, 0, 1, 0, -6);
-    preset.field28 = D_80096210;
-    preset.field30 = 5.0f;
-    preset.field34 = 6.0f;
-    preset.field20 = 8.0f;
-    preset.field24 = 7.0f;
-    preset.field2C = preset.velocityY = preset.velocityX = 0.0f;
-    preset.field48 = 3;
-    preset.field4C = 2;
-    preset.field00 = 0x34;
-    preset.field02 = 0x12;
-    preset.field04 = -0x28;
-    preset.field06 = 0xF;
-    preset.field38 = 0x9B;
-    preset.field3A = 0x64;
-    preset.field44 = 0x29;
-    preset.field46 = 0x29;
-    preset.positionZ = 400.0f;
-    preset.field3C = D_80096214;
-    preset.field40 = D_80096218;
-    preset.positionX = 800.0f;
-    preset.positionY = D_8009621C;
-    preset.velocityZ = 900.0f - preset.positionZ;
-    func_15189900((MotionEffectDescriptor15189900 *)&preset, 1);
-    if (D_800BE9F0 == 6) {
-        soundPosition = 52;
-    } else {
-        soundPosition = 7;
+
+    {
+        StartupMotionFields1500E8C0 preset;
+        s32 soundPosition;
+
+        preset.field28 = D_80096210;
+        preset.field30 = 5.0f;
+        preset.field34 = 6.0f;
+        preset.field20 = 8.0f;
+        preset.field24 = 7.0f;
+        preset.field2C = 0.0f;
+        preset.field48 = 3;
+        preset.field4C = 2;
+        preset.field00 = 0x34;
+        preset.field02 = 0x12;
+        preset.field04 = -0x28;
+        preset.field06 = 0xF;
+        preset.field38 = 0x9B;
+        preset.field3A = 0x64;
+        preset.field44 = 0x29;
+        preset.field46 = 0x29;
+        preset.positionZ = 400.0f;
+        preset.field3C = D_80096214;
+        preset.field40 = D_80096218;
+        preset.positionX = 800.0f;
+        preset.positionY = D_8009621C;
+        preset.velocityX = 0.0f;
+        preset.velocityY = 0.0f;
+        preset.velocityZ = 900.0f - preset.positionZ;
+        func_15189900((MotionEffectDescriptor15189900 *)&preset, 1);
+
+        if (D_800BE9F0 == 6) {
+            soundPosition = 52;
+        } else {
+            soundPosition = 7;
+        }
+        func_1000FA64(0x61F, (s16)soundPosition, 0, 0, 12000, 1000, 400,
+                      (s32)func_1000EF40, NULL, 0, 72, 0);
     }
-    func_1000FA64(0x61F, (s16)soundPosition, 0, 0, 12000, 1000, 400,
-                  (s32)func_1000EF40, NULL, 0, 72, 0);
 }
 
 void func_1500EAA0(void) {

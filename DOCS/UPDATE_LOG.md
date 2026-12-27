@@ -1,5 +1,9 @@
 # Update Log
 
+## Game startup motion direct match - 2026-12-27
+
+[Note 4576](WORKING_NOTES/4576-game-startup-motion-direct-20261227.md) records the removal of all 48 guards from startMotionPresetAndSound. Game now has 4,300 of 5,246 compiler-only matches (81.97%). The total is 4,916 of 5,919 (83.05%). All linked C functions and the complete US ROM match retail.
+
 ## Game model and glyph direct match - 2026-12-27
 
 [Note 4575](WORKING_NOTES/4575-game-model-glyph-direct-20261227.md) records the removal of all 112 guards from createModelAndGlyphRow. Game now has 4,299 of 5,246 compiler-only matches (81.95%). The total is 4,915 of 5,919 (83.04%). All linked C functions and the complete US ROM match retail.
