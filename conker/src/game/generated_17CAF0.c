@@ -2257,8 +2257,6 @@ void func_15153F18(void *angles, void *settings, s32 arg2, u32 channel, s32 arg4
 }
 #undef TRAIL_ANGLES
 #undef TRAIL_SETTINGS
-#undef TRAIL_INTEGER
-#undef TRAIL_REAL
 #undef TRAIL_CHANNEL
 
 extern f32 D_800BE9A4;
@@ -2382,41 +2380,41 @@ void *func_151C5F44(void *, f32 *, f32, f32, u8, s16, f32, u8, void *, u8, s32);
 
 /* Emit randomized directional effects from a complete live configuration. */
 void func_15154684(DirectionEffectInput *input, u8 channel, s32 owner) {
-    f32 scaleRandom;
-    f32 direction[3];
-    f32 timeRandom;
     s32 remaining;
-    u32 secondDraw;
-    u32 firstDraw;
+    f32 direction[3];
 
     remaining = (u32)func_150ADA20() % ((u32)input->countRange + 1U)
                 + input->countBase;
     if (remaining > 0) {
         do {
-            firstDraw = (u32)func_150ADA20();
-            secondDraw = (u32)func_150ADA20();
+#if !defined(__sgi) || defined(__GNUC__)
+            u32 firstAngle = (u32)func_150ADA20();
+            u32 secondAngle = (u32)func_150ADA20();
+#endif
             func_15143794(
-                (s16)(firstDraw & 0xFF),
-                (s16)(secondDraw % ((u32)input->secondAngleRange + 1U)
+                (s16)(TRAIL_INTEGER(firstAngle) & 0xFF),
+                (s16)(TRAIL_INTEGER(secondAngle) % ((u32)input->secondAngleRange + 1U)
                       + input->secondAngleBase),
                 func_150ADA68() * input->radiusRange + input->radiusBase,
                 direction);
-            /* Draw fresh selector and duration values once both angles have been consumed. */
-            scaleRandom = func_150ADA68();
-            firstDraw = (u32)func_150ADA20();
-            secondDraw = (u32)func_150ADA20();
-            timeRandom = func_150ADA68();
+#if !defined(__sgi) || defined(__GNUC__)
+            f32 scale = func_150ADA68();
+            u32 selector = (u32)func_150ADA20();
+            u32 duration = (u32)func_150ADA20();
+            f32 time = func_150ADA68();
+            f32 opacity = func_150ADA68();
+#endif
             func_151C5F44(
                 input->providerType,
                 direction,
-                scaleRandom * input->scaleRange + input->scaleBase,
+                TRAIL_REAL(scale) * input->scaleRange + input->scaleBase,
                 input->mode,
-                firstDraw % ((u32)input->selectorRange + 1U)
+                TRAIL_INTEGER(selector) % ((u32)input->selectorRange + 1U)
                     + input->selectorBase,
-                secondDraw % ((u32)input->durationRange + 1U)
+                TRAIL_INTEGER(duration) % ((u32)input->durationRange + 1U)
                     + input->durationBase,
-                timeRandom * input->timeRange + input->timeBase,
-                func_150ADA68() < input->opaqueChance,
+                TRAIL_REAL(time) * input->timeRange + input->timeBase,
+                TRAIL_REAL(opacity) < input->opaqueChance,
                 (void *)input->requestValue,
                 channel,
                 owner);
@@ -2424,6 +2422,8 @@ void func_15154684(DirectionEffectInput *input, u8 channel, s32 owner) {
         } while (remaining > 0);
     }
 }
+#undef TRAIL_INTEGER
+#undef TRAIL_REAL
 
 typedef struct { f32 x, y, z; } EffectVector15154884;
 typedef struct {

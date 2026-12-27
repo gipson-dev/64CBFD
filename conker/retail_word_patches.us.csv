@@ -20324,8 +20324,6 @@ generated_17CAF0,func_151539B4,0x218,0x012A5821,0x010A5821,-,-,"Normalize closed
 generated_17CAF0,func_151539B4,0x21C,0x15000002,0x15200002,-,-,"Normalize closed packet-pointer, saved-register and local scheduling roles",,,false
 generated_17CAF0,func_151539B4,0x254,0x02802025,0x02A02025,-,-,"Normalize closed packet-pointer, saved-register and local scheduling roles",,,false
 generated_17CAF0,func_151539B4,0x288,0x32A700FF,0x328700FF,-,-,"Normalize closed packet-pointer, saved-register and local scheduling roles",,,false
-generated_17CAF0,func_15154684,0x140,0x46148482,0x4610A482,-,-,Normalize commutative floating multiply operand order,,,false
-generated_17CAF0,func_15154684,0x164,0x46164282,0x4608B282,-,-,Normalize commutative floating multiply operand order,,,false
 generated_17CAF0,func_151555AC,0x01C,0x27AC0040,0x3C0F0000,-,R_MIPS_HI16:D_800A6030,Normalize complete effect-overlap scanner compiler scheduling,,,false
 generated_17CAF0,func_151555AC,0x020,0x3C0E0000,0x25EF0000,R_MIPS_HI16:D_800A6030,R_MIPS_LO16:D_800A6030,Normalize complete effect-overlap scanner compiler scheduling,,,false
 generated_17CAF0,func_151555AC,0x024,0x25CE0000,0x8DE10000,R_MIPS_LO16:D_800A6030,-,Normalize complete effect-overlap scanner compiler scheduling,,,false

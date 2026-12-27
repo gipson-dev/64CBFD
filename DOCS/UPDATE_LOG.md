@@ -1,5 +1,9 @@
 # Update Log
 
+## Game directional effect emitter update - 2026-12-27
+
+[Note 4461](WORKING_NOTES/4461-game-directional-effect-emitter-20261227.md) records a direct match for emitRandomizedDirectionEffects and removes the final two guards from this function. Direct counts reach 4,820 of 5,919 (81.43%) overall and 4,205 of 5,246 (80.16%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game band emitters update - 2026-12-27
 
 [Note 4460](WORKING_NOTES/4460-game-band-emitters-20261227.md) records direct matches for emitBasisBandRequests and emitAngularBandRequests, removing 16 guards. Direct counts reach 4,819 of 5,919 (81.42%) overall and 4,204 of 5,246 (80.14%) in Game. All linked functions and the complete US ROM match retail.
