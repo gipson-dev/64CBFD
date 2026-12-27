@@ -812,4 +812,6 @@
 
 #define func_151604A0 dispatchClass53OwnerEvent
 
+#define func_151ACB60 updateAttachedActorStrip
+
 #endif

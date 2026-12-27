@@ -1,5 +1,9 @@
 # Update Log
 
+## Game attached actor strip update - 2026-12-27
+
+[Note 4453](WORKING_NOTES/4453-game-attached-actor-strip-20261227.md) records a compiler-only match for updateAttachedActorStrip and removal of one guard. Direct counts reach 4,812 of 5,919 (81.30%) overall and 4,197 of 5,246 (80.00%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game class 53 owner event dispatch - 2026-12-27
 
 [Note 4452](WORKING_NOTES/4452-game-class53-owner-event-20261227.md) records a compiler-only match for dispatchClass53OwnerEvent and removal of six guards. Direct counts reach 4,811 of 5,919 (81.28%) overall and 4,196 of 5,246 (79.98%) in Game. All linked functions and the complete US ROM match retail.

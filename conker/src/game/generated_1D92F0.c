@@ -414,19 +414,6 @@ s32 func_151ACB38(u8 *arg0, u8 *arg1) {
     return result;
 }
 
-// Matched with guarded call-delay argument home.
-void func_151ACB60(u8 *arg0) {
-    s32 temp_v0 = *(s32 *) (*(u32 *) (*(u32 *) (arg0 + 0x1C) + 0x31C) + 0x9C);
-
-    if (temp_v0 != 0) {
-        func_151AE3A8(arg0);
-    }
-}
-
-void func_151ACB94(u8 *arg0, s32 arg1, u8 arg2) {
-    func_15169850(arg1, arg2, (s32) (arg0 + 0x1C), (s32) (arg0 + 0x20), (s32) arg0);
-}
-
 typedef struct { f32 position[3], velocity[3]; } StripPoint151ACBD4;
 typedef struct {
     u8 header[0x10];
@@ -446,6 +433,25 @@ typedef struct {
     s16 status;
     u8 padding54[4];
 } StripRecord151ACBD4;
+
+/* Update the actor's strip only while its record is attached. */
+void func_151ACB60(u8 *input) {
+    StripRecord151ACBD4 *strip = *(StripRecord151ACBD4 **)(
+        *(u8 **)(*(u8 **)(input + 0x1C) + 0x31C) + 0x9C);
+
+    if (strip != NULL) {
+        func_151AE3A8(input);
+#if defined(__sgi) && !defined(__GNUC__)
+        /* Keep input live across the call so IDO homes a0 in the delay slot. */
+        (void)(input ? 1 : 0);
+#endif
+    }
+}
+
+void func_151ACB94(u8 *arg0, s32 arg1, u8 arg2) {
+    func_15169850(arg1, arg2, (s32) (arg0 + 0x1C), (s32) (arg0 + 0x20), (s32) arg0);
+}
+
 typedef struct { u8 prefix[6]; u16 width, height; u8 tail[2]; } StripTexture151ACBD4;
 extern s32 D_800BE9F0;
 extern StripTexture151ACBD4 D_80090B60[];
