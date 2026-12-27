@@ -339,11 +339,10 @@ f32 sqrtf(f32);
 
 /* Camera mode 0x40 follows the target outside a fixed radius. */
 void func_15129934(struct108 *camera) {
-    f32 dx, dy, dz;
+    f32 distance;
     struct17 direction;
     f32 z, y, x;
     f32 surface;
-    f32 distance;
 
     if (D_80089550 && !camera->unk73C) {
         F(0x27C) = F(0x288);
@@ -352,10 +351,11 @@ void func_15129934(struct108 *camera) {
         func_15048F90(&FIELD(struct17, 0x27C), &FIELD(struct17, 0x2BC), &direction);
         func_1504917C(&direction, &direction);
         /* Extend only by the portion of the separation beyond the radius. */
-        dx = camera->unk2BC - F(0x27C);
-        dy = camera->unk2C0 - F(0x280);
-        dz = camera->unk2C4 - F(0x284);
-        distance = sqrtf(dx * dx + dy * dy + dz * dz) - F(0x278);
+#define CAMERA_SQUARE(value) ((value) * (value))
+        distance = sqrtf(CAMERA_SQUARE(camera->unk2C4 - F(0x284)) +
+                         (CAMERA_SQUARE(camera->unk2C0 - F(0x280)) +
+                          CAMERA_SQUARE(camera->unk2BC - F(0x27C)))) - F(0x278);
+#undef CAMERA_SQUARE
         if (distance < 0) distance = 0;
         func_15049148(&direction, distance, &direction);
         x = F(0x27C) + direction.unk0;
@@ -396,8 +396,10 @@ void func_15129934(struct108 *camera) {
             if (F(0x364) != D_800A361C) F(0x360) = F(0x364);
             func_151236D0(camera);
         }
-        F(0x96C) = F(0x97C) = F(0x964) = F(0x974) = 1.0f;
-        F(0x970) = F(0x980) = F(0x968) = F(0x978) = 2.0f;
+        F(0x974) = 1.0f;
+        F(0x96C) = F(0x97C) = F(0x964) = 1.0f;
+        F(0x978) = 2.0f;
+        F(0x970) = F(0x980) = F(0x968) = 2.0f;
     }
 }
 #undef F

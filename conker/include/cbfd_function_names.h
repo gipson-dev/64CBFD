@@ -977,4 +977,6 @@
 
 #define func_1511CB44 updateWaveSurface
 
+#define func_15129934 updateCameraRadiusFollow
+
 #endif

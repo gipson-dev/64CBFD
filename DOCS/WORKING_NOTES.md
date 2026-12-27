@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game camera radius follow - 2026-12-27
+
+[Note 4536](WORKING_NOTES/4536-game-camera-radius-follow-20261227.md) records the direct match for updateCameraRadiusFollow. Removing both frame guards brings compiler-only matches to 4,874 of 5,919 (82.34%). All linked C functions and the complete US ROM match retail.
+
 ## Game wave surface - 2026-12-27
 
 [Note 4535](WORKING_NOTES/4535-game-wave-surface-20261227.md) records eight stack guards removed from updateWaveSurface. Four constant bindings remain, keeping compiler-only matches at 4,873 of 5,919 (82.33%). All linked C functions and the complete US ROM match retail.
