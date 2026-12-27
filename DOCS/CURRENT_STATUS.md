@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game point particle factory update - 2026-12-27
+
+[Note 4464](WORKING_NOTES/4464-game-point-particle-factory-20261227.md) records a direct match for emitRandomizedParticlesFromPoint and removes the final 66 guards from this function. Direct counts reach 4,823 of 5,919 (81.48%) overall and 4,208 of 5,246 (80.21%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game short packet emitter update - 2026-12-27
 
 [Note 4463](WORKING_NOTES/4463-game-short-packet-factory-20261227.md) records a direct match for emitRandomizedShortPackets and removes the final 103 guards from this function. Direct counts reach 4,822 of 5,919 (81.47%) overall and 4,207 of 5,246 (80.19%) in Game. All linked functions and the complete US ROM match retail.

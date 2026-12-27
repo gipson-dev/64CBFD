@@ -835,4 +835,6 @@
 
 #define func_15153298 emitRandomizedShortPackets
 
+#define func_15152520 emitRandomizedParticlesFromPoint
+
 #endif
