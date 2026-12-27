@@ -959,25 +959,29 @@ f32 func_15048A70(f32 current, f32 target);
 
 /* Integrate the wrapped target angle and damp its stored angular velocity. */
 f32 func_151172D8(u8 *actor, f32 angle) {
-    const u32 *controlWord = (const u32 *)(actor + 0x3C);
-    f32 damping = *(f32 *)(actor + 0x7C);
-    f32 acceleration = *(f32 *)(actor + 0x80);
-    f32 velocity = *(f32 *)(actor + 0x84);
-    f32 target;
+    f32 velocity;
     f32 difference;
+    f32 target;
     f32 magnitude;
-    /* Decode the target and sound selector from one shared word read. */
-    s32 selector = (s32)*controlWord;
+    f32 damping;
+    f32 acceleration;
+    s32 selector;
+    s32 sound;
 
-    target = (f32)((s32)((u32)selector << 22) >> 22);
+    damping = *(f32 *)(actor + 0x7C);
+    acceleration = *(f32 *)(actor + 0x80);
+    velocity = *(f32 *)(actor + 0x84);
+
+    /* Sign-extend the low ten bits of the packed angle. */
+    target = (f32)((s32)((u32)*(s32 *)(actor + 0x3C) << 22) >> 22);
 
     if (angle != target || velocity != 0.0f) {
-        /* Reuse the packed selector for its sound index, then its sound ID. */
-        selector >>= 10;
+        /* The upper 22 bits select a sound to play when motion starts. */
+        selector = *(s32 *)(actor + 0x3C) >> 10;
         if (velocity == 0.0f && selector != 0) {
-            selector = D_80089260[selector].soundIds[0];
-            if (selector != 0) {
-                func_15114D24(actor, selector, 24000, 200, 2500, 0);
+            sound = D_80089260[selector].soundIds[0];
+            if (sound != 0) {
+                func_15114D24(actor, sound, 24000, 200, 2500, 0);
             }
         }
         angle += velocity * (f32)D_800BE9E4;
@@ -990,7 +994,7 @@ f32 func_151172D8(u8 *actor, f32 angle) {
             velocity -= magnitude * acceleration;
         }
         velocity *= damping;
-        /* Acceleration is dead after integration; reuse its scalar for the threshold. */
+        /* Reuse the acceleration slot for the settling threshold. */
         acceleration = D_800A2FD8;
         if (fabsf(difference) < acceleration && fabsf(velocity) < acceleration) {
             angle = target;

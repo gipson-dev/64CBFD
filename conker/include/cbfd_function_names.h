@@ -965,4 +965,6 @@
 
 #define func_15117DA4 transformLocalVectorToWorld
 
+#define func_151172D8 stepActorAngleSpring
+
 #endif

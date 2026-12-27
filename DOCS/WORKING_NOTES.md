@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game angle spring step - 2026-12-27
+
+[Note 4530](WORKING_NOTES/4530-game-angle-spring-step-20261227.md) records the direct match for stepActorAngleSpring. Removing its 36 guards brings compiler-only matches to 4,871 of 5,919 (82.29%). All linked C functions and the complete US ROM match retail.
+
 ## Game local vector transform - 2026-12-27
 
 [Note 4529](WORKING_NOTES/4529-game-local-vector-transform-20261227.md) records the direct match for transformLocalVectorToWorld. Removing its 15 guards brings compiler-only matches to 4,870 of 5,919 (82.28%). All linked C functions and the complete US ROM match retail.
