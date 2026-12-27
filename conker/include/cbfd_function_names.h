@@ -906,4 +906,6 @@
 
 #define func_150B879C emitMenuRadialPacket
 
+#define func_150B89E0 updateAmplitudeAndEmitTerminalEffects
+
 #endif

@@ -57,8 +57,10 @@ s32 func_150B89E0(u8 *actor, f32 x, f32 unusedY, f32 z, f32 y, void *context) {
     TerminalExtraE5E90 extra;
     TerminalSprayE5E90 spray;
     f32 matrix[4][4];
-    u32 firstRandom, secondRandom, thirdRandom;
-    void *allocated;
+    /* The random draw is consumed before the allocation result reuses its slot. */
+    union { u32 randomWord; void *allocated; } result;
+    u32 secondRandom;
+    u32 firstRandom;
 
     *(f32 *)(actor + 0x3C) = *(f32 *)(actor + 0x10) + y;
     if (*(f32 *)(actor + 0x140) > 15.0f) {
@@ -94,66 +96,70 @@ s32 func_150B89E0(u8 *actor, f32 x, f32 unusedY, f32 z, f32 y, void *context) {
             burst.field50 = *(u32 *)(actor + 0x128);
             firstRandom = func_150ADA20();
             secondRandom = func_150ADA20();
-            thirdRandom = func_150ADA20();
-            allocated = func_1513D594(&burst, D_800A4AA0, 24, 0, 0,
-                (secondRandom & 1) + ((firstRandom & 1) << 1), thirdRandom & 255,
+            result.randomWord = func_150ADA20();
+            result.allocated = func_1513D594(&burst, D_800A4AA0, 24, 0, 0,
+                (secondRandom & 1) + ((firstRandom & 1) << 1), result.randomWord & 255,
                 500.0f, 500.0f, 0, context, *(u32 *)(actor + 0x14C),
                 *(u32 *)(actor + 0x168), 0, 8, actor[0xC], actor[1]);
-            if (allocated != NULL) memcpy((u8 *)allocated + 0x128, &extra, 8);
-            spray.position.x = x;
-            spray.position.y = y;
-            spray.position.z = z;
-            spray.field0C = 3.0f;
-            spray.field10 = 3.0f;
-            spray.field14 = D_8009FDB8;
-            spray.field18 = 0;
-            spray.field1C = 10.0f;
-            spray.field20 = 10.0f;
-            spray.field24 = 6;
-            spray.field26 = 6;
-            spray.field28 = 0;
-            spray.field2A = 255;
-            spray.field2C = -63;
-            spray.field2E = 29;
-            spray.field30 = 3;
-            spray.field32 = 3;
-            spray.field34 = 50;
-            spray.field36 = 20;
-            spray.field38 = 1;
-            spray.field39 = 33;
-            spray.field3A = 72;
-            spray.field3C = 1;
-            spray.field40 = 0;
-            spray.field44 = 0;
-            spray.field48 = 0;
-            spray.field4C = 0;
-            spray.field50 = 0;
-            spray.field54 = 0;
-            spray.field55 = 155;
-            spray.field56 = 100;
-            spray.field58 = *(u32 *)(actor + 0x14C);
-            spray.field5C = *(u32 *)(actor + 0x168);
-            spray.field60 = 0;
-            spray.field64 = 0x220005;
-            spray.field68 = 0x1D0600;
-            spray.field6C = 1;
-            spray.field70 = 0x3B;
-            spray.field74 = 0x80;
-            spray.field78 = 0x20;
-            spray.field7C = 0;
-            spray.field7D = 7;
-            spray.field80 = 10;
-            spray.field82 = 25;
-            spray.field84 = *(u32 *)(actor + 0x128);
-            func_15151A38(&spray, actor[0xC], actor[1]);
-            thirdRandom = func_150ADA20();
-            func_10010F88(D_80088734[thirdRandom & 1], 32000, 0, 0, 0,
+            if (result.allocated != NULL) memcpy((u8 *)result.allocated + 0x128, &extra, 8);
+            {
+                enum { SPRAY_FIELD_7D = 7 };
+
+                spray.position.x = x;
+                spray.position.y = y;
+                spray.position.z = z;
+                spray.field0C = 3.0f;
+                spray.field10 = 3.0f;
+                spray.field14 = D_8009FDB8;
+                spray.field18 = 0;
+                spray.field1C = 10.0f;
+                spray.field20 = 10.0f;
+                spray.field24 = 6;
+                spray.field26 = 6;
+                spray.field28 = 0;
+                spray.field2A = 255;
+                spray.field2C = -63;
+                spray.field2E = 29;
+                spray.field30 = 3;
+                spray.field32 = 3;
+                spray.field34 = 50;
+                spray.field36 = 20;
+                spray.field38 = 1;
+                spray.field39 = 33;
+                spray.field3A = 72;
+                spray.field3C = 1;
+                spray.field40 = 0;
+                spray.field44 = 0;
+                spray.field48 = 0;
+                spray.field4C = 0;
+                spray.field50 = 0;
+                spray.field54 = 0;
+                spray.field55 = 155;
+                spray.field56 = 100;
+                spray.field58 = *(u32 *)(actor + 0x14C);
+                spray.field5C = *(u32 *)(actor + 0x168);
+                spray.field60 = 0;
+                spray.field64 = 0x220005;
+                spray.field68 = 0x1D0600;
+                spray.field6C = 1;
+                spray.field70 = 0x3B;
+                spray.field74 = 0x80;
+                spray.field78 = 0x20;
+                spray.field7C = 0;
+                spray.field7D = SPRAY_FIELD_7D;
+                spray.field80 = 10;
+                spray.field82 = 25;
+                spray.field84 = *(u32 *)(actor + 0x128);
+                func_15151A38(&spray, actor[0xC], actor[1]);
+            }
+            result.randomWord = func_150ADA20();
+            func_10010F88(D_80088734[result.randomWord & 1], 32000, 0, 0, 0,
                 (s32)*(f32 *)(actor + 0x38), (s32)(y + 25.0f),
                 (s32)*(f32 *)(actor + 0x40), 1000, 4000);
             return 0;
         }
         *(f32 *)(actor + 0x44) *= *(f32 *)(actor + 0x14);
-        *(f32 *)(actor + 0x48) = -*(f32 *)(actor + 0x48) * *(f32 *)(actor + 0x14);
+        *(f32 *)(actor + 0x48) = *(f32 *)(actor + 0x14) * -*(f32 *)(actor + 0x48);
         *(f32 *)(actor + 0x4C) *= *(f32 *)(actor + 0x14);
         *(f32 *)(actor + 0x50) *= *(f32 *)(actor + 0x14);
         *(f32 *)(actor + 0x54) *= *(f32 *)(actor + 0x14);
