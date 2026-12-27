@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game transition completion burst - 2026-12-27
+
+[Note 4560](WORKING_NOTES/4560-game-transition-burst-20261227.md) records all 11 guards removed from updateTransitionCompletionBurst. Compiler-only matches reached 4,906 of 5,919 (82.89%). All linked C functions and the complete US ROM match retail.
+
 ## Game paired source effects - 2026-12-27
 
 [Note 4559](WORKING_NOTES/4559-game-paired-source-effects-20261227.md) records all 53 guards removed from emitPairedSourceEffects. Compiler-only matches reached 4,905 of 5,919 (82.87%). All linked C functions and the complete US ROM match retail.

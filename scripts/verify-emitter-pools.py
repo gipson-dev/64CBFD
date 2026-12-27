@@ -63,10 +63,11 @@ def verify(private=None):
         else:
             surface.SurfaceEmitterTests.setUpClass()
             surface.SurfaceEmitterTests().test_paths()
-        # Both neighboring functions still have unrelated guards. Verify all
+        # Both neighboring functions now emit directly. Verify all
         # loads from the retained pool independently of the split bodies.
         peer, anchor, length = (('func_150BD070', 0x8009FEFC, 64) if owner == 'E8C10'
                                 else ('func_150CF800', 0x800A0860, 24))
+        assert peer not in guards
         body, bindings = payload(obj, peer)
         start = elf_slot_offset(elf, syms[peer], len(body))
         off = syms[peer] - 0x15000000 + 0x2D4B0

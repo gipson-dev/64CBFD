@@ -267,7 +267,7 @@ s32 func_150CF800(u8 *record) {
                     } else {
                         flag1 = 0;
                     }
-                    descriptor.flags = flag1 | 1 | flag0 | 0x38;
+                    descriptor.flags = flag1 | 1 | flag0 | 0x8 | 0x10 | 0x20;
                     child = func_1515548C(&descriptor, 13, 0, 0, 16, record[0xC], record[1]);
                     if (child != 0) {
                         memcpy(child + 0x70, &payload, 16);

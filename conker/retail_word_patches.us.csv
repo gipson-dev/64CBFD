@@ -12464,17 +12464,6 @@ generated_49D30,func_1501DAAC,0x328,0x95080000,0x954A0000,R_MIPS_LO16:D_800C3C8E
 generated_49D30,func_1501DAAC,0x32C,0x0013C880,0x00134880,-,-,Normalize certified event scan opening schedule and closed scratch roles,,,false
 generated_49D30,func_1501DAAC,0x334,0x00390821,0x00290821,-,-,Normalize certified event scan opening schedule and closed scratch roles,,,false
 generated_49D30,func_1501DAAC,0x338,0xAC280000,0xAC2A0000,R_MIPS_LO16:D_800C35B0,R_MIPS_LO16:D_800C35B0,Normalize certified event scan opening schedule and closed scratch roles,,,false
-generated_FC5F0,func_150CF800,0x2F4,0x01916825,0x0191C825,-,-,Normalize certified burst scratch-register roles,,,false
-generated_FC5F0,func_150CF800,0x2F8,0x35AE0038,0x372F0038,-,-,Normalize certified burst scratch-register roles,,,false
-generated_FC5F0,func_150CF800,0x2FC,0x24190010,0x24180010,-,-,Normalize certified burst scratch-register roles,,,false
-generated_FC5F0,func_150CF800,0x300,0xA7AE00C0,0xA7AF00C0,-,-,Normalize certified burst scratch-register roles,,,false
-generated_FC5F0,func_150CF800,0x304,0xAFB90010,0xAFB80010,-,-,Normalize certified burst scratch-register roles,,,false
-generated_FC5F0,func_150CF800,0x308,0x928F000C,0x9288000C,-,-,Normalize certified burst scratch-register roles,,,false
-generated_FC5F0,func_150CF800,0x314,0xAFAF0014,0xAFA80014,-,-,Normalize certified burst scratch-register roles,,,false
-generated_FC5F0,func_150CF800,0x318,0x92980001,0x928B0001,-,-,Normalize certified burst scratch-register roles,,,false
-generated_FC5F0,func_150CF800,0x324,0xAFB80018,0xAFAB0018,-,-,Normalize certified burst scratch-register roles,,,false
-generated_FC5F0,func_150CF800,0x340,0x00124600,0x00125600,-,-,Normalize certified burst scratch-register roles,,,false
-generated_FC5F0,func_150CF800,0x344,0x00089603,0x000A9603,-,-,Normalize certified burst scratch-register roles,,,false
 generated_11FF10,func_150F2D14,0x80,0x92230222,0x92220222,-,-,Normalize closed burst state V0 V1 allocation cycle,,,false
 generated_11FF10,func_150F2D14,0x8C,0x92230222,0x92220222,-,-,Normalize closed burst state V0 V1 allocation cycle,,,false
 generated_11FF10,func_150F2D14,0x9C,0x11230008,0x10490008,-,-,Normalize closed burst state V0 V1 allocation cycle,,,false

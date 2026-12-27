@@ -1033,4 +1033,6 @@
 
 #define func_150BD070 emitPairedSourceEffects
 
+#define func_150CF800 updateTransitionCompletionBurst
+
 #endif
