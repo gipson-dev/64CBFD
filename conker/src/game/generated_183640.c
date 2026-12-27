@@ -530,15 +530,9 @@ void func_15156D24(ResourceEffectPoint15156B54 *point, u8 slot) {
     descriptor.secondAngleBase = -63;
     descriptor.firstAngleRange = 255;
     descriptor.secondAngleRange = 128;
-    descriptor.colorBytes[4] = 255;
-    descriptor.copiedBytes[0] = 255;
-    descriptor.field8A = 255;
-    descriptor.colorBytes[5] = 255;
-    descriptor.copiedBytes[1] = 255;
-    descriptor.field8B = 255;
-    descriptor.colorBytes[6] = 255;
-    descriptor.copiedBytes[2] = 255;
-    descriptor.field8C = 255;
+    descriptor.colorBytes[4] = 255; descriptor.copiedBytes[0] = 255; descriptor.field8A = 255;
+    descriptor.colorBytes[5] = 255; descriptor.copiedBytes[1] = 255; descriptor.field8B = 255;
+    descriptor.colorBytes[6] = 255; descriptor.copiedBytes[2] = 255; descriptor.field8C = 255;
     descriptor.copiedBytes[3] = 255;
     descriptor.copiedBytes[4] = 255;
     descriptor.copiedBytes[5] = 255;

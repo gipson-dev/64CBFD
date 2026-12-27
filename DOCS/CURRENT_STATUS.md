@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game point effect descriptor - 2026-12-27
+
+[Note 4476](WORKING_NOTES/4476-game-point-descriptor-direct-20261227.md) records a direct match for initializePointEffect and removes its six remaining guards. Direct counts reach 4,838 of 5,919 (81.74%) overall and 4,223 of 5,246 (80.50%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game radial burst - 2026-12-27
 
 [Note 4475](WORKING_NOTES/4475-game-radial-burst-20261227.md) records a direct match for emitRandomRadialBurst and removes its five remaining guards. Direct counts reach 4,837 of 5,919 (81.72%) overall and 4,222 of 5,246 (80.48%) in Game. All linked functions and the complete US ROM match retail.
