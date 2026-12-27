@@ -4662,7 +4662,6 @@ void func_15062D10(s32 slot, s32 entry, s32 dx, s32 dy, s32 bank, s32 absolute) 
     first = (first & 0xFF000000) | (y & 0xFFF);
     command[0] = first | ((x & 0xFFF) << 12);
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_83300/func_15062E24.s. */
 /* Rotate the selected texture-coordinate section of each matching actor.
  * Reload the coordinate slot for each dispatch, preserving helper mutations.
  */
@@ -4672,11 +4671,11 @@ void func_15062E24(s32 category, s32 vertexOffset, s32 vertexCount,
     s32 index;
     s32 firstSpan;
     s32 secondSpan;
-    Vtx *vertices;
-    s32 *coordinateSlot = &D_800C6360[category];
 
+    /* A dispatch may change the active page before the next actor. */
+#define ACTIVE_VERTEX_PAGE(i) (((Vtx **)((u8 *)&D_800CC2D0[i] + 0x28C))[D_800BE9C0])
     index = 0;
-    if (*coordinateSlot != 0) {
+    if (D_800C6360[category] != 0) {
         actor = D_800CC2D0;
         for (; index < 25; index++, actor++) {
             if (actor->interaction_state != 0 && actor->id == category &&
@@ -4687,17 +4686,15 @@ void func_15062E24(s32 category, s32 vertexOffset, s32 vertexCount,
                     firstSpan *= 2;
                     secondSpan *= 2;
                 }
-                vertices = *(Vtx **)((u8 *)&D_800CC2D0[index] +
-                    (u32)D_800BE9C0 * 4 + 0x28C);
-                if (vertices != NULL) {
-                    vertices += vertexOffset;
-                    func_15094AB8(vertices,
-                        (s16 *)((u8 *)(u32)*coordinateSlot + (u32)coordinateOffset * 4),
+                if (ACTIVE_VERTEX_PAGE(index) != NULL) {
+                    func_15094AB8(ACTIVE_VERTEX_PAGE(index) + vertexOffset,
+                        (s16 *)((u8 *)(u32)D_800C6360[category] + (u32)coordinateOffset * 4),
                         vertexCount, (f32)angle, secondSpan, firstSpan);
                 }
             }
         }
     }
+#undef ACTIVE_VERTEX_PAGE
 }
 extern u32 D_800C4020[];
 /* Shift the selected vertex bank's texture coordinates from the other bank. */

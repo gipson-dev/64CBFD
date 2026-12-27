@@ -693,4 +693,6 @@
 
 #define func_150611E8 steerActorAlongPath
 
+#define func_15062E24 rotateActorTextureSection
+
 #endif

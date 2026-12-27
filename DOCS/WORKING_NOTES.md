@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game actor texture rotation - 2026-12-26
+
+[Note 4394](WORKING_NOTES/4394-game-actor-texture-rotation-guards-20261226.md) records eight fewer guards for rotateActorTextureSection. Sixteen remain. Direct matches remain at 4,756 of 5,919 (80.35%), including 4,141 of 5,246 Game functions (78.94%). All linked C functions and the complete US ROM match retail.
+
 ## Game path steering - 2026-12-26
 
 [Note 4393](WORKING_NOTES/4393-game-path-steering-guards-20261226.md) records 16 fewer guards for steerActorAlongPath. Eighteen remain. Direct matches remain at 4,756 of 5,919 (80.35%), including 4,141 of 5,246 Game functions (78.94%). All linked C functions and the complete US ROM match retail.
