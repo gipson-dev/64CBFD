@@ -1039,4 +1039,6 @@
 
 #define func_15169A48 drawScaledSprite
 
+#define func_15157420 drawRegisteredModel
+
 #endif

@@ -746,6 +746,7 @@ Gfx *func_151462C8(Gfx *, void *, u8, u8 *, u8, s16, struct17 *, u8, s32);
 
 /* Run optional callbacks around the resource's state and display lists. */
 Gfx *func_15157420(Gfx *output, ModelResource15157420 *owner, s16 view) {
+    typedef u32 RenderModePair[2];
     s32 index;
     u8 sync = 1;
     s16 environmentR, environmentG, environmentB, environmentA;
@@ -756,9 +757,12 @@ Gfx *func_15157420(Gfx *output, ModelResource15157420 *owner, s16 view) {
         output = D_8008ADBC[owner->beforeDraw](output, owner, view, &sync, &accepted);
         if (accepted == 0) return output;
     }
-    if ((owner->flags & 8) && owner->visibility != NULL) {
-        if (!(owner->visibility->viewMask & (1 << view))) return output;
+    if (!(owner->flags & 8) || owner->visibility == NULL || (owner->visibility->viewMask & (1 << view))) {
+        goto draw;
     }
+    return output;
+
+draw:
     output = func_15142B7C(output, owner->renderFlags0, owner->renderFlags1);
     func_151441A4(&environmentR, &environmentG, &environmentB, &environmentA,
         owner->colors[0], owner->colors[1], owner->colors[2], owner->colors[3],
@@ -771,8 +775,9 @@ Gfx *func_15157420(Gfx *output, ModelResource15157420 *owner, s16 view) {
     output = func_15142C10(output, primitiveR, primitiveG, primitiveB, primitiveA, &sync);
     output = func_15142CF0(output, 0, 0, environmentR, environmentG, environmentB, environmentA, &sync);
     output = func_1513F4E4(output, owner->material, &sync);
-    output = func_15142FBC(output, owner->textureFlags | 0x82C00 | owner->textureFlags0 | owner->textureFlags1,
-        D_800A4AC8[owner->textureIndex * 2 + 1] | D_800A4AC8[owner->textureIndex * 2], &sync);
+    output = func_15142FBC(output, owner->textureFlags | 0x80000 | 0x400 | 0x2800 | owner->textureFlags0 | owner->textureFlags1,
+        ((RenderModePair *)D_800A4AC8)[owner->textureIndex][0] |
+        ((RenderModePair *)D_800A4AC8)[owner->textureIndex][1], &sync);
     if (owner->flags & 2) {
         output = func_151462C8(output, owner->lightingDescriptor,
             owner->lightingMode, owner->lightingActor, owner->lightingSlot, view,

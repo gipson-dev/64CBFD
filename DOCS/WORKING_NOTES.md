@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game registered model renderer - 2026-12-27
+
+[Note 4564](WORKING_NOTES/4564-game-registered-model-renderer-20261227.md) records all 103 guards removed from drawRegisteredModel. Compiler-only matches reached 4,910 of 5,919 (82.95%). All linked C functions and the complete US ROM match retail.
+
 ## Game record texture direct match - 2026-12-27
 
 [Note 4563](WORKING_NOTES/4563-game-record-texture-direct-20261227.md) records all ten remaining guards removed from drawRecordDisplayList. Compiler-only matches reached 4,909 of 5,919 (82.94%). All linked C functions and the complete US ROM match retail.
