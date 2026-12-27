@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game actor defaults, angle pairs and directed models - 2026-12-26
+
+[Note 4400](WORKING_NOTES/4400-game-three-literals-direct-20261226.md) records three direct matches and 37 fewer guards. Direct matches reach 4,763 of 5,919 (80.47%), including 4,148 of 5,246 Game functions (79.07%). All linked C functions and the complete US ROM match retail.
+
 ## Game angular spring and sequence reset - 2026-12-26
 
 [Note 4399](WORKING_NOTES/4399-game-spring-and-reset-direct-20261226.md) records direct matches for updateAngularSpring and resetSequenceState, removing 19 guards. Direct matches reach 4,760 of 5,919 (80.42%), including 4,145 of 5,246 Game functions (79.01%). All linked C functions and the complete US ROM match retail.

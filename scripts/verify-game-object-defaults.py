@@ -17,15 +17,16 @@ def verify(tmp):
     obj = "build/src/game_83300.c.o"
     name = "func_1505F188"
     plan = subprocess.check_output(["make", "-Bn", obj], cwd=GAME, text=True)
-    command = next(line for line in plan.splitlines() if "/cc -c " in line and obj + ".compact " in line)
-    args = shlex.split(command)
-    recipe = next(line for line in plan.splitlines() if line.endswith(" > " + args[-1]))
-    processed = tmp / "owner.c"
-    with processed.open("wb") as stream:
-        subprocess.run(shlex.split(recipe.split(" > ")[0]), cwd=GAME, stdout=stream, check=True)
-    raw = tmp / "raw.o"
-    subprocess.run([*args[:-2], raw, processed], cwd=GAME, check=True)
+    command, = [line for line in plan.splitlines() if f" -o {obj}.actor_defaults.compact " in line]
+    args = shlex.split(next(part for part in command.split(" && ") if ".actor_defaults.compact" in part))
+    raw = tmp / "game_83300.c.o.actor_defaults.compact"
+    subprocess.run([*args[:-2], raw, args[-1]], cwd=GAME, check=True)
+    subprocess.run(["python3", "-B", "../scripts/verify-game-math-pools.py",
+                    tmp / "game_83300.c.o.compact", "--literal-object", f"D_8009962C={raw}"],
+                   cwd=GAME, check=True)
     code, refs = payload(raw, name)
+    refs = {i: [(kind, "D_8009962C" if n == ".rodata" else n) for kind, n in row]
+            for i, row in refs.items()}
     padded, bindings = payload(GAME / obj, name)
     assert refs == bindings and len(refs) == 6
     assert len(code) == len(padded) == 272
@@ -38,17 +39,9 @@ def verify(tmp):
     symbols = tests.model.symbols()
     case.raw = bound_blob(code, refs, symbols)
     case.words = bound_blob(padded, bindings, symbols)
-    patched = bytearray(code)
-    assert [int(r["offset"], 0)//4 for r in rows] == [11, 13, 19, 20, 21, 22, 38]
-    for row in rows:
-        offset = int(row["offset"], 0)
-        old, new = int(row["expected"], 0), int(row["replacement"], 0)
-        assert struct.unpack_from(">I", code, offset)[0] == old
-        # MTC1 uses fs. LWC1 and SWC1 use ft.
-        assert old ^ new == (2 << (11 if offset == 44 else 16))
-        struct.pack_into(">I", patched, offset, new)
-    case.fitted = bound_blob(patched, refs, symbols)
-    assert case.words == case.retail == case.fitted and patched == padded
+    assert not rows and code == padded
+    case.fitted = case.raw
+    assert case.words == case.retail == case.raw
     elf = (GAME / "build/conker.us.elf").read_bytes()
     pos = elf_slot_offset(elf, tests.match.ENTRY, 272)
     assert elf[pos:pos+272] == struct.pack(">68I", *case.retail)
@@ -62,7 +55,7 @@ def verify(tmp):
             case.compare(tests.model.Case(mutation=mutation, component=False), s=rebased, images=images)
     for path in tmp.glob("*.json"):
         print(json.loads(path.read_text()))
-    source = (GAME / "src/game_83300.c").read_text()
+    source = (GAME / "src/game/actor_defaults.c").read_text()
     start = source.index("void func_1505F188(struct127 *object) {")
     body = source[start:source.index("\n}", start)+2]
     witnesses = list(tests.model.cases())

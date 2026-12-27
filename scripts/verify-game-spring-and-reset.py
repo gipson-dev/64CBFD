@@ -1,4 +1,4 @@
-"""Check the angular spring and sequence reset directly from IDO through the linked image."""
+"""Check Game literal loads directly from IDO through the linked image."""
 import csv
 import shlex
 import struct
@@ -16,7 +16,8 @@ def verify(tmp, unit, entry, words, count, symbol, factor, suffix=""):
     name = f"func_{entry:08X}"
     obj = owner + suffix + ".compact"
     plan = subprocess.check_output(["make", "-Bn", owner], cwd=GAME, text=True)
-    command, = [line for line in plan.splitlines() if f" -o {obj} " in line]
+    command, = [line for row in plan.splitlines() for line in row.split(" && ")
+                if f" -o {obj} " in line]
     args = shlex.split(command)
     raw = tmp / Path(obj).name
     subprocess.run([*args[:-2], raw, args[-1]], cwd=GAME, check=True)
@@ -48,3 +49,5 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory(dir="/tmp") as scratch:
         verify(Path(scratch), "F21D0", 0x150C4D20, 95, 10, "D_800A03F4", 0.1)
         verify(Path(scratch), "49D30", 0x1501D044, 100, 75, "D_800969C0", 999., ".sequence_reset")
+        verify(Path(scratch), "64120", 0x15038468, 110, 10, "D_80098648", 57.295776, ".mode_angle_pair")
+        verify(Path(scratch), "DC6B0", 0x150B0094, 139, 9, "D_8009F7D8", 0.7, ".directed_model")

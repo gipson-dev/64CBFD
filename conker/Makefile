@@ -73,7 +73,7 @@ EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game
                           $(SRC_DIR)/game/matrix_fixed.c $(SRC_DIR)/game/matrix_integer.c \
                           $(SRC_DIR)/game/ring_motion.c $(SRC_DIR)/game/impact_spread.c $(SRC_DIR)/game/marker_tint.c \
                           $(SRC_DIR)/game/script_effect_matrix13.c $(SRC_DIR)/game/script_effect_matrix9.c
-C_FILES   = $(filter-out $(RADIAL_LITERAL_SOURCES) $(EMITTER_LITERAL_SOURCES) $(SRC_DIR)/game/actor_visibility.c $(SRC_DIR)/game/settings_menu.c $(SRC_DIR)/game/scene_sound.c,$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
+C_FILES   = $(filter-out $(RADIAL_LITERAL_SOURCES) $(EMITTER_LITERAL_SOURCES) $(SRC_DIR)/game/actor_visibility.c $(SRC_DIR)/game/actor_defaults.c $(SRC_DIR)/game/mode_angle_pair.c $(SRC_DIR)/game/directed_model.c $(SRC_DIR)/game/settings_menu.c $(SRC_DIR)/game/scene_sound.c,$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
 H_FILES   = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.h))
 BIN_FILES = $(foreach dir,$(BIN_DIRS),$(wildcard $(dir)/*.bin))
 
@@ -221,9 +221,19 @@ $(BUILD_DIR)/$(SRC_DIR)/game_A9D90.c.o: $(SRC_DIR)/game/translation_units/actor_
 $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_impact_response := jtbl_800A4650_game
 $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: $(SRC_DIR)/game/translation_units/impact_response.c Makefile
 
-$(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: private RETAIL_LITERAL_UNITS := actor_visibility
+$(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: private RETAIL_LITERAL_actor_defaults := D_8009962C
+$(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_64120.c.o: private RETAIL_LITERAL_UNITS := mode_angle_pair
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_64120.c.o: $(SRC_DIR)/game/mode_angle_pair.c ../scripts/verify-game-math-pools.py Makefile
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_64120.c.o: private RETAIL_LITERAL_mode_angle_pair := D_80098648
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_64120.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_DC6B0.c.o: private RETAIL_LITERAL_UNITS := directed_model
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_DC6B0.c.o: $(SRC_DIR)/game/directed_model.c ../scripts/verify-game-math-pools.py Makefile
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_DC6B0.c.o: private RETAIL_LITERAL_directed_model := D_8009F7D8
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_DC6B0.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: private RETAIL_LITERAL_UNITS := actor_visibility actor_defaults
 $(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: private RETAIL_LITERAL_actor_visibility := D_80099694
-$(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: $(SRC_DIR)/game/actor_visibility.c Makefile
+$(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: $(SRC_DIR)/game/actor_visibility.c $(SRC_DIR)/game/actor_defaults.c ../scripts/verify-game-math-pools.py Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: RETAIL_RODATA_SYMBOL := D_800994E0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_124920.c.o: RETAIL_RODATA_SYMBOL := D_800A1B60
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_124920.c.o: private RETAIL_ORDERED_FUNCTIONS := func_150F78B4
@@ -736,7 +746,7 @@ $(RETAIL_PAD_GLOBAL_ASM_O_FILES): $(BUILD_DIR)/%.c.o: %.c $(RETAIL_LAYOUT) ../to
 	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< --post-process $@.compact \
 		--assembler "$(AS) $(ASFLAGS)" --asm-prelude include/asm_processor_prelude.inc
 	$(if $(RETAIL_LITERAL_UNITS),$(foreach unit,$(RETAIL_LITERAL_UNITS),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.$(unit).compact $(SRC_DIR)/game/$(unit).c &&) :)
-	$(if $(RETAIL_POOL_CHECK),$(PYTHON) ../tools/$(RETAIL_POOL_CHECK) $@.compact)
+	$(if $(RETAIL_POOL_CHECK),$(PYTHON) ../tools/$(RETAIL_POOL_CHECK) $@.compact $(literal_objects))
 	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) $(basename $(notdir $<)) $@.padded.s --word-patches retail_word_patches.us.csv $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL)) $(foreach fn,$(RETAIL_ORDERED_FUNCTIONS),--preserve-relocation-order $(fn)) $(foreach pair,$(RETAIL_SLOT_TAILS),--slot-tail $(pair)) $(literal_objects)
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $@.padded.s $(foreach unit,$(RETAIL_LITERAL_UNITS),$@.$(unit).compact)

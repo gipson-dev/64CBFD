@@ -706,4 +706,7 @@
 #define func_150C4D20 updateAngularSpring
 #define func_1501D044 resetSequenceState
 
+#define func_15038468 computeModeAnglePair
+#define func_150B0094 spawnDirectedModelAttachment
+
 #endif
