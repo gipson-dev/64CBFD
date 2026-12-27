@@ -985,4 +985,9 @@
 
 #define func_1512B53C refillActorSlotMarkers
 
+#define func_1512D560 enqueueObjectCommand
+#define func_1512D604 dequeueObjectCommand
+#define func_1512D66C resetObjectCommandQueue
+#define func_1512D6B0 isObjectCommandQueueEmpty
+
 #endif

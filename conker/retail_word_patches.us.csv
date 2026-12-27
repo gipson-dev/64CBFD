@@ -414,15 +414,6 @@ generated_FA360,func_150CDB6C,0x038,0x00000000,0x03E00008,-,-,Move return after 
 game_161520,func_1513A594,0x030,0x8FAF0018,0x8FA20018,-,-,Reload wrapper object through retail pointer register,
 game_161520,func_1513A594,0x038,0x8DE001D4,0x8C4F01D4,-,-,Load retained field through retail pointer register,0x11E00001
 game_161520,func_1513A594,0x03C,0x03E00008,0x00000000,-,-,Restore redundant branch delay slot before return,0x03E00008
-generated_15AA10,func_1512D6B0,0x000,0x908E023D,0x908F023D,-,-,Load record index through retail temporary register,
-generated_15AA10,func_1512D6B0,0x004,0x3C180000,0x3C0E0000,R_MIPS_HI16:D_800DC2B0,R_MIPS_HI16:D_800DC2B0,Load record base high half through retail register,
-generated_15AA10,func_1512D6B0,0x008,0x8F180000,0x8DCE0000,R_MIPS_LO16:D_800DC2B0,R_MIPS_LO16:D_800DC2B0,Load record base through retail register,
-generated_15AA10,func_1512D6B0,0x00C,0x000E7880,0x000FC080,-,-,Start stride scaling in retail offset register,
-generated_15AA10,func_1512D6B0,0x010,0x01EE7823,0x030FC023,-,-,Subtract index in retail offset register,
-generated_15AA10,func_1512D6B0,0x014,0x000F7880,0x0018C080,-,-,Continue stride scaling in retail offset register,
-generated_15AA10,func_1512D6B0,0x018,0x01EE7823,0x030FC023,-,-,Finish stride subtraction in retail offset register,
-generated_15AA10,func_1512D6B0,0x01C,0x000F7900,0x0018C100,-,-,Scale record offset by sixteen,
-generated_15AA10,func_1512D6B0,0x020,0x01F81821,0x01D81821,-,-,Add retail base and offset registers,
 generated_20AE20,func_151E81EC,0x000,0x3C020000,0x3C010000,R_MIPS_HI16:D_800E0BA0,R_MIPS_HI16:D_800E0BA4,Use retail first paired-store high half,
 generated_20AE20,func_151E81EC,0x004,0x24420000,0xAC200000,R_MIPS_LO16:D_800E0BA0,R_MIPS_LO16:D_800E0BA4,Store the second word through the retail temporary,
 generated_20AE20,func_151E81EC,0x008,0xAC400004,0xAC200000,-,R_MIPS_LO16:D_800E0BA0,Store the first word through the retained retail high half,
@@ -771,26 +762,6 @@ game_30E90,func_15004CE0,0x034,0x554F0007,0x552F0007,-,-,Test the move-word inde
 game_30E90,func_15004CE0,0x040,0x00AB082B,0x00AA082B,-,-,Compare the payload against retail's t2 address limit,,,false
 game_30E90,func_15004CE0,0x054,0x00991821,0x03241821,-,-,Commute the indexed command pointer addition to retail operand order,,,false
 game_30E90,func_15004CE0,0x05C,0x14A8FFF2,0x14E5FFF2,-,-,Test the refreshed opcode against retail's a3 sentinel lifetime,,,false
-generated_15AA10,func_1512D604,0x000,0x3C070000,0x3C060000,R_MIPS_HI16:D_800DC2B0,R_MIPS_HI16:D_800DC2B0,Retain the global-pointer address in retail's a2 lifetime,,,false
-generated_15AA10,func_1512D604,0x004,0x24E70000,0x24C60000,R_MIPS_LO16:D_800DC2B0,R_MIPS_LO16:D_800DC2B0,Complete the global-pointer address in retail's a2 lifetime,,,false
-generated_15AA10,func_1512D604,0x008,0x240600B0,0x240700B0,-,-,Retain the record stride in retail's a3 lifetime,,,false
-generated_15AA10,func_1512D604,0x00C,0x908E023D,0x908F023D,-,-,Load the first record index through retail's t7 lifetime,,,false
-generated_15AA10,func_1512D604,0x010,0x8CF80000,0x8CCE0000,-,-,Load the first record base through retail's t6 lifetime,,,false
-generated_15AA10,func_1512D604,0x018,0x01C60019,0x01E70019,-,-,Scale the first record index through retail's a3 stride,,,false
-generated_15AA10,func_1512D604,0x01C,0x00007812,0x0000C012,-,-,Retain the first record offset in retail's t8 lifetime,,,false
-generated_15AA10,func_1512D604,0x020,0x01F81021,0x01D81021,-,-,Form the first record pointer from retail's base and offset,,,false
-generated_15AA10,func_1512D604,0x024,0x8C4300A8,0x8C4500A8,-,-,Retain the old slot index in retail's a1 lifetime,,,false
-generated_15AA10,func_1512D604,0x028,0x24790001,0x24A80001,-,-,Increment the slot index through retail's t0 lifetime,,,false
-generated_15AA10,func_1512D604,0x02C,0xAC5900A8,0xAC4800A8,-,-,Store the incremented slot index through retail's t0 lifetime,,,false
-generated_15AA10,func_1512D604,0x030,0x9089023D,0x908A023D,-,-,Reload the record index through retail's t2 lifetime,,,false
-generated_15AA10,func_1512D604,0x034,0x8CEB0000,0x8CC90000,-,-,Reload the record base through retail's t1 lifetime,,,false
-generated_15AA10,func_1512D604,0x038,0x000340C0,0x0005C8C0,-,-,Scale the old slot index through retail's t9 lifetime,,,false
-generated_15AA10,func_1512D604,0x03C,0x01260019,0x01470019,-,-,Scale the second record index through retail's a3 stride,,,false
-generated_15AA10,func_1512D604,0x040,0x01022821,0x00591821,-,-,Form the returned slot pointer in retail's v1 lifetime,,,false
-generated_15AA10,func_1512D604,0x044,0x00005012,0x00005812,-,-,Retain the second record offset in retail's t3 lifetime,,,false
-generated_15AA10,func_1512D604,0x048,0x014B1021,0x012B1021,-,-,Form the second record pointer from retail's base and offset,,,false
-generated_15AA10,func_1512D604,0x054,0x00A01025,0x00601025,-,-,Return the slot pointer through retail's v1 lifetime on no wrap,,,false
-generated_15AA10,func_1512D604,0x05C,0x00A01025,0x00601025,-,-,Return the slot pointer through retail's v1 lifetime after wrap,,,false
 game_1944C0,func_15168B44,0x000,0x8C820014,0x8C830014,-,-,Retain the packed counter word in retail's v1 lifetime,,,false
 game_1944C0,func_15168B44,0x004,0x3C01FFFF,0x2418001E,-,-,Schedule retail's first timer constant before the independent mask,,,false
 game_1944C0,func_15168B44,0x008,0x240F001E,0x3C01FFFF,-,-,Schedule retail's upper-half mask after the independent timer constant,,,false
@@ -13134,36 +13105,6 @@ generated_B3020,func_1508907C,0x13C,0x9198000F,0x9178000F,-,-,"Normalize proven 
 generated_B3020,func_1508907C,0x140,0x308300FF,0x314300FF,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
 generated_B3020,func_1508907C,0x150,0x00801025,0x01401025,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
 generated_B3020,func_1508907C,0x154,0x1450FFDA,0x1490FFDA,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_15AA10,func_1512D560,0x0,0x3C070000,0x3C030000,R_MIPS_HI16:D_800DC2B0,R_MIPS_HI16:D_800DC2B0,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0x4,0x24E70000,0x24630000,R_MIPS_LO16:D_800DC2B0,R_MIPS_LO16:D_800DC2B0,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0x8,0x240300B0,0x240700B0,-,-,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0xC,0x908E023D,0x908F023D,-,-,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0x10,0x8CF80000,0x8C6E0000,-,-,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0x18,0x01C30019,0x01E70019,-,-,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0x1C,0x00007812,0x0000C012,-,-,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0x20,0x01F81021,0x01D81021,-,-,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0x34,0x908A023D,0x908B023D,-,-,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0x38,0x8CEC0000,0x8C6A0000,-,-,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0x3C,0x01430019,0x01670019,-,-,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0x40,0x00005812,0x00006012,-,-,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0x44,0x016C1021,0x014C1021,-,-,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0x4C,0x000D70C0,0x000D78C0,-,-,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0x50,0x004E7821,0x004F7021,-,-,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0x54,0xADE60004,0xADC60004,-,-,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0x58,0x9098023D,0x9099023D,-,-,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0x5C,0x8CE80000,0x8C780000,-,-,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0x60,0x03030019,0x03270019,-,-,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0x64,0x0000C812,0x00004012,-,-,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0x68,0x03281021,0x03081021,-,-,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0x70,0x252A0001,0x252B0001,-,-,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0x74,0xAC4A00AC,0xAC4B00AC,-,-,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0x78,0x908B023D,0x908C023D,-,-,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0x7C,0x8CED0000,0x8C6A0000,-,-,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0x80,0x01630019,0x01870019,-,-,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0x84,0x00006012,0x00006812,-,-,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0x88,0x018D1021,0x014D1021,-,-,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0x8C,0x8C4E00AC,0x8C4F00AC,-,-,Normalize proven queue-append register lifetimes and commutative address sums,,,false
-generated_15AA10,func_1512D560,0x90,0x15C10002,0x15E10002,-,-,Normalize proven queue-append register lifetimes and commutative address sums,,,false
 generated_B3020,func_150891E8,0x0,0x27BDFF88,0x27BDFF88,-,-,Schedule semantic source word 0; normalize proven route projection layout,,,false
 generated_B3020,func_150891E8,0x4,0xAFB50028,0xAFB50028,-,-,Schedule semantic source word 1; normalize proven route projection layout,,,false
 generated_B3020,func_150891E8,0x8,0xAFB2001C,0xAFB2001C,-,-,Schedule semantic source word 2; normalize proven route projection layout,,,false
