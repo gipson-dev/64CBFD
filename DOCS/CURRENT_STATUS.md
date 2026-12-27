@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game angle bounce step - 2026-12-27
+
+[Note 4531](WORKING_NOTES/4531-game-angle-bounce-step-20261227.md) records the direct match for stepActorAngleBounce. Removing its 73 guards brings compiler-only matches to 4,872 of 5,919 (82.31%). All linked C functions and the complete US ROM match retail.
+
 ## Game angle spring step - 2026-12-27
 
 [Note 4530](WORKING_NOTES/4530-game-angle-spring-step-20261227.md) records the direct match for stepActorAngleSpring. Removing its 36 guards brings compiler-only matches to 4,871 of 5,919 (82.29%). All linked C functions and the complete US ROM match retail.

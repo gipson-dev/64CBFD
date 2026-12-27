@@ -967,4 +967,6 @@
 
 #define func_151172D8 stepActorAngleSpring
 
+#define func_15117518 stepActorAngleBounce
+
 #endif

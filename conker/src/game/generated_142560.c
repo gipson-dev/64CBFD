@@ -1024,35 +1024,42 @@ void func_151174F0(u8 *arg0) {
 
 /* Advance an angular spring and reflect its velocity when it crosses target. */
 f32 func_15117518(u8 *actor, f32 angle) {
-    f32 damping = *(f32 *)(actor + 0x7C);
-    f32 acceleration = *(f32 *)(actor + 0x80) * (f32)D_800BE9E4;
-    s32 selector = *(s32 *)(actor + 0x3C);
-    f32 velocity = *(f32 *)(actor + 0x84);
-    f32 target = (f32)((s32)((u32)selector << 22) >> 22);
-    struct { f32 before, after; } error;
+    f32 velocity;
+    s32 selector;
+    f32 target;
+    f32 after, before;
+    f32 damping;
+    f32 acceleration;
+    s32 sound;
+
+    damping = *(f32 *)(actor + 0x7C);
+    acceleration = *(f32 *)(actor + 0x80) * (f32)D_800BE9E4;
+    velocity = *(f32 *)(actor + 0x84);
+    target = (f32)((s32)((u32)*(s32 *)(actor + 0x3C) << 22) >> 22);
 
     if (angle != target || velocity != 0.0f) {
-        selector >>= 10;
+        selector = *(s32 *)(actor + 0x3C) >> 10;
         if (velocity == 0.0f && selector != 0) {
-            selector = D_80089260[selector].soundIds[0];
-            if (selector != 0) {
-                func_15114D24(actor, selector, 24000, 200, 2500, 0);
+            sound = D_80089260[selector].soundIds[0];
+            if (sound != 0) {
+                func_15114D24(actor, sound, 24000, 200, 2500, 0);
             }
         }
-        error.before = func_15048A70(angle, target);
+        before = func_15048A70(angle, target);
         angle += velocity * (f32)D_800BE9E4;
-        error.after = func_15048A70(angle, target);
-        if ((error.after <= 0.0f && error.before > 0.0f) ||
-            (error.after >= 0.0f && error.before < 0.0f)) {
+        after = func_15048A70(angle, target);
+        /* Reverse the velocity when this step crosses the target. */
+        if ((after <= 0.0f && before > 0.0f) ||
+            (after >= 0.0f && before < 0.0f)) {
             angle = target;
-            error.after = 0.0f;
             velocity = -damping * velocity;
-        } else if (error.after > 0.0f) {
+            after = 0;
+        } else if (after > 0.0f) {
             velocity += acceleration;
         } else {
             velocity -= acceleration;
         }
-        if (fabsf(error.after) < 2.0f && fabsf(velocity) < 1.0f) {
+        if (fabsf(after) < 2.0f && fabsf(velocity) < 1.0f) {
             angle = target;
             velocity = 0.0f;
         } else if (angle < 0.0f) {
