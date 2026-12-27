@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game actor distance scale - 2026-12-27
+
+[Note 4445](WORKING_NOTES/4445-game-actor-distance-scale-20261227.md) records a compiler-only match for updateActorDistanceScale and eleven fewer guard rows. Direct counts reach 4,805 of 5,919 (81.18%) overall and 4,190 of 5,246 (79.87%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game selected actor state - 2026-12-27
 
 [Note 4444](WORKING_NOTES/4444-game-selected-actor-state-20261227.md) records a compiler-only match for resetSelectedActorState and ten fewer guard rows. Direct counts reach 4,804 of 5,919 (81.16%) overall and 4,189 of 5,246 (79.85%) in Game. All linked functions and the complete US ROM match retail.

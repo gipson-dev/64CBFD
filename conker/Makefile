@@ -72,7 +72,7 @@ EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game
                           $(SRC_DIR)/game/fixed_debug_packet.c $(SRC_DIR)/game/alternate_debug_packet.c \
                           $(SRC_DIR)/game/matrix_fixed.c $(SRC_DIR)/game/matrix_integer.c \
                           $(SRC_DIR)/game/ring_motion.c $(SRC_DIR)/game/impact_spread.c $(SRC_DIR)/game/marker_tint.c \
-                          $(SRC_DIR)/game/script_effect_matrix13.c $(SRC_DIR)/game/script_effect_matrix9.c
+                          $(SRC_DIR)/game/script_effect_matrix13.c $(SRC_DIR)/game/script_effect_matrix9.c $(SRC_DIR)/game/actor_distance_scale.c
 SCRIPT_RECORD_UNITS := script_record_query script_record_update
 SCRIPT_RECORD_SOURCES := $(addprefix $(SRC_DIR)/game/,$(addsuffix .c,$(SCRIPT_RECORD_UNITS)))
 C_FILES   = $(filter-out $(SCRIPT_RECORD_SOURCES) $(SRC_DIR)/game/linked_emission.c $(SRC_DIR)/game/ground_collision.c $(SRC_DIR)/game/reverse_effect_a.c $(SRC_DIR)/game/reverse_effect_b.c $(RADIAL_LITERAL_SOURCES) $(EMITTER_LITERAL_SOURCES) $(SRC_DIR)/game/actor_visibility.c $(SRC_DIR)/game/actor_defaults.c $(SRC_DIR)/game/path_steering.c $(SRC_DIR)/game/mode_angle_pair.c $(SRC_DIR)/game/directed_model.c $(SRC_DIR)/game/settings_menu.c $(SRC_DIR)/game/scene_sound.c,$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
@@ -253,10 +253,13 @@ $(BUILD_DIR)/$(SRC_DIR)/game_2062D0.c.o: Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game_2DF70.c.o: private RETAIL_SLOT_TAILS := func_15001A08=func_15001B08
 $(BUILD_DIR)/$(SRC_DIR)/game_981E0.c.o: private RETAIL_SLOT_TAILS := func_1506D2E8=func_1506D4EC
 $(BUILD_DIR)/$(SRC_DIR)/game_981E0.c.o: private RETAIL_LITERAL_DIR := $(SRC_DIR)/game
-$(BUILD_DIR)/$(SRC_DIR)/game_981E0.c.o: private RETAIL_LITERAL_UNITS := script_effect_matrix13 script_effect_matrix9
+$(BUILD_DIR)/$(SRC_DIR)/game_981E0.c.o: private RETAIL_LITERAL_UNITS := script_effect_matrix13 script_effect_matrix9 actor_distance_scale
 $(BUILD_DIR)/$(SRC_DIR)/game_981E0.c.o: private RETAIL_LITERAL_script_effect_matrix13 := D_80099E24
 $(BUILD_DIR)/$(SRC_DIR)/game_981E0.c.o: private RETAIL_LITERAL_script_effect_matrix9 := D_80099EAC
-$(BUILD_DIR)/$(SRC_DIR)/game_981E0.c.o: include/game/script_effect_preset.h $(SRC_DIR)/game/script_effect_matrix13.c $(SRC_DIR)/game/script_effect_matrix9.c
+$(BUILD_DIR)/$(SRC_DIR)/game_981E0.c.o: include/game/script_effect_preset.h $(SRC_DIR)/game/script_effect_matrix13.c $(SRC_DIR)/game/script_effect_matrix9.c $(SRC_DIR)/game/actor_distance_scale.c
+$(BUILD_DIR)/$(SRC_DIR)/game_981E0.c.o: private RETAIL_LITERAL_actor_distance_scale := D_8009A0E8
+$(BUILD_DIR)/$(SRC_DIR)/game_981E0.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game_981E0.c.o: ../scripts/verify-game-math-pools.py Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game_981E0.c.o: private RETAIL_ORDERED_FUNCTIONS := func_1507515C func_150727F0
 $(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: private RETAIL_ORDERED_FUNCTIONS := func_150626EC
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_CD5A0.c.o: private RETAIL_ORDERED_FUNCTIONS := func_150A019C

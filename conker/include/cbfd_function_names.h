@@ -799,4 +799,6 @@
 
 #define func_150747E4 resetSelectedActorState
 
+#define func_15074A94 updateActorDistanceScale
+
 #endif

@@ -481,17 +481,6 @@ generated_C1D70,func_15096934,0x018,0x24820008,0x24840008,-,-,Advance the displa
 generated_C1D70,func_15096934,0x01C,0xA0200000,0x3C010000,R_MIPS_LO16:D_800D2DAB,R_MIPS_HI16:D_800D2DAB,Move the state-byte high half after the cursor update,
 generated_C1D70,func_15096934,0x020,0x03E00008,0xA0200000,-,R_MIPS_LO16:D_800D2DAB,Clear the state byte before returning,0x00801025
 generated_C1D70,func_15096934,0x024,0x00000000,0x03E00008,-,-,Return after copying the advanced cursor,0x00000000
-game_981E0,func_15074A94,0x09C,0xC42C0000,0xC4320000,R_MIPS_LO16:D_8009A0F4,R_MIPS_LO16:D_8009A0F4,Keep the interpolation floor in f18,
-game_981E0,func_15074A94,0x0A0,0x46100481,0x46100101,-,-,Keep the distance numerator in f4,
-game_981E0,func_15074A94,0x0A8,0xC4240000,0xC4260000,R_MIPS_LO16:D_8009A0F8,R_MIPS_LO16:D_8009A0F8,Load the interpolation denominator into f6,
-game_981E0,func_15074A94,0x0AC,0x460C7201,0x46127301,-,-,Keep the field distance in f12,
-game_981E0,func_15074A94,0x0B0,0x46049183,0x46062203,-,-,Keep the normalized factor in f8,
-game_981E0,func_15074A94,0x0B4,0x46083282,0x460C4282,-,-,Multiply the normalized factor by the field distance,
-game_981E0,func_15074A94,0x0B8,0x460C5080,0x46125080,-,-,Add the preserved interpolation floor into f2,
-game_981E0,func_15074A94,0x0C8,0xC4520158,0xC4440158,-,-,Reload the chained field value through f4,
-game_981E0,func_15074A94,0x0CC,0xE4520154,0xE4440154,-,-,Store the chained field value from f4,
-game_981E0,func_15074A94,0x0D4,0xC4240000,0xC4260000,R_MIPS_LO16:D_8009A0FC,R_MIPS_LO16:D_8009A0FC,Load the terminal constant into f6,
-game_981E0,func_15074A94,0x0D8,0xE5C4015C,0xE5C6015C,-,-,Store the terminal constant from f6,
 generated_E4070,func_150B6D34,0x000,0x3C020000,0x3C030000,R_MIPS_HI16:D_800D9898,R_MIPS_HI16:D_800D9898,Keep the entry cursor in v1,
 generated_E4070,func_150B6D34,0x008,0x24420000,0x24A50000,R_MIPS_LO16:D_800D9898,R_MIPS_LO16:D_800D98A4,Resolve the end pointer before the entry cursor,
 generated_E4070,func_150B6D34,0x00C,0x24A50000,0x24630000,R_MIPS_LO16:D_800D98A4,R_MIPS_LO16:D_800D9898,Resolve the entry cursor in v1,

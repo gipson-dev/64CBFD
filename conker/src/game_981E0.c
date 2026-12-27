@@ -3722,30 +3722,7 @@ void func_15074A6C(void) {
     }
 }
 
-void func_15074A94(void) {
-    f32 phi_f2;
-    f32 temp_f0;
-
-    temp_f0 = func_1505A72C(&D_800CC2D0, D_800D154C);
-
-    if (D_800D154C->unk148 < D_8009A0E8) {
-        D_800D154C->unk148 = D_800D154C->unk154;
-    }
-
-    if (temp_f0 < 200.0f) {
-        phi_f2 = D_8009A0EC;
-    } else if (D_8009A0F0 < temp_f0) {
-        phi_f2 = D_800D154C->unk148;
-    } else {
-        f32 temp_f4 = temp_f0 - 200.0f;
-        f32 temp_f18 = D_8009A0F4;
-        phi_f2 = D_800D154C->unk148;
-        phi_f2 = ((temp_f4 / D_8009A0F8) *
-                  (phi_f2 - temp_f18)) + temp_f18;
-    }
-    D_800D154C->unk154 = D_800D154C->unk158 = phi_f2;
-    D_800D154C->unk15C = D_8009A0FC;
-}
+void func_15074A94(void);
 
 void func_15074B7C(void) {
     D_800D1880 = 0;
