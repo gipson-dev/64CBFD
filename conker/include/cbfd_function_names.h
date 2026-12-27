@@ -973,4 +973,6 @@
 
 #define func_1511D394 updateVertexUVWave
 
+#define func_15119FC0 updateHealthPickup
+
 #endif

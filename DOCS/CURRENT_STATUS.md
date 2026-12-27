@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game health pickup - 2026-12-27
+
+[Note 4534](WORKING_NOTES/4534-game-health-pickup-20261227.md) records 18 guards removed from updateHealthPickup. Two remain, keeping compiler-only matches at 4,873 of 5,919 (82.33%). All linked C functions and the complete US ROM match retail.
+
 ## Game vertex UV wave - 2026-12-27
 
 [Note 4533](WORKING_NOTES/4533-game-vertex-uv-wave-20261227.md) records 41 guards removed from updateVertexUVWave. Six remain, keeping compiler-only matches at 4,873 of 5,919 (82.33%). All linked C functions and the complete US ROM match retail.

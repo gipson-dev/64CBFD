@@ -2134,7 +2134,8 @@ void func_151D69B4(EffectPosition151D69B4 *, HeightActor71820 *);
 /* Bob the health pickup, check player overlap, then count down to respawn. */
 
 void func_15119FC0(u8 *record) {
-    f32 dz, dx;
+#define PICKUP_SQUARE(x) ((x) * (x))
+    f32 period, zRotation;
     u16 height, width, depth;
     f32 phaseOrDistanceSq;
     struct127 *actor;
@@ -2146,12 +2147,15 @@ void func_15119FC0(u8 *record) {
         }
         *(f32 *)record = sinf(*(f32 *)(record + 0x7C)) * 15.0f;
         *(f32 *)(record + 4) = *(f32 *)(record + 0x7C) * D_800A3170;
-        *(f32 *)(record + 8) = cosf(*(f32 *)(record + 0x7C)) * 15.0f;
+        zRotation = cosf(*(f32 *)(record + 0x7C));
+        period = D_800A3174;
+        *(f32 *)(record + 8) = zRotation * 15.0f;
         *(f32 *)(record + 0x7C) += D_800A3178 * D_800BE9A4;
         phaseOrDistanceSq = *(f32 *)(record + 0x7C);
-        if (phaseOrDistanceSq >= D_800A3174) {
-            *(f32 *)(record + 0x7C) = phaseOrDistanceSq - D_800A3174;
-            phaseOrDistanceSq = *(f32 *)(record + 0x7C);
+        if (phaseOrDistanceSq >= period) {
+            *(f32 *)(record + 0x7C) = phaseOrDistanceSq - period;
+            /* Reload the rounded phase from the record after wrapping. */
+            phaseOrDistanceSq = *(volatile f32 *)(record + 0x7C);
         }
         *(s16 *)(record + 0x12) = *(s32 *)(record + 0x80) + (s32)(cosf(phaseOrDistanceSq + phaseOrDistanceSq) * 10.0f) + 10;
         if (*(s32 *)(record + 0x84) == 0) {
@@ -2161,9 +2165,9 @@ void func_15119FC0(u8 *record) {
                     if (!actor->interaction_state || ((u8 *)actor)[0x127] == 255 || *(s32 *)(record + 0x3C) < 0) {
                         goto nextActor;
                     }
-                    dz = *(s16 *)(record + 0x14) - actor->z_position;
-                    dx = *(s16 *)(record + 0x10) - actor->x_position;
-                    phaseOrDistanceSq = dz * dz + dx * dx;
+                    phaseOrDistanceSq =
+                        PICKUP_SQUARE(*(s16 *)(record + 0x10) - actor->x_position) +
+                        PICKUP_SQUARE(*(s16 *)(record + 0x14) - actor->z_position);
                     if (phaseOrDistanceSq < 6400.0f) {
                         func_1507C3E0(actor, &height, &width, &depth);
                         record[0x4F] = 49;
@@ -2210,6 +2214,7 @@ void func_15119FC0(u8 *record) {
             record[0x4F] = 33;
         }
     }
+#undef PICKUP_SQUARE
 }
 
 s32 func_1511A410(s8 *records, s32 *second_index) {
