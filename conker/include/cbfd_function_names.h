@@ -744,4 +744,6 @@
 
 #define func_1514143C copyObjectPositionToVertex
 
+#define func_1518F7C4 advanceRandomizedAttachmentStep
+
 #endif

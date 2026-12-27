@@ -1541,19 +1541,21 @@ void *func_1518F5D0(struct127 *actor, const Generated1BA1D0Preset *preset,
 }
 
 
-s32 func_1518F7C4(u8 *arg0) {
+s32 func_1518F7C4(u8 *owner) {
     RandomStep1BA1D0 *step;
     f32 random;
+    u8 *cursor = owner;
 
     random = func_150ADA68();
-    step = (RandomStep1BA1D0 *) (arg0 + 0x30);
+    step = (RandomStep1BA1D0 *)(cursor += 0x30);
     step->value += (step->base + random * step->scale) * D_800BE9A4;
-    func_1518F8E0(arg0);
+    func_1518F8E0(owner);
 
-    if (step->callback == -1) {
-        return 1;
+    /* Read the callback selector after processing the pending steps. */
+    if (step->callback != -1) {
+        return D_8008D67C[step->callback](owner);
     }
-    return D_8008D67C[step->callback](arg0);
+    return 1;
 }
 
 void func_1518F858(u8 *arg0) {

@@ -1,5 +1,9 @@
 # Update Log
 
+## Game randomized attachment step - 2026-12-26
+
+[Note 4419](WORKING_NOTES/4419-game-randomized-step-direct-20261226.md) records one direct match and 22 fewer guards. Direct matches reach 4,783 of 5,919 (80.81%), including 4,168 of 5,246 Game functions (79.45%). All linked C functions and the complete US ROM match retail.
+
 ## Game embedded vertex copy - 2026-12-26
 
 [Note 4418](WORKING_NOTES/4418-game-embedded-vertex-copy-guards-20261226.md) records eight fewer guards. Direct matches remain at 4,782 of 5,919 (80.79%), including 4,167 of 5,246 Game functions (79.43%). All linked C functions and the complete US ROM match retail.
