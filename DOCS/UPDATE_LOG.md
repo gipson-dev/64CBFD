@@ -1,5 +1,9 @@
 # Update Log
 
+## Game coordinate table - 2026-12-27
+
+[Note 4538](WORKING_NOTES/4538-game-coordinate-table-20261227.md) records the direct match for initializeCoordinateTable. Removing six guards brings compiler-only matches to 4,875 of 5,919 (82.36%). All linked C functions and the complete US ROM match retail.
+
 ## Game camera floor - 2026-12-27
 
 [Note 4537](WORKING_NOTES/4537-game-camera-floor-20261227.md) records nine floating-point guards removed from updateCameraFloorTarget. Nine guards remain. Compiler-only matches hold at 4,874 of 5,919 (82.34%). All linked C functions and the complete US ROM match retail.

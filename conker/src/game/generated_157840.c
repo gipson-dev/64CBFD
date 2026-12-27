@@ -184,21 +184,23 @@ extern s32 D_80082FA0;
 
 /* Copy and scale the four coordinate presets for each output group. */
 void func_1512ABF8(void) {
-    s32 players = D_80082FA0;
-    s32 mode = D_800BE9F0;
     u8 group, index;
+
+    /* Truncate each coordinate after each scale. Width and height stay unchanged. */
     for (group = 0; group < 4; group++) {
-        for (index = 0; index < 4; index++) {
+        index = 0;
+        do {
             D_800DC200[group][index] = D_80089590[index];
-            if (players > 0 && players < 4) {
+            if (D_80082FA0 > 0 && D_80082FA0 < 4) {
                 D_800DC200[group][index].x = D_800DC200[group][index].x * 0.5f;
                 D_800DC200[group][index].y = D_800DC200[group][index].y * 0.5f;
             }
-            if (mode == 27 || mode == 30) {
+            if (D_800BE9F0 == 27 || D_800BE9F0 == 30) {
                 D_800DC200[group][index].x = D_800DC200[group][index].x * 0.75f;
                 D_800DC200[group][index].y = D_800DC200[group][index].y * 0.75f;
             }
-        }
+            index++;
+        } while (index < 4);
     }
     bzero(D_800DC0C0, 0x130);
 }

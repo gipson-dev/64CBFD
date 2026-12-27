@@ -23715,12 +23715,6 @@ generated_197120,func_1516A3F4,0x120,0x44035000,0x44095000,-,-,Normalize contact
 generated_197120,func_1516A3F4,0x124,0x44083000,0x440C3000,-,-,Normalize contact-effect register allocation and independent schedule,,,false
 generated_197120,func_1516A3F4,0x128,0xA6030026,0xA6090026,-,-,Normalize contact-effect register allocation and independent schedule,,,false
 generated_197120,func_1516A3F4,0x12C,0xA6080028,0xA60C0028,-,-,Normalize contact-effect register allocation and independent schedule,,,false
-generated_157840,func_1512ABF8,0x24,0x8CA50000,0x25080000,R_MIPS_LO16:D_80082FA0,R_MIPS_LO16:D_80089590,Normalize independent setup scheduling and branch operand order,,,false
-generated_157840,func_1512ABF8,0x2c,0x25080000,0x8CA50000,R_MIPS_LO16:D_80089590,R_MIPS_LO16:D_80082FA0,Normalize independent setup scheduling and branch operand order,,,false
-generated_157840,func_1512ABF8,0x48,0x01CF3821,0x00002025,,,Normalize independent setup scheduling and branch operand order,,,false
-generated_157840,func_1512ABF8,0x4c,0x00002025,0x01CF3821,,,Normalize independent setup scheduling and branch operand order,,,false
-generated_157840,func_1512ABF8,0xcc,0x50C90004,0x51260004,,,Normalize independent setup scheduling and branch operand order,,,false
-generated_157840,func_1512ABF8,0xd4,0x54CA0011,0x55460011,,,Normalize independent setup scheduling and branch operand order,,,false
 game_C8950,func_1509BE40,0x30,0x244f0007,0x24590007,-,-,Restore retail argument homes and packet scheduling,,,false
 game_C8950,func_1509BE40,0x34,0x1e43024,0x3243024,-,-,Restore retail argument homes and packet scheduling,,,false
 game_C8950,func_1509BE40,0x38,0x8cd80000,0x8ccc0000,-,-,Restore retail argument homes and packet scheduling,,,false

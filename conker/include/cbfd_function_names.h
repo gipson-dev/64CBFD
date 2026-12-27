@@ -981,4 +981,6 @@
 
 #define func_1512A390 updateCameraFloorTarget
 
+#define func_1512ABF8 initializeCoordinateTable
+
 #endif
