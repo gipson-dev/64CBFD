@@ -766,4 +766,6 @@
 
 #define func_1515942C matchesActorSelectorMask
 
+#define func_1509F354 playRandomMaskedSound
+
 #endif

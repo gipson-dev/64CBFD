@@ -4,7 +4,7 @@ u16 func_10010F88(s32, u16, s16, u8, s32, s16, s16, s16, s16, s16);
 
 extern s32 D_800D3840;
 u16 func_10010F30();
-u32 func_1509F354();
+u32 func_1509F354(u32, u32, u32, u32, s32, s16, u32);
 void func_15114D24(void *, s32, s32, s16, s16, s32);
 void func_1509F47C();
 u16 func_1509F4E8();
@@ -125,19 +125,19 @@ struct struct127 *func_1505EEF4(s32);
 s32 func_10010894(struct struct127 *);
 s32 func_150ADA20(void);
 s32 func_10010344(u16, void *, s32, s16, u16);
+/* IDO emits SRLV and SLLV. Keep their five-bit counts on portable builds. */
+#if defined(__sgi) && !defined(__GNUC__)
+#define SOUND_SHIFT(count) (count)
+#else
+#define SOUND_SHIFT(count) ((u32)(count) & 31)
+#endif
+
 /* Choose an enabled sound and consume its mask bit only if playback succeeds.
  * Sound offsets wrap to u16; shift indices follow the N64 modulo-32 rule.
  * A zero byte span retains the original divide trap; an unreachable mask retries.
  * Distance words remain live until the successful selection is submitted. */
-u32 func_1509F354(first, last, mask, volume, actorKey, distance, farDistance)
-u32 first;
-u32 last;
-u32 mask;
-u32 volume;
-s32 actorKey;
-s16 distance;
-u32 farDistance;
-{
+u32 func_1509F354(u32 first, u32 last, u32 mask, u32 volume,
+                  s32 actorKey, s16 distance, u32 farDistance) {
     struct struct127 *actor;
     u8 span;
     u8 selected;
@@ -147,18 +147,20 @@ u32 farDistance;
     if (actor == NULL) return mask;
     if (func_10010894(actor) == 0) {
         if (mask == 0) {
-            mask = 0xFFFFFFFFU >> ((0U - (u8)(last - first + 1)) & 31);
+            mask = 0xFFFFFFFFU >> SOUND_SHIFT(0U - (u8)(last - first + 1));
         }
         span = last - first + 1;
         do {
             selected = (u32)func_150ADA20() % span;
-        } while ((mask & (1U << (selected & 31))) == 0);
+        } while ((mask & (1U << SOUND_SHIFT(selected))) == 0);
         if (func_10010344((u16)(first + selected), actor, volume, distance, farDistance) != 0) {
-            mask ^= 1U << (selected & 31);
+            mask ^= 1U << SOUND_SHIFT(selected);
         }
     }
     return mask;
 }
+
+#undef SOUND_SHIFT
 
 void func_1509F47C(arg0, arg1, arg2, arg3, arg4, arg5)
 s32 arg0;
