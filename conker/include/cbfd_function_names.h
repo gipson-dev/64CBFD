@@ -933,4 +933,6 @@
 
 #define func_150E06D8 emitRandomAttachmentEffect
 
+#define func_150F97EC emitRandomizedActorEffect
+
 #endif
