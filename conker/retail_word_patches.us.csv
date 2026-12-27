@@ -83695,22 +83695,6 @@ game_A9D90,func_1507CD64,0x124,0x00004825,0x91CF01AC,-,-,Schedule death transiti
 game_A9D90,func_1507CD64,0x12C,0x11E00003,0x24180002,-,-,Schedule death transition mode and keep branch target,,,false
 game_A9D90,func_1507CD64,0x130,0x2CE10011,0x11E00002,-,-,Schedule death transition mode and keep branch target,,,false
 game_A9D90,func_1507CD64,0x134,0x24180002,0x2CE10011,-,-,Schedule death transition mode and keep branch target,,,false
-game_A9D90,func_1507CD64,0x18C,0xA06A0000,0x24020028,-,-,Publish death mode in switch exit delay slot,,,false
-game_A9D90,func_1507CD64,0x194,0x24020028,0xA06A0000,-,-,Publish death mode in switch exit delay slot,,,false
-game_A9D90,func_1507CD64,0x19C,0xA06B0000,0x24020024,-,-,Publish death mode in switch exit delay slot,,,false
-game_A9D90,func_1507CD64,0x1A0,0x24020024,0x24080001,-,-,Publish death mode in switch exit delay slot,,,false
-game_A9D90,func_1507CD64,0x1A8,0x24080001,0xA06B0000,-,-,Publish death mode in switch exit delay slot,,,false
-game_A9D90,func_1507CD64,0x1B0,0xA06C0000,0x24020024,-,-,Publish death mode in switch exit delay slot,,,false
-game_A9D90,func_1507CD64,0x1B4,0x24020024,0x24080001,-,-,Publish death mode in switch exit delay slot,,,false
-game_A9D90,func_1507CD64,0x1BC,0x24080001,0xA06C0000,-,-,Publish death mode in switch exit delay slot,,,false
-game_A9D90,func_1507CD64,0x20C,0xA06F0000,0x24020170,-,-,Publish death mode in switch exit delay slot,,,false
-game_A9D90,func_1507CD64,0x210,0x24020170,0x24080001,-,-,Publish death mode in switch exit delay slot,,,false
-game_A9D90,func_1507CD64,0x218,0x24080001,0xA06F0000,-,-,Publish death mode in switch exit delay slot,,,false
-game_A9D90,func_1507CD64,0x220,0xA0780000,0x24020170,-,-,Publish death mode in switch exit delay slot,,,false
-game_A9D90,func_1507CD64,0x224,0x24020170,0x24080003,-,-,Publish death mode in switch exit delay slot,,,false
-game_A9D90,func_1507CD64,0x22C,0x24080003,0xA0780000,-,-,Publish death mode in switch exit delay slot,,,false
-game_A9D90,func_1507CD64,0x23C,0xA0790000,0x2402002F,-,-,Publish death mode in switch exit delay slot,,,false
-game_A9D90,func_1507CD64,0x244,0x2402002F,0xA0790000,-,-,Publish death mode in switch exit delay slot,,,false
 game_A9D90,func_1507D754,0x070,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009B6DC_game,Bind actor response and mode tables across retail float constants,,,false
 game_A9D90,func_1507D754,0x078,0x8C2E0044,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009B6DC_game,Bind actor response and mode tables across retail float constants,,,false
 game_A9D90,func_1507D754,0x090,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009B748_game,Bind actor response and mode tables across retail float constants,,,false

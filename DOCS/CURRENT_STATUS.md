@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game death transition scheduling - 2026-12-27
+
+[Note 4479](WORKING_NOTES/4479-game-death-transition-schedule-20261227.md) records 16 fewer guard rows in startActorDeathTransition. Eight remain. The compiler-only count holds at 4,840 of 5,919 (81.77%) and all linked functions and the complete US ROM match retail.
+
 ## Game owner packet scheduling - 2026-12-27
 
 [Note 4478](WORKING_NOTES/4478-game-owner-packet-scheduling-20261227.md) records 44 fewer guard rows across two Game callbacks. Both remain guarded. The compiler-only count holds at 4,840 of 5,919 (81.77%) and all linked functions and the complete US ROM match retail.

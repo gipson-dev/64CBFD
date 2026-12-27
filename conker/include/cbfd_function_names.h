@@ -870,4 +870,6 @@
 #define func_1514D64C attachPairedOwnerEffects
 #define func_1514E31C attachOwnerEffectWithVerticalVector
 
+#define func_1507CD64 startActorDeathTransition
+
 #endif

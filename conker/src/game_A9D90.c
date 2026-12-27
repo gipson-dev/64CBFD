@@ -157,14 +157,37 @@ void func_1507CD64(struct127 *actor, s32 reason) {
     if (*((u8 *)actor->unk31C + 0x1AC)) D_800D18A9 = 2;
 
     switch (reason) {
-        case 11: animation = 0x2D4; break;
-        case 12: animation = 0x2D6; break;
-        case 0: animation = 0x58; break;
-        case 1: animation = 0x13; option = 1; break;
-        case 2: animation = 7; option = 1; break;
-        case 3: animation = 0x28; D_800D18A9 = 1; break;
-        case 4: animation = 0x24; transition = 1; D_800D18A9 = 1; break;
-        case 5: animation = 0x24; transition = 1; D_800D18A9 = 3; break;
+        case 11:
+            animation = 0x2D4;
+            break;
+        case 12:
+            animation = 0x2D6;
+            break;
+        case 0:
+            animation = 0x58;
+            break;
+        case 1:
+            animation = 0x13;
+            option = 1;
+            break;
+        case 2:
+            animation = 7;
+            option = 1;
+            break;
+        case 3:
+            animation = 0x28;
+            D_800D18A9 = 1;
+            break;
+        case 4:
+            animation = 0x24;
+            transition = 1;
+            D_800D18A9 = 1;
+            break;
+        case 5:
+            animation = 0x24;
+            transition = 1;
+            D_800D18A9 = 3;
+            break;
         case 6:
             if (actor->interaction_state == 1 || actor->interaction_state == 21 ||
                 actor->unk5 == 3 || actor->unk65) {
@@ -172,14 +195,38 @@ void func_1507CD64(struct127 *actor, s32 reason) {
             }
             transition = 1;
             break;
-        case 7: animation = 0x16F; break;
-        case 8: animation = 0x170; transition = 1; D_800D18A9 = 3; break;
-        case 15: animation = 0x170; transition = 3; D_800D18A9 = 3; break;
-        case 9: transition = 2; break;
-        case 10: animation = 0x2F; D_800D18A9 = 3; break;
-        case 14: animation = 0x1E; transition = 1; break;
-        case 13: animation = 0x2D8; transition = 1; break;
-        case 16: animation = 0xF6; transition = 1; break;
+        case 7:
+            animation = 0x16F;
+            break;
+        case 8:
+            animation = 0x170;
+            transition = 1;
+            D_800D18A9 = 3;
+            break;
+        case 15:
+            animation = 0x170;
+            transition = 3;
+            D_800D18A9 = 3;
+            break;
+        case 9:
+            transition = 2;
+            break;
+        case 10:
+            animation = 0x2F;
+            D_800D18A9 = 3;
+            break;
+        case 14:
+            animation = 0x1E;
+            transition = 1;
+            break;
+        case 13:
+            animation = 0x2D8;
+            transition = 1;
+            break;
+        case 16:
+            animation = 0xF6;
+            transition = 1;
+            break;
     }
     if (animation != -1) {
         func_1505E650(actor, animation, 1.0f, 3.0f, 0.0f, 0.0f, option);
