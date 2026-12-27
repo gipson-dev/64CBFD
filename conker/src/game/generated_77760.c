@@ -18,18 +18,30 @@ f32 func_1504A2B0(f32 x) {
     if (magnitude < 1.1920929e-7f) {
         return 1.0f;
     }
+#ifdef __sgi
+    scale = (s32)(magnitude / 0.69314718f);
+#else
     scale = (s32)(magnitude / D_800990A0);
+#endif
     remaining = scale;
     if (scale >= 1025) {
         if (x >= 0.0f) {
+#ifdef __sgi
+            return 3.402823466e38f;
+#else
             return D_800990A4;
+#endif
         }
         return 0.0f;
     }
     result = 1.0f;
     term = 1.0f;
     index = 1;
+#ifdef __sgi
+    remainder = magnitude - (f32)scale * 0.69314718f;
+#else
     remainder = magnitude - (f32)scale * D_800990A8;
+#endif
     do {
         previous = result;
         term *= remainder / (f32)index;

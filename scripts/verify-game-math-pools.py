@@ -38,7 +38,7 @@ def check_pool(obj, value, entry, size):
     strings = data[names[4]:names[4] + names[5]]
     pool, = [s for s in sections if read_c_string(strings, s[0]) == ".rodata"]
     values = value if isinstance(value, tuple) else (value,)
-    expected_pool = struct.pack(f">{len(values)}f", *values).ljust(16, b"\0")
+    expected_pool = struct.pack(f">{len(values)}f", *values).ljust((4 * len(values) + 15) & ~15, b"\0")
     if (pool[1] != 1 or pool[2] & 3 != 2
             or data[pool[4]:pool[4] + pool[5]] != expected_pool):
         raise ValueError(f"Wrong literal pool for {entry:08X}")
@@ -51,14 +51,21 @@ def check_pool(obj, value, entry, size):
         0x1505F188: (48, 52), 0x150611E8: (848, 852), 0x15038468: (288, 292), 0x150B0094: (124, 128),
         0x150C4D20: (224, 228), 0x1501D044: (4, 12),
         0x1501B0A0: (4, 8), 0x15076D3C: (8, 12), 0x150FB188: (4, 12), 0x151B4EA4: (4, 16),
-        0x150F4570: (328, 332), 0x1503ECA0: (112, 124), 0x151AF388: (4, 16), 0x151B50F4: (4, 16),
+        0x150F4570: (328, 332), 0x151AF388: (4, 16), 0x151B50F4: (4, 16),
     }.get(entry, (0, 4))
-    expected = {hi: [("R_MIPS_HI16", ".rodata")], lo: [("R_MIPS_LO16", ".rodata")]}
+    pairs = {
+        0x1503ECA0: [(112, 124), (152, 160)],
+        0x1504A2B0: [(12, 48), (84, 108), (140, 144)],
+        0x150C16C0: [(172, 232), (444, 448), (452, 456), (476, 480), (488, 496)],
+    }.get(entry, [(hi, lo)])
+    if len(pairs) != len(values):
+        raise ValueError(f"Missing literal binding for {entry:08X}")
+    expected = {}
     addends = {}
-    if entry == 0x1503ECA0:
-        expected[152] = [("R_MIPS_HI16", ".rodata")]
-        expected[160] = [("R_MIPS_LO16", ".rodata")]
-        addends[160] = 4
+    for index, (hi, lo) in enumerate(pairs):
+        expected[hi] = [("R_MIPS_HI16", ".rodata")]
+        expected[lo] = [("R_MIPS_LO16", ".rodata")]
+        addends[lo] = 4 * index
     start = fn["value"]
     actual = {i-start: v for i, v in refs.items() if any(n == ".rodata" for _, n in v)}
     if (fn["size"] != size or actual != expected
@@ -86,6 +93,8 @@ def check_bindings(owner, args):
                "game_14FF90.c.o.compact": [("camera_target", "D_800A352C", 0.017453292, 0x151254F4, 160)],
                "generated_126F60.c.o.compact": [("resource_matrix", "D_800A1DC0", 0.3, 0x150FB188, 96)],
                "generated_121A20.c.o.compact": [("linked_emission", "D_800A1A70", 6.2831855, 0x150F4570, 864)],
+               "generated_77760.c.o.compact": [("primary", "D_800990A0", (0.69314718, 3.402823466e38, 0.69314718), 0x1504A2B0, 324)],
+               "generated_EEB10.c.o.compact": [("primary", "D_800A01F0", (17.4, 20.2, 24.7, 0.2, 0.4), 0x150C16C0, 696)],
                "generated_6B320.c.o.compact": [("ground_collision", "D_80098928", (0.4, 0.8), 0x1503ECA0, 536)],
                "generated_1D92F0.c.o.compact": [("reverse_effect_a", "D_800A9DD4", 0.13000001, 0x151AF388, 328)],
                "generated_1E2180.c.o.compact": [("reversed_direction", "D_800AA3D4", 0.20500001, 0x151B4EA4, 316),

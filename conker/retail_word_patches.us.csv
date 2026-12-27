@@ -25777,35 +25777,6 @@ generated_1F3780,func_151C7038,0xF8,0x46004224,0x460052A4,-,-,Normalize effect i
 generated_1F3780,func_151C7038,0x110,0x440A4000,0x440A5000,-,-,Normalize effect intensity floating conversion register roles and constant schedule,,,false
 generated_1F3780,func_151C7038,0x128,0x440A4000,0x440A5000,-,-,Normalize effect intensity floating conversion register roles and constant schedule,,,false
 generated_1F3780,func_151C7038,0x140,0x24020001,0x00000000,-,-,Normalize effect intensity return schedule,,,false
-generated_77760,func_1504A2B0,0x3c,0x44025000,0x44045000,-,-,Normalize exponential series register allocation and constant scheduling,,,false
-generated_77760,func_1504A2B0,0x44,0x28410401,0x28810401,-,-,Normalize exponential series register allocation and constant scheduling,,,false
-generated_77760,func_1504A2B0,0x4c,0x00401825,0x00801025,-,-,Normalize exponential series register allocation and constant scheduling,,,false
-generated_77760,func_1504A2B0,0x78,0x44822000,0x44842000,-,-,Normalize exponential series register allocation and constant scheduling,,,false
-generated_77760,func_1504A2B0,0x80,0x44819000,0x44811000,-,-,Normalize exponential series register allocation and constant scheduling,,,false
-generated_77760,func_1504A2B0,0x88,0x3C010000,0x44817000,R_MIPS_HI16:D_800990A8,-,Normalize exponential series register allocation and constant scheduling,,,false
-generated_77760,func_1504A2B0,0x8c,0xC4280000,0x3C010000,R_MIPS_LO16:D_800990A8,R_MIPS_HI16:D_800990A8,Normalize exponential series register allocation and constant scheduling,,,false
-generated_77760,func_1504A2B0,0x90,0x30450003,0xC4280000,-,R_MIPS_LO16:D_800990A8,Normalize exponential series register allocation and constant scheduling,,,false
-generated_77760,func_1504A2B0,0x94,0x24040001,0x30850003,-,-,Normalize exponential series register allocation and constant scheduling,,,false
-generated_77760,func_1504A2B0,0x98,0x00052823,0x24030001,-,-,Normalize exponential series register allocation and constant scheduling,,,false
-generated_77760,func_1504A2B0,0xa0,0x46009086,0x00052823,-,-,Normalize exponential series register allocation and constant scheduling,,,false
-generated_77760,func_1504A2B0,0xa4,0x46009386,0x3C013F80,-,-,Normalize exponential series register allocation and constant scheduling,,,false
-generated_77760,func_1504A2B0,0xa8,0x460A0401,0x460A0481,-,-,Normalize exponential series register allocation and constant scheduling,,,false
-generated_77760,func_1504A2B0,0xac,0x44842000,0x44832000,-,-,Normalize exponential series register allocation and constant scheduling,,,false
-generated_77760,func_1504A2B0,0xb0,0x46001006,0x46001406,-,-,Normalize exponential series register allocation and constant scheduling,,,false
-generated_77760,func_1504A2B0,0xb4,0x24840001,0x24630001,-,-,Normalize exponential series register allocation and constant scheduling,,,false
-generated_77760,func_1504A2B0,0xbc,0x46068203,0x46069203,-,-,Normalize exponential series register allocation and constant scheduling,,,false
-generated_77760,func_1504A2B0,0xc8,0x46001032,0x46101032,-,-,Normalize exponential series register allocation and constant scheduling,,,false
-generated_77760,func_1504A2B0,0xd4,0x44842000,0x44832000,-,-,Normalize exponential series register allocation and constant scheduling,,,false
-generated_77760,func_1504A2B0,0xdc,0x5040000F,0x5080000F,-,-,Normalize exponential series register allocation and constant scheduling,,,false
-generated_77760,func_1504A2B0,0xe8,0x00A22021,0x00A41821,-,-,Normalize exponential series register allocation and constant scheduling,,,false
-generated_77760,func_1504A2B0,0xec,0x2463FFFF,0x2442FFFF,-,-,Normalize exponential series register allocation and constant scheduling,,,false
-generated_77760,func_1504A2B0,0xf0,0x1483FFFE,0x1462FFFE,-,-,Normalize exponential series register allocation and constant scheduling,,,false
-generated_77760,func_1504A2B0,0xf8,0x50600008,0x50400008,-,-,Normalize exponential series register allocation and constant scheduling,,,false
-generated_77760,func_1504A2B0,0x104,0x2463FFFC,0x2442FFFC,-,-,Normalize exponential series register allocation and constant scheduling,,,false
-generated_77760,func_1504A2B0,0x110,0x1460FFFB,0x1440FFFB,-,-,Normalize exponential series register allocation and constant scheduling,,,false
-generated_77760,func_1504A2B0,0x124,0x46029003,0x44815000,-,-,Normalize exponential series register allocation and constant scheduling,,,false
-generated_77760,func_1504A2B0,0x130,0x46029003,0x44815000,-,-,Normalize exponential series register allocation and constant scheduling,0x00000000,,false
-generated_77760,func_1504A2B0,0x134,0x03E00008,0x46025003,-,-,Normalize exponential series register allocation and constant scheduling,0x03E00008,,false
 generated_F3270,func_150C6460,0x1c,0x25EF0000,0x27A400B8,R_MIPS_LO16:D_800887D0,-,Normalize ground-effect constructor compiler scheduling,,,false
 generated_F3270,func_150C6460,0x24,0x51C0000E,0x25EF0000,-,R_MIPS_LO16:D_800887D0,Normalize ground-effect constructor compiler scheduling,,,false
 generated_F3270,func_150C6460,0x28,0xC4440014,0x51C0000D,-,-,Normalize ground-effect constructor compiler scheduling,,,false
@@ -37101,82 +37072,6 @@ generated_F5800,func_150C8A68,0x14C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_
 generated_F5800,func_150C8A68,0x17C,0xC43A0004,0xC43A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A0530,Normalize ring updater opening control/address scheduling and bind three audited float literals,,,false
 generated_F5800,func_150C8A68,0x180,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A0534,Normalize ring updater opening control/address scheduling and bind three audited float literals,,,false
 generated_F5800,func_150C8A68,0x18C,0xC4380008,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A0534,Normalize ring updater opening control/address scheduling and bind three audited float literals,,,false
-generated_EEB10,func_150C16C0,0xA8,0x3C010000,0x327900FF,R_MIPS_HI16:D_800A01F0,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0xAC,0x327900FF,0x3C010000,-,R_MIPS_HI16:D_800A01F0,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0xB0,0x3C1E0000,0x24110001,R_MIPS_HI16:D_800A01F8,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0xB4,0x3C170000,0xAFA000C8,R_MIPS_HI16:D_800A01F4,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0xB8,0x24110001,0xAFA800DC,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0xBC,0xAFA000C8,0xAFA900E0,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0xC0,0xAFA800DC,0xA3A000E4,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0xC4,0xAFA900E0,0xA3AA00E5,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0xC8,0xA3A000E4,0xAFAB0118,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0xCC,0xA3AA00E5,0xA7AC0116,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0xD0,0xAFAB0118,0xA3AD0101,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0xD4,0xA7AC0116,0xA3AE0102,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0xD8,0xA3AD0101,0xA3AF0100,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0xDC,0xA3AE0102,0xA3B80103,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0xE0,0xA3AF0100,0xE7AC0108,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0xE4,0xA3B80103,0xE7AE010C,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0xE8,0xE7AC0108,0xC43E0000,-,R_MIPS_LO16:D_800A01F0,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0xEC,0xE7AE010C,0x03209825,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0xF0,0xC43E0000,0x309200FF,R_MIPS_LO16:D_800A01F0,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0xF4,0x26F70000,0x27BE00E8,R_MIPS_LO16:D_800A01F4,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0xF8,0x27DE0000,0x27B70108,R_MIPS_LO16:D_800A01F8,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0xFC,0x03209825,0x24160009,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x100,0x309200FF,0x2415000D,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x104,0x24160009,0x93B40163,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x108,0x2415000D,0xE7A40110,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x10C,0x93B40163,0x0C000000,-,R_MIPS_26:func_150ADA20,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x110,0xE7A40110,0x00000000,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x114,0x0C000000,0x0055001B,R_MIPS_26:func_150ADA20,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x118,0x00000000,0x00001810,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x11C,0x0055001B,0x2469FFC1,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x120,0x00001810,0x00098400,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x124,0x2469FFC1,0x00104403,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x128,0x00098400,0x16A00002,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x12C,0x00104403,0x00000000,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x130,0x16A00002,0x0007000D,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x134,0x00000000,0x01008025,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x138,0x0007000D,0x0C000000,-,R_MIPS_26:func_151423D8,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x13C,0x01008025,0x312400FF,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x140,0x0C000000,0x2604FFC0,R_MIPS_26:func_151423D8,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x144,0x312400FF,0x308B00FF,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x148,0x2604FFC0,0x46000586,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x14C,0x308B00FF,0x0C000000,-,R_MIPS_26:func_151423D8,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x150,0x46000586,0x01602025,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x154,0x0C000000,0x46000606,R_MIPS_26:func_151423D8,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x158,0x01602025,0x0C000000,-,R_MIPS_26:func_151423D8,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x15C,0x46000606,0x324400FF,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x160,0x0C000000,0x46000686,R_MIPS_26:func_151423D8,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x164,0x324400FF,0x0C000000,-,R_MIPS_26:func_151423D8,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x168,0x46000686,0x326400FF,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x16C,0x0C000000,0x0C000000,R_MIPS_26:func_151423D8,R_MIPS_26:func_150ADA68,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x170,0x326400FF,0x46000706,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x174,0x0C000000,0x461E0182,R_MIPS_26:func_150ADA68,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x178,0x46000706,0x3C0141CC,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x17C,0x461E0182,0x44814000,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x180,0x3C0141CC,0x0C000000,-,R_MIPS_26:func_150ADA20,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x184,0x44814000,0x46083500,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x188,0x0C000000,0x0056001B,R_MIPS_26:func_150ADA20,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x18C,0x46083500,0x00006010,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x190,0x0056001B,0x258D0005,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x194,0x00006010,0x16C00002,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x198,0x258D0005,0x00000000,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x19C,0x16C00002,0x0007000D,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x1A0,0x00000000,0xA3AD011D,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x1A4,0x0007000D,0x0C000000,-,R_MIPS_26:func_150ADA20,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x1A8,0xA3AD011D,0x00000000,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x1AC,0x0C000000,0x304E003F,R_MIPS_26:func_150ADA20,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x1B0,0x00000000,0x25CF005A,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x1B4,0x304E003F,0x0C000000,-,R_MIPS_26:func_150ADA68,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x1B8,0x25CF005A,0xA7AF0114,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x1BC,0x0C000000,0x3C010000,R_MIPS_26:func_150ADA68,R_MIPS_HI16:D_800A01F4,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x1C0,0xA7AF0114,0xC42A0000,-,R_MIPS_LO16:D_800A01F4,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x1C4,0xC6EA0000,0x3C010000,-,R_MIPS_HI16:D_800A01F8,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x1C8,0xC7D20000,0xC4320000,-,R_MIPS_LO16:D_800A01F8,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x208,0x27A40108,0x02E02025,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x210,0x27A500E8,0x03C02825,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
-generated_EEB10,func_150C16C0,0x264,0x1620FFAB,0x1620FFA9,-,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
 generated_DFBF0,func_150B2EB4,0xB0,0x8FA800E4,0x8FAA00E4,-,-,Normalize proved extended emitter GPR allocation cycles,,,false
 generated_DFBF0,func_150B2EB4,0xD8,0x44195000,0x44095000,-,-,Normalize proved extended emitter GPR allocation cycles,,,false
 generated_DFBF0,func_150B2EB4,0xE0,0x01191021,0x01491021,-,-,Normalize proved extended emitter GPR allocation cycles,,,false

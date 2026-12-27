@@ -270,6 +270,14 @@ $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_POOL_CHECK := ../scripts
 $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_actor_point_burst := D_800A4950
 $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: $(SRC_DIR)/game/translation_units/actor_point_burst.c
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_EEB10.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_EEB10.c.o: ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_EEB10.c.o: private RETAIL_RODATA_SYMBOL := D_800A01F0
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_EEB10.c.o: private RETAIL_ORDERED_FUNCTIONS := func_150C16C0
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_77760.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_77760.c.o: ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_77760.c.o: private RETAIL_RODATA_SYMBOL := D_800990A0
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_77760.c.o: private RETAIL_ORDERED_FUNCTIONS := func_1504A2B0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_20A290.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_20A290.c.o: ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_20A290.c.o: private RETAIL_RODATA_SYMBOL := D_800AB558

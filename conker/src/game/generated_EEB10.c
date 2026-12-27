@@ -60,7 +60,11 @@ s32 func_150C16C0(s32 source,s16 index,f32 x,f32 y,f32 z,
     payload.field1B = 255;
     request.position.x = x;
     request.position.y = y;
+#ifdef __sgi
+    scale = 17.4f;
+#else
     scale = D_800A01F0;
+#endif
     request.position.z = z;
     do {
         pitch = (u32)func_150ADA20() % 13U - 63;
@@ -71,8 +75,16 @@ s32 func_150C16C0(s32 source,s16 index,f32 x,f32 y,f32 z,
         speed = func_150ADA68() * scale + 25.5f;
         request.count = (u32)func_150ADA20() % 9U + 5;
         request.lifetime = ((u32)func_150ADA20() & 63U) + 90;
+#ifdef __sgi
+        payload.field00 = func_150ADA68() * 20.2f + 24.7f;
+#else
         payload.field00 = func_150ADA68() * D_800A01F4 + D_800A01F8;
+#endif
+#ifdef __sgi
+        payload.field10 = func_150ADA68() * 0.2f + 0.4f;
+#else
         payload.field10 = func_150ADA68() * D_800A01FC + D_800A0200;
+#endif
         payload.velocity.x = (speed * pitchValue) * headingQuarter;
         payload.velocity.y = -speed * pitchQuarter;
         payload.velocity.z = (speed * pitchValue) * headingValue;

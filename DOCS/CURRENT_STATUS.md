@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game exponential and radial effect - 2026-12-26
+
+[Note 4405](WORKING_NOTES/4405-game-exponential-and-radial-direct-20261226.md) records two direct matches and 105 fewer guards. Direct matches reach 4,770 of 5,919 (80.59%), including 4,155 of 5,246 Game functions (79.20%). All linked C functions and the complete US ROM match retail.
+
 ## Game linked motion emission - 2026-12-26
 
 [Note 4404](WORKING_NOTES/4404-game-linked-emission-direct-20261226.md) records one direct match and two fewer guards. Direct matches reach 4,768 of 5,919 (80.55%), including 4,153 of 5,246 Game functions (79.17%). All linked C functions and the complete US ROM match retail.
