@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game ground collision - 2026-12-26
+
+[Note 4403](WORKING_NOTES/4403-game-ground-collision-direct-20261226.md) records one direct match and 15 fewer guards. Direct matches reach 4,767 of 5,919 (80.54%), including 4,152 of 5,246 Game functions (79.15%). All linked C functions and the complete US ROM match retail.
+
 ## Game reversed-velocity effects - 2026-12-26
 
 [Note 4402](WORKING_NOTES/4402-game-reverse-effects-direct-20261226.md) records two direct matches and 20 fewer guards. Direct matches reach 4,766 of 5,919 (80.52%), including 4,151 of 5,246 Game functions (79.13%). All linked C functions and the complete US ROM match retail.

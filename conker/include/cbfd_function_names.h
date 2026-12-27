@@ -712,4 +712,6 @@
 #define func_151AF388 spawnReverseVelocityEffectA
 #define func_151B50F4 spawnReverseVelocityEffectB
 
+#define func_1503ECA0 resolveRecordGroundCollisions
+
 #endif
