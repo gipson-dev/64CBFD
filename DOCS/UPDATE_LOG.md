@@ -1,5 +1,9 @@
 # Update Log
 
+## Game owner event - 2026-12-27
+
+[Note 4441](WORKING_NOTES/4441-game-owner-event-20261227.md) records three fewer guards for dispatchOwnerEvent with six remaining. Direct counts remain 4,801 of 5,919 (81.11%) overall and 4,186 of 5,246 (79.79%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game scaled black overlay - 2026-12-27
 
 [Note 4440](WORKING_NOTES/4440-game-scaled-black-overlay-20261227.md) records a compiler-only match for drawScaledBlackOverlay and six fewer guard rows. Direct counts reach 4,801 of 5,919 (81.11%) overall and 4,186 of 5,246 (79.79%) in Game. All linked functions and the complete US ROM match retail.

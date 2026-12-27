@@ -1322,20 +1322,20 @@ void func_150F1170(struct260 *record) {
     }
 }
 
-void func_150F15F8(u8 *arg0, u8 *volatile arg1, volatile u8 arg2) {
-    u8 *target = arg0 + 0x28;
+void func_150F15F8(u8 *object, u8 *volatile owner, volatile u8 event) {
+    u8 *target = object + 0x28;
 
-    if (arg2 == 0x43) {
-        u8 *word_owner = arg1;
-        u8 *byte_owner = arg1;
+    if (event == 0x43) {
+        /* Reload the owner for the identity check. Either match removes the object. */
+        s32 ownerWord = *(s32 *)owner;
+        u8 *identityOwner = owner;
 
-        if ((*(s32 *)word_owner == *(s32 *)target) ||
-            (target[4] == byte_owner[4])) {
-            func_1516972C((struct102 *)arg0);
+        if (ownerWord == *(s32 *)target || target[4] == identityOwner[4]) {
+            func_1516972C((struct102 *)object);
         }
     } else {
-        func_15149514((s32)arg1, arg2, (s32)target,
-                      (s32)(target + 4), (s32)arg0);
+        func_15149514((s32)owner, event, (s32)target,
+                      (s32)(target + 4), (s32)object);
     }
 }
 

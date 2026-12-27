@@ -791,4 +791,6 @@
 
 #define func_1510448C drawScaledBlackOverlay
 
+#define func_150F15F8 dispatchOwnerEvent
+
 #endif
