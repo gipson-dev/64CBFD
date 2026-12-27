@@ -717,6 +717,13 @@ s32 func_15159370(u8 *record, u8 *classification) {
 }
 
 s32 func_1514ECE0(void *, s16, void **);
+/* SLLV masks the shift count on MIPS. Keep the same rule for portable C. */
+#if defined(__sgi) && !defined(__GNUC__)
+#define SELECTOR_BIT(index) (1U << (index))
+#else
+#define SELECTOR_BIT(index) (1U << ((u32)(index) & 31))
+#endif
+
 /* Test whether the linked selector record fits five allowed field masks.
  * -1 allows an entire field; variable shifts retain the N64 low-five-bit rule. */
 s32 func_1515942C(u8 *actor, s16 first, s16 second, s16 third, s16 fourth, s16 fifth) {
@@ -726,16 +733,20 @@ s32 func_1515942C(u8 *actor, s16 first, s16 second, s16 third, s16 fourth, s16 f
     u32 m0, m1, m2, m3, m4, wanted, actual;
     if (!func_1514ECE0(*(void **)(actor + 0x2F4), 0x13, (void **)&node)) return 0;
     data = *(u8 **)(node + 0x10);
-    m3 = fourth == -1 ? 0x1E00 : 1U << ((fourth + 9) & 31);
-    m2 = third == -1 ? 0x1C0 : 1U << ((third + 6) & 31);
-    m1 = second == -1 ? 0x38 : 1U << ((second + 3) & 31);
-    m0 = first == -1 ? 0x07 : 1U << (first & 31);
-    m4 = fifth == -1 ? 0x3E000 : 1U << ((fifth + 13) & 31);
-    actual = (1U << (data[0x2C] & 31)) | (1U << ((data[0x2E] + 6) & 31)) | (1U << ((data[0x2F] + 9) & 31)) | (1U << ((data[0x30] + 13) & 31)) | (1U << ((data[0x2D] + 3) & 31));
+    m3 = fourth == -1 ? 0x1E00 : SELECTOR_BIT(fourth + 9);
+    m2 = third == -1 ? 0x1C0 : SELECTOR_BIT(third + 6);
+    m1 = second == -1 ? 0x38 : SELECTOR_BIT(second + 3);
+    m0 = first == -1 ? 0x07 : SELECTOR_BIT(first);
+    m4 = fifth == -1 ? 0x3E000 : SELECTOR_BIT(fifth + 13);
+    actual = SELECTOR_BIT(data[0x2D] + 3) | SELECTOR_BIT(data[0x2E] + 6) |
+             SELECTOR_BIT(data[0x2F] + 9) | SELECTOR_BIT(data[0x30] + 13) |
+             SELECTOR_BIT(data[0x2C]);
     wanted = m4 | m0 | m1 | m2 | m3;
     if ((wanted | actual) == wanted) matched = 1;
     return matched;
 }
+
+#undef SELECTOR_BIT
 
 
 typedef struct HeightResult71820 {

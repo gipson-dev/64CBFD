@@ -764,4 +764,6 @@
 
 #define func_15035D6C drawFilteredProjectionLists
 
+#define func_1515942C matchesActorSelectorMask
+
 #endif
