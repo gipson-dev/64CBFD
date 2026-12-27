@@ -1,5 +1,9 @@
 # Update Log
 
+## Game ground impact sound - 2026-12-27
+
+[Note 4497](WORKING_NOTES/4497-game-ground-impact-sound-20261227.md) records the direct match for probeGroundAndPlayImpactSound. Removing all 11 guards brings compiler-only matches to 4,845 of 5,919 (81.86%). All 5,919 linked C functions and the complete US ROM match retail.
+
 ## Game randomized trail - 2026-12-27
 
 [Note 4496](WORKING_NOTES/4496-game-randomized-trail-20261227.md) records 23 fewer guards in emitRandomizedTrail. Compiler-only matches remain at 4,844 of 5,919 (81.84%). All 5,919 linked C functions and the complete US ROM match retail.

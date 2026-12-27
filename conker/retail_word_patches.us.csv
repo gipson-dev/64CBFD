@@ -20478,17 +20478,6 @@ game_16EE20,func_1514654C,0x0D0,0x1000003A,0x1000003B,-,-,Retarget resolver fail
 game_16EE20,func_1514654C,0x0D8,0x8E2A0048,0x8E2A0048,-,-,Load resolved primary before testing the post-resolver attachment,0x8FA50090,-,false
 game_16EE20,func_1514654C,0x0FC,0x8FA50090,0x00000000,-,-,Retire the duplicate late primary reload after the eager preload,,,false
 game_16EE20,func_1514654C,0x138,0x03233021,0x00793021,-,-,Use retail commutative delegated bank and index operand order,,,false
-generated_1D92F0,func_151AE6B0,0x014,0x3C010000,0xC4640014,R_MIPS_HI16:D_800A9D70,-,Normalize independent height/sound probe setup schedule,,,false
-generated_1D92F0,func_151AE6B0,0x018,0xC4260000,0x3C010000,R_MIPS_LO16:D_800A9D70,R_MIPS_HI16:D_800A9D70,Normalize independent height/sound probe setup schedule,,,false
-generated_1D92F0,func_151AE6B0,0x01C,0xC4640014,0xC4260000,-,R_MIPS_LO16:D_800A9D70,Normalize independent height/sound probe setup schedule,,,false
-generated_1D92F0,func_151AE6B0,0x020,0x3C014316,0xE7A40030,-,-,Normalize independent height/sound probe setup schedule,,,false
-generated_1D92F0,func_151AE6B0,0x024,0x27A40030,0xC4600118,-,-,Normalize independent height/sound probe setup schedule,,,false
-generated_1D92F0,func_151AE6B0,0x028,0xE7A40030,0x3C014316,-,-,Normalize independent height/sound probe setup schedule,,,false
-generated_1D92F0,func_151AE6B0,0x02C,0xC4600118,0x27A40030,-,-,Normalize independent height/sound probe setup schedule,,,false
-generated_1D92F0,func_151AE6B0,0x088,0xAFA3002C,0xAFA3003C,-,-,Normalize closed attached-actor spill home,,,false
-generated_1D92F0,func_151AE6B0,0x0A0,0x8FA3002C,0x8FA3003C,-,-,Normalize closed attached-actor spill reload,,,false
-generated_1D92F0,func_151AE6B0,0x0BC,0xAFA3002C,0xAFA3003C,-,-,Normalize closed attached-actor spill home,,,false
-generated_1D92F0,func_151AE6B0,0x0CC,0x8FA3002C,0x8FA3003C,-,-,Normalize closed attached-actor spill reload,,,false
 game_14FF90,func_15123070,0x050,0xC4E4037C,0x44811000,-,-,Normalize camera heading float-register scheduling,,,false
 game_14FF90,func_15123070,0x054,0x46002081,0xC4E4037C,-,-,Normalize camera heading float-register scheduling,,,false
 game_14FF90,func_15123070,0x058,0xE4E20390,0x46002181,-,-,Normalize camera heading float-register scheduling,,,false

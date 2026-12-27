@@ -902,4 +902,6 @@
 
 #define func_151AEAB4 emitRandomizedTrail
 
+#define func_151AE6B0 probeGroundAndPlayImpactSound
+
 #endif
