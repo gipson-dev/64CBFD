@@ -4082,11 +4082,12 @@ void func_150611E8(struct127 *actor, s32 path) {
     s32 i;
     s32 nearest;
     s32 best;
+    s32 nextDistanceSquared;
     s16 x, z;
     s32 count;
-    PathPoint611E8 *points;
     f32 speed;
     f32 factor;
+    f32 rate;
     u16 angle;
 
     count = D_800D2108[path];
@@ -4105,21 +4106,22 @@ void func_150611E8(struct127 *actor, s32 path) {
             }
         }
         if (nearest != 0 && count != nearest + 1) {
-            points = (PathPoint611E8 *)D_800D2104[path];
+            PathPoint611E8 *points = (PathPoint611E8 *)D_800D2104[path];
             if (best > 28000) {
                 s32 dx, dz;
                 dx = x - points[nearest + 1].x;
                 dz = z - points[nearest + 1].z;
-                best = dx * dx + dz * dz;
+                nextDistanceSquared = dx * dx + dz * dz;
                 dx = x - points[nearest - 1].x;
                 dz = z - points[nearest - 1].z;
-                /* Strict comparison preserves the first point on ties. */
-            if (dx * dx + dz * dz < best) {
+                /* Keep the forward segment when both neighbors are equally close. */
+                if (dx * dx + dz * dz < nextDistanceSquared) {
                     nearest--;
                 }
             }
             speed = points[nearest + 1].speed == 0 ? 8.0f : (f32)points[nearest + 1].speed;
-            factor = speed * D_8009968C;
+            rate = D_8009968C;
+            factor = speed * rate;
             if (factor > 1.0f) {
                 factor = 1.0f;
             }

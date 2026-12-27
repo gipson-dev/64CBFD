@@ -691,4 +691,6 @@
 
 #define func_15060D54 clearRemovedActorLinks
 
+#define func_150611E8 steerActorAlongPath
+
 #endif

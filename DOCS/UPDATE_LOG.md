@@ -1,5 +1,9 @@
 # Update Log
 
+## Game path steering - 2026-12-26
+
+[Note 4393](WORKING_NOTES/4393-game-path-steering-guards-20261226.md) records 16 fewer guards for steerActorAlongPath. Eighteen remain. Direct matches remain at 4,756 of 5,919 (80.35%), including 4,141 of 5,246 Game functions (78.94%). All linked C functions and the complete US ROM match retail.
+
 ## Game actor link clear - 2026-12-26
 
 [Note 4392](WORKING_NOTES/4392-game-actor-link-clear-direct-20261226.md) records the compiler-only match for clearRemovedActorLinks. All 31 guards were removed. Direct matches reached 4,756 of 5,919 (80.35%), including 4,141 of 5,246 Game functions (78.94%). All linked C functions and the complete US ROM match retail.
