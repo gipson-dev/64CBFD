@@ -1,5 +1,9 @@
 # Update Log
 
+## Game timed composite bursts - 2026-12-27
+
+[Note 4546](WORKING_NOTES/4546-game-timed-composite-bursts-20261227.md) records two direct matches and 34 guards removed. Compiler-only matches reach 4,887 of 5,919 (82.56%). All linked C functions and the complete US ROM match retail.
+
 ## Game scaled vertex radius - 2026-12-27
 
 [Note 4545](WORKING_NOTES/4545-game-scaled-vertex-radius-20261227.md) records 27 guards removed from updateScaledVertexRadius. Compiler-only matches reach 4,885 of 5,919 (82.53%). All linked C functions and the complete US ROM match retail.

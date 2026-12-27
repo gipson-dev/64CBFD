@@ -1006,4 +1006,7 @@
 
 #define func_15004AAC updateScaledVertexRadius
 
+#define func_151A2F0C submitTimedCompositeBurst
+#define func_151A3150 submitAlternateTimedCompositeBurst
+
 #endif
