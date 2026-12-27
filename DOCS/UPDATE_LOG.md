@@ -1,5 +1,9 @@
 # Update Log
 
+## Game paired attachment effect - 2026-12-27
+
+[Note 4474](WORKING_NOTES/4474-game-paired-attachment-effect-20261227.md) records a direct match for emitPairedAttachmentEffects and removes its eight remaining guards. Direct counts reach 4,836 of 5,919 (81.70%) overall and 4,221 of 5,246 (80.46%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game attachment surface effect - 2026-12-27
 
 [Note 4473](WORKING_NOTES/4473-game-attachment-surface-effect-20261227.md) records a direct match for emitAttachmentSurfaceEffect and removes its four remaining guards. Direct counts reach 4,835 of 5,919 (81.69%) overall and 4,220 of 5,246 (80.44%) in Game. All linked functions and the complete US ROM match retail.

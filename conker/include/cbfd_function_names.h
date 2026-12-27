@@ -860,4 +860,6 @@
 
 #define func_150BABE0 emitAttachmentSurfaceEffect
 
+#define func_150F03F8 emitPairedAttachmentEffects
+
 #endif

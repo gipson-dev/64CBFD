@@ -50183,14 +50183,6 @@ generated_EEE70,func_150C1A40,0x294,0xC7B00124,0xC7B20124,-,-,Exchange independe
 generated_EEE70,func_150C1A40,0x29C,0x46160482,0x46160402,-,-,Exchange independent position and product registers f16 and f18,,,false
 generated_EEE70,func_150C1A40,0x2B4,0x46180482,0x46180402,-,-,Exchange independent position and product registers f16 and f18,,,false
 generated_EEE70,func_150C1A40,0x2B8,0xC7B0012C,0xC7B2012C,-,-,Exchange independent position and product registers f16 and f18,,,false
-generated_11C2B0,func_150F03F8,0x114,0xE7A00094,0xE7A0008C,-,-,Restore attachment RNG spill offset,,,false
-generated_11C2B0,func_150F03F8,0x138,0xC7B20094,0xC7B2008C,-,-,Restore attachment RNG spill offset,,,false
-generated_11C2B0,func_150F03F8,0x210,0x24080003,0xAFA200DC,-,-,Preserve first effect handle before header initialization,,,false
-generated_11C2B0,func_150F03F8,0x214,0x240BFFFF,0x24080003,-,-,Preserve first effect handle before header initialization,,,false
-generated_11C2B0,func_150F03F8,0x218,0xAFA200DC,0x240BFFFF,-,-,Preserve first effect handle before header initialization,,,false
-generated_11C2B0,func_150F03F8,0x328,0xAFA20094,0xAFA20088,-,-,Restore attachment RNG spill offset,,,false
-generated_11C2B0,func_150F03F8,0x330,0x00000000,0xAFA20094,-,-,Restore discarded intensity draw spill,,,false
-generated_11C2B0,func_150F03F8,0x334,0x8FA80094,0x8FA80088,-,-,Restore attachment RNG spill offset,,,false
 generated_1E6260,func_151B8DB0,0x1F4,0xAFA0010C,0xAFA30108,-,-,Restore independent oscillator descriptor scheduling,,,false
 generated_1E6260,func_151B8DB0,0x1F8,0xAFA30108,0xAFA0010C,-,-,Restore independent oscillator descriptor scheduling,,,false
 generated_1E6260,func_151B8DB0,0x258,0x8FAC0044,0x3C0142C8,-,-,Restore independent oscillator descriptor scheduling,,,false

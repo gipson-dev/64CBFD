@@ -860,9 +860,6 @@ void *func_150F03F8(struct127 *owner, u8 side, u8 slot, s32 context) {
     void *effect;
     struct17 start, direction;
     struct17 *input[2], *output[2];
-    Header header;
-    Header2 position;
-    f32 scale[2];
 
     if (!owner) return NULL;
     if (side >= 2) return NULL;
@@ -877,35 +874,53 @@ void *func_150F03F8(struct127 *owner, u8 side, u8 slot, s32 context) {
     direction.unk4 -= start.unk4;
     direction.unk8 -= start.unk8;
     {
-        /* The two phases reuse scratch storage for their random draws. */
-        union { f32 size; u32 count; } draw;
-        f32 lengthRoll;
-
-        draw.size = func_150ADA68();
-        lengthRoll = func_150ADA68();
-        /* Advance the RNG even though the submitted intensity is fixed. */
+        Header header;
+#if !defined(__sgi) || defined(__GNUC__)
+        f32 sizeRoll = func_150ADA68();
+        f32 lengthRoll = func_150ADA68();
         func_150ADA20();
+#endif
+        /* IDO draws left to right. Both fixed intensities still consume a
+         * roll. Sequence the calls explicitly on other compilers. */
         effect = func_151C229C(&start, (vertex *)&direction, NULL, NULL, 0, NULL,
-            150.0f, D_800A1838, draw.size * 19.0f + 38.0f,
+#if defined(__sgi) && !defined(__GNUC__)
+            150.0f, D_800A1838, func_150ADA68() * 19.0f + 38.0f,
+            func_150ADA68() * D_800A183C + 149.0f, 50.0f, (u32)func_150ADA20() % 1U + 255,
+#else
+            150.0f, D_800A1838, sizeRoll * 19.0f + 38.0f,
             lengthRoll * D_800A183C + 149.0f, 50.0f, 255,
+#endif
             (s32)owner, 1, 1, 0, 8, 0, 1, 0, 0xA0038, 0.0f, 255, -1, 0, slot, context);
-        header.unk0 = 3;
-        header.unk1 = -1;
-        header.unk2 = (u32)func_150ADA20() % 5 + 4;
-        header.unk4 = 0;
-        position.unk0 = start.unk0;
-        position.unk4 = start.unk4;
-        position.unk8 = start.unk8;
-        func_151602C0(&header, &position, (u32)func_150ADA20() % 51 + 80,
-            255, 255, 255, 255, 0, 0, slot, context);
-        scale[1] = (func_150ADA68() * D_800A1840 + D_800A1844) * D_800A1848;
-        scale[0] = (func_150ADA68() * D_800A184C + 628.0f) * D_800A1850;
-        draw.count = func_150ADA20();
-        /* Advance the RNG even though the submitted intensity is fixed. */
-        func_150ADA20();
-        func_15102B38(owner, D_800A1670[side], &D_800A1640[side], &D_800A1658[side], scale,
-            draw.count % 3 + 8, 255, func_150ADA68() * 2000.0f + 2000.0f,
-            &start, 255, 0, -1, slot, context);
+        {
+            Header2 position;
+            f32 scale[2];
+#if !defined(__sgi) || defined(__GNUC__)
+            u32 countRoll;
+#endif
+
+            header.unk0 = 3;
+            header.unk1 = -1;
+            header.unk2 = (u32)func_150ADA20() % 5 + 4;
+            header.unk4 = 0;
+            position.unk0 = start.unk0;
+            position.unk4 = start.unk4;
+            position.unk8 = start.unk8;
+            func_151602C0(&header, &position, (u32)func_150ADA20() % 51 + 80,
+                255, 255, 255, 255, 0, 0, slot, context);
+            scale[1] = (func_150ADA68() * D_800A1840 + D_800A1844) * D_800A1848;
+            scale[0] = (func_150ADA68() * D_800A184C + 628.0f) * D_800A1850;
+#if !defined(__sgi) || defined(__GNUC__)
+            countRoll = func_150ADA20();
+            func_150ADA20();
+#endif
+            func_15102B38(owner, D_800A1670[side], &D_800A1640[side], &D_800A1658[side], scale,
+#if defined(__sgi) && !defined(__GNUC__)
+                (u32)func_150ADA20() % 3 + 8, (u32)func_150ADA20() % 1U + 255,
+#else
+                countRoll % 3 + 8, 255,
+#endif
+                func_150ADA68() * 2000.0f + 2000.0f, &start, 255, 0, -1, slot, context);
+        }
     }
     return effect;
 }
