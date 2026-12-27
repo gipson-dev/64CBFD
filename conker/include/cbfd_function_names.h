@@ -1024,4 +1024,7 @@
 #define func_150F0BEC emitAttachedOwnerEffect
 #define func_15109848 emitSampledParticleAndBurst
 
+#define func_151B7144 emitRandomizedActorParticle
+#define func_151B7328 createCallbackParticleRecord
+
 #endif

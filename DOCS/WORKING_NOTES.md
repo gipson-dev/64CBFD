@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game actor and callback particles - 2026-12-27
+
+[Note 4556](WORKING_NOTES/4556-game-actor-callback-particles-20261227.md) records one direct match and 70 removed guards. Three callback pointer corrections remain. Compiler-only matches reached 4,903 of 5,919 (82.83%). All linked C functions and the complete US ROM match retail.
+
 ## Game emitter render flags - 2026-12-27
 
 [Note 4555](WORKING_NOTES/4555-game-emitter-render-flags-20261227.md) records five direct matches and 221 removed guards. Compiler-only matches reached 4,902 of 5,919 (82.82%). All linked C functions and the complete US ROM match retail.

@@ -472,7 +472,7 @@ void *func_15130280(ParticleDefinition151B7144 *, u8, void *, s32, u8, s32);
 /* Submit one randomized particle at the actor's current position. */
 void func_151B7144(ParticleActor151B7144 *actor, u8 priority, s32 context) {
     ParticleDefinition151B7144 packet;
-    u32 firstFlag;
+    u32 secondFlag, firstFlag;
 
     packet.paletteIndex = 0x29;
     packet.code08 = 0x0E03;
@@ -483,7 +483,9 @@ void func_151B7144(ParticleActor151B7144 *actor, u8 priority, s32 context) {
     packet.value1E = 0x12;
     packet.value20 = 0x0E;
     firstFlag = (func_150ADA20() & 1) ? 0x40 : 0;
-    packet.flags58 = ((func_150ADA20() & 1) ? 0x80 : 0) | 1 | firstFlag | 0x1CE00;
+    /* The 0x40 draw precedes the 0x80 draw. */
+    secondFlag = (func_150ADA20() & 1) ? 0x80 : 0;
+    packet.flags58 = secondFlag | 1 | firstFlag | 0x200 | 0x400 | 0x800 | 0x4000 | 0x8000 | 0x10000;
     packet.value60 = 3;
     packet.value61 = 3;
     packet.value62 = -1;
@@ -546,8 +548,8 @@ u8 *func_151B7328(const void *payload, u8 callbackIndex, s32 payloadBytes,
     CallbackPayload151B7328 *saved;
     ParticleDefinition151B7144 packet;
     ParticlePalette151B7328 palette;
-    u32 firstFlag;
     u8 *record;
+    u32 firstFlag;
 
     initial.particle = NULL;
     initial.payload = NULL;
@@ -597,7 +599,8 @@ u8 *func_151B7328(const void *payload, u8 callbackIndex, s32 payloadBytes,
         packet.parameter = 0.0f;
         packet.scale = 1.0f;
         firstFlag = (func_150ADA20() & 1) ? 0x40 : 0;
-        packet.flags58 = ((func_150ADA20() & 1) ? 0x80 : 0) | firstFlag | 0x4C000;
+        /* Keep each render bit separate for the retail IDO schedule. */
+        packet.flags58 = ((func_150ADA20() & 1) ? 0x80 : 0) | firstFlag | 0x4000 | 0x8000 | 0x40000;
         packet.value60 = 6;
         packet.value61 = 5;
         packet.value62 = -1;
