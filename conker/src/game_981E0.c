@@ -2753,11 +2753,12 @@ copy_parameters:
         D_800CC5E8->unk5F0 |= 0x400;
     }
 }
-// IDO stages the packed-byte arguments through two redundant register
-// moves. Guarded word normalization removes those moves and preserves retail's
-// equivalent direct masks and call schedule.
+/* The script packs command, second and first into the low three bytes. */
 void func_150721A4(void) {
-    func_1506160C(D_800D154C, (D_800D1580 >> 0x10) & 0xFF, D_800D1580 & 0xFF, (D_800D1580 >> 8) & 0xFF, 0);
+    s32 first = D_800D1580 & 0xFF;
+    s32 second = (D_800D1580 >> 8) & 0xFF;
+
+    func_1506160C(D_800D154C, (D_800D1580 >> 16) & 0xFF, first, second, 0);
 }
 
 struct127 *func_150721E8(struct127 *arg0) {

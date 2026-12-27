@@ -33744,15 +33744,6 @@ generated_1199D0,func_150ECC70,0x24C,0x3C01435C,0x00000000,-,-,Preserve the reta
 generated_1199D0,func_150ECC70,0x250,0x44818000,0xE6100190,-,-,Preserve the retail signed range and half-value clamp branch layout; full signed-domain CFG proof,,,false
 generated_1199D0,func_150ECC70,0x254,0x1000001B,0x1000001C,-,-,Preserve the retail signed range and half-value clamp branch layout; full signed-domain CFG proof,,,false
 generated_1199D0,func_150ECC70,0x258,0xE6100190,0x3C0140C0,-,-,Preserve the retail signed range and half-value clamp branch layout; full signed-domain CFG proof,,,false
-game_981E0,func_150721A4,0x00C,0x8C420000,0x8C430000,R_MIPS_LO16:D_800D1580,R_MIPS_LO16:D_800D1580,Preserve retail packed-byte extraction register lifetimes and call schedule under the byte ABI,,,false
-game_981E0,func_150721A4,0x018,0x00403025,0x00000000,-,-,Omit the redundant packed-byte copy under the recovered byte ABI,,,true
-game_981E0,func_150721A4,0x01C,0x30D800FF,0x00037203,-,-,Preserve retail packed-byte extraction register lifetimes and call schedule under the byte ABI,,,false
-game_981E0,func_150721A4,0x020,0x00027403,0x00037C03,-,-,Preserve retail packed-byte extraction register lifetimes and call schedule under the byte ABI,,,false
-game_981E0,func_150721A4,0x024,0x0002CA03,0x31E500FF,-,-,Preserve retail packed-byte extraction register lifetimes and call schedule under the byte ABI,,,false
-game_981E0,func_150721A4,0x028,0x332700FF,0x31C700FF,-,-,Preserve retail packed-byte extraction register lifetimes and call schedule under the byte ABI,,,false
-game_981E0,func_150721A4,0x02C,0x31C500FF,0xAFA00010,-,-,Preserve retail packed-byte extraction register lifetimes and call schedule under the byte ABI,,,false
-game_981E0,func_150721A4,0x030,0x03003025,0x00000000,-,-,Omit the redundant packed-byte copy under the recovered byte ABI,,,true
-game_981E0,func_150721A4,0x038,0xAFA00010,0x306600FF,-,-,Preserve retail packed-byte extraction register lifetimes and call schedule under the byte ABI,,,false
 game_1944C0,func_1516944C,0x040,0x3C0F0000,0x3C0F0000,R_MIPS_HI16:D_800DCE50,R_MIPS_HI16:D_8008B4A8,Preserve closed opening register allocation and schedule; fold the linked row-array end address,,,false
 game_1944C0,func_1516944C,0x048,0x0004C080,0x00047080,-,-,Preserve closed opening register allocation and schedule; fold the linked row-array end address,,,false
 game_1944C0,func_1516944C,0x04C,0x0304C023,0x01C47023,-,-,Preserve closed opening register allocation and schedule; fold the linked row-array end address,,,false

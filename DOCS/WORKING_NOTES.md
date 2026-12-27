@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game packed actor command - 2026-12-27
+
+[Note 4442](WORKING_NOTES/4442-game-packed-actor-command-20261227.md) records a compiler-only match for submitPackedActorCommand and nine fewer guard rows. Direct counts reach 4,802 of 5,919 (81.13%) overall and 4,187 of 5,246 (79.81%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game owner event - 2026-12-27
 
 [Note 4441](WORKING_NOTES/4441-game-owner-event-20261227.md) records three fewer guards for dispatchOwnerEvent with six remaining. Direct counts remain 4,801 of 5,919 (81.11%) overall and 4,186 of 5,246 (79.79%) in Game. All linked functions and the complete US ROM match retail.

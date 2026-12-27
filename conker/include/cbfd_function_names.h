@@ -793,4 +793,6 @@
 
 #define func_150F15F8 dispatchOwnerEvent
 
+#define func_150721A4 submitPackedActorCommand
+
 #endif
