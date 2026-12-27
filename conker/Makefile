@@ -1530,3 +1530,4 @@ ANGULAR_TRAIL_OWNERS := game/generated_126F60.c \
 	game_2062D0.c
 $(addprefix $(BUILD_DIR)/$(SRC_DIR)/,$(addsuffix .o,$(ANGULAR_TRAIL_OWNERS))): include/game/angular_trail.h
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_50D80.c.o: include/structs.h
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_203E20.c.o: include/game/height_result_71820.h

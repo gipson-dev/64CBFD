@@ -826,4 +826,6 @@
 #define func_151DBAA8 submitLocalizedTrailPreset
 #define func_15153F18 emitAngularTrails
 
+#define func_151D69B4 emitLocalizedAndBandEffects
+
 #endif

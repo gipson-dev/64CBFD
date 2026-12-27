@@ -1,3 +1,4 @@
+#include "game/height_result_71820.h"
 #include "game/angular_trail.h"
 #include <ultra64.h>
 #include "structs.h"
@@ -25,15 +26,6 @@ void func_151D6970(u8 *arg0, s32 arg1) {
     }
 }
 
-typedef struct HeightResult71820 {
-    f32 height;
-    s16 vertices[9];
-    s16 pad16;
-    u32 metadata;
-    u8 flags, state;
-    u16 pad1E;
-    s32 value;
-} HeightResult71820;
 typedef struct HeightActor71820 HeightActor71820;
 
 typedef struct {
@@ -144,7 +136,9 @@ void func_151D69B4(EffectPosition151D69B4 *source, HeightActor71820 *actor) {
     band.settings.chance34 = 1.0f;
     band.settings.mode38 = 0;
     band.settings.chance3C = 1.0f;
-    func_15150178(&band.angles, &band.settings, (s32)&height, 255, 1);
+    /* Convert the same surface address through the O32 unsigned word so IDO
+     * recomputes it here instead of spilling it across the first emitter. */
+    func_15150178(&band.angles, &band.settings, (s32)(u32)&height, 255, 1);
 }
 
 typedef struct {
