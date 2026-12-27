@@ -1,5 +1,9 @@
 # Update Log
 
+## Game attachment particle scheduling - 2026-12-27
+
+[Note 4581](WORKING_NOTES/4581-game-attachment-particles-20261227.md) records the recovery of 12 of 14 guarded positions in updateAttachmentParticleRing. There are 998 guarded functions remaining. Game now has 4,305 of 5,246 compiler-only matches (82.06%). The total is 4,921 of 5,919 (83.14%). All linked C functions and the complete US ROM match retail.
+
 ## Game six-piece debris scheduling - 2026-12-27
 
 [Note 4580](WORKING_NOTES/4580-game-six-piece-debris-20261227.md) records 14 recovered positions in emitSixPieceDebris and 158 redundant rows moved to a separate regression check. There are 998 guarded functions remaining. Game now has 4,305 of 5,246 compiler-only matches (82.06%). The total is 4,921 of 5,919 (83.14%). All linked C functions and the complete US ROM match retail.

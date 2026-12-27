@@ -280,90 +280,93 @@ s32 func_1519D454(u8 *effect) {
     f32 dx;
     OwnerEffectPoint1519D030 velocity;
     f32 dy, dz;
-    f32 stepX, stepY, stepZ, scaleStep;
 
-    payload = *(OwnerEffectPayload1519D030 **)(effect + 0x98);
-    entries = *(AttachmentParticle1519D240 **)(effect + 0x94);
-    if (!*(s32 *)payload->binding.owner) return 0;
-    if (payload->binding.ownerIdentity != ((u8 *)payload->binding.owner)[0x3B]) return 0;
+    {
+        f32 stepX, stepY, stepZ, scaleStep;
 
-    initialized = 0;
-    if (!(*(u16 *)(effect + 0x1E) & 4)) {
-        if (func_1519E304(&payload->binding, (f32 *)(effect + 0x10), 0, 0, 0, 1.0f)) {
-            initialized = 1;
-            payload->position = *(OwnerEffectPoint1519D030 *)(effect + 0x10);
-            *(u16 *)(effect + 0x1E) |= 4;
-        } else return 1;
-    }
-    oldX = *(f32 *)(effect + 0x10);
-    oldZ = *(f32 *)(effect + 0x18);
-    if (!initialized && !func_1519E304(&payload->binding, (f32 *)(effect + 0x10), *(f32 *)(effect + 0x10), *(f32 *)(effect + 0x14), *(f32 *)(effect + 0x18), payload->field3C)) {
-        /* Requeue the preset when an established binding is lost. */
-        func_1519CFA0(effect);
-        packet.object = (u8 *)payload->binding.owner;
-        packet.code = ((u8 *)payload->binding.owner)[0x3B];
-        packet.reserved = payload->presetIndex;
-        created = func_151491F4(*(s16 *)(effect + 0x1C), -1, 8, (*(u16 *)(effect + 0x1E) & 1) ? 1 : 0, 2, 12, 255, 0);
-        if (created) {
-            memcpy((u8 *)created + 0x28, &packet, 12);
-            if (func_1514ED3C(*(struct GameListNode **)((u8 *)payload->binding.owner + 0x2F4), (s32)effect, NULL))
-                func_1514EC1C((s32)created, (s32)payload->binding.owner, 17);
+        payload = *(OwnerEffectPayload1519D030 **)(effect + 0x98);
+        entries = *(AttachmentParticle1519D240 **)(effect + 0x94);
+        if (!*(s32 *)payload->binding.owner) return 0;
+        if (payload->binding.ownerIdentity != ((u8 *)payload->binding.owner)[0x3B]) return 0;
+
+        initialized = 0;
+        if (!(*(u16 *)(effect + 0x1E) & 4)) {
+            if (func_1519E304(&payload->binding, (f32 *)(effect + 0x10), 0, 0, 0, 1.0f)) {
+                initialized = 1;
+                payload->position = *(OwnerEffectPoint1519D030 *)(effect + 0x10);
+                *(u16 *)(effect + 0x1E) |= 4;
+            } else return 1;
         }
-        return 1;
-    }
-
-    /* Keep the fractional emission credit for the next tick. */
-    payload->field2C += payload->secondScale * D_800BE9A4;
-    if (payload->field2C > 1.0f) {
-        fraction = 1.0f / payload->field2C;
-        elapsed = payload->field20 + D_800BE9A4;
-        pos = payload->position;
-        interval = elapsed * fraction;
-        scale = payload->field38 + payload->field34 * elapsed;
-        deltaX = *(f32 *)(effect + 0x10) - payload->position.v[0];
-        deltaY = *(f32 *)(effect + 0x14) - payload->position.v[1];
-        deltaZ = *(f32 *)(effect + 0x18) - payload->position.v[2];
-        scaleDelta = payload->field38 - scale;
-        stepX = deltaX * fraction;
-        stepY = deltaY * fraction;
-        stepZ = deltaZ * fraction;
-        scaleStep = scaleDelta * fraction;
-        velocity.v[0] = (*(f32 *)(effect + 0x10) - oldX) * D_800BE9A8;
-        velocity.v[1] = 0;
-        velocity.v[2] = (*(f32 *)(effect + 0x18) - oldZ) * D_800BE9A8;
-        do {
-            particle = &entries[*(s8 *)(effect + 0x2E)];
-            particle->position.v[0] = pos.v[0];
-            particle->position.v[1] = pos.v[1];
-            particle->position.v[2] = pos.v[2];
-            particle->velocity = velocity;
-            particle->phase = payload->binding.particlePhase;
-            particle->scale = scale;
-            particle->remaining = payload->field42;
-            particle->delay = payload->field44;
-            payload->binding.particlePhase += payload->field48 + (u32)func_150ADA20() % (payload->field4A + 1);
-            particle->opacity = 255;
-            particle->velocity.v[1] += payload->firstScale * elapsed;
-            particle->position.v[0] += particle->velocity.v[0] * elapsed;
-            particle->position.v[1] += particle->velocity.v[1] * elapsed;
-            particle->position.v[2] += particle->velocity.v[2] * elapsed;
-            elapsed -= interval;
-
-            /* Discard the oldest particle if the write cursor catches it. */
-            if (effect[0x25] == ++*(s8 *)(effect + 0x2E)) effect[0x2E] = 0;
-            ++*(s8 *)(effect + 0x2C);
-            if (*(s8 *)(effect + 0x2D) == *(s8 *)(effect + 0x2E)) {
-                if (effect[0x25] == ++*(s8 *)(effect + 0x2D)) effect[0x2D] = 0;
-                --*(s8 *)(effect + 0x2C);
+        oldX = *(f32 *)(effect + 0x10);
+        oldZ = *(f32 *)(effect + 0x18);
+        if (!initialized && !func_1519E304(&payload->binding, (f32 *)(effect + 0x10), *(f32 *)(effect + 0x10), *(f32 *)(effect + 0x14), *(f32 *)(effect + 0x18), payload->field3C)) {
+            /* Requeue the preset when an established binding is lost. */
+            func_1519CFA0(effect);
+            packet.object = (u8 *)payload->binding.owner;
+            packet.code = ((u8 *)payload->binding.owner)[0x3B];
+            packet.reserved = payload->presetIndex;
+            created = func_151491F4(*(s16 *)(effect + 0x1C), -1, 8, (*(u16 *)(effect + 0x1E) & 1) ? 1 : 0, 2, 12, 255, 0);
+            if (created) {
+                memcpy((u8 *)created + 0x28, &packet, 12);
+                if (func_1514ED3C(*(struct GameListNode **)((u8 *)payload->binding.owner + 0x2F4), (s32)effect, NULL))
+                    func_1514EC1C((s32)created, (s32)payload->binding.owner, 17);
             }
-            pos.v[0] += stepX;
-            pos.v[1] += stepY;
-            pos.v[2] += stepZ;
-            scale += scaleStep;
-            payload->field2C -= 1.0f;
-        } while (payload->field2C > 1.0f);
-        payload->position = pos;
-        payload->field20 = elapsed;
+            return 1;
+        }
+
+        /* Keep the fractional emission credit for the next tick. */
+        payload->field2C += payload->secondScale * D_800BE9A4;
+        if (payload->field2C > 1.0f) {
+            fraction = 1.0f / payload->field2C;
+            elapsed = payload->field20 + D_800BE9A4;
+            pos = payload->position;
+            interval = elapsed * fraction;
+            scale = payload->field38 + payload->field34 * elapsed;
+            deltaX = *(f32 *)(effect + 0x10) - payload->position.v[0];
+            deltaY = *(f32 *)(effect + 0x14) - payload->position.v[1];
+            deltaZ = *(f32 *)(effect + 0x18) - payload->position.v[2];
+            scaleDelta = payload->field38 - scale;
+            stepX = deltaX * fraction;
+            stepY = deltaY * fraction;
+            stepZ = deltaZ * fraction;
+            scaleStep = scaleDelta * fraction;
+            velocity.v[0] = (*(f32 *)(effect + 0x10) - oldX) * D_800BE9A8;
+            velocity.v[1] = 0;
+            velocity.v[2] = (*(f32 *)(effect + 0x18) - oldZ) * D_800BE9A8;
+            do {
+                particle = &entries[*(s8 *)(effect + 0x2E)];
+                particle->position.v[0] = pos.v[0];
+                particle->position.v[1] = pos.v[1];
+                particle->position.v[2] = pos.v[2];
+                particle->velocity = velocity;
+                particle->phase = payload->binding.particlePhase;
+                particle->scale = scale;
+                particle->remaining = payload->field42;
+                particle->delay = payload->field44;
+                payload->binding.particlePhase += payload->field48 + (u32)func_150ADA20() % (payload->field4A + 1);
+                particle->opacity = 255;
+                particle->velocity.v[1] += payload->firstScale * elapsed;
+                particle->position.v[0] += particle->velocity.v[0] * elapsed;
+                particle->position.v[1] += particle->velocity.v[1] * elapsed;
+                particle->position.v[2] += particle->velocity.v[2] * elapsed;
+                elapsed -= interval;
+
+                /* Discard the oldest particle if the write cursor catches it. */
+                if (effect[0x25] == ++*(s8 *)(effect + 0x2E)) effect[0x2E] = 0;
+                ++*(s8 *)(effect + 0x2C);
+                if (*(s8 *)(effect + 0x2D) == *(s8 *)(effect + 0x2E)) {
+                    if (effect[0x25] == ++*(s8 *)(effect + 0x2D)) effect[0x2D] = 0;
+                    --*(s8 *)(effect + 0x2C);
+                }
+                pos.v[0] += stepX;
+                pos.v[1] += stepY;
+                pos.v[2] += stepZ;
+                scale += scaleStep;
+                payload->field2C -= 1.0f;
+            } while (payload->field2C > 1.0f);
+            payload->position = pos;
+            payload->field20 = elapsed;
+        }
     }
 
     /* Carry every live particle by the owner displacement. */
@@ -408,11 +411,12 @@ Gfx *func_1519D9F4(u8 *owner, Gfx *output, s16 view) {
     f32 widthZ, widthX, previousWidthZ, previousWidthX;
     Gfx *packet;
     s16 remaining;
-    AttachmentParticle1519D240 *entry;
 
     if (*(s8 *)(owner + 0x2C) >= 2) {
         func_151D5D60(owner + 0x84, view, owner[0x25] * 32 + 0xA0, &cursor, NULL);
         if (cursor != NULL) {
+            AttachmentParticle1519D240 *entry;
+
             profile = *(OwnerEffectPayload1519D030 **)(owner + 0x98);
             entries = *(AttachmentParticle1519D240 **)(owner + 0x94);
             sync = 1;

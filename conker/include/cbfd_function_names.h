@@ -1069,4 +1069,6 @@
 
 #define func_15170B90 emitSixPieceDebris
 
+#define func_1519D454 updateAttachmentParticleRing
+
 #endif
