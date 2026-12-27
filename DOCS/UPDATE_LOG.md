@@ -1,5 +1,9 @@
 # Update Log
 
+## Game owner vector direct match - 2026-12-27
+
+[Note 4574](WORKING_NOTES/4574-game-owner-vector-direct-20261227.md) records the removal of all 18 guards from attachOwnerEffectWithVerticalVector. Game now has 4,298 of 5,246 compiler-only matches (81.93%). The total is 4,914 of 5,919 (83.02%). All linked C functions and the complete US ROM match retail.
+
 ## Game trail sample scheduling - 2026-12-27
 
 [Note 4573](WORKING_NOTES/4573-game-trail-samples-20261227.md) records the recovery of all 20 scheduling guards in emitTrailSamples. Sixteen frame and literal guards remain. Game remains at 4,297 of 5,246 compiler-only matches (81.91%). The total remains 4,913 of 5,919 (83.00%). All linked C functions and the complete US ROM match retail.
