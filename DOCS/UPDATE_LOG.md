@@ -1,5 +1,9 @@
 # Update Log
 
+## Game slot fade reset - 2026-12-27
+
+[Note 4448](WORKING_NOTES/4448-game-slot-fade-reset-20261227.md) records a compiler-only match for resetSlotFadesAndInitObjectF6 and removal of six guards. Direct counts reach 4,808 of 5,919 (81.23%) overall and 4,193 of 5,246 (79.93%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game cached resource index - 2026-12-27
 
 [Note 4447](WORKING_NOTES/4447-game-cached-resource-index-20261227.md) records a compiler-only match for findCachedResourceIndex and removal of seven guards. Direct counts reach 4,807 of 5,919 (81.21%) overall and 4,192 of 5,246 (79.91%) in Game. All linked functions and the complete US ROM match retail.

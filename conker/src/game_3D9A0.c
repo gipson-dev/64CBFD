@@ -4,14 +4,13 @@
 
 u8 *func_151149AC(u32);
 
+/* Reset all three slot fades before requesting object 0xF6. */
 void func_150104F0(void) {
-    u8 *tmp;
+    u8 *object;
 
-    D_800D9950[0] = D_800D9950[1] = 0;
-    D_800D9950[2] = 0;
-
-    tmp = func_151149AC(0xF6);
-    *(f32 *)(tmp + 0x7C) = 2.0f;
+    D_800D9950[0] = D_800D9950[1] = D_800D9950[2] = 0;
+    object = func_151149AC(0xF6);
+    *(f32 *)(object + 0x7C) = 2.0f;
     D_80088980 = 0;
 }
 

@@ -804,4 +804,6 @@
 
 #define func_15084CB0 findCachedResourceIndex
 
+#define func_150104F0 resetSlotFadesAndInitObjectF6
+
 #endif
