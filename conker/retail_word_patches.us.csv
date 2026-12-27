@@ -390,10 +390,8 @@ generated_DC6B0,func_150AF738,0x034,0x27A40018,0xA3A0001E,-,-,Clear the final re
 generated_DC6B0,func_150AF738,0x038,0x00002825,0x27A40018,-,-,Form the stack-record pointer before clearing the second argument,
 generated_DC6B0,func_150AF738,0x03C,0x93A60027,0x00002825,-,-,Clear the second outgoing argument after forming the record pointer,
 generated_1D92F0,func_151ACB60,0x020,0x00000000,0xAFA40018,-,-,Home incoming pointer in retail jal delay slot,
-generated_11FF10,func_150F33B0,0x020,0x9099004F,0x9088004F,-,-,Load set-bit byte into retail temporary register,
-generated_11FF10,func_150F33B0,0x034,0x9099004F,0x9088004F,-,-,Keep unreachable duplicate load in retail temporary register,
-generated_11FF10,func_150F33B0,0x038,0x37280001,0x35090001,-,-,Set flag bit in retail result register,
-generated_11FF10,func_150F33B0,0x03C,0xA088004F,0xA089004F,-,-,Store set-bit result from retail temporary register,
+generated_11FF10,func_150F33B0,0x028,0x31F9FFFE,0x31F8FFFE,-,-,Use retail clear-bit result register,
+generated_11FF10,func_150F33B0,0x030,0xA099004F,0xA098004F,-,-,Use retail clear-bit result register,
 game_83300,func_15058F24,0x014,0xAFA60018,0x3C014110,-,-,Schedule the surface-offset constant instead of IDO's unused third-parameter home,,,false
 game_83300,func_15058F24,0x01C,0x3C014110,0x44813000,-,-,Move the surface-offset constant into retail's f6 lifetime,,,false
 game_83300,func_15058F24,0x020,0x44813000,0x4600A306,-,-,Preserve the original blend factor in f12 before computing its complement,,,false

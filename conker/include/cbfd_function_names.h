@@ -787,4 +787,6 @@
 
 #define func_151082D0 emitRegionParticles
 
+#define func_150F33B0 updatePlayerZFlag
+
 #endif
