@@ -858,4 +858,6 @@
 
 #define func_1510B690 refreshViewMatrixProducts
 
+#define func_150BABE0 emitAttachmentSurfaceEffect
+
 #endif

@@ -44,6 +44,8 @@ void func_1516972C(void *);
 /* Emit the selected attachment's paired angular effects and surface-linked child. */
 /* The direct callers select attachment 0 or 1; other low-byte values have no index. */
 void func_150BABE0(u8 *actor, u8 selector, u8 context) {
+    /* IDO evaluates the draws left to right. Sequence them explicitly on
+     * other compilers so the same samples reach the same parameters. */
     f32 position[3];
     s32 attachment;
     s32 angle;
@@ -52,10 +54,10 @@ void func_150BABE0(u8 *actor, u8 selector, u8 context) {
     SurfaceEffectDescriptorE8090 descriptor;
     void *effect;
     f32 size;
-    u32 third;
+#if !defined(__sgi) || defined(__GNUC__)
     f32 sample;
-    u32 second;
-    u32 first;
+    u32 first, second, third;
+#endif
 
     angle = (s32)(D_800DBFF0[(u32)D_80082FA4].field380 * D_8009FE70);
     if (actor == 0 || *(s32 *)actor == 0 || *(s32 *)actor == 8) return;
@@ -69,8 +71,15 @@ void func_150BABE0(u8 *actor, u8 selector, u8 context) {
     func_15143E94(5, 0x4022);
     func_15165F80(-1, (s32)position[0], (s32)(position[1] + 6.0f),
                   (s32)position[2], 25, 18, 0, (u8)context, 1);
+#if !defined(__sgi) || defined(__GNUC__)
     sample = func_150ADA68();
-    func_1514C678(position[0], position[1], position[2], sample * 50.0f + 40.0f,
+#endif
+    func_1514C678(position[0], position[1], position[2],
+#if defined(__sgi) && !defined(__GNUC__)
+                 func_150ADA68() * 50.0f + 40.0f,
+#else
+                 sample * 50.0f + 40.0f,
+#endif
                  (s16)((u32)angle + 60U), (s16)((u32)angle - 60U), (u32)func_150ADA20() % 11U + 30U, 5, 0, 0.0f, 0, (u8)context);
     func_1504715C(&surface, actor);
     probe[0] = position[0];
@@ -95,18 +104,33 @@ void func_150BABE0(u8 *actor, u8 selector, u8 context) {
         descriptor.opacity20 = 255;
         descriptor.zero1C = 0;
         descriptor.flags18 = 0x170002;
+#if !defined(__sgi) || defined(__GNUC__)
         first = (u32)func_150ADA20();
         second = (u32)func_150ADA20();
         third = (u32)func_150ADA20();
+#endif
         effect = func_1513C73C(&descriptor, 0, 0, (u8 *)&surface + 4,
                     position[0], surface.height, position[2], size, size,
-                    first & 0xFFU, (third & 1U) + ((second & 1U) << 1), 4, (u8)context, 0);
+#if defined(__sgi) && !defined(__GNUC__)
+                    (u32)func_150ADA20() & 0xFFU,
+                    (((u32)func_150ADA20() & 1U) << 1) + ((u32)func_150ADA20() & 1U),
+#else
+                    first & 0xFFU, (third & 1U) + ((second & 1U) << 1),
+#endif
+                    4, (u8)context, 0);
         if (effect != 0 && func_1518ABD0(D_80088750, effect, 1) == 0) {
             func_1516972C(effect);
         }
     }
+#if !defined(__sgi) || defined(__GNUC__)
     sample = func_150ADA68();
-    func_1514C678(position[0], position[1], position[2], sample * 40.0f + 60.0f,
+#endif
+    func_1514C678(position[0], position[1], position[2],
+#if defined(__sgi) && !defined(__GNUC__)
+                 func_150ADA68() * 40.0f + 60.0f,
+#else
+                 sample * 40.0f + 60.0f,
+#endif
                  (s16)((u32)angle + 60U), (s16)((u32)angle - 60U), (u32)func_150ADA20() % 7U + 6U, 6, 0, 0.0f, 0, (u8)context);
 }
 

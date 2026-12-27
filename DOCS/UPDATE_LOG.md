@@ -1,5 +1,9 @@
 # Update Log
 
+## Game attachment surface effect - 2026-12-27
+
+[Note 4473](WORKING_NOTES/4473-game-attachment-surface-effect-20261227.md) records a direct match for emitAttachmentSurfaceEffect and removes its four remaining guards. Direct counts reach 4,835 of 5,919 (81.69%) overall and 4,220 of 5,246 (80.44%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game view projection - 2026-12-27
 
 [Note 4472](WORKING_NOTES/4472-game-view-projection-20261227.md) records two compiler-only matches for the matrix pass and viewport commands. Removing 44 guards brings direct counts to 4,834 of 5,919 (81.67%) overall and 4,219 of 5,246 (80.42%) in Game. All linked functions and the complete US ROM match retail.
