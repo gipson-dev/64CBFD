@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game object list links - 2026-12-27
+
+[Note 4542](WORKING_NOTES/4542-game-object-list-links-20261227.md) records four guards removed from prependObjectToList. Compiler-only matches reach 4,881 of 5,919 (82.46%). All linked C functions and the complete US ROM match retail.
+
 ## Game registered list walkers - 2026-12-27
 
 [Note 4541](WORKING_NOTES/4541-game-registered-list-walkers-20261227.md) records two new compiler-only matches and 70 guards removed. Compiler-only matches reach 4,880 of 5,919 (82.45%). All linked C functions and the complete US ROM match retail.

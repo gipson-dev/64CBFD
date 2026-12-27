@@ -993,4 +993,9 @@
 #define func_151670C0 walkRegisteredObjectUpdates
 #define func_151671E8 walkSecondaryObjectCallbacks
 
+#define func_15168A2C moveObjectToDefaultList
+#define func_15168A4C prependObjectToList
+#define func_15168A9C unlinkObjectFromList
+#define func_15168B10 moveObjectToColumn
+
 #endif

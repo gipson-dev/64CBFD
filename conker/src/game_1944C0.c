@@ -97,7 +97,7 @@ void func_15168E54(void *, void *);
 /* End generated placeholder declarations. */
 
 void *func_15167A68(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5);
-void func_15168A4C(void *arg0, s32 arg1);
+void func_15168A4C(void *object, s32 column);
 extern void (*D_8008CA20[])(void *);
 extern void (*D_8008CB64[])(void);
 extern void (*D_8008CB70[])(void);
@@ -109,6 +109,7 @@ typedef struct ListNode {
     struct ListNode *prev;
     struct ListNode *next;
 } ListNode;
+typedef ListNode *ListRow[104];
 
 typedef struct {
     u8 pad0[0x14];
@@ -150,7 +151,7 @@ void func_1516706C(void) {
     } while (func != end);
 }
 
-/* Each row has 104 pointer slots. Only the first 101 have descriptors. */
+/* Each row has 104 pointer slots. Update walks use 101 columns, render walks use all 104. */
 typedef struct102 *ObjectListRow[104];
 
 /* Walk registered update lists, retaining the next node across callbacks. */
@@ -796,57 +797,57 @@ void func_15168870(SpriteFrameState *state) {
         func_1516972C((struct102 *)state);
     }
 }
-// NON-MATCHING: only differs from us by the jal target address of func_15168B10
-// (not yet confirmed byte-matching itself) - this function's own code is verified
-// byte-identical otherwise.
+/* Return the object to column zero in its current row. */
 void func_15168A2C(s32 arg0) {
     func_15168B10(arg0, 0);
 }
-void func_15168A4C(void *arg0, s32 arg1) {
-    ListNode *node;
-    ListNode **slot;
-    u8 row;
-    s32 column;
 
-    node = arg0;
-    row = node->row;
-    column = arg1 * 4;
-    slot = (ListNode **) (D_800DCE50 + (row * 0x1A0) + column);
-    if ((node->next = *slot) != NULL) {
+/* Prepend to the selected list and repair the old head's back link. */
+void func_15168A4C(void *object, s32 column) {
+    ListNode *node = object;
+    ListNode **slot;
+    u8 row = node->row;
+
+    slot = &((ListRow *)D_800DCE50)[row][column];
+    node->next = *slot;
+    if (node->next != NULL) {
         node->next->prev = node;
     }
-    node->index = arg1;
+    node->index = column;
     node->prev = NULL;
     *slot = node;
 }
 
-void func_15168A9C(ListNode *arg0) {
+void func_15168A9C(void *object) {
+    ListNode *node = object;
     ListNode **slot;
     ListNode *next;
     ListNode *prev;
     u8 row;
     u8 index;
 
-    row = arg0->row;
-    index = arg0->index;
-    slot = (ListNode **) (D_800DCE50 + (row * 0x1A0) + (index * 4));
-    if (arg0 == *slot) {
-        *slot = arg0->next;
+    row = node->row;
+    index = node->index;
+    slot = &((ListRow *)D_800DCE50)[row][index];
+    if (node == *slot) {
+        *slot = node->next;
     }
-    next = arg0->next;
+    next = node->next;
     if (next != NULL) {
-        next->prev = arg0->prev;
+        next->prev = node->prev;
     }
-    prev = arg0->prev;
+    prev = node->prev;
     if (prev != NULL) {
-        prev->next = arg0->next;
+        prev->next = node->next;
     }
 }
 
 
-void func_15168B10(s32 arg0, s32 arg1) {
-    func_15168A9C(arg0);
-    func_15168A4C(arg0, arg1);
+void func_15168B10(s32 address, s32 column) {
+    void *object = (void *)address;
+
+    func_15168A9C(object);
+    func_15168A4C(object, column);
 }
 
 /* Note 388: guards preserve one closed IDO register-allocation cycle. */
@@ -1218,7 +1219,7 @@ void func_1516979C(struct102 *arg0) {
 }
 
 void func_15169804(struct102 *arg0) {
-    func_15168B10(arg0, 1);
+    func_15168B10((s32)arg0, 1);
 }
 
 void func_15169824(struct102 *arg0) {
