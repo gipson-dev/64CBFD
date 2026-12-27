@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game timed flight - 2026-12-27
+
+[Note 4500](WORKING_NOTES/4500-game-timed-flight-20261227.md) records 72 fewer guards for emitTimedFlightBetweenEndpoints. Compiler-only matches remain at 4,846 of 5,919 (81.87%). All 5,919 linked C functions and the complete US ROM match retail.
+
 ## Game amplitude terminal effects - 2026-12-27
 
 [Note 4499](WORKING_NOTES/4499-game-amplitude-terminal-effects-20261227.md) records the direct match for updateAmplitudeAndEmitTerminalEffects. Removing all 100 guards brings compiler-only matches to 4,846 of 5,919 (81.87%). All 5,919 linked C functions and the complete US ROM match retail.

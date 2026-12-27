@@ -220,16 +220,16 @@ void func_150DE7C0(u8 *actor) {
     FlightPayload payload;
     FlightRequest request;
     FlightModes choices;
-    FlightEmitter *state;
-    u8 *child;
+    /* Reuse the emitter pointer slot for the child, then restore it for the timer reset. */
+    union { FlightEmitter *state; u8 *child; } current;
 
-    state = (FlightEmitter *)(actor + 0x28);
-    state->timer = (u32)state->timer - (u32)D_800BE9E4;
-    if (state->timer < 0) {
+    current.state = (FlightEmitter *)(actor + 0x28);
+    current.state->timer = (u32)current.state->timer - (u32)D_800BE9E4;
+    if (current.state->timer < 0) {
         choices = D_800A0D00;
         request.kind = choices.modes[func_150ADA20() & 1];
-        func_1514470C(state->start, &request.position);
-        func_1514470C(state->end, &end);
+        func_1514470C(current.state->start, &request.position);
+        func_1514470C(current.state->end, &end);
         delta.x = end.x - request.position.x;
         delta.y = end.y - request.position.y;
         delta.z = end.z - request.position.z;
@@ -261,7 +261,8 @@ void func_150DE7C0(u8 *actor) {
         request.color[3] = 255;
         /* Retail consumes a draw before assigning the fixed dimensions. */
         func_150ADA68();
-        request.width = request.height = D_800A0D5C;
+        scale = D_800A0D5C;
+        request.width = request.height = scale;
         request.velocity = D_800A5480;
         request.scale.x = request.scale.y = request.scale.z = 1.0f;
         request.flags = 0x065C0000;
@@ -274,9 +275,10 @@ void func_150DE7C0(u8 *actor) {
         request.offset = 0;
         request.state = 1;
         request.blend = 255;
-        child = func_1513D2F0(&request, (s32)D_800A4AA0, 40, 0, 0, 38, 0, 3, 255, 40, actor[12], actor[1]);
-        if (child) memcpy(child + 0x110, &payload, 40);
-        state->timer = (u32)func_150ADA20() % 201u + 200;
+        current.child = func_1513D2F0(&request, (s32)D_800A4AA0, 40, 0, 0, 38, 0, 3, 255, 40, actor[12], actor[1]);
+        if (current.child) memcpy(current.child + 0x110, &payload, 40);
+        current.state = (FlightEmitter *)(actor + 0x28);
+        current.state->timer = (u32)func_150ADA20() % 201u + 200;
     }
 }
 

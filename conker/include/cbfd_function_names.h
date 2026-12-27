@@ -908,4 +908,6 @@
 
 #define func_150B89E0 updateAmplitudeAndEmitTerminalEffects
 
+#define func_150DE7C0 emitTimedFlightBetweenEndpoints
+
 #endif
