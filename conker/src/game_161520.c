@@ -286,8 +286,6 @@ void func_1513477C(struct102 *arg0) {
 }
 /* Handle owner cleanup requests and exchange the live owner reference. */
 void func_151347CC(struct102 *record, s32 *request, u8 command) {
-    s32 first;
-    s32 current;
     if (command == 0 || command == 3) {
         if (*(s32 *)((u8 *)record + 0x1C) == request[0] ||
             *((u8 *)record + 0x18) == *((u8 *)request + 4)) {
@@ -305,16 +303,16 @@ void func_151347CC(struct102 *record, s32 *request, u8 command) {
             func_1516972C(record);
         }
     } else if (command == 0x2D) {
-        first = request[0];
-        current = *(s32 *)((u8 *)record + 0x1C);
-        if (first == current) {
-            *(s32 *)((u8 *)record + 0x1C) = request[1];
+        /* Treat the owner reference as an unsigned address on both swap paths. */
+        u32 *pair = (u32 *)request;
+        u32 first = pair[0];
+
+        if (first == *(u32 *)((u8 *)record + 0x1C)) {
+            *(u32 *)((u8 *)record + 0x1C) = pair[1];
             *((u8 *)record + 0x18) = *((u8 *)request + 9);
-        } else {
-            if (current == request[1]) {
-                *(s32 *)((u8 *)record + 0x1C) = first;
-                *((u8 *)record + 0x18) = *((u8 *)request + 8);
-            }
+        } else if (pair[1] == *(u32 *)((u8 *)record + 0x1C)) {
+            *(u32 *)((u8 *)record + 0x1C) = first;
+            *((u8 *)record + 0x18) = *((u8 *)request + 8);
         }
     }
 }

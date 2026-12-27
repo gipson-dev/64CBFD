@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game owner reference event update - 2026-12-27
+
+[Note 4454](WORKING_NOTES/4454-game-owner-reference-event-20261227.md) records a compiler-only match for handleOwnerReferenceEvent and removal of one guard. Direct counts reach 4,813 of 5,919 (81.31%) overall and 4,198 of 5,246 (80.02%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game attached actor strip update - 2026-12-27
 
 [Note 4453](WORKING_NOTES/4453-game-attached-actor-strip-20261227.md) records a compiler-only match for updateAttachedActorStrip and removal of one guard. Direct counts reach 4,812 of 5,919 (81.30%) overall and 4,197 of 5,246 (80.00%) in Game. All linked functions and the complete US ROM match retail.

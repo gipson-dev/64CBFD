@@ -814,4 +814,6 @@
 
 #define func_151ACB60 updateAttachedActorStrip
 
+#define func_151347CC handleOwnerReferenceEvent
+
 #endif
