@@ -843,4 +843,6 @@
 
 #define func_150BE2E8 advanceActorPositionInterpolation
 
+#define func_151A87F8 refreshAttachedDirection
+
 #endif

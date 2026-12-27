@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game attached direction update - 2026-12-27
+
+[Note 4468](WORKING_NOTES/4468-game-attached-direction-20261227.md) records a direct match for refreshAttachedDirection and removes the final 18 guards from this function. Direct counts reach 4,826 of 5,919 (81.53%) overall and 4,211 of 5,246 (80.27%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game actor position interpolation update - 2026-12-27
 
 [Note 4467](WORKING_NOTES/4467-game-position-interpolation-20261227.md) records a direct match for advanceActorPositionInterpolation and removes the final ten guards from this function. Direct counts reach 4,825 of 5,919 (81.52%) overall and 4,210 of 5,246 (80.25%) in Game. All linked functions and the complete US ROM match retail.
