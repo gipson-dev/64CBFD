@@ -795,4 +795,6 @@
 
 #define func_150721A4 submitPackedActorCommand
 
+#define func_150771F0 dispatchScriptActorCommand
+
 #endif

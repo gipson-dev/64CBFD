@@ -432,15 +432,6 @@ generated_FA360,func_150CDB6C,0x038,0x00000000,0x03E00008,-,-,Move return after 
 game_161520,func_1513A594,0x030,0x8FAF0018,0x8FA20018,-,-,Reload wrapper object through retail pointer register,
 game_161520,func_1513A594,0x038,0x8DE001D4,0x8C4F01D4,-,-,Load retained field through retail pointer register,0x11E00001
 game_161520,func_1513A594,0x03C,0x03E00008,0x00000000,-,-,Restore redundant branch delay slot before return,0x03E00008
-game_A28B0,func_150771F0,0x010,0x3C0F0000,0x3C060000,R_MIPS_HI16:D_800D1892,R_MIPS_HI16:D_800D1890,Hoist third argument high half before outer branch,
-game_A28B0,func_150771F0,0x014,0x3C040000,0x3C0F0000,R_MIPS_HI16:D_800D154C,R_MIPS_HI16:D_800D1892,Prepare selector high half after third argument,
-game_A28B0,func_150771F0,0x024,0x24050002,0x3C070000,-,R_MIPS_HI16:D_800D1891,Prepare fourth argument high half before selector branch under the recovered byte ABI,,,
-game_A28B0,func_150771F0,0x028,0x3C060000,0x90C60000,R_MIPS_HI16:D_800D1890,R_MIPS_LO16:D_800D1890,Load third argument before selector branch under the recovered byte ABI,,,
-game_A28B0,func_150771F0,0x030,0x3C070000,0x90E70000,R_MIPS_HI16:D_800D1891,R_MIPS_LO16:D_800D1891,Load fourth argument in selector branch delay slot under the recovered byte ABI,,,
-game_A28B0,func_150771F0,0x034,0x10000001,0x10000002,-,-,Branch over alternate selector assignment,
-game_A28B0,func_150771F0,0x03C,0x8C840000,0x24050002,R_MIPS_LO16:D_800D154C,-,Assign selector value on zero path,
-game_A28B0,func_150771F0,0x040,0x90C60000,0x3C040000,R_MIPS_LO16:D_800D1890,R_MIPS_HI16:D_800D154C,Delay actor global high half until selector resolves,
-game_A28B0,func_150771F0,0x044,0x90E70000,0x8C840000,R_MIPS_LO16:D_800D1891,R_MIPS_LO16:D_800D154C,Load actor pointer immediately before call,
 generated_13AE20,func_1510E634,0x004,0xAFA60008,0xAFA60008,-,-,Preserve original display-list cursor after argument spills,0x00801825
 generated_13AE20,func_1510E634,0x010,0x35CE0003,0x25EF0000,-,R_MIPS_LO16:D_80089470,Finish segment address before command constant,
 generated_13AE20,func_1510E634,0x014,0x25EF0000,0x35CE0003,R_MIPS_LO16:D_80089470,-,Finish command constant after segment address,

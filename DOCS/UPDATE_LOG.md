@@ -1,5 +1,9 @@
 # Update Log
 
+## Game script actor command - 2026-12-27
+
+[Note 4443](WORKING_NOTES/4443-game-script-actor-command-20261227.md) records a compiler-only match for dispatchScriptActorCommand and nine fewer guard rows. Direct counts reach 4,803 of 5,919 (81.15%) overall and 4,188 of 5,246 (79.83%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game packed actor command - 2026-12-27
 
 [Note 4442](WORKING_NOTES/4442-game-packed-actor-command-20261227.md) records a compiler-only match for submitPackedActorCommand and nine fewer guard rows. Direct counts reach 4,802 of 5,919 (81.13%) overall and 4,187 of 5,246 (79.81%) in Game. All linked functions and the complete US ROM match retail.

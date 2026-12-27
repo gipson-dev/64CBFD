@@ -16,8 +16,8 @@ s32 func_1507BB28();
 /* End generated placeholder declarations. */
 
 s32 func_15083FB0(u8);
-void func_1502EA60(struct127 *arg0, u8 arg1);
-void func_1502EA7C(struct127 *arg0, u8 arg1);
+void func_1502EA60(u8 *actor, s32 value);
+void func_1502EA7C(u8 *actor, s32 value);
 void func_1504715C(void *arg0, struct127 *arg1);
 f32 func_150489B0(u8 arg0);
 void func_1514B364(struct17 *arg0, void *arg1, u8 arg2, s32 arg3);
@@ -682,18 +682,18 @@ void func_15077190(void) {
     }
 }
 
-// Note 315: nine guarded words preserve the retail argument-load schedule.
+/* Capture both operands before selecting the slot-zero command. */
 void func_150771F0(void) {
     if (D_800D1893 == 0) {
-        u8 command;
-        command = (D_800D1892 != 0) ? 1 : 2;
-        func_1506160C(D_800D154C, command, D_800D1890, D_800D1891, 0);
+        u8 first = D_800D1890;
+        u8 second = D_800D1891;
+        u8 command = (D_800D1892 != 0) ? 1 : 2;
+
+        func_1506160C(D_800D154C, command, first, second, 0);
+    } else if (D_800D1892 == 0) {
+        func_1502EA60((u8 *)D_800D154C, D_800D1890);
     } else {
-        if (D_800D1892 == 0) {
-            func_1502EA60(D_800D154C, D_800D1890);
-        } else {
-            func_1502EA7C(D_800D154C, D_800D1890);
-        }
+        func_1502EA7C((u8 *)D_800D154C, D_800D1890);
     }
 }
 
