@@ -193,14 +193,19 @@ s32 func_150F81BC(u8 *actor) {
     struct17 delta;
     f32 length, inverse;
     struct17 direction;
-    f32 *source = trail->source;
 
-    *(f32 *)(actor + 0x38) = source[0];
-    *(f32 *)(actor + 0x3C) = source[1];
-    *(f32 *)(actor + 0x40) = source[2];
-    *(f32 *)(actor + 0x20) = source[3];
-    *(f32 *)(actor + 0x24) = source[4];
-    *(f32 *)(actor + 0x28) = source[5];
+    /* Finish copying both vectors before measuring displacement from the last sample. */
+    {
+        f32 *source = trail->source;
+
+        *(f32 *)(actor + 0x38) = source[0];
+        *(f32 *)(actor + 0x3C) = source[1];
+        *(f32 *)(actor + 0x40) = source[2];
+        *(f32 *)(actor + 0x20) = source[3];
+        *(f32 *)(actor + 0x24) = source[4];
+        *(f32 *)(actor + 0x28) = source[5];
+    }
+
     delta.unk0 = *(f32 *)(actor + 0x38) - trail->previous.unk0;
     delta.unk4 = *(f32 *)(actor + 0x3C) - trail->previous.unk4;
     delta.unk8 = *(f32 *)(actor + 0x40) - trail->previous.unk8;

@@ -1055,4 +1055,6 @@
 
 #define func_151BC104 submitLinkedTrailAndSprite
 
+#define func_150F81BC emitTrailSamples
+
 #endif

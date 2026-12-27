@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game trail sample scheduling - 2026-12-27
+
+[Note 4573](WORKING_NOTES/4573-game-trail-samples-20261227.md) records the recovery of all 20 scheduling guards in emitTrailSamples. Sixteen frame and literal guards remain. Game remains at 4,297 of 5,246 compiler-only matches (81.91%). The total remains 4,913 of 5,919 (83.00%). All linked C functions and the complete US ROM match retail.
+
 ## Game trail and band scheduling - 2026-12-27
 
 [Note 4572](WORKING_NOTES/4572-game-trail-and-band-20261227.md) records 19 fewer guards across two Game constructors. Both still use guards. Game remains at 4,297 of 5,246 compiler-only matches (81.91%). The total remains 4,913 of 5,919 (83.00%). All linked C functions and the complete US ROM match retail.
