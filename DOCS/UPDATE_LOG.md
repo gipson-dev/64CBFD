@@ -1,5 +1,9 @@
 # Update Log
 
+## Game dual impact position scheduling - 2026-12-27
+
+[Note 4488](WORKING_NOTES/4488-game-impact-position-schedule-20261227.md) records 38 fewer guards in submitDualImpactEffects. The function now emits 163 of 185 words directly. Compiler-only matches remain at 4,842 of 5,919 (81.80%). All 5,919 linked C functions and the complete US ROM match retail.
+
 ## Game owner descriptor scheduling - 2026-12-27
 
 [Note 4487](WORKING_NOTES/4487-game-owner-preset-schedule-20261227.md) records seven fewer guards in submitOwnerDescriptorPreset. The function now emits 31 of 42 words directly. Compiler-only matches remain at 4,842 of 5,919 (81.80%). All 5,919 linked C functions and the complete US ROM match retail.

@@ -511,10 +511,10 @@ s32 func_150C01DC(u8 *owner, f32 unusedX, f32 unusedY, f32 unusedZ,
 
     position.x = *(f32 *)(owner + 0x38);
     position.y = height + 20.0f;
-    position.z = *(f32 *)(owner + 0x40);
     resource = D_800A0100;
     scale = D_800A0104;
     burst.count = 5;
+    position.z = *(f32 *)(owner + 0x40);
     burst.countRange = 4;
     burst.position = position;
     burst.angle = 0;
