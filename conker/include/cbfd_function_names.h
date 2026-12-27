@@ -770,4 +770,6 @@
 
 #define func_1502C974 dispatchActorRender
 
+#define func_1502CCFC renderActorParts
+
 #endif

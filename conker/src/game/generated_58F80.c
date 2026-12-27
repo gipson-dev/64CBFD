@@ -692,6 +692,14 @@ void func_151EFE88(Mtx *);
 void func_1502FD70(u8 *);
 Gfx *func_15030F94(Gfx *, u8 *, s32, s32);
 
+/* Part masks use the low five index bits, as in the R4300 SLLV instruction. */
+#if defined(__sgi) && !defined(__GNUC__)
+#define ACTOR_PART_BIT(part) (1U << (part))
+#else
+#define ACTOR_PART_BIT(part) (1U << ((u32)(part) & 31))
+#endif
+
+/* Submit each visible actor part with its matrix, lighting and color state. */
 Gfx *func_1502CCFC(Gfx *commands, s32 slot, s32 view, u8 *matrix,
     s32 alpha, s32 *parameters, s32 mode, s32 extra) {
     u8 *actor;
@@ -776,10 +784,10 @@ Gfx *func_1502CCFC(Gfx *commands, s32 slot, s32 view, u8 *matrix,
     }
     colorState = -1;
     for (part = 0; part < D_800C4778[identity]; part++) {
-        if ((*(u32 *)(actor + 0x94) & (1U << (part & 31))) != 0) {
+        if ((*(u32 *)(actor + 0x94) & ACTOR_PART_BIT(part)) != 0) {
             continue;
         }
-        if ((*(u32 *)(actor + 0x98) & (1U << (part & 31))) == 0) {
+        if ((*(u32 *)(actor + 0x98) & ACTOR_PART_BIT(part)) == 0) {
             if (colorState != 0) {
                 gDPPipeSync(commands++);
                 colorState = 0;
@@ -802,6 +810,8 @@ Gfx *func_1502CCFC(Gfx *commands, s32 slot, s32 view, u8 *matrix,
         if (mode == 3) {
             if (D_800C48F0[identity] != NULL) {
                 gSPDisplayList(commands++, D_800C48F0[identity][part]);
+                /* The alternate list completes this part without a matrix load. */
+                continue;
             }
         } else {
             func_151EFE88(&D_800C3E98);
@@ -823,6 +833,8 @@ Gfx *func_1502CCFC(Gfx *commands, s32 slot, s32 view, u8 *matrix,
     }
     return commands;
 }
+
+#undef ACTOR_PART_BIT
 
 void func_1502D54C(s32 slot, s32 *parameters) {
     u8 *actor = (u8 *)D_800CC2D0 + (u32)slot * 0x32C;
