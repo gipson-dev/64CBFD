@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game oscillator link payload - 2026-12-26
+
+[Note 4422](WORKING_NOTES/4422-game-oscillator-link-payload-20261226.md) records three fewer guards in createSegmentedOscillator. Direct counts remain 4,784 of 5,919 (80.82%) overall and 4,169 of 5,246 (79.47%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game effect constant pools - 2026-12-26
 
 [Note 4421](WORKING_NOTES/4421-game-effect-pools-20261226.md) records 36 fewer relocation guards across three guarded functions. Direct counts remain 4,784 of 5,919 (80.82%) overall and 4,169 of 5,246 (79.47%) in Game. All linked functions and the complete US ROM match retail.

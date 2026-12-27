@@ -69,7 +69,7 @@ u8 *func_151407D0(void *, s32, u8 *, u8, u8, u8, u8, s8, u8, s32);
 
 /* Create the oscillator at one of six positions, then attach its segment. */
 void func_151B8DB0(struct226 *owner, u8 index, u8 slot, s32 context) {
-    u8 *effect;
+    u8 *destination;
     OscillatorDescriptor151B8DB0 desc;
     TimedOscillationTransition151B9214 state;
     Header header;
@@ -125,11 +125,11 @@ void func_151B8DB0(struct226 *owner, u8 index, u8 slot, s32 context) {
     desc.identity = 0;
     desc.value72 = 1;
     desc.value74 = 255;
-    effect = func_15132A4C(&desc, 3, 255, sizeof(state), slot, context);
-    if (effect == NULL) return;
-    memcpy(effect + 0x170, &state, sizeof(state));
+    destination = func_15132A4C(&desc, 3, 255, sizeof(state), slot, context);
+    if (destination == NULL) return;
+    memcpy(destination + 0x170, &state, sizeof(state));
     /* The link payload follows the record header and owns the child handle. */
-    link.effect = effect;
+    link.effect = destination;
     link.child = NULL;
     link.inverseScale = 1.0f / D_800AA528[index];
     header.unk0 = 0;
@@ -138,7 +138,9 @@ void func_151B8DB0(struct226 *owner, u8 index, u8 slot, s32 context) {
     header.unk4 = 18;
     record = func_1516037C(&header, owner, sizeof(link), slot, context);
     if (record == NULL) return;
-    memcpy((u8 *)record + 0x18, &link, sizeof(link));
+    /* Keep the payload address across the copy for the child assignment. */
+    destination = (u8 *)record + 0x18;
+    memcpy(destination, &link, sizeof(link));
     settings.width[0] = D_800AA528[index] * 43.3f;
     settings.height[0] = D_800AA528[index] * 30.2f;
     settings.weights[0] = 0.2f;
@@ -194,7 +196,7 @@ void func_151B8DB0(struct226 *owner, u8 index, u8 slot, s32 context) {
     segment.value4C = 255;
     settings.height[1] = D_800AA528[index] * 30.2f;
     settings.width[1] = D_800AA528[index] * 43.3f;
-    ((OscillatorLink151B8DB0 *)((u8 *)record + 0x18))->child =
+    ((OscillatorLink151B8DB0 *)destination)->child =
         func_151407D0(&settings, sizeof(settings), (u8 *)&segment,
                       0, 0, 0, 0, -1, slot, context);
 }

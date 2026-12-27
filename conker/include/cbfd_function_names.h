@@ -749,4 +749,6 @@
 #define func_1509ED74 queryScriptRecord
 #define func_1509E900 updateScriptRecord
 
+#define func_151B8DB0 createSegmentedOscillator
+
 #endif
