@@ -90,7 +90,6 @@ void func_15170B90(u8 *actor, s32 baseKind, s32 variant, s32 options,
     originX = (f32)*(s16 *)(actor + 0x10);
     originY = (f32)*(s16 *)(actor + 0x12);
     originZ = (f32)*(s16 *)(actor + 0x14);
-    coefficient = D_800A6F94;
     packet.rotation[0] = 0.0f;
     packet.rotation[1] = 0.0f;
     packet.rotation[2] = 0.0f;
@@ -101,6 +100,7 @@ void func_15170B90(u8 *actor, s32 baseKind, s32 variant, s32 options,
     packet.coefficient[0] = D_800A6F88;
     packet.coefficient[1] = D_800A6F8C;
     packet.coefficient[2] = D_800A6F90;
+    coefficient = D_800A6F94;
     packet.mode = 2;
     packet.alpha = 255;
     packet.zero56 = 0;

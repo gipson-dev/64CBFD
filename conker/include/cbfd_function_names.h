@@ -1067,4 +1067,6 @@
 
 #define func_1513F728 integrateDampedRecordMotion
 
+#define func_15170B90 emitSixPieceDebris
+
 #endif
