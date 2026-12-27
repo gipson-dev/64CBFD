@@ -733,4 +733,6 @@
 
 #define func_150849CC readActorSelectorByte
 
+#define func_150C7968 updateActorRecordByteFromState
+
 #endif

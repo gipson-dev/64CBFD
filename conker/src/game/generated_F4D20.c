@@ -13,6 +13,7 @@ void func_15179FE0(u8, s16, s16, s16, s8, u16, u16, u8, u8, u8, s32);
 extern u8 *D_800D2E4C;
 extern u8 *D_800DBEF4;
 void func_151150BC(u8 *);
+void func_15116110(u8 *);
 void func_1511650C(s32 arg0, s32 arg1, s32 arg2, f32 arg3);
 u8 *func_15083E90(s32);
 
@@ -45,16 +46,16 @@ void func_150C7930(u8 *record) {
     func_151150BC(record);
 }
 
-void func_150C7968(u8 *arg0) {
-    func_15116110(arg0);
-    if (!(*(arg0 + 0x73) & 4)) {
+void func_150C7968(u8 *actor) {
+    func_15116110(actor);
+    if (!(actor[0x73] & 4)) {
+        u8 *record = *(u8 **)(actor + 0x7C);
         u8 *state = D_800DBEF4;
-        u8 *record = *(u8 **)(arg0 + 0x7C);
-        s16 value = *(s16 *)(state + 0x21C);
+        /* Read the signed field in the second 0x1E0-byte block. */
+        s16 value = *(s16 *)((state += 0x1E0) + 0x3C);
 
-        state += 0x1E0;
         if (record != NULL) {
-            *(record + 0x13) = value >> 4;
+            record[0x13] = value >> 4;
         }
     }
 }

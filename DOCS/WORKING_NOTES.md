@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game actor record byte - 2026-12-26
+
+[Note 4414](WORKING_NOTES/4414-game-actor-record-byte-direct-20261226.md) records one direct match and five fewer guards. Direct matches reach 4,779 of 5,919 (80.74%), including 4,164 of 5,246 Game functions (79.37%). All linked C functions and the complete US ROM match retail.
+
 ## Game context node search - 2026-12-26
 
 [Note 4413](WORKING_NOTES/4413-game-context-node-search-direct-20261226.md) records one direct match and four fewer guards. Direct matches reach 4,778 of 5,919 (80.72%), including 4,163 of 5,246 Game functions (79.36%). All linked C functions and the complete US ROM match retail.
