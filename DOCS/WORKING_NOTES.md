@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game trail and box - 2026-12-27
+
+[Note 4437](WORKING_NOTES/4437-game-trail-and-box-20261227.md) records direct matches for sampleTimedTrail and setBoxDimensionsAndRatios with 31 fewer guard rows. Direct counts reach 4,799 of 5,919 (81.08%) overall and 4,184 of 5,246 (79.76%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game midpoint motion - 2026-12-27
 
 [Note 4436](WORKING_NOTES/4436-game-midpoint-motion-20261227.md) records a direct match for updateMidpointMotionAndProgress and 21 fewer guard rows. Direct counts reach 4,797 of 5,919 (81.04%) overall and 4,182 of 5,246 (79.72%) in Game. All linked functions and the complete US ROM match retail.

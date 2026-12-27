@@ -782,4 +782,7 @@
 
 #define func_151CEA20 updateMidpointMotionAndProgress
 
+#define func_150492CC setBoxDimensionsAndRatios
+#define func_151BD750 sampleTimedTrail
+
 #endif

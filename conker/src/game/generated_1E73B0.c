@@ -2,6 +2,7 @@
 #include "structs.h"
 #include <string.h>
 #include "game/impact.h"
+#include "game/trail.h"
 
 void func_151494E0(s32, u8);
 
@@ -1418,11 +1419,19 @@ void func_151BD43C(f32 *start, f32 *end, f32 *startStep, f32 *endStep,
     }
 }
 
-f32 func_151BD750(u8 *arg0) {
-    s16 temp_v0 = *(s16 *)(arg0 + 0x80);
-    f32 result = (f32) temp_v0 * 2.0f * D_800AA860 + D_800AA864;
+typedef struct {
+    Trail161520 trail;
+    u8 reserved7C[4];
+    s16 ticks;
+} TimedTrail151BD750;
 
-    *(s16 *)(arg0 + 0x80) = temp_v0 + D_800BE9E4;
+/* Sample the signed counter before advancing it. Integer 2 keeps IDO's mul.s. */
+f32 func_151BD750(Trail161520 *trail) {
+    TimedTrail151BD750 *timed = (TimedTrail151BD750 *)trail;
+    s16 ticks = timed->ticks;
+    f32 result = (f32)ticks * 2 * D_800AA860 + D_800AA864;
+
+    timed->ticks = (s16)((u32)(s32)ticks + (u32)D_800BE9E4);
     return result;
 }
 

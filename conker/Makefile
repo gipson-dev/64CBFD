@@ -1469,7 +1469,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1D2B10.c.o: RETAIL_RODATA_SYMBOL := D_800
 # at offset zero has its own relocation to D_800AA7F4 in the patch table.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E73B0.c.o: private RETAIL_LITERAL_UNITS := impact_spread
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E73B0.c.o: private RETAIL_LITERAL_impact_spread := D_800AA7F4
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E73B0.c.o: $(SRC_DIR)/game/impact_spread.c include/game/impact.h
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E73B0.c.o: $(SRC_DIR)/game/impact_spread.c include/game/impact.h include/game/trail.h
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E73B0.c.o: RETAIL_RODATA_SYMBOL := D_800AA8A4
 # The surface trace advances 0.1f beyond each crossing.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1ED0F0.c.o: RETAIL_RODATA_SYMBOL := D_800AA9C4

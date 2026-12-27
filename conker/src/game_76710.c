@@ -14,20 +14,22 @@ s32 func_15049260(BoxTriangle triangle) {
     return func_150AAD98(triangle);
 }
 
-void func_150492CC(f32 arg0, f32 arg1, f32 arg2) {
-    D_800CC220 = arg0;
-    D_800CC224 = arg1;
-    D_800CC228 = arg2;
-    D_800CC22C = arg0 / 2.0f;
-    D_800CC230 = arg1 / 2.0f;
-    D_800CC234 = arg2 / 2.0f;
+/* Preserve the box dimensions before guarding the ratio divisor.
+ * The integer divisor keeps IDO's three floating-point divisions. */
+void func_150492CC(f32 width, f32 height, f32 depth) {
+    D_800CC220 = width;
+    D_800CC224 = height;
+    D_800CC228 = depth;
+    D_800CC22C = width / 2;
+    D_800CC230 = height / 2;
+    D_800CC234 = depth / 2;
 
-    if (arg0 == 0.0f) {
-        arg0 = D_80099080;
+    if (width == 0.0f) {
+        width = D_80099080;
     }
 
-    D_800CC238 = arg1 / arg0;
-    D_800CC23C = arg2 / arg0;
+    D_800CC238 = height / width;
+    D_800CC23C = depth / width;
 }
 
 /* Publish the unnormalized plane normal and its dot product with point A. */
