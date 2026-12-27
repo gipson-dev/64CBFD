@@ -831,4 +831,6 @@
 #define func_1514FF44 emitBasisBandRequests
 #define func_15150178 emitAngularBandRequests
 
+#define func_151539B4 emitRandomizedWidePackets
+
 #endif

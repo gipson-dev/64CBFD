@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game wide packet emitter update - 2026-12-27
+
+[Note 4462](WORKING_NOTES/4462-game-wide-packet-factory-20261227.md) records a direct match for emitRandomizedWidePackets and removes the final 25 guards from this function. Direct counts reach 4,821 of 5,919 (81.45%) overall and 4,206 of 5,246 (80.18%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game directional effect emitter update - 2026-12-27
 
 [Note 4461](WORKING_NOTES/4461-game-directional-effect-emitter-20261227.md) records a direct match for emitRandomizedDirectionEffects and removes the final two guards from this function. Direct counts reach 4,820 of 5,919 (81.43%) overall and 4,205 of 5,246 (80.16%) in Game. All linked functions and the complete US ROM match retail.
