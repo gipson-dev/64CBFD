@@ -416,17 +416,21 @@ void func_15178C34(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s16 arg4) {
 /* Return the integer distance from a selected record to an actor position. */
 s32 func_15178C9C(u8 recordId, s32 actorIndex) {
     DistanceRecord15178C9C *record;
-    s32 deltaX;
-    s32 deltaY;
-    s32 deltaZ;
+    u32 deltaX;
+    u32 deltaY;
+    u32 deltaZ;
 
     record = (DistanceRecord15178C9C *)func_15178B98(recordId);
     if (record != NULL) {
-        deltaX = (s32)(D_800CC2D0[actorIndex].positionX - (f32)record->positionX);
-        deltaY = (s32)(D_800CC2D0[actorIndex].positionY - (f32)record->positionY);
-        deltaZ = (s32)(D_800CC2D0[actorIndex].positionZ - (f32)record->positionZ);
-        return (s32)sqrtf((f32)((deltaX * deltaX + deltaY * deltaY) +
-                                deltaZ * deltaZ));
+        deltaX = (u32)(s32)(D_800CC2D0[actorIndex].positionX - (f32)record->positionX);
+        deltaY = (u32)(s32)(D_800CC2D0[actorIndex].positionY - (f32)record->positionY);
+        deltaZ = (u32)(s32)(D_800CC2D0[actorIndex].positionZ - (f32)record->positionZ);
+
+        /* Square and add modulo 2^32, then interpret the sum as signed. */
+        deltaX *= deltaX;
+        deltaY *= deltaY;
+        deltaZ *= deltaZ;
+        return (s32)sqrtf((f32)(s32)(deltaX + deltaY + deltaZ));
     }
     return 1;
 }

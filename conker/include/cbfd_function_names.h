@@ -1002,4 +1002,6 @@
 #define func_15168E54 relocateResourceCommands
 #define func_15168F08 rebaseDisplayListOffsets
 
+#define func_15178C9C measureRecordActorDistance
+
 #endif

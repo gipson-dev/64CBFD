@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game record actor distance - 2026-12-27
+
+[Note 4544](WORKING_NOTES/4544-game-record-actor-distance-20261227.md) records 16 guards removed from measureRecordActorDistance. Compiler-only matches reach 4,884 of 5,919 (82.51%). All linked C functions and the complete US ROM match retail.
+
 ## Game resource command relocation - 2026-12-27
 
 [Note 4543](WORKING_NOTES/4543-game-resource-command-relocation-20261227.md) records two new direct matches and 27 guards removed from the command walkers. Compiler-only matches reach 4,883 of 5,919 (82.50%). All linked C functions and the complete US ROM match retail.
