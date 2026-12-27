@@ -15,7 +15,10 @@ typedef struct {
     u8 padding24[0x48];
     f32 baseFovX, baseFovY, fovX, fovY, projectionScaleX, projectionScaleY;
     f32 matrixScale;
-    u8 padding88[0xF8];
+    u8 padding88[0x30];
+    u16 normalization;
+    u8 paddingBA[0x46];
+    Mtx projection[2];
 } ViewProjection138520;
 #define PROJECTION_VIEWS_138520 ((ViewProjection138520 *)D_800BE628)
 extern f32 D_800A2C24, D_800A2C28;
@@ -159,8 +162,7 @@ void func_1510B690(void) {
     s16 index;
 
     for (index = 0; index <= D_80082FA0; index++) {
-        guMtxL2F(projection, (Mtx *)(D_800BE628 + (index * 4 - index) * 0x80 +
-            D_800BE9C0 * 0x40 + 0x100));
+        guMtxL2F(projection, &PROJECTION_VIEWS_138520[index].projection[D_800BE9C0]);
         guMtxL2F((f32 (*)[4])(D_800D9C10 + index * 0x40),
             ((Mtx *)D_800DC2A0[D_800BE9C0]) + index);
         func_150A7A48((f32 (*)[4])(D_800D9C10 + index * 0x40),
@@ -169,19 +171,19 @@ void func_1510B690(void) {
     }
 }
 
-Gfx *func_1510B7B4(Gfx *arg0, s32 arg1) {
-    gDPPipeSync(arg0++);
-    gDPSetBlendColor(arg0++, 0, 0, 0, 1);
-    gSPMatrix(arg0++, D_80089470, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
-    gSPPerspNormalize(arg0++, *(u16 *)(((u8 (*)[0x180])D_800BE628)[arg1] + 0xB8));
-    gSPClipRatio(arg0++, FRUSTRATIO_3);
-    gSPClearGeometryMode(arg0++, G_LOD);
-    gSPMatrix(arg0++, (u32) D_800BE628 + (((u32)arg1 * 3U) << 7) + D_800BE9C0 * 0x40 + 0x100,
+Gfx *func_1510B7B4(Gfx *commands, s32 view) {
+    gDPPipeSync(commands++);
+    gDPSetBlendColor(commands++, 0, 0, 0, 1);
+    gSPMatrix(commands++, D_80089470, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+    gSPPerspNormalize(commands++, PROJECTION_VIEWS_138520[view].normalization);
+    gSPClipRatio(commands++, FRUSTRATIO_3);
+    gSPClearGeometryMode(commands++, G_LOD);
+    gSPMatrix(commands++, &PROJECTION_VIEWS_138520[view].projection[D_800BE9C0],
               G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
-    gSPMatrix(arg0++, D_800DC2A0[D_800BE9C0] + arg1 * 0x40,
+    gSPMatrix(commands++, D_800DC2A0[D_800BE9C0] + view * 0x40,
               G_MTX_PROJECTION | G_MTX_MUL | G_MTX_NOPUSH);
-    gDPSetOtherMode(arg0++, 0x082C3F, 0x552230);
-    return arg0;
+    gDPSetOtherMode(commands++, 0x082C3F, 0x552230);
+    return commands;
 }
 
 void func_1510B958(s32 viewIndex) {

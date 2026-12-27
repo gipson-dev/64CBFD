@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game view projection - 2026-12-27
+
+[Note 4472](WORKING_NOTES/4472-game-view-projection-20261227.md) records two compiler-only matches for the matrix pass and viewport commands. Removing 44 guards brings direct counts to 4,834 of 5,919 (81.67%) overall and 4,219 of 5,246 (80.42%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game display-list resets - 2026-12-27
 
 [Note 4471](WORKING_NOTES/4471-game-display-list-resets-20261227.md) records four compiler-only graphics helpers and removes 34 guards. Direct counts reach 4,832 of 5,919 (81.64%) overall and 4,217 of 5,246 (80.39%) in Game. All linked functions and the complete US ROM match retail.

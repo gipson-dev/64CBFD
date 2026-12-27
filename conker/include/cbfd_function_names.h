@@ -854,4 +854,8 @@
 #define func_15166FD8 appendEffectModelViewReset
 #define func_15094F40 appendTextureImageResetList
 
+#define func_1510B7B4 appendViewportCommands
+
+#define func_1510B690 refreshViewMatrixProducts
+
 #endif
