@@ -1104,7 +1104,16 @@ void func_150F0BEC(struct127 *owner) {
     descriptor.enabled22 = 1;
     descriptor.field54 = 0.0f;
     descriptor.scale = 1.0f;
-    descriptor.renderFlags = ((((func_150ADA20() & 1) ? 0x40 : 0) | ((func_150ADA20() & 1) ? 0x80 : 0)) | 0xC000) | 0x40000;
+    /* IDO draws the 0x40 bit first. Preserve that order on other compilers. */
+#if defined(__sgi) && !defined(__GNUC__)
+    descriptor.renderFlags = ((((func_150ADA20() & 1) ? 0x40 : 0) | ((func_150ADA20() & 1) ? 0x80 : 0)) | 0x4000 | 0x8000) | 0x40000;
+#else
+    {
+        u32 firstFlag = (func_150ADA20() & 1) ? 0x40 : 0;
+        u32 secondFlag = (func_150ADA20() & 1) ? 0x80 : 0;
+        descriptor.renderFlags = 0x4C000 | firstFlag | secondFlag;
+    }
+#endif
     descriptor.startCallback = 6;
     descriptor.transformCallback = 6;
     descriptor.updateCallback = 37;

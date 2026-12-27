@@ -258,7 +258,8 @@ void func_15109848(u8 *effect, OwnerEffectVector1368C0 *position,
     particle.scale = 1.0f;
     firstFlag = (func_150ADA20() & 1) ? 0x40 : 0;
     secondFlag = (func_150ADA20() & 1) ? 0x80 : 0;
-    particle.flags58 = secondFlag | 5 | firstFlag | 0xC200;
+    /* Separate the fixed render bits to retain the retail IDO schedule. */
+    particle.flags58 = secondFlag | 5 | firstFlag | 0x200 | 0x4000 | 0x8000;
     particle.value60 = 6;
     particle.value61 = 6;
     particle.value62 = -1;

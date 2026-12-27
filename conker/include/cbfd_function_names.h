@@ -1020,4 +1020,8 @@
 #define func_150B5E34 emitRandomCompanionParticle
 #define func_151DC034 emitSelectedSprayParticle
 
+#define func_15103254 emitRandomSpriteParticle
+#define func_150F0BEC emitAttachedOwnerEffect
+#define func_15109848 emitSampledParticleAndBurst
+
 #endif

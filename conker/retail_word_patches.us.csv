@@ -38400,100 +38400,6 @@ generated_1368C0,func_151094FC,0xe0,0x3C010000,0xC4680018,R_MIPS_HI16:D_800A2504
 generated_1368C0,func_151094FC,0xe4,0xC42A0000,0xC46A0000,R_MIPS_LO16:D_800A2504,-,Normalize proved aliased weight address pairs and independent multiply schedule,,,false
 generated_1368C0,func_151094FC,0xe8,0x46080082,0x3C0A0000,-,R_MIPS_HI16:D_800A2504,Normalize proved aliased weight address pairs and independent multiply schedule,,,false
 generated_1368C0,func_151094FC,0xec,0x3C0A0000,0x46004082,R_MIPS_HI16:D_800A2504,-,Normalize proved aliased weight address pairs and independent multiply schedule,,,false
-generated_1368C0,func_15109848,0x1b0,0x8FA80110,0x01A37825,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x1b4,0x01A35825,0x8FA80110,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x1b8,0x356CC200,0x35F8C200,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x1bc,0x240F0006,0x24190006,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x1c0,0x24180006,0x24090006,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x1c4,0x2419FFFF,0x240AFFFF,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x1c8,0x2409FFFF,0x240EFFFF,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x1cc,0x240AFFFF,0x240DFFFF,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x1d0,0x240E0004,0x240B0004,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x1d4,0xAFAC00F8,0xAFB800F8,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x1d8,0xA3AF0100,0xA3B90100,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x1dc,0xA3B80101,0xA3A90101,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x1e0,0xA3B90102,0xA3AA0102,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x1e4,0xA3A90103,0xA3AE0103,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x1e8,0xA3AA0104,0xA3AD0104,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x1ec,0xA3AE0105,0xA3AB0105,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x1f0,0x910D0001,0x910C0001,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x208,0xAFAD0010,0xAFAC0010,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x20c,0x8FB80114,0x8FA90114,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x210,0x240B0001,0x240F0001,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x214,0x240C0004,0x24180004,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x218,0xAFAB0028,0xAFAF0028,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x21c,0xAFAC002C,0xAFB8002C,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x220,0x8F010000,0x8D210000,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x224,0x27AF0030,0x27B90030,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x228,0x240E00FF,0x240B00FF,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x22c,0xADE10000,0xAF210000,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x230,0x8F0A0004,0x8D2D0004,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x234,0x240DFFC0,0x240CFFC0,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x238,0x240B002E,0x240F002E,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x23c,0xADEA0004,0xAF2D0004,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x240,0x8F010008,0x8D210008,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x244,0x24090003,0x240E0003,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x248,0x24190014,0x240A0014,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x24c,0xADE10008,0xAF210008,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x278,0xAFAC005C,0xAFB8005C,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x280,0xA7AE0056,0xA7AB0056,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x284,0xA7AD0058,0xA7AC0058,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x288,0xA7AB005A,0xA7AF005A,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x28c,0x240C00FF,0x241800FF,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x294,0xAFA90060,0xAFAE0060,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x298,0xA7B90064,0xA7AA0064,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x29c,0x240F000F,0x2419000F,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x2a0,0x24180001,0x24090001,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x2a4,0x240A000C,0x240D000C,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x2a8,0x240E0002,0x240B0002,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x2ac,0x240D0003,0x240C0003,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x2b0,0x240B00FF,0x240F00FF,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x2b4,0xA3AC006E,0xA3B8006E,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x2b8,0xA7AF0066,0xA7B90066,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x2bc,0xA7B80068,0xA7A90068,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x2c0,0xA3AA006A,0xA3AD006A,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x2c4,0xA3AE006B,0xA3AB006B,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x2c8,0xA3AD006C,0xA3AC006C,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x2cc,0xA3AB006D,0xA3AF006D,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x2d0,0x240900FF,0x240E00FF,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x2d4,0x241900FF,0x240A00FF,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x2d8,0x240C0024,0x24180024,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x2e8,0xA3A9006F,0xA3AE006F,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x2ec,0xA3B90070,0xA3AA0070,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x2f0,0x240F00FF,0x241900FF,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x2f4,0x241800FF,0x240900FF,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x2f8,0x240A00FF,0x240D00FF,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x2fc,0x240E00FF,0x240B00FF,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x300,0x240D00FF,0x240C00FF,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x304,0x240B0003,0x240F0003,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x308,0xA3AC0080,0xA3B80080,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x30c,0x8FAC0110,0x8FB80110,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x310,0xA3AF0075,0xA3B90075,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x314,0xA3B80076,0xA3A90076,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x318,0xA3AA0077,0xA3AD0077,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x31c,0xA3AE0078,0xA3AB0078,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x320,0xA3AD007D,0xA3AC007D,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x324,0xA3AB007F,0xA3AF007F,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x328,0x3C090020,0x3C0E0020,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x32c,0x3C190006,0x3C0A0006,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x330,0x35290005,0x35CE0005,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x334,0x37390600,0x354A0600,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x338,0x240F000A,0x2419000A,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x33c,0x24180019,0x24090019,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x340,0x240A0001,0x240D0001,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x344,0x240EFFFF,0x240BFFFF,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x348,0x240DFFFF,0x240CFFFF,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x34c,0x240BFFFF,0x240FFFFF,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x378,0xAFA90084,0xAFAE0084,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x37c,0xAFB90088,0xAFAA0088,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x380,0xA7AF008C,0xA7B9008C,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x384,0xA7B8008E,0xA7A9008E,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x388,0xA7AA0090,0xA7AD0090,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x390,0xA3AE0098,0xA3AB0098,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x398,0xA3AD009A,0xA3AC009A,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x39c,0xA3AB009B,0xA3AF009B,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x3bc,0x91860001,0x93060001,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
-generated_1368C0,func_15109848,0x3c4,0x9185000C,0x9305000C,-,-,Normalize symbolically proved emitter register allocation and independent scheduling,,,false
 generated_1368C0,func_15109FB8,0xbc,0x3C010000,0x3C030000,R_MIPS_HI16:D_800A251C,R_MIPS_HI16:D_800A2504,Normalize proved weight-address fusion and conditional loop delay-slot copy,,,false
 generated_1368C0,func_15109FB8,0xc0,0xC4260000,0x24630000,R_MIPS_LO16:D_800A251C,R_MIPS_LO16:D_800A2504,Normalize proved weight-address fusion and conditional loop delay-slot copy,,,false
 generated_1368C0,func_15109FB8,0xc4,0x3C010000,0xC4660018,R_MIPS_HI16:D_800A2504,-,Normalize proved weight-address fusion and conditional loop delay-slot copy,,,false
@@ -43806,30 +43712,6 @@ generated_FA360,func_150CD59C,0x220,0xA5600006,0x8FAC00D0,-,-,Normalize closed q
 generated_FA360,func_150CD59C,0x224,0x8FAC00D0,0x258D0010,-,-,Normalize closed quad join schedules and actor-to-loop saved-role lifetime,,,false
 generated_FA360,func_150CD59C,0x228,0x258D0010,0xAFAD00D0,-,-,Normalize closed quad join schedules and actor-to-loop saved-role lifetime,,,false
 generated_FA360,func_150CD59C,0x230,0xAFAD00D0,0x01C08025,-,-,Normalize closed quad join schedules and actor-to-loop saved-role lifetime,,,false
-generated_11C2B0,func_150F0BEC,0x160,0x00435825,0x00437025,-,-,Normalize closed attached-effect scratch register allocation,,,false
-generated_11C2B0,func_150F0BEC,0x164,0x356EC000,0x35CDC000,-,-,Normalize closed attached-effect scratch register allocation,,,false
-generated_11C2B0,func_150F0BEC,0x16C,0x01C16825,0x01A16025,-,-,Normalize closed attached-effect scratch register allocation,,,false
-generated_11C2B0,func_150F0BEC,0x178,0x240C0006,0x240F0006,-,-,Normalize closed attached-effect scratch register allocation,,,false
-generated_11C2B0,func_150F0BEC,0x17C,0x240F0006,0x24180006,-,-,Normalize closed attached-effect scratch register allocation,,,false
-generated_11C2B0,func_150F0BEC,0x180,0x24180025,0x24190025,-,-,Normalize closed attached-effect scratch register allocation,,,false
-generated_11C2B0,func_150F0BEC,0x184,0x2419FFFF,0x240AFFFF,-,-,Normalize closed attached-effect scratch register allocation,,,false
-generated_11C2B0,func_150F0BEC,0x188,0x240AFFFF,0x2409FFFF,-,-,Normalize closed attached-effect scratch register allocation,,,false
-generated_11C2B0,func_150F0BEC,0x18C,0x2409000A,0x2408000A,-,-,Normalize closed attached-effect scratch register allocation,,,false
-generated_11C2B0,func_150F0BEC,0x190,0x240800FF,0x240B00FF,-,-,Normalize closed attached-effect scratch register allocation,,,false
-generated_11C2B0,func_150F0BEC,0x194,0xAFAD0098,0xAFAC0098,-,-,Normalize closed attached-effect scratch register allocation,,,false
-generated_11C2B0,func_150F0BEC,0x198,0xA3AC00A0,0xA3AF00A0,-,-,Normalize closed attached-effect scratch register allocation,,,false
-generated_11C2B0,func_150F0BEC,0x19C,0xA3AF00A1,0xA3B800A1,-,-,Normalize closed attached-effect scratch register allocation,,,false
-generated_11C2B0,func_150F0BEC,0x1A0,0xA3B800A2,0xA3B900A2,-,-,Normalize closed attached-effect scratch register allocation,,,false
-generated_11C2B0,func_150F0BEC,0x1A4,0xA3B900A3,0xA3AA00A3,-,-,Normalize closed attached-effect scratch register allocation,,,false
-generated_11C2B0,func_150F0BEC,0x1A8,0xA3AA00A4,0xA3A900A4,-,-,Normalize closed attached-effect scratch register allocation,,,false
-generated_11C2B0,func_150F0BEC,0x1AC,0xA3A900A5,0xA3A800A5,-,-,Normalize closed attached-effect scratch register allocation,,,false
-generated_11C2B0,func_150F0BEC,0x1B4,0xA3A800A6,0xA3AB00A6,-,-,Normalize closed attached-effect scratch register allocation,,,false
-generated_11C2B0,func_150F0BEC,0x1C4,0x908B003B,0x908E003B,-,-,Normalize closed attached-effect scratch register allocation,,,false
-generated_11C2B0,func_150F0BEC,0x1CC,0xA3AB0030,0xA3AE0030,-,-,Normalize closed attached-effect scratch register allocation,,,false
-generated_11C2B0,func_150F0BEC,0x20C,0x240E00FF,0x240D00FF,-,-,Normalize closed attached-effect scratch register allocation,,,false
-generated_11C2B0,func_150F0BEC,0x210,0x240D0001,0x240C0001,-,-,Normalize closed attached-effect scratch register allocation,,,false
-generated_11C2B0,func_150F0BEC,0x218,0xAFAD0014,0xAFAC0014,-,-,Normalize closed attached-effect scratch register allocation,,,false
-generated_11C2B0,func_150F0BEC,0x21C,0xAFAE0010,0xAFAD0010,-,-,Normalize closed attached-effect scratch register allocation,,,false
 game_2D4B0,func_150006E0,0x09C,0x3C060000,0x3C060000,R_MIPS_HI16:D_800D9B78,R_MIPS_HI16:D_800D9B84,Canonicalize fixed retail reset-array end alias,,,false
 game_2D4B0,func_150006E0,0x0A0,0x24C6000C,0x24C60000,R_MIPS_LO16:D_800D9B78,R_MIPS_LO16:D_800D9B84,Canonicalize fixed retail reset-array end alias,,,false
 game_2D4B0,func_150006E0,0x0EC,0x3C040000,0x3C040000,R_MIPS_HI16:D_800D9B88,R_MIPS_HI16:D_800D9B8B,Canonicalize fixed retail reset-array end alias,,,false
@@ -81072,25 +80954,6 @@ game_18D770,func_15160B74,0x128,0x80650014,0x80620014,-,-,Use v0 for the signed 
 game_18D770,func_15160B74,0x130,0x10A10008,0x3C190000,-,R_MIPS_HI16:D_8008B1F8,Use v0 for the signed selector and hoist table HI16 across the sentinel branch,,,false
 game_18D770,func_15160B74,0x134,0x00057880,0x10410007,-,-,Use v0 for the signed selector and hoist table HI16 across the sentinel branch,,,false
 game_18D770,func_15160B74,0x138,0x3C190000,0x00027880,R_MIPS_HI16:D_8008B1F8,-,Use v0 for the signed selector and hoist table HI16 across the sentinel branch,,,false
-generated_12FDD0,func_15103254,0x15C,0x01C36825,0x01C36025,-,-,Normalize temporary registers for particle flags and submission bytes,,,false
-generated_12FDD0,func_15103254,0x160,0x35ABC200,0x358FC200,-,-,Normalize temporary registers for particle flags and submission bytes,,,false
-generated_12FDD0,func_15103254,0x168,0x01616025,0x01E1C025,-,-,Normalize temporary registers for particle flags and submission bytes,,,false
-generated_12FDD0,func_15103254,0x16C,0x93AE00B3,0x93AB00B3,-,-,Normalize temporary registers for particle flags and submission bytes,,,false
-generated_12FDD0,func_15103254,0x170,0x8FAD00B8,0x8FAC00B8,-,-,Normalize temporary registers for particle flags and submission bytes,,,false
-generated_12FDD0,func_15103254,0x178,0x01817825,0x0301C825,-,-,Normalize temporary registers for particle flags and submission bytes,,,false
-generated_12FDD0,func_15103254,0x17C,0x24180006,0x24080006,-,-,Normalize temporary registers for particle flags and submission bytes,,,false
-generated_12FDD0,func_15103254,0x180,0x24190008,0x24090008,-,-,Normalize temporary registers for particle flags and submission bytes,,,false
-generated_12FDD0,func_15103254,0x184,0x2408FFFF,0x240AFFFF,-,-,Normalize temporary registers for particle flags and submission bytes,,,false
-generated_12FDD0,func_15103254,0x188,0x2409FFFF,0x240EFFFF,-,-,Normalize temporary registers for particle flags and submission bytes,,,false
-generated_12FDD0,func_15103254,0x18C,0x240AFFFF,0x240DFFFF,-,-,Normalize temporary registers for particle flags and submission bytes,,,false
-generated_12FDD0,func_15103254,0x190,0xAFAF0084,0xAFB90084,-,-,Normalize temporary registers for particle flags and submission bytes,,,false
-generated_12FDD0,func_15103254,0x194,0xA3B8008C,0xA3A8008C,-,-,Normalize temporary registers for particle flags and submission bytes,,,false
-generated_12FDD0,func_15103254,0x198,0xA3B9008D,0xA3A9008D,-,-,Normalize temporary registers for particle flags and submission bytes,,,false
-generated_12FDD0,func_15103254,0x19C,0xA3A8008E,0xA3AA008E,-,-,Normalize temporary registers for particle flags and submission bytes,,,false
-generated_12FDD0,func_15103254,0x1A0,0xA3A9008F,0xA3AE008F,-,-,Normalize temporary registers for particle flags and submission bytes,,,false
-generated_12FDD0,func_15103254,0x1A4,0xA3AA0090,0xA3AD0090,-,-,Normalize temporary registers for particle flags and submission bytes,,,false
-generated_12FDD0,func_15103254,0x1BC,0xA3AE0092,0xA3AB0092,-,-,Normalize temporary registers for particle flags and submission bytes,,,false
-generated_12FDD0,func_15103254,0x1C4,0xAFAD0010,0xAFAC0010,-,-,Normalize temporary registers for particle flags and submission bytes,,,false
 generated_1C1150,func_15194BF0,0x02C,0x10200053,0x10200054,-,-,Adjust reaction branch over the retail return delay slot,,,false
 generated_1C1150,func_15194BF0,0x034,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A82F0_game,Bind actor reaction switch to the retained GameData table,,,false
 generated_1C1150,func_15194BF0,0x03C,0x8C2F0050,0x8C2F0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A82F0_game,Bind actor reaction switch to the retained GameData table,,,false
@@ -81116,90 +80979,6 @@ generated_1C1150,func_15194FF4,0x17C,0x11400016,0x11400017,-,-,Adjust preset bra
 generated_1C1150,func_15194FF4,0x19C,0x5060000F,0x50600010,-,-,Adjust preset branch over retail return delay slot,,,false
 generated_1C1150,func_15194FF4,0x1A4,0x1000000C,0xA06F01AC,-,-,Schedule attachment flag before branch and restore saved return address in delay slot,,,false
 generated_1C1150,func_15194FF4,0x1A8,0xA06F01AC,0x1000000D,-,-,Schedule attachment flag before branch and restore saved return address in delay slot,0x8FBF002C,-,false
-generated_1EF500,func_151C329C,0x318,0x01C3C825,0x01C37825,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x31C,0x8FAE0148,0x93B90147,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x320,0x93AD0147,0x8FA80148,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x324,0x3728C200,0x35F8C200,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x328,0x240F0006,0x24090006,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x32C,0x24180006,0x240A0006,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x330,0x2409FFFF,0x240BFFFF,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x334,0x240AFFFF,0x240CFFFF,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x338,0x240BFFFF,0x240DFFFF,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x33C,0x240C0004,0x240E0004,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x340,0xAFA800B4,0xAFB800B4,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x344,0xA3AF00BC,0xA3A900BC,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x348,0xA3B800BD,0xA3AA00BD,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x34C,0xA3A900BE,0xA3AB00BE,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x350,0xA3AA00BF,0xA3AC00BF,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x354,0xA3AB00C0,0xA3AD00C0,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x358,0xA3AC00C1,0xA3AE00C1,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x36C,0xAFAE0014,0xAFB90010,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x374,0xAFAD0010,0xAFA80014,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x378,0x24190003,0x240F0003,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x37C,0x2408FFFF,0x2418FFFF,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x380,0xA3B90054,0xA3AF0054,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x388,0xA3A80055,0xA3B80055,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x394,0x00007810,0x00004810,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x398,0x25F80006,0x252A0006,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x39C,0xA7B80056,0xA7AA0056,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x3AC,0x440A3000,0x440C3000,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x3B4,0xAFAA0048,0xAFAC0048,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x3C0,0x440C5000,0x440E5000,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x3C8,0xAFAC004C,0xAFAE004C,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x3D4,0x440E9000,0x44089000,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x3DC,0xAFAE0050,0xAFA80050,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x3E0,0x93B80147,0x93AA0147,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x3E4,0x8FA90148,0x8FAB0148,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x3EC,0x241900FF,0x240F00FF,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x3F0,0x240800FF,0x241800FF,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x3F4,0x240F00FF,0x240900FF,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x3F8,0xAFAF0018,0xAFA90018,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x3FC,0xAFA80014,0xAFB80014,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x400,0xAFB90010,0xAFAF0010,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x41C,0xAFB80024,0xAFAA0024,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C329C,0x424,0xAFA90028,0xAFAB0028,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x310,0x01A34025,0x01A37025,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x314,0x8FAD0148,0x93A80147,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x318,0x93AC0147,0x8FAF0148,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x31C,0x350FC200,0x35D9C200,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x320,0x240E0006,0x24180006,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x324,0x24190006,0x24090006,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x328,0x2418FFFF,0x240AFFFF,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x32C,0x2409FFFF,0x240BFFFF,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x330,0x240AFFFF,0x240CFFFF,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x334,0x240B0004,0x240D0004,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x338,0xAFAF00B4,0xAFB900B4,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x33C,0xA3AE00BC,0xA3B800BC,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x340,0xA3B900BD,0xA3A900BD,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x344,0xA3B800BE,0xA3AA00BE,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x348,0xA3A900BF,0xA3AB00BF,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x34C,0xA3AA00C0,0xA3AC00C0,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x350,0xA3AB00C1,0xA3AD00C1,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x364,0xAFAD0014,0xAFA80010,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x36C,0xAFAC0010,0xAFAF0014,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x370,0x24080003,0x240E0003,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x374,0x240FFFFF,0x2419FFFF,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x378,0xA3A80054,0xA3AE0054,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x380,0xA3AF0055,0xA3B90055,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x38C,0x00007010,0x0000C010,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x390,0x25D90006,0x27090006,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x394,0xA7B90056,0xA7A90056,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x3A4,0x44093000,0x440B3000,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x3AC,0xAFA90048,0xAFAB0048,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x3B8,0x440B5000,0x440D5000,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x3C0,0xAFAB004C,0xAFAD004C,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x3CC,0x440D9000,0x440F9000,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x3D4,0xAFAD0050,0xAFAF0050,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x3D8,0x93B90147,0x93A90147,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x3DC,0x8FB80148,0x8FAA0148,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x3E4,0x240800FF,0x240E00FF,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x3E8,0x240F00FF,0x241900FF,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x3EC,0x240E00FF,0x241800FF,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x3F0,0xAFAE0018,0xAFB80018,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x3F4,0xAFAF0014,0xAFB90014,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x3F8,0xAFA80010,0xAFAE0010,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x414,0xAFB90024,0xAFA90024,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x41C,0xAFB80028,0xAFAA0028,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
 generated_1EF500,func_151C2734,0x0E8,0x30590007,0x3C040000,-,R_MIPS_HI16:D_800DBFF0,Schedule listener base and projectile X loads independently of flyby sample lookup,,,false
 generated_1EF500,func_151C2734,0x0EC,0x3C0A0000,0x30590007,R_MIPS_HI16:D_8008FBE8,-,Schedule listener base and projectile X loads independently of flyby sample lookup,,,false
 generated_1EF500,func_151C2734,0x0F0,0x254A0000,0x3C0A0000,R_MIPS_LO16:D_8008FBE8,R_MIPS_HI16:D_8008FBE8,Schedule listener base and projectile X loads independently of flyby sample lookup,,,false

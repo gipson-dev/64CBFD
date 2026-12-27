@@ -744,7 +744,7 @@ void func_151C329C(struct17 *point, u8 channel, s32 request) {
     /* IDO draws bit 6 first in this expression. Make that order explicit elsewhere. */
 #if defined(__sgi) && !defined(__GNUC__)
     particle.flags58 = 1 | ((func_150ADA20() & 1) ? 0x40 : 0)
-                         | ((func_150ADA20() & 1) ? 0x80 : 0) | 0xC200;
+                         | ((func_150ADA20() & 1) ? 0x80 : 0) | 0x200 | 0x4000 | 0x8000;
 #else
     {
         u32 firstFlag = (func_150ADA20() & 1) ? 0x40 : 0;
@@ -867,7 +867,7 @@ void func_151C36D8(struct17 *point, u8 channel, s32 request) {
     /* IDO draws bit 6 first in this expression. Make that order explicit elsewhere. */
 #if defined(__sgi) && !defined(__GNUC__)
     particle.flags58 = 1 | ((func_150ADA20() & 1) ? 0x40 : 0)
-                         | ((func_150ADA20() & 1) ? 0x80 : 0) | 0xC200;
+                         | ((func_150ADA20() & 1) ? 0x80 : 0) | 0x200 | 0x4000 | 0x8000;
 #else
     {
         u32 firstFlag = (func_150ADA20() & 1) ? 0x40 : 0;

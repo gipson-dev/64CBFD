@@ -349,7 +349,8 @@ void func_15103254(s16 duration, u8 alpha, f32 size, vertex *position,
     particle.scale = 1.0f;
     firstFlag = (func_150ADA20() & 1) ? 0x40 : 0;
     secondFlag = (func_150ADA20() & 1) ? 0x80 : 0;
-    particle.flags58 = secondFlag | 1 | firstFlag | 0xC200 | 0x40000 | 0x800000;
+    /* Separate the fixed render bits to retain the retail IDO schedule. */
+    particle.flags58 = secondFlag | 1 | firstFlag | 0x200 | 0x4000 | 0x8000 | 0x40000 | 0x800000;
     particle.value60 = 6;
     particle.value61 = 8;
     particle.value62 = -1;

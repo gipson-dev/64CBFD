@@ -1,4 +1,4 @@
-"""Verify both point emitters' random draws, remaining guards and linked bytes."""
+"""Verify both point emitters' random draws, unguarded IDO code and linked bytes."""
 import csv
 from pathlib import Path
 import struct
@@ -57,22 +57,15 @@ def verify(tmp):
         raw, refs = payload(obj, name)
         code, bindings = payload(fitted, name)
         assert len(raw) == len(code) == size and refs == bindings and len(refs) == 17
-        guards = [row for row in rows if row['function'] == name]
-        assert len(guards) == 42
-        changed = {i for i in range(0, size, 4) if raw[i:i+4] != code[i:i+4]}
-        assert changed == {int(row['offset'], 16) for row in guards}
-        for row in guards:
-            i = int(row['offset'], 16)
-            assert i >= spill + 32
-            assert raw[i:i+4] == bytes.fromhex(row['expected'][2:])
-            assert code[i:i+4] == bytes.fromhex(row['replacement'][2:])
+        assert not any(row['function'] == name for row in rows)
+        assert raw == code
         assert raw[spill:spill+4] == bytes.fromhex('AFA30040')
         assert raw[spill+12:spill+16] == bytes.fromhex('8FA30040')
         linked = elf_slot_offset(elf, address, size)
         offset = address - 0x15000000 + 0x2D4B0
         bound = struct.pack(f'>{size // 4}I', *bound_blob(code, refs, symbols))
         assert bound == elf[linked:linked+size] == rom[offset:offset+size]
-        print(name, size, 'bytes verified, 42 guards, direct flag spill and reload')
+        print(name, size, 'bytes verified, zero guards, direct flag spill and reload')
 
 
 if __name__ == '__main__':
