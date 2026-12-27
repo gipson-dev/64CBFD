@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game texture tile builder - 2026-12-27
+
+[Note 4519](WORKING_NOTES/4519-game-texture-tile-20261227.md) records the direct match for emitTextureTile. Removing 88 guard rows brings compiler-only matches to 4,861 of 5,919 (82.13%). All linked C functions and the complete US ROM match retail.
+
 ## Game directional burst - 2026-12-27
 
 [Note 4518](WORKING_NOTES/4518-game-directional-burst-20261227.md) records the direct match for emitDirectionalBurst. Removing 185 guard rows brings compiler-only matches to 4,860 of 5,919 (82.11%). All linked C functions and the complete US ROM match retail.

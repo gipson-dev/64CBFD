@@ -1751,33 +1751,41 @@ extern u8 D_8009DEBC[];
 
 /* Emit load and render tiles and report the texture byte footprint. */
 Gfx *func_151ED29C(Gfx *commands, TextureTile151ED29C *image, s32 *bytes) {
-    s32 widthMask = 1;
+    s32 widthMask;
     s32 heightMask;
-    s32 power = 2;
+    s32 power;
     s32 width;
-    s32 height;
+    s32 value;
     s32 format;
-    s32 size;
-    Gfx *syncCommand;
-    *bytes = (s32)((u32)image->width * image->height + D_8009DEB0[image->size]) >> (D_8009DEB4[image->size] & 31);
+
+    widthMask = 1;
+    value = (s32)((u32)image->width * image->height + D_8009DEB0[image->size]);
+    /* The four SDK size codes select shifts of 2, 1, 0 and 0. */
+#if defined(__sgi) && !defined(__GNUC__)
+    value >>= D_8009DEB4[image->size];
+#else
+    value >>= D_8009DEB4[image->size] & 31;
+#endif
+    *bytes = value;
+
+    /* The byte output may overlap the descriptor. Reload both dimensions. */
     width = image->width;
+    power = 2;
     if (width >= 3) {
         do { power *= 2; widthMask++; } while (power < width);
         power = 2;
     }
     heightMask = 1;
-    syncCommand = commands++;
-    height = image->height;
-    if (height >= 3) {
-        do { power *= 2; heightMask++; } while (power < height);
+    value = image->height;
+    if (value >= 3) {
+        do { power *= 2; heightMask++; } while (power < value);
     }
     /* The sync write can overlap the image descriptor. */
     format = image->format;
-    gDPPipeSync(syncCommand);
+    gDPPipeSync(commands++);
     gDPSetTile(commands++, format, D_8009DEBC[image->size], 0, 0, G_TX_LOADTILE, 0,
                0, 0, 0, 0, 0, 0);
-    size = image->size;
-    gDPSetTile(commands++, format, size, (D_8009DEB8[size] * image->width + 7) >> 3, 0,
+    gDPSetTile(commands++, format, image->size, (D_8009DEB8[image->size] * image->width + 7) >> 3, 0,
                G_TX_RENDERTILE, 0, G_TX_CLAMP, heightMask, 0, G_TX_CLAMP, widthMask, 0);
     gDPSetTileSize(commands++, G_TX_RENDERTILE, 0, 0, (u32)(image->width - 1) << 2, (u32)(image->height - 1) << 2);
     return commands;

@@ -947,4 +947,6 @@
 
 #define func_15170500 emitDirectionalBurst
 
+#define func_151ED29C emitTextureTile
+
 #endif
