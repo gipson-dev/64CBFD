@@ -1053,4 +1053,6 @@
 
 #define func_1519F1C8 createSideOffsetEffect
 
+#define func_151BC104 submitLinkedTrailAndSprite
+
 #endif

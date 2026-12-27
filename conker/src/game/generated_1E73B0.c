@@ -778,7 +778,7 @@ typedef struct {
 
 /* Submit the gated position effect, a trail, and a linked sprite in order.
  * Keep descriptor, identity and header padding untouched for the retail copies.
- * Preserve the request/pointer-local order used by the retail scratch layout. */
+ * Read X, Y, Z and the owner identity in order before copying the position. */
 void func_151BC104(u8 *owner, u8 priority, s32 context) {
     u8 *created;
     LinkedPositionRequest151BC104 linked;
@@ -809,23 +809,23 @@ void func_151BC104(u8 *owner, u8 priority, s32 context) {
             memcpy(created + 0x40, &linkedOwner, sizeof(linkedOwner));
         }
     }
-    trailState.minimum = -16384.0f;
-    trailState.maximum = -16384.0f;
+    positionX = (f32 *)(owner + 0x14);
+    positionY = (f32 *)(owner + 0x18);
     trailState.first = 0.0f;
-    trailState.second = 0.0f;
-    trail.capacity = 40;
+    trailState.minimum = -16384.0f;
     trail.position.x = *(f32 *)(owner + 0x14);
+    trailState.maximum = -16384.0f;
+    trailState.second = 0.0f;
     trail.position.y = *(f32 *)(owner + 0x18);
-    trail.position.z = *(f32 *)(owner + 0x1C);
+    trail.capacity = 40;
     trail.lifetime = 300;
     trail.mode = 6;
     trail.flags = 12;
     trailState.owner = owner;
+    trail.position.z = *(f32 *)(owner + 0x1C);
     trailState.identity = owner[0x3B];
     trailState.position = trail.position;
     positionZ = (f32 *)(owner + 0x1C);
-    positionY = (f32 *)(owner + 0x18);
-    positionX = (f32 *)(owner + 0x14);
     created = func_15147A80(&trail, 40, 20, 10, 10, 10, 0, 0, NULL, priority, context);
     if (created != NULL) {
         memcpy(*(u8 **)(created + 0x98), &trailState, sizeof(trailState));

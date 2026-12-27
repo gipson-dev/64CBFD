@@ -86,7 +86,14 @@ def images(tmp):
     with (GAME / "retail_word_patches.us.csv").open() as f:
         rows = [r for r in csv.DictReader(f) if r["function"] == NAME]
     assert [int(r["offset"], 0) for r in rows] == [4*i for i in range(146) if a[i] != b[i]]
-    assert len(rows) == 57 and all(not r["insert_after"] and r["omit"] == "false" for r in rows)
+    assert len(rows) == 52 and all(not r["insert_after"] and r["omit"] == "false" for r in rows)
+    assert all(a[i] == b[i] for i in (76, 77, 83, 130, 132, 133))
+    for row in rows:
+        index = int(row["offset"], 0) // 4
+        for field, stream in (("expected", a), ("replacement", b)):
+            word, bindings = stream[index]
+            assert int(row[field], 0) == word
+            assert row[field+"_relocations"] == ("+".join(k+":"+v for k, v in bindings) or "-")
     return bound
 
 
