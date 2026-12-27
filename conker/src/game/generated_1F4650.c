@@ -1344,7 +1344,7 @@ void func_151CA6A0(struct108 *owner, u8 alternate) {
     u8 *sprite;
     OrbitState151CA6A0 state;
     s32 i;
-    u8 reserved[8]; /* Preserve the descriptor and state offsets in the 0xF8-byte frame. */
+    u8 reserved[4]; /* Preserve the descriptor and state offsets in the 0xF8-byte frame. */
     (void)sizeof(reserved);
 
     state.owner = owner;
@@ -1421,19 +1421,24 @@ void func_151CA6A0(struct108 *owner, u8 alternate) {
         memcpy(sprite + 0x70, &state, sizeof(state));
     }
 
+    {
+        s32 displayModeOne = 1;
+
+        desc.x = 0.0f;
+        desc.y = 0.0f;
+        desc.height = 3.0f;
+        desc.width = 3.0f;
+        desc.resource = 153;
+        desc.flags = (1U << (owner->unk23D + 11)) | 0x50;
+        desc.value30 = 8;
+        desc.value34 = 68;
+        state.limit = D_800AAE8C;
+        state.lower = D_80082FA0 == displayModeOne ? -62.0f : -50.0f;
+        state.upper = 0.0f;
+        state.scale = D_80082FA0 == displayModeOne ? D_800AAE90 : D_800AAE94;
+    }
+
     /* Advance the angle even if a marker allocation fails. */
-    desc.height = 3.0f;
-    desc.width = 3.0f;
-    desc.x = 0.0f;
-    desc.y = 0.0f;
-    desc.resource = 153;
-    desc.flags = (1U << (owner->unk23D + 11)) | 0x50;
-    desc.value30 = 8;
-    desc.value34 = 68;
-    state.limit = D_800AAE8C;
-    state.lower = D_80082FA0 == 1 ? -62.0f : -50.0f;
-    state.upper = 0.0f;
-    state.scale = D_80082FA0 == 1 ? D_800AAE90 : D_800AAE94;
     i = 0;
     state.angle = 0.0f;
     do {

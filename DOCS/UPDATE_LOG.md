@@ -1,5 +1,9 @@
 # Update Log
 
+## Game corner and ring markers - 2026-12-27
+
+[Note 4482](WORKING_NOTES/4482-game-corner-ring-direct-20261227.md) records the removal of all 16 guards from createCornerAndRingMarkers. Compiler-only matches now total 4,841 of 5,919 (81.79%), including 4,226 of 5,246 Game functions (80.56%). All 5,919 linked C functions and the complete US ROM match retail.
+
 ## Game model and glyph row scheduling - 2026-12-27
 
 [Note 4481](WORKING_NOTES/4481-game-model-glyph-schedule-20261227.md) records five fewer guard rows in createModelAndGlyphRow. The function now has 108 unguarded words and 112 guards. The compiler-only count holds at 4,840 of 5,919 (81.77%) and all linked functions and the complete US ROM match retail.

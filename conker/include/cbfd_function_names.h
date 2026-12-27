@@ -876,4 +876,6 @@
 
 #define func_150FAE18 createModelAndGlyphRow
 
+#define func_151CA6A0 createCornerAndRingMarkers
+
 #endif
