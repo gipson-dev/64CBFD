@@ -1104,27 +1104,6 @@ game_A28B0,func_15077404,0x088,0xA08A0246,0xA06B0246,-,-,Store the packed high b
 game_A28B0,func_15077404,0x08C,0x8CAB0000,0x8CAC0000,-,-,Reload the object through retail's t4 lifetime,,,false
 game_A28B0,func_15077404,0x090,0x03E00008,0xA1820249,-,-,Store the packed low byte before returning,0x03E00008,-,false
 game_A28B0,func_15077404,0x094,0xA1630249,0x00000000,-,-,Restore retail's empty active-path return delay slot,,,false
-generated_1FA770,func_151CEA20,0x008,0x44817000,0x44818000,-,-,Materialize the clamp constant in retail's f16 lifetime,,,false
-generated_1FA770,func_151CEA20,0x010,0xC4800040,0xC48C0040,-,-,Load acceleration through retail's f12 lifetime,,,false
-generated_1FA770,func_151CEA20,0x020,0x46040182,0x46046182,-,-,Multiply acceleration and timestep through retail's f6 lifetime,,,false
-generated_1FA770,func_151CEA20,0x024,0x44818000,0x44819000,-,-,Materialize the midpoint constant in retail's f18 lifetime,,,false
-generated_1FA770,func_151CEA20,0x02C,0x46100482,0x460C9102,-,-,Scale acceleration by one half through retail's f4 lifetime,,,false
-generated_1FA770,func_151CEA20,0x030,0x46023200,0x46061200,-,-,Add the velocity delta through retail's operand order,,,false
-generated_1FA770,func_151CEA20,0x038,0xC44C0000,0xC44E0000,-,-,Reload the timestep through retail's f14 lifetime,,,false
-generated_1FA770,func_151CEA20,0x03C,0x460C9102,0x460E2182,-,-,Form the half-step acceleration through retail's f6 lifetime,,,false
-generated_1FA770,func_151CEA20,0x040,0xC492004C,0x46061200,-,-,Form midpoint velocity before loading the second rate,,,false
-generated_1FA770,func_151CEA20,0x044,0x46041180,0x460E4482,-,-,Advance midpoint velocity through retail's timestep lifetime,,,false
-generated_1FA770,func_151CEA20,0x048,0x460C3202,0x46125100,-,-,Add the midpoint displacement through retail's f4 lifetime,,,false
-generated_1FA770,func_151CEA20,0x04C,0x46085400,0xE4840038,-,-,Store the integrated position before the second scalar loads,,,false
-generated_1FA770,func_151CEA20,0x050,0xC48A0050,0xC486004C,-,-,Load the second scalar rate through retail's f6 lifetime,,,false
-generated_1FA770,func_151CEA20,0x054,0xE4900038,0xC4480000,-,-,Load the third timestep copy after the position store,,,false
-generated_1FA770,func_151CEA20,0x058,0xC4440000,0xC4920050,-,-,Load the current second scalar through retail's f18 lifetime,,,false
-generated_1FA770,func_151CEA20,0x060,0x46049182,0x46083282,-,-,Multiply rate and timestep through retail's f10 lifetime,,,false
-generated_1FA770,func_151CEA20,0x064,0x46065200,0x460A9100,-,-,Add the second scalar delta through retail's f4 lifetime,,,false
-generated_1FA770,func_151CEA20,0x068,0xE4880050,0xE4840050,-,-,Store the advanced second scalar through retail's f4 lifetime,,,false
-generated_1FA770,func_151CEA20,0x06C,0xC4900050,0xC4860050,-,-,Reload the second scalar through retail's f6 lifetime,,,false
-generated_1FA770,func_151CEA20,0x070,0x4610703C,0x4606803C,-,-,Compare the clamp constant through retail's FP register pair,,,false
-generated_1FA770,func_151CEA20,0x080,0xE48E0050,0xE4900050,-,-,Store retail's f16 clamp constant on overflow,,,false
 generated_E4070,func_150B73F0,0x000,0x848E0024,0x84880024,-,-,Use retail's progress register in the closed interpolation allocation cycle,,,false
 generated_E4070,func_150B73F0,0x004,0x8C98001C,0x8C87001C,-,-,Use retail's duration register in the closed interpolation allocation cycle,,,false
 generated_E4070,func_150B73F0,0x008,0x84850018,0x84820018,-,-,Use retail's first X endpoint register in the closed interpolation allocation cycle,,,false

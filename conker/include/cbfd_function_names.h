@@ -780,4 +780,6 @@
 
 #define func_1515B994 updateBurstMotionAndExtent
 
+#define func_151CEA20 updateMidpointMotionAndProgress
+
 #endif

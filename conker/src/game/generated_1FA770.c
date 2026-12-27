@@ -323,15 +323,29 @@ check_node:
     return NULL;
 }
 
-s32 func_151CEA20(f32 *arg0) {
-    f32 acceleration = arg0[0x40 / 4];
-    f32 velocity = arg0[0x44 / 4];
+typedef struct {
+    u8 reserved00[0x38];
+    f32 position;
+    u8 reserved3C[4];
+    f32 acceleration, velocity;
+    u8 reserved48[4];
+    f32 rate, progress;
+} MidpointMotion151CEA20;
 
-    arg0[0x44 / 4] = velocity + acceleration * D_800BE9A4;
-    arg0[0x38 / 4] += (velocity + acceleration * 0.5f * D_800BE9A4) * D_800BE9A4;
-    arg0[0x50 / 4] += arg0[0x4C / 4] * D_800BE9A4;
-    if (arg0[0x50 / 4] > 1.0f) {
-        arg0[0x50 / 4] = 1.0f;
+/* Callback 28 uses the old velocity for the midpoint and caps only the upper bound. */
+s32 func_151CEA20(u8 *record) {
+    MidpointMotion151CEA20 *motion = (MidpointMotion151CEA20 *)record;
+    volatile MidpointMotion151CEA20 *ordered = motion;
+    f32 oldVelocity = motion->velocity;
+    f32 acceleration = motion->acceleration;
+
+    motion->velocity += acceleration * D_800BE9A4;
+    /* Keep the position store ahead of the progress loads in IDO. */
+    ordered->position = motion->position +
+        (oldVelocity + 0.5f * acceleration * D_800BE9A4) * D_800BE9A4;
+    motion->progress = ordered->progress + ordered->rate * D_800BE9A4;
+    if (motion->progress > 1.0f) {
+        motion->progress = 1.0f;
     }
     return 1;
 }

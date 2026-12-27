@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game midpoint motion - 2026-12-27
+
+[Note 4436](WORKING_NOTES/4436-game-midpoint-motion-20261227.md) records a direct match for updateMidpointMotionAndProgress and 21 fewer guard rows. Direct counts reach 4,797 of 5,919 (81.04%) overall and 4,182 of 5,246 (79.72%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game burst motion - 2026-12-27
 
 [Note 4435](WORKING_NOTES/4435-game-burst-motion-20261227.md) records a direct match for updateBurstMotionAndExtent and 14 fewer guard rows. Direct counts reach 4,796 of 5,919 (81.03%) overall and 4,181 of 5,246 (79.70%) in Game. All linked functions and the complete US ROM match retail.
