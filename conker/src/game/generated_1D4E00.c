@@ -274,7 +274,9 @@ void func_151A8340(u8 *record, s16 first, s16 last, f32 amplitude, s16 depth) {
     {
         s16 middle;
         DirectionVertex151A7A90 *left, *right;
-        f32 dx, dy, dz, draw;
+        f32 dx, dy, dz, width;
+
+        width = amplitude + amplitude;
         middle = (s16)(first + ((last - first) >> 1));
         /* Retain this anchor while random providers may replace the vertex array. */
         left = ((DirectionState151A7A90 *)record)->vertices + first;
@@ -282,11 +284,14 @@ void func_151A8340(u8 *record, s16 first, s16 last, f32 amplitude, s16 depth) {
         dx = right->x - ((DirectionState151A7A90 *)record)->vertices[first].x;
         dy = right->y - ((DirectionState151A7A90 *)record)->vertices[first].y;
         dz = right->z - ((DirectionState151A7A90 *)record)->vertices[first].z;
-        draw = func_150ADA68();
-        ((DirectionState151A7A90 *)record)->vertices[middle].x = (draw * (amplitude + amplitude) + -amplitude) + (left->x + dx * 0.5f);
-        draw = func_150ADA68();
-        ((DirectionState151A7A90 *)record)->vertices[middle].y = (draw * (amplitude + amplitude) + -amplitude) + (left->y + dy * 0.5f);
-        ((DirectionState151A7A90 *)record)->vertices[middle].z = left->z + dz * 0.5f;
+        {
+            f32 draw = func_150ADA68();
+
+            ((DirectionState151A7A90 *)record)->vertices[middle].x = (draw * width + -amplitude) + (left->x + dx * 0.5f);
+            draw = func_150ADA68();
+            ((DirectionState151A7A90 *)record)->vertices[middle].y = (draw * width + -amplitude) + (left->y + dy * 0.5f);
+            ((DirectionState151A7A90 *)record)->vertices[middle].z = left->z + dz * 0.5f;
+        }
         func_151A8340(record, first, middle, amplitude, (s16)(depth - 1));
         func_151A8340(record, middle, last, amplitude, (s16)(depth - 1));
     }

@@ -847,4 +847,6 @@
 
 #define func_151A7A90 updateDirectionVertices
 
+#define func_151A8340 subdivideDirectionVertices
+
 #endif

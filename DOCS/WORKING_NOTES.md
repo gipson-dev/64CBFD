@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game midpoint subdivision - 2026-12-27
+
+[Note 4470](WORKING_NOTES/4470-game-midpoint-subdivision-20261227.md) records a direct match for subdivideDirectionVertices and removes the final 22 guards from this function. Direct counts reach 4,828 of 5,919 (81.57%) overall and 4,213 of 5,246 (80.31%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game direction vertex update - 2026-12-27
 
 [Note 4469](WORKING_NOTES/4469-game-direction-update-20261227.md) records a direct match for updateDirectionVertices and removes the final 36 guards from this function. Direct counts reach 4,827 of 5,919 (81.55%) overall and 4,212 of 5,246 (80.29%) in Game. All linked functions and the complete US ROM match retail.
