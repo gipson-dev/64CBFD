@@ -1049,4 +1049,6 @@
 
 #define func_15104C44 emitTimedMapTrails
 
+#define func_15030AF4 createActorAnimationNode
+
 #endif

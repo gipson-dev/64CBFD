@@ -514,6 +514,7 @@ u8 *func_15030AF4(u8 *actor, s32 kind, s32 index, s32 flags,
     D_800C3EE0 = node;
     node[0] = actor[0x3B];
     node[1] = kind;
+    node[2] = index;
     *(s32 *)(node + 0x24) = 0;
     *(s32 *)(node + 0x28) = 0;
     *(s32 *)(node + 0x2C) = 0;
@@ -523,28 +524,27 @@ u8 *func_15030AF4(u8 *actor, s32 kind, s32 index, s32 flags,
     node[4] = flags;
     node[6] = key;
     *(f32 *)(node + 0x40) = 1.0f;
-    node[2] = index;
+    node[7] = extra;
     *(s32 *)(node + 0x38) = 0;
     *(s32 *)(node + 0x3C) = 0;
     node[8] = 0;
     node[9] = 0;
     *(s16 *)(node + 0x18) = 0;
     *(s16 *)(node + 0x1A) = 0;
-    node[7] = extra;
     *(u16 *)(node + 0xA) = *(u16 *)(values + 0);
     *(u16 *)(node + 0xC) = *(u16 *)(values + 2);
     *(u16 *)(node + 0xE) = *(u16 *)(values + 4);
-    *(u8 **)(node + 0x48) = 0;
     node[0x17] = selector;
-    node[0x16] = mode;
+    *(u8 **)(node + 0x48) = 0;
     node[0x15] = slot;
+    node[0x16] = mode;
     *(s16 *)(node + 0x1E) = parent;
+    *(s16 *)(node + 0x20) = joint;
     node[0x13] = 0;
     *(u8 **)(node + 0x4C) = 0;
     *(u8 **)(node + 0x50) = 0;
     node[5] = 0;
     *(s16 *)(node + 0x22) = 0;
-    *(s16 *)(node + 0x20) = joint;
     if (mode == 4 || (flags & 4)) {
         *(u8 **)(node + 0x34) = allocate_memory(0x80, 1, 2, 2);
         if (*(u8 **)(node + 0x34) == 0) {

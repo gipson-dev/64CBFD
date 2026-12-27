@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game actor animation node factory - 2026-12-27
+
+[Note 4569](WORKING_NOTES/4569-game-animation-node-20261227.md) records the direct match for createActorAnimationNode and removal of all 47 guards. Game reached 4,296 of 5,246 compiler-only matches (81.89%). The total reached 4,912 of 5,919 (82.99%). All linked C functions and the complete US ROM match retail.
+
 ## Game timed map trails - 2026-12-27
 
 [Note 4568](WORKING_NOTES/4568-game-map-trail-schedule-20261227.md) records the reduction from 52 guards to eight in emitTimedMapTrails. Compiler-only matches remain at 4,911 of 5,919 (82.97%). All linked C functions and the complete US ROM match retail.
