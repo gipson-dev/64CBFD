@@ -4531,12 +4531,13 @@ void func_15062800(struct127 *src, struct127 *dst) {
     bcopy(src, dst, sizeof(saved));
     bcopy(&saved, src, sizeof(saved));
 
+    /* Restore both physical slot identities after exchanging the records. */
+    srcSlot = src - D_800CC2D0;
     dstSlot = dst - D_800CC2D0;
     dst->unk127 = dstSlot;
     dst->unique_id = dstSlot + 1;
     dst->unk13F = dstSlot;
     dst->camera = &D_800DBFF0[dstSlot];
-    srcSlot = src - D_800CC2D0;
     src->unk127 = srcSlot;
     src->unique_id = srcSlot + 1;
     src->unk13F = srcSlot;

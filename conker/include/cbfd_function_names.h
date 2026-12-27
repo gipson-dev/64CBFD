@@ -695,4 +695,6 @@
 
 #define func_15062E24 rotateActorTextureSection
 
+#define func_15062800 exchangeActorSlots
+
 #endif

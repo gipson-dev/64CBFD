@@ -1,5 +1,9 @@
 # Update Log
 
+## Game actor slot exchange - 2026-12-26
+
+[Note 4395](WORKING_NOTES/4395-game-actor-slot-exchange-guards-20261226.md) records 16 fewer guards for exchangeActorSlots. Sixteen remain. Direct matches remain at 4,756 of 5,919 (80.35%), including 4,141 of 5,246 Game functions (78.94%). All linked C functions and the complete US ROM match retail.
+
 ## Game actor texture rotation - 2026-12-26
 
 [Note 4394](WORKING_NOTES/4394-game-actor-texture-rotation-guards-20261226.md) records eight fewer guards for rotateActorTextureSection. Sixteen remain. Direct matches remain at 4,756 of 5,919 (80.35%), including 4,141 of 5,246 Game functions (78.94%). All linked C functions and the complete US ROM match retail.
