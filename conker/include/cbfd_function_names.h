@@ -925,4 +925,6 @@
 
 #define func_15172B20 placeQuadAtGroundContact
 
+#define func_1514EECC attachExtendedOwnerPacket
+
 #endif

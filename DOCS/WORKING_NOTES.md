@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game extended owner packet - 2026-12-27
+
+[Note 4508](WORKING_NOTES/4508-game-extended-owner-packet-20261227.md) records four guards retired from attachExtendedOwnerPacket and 22 more instructions restored to retail order. 66 guards remain in this function. Compiler-only matches remain at 4,851 of 5,919 (81.96%). All linked C functions and the complete US ROM match retail.
+
 ## Game quad ground contact - 2026-12-27
 
 [Note 4507](WORKING_NOTES/4507-game-quad-ground-contact-20261227.md) records the direct match for placeQuadAtGroundContact. Removing all eleven guards brings compiler-only matches to 4,851 of 5,919 (81.96%). All 5,919 linked C functions and the complete US ROM match retail.
