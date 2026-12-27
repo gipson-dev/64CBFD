@@ -937,4 +937,6 @@
 
 #define func_151709B4 emitScaledRandomSpray
 
+#define func_151707E0 applyRandomizedRecordDrag
+
 #endif

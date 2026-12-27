@@ -1214,10 +1214,9 @@ void func_15170500(s16 x, s32 y, s16 z, s32 angle, s32 compact,
 }
 
 /* Fade the record and apply randomized drag using the repeated X threshold.
- * Guards normalize only the threshold temporaries and its dead duplicate load. */
+ * Slot 6 returns completion only when both lifetime and the full fade value are zero. */
 s32 func_151707E0(u8 *record) {
-    s8 high;
-    u8 low;
+    s32 packedX;
     s32 value = record[0x1F];
 
     if (record[0x24] != 0) {
@@ -1248,11 +1247,11 @@ s32 func_151707E0(u8 *record) {
         func_1516F8EC(record, func_151EF610() % 32 + 230);
         func_1516F91C(record, func_151EF610() % 32 + 230);
     } else {
-        high = *(s8 *)(record + 0x26);
-        low = record[0x27];
-        if ((s32)((u32)((s32)((u32)high << 8) + low) *
-            (u32)((s32)((u32)high << 8) + low) +
-            (u32)(high * 256 + low) * (u32)(high * 256 + low)) >= 2001) {
+        /* Retail tests X twice, even though the drag applies to both axes. */
+        packedX = record[0x27] + *(s8 *)(record + 0x26) * 256;
+        value = (s32)((u32)(*(s8 *)(record + 0x26)) << 8);
+        value += record[0x27];
+        if ((s32)((u32)packedX * (u32)packedX + (u32)value * (u32)value) >= 2001) {
             func_1516F8EC(record, func_151EF610() % 32 + 220);
             func_1516F91C(record, func_151EF610() % 32 + 220);
         }

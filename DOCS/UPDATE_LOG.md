@@ -1,5 +1,9 @@
 # Update Log
 
+## Game randomized record drag - 2026-12-27
+
+[Note 4514](WORKING_NOTES/4514-game-record-random-drag-20261227.md) records the direct match for applyRandomizedRecordDrag. Removing 117 guard rows brings compiler-only matches to 4,856 of 5,919 (82.04%). All linked C functions and the complete US ROM match retail.
+
 ## Game scaled random spray - 2026-12-27
 
 [Note 4513](WORKING_NOTES/4513-game-scaled-random-spray-20261227.md) records the direct match for emitScaledRandomSpray. Removing 118 guard rows brings compiler-only matches to 4,855 of 5,919 (82.02%). All linked C functions and the complete US ROM match retail.
