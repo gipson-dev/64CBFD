@@ -904,6 +904,7 @@
 
 #define func_151AE6B0 probeGroundAndPlayImpactSound
 
+#define func_150B85C0 emitScaledMenuRadialPacket
 #define func_150B879C emitMenuRadialPacket
 
 #define func_150B89E0 updateAmplitudeAndEmitTerminalEffects

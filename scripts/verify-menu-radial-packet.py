@@ -15,6 +15,11 @@ from tools.experiments.game_remaining_donor_candidates import body
 from tools.tests import game_menu_radial_150b879c_callers as callers
 from tools.tests import game_menu_radial_150b879c_native as native
 from tools.tests import game_menu_radial_150b879c_oracle as guest
+from tools.tests import game_scaled_radial_150b85c0_oracle as scaled
+from tools.tests import game_scaled_radial_150b85c0_native as scaled_native
+from tools.experiments.game_path_heading_turn_roles import bound_blob
+from tools.experiments.game_actor_state_tick_integration import symbol_rows
+from verify_ido_slots import payload
 
 GAME = ROOT / 'conker'
 
@@ -25,12 +30,10 @@ def verify(tmp):
     raw = guest.words(obj)
     rom = (GAME / 'conker.us.bin').read_bytes()
     truth = struct.unpack_from('>142I', rom, match.ROM)
-    assert len(raw) == 142
+    assert tuple(raw) == truth
     with (GAME / 'retail_word_patches.us.csv').open() as stream:
-        rows = [row for row in csv.DictReader(stream) if row['function'] == match.NAME]
-    differences = [i for i, word in enumerate(raw) if word != truth[i]]
-    assert differences == [*range(106, 124), 125]
-    assert differences == [int(row['offset'], 16)//4 for row in rows]
+        assert not any(row['function'] in (match.NAME, 'func_150B85C0')
+                       for row in csv.DictReader(stream))
 
     # Rebuild the complete production object, including its jump table.
     plan = subprocess.check_output(['make', '-Bn', 'build/src/game/generated_E4070.c.o'],
@@ -52,6 +55,28 @@ def verify(tmp):
     linked = (GAME / 'build/conker.us.elf').read_bytes()
     offset = match.elf_slot_offset(linked, match.ENTRY, match.SIZE)
     assert tuple(guest.words(padded)) == truth == struct.unpack_from('>142I', linked, offset)
+
+    symbols = {name: row[1] for _, name, row, _ in symbol_rows(linked) if name}
+    for name, words, count in [(match.NAME, 142, 21), ('func_150B85C0', 119, 7)]:
+        code, refs = payload(obj, name)
+        assert len(code) == words * 4 and len(refs) == count
+        assert (code, refs) == payload(padded, name)
+
+    # The scaled variant is called directly by the actor burst routine.
+    offset = match.elf_slot_offset(linked, scaled.ENTRY, 476)
+    assert rom[0xE5A70:0xE5C4C] == linked[offset:offset + 476]
+    programs = [('retail', list(struct.unpack_from('>119I', rom, 0xE5A70)))]
+    for label, path in [('raw', obj), ('fitted', padded)]:
+        words = bound_blob(*payload(path, 'func_150B85C0'), symbols)
+        assert words == programs[0][1]
+        programs.append((label, words))
+    with patch.object(scaled, 'p', tmp), patch.object(scaled, 'f', ROOT):
+        from tools.tests import game_scaled_radial_150b85c0_callers as parent
+        assert scaled.main(programs)['passes']
+        with patch.object(scaled, 'streams', lambda: programs):
+            assert parent.main()['passes']
+        (tmp / 'candidate.body').write_text(body(source, 'func_150B85C0'))
+        assert scaled_native.main()['passes']
 
     # The original raw oracle translates the descriptor pointer by four bytes.
     # All three programs now use the same stack layout, including nested calls.

@@ -29201,25 +29201,6 @@ generated_E4070,func_150B791C,0x160,0x24180080,0x24080080,-,-,Normalize proved i
 generated_E4070,func_150B791C,0x168,0x44089000,0x44199000,-,-,Normalize proved independent GPR setup schedule and closed temporary register roles,,,false
 generated_E4070,func_150B791C,0x174,0xA3B80059,0xA3A80059,-,-,Normalize proved independent GPR setup schedule and closed temporary register roles,,,false
 generated_E4070,func_150B791C,0x180,0xAFA80030,0xAFB90030,-,-,Normalize proved independent GPR setup schedule and closed temporary register roles,,,false
-generated_E4070,func_150B85C0,0x164,0x3C010000,0x01436025,R_MIPS_HI16:D_8009FD88,-,Normalize independent flag setup and proved closed temporary GPR roles,,,false
-generated_E4070,func_150B85C0,0x168,0xC4300000,0x3C010000,R_MIPS_LO16:D_8009FD88,R_MIPS_HI16:D_8009FD88,Normalize independent flag setup and proved closed temporary GPR roles,,,false
-generated_E4070,func_150B85C0,0x16C,0x8FA900A8,0xC4300000,-,R_MIPS_LO16:D_8009FD88,Normalize independent flag setup and proved closed temporary GPR roles,,,false
-generated_E4070,func_150B85C0,0x170,0x01435825,0x8FAA00A8,-,-,Normalize independent flag setup and proved closed temporary GPR roles,,,false
-generated_E4070,func_150B85C0,0x174,0x356CC000,0x3598C000,-,-,Normalize independent flag setup and proved closed temporary GPR roles,,,false
-generated_E4070,func_150B85C0,0x178,0x2418FFFF,0x240FFFFF,-,-,Normalize independent flag setup and proved closed temporary GPR roles,,,false
-generated_E4070,func_150B85C0,0x17C,0x240FFFFF,0x240DFFFF,-,-,Normalize independent flag setup and proved closed temporary GPR roles,,,false
-generated_E4070,func_150B85C0,0x180,0x240D0019,0x240E0019,-,-,Normalize independent flag setup and proved closed temporary GPR roles,,,false
-generated_E4070,func_150B85C0,0x184,0x240E000A,0x2419000A,-,-,Normalize independent flag setup and proved closed temporary GPR roles,,,false
-generated_E4070,func_150B85C0,0x188,0x24190028,0x24080028,-,-,Normalize independent flag setup and proved closed temporary GPR roles,,,false
-generated_E4070,func_150B85C0,0x18C,0x2408FFFF,0x2409FFFF,-,-,Normalize independent flag setup and proved closed temporary GPR roles,,,false
-generated_E4070,func_150B85C0,0x190,0xAFAC0080,0xAFB80080,-,-,Normalize independent flag setup and proved closed temporary GPR roles,,,false
-generated_E4070,func_150B85C0,0x194,0xA3B8008A,0xA3AF008A,-,-,Normalize independent flag setup and proved closed temporary GPR roles,,,false
-generated_E4070,func_150B85C0,0x198,0xA3AF008B,0xA3AD008B,-,-,Normalize independent flag setup and proved closed temporary GPR roles,,,false
-generated_E4070,func_150B85C0,0x19C,0xA7AD0046,0xA7AE0046,-,-,Normalize independent flag setup and proved closed temporary GPR roles,,,false
-generated_E4070,func_150B85C0,0x1A0,0xA7AE0048,0xA7B90048,-,-,Normalize independent flag setup and proved closed temporary GPR roles,,,false
-generated_E4070,func_150B85C0,0x1A4,0xA7B9004A,0xA7A8004A,-,-,Normalize independent flag setup and proved closed temporary GPR roles,,,false
-generated_E4070,func_150B85C0,0x1A8,0xA3A8008C,0xA3A9008C,-,-,Normalize independent flag setup and proved closed temporary GPR roles,,,false
-generated_E4070,func_150B85C0,0x1C8,0xAFA90010,0xAFAA0010,-,-,Normalize independent flag setup and proved closed temporary GPR roles,,,false
 generated_E4070,func_150B7B40,0x48,0x528001C2,0x528001C3,-,-,Normalize proved actor burst instruction schedule and closed register roles,,,false
 generated_E4070,func_150B7B40,0x50,0x8E8401D4,0x8E8201D4,-,-,Normalize proved actor burst instruction schedule and closed register roles,,,false
 generated_E4070,func_150B7B40,0x54,0x1080000D,0x1040000E,-,-,Normalize proved actor burst instruction schedule and closed register roles,0x00402025,-,false
@@ -29550,25 +29531,6 @@ generated_E4070,func_150B7B40,0x734,0xAFB80110,0xAFAE0110,-,-,Normalize proved a
 generated_E4070,func_150B7B40,0x73C,0x00124E00,0x0012CE00,-,-,Normalize proved actor burst instruction schedule and closed register roles,,,false
 generated_E4070,func_150B7B40,0x740,0x00099603,0x00199603,-,-,Normalize proved actor burst instruction schedule and closed register roles,,,false
 generated_E4070,func_150B7B40,0x748,0x1420FF4B,0x1420FF4D,-,-,Normalize proved actor burst instruction schedule and closed register roles,,,false
-generated_E4070,func_150B879C,0x1A8,0x3C010000,0x01A37825,R_MIPS_HI16:D_8009FDA0,-,Schedule menu radial height load and preserve the flag and packet register sequence,,,false
-generated_E4070,func_150B879C,0x1AC,0xC42A0000,0x3C010000,R_MIPS_LO16:D_8009FDA0,R_MIPS_HI16:D_8009FDA0,Schedule menu radial height load and preserve the flag and packet register sequence,,,false
-generated_E4070,func_150B879C,0x1B0,0x01A37025,0xC42A0000,-,R_MIPS_LO16:D_8009FDA0,Schedule menu radial height load and preserve the flag and packet register sequence,,,false
-generated_E4070,func_150B879C,0x1B4,0x35CFC000,0x35F8C000,-,-,Schedule menu radial height load and preserve the flag and packet register sequence,,,false
-generated_E4070,func_150B879C,0x1B8,0x2418000A,0x2419000A,-,-,Schedule menu radial height load and preserve the flag and packet register sequence,,,false
-generated_E4070,func_150B879C,0x1BC,0x2419FFFF,0x2408FFFF,-,-,Schedule menu radial height load and preserve the flag and packet register sequence,,,false
-generated_E4070,func_150B879C,0x1C0,0x2408001C,0x2409001C,-,-,Schedule menu radial height load and preserve the flag and packet register sequence,,,false
-generated_E4070,func_150B879C,0x1C4,0x24090009,0x240A0009,-,-,Schedule menu radial height load and preserve the flag and packet register sequence,,,false
-generated_E4070,func_150B879C,0x1C8,0x240A0019,0x240B0019,-,-,Schedule menu radial height load and preserve the flag and packet register sequence,,,false
-generated_E4070,func_150B879C,0x1CC,0x240BFFFF,0x240CFFFF,-,-,Schedule menu radial height load and preserve the flag and packet register sequence,,,false
-generated_E4070,func_150B879C,0x1D0,0x240C0001,0x240D0001,-,-,Schedule menu radial height load and preserve the flag and packet register sequence,,,false
-generated_E4070,func_150B879C,0x1D4,0xAFAF0088,0xAFB80088,-,-,Schedule menu radial height load and preserve the flag and packet register sequence,,,false
-generated_E4070,func_150B879C,0x1D8,0xA3B80092,0xA3B90092,-,-,Schedule menu radial height load and preserve the flag and packet register sequence,,,false
-generated_E4070,func_150B879C,0x1DC,0xA3B90093,0xA3A80093,-,-,Schedule menu radial height load and preserve the flag and packet register sequence,,,false
-generated_E4070,func_150B879C,0x1E0,0xA7A8004E,0xA7A9004E,-,-,Schedule menu radial height load and preserve the flag and packet register sequence,,,false
-generated_E4070,func_150B879C,0x1E4,0xA7A90050,0xA7AA0050,-,-,Schedule menu radial height load and preserve the flag and packet register sequence,,,false
-generated_E4070,func_150B879C,0x1E8,0xA7AA0052,0xA7AB0052,-,-,Schedule menu radial height load and preserve the flag and packet register sequence,,,false
-generated_E4070,func_150B879C,0x1EC,0xA3AB0094,0xA3AC0094,-,-,Schedule menu radial height load and preserve the flag and packet register sequence,,,false
-generated_E4070,func_150B879C,0x1F4,0xAFAC0010,0xAFAD0010,-,-,Schedule menu radial height load and preserve the flag and packet register sequence,,,false
 generated_E5E90,func_150B8F44,0x010,0x00808025,0x00A08025,-,-,"Normalize source-derived impact callback allocation, retained-Z reload, zero coalescence and finite-value scheduling",,,false
 generated_E5E90,func_150B8F44,0x014,0x00A08825,0x00808825,-,-,"Normalize source-derived impact callback allocation, retained-Z reload, zero coalescence and finite-value scheduling",,,false
 generated_E5E90,func_150B8F44,0x020,0xC60C0048,0xC62C0048,-,-,"Normalize source-derived impact callback allocation, retained-Z reload, zero coalescence and finite-value scheduling",,,false

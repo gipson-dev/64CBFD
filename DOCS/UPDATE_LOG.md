@@ -1,5 +1,9 @@
 # Update Log
 
+## Game menu radial packets - 2026-12-27
+
+[Note 4553](WORKING_NOTES/4553-game-menu-radial-packet-20261227.md) records two direct matches and 38 removed guards. Compiler-only matches reached 4,895 of 5,919 (82.70%). All linked C functions and the complete US ROM match retail.
+
 ## Game menu particle burst - 2026-12-27
 
 [Note 4552](WORKING_NOTES/4552-game-menu-particle-burst-20261227.md) records the removal of all 44 guards from emitMenuParticleBurst. Compiler-only matches reached 4,893 of 5,919 (82.67%). All linked C functions and the complete US ROM match retail.

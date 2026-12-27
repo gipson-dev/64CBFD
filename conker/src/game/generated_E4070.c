@@ -937,7 +937,8 @@ void *func_150B85C0(MenuBurstPointE4070 *position, f32 *height, f32 *radius,
     packet.field54 = 0.0f;
     firstFlag = (func_150ADA20() & 1) ? 0x40 : 0;
     secondFlag = (func_150ADA20() & 1) ? 0x80 : 0;
-    packet.flags = secondFlag | 0xE01 | firstFlag | 0xC000;
+    /* Keep the two independent high flags separate for IDO scheduling. */
+    packet.flags = secondFlag | 0xE01 | firstFlag | 0x4000 | 0x8000;
     packet.field62 = -1;
     packet.field63 = -1;
     packet.field1E = 25;
@@ -1000,7 +1001,8 @@ s32 func_150B879C(s32 kind, s16 index, f32 x, f32 y, f32 z,
     packet.field54 = 0.0f;
     firstFlag = (func_150ADA20() & 1) ? 0x40 : 0;
     secondFlag = (func_150ADA20() & 1) ? 0x80 : 0;
-    packet.flags = secondFlag | 0xE05 | firstFlag | 0xC000;
+    /* Keep the two independent high flags separate for IDO scheduling. */
+    packet.flags = secondFlag | 0xE05 | firstFlag | 0x4000 | 0x8000;
     packet.field62 = 10;
     packet.field63 = -1;
     packet.field1E = 28;
