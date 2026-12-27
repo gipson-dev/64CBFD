@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game packed actor fields - 2026-12-26
+
+[Note 4410](WORKING_NOTES/4410-game-packed-actor-fields-direct-20261226.md) records one direct match and two fewer guards. Direct matches reach 4,775 of 5,919 (80.67%), including 4,160 of 5,246 Game functions (79.30%). All linked C functions and the complete US ROM match retail.
+
 ## Game vertex position and alpha - 2026-12-26
 
 [Note 4409](WORKING_NOTES/4409-game-vertex-position-alpha-direct-20261226.md) records one direct match and two fewer guards. Direct matches reach 4,774 of 5,919 (80.66%), including 4,159 of 5,246 Game functions (79.28%). All linked C functions and the complete US ROM match retail.

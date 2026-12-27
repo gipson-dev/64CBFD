@@ -727,4 +727,6 @@
 
 #define func_1517B6E8 adjustVertexPositionAndAlpha
 
+#define func_15079F6C writePackedActorFields
+
 #endif

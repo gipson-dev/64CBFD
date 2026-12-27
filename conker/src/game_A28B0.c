@@ -1479,11 +1479,12 @@ void func_15079F50(void) {
 
 // Matched with guarded temporary-register normalization.
 void func_15079F6C(void) {
-    u16 tmp0;
-    u16 tmp1;
-    tmp0 = D_800D1890 << 8;
-    tmp1 = D_800D1891;
-    D_800D154C->unk224 = tmp0 | tmp1;
+    u16 high, low;
+    high = D_800D1890;
+    low = D_800D1891;
+    /* Narrow separately so IDO keeps the low byte in t6 for the packed store. */
+    low = (u8)low;
+    D_800D154C->unk224 = (high << 8) | low;
     D_800D154C->unk22B = D_800D1892;
     D_800D154C->unk226 = D_800D1893;
 }
