@@ -664,15 +664,24 @@ void func_150A8050(f32 [4][4], f32, f32, f32);
 void func_150A7960(f32 [4][4], f32, f32, f32, f32 *, f32 *, f32 *);
 /* Transform a local offset through the linked scaled rotation and translation. */
 s32 func_151B76CC(void *owner, void *output) {
+    TrailAux151B77F4 *aux = ((TrailOwner151B77F4 *)owner)->aux;
+    MatrixLink151B76CC *link = (MatrixLink151B76CC *)aux->link;
+    MatrixSource151B76CC *source = link->source;
     f32 matrix[4][4];
-    MatrixSource151B76CC *source = ((MatrixLink151B76CC *)((TrailOwner151B77F4 *)owner)->aux->link)->source;
+
     func_150A8050(matrix, source->rotation[0], source->rotation[1], source->rotation[2]);
     matrix[3][0] = source->translation[0];
     matrix[3][1] = source->translation[1];
     matrix[3][2] = source->translation[2];
-    matrix[0][0] *= source->scaleX; matrix[0][1] *= source->scaleX; matrix[0][2] *= source->scaleX;
-    matrix[1][0] *= source->scaleY; matrix[1][1] *= source->scaleY; matrix[1][2] *= source->scaleY;
-    matrix[2][0] *= source->scaleX; matrix[2][1] *= source->scaleX; matrix[2][2] *= source->scaleX;
+    matrix[0][0] *= source->scaleX;
+    matrix[0][1] *= source->scaleX;
+    matrix[0][2] *= source->scaleX;
+    matrix[1][0] *= source->scaleY;
+    matrix[1][1] *= source->scaleY;
+    matrix[1][2] *= source->scaleY;
+    matrix[2][0] *= source->scaleX;
+    matrix[2][1] *= source->scaleX;
+    matrix[2][2] *= source->scaleX;
     func_150A7960(matrix, 0.0f, 0.0f, -250.0f, &((ActorPosition151B6320 *)output)->x, &((ActorPosition151B6320 *)output)->y, &((ActorPosition151B6320 *)output)->z);
     return 1;
 }

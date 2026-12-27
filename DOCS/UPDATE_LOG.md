@@ -1,5 +1,9 @@
 # Update Log
 
+## Game linked matrix offset - 2026-12-27
+
+[Note 4509](WORKING_NOTES/4509-game-linked-matrix-offset-20261227.md) records the direct match for transformLinkedMatrixOffset. Removing all 38 guards brings compiler-only matches to 4,852 of 5,919 (81.97%). All 5,919 linked C functions and the complete US ROM match retail.
+
 ## Game extended owner packet - 2026-12-27
 
 [Note 4508](WORKING_NOTES/4508-game-extended-owner-packet-20261227.md) records four guards retired from attachExtendedOwnerPacket and 22 more instructions restored to retail order. 66 guards remain in this function. Compiler-only matches remain at 4,851 of 5,919 (81.96%). All linked C functions and the complete US ROM match retail.

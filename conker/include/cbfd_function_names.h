@@ -927,4 +927,6 @@
 
 #define func_1514EECC attachExtendedOwnerPacket
 
+#define func_151B76CC transformLinkedMatrixOffset
+
 #endif
