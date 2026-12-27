@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game attached random emitter - 2026-12-27
+
+[Note 4511](WORKING_NOTES/4511-game-attached-random-emitter-20261227.md) records the direct match for emitRandomAttachmentEffect. Removing 24 guards brings compiler-only matches to 4,853 of 5,919 (81.99%). All linked C functions and the complete US ROM match retail.
+
 ## Game directional particle - 2026-12-27
 
 [Note 4510](WORKING_NOTES/4510-game-directional-particle-20261227.md) records eight stack guards retired from emitDirectionalParticle. Eight floating-point register guards remain. Compiler-only matches remain at 4,852 of 5,919 (81.97%). All linked C functions and the full US ROM match retail.

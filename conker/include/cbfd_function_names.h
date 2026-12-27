@@ -931,4 +931,6 @@
 
 #define func_150E03F8 emitDirectionalParticle
 
+#define func_150E06D8 emitRandomAttachmentEffect
+
 #endif

@@ -470,24 +470,29 @@ void *func_15102B38(struct127 *, u8, struct17 *, struct17 *, f32 *, s16, u8,
 /* Transform an attachment point and submit the selected randomized effect. */
 void func_150E06D8(struct127 *owner, u8 variant, u8 selector, s32 context) {
     struct17 point;
+    s32 currentVariant;
     f32 parameters[2];
     struct17 *input;
     struct17 *output;
-    u32 first, second;
-    s32 currentVariant;
-    if (owner->unk1D4 != NULL) {
-        input = &D_800A0F70[variant];
-        output = &point;
-        func_15145EA4(&input, &output,
-                     (u8 *)owner->unk1D4 + D_80088988 * 64, 1);
-        parameters[1] = ATTACHED_RANDOM_RANGE(2.0f, 3.0f);
-        parameters[0] = ATTACHED_RANDOM_RANGE(28.0f, 42.0f);
-        first = func_150ADA20();
-        second = func_150ADA20();
-        currentVariant = variant;
-        func_15102B38(owner, D_80088988, &D_800A0F70[currentVariant],
-                     &D_800A0F88[currentVariant], parameters, first % 3 + 4,
-                     second % 156 + 100, ATTACHED_RANDOM_RANGE(400.0f, 700.0f),
-                     &point, 255, 0, -1, selector, context);
+    f32 randomRange;
+    u32 second, first;
+
+    if (owner->unk1D4 == NULL) {
+        return;
     }
+
+    input = &D_800A0F70[variant];
+    output = &point;
+    func_15145EA4(&input, &output,
+                 (u8 *)owner->unk1D4 + D_80088988 * 64, 1);
+    parameters[1] = ATTACHED_RANDOM_RANGE(2.0f, 3.0f);
+    parameters[0] = ATTACHED_RANDOM_RANGE(28.0f, 42.0f);
+    first = func_150ADA20();
+    second = func_150ADA20();
+    currentVariant = variant;
+    randomRange = ATTACHED_RANDOM_RANGE(400.0f, 700.0f);
+    func_15102B38(owner, D_80088988, &D_800A0F70[currentVariant],
+                 &D_800A0F88[currentVariant], parameters, first % 3 + 4,
+                 second % 156 + 100, randomRange,
+                 &point, 255, 0, -1, selector, context);
 }
