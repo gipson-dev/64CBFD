@@ -1,8 +1,12 @@
 # Current Decomp Status
 
+## Game payload copy - 2026-12-26
+
+[Note 4396](WORKING_NOTES/4396-game-payload-copy-guards-20261226.md) records three fewer guards for createActorWithPayload. Seven remain. Direct matches remain at 4,756 of 5,919 (80.35%), including 4,141 of 5,246 Game functions (78.94%). All linked C functions and the complete US ROM match retail.
+
 ## Game actor slot exchange - 2026-12-26
 
-[Note 4395](WORKING_NOTES/4395-game-actor-slot-exchange-guards-20261226.md) records 16 fewer guards for exchangeActorSlots. Sixteen remain. Direct matches remain at 4,756 of 5,919 (80.35%), including 4,141 of 5,246 Game functions (78.94%). All linked C functions and the complete US ROM match retail.
+[Note 4395](WORKING_NOTES/4395-game-actor-slot-exchange-guards-20261226.md) records 16 fewer guards for exchangeActorSlots. Thirty-one remain. Direct matches remain at 4,756 of 5,919 (80.35%), including 4,141 of 5,246 Game functions (78.94%). All linked C functions and the complete US ROM match retail.
 
 ## Game actor texture rotation - 2026-12-26
 

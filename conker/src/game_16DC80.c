@@ -37,8 +37,8 @@ u8 *func_151407D0(void *source, s32 size, u8 *descriptor, u8 kind, u8 mode,
     if (result != NULL) {
         payload = result + 0x110;
         memcpy(payload, source, size);
-        *(s32 *)(payload + 0x44) = 0;
         payload[0x59] = selector;
+        *(s32 *)(payload + 0x44) = 0;
         goto finalize;
     }
     return NULL;

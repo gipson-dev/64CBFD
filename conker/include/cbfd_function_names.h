@@ -697,4 +697,6 @@
 
 #define func_15062800 exchangeActorSlots
 
+#define func_151407D0 createActorWithPayload
+
 #endif
