@@ -9,7 +9,7 @@ extern s32 (*D_8008FAF0[])(u8 *, void *, s32);
 extern s32 (*D_8008FAF8[])(u8 *);
 void func_1516972C(u8 *);
 
-typedef struct { f32 x, y, z; } OwnerRibbonPosition32C8;
+#include "owner_points.h"
 extern u8 *D_800DBFF0;
 extern u8 D_80090DE8[];
 extern u32 D_800D2C9C, D_800A4AC8[];
@@ -24,15 +24,6 @@ extern s32 (*D_8008FB10[])(u8 *, s32 *, s32 *, s32 *, s32 *, s32 *,
     s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, u8 *, u8 *);
 
 
-typedef struct { OwnerRibbonPosition32C8 position, velocity; } OwnerPointRecord3A7C;
-typedef struct {
-    u8 header[0x10];
-    u8 flags;
-    u8 gap11[3];
-    OwnerRibbonPosition32C8 start, end;
-    u8 metadata[0x1C];
-    OwnerPointRecord3A7C points[10];
-} OwnerPoints3A7C;
 extern f32 D_800AA394, D_800AA398, D_800AA39C;
 
 extern f32 D_800AA3A0, D_800AA3A4, D_800AA3A8;
@@ -59,8 +50,6 @@ typedef struct {
 void func_15143134(f32 *, f32 *, u8 *);
 
 extern f32 D_800AA3C4;
-
-extern f32 D_800AA3C8;
 
 void func_1502EC34(u8 *, s32 *, s32 *, s32 *, s32 *);
 s32 func_151B498C(u8 *owner, s32 *mode1, s32 *mode2, s32 *envR, s32 *envG,
@@ -676,22 +665,6 @@ s32 func_151B4A14(u8 *owner, s32 *mode1, s32 *mode2, s32 *envR, s32 *envG,
             primR, primG, primB, primA, renderMode, bank, combine);
     }
     return result;
-}
-
-s32 func_151B4B78(OwnerPoints3A7C *owner) {
-    f32 x, step;
-    s32 i;
-
-    x = -1000.0f;
-    step = D_800AA3C8;
-    for (i = 0; i < 10; i++) {
-        owner->points[i].position.x = x;
-        owner->points[i].position.y = 0.0f;
-        owner->points[i].position.z = 0.0f;
-        x += step;
-    }
-    owner->flags &= ~2;
-    return 1;
 }
 
 void func_151B4C1C(u8 *arg0) {

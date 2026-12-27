@@ -54,6 +54,7 @@ def check_pool(obj, value, entry, size):
         0x150F4570: (328, 332), 0x151AF388: (4, 16), 0x151B50F4: (4, 16),
     }.get(entry, (0, 4))
     pairs = {
+        0x151B4B78: [(8, 12)],
         0x15074A94: [(44, 48), (108, 116), (68, 120), (128, 156), (164, 168), (196, 212)],
         0x1503ECA0: [(112, 124), (152, 160)],
         0x1504A2B0: [(12, 48), (84, 108), (140, 144)],
@@ -68,6 +69,13 @@ def check_pool(obj, value, entry, size):
         expected[lo] = [("R_MIPS_LO16", ".rodata")]
         addends[lo] = 4 * index
     start = fn["value"]
+    if entry == 0x151B4B78:
+        # The scheduling guards cover only the moved words. Check their entire
+        # dependency span before allowing the padder to reorder those stores.
+        from hashlib import sha256
+        digest = sha256(text[start:start+size]).hexdigest()
+        if digest != "17e1983f6c5945ae16d878f380fdec73cf251c13bca2d9caafa62e8e29b65e4f" or refs != expected:
+            raise ValueError("Unexpected fixed-span point loop or relocations")
     actual = {i-start: v for i, v in refs.items() if any(n == ".rodata" for _, n in v)}
     if (fn["size"] != size or actual != expected
             or any(text[start+i+2:start+i+4] != struct.pack(">H", addends.get(i, 0)) for i in expected)):
@@ -85,6 +93,7 @@ def check_bindings(owner, args):
                                           (0.2, 0.3, 1500., 0.3, 1300., 0.02), 0x15074A94, 232)],
                "game_83300.c.o.compact": [("actor_defaults", "D_8009962C", -10000., 0x1505F188, 272),
                                           ("path_steering", "D_8009968C", 0.0025, 0x150611E8, 1012)],
+               "generated_1E0560.c.o.compact": [("fixed_span_points", "D_800AA3C8", 2000. / 9., 0x151B4B78, 164)],
                "generated_64120.c.o.compact": [("mode_angle_pair", "D_80098648", 57.295776, 0x15038468, 440)],
                "generated_DC6B0.c.o.compact": [("directed_model", "D_8009F7D8", 0.7, 0x150B0094, 556)],
                "generated_F21D0.c.o.compact": [("primary", "D_800A03F4", 0.1, 0x150C4D20, 380)],

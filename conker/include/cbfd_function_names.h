@@ -806,4 +806,6 @@
 
 #define func_150104F0 resetSlotFadesAndInitObjectF6
 
+#define func_151B4B78 initializeFixedSpanPoints
+
 #endif

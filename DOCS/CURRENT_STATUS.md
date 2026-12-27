@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game fixed-span points - 2026-12-27
+
+[Note 4449](WORKING_NOTES/4449-game-fixed-span-points-20261227.md) records the recovered spacing literal for initializeFixedSpanPoints. Its 41 guard rows fell to 17. Compiler-only counts remain 4,808 of 5,919 (81.23%) overall and 4,193 of 5,246 (79.93%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game slot fade reset - 2026-12-27
 
 [Note 4448](WORKING_NOTES/4448-game-slot-fade-reset-20261227.md) records a compiler-only match for resetSlotFadesAndInitObjectF6 and removal of six guards. Direct counts reach 4,808 of 5,919 (81.23%) overall and 4,193 of 5,246 (79.93%) in Game. All linked functions and the complete US ROM match retail.
