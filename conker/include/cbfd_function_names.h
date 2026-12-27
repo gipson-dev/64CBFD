@@ -1073,4 +1073,6 @@
 
 #define func_150CD59C buildTransformedQuadVertices
 
+#define func_15079B30 executeActorScriptFieldCommand
+
 #endif

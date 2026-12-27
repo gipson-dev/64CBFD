@@ -1,5 +1,9 @@
 # Update Log
 
+## Game actor script field scheduling - 2026-12-27
+
+[Note 4583](WORKING_NOTES/4583-game-actor-script-fields-20261227.md) records the recovery of 19 guarded positions in executeActorScriptFieldCommand. There are 998 guarded functions remaining. Game now has 4,305 of 5,246 compiler-only matches (82.06%). The total is 4,921 of 5,919 (83.14%). All linked C functions and the complete US ROM match retail.
+
 ## Game transformed quad scheduling - 2026-12-27
 
 [Note 4582](WORKING_NOTES/4582-game-transformed-quad-20261227.md) records the recovery of eight guarded positions in buildTransformedQuadVertices. There are 998 guarded functions remaining. Game now has 4,305 of 5,246 compiler-only matches (82.06%). The total is 4,921 of 5,919 (83.14%). All linked C functions and the complete US ROM match retail.

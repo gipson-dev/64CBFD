@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """Exercise actor script command 0xC0 and its reused stack destination in MIPS."""
+import csv
 import itertools
 from pathlib import Path
+import shlex
 import struct
+import subprocess
+import tempfile
+
+from verify_ido_slots import GAME
 
 from unicorn import Uc, UC_ARCH_MIPS, UC_HOOK_CODE, UC_MODE_BIG_ENDIAN, UC_MODE_MIPS32
 from unicorn import mips_const as reg
 
-GAME = Path(__file__).resolve().parents[1] / "conker"
 ENTRY, LOOP, NEXT = 0x15079B30, 0x1507BCD0, 0x1507BD74
 SP, SCRIPT, SCRATCH = 0x801E0000, 0x80110000, 0x80120000
 TABLE, FIELDS, OPS = 0x80086A30, 0x8009A19C, 0x8009A1C8
@@ -152,10 +157,73 @@ def execute(image):
     return results
 
 
-def native(source):
-    import subprocess
-    import tempfile
+def compiler_image(retail, linked):
+    """Relocate IDO output without the word guards and check both switch tables."""
+    from tools.pad_generated_object import parse_object
+    from tools.experiments.game_actor_state_tick_integration import symbol_rows, elf_slot_offset
+    from tools.experiments.game_path_heading_turn_roles import bound_blob
 
+    name = "func_15079B30"
+    obj = "build/src/game_A28B0.c.o"
+    plan = subprocess.check_output(["make", "-Bn", obj], cwd=GAME, text=True)
+    command, = [shlex.split(line) for line in plan.splitlines()
+                if "/cc -c " in line and f" -o {obj}.compact " in line]
+
+    def slot(path):
+        text, functions, refs = parse_object(path)
+        start = functions[name]["value"]
+        assert functions[name]["size"] == 1012
+        end = start + 1012
+        return text[start:end], {i-start: rows for i, rows in refs.items() if start <= i < end}, start
+
+    with tempfile.TemporaryDirectory(dir="/tmp") as folder:
+        raw = Path(folder) / "script.o"
+        data = Path(folder) / "switches.bin"
+        subprocess.run([*command[:-2], raw, command[-1]], cwd=GAME, check=True)
+        code, refs, start = slot(raw)
+        subprocess.run(["mips-linux-gnu-objcopy", "-O", "binary", "-j", ".rodata", raw, data],
+                       check=True)
+        relocations = subprocess.check_output(
+            ["mips-linux-gnu-objdump", "-rj", ".rodata", raw], text=True)
+        text_refs = {int(parts[0], 16) for parts in map(str.split, relocations.splitlines())
+                     if parts[1:] == ["R_MIPS_32", ".text"]}
+        # IDO's field and operation tables are contiguous in this owner.
+        assert OPS - FIELDS == 11 * 4
+        first = 0x70
+        assert set(range(first, first + 18 * 4, 4)) <= text_refs
+        entries = struct.unpack_from(">18I", data.read_bytes(), first)
+        table = pack("18I", *(ENTRY + i - start for i in entries))
+        table_offset = 0x2275E0 + FIELDS - 0x80082B20
+        assert retail[table_offset:table_offset+72] == linked[table_offset:table_offset+72] == table
+
+    fitted, bindings, _ = slot(GAME / obj)
+    assert len(refs) == len(bindings) == 72
+    differences = [i for i in range(0, 1012, 4)
+                   if code[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
+    assert differences == [4*i for i in (4, 5, 6, 7, 8, 10, 27, 29, 52, 54)]
+    with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
+        guards = [r for r in csv.DictReader(stream) if r["function"] == name]
+    assert sorted(int(row["offset"], 0) for row in guards) == differences
+    for row in guards:
+        offset = int(row["offset"], 0)
+        for key, text, reloc in (("expected", code, refs), ("replacement", fitted, bindings)):
+            assert int(row[key], 0) == struct.unpack_from(">I", text, offset)[0]
+            label = "|".join(f"{kind}:{symbol}" for kind, symbol in reloc.get(offset, []))
+            assert row[key + "_relocations"] == (label or "-")
+
+    elf = (GAME / "build/conker.us.elf").read_bytes()
+    symbols = {n: r[1] for _, n, r, _ in symbol_rows(elf) if n}
+    symbols[".rodata"] = FIELDS - first
+    original = pack("253I", *bound_blob(fitted, bindings, symbols))
+    compiler = pack("253I", *bound_blob(code, refs, symbols))
+    pos = elf_slot_offset(elf, ENTRY, len(original))
+    offset = 0x2D4B0 + ENTRY - 0x15000000
+    assert original == elf[pos:pos+1012] == linked[offset:offset+1012] == retail[offset:offset+1012]
+    assert compiler[44:] == original[44:]
+    return retail[:offset] + compiler + retail[offset+1012:]
+
+
+def native(source):
     start = source.index("void func_15079B30(void) {")
     body = source[start:source.index("\n}", start)+2]
     harness = r"""
@@ -245,8 +313,11 @@ void _start(void) {
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable Python assertions")
-    retail = execute((GAME / "conker.us.bin").read_bytes())
+    original = (GAME / "conker.us.bin").read_bytes()
+    linked = (GAME / "build/conker.us.bin").read_bytes()
+    retail = execute(original)
     assert len(retail) == 240
-    assert execute((GAME / "build/conker.us.bin").read_bytes()) == retail
-    print("240 cases per image, 17 distinct switch destinations, stack reuse reproduced")
+    assert execute(linked) == retail
+    assert execute(compiler_image(original, linked)) == retail
+    print("240 cases each for retail, linked and raw IDO, 18 table entries and stack reuse verified")
     native((GAME / "src/game_A28B0.c").read_text())

@@ -2295,10 +2295,6 @@ s32 func_15078A60(s32 actorIndex) {
  * Fields 8 through 11 always operate on the executing actor. */
 void func_15079B30(void) {
     s32 index;
-    u32 *counter;
-    struct127 *savedActor;
-    s32 savedIndex;
-    u16 heading;
 
     switch (D_800D1891) {
     case 0:
@@ -2312,72 +2308,86 @@ void func_15079B30(void) {
         }
     }
 
-    switch (D_800D1892) {
-    case 1:
-        counter = (u32 *)&D_800CC2D0[index].unk2E4;
-        break;
-    case 2:
-        counter = (u32 *)&D_800CC2D0[index].unk2E8;
-        break;
-    case 3:
-        counter = (u32 *)&D_800CC2D0[index].unk2EC;
-        break;
-    case 4:
-    case 5:
-        savedActor = D_800D154C;
-        savedIndex = D_800C3E78;
-        D_800D154C = &D_800CC2D0[index];
-        D_800C3E78 = index;
-        if (D_800D154C->unk232 != D_800D1890) {
-            D_800D154C->unk232 = D_800D1890;
-            D_800D154C->unk218 = (struct216 *)func_1507BB28(0, D_800D154C->unk232);
-            D_800D154C->unk21C = 0;
-        }
-        D_800C3E78 = savedIndex;
-        D_800D154C = savedActor;
-        return;
-    case 6:
-#if defined(__sgi) && !defined(__GNUC__)
-        *(f32 *)&D_800CC2D0[index].padC8 = (f32)(u32)D_800D1890;
-#else
-        {
-            f32 value = D_800D1890;
-            __builtin_memcpy(&D_800CC2D0[index].padC8, &value, sizeof(value));
-        }
-#endif
-        return;
-    case 7:
-        D_800CC2D0[index].unkB8 = 0.0f;
-        return;
-    case 8:
-        heading = func_15079A98(D_800D154C->unk222);
-        if ((func_15079A98(D_800C3E78) - heading) & 0x8000) {
-            D_800D154C->unk221 = D_800D1890;
-        }
-        return;
-    case 9:
-        D_800D154C->unk244 = (D_800D1893 << 8) | D_800D1890;
-        return;
-    case 10:
-        D_800D154C->unk236 = D_800D154C->unk23D + (s8)D_800D1890;
-        return;
-    case 11:
-        D_800D154C->pad22A = D_800D1890;
-        return;
-#if !defined(__sgi) || defined(__GNUC__)
-    /* Retail reuses sp+0x28 for invalid selectors. Reject them on hosts. */
-    default:
-        return;
-#endif
-    }
+    {
+        u32 *counter;
 
-    switch (D_800D1893) {
-    case 0: *counter = D_800D1890; break;
-    case 1: (*counter)--; break;
-    case 2: *counter += D_800BE9E4; break;
-    case 3: (*counter)++; break;
-    case 4: *counter -= D_800BE9E4; break;
-    case 5: *counter -= D_800CC264; break;
-    case 6: *counter += D_800CC264; break;
+        switch (D_800D1892) {
+        case 1:
+            counter = (u32 *)&D_800CC2D0[index].unk2E4;
+            break;
+        case 2:
+            counter = (u32 *)&D_800CC2D0[index].unk2E8;
+            break;
+        case 3:
+            counter = (u32 *)&D_800CC2D0[index].unk2EC;
+            break;
+        case 4:
+        case 5: {
+            struct127 *savedActor;
+            s32 savedIndex;
+
+            savedActor = D_800D154C;
+            savedIndex = D_800C3E78;
+            D_800D154C = &D_800CC2D0[index];
+            D_800C3E78 = index;
+            if (D_800D154C->unk232 != D_800D1890) {
+                D_800D154C->unk232 = D_800D1890;
+                D_800D154C->unk218 = (struct216 *)func_1507BB28(0, D_800D154C->unk232);
+                D_800D154C->unk21C = 0;
+            }
+            D_800C3E78 = savedIndex;
+            D_800D154C = savedActor;
+            return;
+        }
+        case 6:
+#if defined(__sgi) && !defined(__GNUC__)
+            *(f32 *)&D_800CC2D0[index].padC8 = (f32)(u32)D_800D1890;
+#else
+            {
+                f32 value = D_800D1890;
+                __builtin_memcpy(&D_800CC2D0[index].padC8, &value, sizeof(value));
+            }
+#endif
+            return;
+        case 7:
+            D_800CC2D0[index].unkB8 = 0.0f;
+            return;
+        case 8: {
+            u16 heading;
+
+            heading = func_15079A98(D_800D154C->unk222);
+            if ((func_15079A98(D_800C3E78) - heading) & 0x8000) {
+                D_800D154C->unk221 = D_800D1890;
+            }
+            return;
+        }
+        case 9: {
+            u16 packedValue = (D_800D1893 << 8) | D_800D1890;
+
+            D_800D154C->unk244 = packedValue;
+            return;
+        }
+        case 10:
+            D_800D154C->unk236 = D_800D154C->unk23D + (s8)D_800D1890;
+            return;
+        case 11:
+            D_800D154C->pad22A = D_800D1890;
+            return;
+#if !defined(__sgi) || defined(__GNUC__)
+        /* Retail reuses sp+0x28 for invalid selectors. Reject them on hosts. */
+        default:
+            return;
+#endif
+        }
+
+        switch (D_800D1893) {
+        case 0: *counter = D_800D1890; break;
+        case 1: (*counter)--; break;
+        case 2: *counter += D_800BE9E4; break;
+        case 3: (*counter)++; break;
+        case 4: *counter -= D_800BE9E4; break;
+        case 5: *counter -= D_800CC264; break;
+        case 6: *counter += D_800CC264; break;
+        }
     }
 }
