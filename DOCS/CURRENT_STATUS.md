@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game ground contact effect - 2026-12-27
+
+[Note 4567](WORKING_NOTES/4567-game-ground-contact-20261227.md) records the direct compiler match for updateGroundContactEffect and removal of all 17 guards. Game reached 4,295 of 5,246 compiler-only matches (81.87%). The total reached 4,911 of 5,919 (82.97%). All linked C functions and the complete US ROM match retail.
+
 ## Game tapered triangle renderer - 2026-12-27
 
 [Note 4566](WORKING_NOTES/4566-game-tapered-triangle-20261227.md) records 71 guards removed from drawTaperedTriangle. The function retains 37 guards. Compiler-only matches remain at 4,910 of 5,919 (82.95%). All linked C functions and the complete US ROM match retail.

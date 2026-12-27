@@ -1045,4 +1045,6 @@
 
 #define func_151564F8 drawTaperedTriangle
 
+#define func_1516A3F4 updateGroundContactEffect
+
 #endif

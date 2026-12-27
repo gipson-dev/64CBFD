@@ -157,32 +157,32 @@ void func_1516A3F4(u8 *record) {
     height = *(s32 *)(record + 0x14);
     if (height >= threshold) {
         func_1510F800(0);
-        height = func_1510F8D8(*(s16 *)(record + 0x20), *(s16 *)(record + 0x22), *(s16 *)(record + 0x24), 0);
-        *(s32 *)(record + 0x14) = height;
+        *(s32 *)(record + 0x14) = height = func_1510F8D8(
+            *(s16 *)(record + 0x20), *(s16 *)(record + 0x22), *(s16 *)(record + 0x24), 0);
     }
     if (height >= threshold) {
         *(s16 *)(record + 0x38) = 0;
         if ((s32)((u32)threshold - (u32)height) < 50) {
+            effect.tag = D_8008CADC;
             effect.zero = 0;
             effect.extent = 256;
-            effect.tag = D_8008CADC;
             effect.x = *(s16 *)(record + 0x20);
             effect.y = (s32)((u32)*(s32 *)(record + 0x14) + 10u);
             effect.z = *(s16 *)(record + 0x24);
             alpha = record[0x3B];
             effect.flag = 0;
-            effect.type = 3;
             value = ((s32)alpha << 12) / 5100 + 204;
             effect.size1 = value;
             effect.size2 = value;
             effect.alpha = alpha;
+            effect.type = 3;
             func_15167AD8(&effect, record[0x0C], record[1]);
         }
     } else {
-        height = (s32)((f32)*(s16 *)(record + 0x26) * D_800A6CC8);
-        threshold = (s32)((f32)*(s16 *)(record + 0x28) * D_800A6CC8);
-        *(s16 *)(record + 0x26) = height;
-        *(s16 *)(record + 0x28) = threshold;
+        /* Both components use the same damping factor before truncation. */
+        f32 scale = D_800A6CC8;
+        *(s16 *)(record + 0x26) = (s32)((f32)*(s16 *)(record + 0x26) * scale);
+        *(s16 *)(record + 0x28) = (s32)((f32)*(s16 *)(record + 0x28) * scale);
     }
 }
 
