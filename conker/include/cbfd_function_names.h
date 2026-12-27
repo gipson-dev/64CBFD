@@ -774,4 +774,6 @@
 
 #define func_1502EE8C classifyActorChannelStep
 
+#define func_1502C6E8 updateActorDistanceTier
+
 #endif
