@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game oscillation pulse - 2026-12-27
+
+[Note 4434](WORKING_NOTES/4434-game-oscillation-pulse-20261227.md) records a direct match for updateOscillationAndPulse and seven fewer guard rows. Direct counts reach 4,795 of 5,919 (81.01%) overall and 4,180 of 5,246 (79.68%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game actor distance tier - 2026-12-27
 
 [Note 4433](WORKING_NOTES/4433-game-actor-distance-tier-20261227.md) records a direct match for updateActorDistanceTier and 163 fewer guard rows. Direct counts reach 4,794 of 5,919 (80.99%) overall and 4,179 of 5,246 (79.66%) in Game. All linked functions and the complete US ROM match retail.

@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "particle_update.h"
 typedef struct {
     f32 base;
     f32 amplitude;
@@ -44,7 +45,7 @@ typedef struct {
 extern f32 D_800BE9A4;
 f32 func_15144B68(f32 arg0);
 
-/* Non-matching placeholders for the text-only asm slice asm/1E5FF0.s. */
+/* Oscillating motion callbacks. */
 
 /* Advance the oscillating field, phase and planar coordinates. */
 s32 func_151B8B40(OscillatingMotionRecord *record) {
@@ -56,12 +57,16 @@ s32 func_151B8B40(OscillatingMotionRecord *record) {
     return 1;
 }
 
-void func_151B8BE0(u8 *arg0, s32 arg1) {
-    *(f32 *) (arg0 + 0x44) = sinf(*(f32 *) (arg0 + 0x58)) *
-        *(f32 *) (arg0 + 0x64) + *(f32 *) (arg0 + 0x5C);
-    *(f32 *) (arg0 + 0x58) += *(f32 *) (arg0 + 0x60) * D_800BE9A4;
-    *(f32 *) (arg0 + 0x58) = func_15144B68(*(f32 *) (arg0 + 0x58));
-    func_151D9450(arg0, arg1);
+struct PulseOwner151D9450;
+s32 func_151D9450(struct PulseOwner151D9450 *, void *);
+
+/* The particle callback uses velocity as phase, base and rate, and gravity as amplitude.
+ * The dispatcher keeps the particle alive when the scale update returns nonzero. */
+s32 func_151B8BE0(Particle151303EC *particle, Vec151303EC *previous) {
+    particle->pos.y = particle->velocity.y + particle->gravity * sinf(particle->velocity.x);
+    particle->velocity.x += particle->velocity.z * D_800BE9A4;
+    particle->velocity.x = func_15144B68(particle->velocity.x);
+    return func_151D9450((struct PulseOwner151D9450 *)particle, previous);
 }
 
 /* Advance the embedded oscillation, phase and planar coordinates. */

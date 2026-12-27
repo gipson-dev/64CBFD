@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "particle_update.h"
 extern f32 D_800BE9A4;
 typedef struct { s32 a, b, c; } ThreeWord15D730;
 void func_15169260(void *, s32, s32, u8);
@@ -97,24 +98,7 @@ void *func_151303BC(void *arg0, u8 arg1, s32 arg2) {
     return func_15130374(arg0, arg1, arg2, 0xFF, 0);
 }
 
-typedef struct {
-    f32 x, y, z;
-} Vec151303EC;
-typedef struct {
-    u8 pad[26];
-    s16 life;
-    s32 frame, step;
-    u8 pad36[7], alpha, pad44, sprite;
-    s16 fade, decay, resize;
-    f32 rate, width, height;
-    Vec151303EC pos;
-    u8 pad76[12];
-    Vec151303EC velocity;
-    f32 gravity;
-    u32 flags;
-    u8 pad108[6];
-    s8 update, finish;
-} Particle151303EC;
+
 typedef struct {
     u8 count, pad[11];
 } ParticleSprite151303EC;

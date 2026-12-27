@@ -776,4 +776,6 @@
 
 #define func_1502C6E8 updateActorDistanceTier
 
+#define func_151B8BE0 updateOscillationAndPulse
+
 #endif
