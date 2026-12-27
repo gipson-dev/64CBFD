@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game side-offset effect constructor - 2026-12-27
+
+[Note 4571](WORKING_NOTES/4571-game-side-offset-constructor-20261227.md) records the direct match for createSideOffsetEffect and removal of all 51 guards. Game reached 4,297 of 5,246 compiler-only matches (81.91%). The total reached 4,913 of 5,919 (83.00%). All linked C functions and the complete US ROM match retail.
+
 ## Game owner descriptor preset - 2026-12-27
 
 [Note 4570](WORKING_NOTES/4570-game-owner-preset-20261227.md) records two more direct vector stores in submitOwnerDescriptorPreset. Nine guards remain in the function. Game holds at 4,296 of 5,246 compiler-only matches (81.89%). The total remains 4,912 of 5,919 (82.99%). All linked C functions and the complete US ROM match retail.

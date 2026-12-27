@@ -216,13 +216,14 @@ u8 *func_1519F1C8(u8 *state, u8 mode) {
 
     color = func_151D8E20();
     /* Reserved fields and a failed position query retain their stack bytes. */
+    packet.phase = 0.0f;
+    packet.state = state;
     request.flags = 0x42;
     request.lifetime = 300;
     request.count = 10;
     packet.duration = 200;
-    packet.style = 3;
-    packet.state = state;
     packet.kind = 6;
+    packet.style = 3;
     packet.first = 0x55;
     packet.second = 3;
     packet.third = 0x55;
@@ -238,13 +239,13 @@ u8 *func_1519F1C8(u8 *state, u8 mode) {
     packet.scale = D_800A8CE8;
     packet.speed = D_800A8CEC;
     packet.limit = 1.0f;
-    packet.phase = 0.0f;
     packet.elapsed = 0.0f;
-    request.mode = mode;
     packet.rate = 1.5f;
+    request.mode = mode;
     packet.referenceX = *(f32 *)(actor + 0x14);
     packet.referenceZ = *(f32 *)(actor + 0x1C);
-    if (func_1519EF90((u8 *)&packet, mode, (f32 *)&request.position)) {
+    /* Widen the saved mode before the byte argument conversion to keep the retail mask. */
+    if (func_1519EF90((u8 *)&packet, (u32)mode, (f32 *)&request.position)) {
         packet.position = request.position;
         request.flags |= 4;
     }

@@ -1051,4 +1051,6 @@
 
 #define func_15030AF4 createActorAnimationNode
 
+#define func_1519F1C8 createSideOffsetEffect
+
 #endif
