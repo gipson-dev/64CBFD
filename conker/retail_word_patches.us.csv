@@ -42748,14 +42748,6 @@ game_6D800,func_15040A78,0x1DC,0x03002025,0x01C02025,-,-,"Normalize qualified in
 game_6D800,func_15040A78,0x1E0,0x33050003,0x31C50003,-,-,"Normalize qualified interpreter register and stack allocation, switch scheduling, and legal segment end binding",,,false
 game_6D800,func_15040A78,0x228,0x5020FF91,0x5020FF90,-,-,"Normalize qualified interpreter register and stack allocation, switch scheduling, and legal segment end binding",,,false
 game_6D800,func_15040A78,0x230,0x5CE0FF8F,0x5CE0FF8E,-,-,"Normalize qualified interpreter register and stack allocation, switch scheduling, and legal segment end binding",,,false
-generated_FA360,func_150CD59C,0x0A0,0xC604002C,0x4480A000,-,-,Normalize closed quad join schedules and actor-to-loop saved-role lifetime,,,false
-generated_FA360,func_150CD59C,0x0AC,0xC604002C,0x4480A000,-,-,Normalize closed quad join schedules and actor-to-loop saved-role lifetime,,,false
-generated_FA360,func_150CD59C,0x0B0,0x4480A000,0x27B4008C,-,-,Normalize closed quad join schedules and actor-to-loop saved-role lifetime,,,false
-generated_FA360,func_150CD59C,0x0B4,0x27B4008C,0xC604002C,-,-,Normalize closed quad join schedules and actor-to-loop saved-role lifetime,,,false
-generated_FA360,func_150CD59C,0x0B8,0xE7A4005C,0x02802025,-,-,Normalize closed quad join schedules and actor-to-loop saved-role lifetime,,,false
-generated_FA360,func_150CD59C,0x0BC,0xC6060030,0xE7A4005C,-,-,Normalize closed quad join schedules and actor-to-loop saved-role lifetime,,,false
-generated_FA360,func_150CD59C,0x0C0,0xE7B40064,0xC6060030,-,-,Normalize closed quad join schedules and actor-to-loop saved-role lifetime,,,false
-generated_FA360,func_150CD59C,0x0C4,0x02802025,0xE7B40064,-,-,Normalize closed quad join schedules and actor-to-loop saved-role lifetime,,,false
 generated_FA360,func_150CD59C,0x12C,0x00008825,0x2413000C,-,-,Normalize closed quad join schedules and actor-to-loop saved-role lifetime,,,false
 generated_FA360,func_150CD59C,0x130,0x2413000C,0x27B2005C,-,-,Normalize closed quad join schedules and actor-to-loop saved-role lifetime,,,false
 generated_FA360,func_150CD59C,0x140,0x27B2005C,0xE7A600C0,-,-,Normalize closed quad join schedules and actor-to-loop saved-role lifetime,,,false

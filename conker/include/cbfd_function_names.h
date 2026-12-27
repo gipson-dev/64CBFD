@@ -1071,4 +1071,6 @@
 
 #define func_1519D454 updateAttachmentParticleRing
 
+#define func_150CD59C buildTransformedQuadVertices
+
 #endif

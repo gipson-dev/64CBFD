@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game transformed quad scheduling - 2026-12-27
+
+[Note 4582](WORKING_NOTES/4582-game-transformed-quad-20261227.md) records the recovery of eight guarded positions in buildTransformedQuadVertices. There are 998 guarded functions remaining. Game now has 4,305 of 5,246 compiler-only matches (82.06%). The total is 4,921 of 5,919 (83.14%). All linked C functions and the complete US ROM match retail.
+
 ## Game attachment particle scheduling - 2026-12-27
 
 [Note 4581](WORKING_NOTES/4581-game-attachment-particles-20261227.md) records the recovery of 12 of 14 guarded positions in updateAttachmentParticleRing. There are 998 guarded functions remaining. Game now has 4,305 of 5,246 compiler-only matches (82.06%). The total is 4,921 of 5,919 (83.14%). All linked C functions and the complete US ROM match retail.

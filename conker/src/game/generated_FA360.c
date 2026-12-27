@@ -179,7 +179,6 @@ Vtx *func_150CD59C(void *inputOwner, s16 view) {
     f32 corners[4][3];
     u8 i;
     u8 fresh;
-    f32 zero;
 
     func_151D5D60(owner->buffers, view, 0x40, &cursor, &fresh);
     first = cursor;
@@ -191,36 +190,40 @@ Vtx *func_150CD59C(void *inputOwner, s16 view) {
     } else {
         return NULL;
     }
-    zero = 0.0f;
-    corners[0][0] = owner->halfWidth;
-    corners[0][1] = owner->halfHeight;
-    corners[0][2] = zero;
-    corners[1][0] = -owner->halfWidth;
-    corners[1][1] = owner->halfHeight;
-    corners[1][2] = zero;
-    corners[2][0] = -owner->halfWidth;
-    corners[2][1] = -owner->halfHeight;
-    corners[2][2] = zero;
-    corners[3][0] = owner->halfWidth;
-    corners[3][1] = -owner->halfHeight;
-    corners[3][2] = zero;
-    func_150A8050(matrix, owner->rotationX, owner->rotationY, owner->rotationZ);
-    matrix[3][0] = owner->x;
-    matrix[3][1] = owner->y;
-    matrix[3][2] = owner->z;
-    if (owner->field114 < zero) {
-        matrix[3][0] += owner->velocityX;
-        matrix[3][1] += owner->velocityY;
-        matrix[3][2] += owner->velocityZ;
-    }
-    for (i = 0; i < 4; i++) {
-        func_150A7960(matrix, corners[i][0], corners[i][1], zero,
-                     &corners[i][0], &corners[i][1], &corners[i][2]);
-        cursor->v.ob[0] = (s32)corners[i][0];
-        cursor->v.ob[1] = (s32)corners[i][1];
-        cursor->v.ob[2] = (s32)corners[i][2];
-        cursor->v.flag = 0;
-        cursor++;
+    {
+        f32 zero;
+
+        zero = 0.0f;
+        corners[0][0] = owner->halfWidth;
+        corners[0][1] = owner->halfHeight;
+        corners[0][2] = zero;
+        corners[1][0] = -owner->halfWidth;
+        corners[1][1] = owner->halfHeight;
+        corners[1][2] = zero;
+        corners[2][0] = -owner->halfWidth;
+        corners[2][1] = -owner->halfHeight;
+        corners[2][2] = zero;
+        corners[3][0] = owner->halfWidth;
+        corners[3][1] = -owner->halfHeight;
+        corners[3][2] = zero;
+        func_150A8050(matrix, owner->rotationX, owner->rotationY, owner->rotationZ);
+        matrix[3][0] = owner->x;
+        matrix[3][1] = owner->y;
+        matrix[3][2] = owner->z;
+        if (owner->field114 < zero) {
+            matrix[3][0] += owner->velocityX;
+            matrix[3][1] += owner->velocityY;
+            matrix[3][2] += owner->velocityZ;
+        }
+        for (i = 0; i < 4; i++) {
+            func_150A7960(matrix, corners[i][0], corners[i][1], zero,
+                         &corners[i][0], &corners[i][1], &corners[i][2]);
+            cursor->v.ob[0] = (s32)corners[i][0];
+            cursor->v.ob[1] = (s32)corners[i][1];
+            cursor->v.ob[2] = (s32)corners[i][2];
+            cursor->v.flag = 0;
+            cursor++;
+        }
     }
     return first;
 }
