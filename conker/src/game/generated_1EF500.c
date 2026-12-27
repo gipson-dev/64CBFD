@@ -657,7 +657,6 @@ void func_151C329C(struct17 *point, u8 channel, s32 request) {
     ImpactParticle particle;
     Header header;
     Header2 coordinates;
-    u32 firstFlag;
 
     packet.baseCount = 5;
     packet.countRange = 7;
@@ -742,8 +741,17 @@ void func_151C329C(struct17 *point, u8 channel, s32 request) {
     particle.acceleration.unk8 = 0.0f;
     particle.parameter = 0.0f;
     particle.scale = 1.0f;
-    firstFlag = (func_150ADA20() & 1) ? 0x40 : 0;
-    particle.flags58 = ((func_150ADA20() & 1) ? 0x80 : 0) | 1 | firstFlag | 0xC200;
+    /* IDO draws bit 6 first in this expression. Make that order explicit elsewhere. */
+#if defined(__sgi) && !defined(__GNUC__)
+    particle.flags58 = 1 | ((func_150ADA20() & 1) ? 0x40 : 0)
+                         | ((func_150ADA20() & 1) ? 0x80 : 0) | 0xC200;
+#else
+    {
+        u32 firstFlag = (func_150ADA20() & 1) ? 0x40 : 0;
+        u32 secondFlag = (func_150ADA20() & 1) ? 0x80 : 0;
+        particle.flags58 = 0xC201 | firstFlag | secondFlag;
+    }
+#endif
     particle.value60 = 6;
     particle.value61 = 6;
     particle.value62 = -1;
@@ -772,7 +780,6 @@ void func_151C36D8(struct17 *point, u8 channel, s32 request) {
     ImpactParticle particle;
     Header header;
     Header2 coordinates;
-    u32 firstFlag;
 
     packet.baseCount = 8;
     packet.countRange = 6;
@@ -857,8 +864,17 @@ void func_151C36D8(struct17 *point, u8 channel, s32 request) {
     particle.acceleration.unk8 = 0.0f;
     particle.parameter = 0.0f;
     particle.scale = 1.0f;
-    firstFlag = (func_150ADA20() & 1) ? 0x40 : 0;
-    particle.flags58 = ((func_150ADA20() & 1) ? 0x80 : 0) | 1 | firstFlag | 0xC200;
+    /* IDO draws bit 6 first in this expression. Make that order explicit elsewhere. */
+#if defined(__sgi) && !defined(__GNUC__)
+    particle.flags58 = 1 | ((func_150ADA20() & 1) ? 0x40 : 0)
+                         | ((func_150ADA20() & 1) ? 0x80 : 0) | 0xC200;
+#else
+    {
+        u32 firstFlag = (func_150ADA20() & 1) ? 0x40 : 0;
+        u32 secondFlag = (func_150ADA20() & 1) ? 0x80 : 0;
+        particle.flags58 = 0xC201 | firstFlag | secondFlag;
+    }
+#endif
     particle.value60 = 6;
     particle.value61 = 6;
     particle.value62 = -1;

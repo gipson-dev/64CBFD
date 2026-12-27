@@ -82808,8 +82808,6 @@ generated_1C1150,func_15194FF4,0x17C,0x11400016,0x11400017,-,-,Adjust preset bra
 generated_1C1150,func_15194FF4,0x19C,0x5060000F,0x50600010,-,-,Adjust preset branch over retail return delay slot,,,false
 generated_1C1150,func_15194FF4,0x1A4,0x1000000C,0xA06F01AC,-,-,Schedule attachment flag before branch and restore saved return address in delay slot,,,false
 generated_1C1150,func_15194FF4,0x1A8,0xA06F01AC,0x1000000D,-,-,Schedule attachment flag before branch and restore saved return address in delay slot,0x8FBF002C,-,false
-generated_1EF500,func_151C329C,0x2F8,0xAFA30044,0xAFA30040,-,-,Bind first particle flag spill to retail stack slot,,,false
-generated_1EF500,func_151C329C,0x304,0x8FA30044,0x8FA30040,-,-,Bind first particle flag spill to retail stack slot,,,false
 generated_1EF500,func_151C329C,0x318,0x01C3C825,0x01C37825,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
 generated_1EF500,func_151C329C,0x31C,0x8FAE0148,0x93B90147,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
 generated_1EF500,func_151C329C,0x320,0x93AD0147,0x8FA80148,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
@@ -82852,8 +82850,6 @@ generated_1EF500,func_151C329C,0x3FC,0xAFA80014,0xAFB80014,-,-,Normalize particl
 generated_1EF500,func_151C329C,0x400,0xAFB90010,0xAFAF0010,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
 generated_1EF500,func_151C329C,0x41C,0xAFB80024,0xAFAA0024,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
 generated_1EF500,func_151C329C,0x424,0xAFA90028,0xAFAB0028,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
-generated_1EF500,func_151C36D8,0x2F0,0xAFA30044,0xAFA30040,-,-,Bind first particle flag spill to retail stack slot,,,false
-generated_1EF500,func_151C36D8,0x2FC,0x8FA30044,0x8FA30040,-,-,Bind first particle flag spill to retail stack slot,,,false
 generated_1EF500,func_151C36D8,0x310,0x01A34025,0x01A37025,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
 generated_1EF500,func_151C36D8,0x314,0x8FAD0148,0x93A80147,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
 generated_1EF500,func_151C36D8,0x318,0x93AC0147,0x8FAF0148,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false

@@ -916,4 +916,7 @@
 
 #define func_15103C14 playActorSoundVariantWithCooldown
 
+#define func_151C329C emitPointImpactEffects
+#define func_151C36D8 emitShortPointBurstEffects
+
 #endif
