@@ -816,4 +816,6 @@
 
 #define func_151347CC handleOwnerReferenceEvent
 
+#define func_151CDB94 fadeTrailByHeight
+
 #endif

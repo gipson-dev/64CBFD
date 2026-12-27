@@ -46730,17 +46730,10 @@ generated_1FA770,func_151D09A8,0x45C,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R
 generated_1FA770,func_151D09A8,0x460,0xc436005c,0xc4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB0A0,Bind actor trail float literal,,,false
 generated_1FA770,func_151D09A8,0x464,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB0A4,Bind actor trail float literal,,,false
 generated_1FA770,func_151D09A8,0x468,0xc4340060,0xc4340000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB0A4,Bind actor trail float literal,,,false
-generated_1FA770,func_151CDB94,0x09C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAFE4,Bind height fade literal to its original data owner,,,false
-generated_1FA770,func_151CDB94,0x0A0,0xC4260064,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAFE4,Bind height fade literal to its original data owner,,,false
-generated_1FA770,func_151CDB94,0x0A4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAFE8,Bind height fade literal to its original data owner,,,false
-generated_1FA770,func_151CDB94,0x0A8,0xC4360068,0xC4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAFE8,Bind height fade literal to its original data owner,,,false
-generated_1FA770,func_151CDB94,0x0B4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAFEC,Bind height fade literal to its original data owner,,,false
-generated_1FA770,func_151CDB94,0x0BC,0xC432006C,0xC4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAFEC,Bind height fade literal to its original data owner,,,false
-generated_1FA770,func_151CDB94,0x10C,0x460C2182,0x46046182,-,-,Preserve retail source operand order for the height fade multiply,,,false
 generated_1FA770,func_151D15D0,0x0E0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB0A8,Bind trail literal to its original data owner,,,false
-generated_1FA770,func_151D15D0,0x0F8,0xC4260070,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB0A8,Bind trail literal to its original data owner,,,false
+generated_1FA770,func_151D15D0,0x0F8,0xC4260064,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB0A8,Bind trail literal to its original data owner,,,false
 generated_1FA770,func_151D15D0,0x2EC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB0AC,Bind trail literal to its original data owner,,,false
-generated_1FA770,func_151D15D0,0x330,0xC4280074,0xC4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB0AC,Bind trail literal to its original data owner,,,false
+generated_1FA770,func_151D15D0,0x330,0xC4280068,0xC4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB0AC,Bind trail literal to its original data owner,,,false
 generated_1FA770,func_151D15D0,0x02C,0x24090028,0x44809000,-,-,Schedule independent trail stride and floating zero,,,false
 generated_1FA770,func_151D15D0,0x038,0x44809000,0x24090028,-,-,Schedule independent trail stride and floating zero,,,false
 generated_1FA770,func_151D15D0,0x208,0x8082002E,0x8083002E,-,-,Swap v0 and v1 for the trail cursor and joint pointers,,,false
@@ -46788,9 +46781,9 @@ generated_1FA770,func_151D15D0,0x384,0xAC6D0024,0x24020001,-,-,Schedule trail re
 generated_1FA770,func_151D15D0,0x390,0xE4600020,0xE4400020,-,-,Swap v0 and v1 for the trail cursor and joint pointers,,,false
 generated_1FA770,func_151D15D0,0x394,0xE4600024,0xE4400024,-,-,Swap v0 and v1 for the trail cursor and joint pointers,,,false
 generated_1FA770,func_151CEC54,0x1CC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB00C,Bind ribbon threshold to its original data owner,,,false
-generated_1FA770,func_151CEC54,0x1D0,0xC4260078,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB00C,Bind ribbon threshold to its original data owner,,,false
+generated_1FA770,func_151CEC54,0x1D0,0xC426006C,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB00C,Bind ribbon threshold to its original data owner,,,false
 generated_1FA770,func_151CEC54,0x3A0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB010,Bind ribbon threshold to its original data owner,,,false
-generated_1FA770,func_151CEC54,0x420,0xC426007C,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB010,Bind ribbon threshold to its original data owner,,,false
+generated_1FA770,func_151CEC54,0x420,0xC4260070,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB010,Bind ribbon threshold to its original data owner,,,false
 generated_1FA770,func_151CEC54,0x1E8,0x450200B4,0x24090028,-,-,Hoist ribbon stride across the length test and preserve its target,,,false
 generated_1FA770,func_151CEC54,0x1EC,0x24020001,0x450200B3,-,-,Hoist ribbon stride across the length test and preserve its target,,,false
 generated_1FA770,func_151CEC54,0x1F0,0x80EE002E,0x24020001,-,-,Hoist ribbon stride across the length test and preserve its target,,,false
@@ -47561,7 +47554,7 @@ generated_1FA770,func_151D014C,0x348,0x46102202,0xE7A80124,-,-,Schedule independ
 generated_1FA770,func_151D014C,0x34C,0xE7A60120,0x3C010000,-,R_MIPS_HI16:D_800AB050,Bind the ribbon float to its original literal slot,,,false
 generated_1FA770,func_151D014C,0x350,0xE7A80124,0xC4220000,-,R_MIPS_LO16:D_800AB050,Bind the ribbon float to its original literal slot,,,false
 generated_1FA770,func_151D014C,0x354,0x3C010000,0xC7A600F4,R_MIPS_HI16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
-generated_1FA770,func_151D014C,0x358,0xC4220080,0x3C0141A0,R_MIPS_LO16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x358,0xC4220074,0x3C0141A0,R_MIPS_LO16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
 generated_1FA770,func_151D014C,0x35C,0xC7AA00F4,0x44817000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
 generated_1FA770,func_151D014C,0x360,0x3C0141A0,0xC7A000D0,-,-,Align private length amplitude and progress stack slots,,,false
 generated_1FA770,func_151D014C,0x364,0x44816000,0xC7AA00F8,-,-,Schedule independent ribbon geometry and cursor operations,,,false
@@ -47584,15 +47577,15 @@ generated_1FA770,func_151D014C,0x3A8,0x4500000B,0x460E0181,-,-,Schedule independ
 generated_1FA770,func_151D014C,0x3AC,0x00000000,0x3C010000,-,R_MIPS_HI16:D_800AB054,Bind the ribbon float to its original literal slot,,,false
 generated_1FA770,func_151D014C,0x3B0,0x460C0281,0xC42A0000,-,R_MIPS_LO16:D_800AB054,Bind the ribbon float to its original literal slot,,,false
 generated_1FA770,func_151D014C,0x3B4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB058,Bind the ribbon float to its original literal slot,,,false
-generated_1FA770,func_151D014C,0x3B8,0xC4260084,0xC4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB058,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x3B8,0xC4260078,0xC4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB058,Bind the ribbon float to its original literal slot,,,false
 generated_1FA770,func_151D014C,0x3BC,0x3C010000,0x460A3102,R_MIPS_HI16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
-generated_1FA770,func_151D014C,0x3C0,0xC4280088,0x00000000,R_MIPS_LO16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x3C0,0xC428007C,0x00000000,R_MIPS_LO16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
 generated_1FA770,func_151D014C,0x3C4,0x46065102,0x46082182,-,-,Schedule independent ribbon geometry and cursor operations,,,false
 generated_1FA770,func_151D014C,0x3C8,0x00000000,0x10000003,-,-,Schedule independent ribbon geometry and cursor operations,,,false
 generated_1FA770,func_151D014C,0x3CC,0x46082282,0xE7A600CC,-,-,Align private length amplitude and progress stack slots,,,false
 generated_1FA770,func_151D014C,0x3D0,0x10000003,0xC42A0000,-,R_MIPS_LO16:D_800AB05C,Bind the ribbon float to its original literal slot,,,false
 generated_1FA770,func_151D014C,0x3D4,0xE7AA00D0,0xE7AA00CC,-,-,Align private length amplitude and progress stack slots,,,false
-generated_1FA770,func_151D014C,0x3D8,0xC426008C,0x8EA10000,R_MIPS_LO16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x3D8,0xC4260080,0x8EA10000,R_MIPS_LO16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
 generated_1FA770,func_151D014C,0x3DC,0xE7A600D0,0x3C140100,-,-,Schedule independent ribbon geometry and cursor operations,,,false
 generated_1FA770,func_151D014C,0x3E0,0x8EA10000,0x36944008,-,-,Schedule independent ribbon geometry and cursor operations,,,false
 generated_1FA770,func_151D014C,0x3E4,0x4600A606,0xAD410000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
@@ -47682,7 +47675,7 @@ generated_1FA770,func_151D014C,0x534,0xA703000A,0xA5B30008,-,-,Schedule independ
 generated_1FA770,func_151D014C,0x538,0x44094000,0xA5A2000A,-,-,Schedule independent ribbon geometry and cursor operations,,,false
 generated_1FA770,func_151D014C,0x53C,0x00000000,0x46082181,-,-,Schedule independent ribbon geometry and cursor operations,,,false
 generated_1FA770,func_151D014C,0x540,0xA7090004,0x4600328D,-,-,Schedule independent ribbon geometry and cursor operations,,,false
-generated_1FA770,func_151D014C,0x544,0xC4240094,0x44195000,R_MIPS_LO16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x544,0xC4240088,0x44195000,R_MIPS_LO16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
 generated_1FA770,func_151D014C,0x548,0x8FAF0140,0x00000000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
 generated_1FA770,func_151D014C,0x54C,0x4604B580,0xA5B90004,-,-,Schedule independent ribbon geometry and cursor operations,,,false
 generated_1FA770,func_151D014C,0x550,0x25E80010,0xC4240000,-,R_MIPS_LO16:D_800AB060,Bind the ribbon float to its original literal slot,,,false
@@ -47736,7 +47729,7 @@ generated_1FA770,func_151D014C,0x60C,0x8FAA0140,0x8FAE0140,-,-,Schedule independ
 generated_1FA770,func_151D014C,0x610,0xA150000F,0xA1D0000E,-,-,Schedule independent ribbon geometry and cursor operations,,,false
 generated_1FA770,func_151D014C,0x614,0x8FAC0140,0x8FAA0140,-,-,Schedule independent ribbon geometry and cursor operations,,,false
 generated_1FA770,func_151D014C,0x618,0xA5930008,0xA150000F,-,-,Schedule independent ribbon geometry and cursor operations,,,false
-generated_1FA770,func_151D014C,0x61C,0xC4280098,0x8FAF0140,R_MIPS_LO16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x61C,0xC428008C,0x8FAF0140,R_MIPS_LO16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
 generated_1FA770,func_151D014C,0x620,0x8FB90140,0xA5F30008,-,-,Schedule independent ribbon geometry and cursor operations,,,false
 generated_1FA770,func_151D014C,0x624,0x4608C480,0xC42A0000,-,R_MIPS_LO16:D_800AB064,Bind the ribbon float to its original literal slot,,,false
 generated_1FA770,func_151D014C,0x628,0x4600910D,0x8FAB0140,-,-,Schedule independent ribbon geometry and cursor operations,,,false
@@ -47795,7 +47788,7 @@ generated_1FA770,func_151D014C,0x724,0x461AA500,0x461A8400,-,-,Align ribbon inte
 generated_1FA770,func_151D014C,0x728,0xC7AC00D8,0xC7AA00D4,-,-,Align private length amplitude and progress stack slots,,,false
 generated_1FA770,func_151D014C,0x72C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB068,Bind the ribbon float to its original literal slot,,,false
 generated_1FA770,func_151D014C,0x730,0x461C8400,0x461C7380,-,-,Align ribbon integer and floating register assignments,,,false
-generated_1FA770,func_151D014C,0x734,0xC42A009C,0xC4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB068,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x734,0xC42A0090,0xC4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB068,Bind the ribbon float to its original literal slot,,,false
 generated_1FA770,func_151D014C,0x738,0x26520001,0x4600B506,-,-,Carry the advanced ribbon phase to the next segment,,,false
 generated_1FA770,func_151D014C,0x73C,0x461E7380,0x461E6300,-,-,Align ribbon integer and floating register assignments,,,false
 generated_1FA770,func_151D014C,0x744,0xE7B400DC,0xE7B000DC,-,-,Align ribbon integer and floating register assignments,,,false

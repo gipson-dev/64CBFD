@@ -63,7 +63,7 @@ S_FILES   := $(filter-out $(GENERATED_SLICE_ASM_FILES),$(S_FILES))
 RADIAL_LITERAL_UNITS := radial_spray effect_payload
 RADIAL_LITERAL_SOURCES := $(addprefix $(SRC_DIR)/game/,$(addsuffix .c,$(RADIAL_LITERAL_UNITS)))
 EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game/surface_emitter.c \
-                          $(SRC_DIR)/game/motion_sampler.c $(SRC_DIR)/game/ground_emitter.c $(SRC_DIR)/game/child_emission.c \
+                          $(SRC_DIR)/game/motion_sampler.c $(SRC_DIR)/game/height_fade.c $(SRC_DIR)/game/ground_emitter.c $(SRC_DIR)/game/child_emission.c \
                           $(SRC_DIR)/game/owner_mode.c $(SRC_DIR)/game/actor_trail_effect.c \
                           $(SRC_DIR)/game/viewport_renderer.c $(SRC_DIR)/game/six_point_trail.c $(SRC_DIR)/game/timed_oscillation.c \
                           $(SRC_DIR)/game/resource_matrix.c $(SRC_DIR)/game/resource_effect_pair.c \
@@ -1438,10 +1438,11 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_155C90.c.o: RETAIL_RODATA_SYMBOL := D_800
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_155C90.c.o: RETAIL_POOL_CHECK := check_camera_angles_151287e0_pool.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_155C90.c.o: ../tools/check_camera_angles_151287e0_pool.py
 
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_1FA770.c.o: private RETAIL_LITERAL_UNITS := motion_sampler ground_emitter
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1FA770.c.o: private RETAIL_LITERAL_UNITS := motion_sampler height_fade ground_emitter
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1FA770.c.o: private RETAIL_LITERAL_motion_sampler := D_800AAFC8
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1FA770.c.o: private RETAIL_LITERAL_height_fade := D_800AAFE4
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1FA770.c.o: private RETAIL_LITERAL_ground_emitter := D_800AAFFC
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_1FA770.c.o: $(SRC_DIR)/game/motion_sampler.c $(SRC_DIR)/game/ground_emitter.c
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1FA770.c.o: $(SRC_DIR)/game/motion_sampler.c $(SRC_DIR)/game/height_fade.c $(SRC_DIR)/game/ground_emitter.c
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1FA770.c.o: include/game/motion_sampler.h include/game/height_result_71820.h include/structs.h
 
 # Each translation unit starts its own constant pool at its retail address.
