@@ -778,4 +778,6 @@
 
 #define func_151B8BE0 updateOscillationAndPulse
 
+#define func_1515B994 updateBurstMotionAndExtent
+
 #endif

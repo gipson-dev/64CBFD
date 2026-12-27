@@ -1018,20 +1018,6 @@ generated_142560,func_15116110,0x034,0x331900FF,0x318D00FF,-,-,Mask byte two thr
 generated_142560,func_15116110,0x038,0x30AF7FFF,0x310900FF,-,-,Mask byte three through retail's t1 lifetime,,,false
 generated_142560,func_15116110,0x040,0xAFB90014,0xAFA90014,-,-,Store byte three through retail's t1 lifetime,,,false
 generated_142560,func_15116110,0x044,0xAFA90018,0xAFAD0018,-,-,Store byte two through retail's t5 lifetime,,,false
-generated_188440,func_1515B994,0x010,0xC4800078,0xC4820078,-,-,Retain the old velocity in retail's f2 lifetime,,,false
-generated_188440,func_1515B994,0x018,0xC4820074,0xC48E0074,-,-,Retain acceleration in retail's f14 lifetime,,,false
-generated_188440,func_1515B994,0x020,0x460C0102,0x460C1102,-,-,Multiply timestep by the old velocity in f2,,,false
-generated_188440,func_1515B994,0x028,0x46028182,0x460E8182,-,-,Multiply the half constant by acceleration in f14,,,false
-generated_188440,func_1515B994,0x03C,0xE4860014,0xC48A0080,-,-,Load the secondary scale before storing the integrated position,,,false
-generated_188440,func_1515B994,0x040,0xC4640000,0xE4860014,-,-,Store the integrated position before reloading timestep,,,false
-generated_188440,func_1515B994,0x044,0xC486001C,0xC4640000,-,-,Reload timestep before advancing velocity,,,false
-generated_188440,func_1515B994,0x048,0x46041202,0x46047202,-,-,Multiply acceleration by the reloaded timestep,,,false
-generated_188440,func_1515B994,0x04C,0xC4840080,0x46081480,-,-,Add the velocity delta to the old velocity,,,false
-generated_188440,func_1515B994,0x050,0x46004480,0xE4920078,-,-,Store the advanced velocity before its retail reload,,,false
-generated_188440,func_1515B994,0x054,0xE4920078,0xC4860078,-,-,Reload the advanced velocity through retail's f6 lifetime,,,false
-generated_188440,func_1515B994,0x058,0xC48A0078,0x46023100,-,-,Sum the advanced and old velocities through retail's f4 lifetime,,,false
-generated_188440,func_1515B994,0x05C,0x46005380,0xC486007C,-,-,Load the secondary accumulator after the velocity sum,,,false
-generated_188440,func_1515B994,0x060,0x460E2202,0x46045202,-,-,Scale the summed velocity through retail's f8 lifetime,,,false
 game_A28B0,func_1507A4D4,0x004,0x3C180000,0x91CF0000,R_MIPS_HI16:D_800D1891,R_MIPS_LO16:D_800D1890,Load the first packed byte immediately through t7,,,false
 game_A28B0,func_1507A4D4,0x008,0x93180000,0x3C190000,R_MIPS_LO16:D_800D1891,R_MIPS_HI16:D_800D1891,Materialize the second packed byte address through t9,,,false
 game_A28B0,func_1507A4D4,0x00C,0x91CE0000,0x93280000,R_MIPS_LO16:D_800D1890,R_MIPS_LO16:D_800D1891,Load the second packed byte through t0,,,false

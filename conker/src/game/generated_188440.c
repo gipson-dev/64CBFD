@@ -223,7 +223,7 @@ void func_1515B62C(u8 *arg0, s16 *arg1, u8 arg2) {
 typedef struct {
     s16 slot;
     u8 retained02[2];
-    f32 field04, field08, field0C, field10;
+    f32 acceleration, velocity, baseExtent, extentScale;
     u32 retained14;
 } BurstPayload1515B674;
 typedef struct {
@@ -280,12 +280,12 @@ void func_1515B674(s16 slot) {
     work.descriptor.field3C = 32;
     remaining = 10;
     while (remaining--) {
-        work.payload.field04 = (func_150ADA68() * 105.0f + 105.0f) * 0.001f;
-        work.payload.field08 = (func_150ADA68() * 3008.0f) * 0.001f;
-        work.payload.field0C = (func_150ADA68() * 1579.0f + 489.0f) * 0.01f;
-        work.descriptor.scaleX = work.payload.field0C;
-        work.descriptor.scaleY = work.payload.field0C;
-        work.payload.field10 = (func_150ADA68() * 301.0f + 94.0f) * 0.01f;
+        work.payload.acceleration = (func_150ADA68() * 105.0f + 105.0f) * 0.001f;
+        work.payload.velocity = (func_150ADA68() * 3008.0f) * 0.001f;
+        work.payload.baseExtent = (func_150ADA68() * 1579.0f + 489.0f) * 0.01f;
+        work.descriptor.scaleX = work.payload.baseExtent;
+        work.descriptor.scaleY = work.payload.baseExtent;
+        work.payload.extentScale = (func_150ADA68() * 301.0f + 94.0f) * 0.01f;
         work.descriptor.x = func_150ADA68() * 200.0f + -100.0f;
         work.descriptor.y = func_150ADA68() * 148.0f + -100.0f;
         work.descriptor.resource = D_8008FD04[func_151D8E20()]();
@@ -298,21 +298,24 @@ void func_1515B674(s16 slot) {
     }
 }
 
-s32 func_1515B994(u8 *arg0) {
-    f32 velocity;
-    f32 acceleration;
-    f32 timestep;
-    f32 velocity_sum;
+typedef struct {
+    u8 reserved00[0x10];
+    f32 x, y, halfWidth, halfHeight;
+    u8 reserved20[0x50];
+    BurstPayload1515B674 motion;
+} BurstEffect1515B994;
 
-    velocity = *(f32 *) (arg0 + 0x78);
-    acceleration = *(f32 *) (arg0 + 0x74);
-    timestep = D_800BE9A4;
-    *(f32 *) (arg0 + 0x14) += velocity * timestep +
-        0.5f * acceleration * timestep;
-    *(f32 *) (arg0 + 0x78) = velocity + acceleration * D_800BE9A4;
-    velocity_sum = *(f32 *) (arg0 + 0x78) + velocity;
-    *(f32 *) (arg0 + 0x1C) += *(f32 *) (arg0 + 0x80) *
-        velocity_sum * 0.5f;
+/* Method 2 of D_8008ACC8. Recompute the extent from the spawn value each tick. */
+s32 func_1515B994(u8 *effect) {
+    BurstEffect1515B994 *burst = (BurstEffect1515B994 *)effect;
+    f32 oldVelocity = burst->motion.velocity;
+    f32 timestep = D_800BE9A4;
+    f32 acceleration = burst->motion.acceleration;
+
+    burst->y += oldVelocity * timestep + 0.5f * acceleration * timestep;
+    burst->motion.velocity += acceleration * D_800BE9A4;
+    burst->halfHeight = burst->motion.baseExtent +
+        burst->motion.extentScale * (burst->motion.velocity + oldVelocity) * 0.5f;
     return 1;
 }
 
