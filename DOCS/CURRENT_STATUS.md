@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game scaled sprite - 2026-12-27
+
+[Note 4562](WORKING_NOTES/4562-game-scaled-sprite-20261227.md) records all 31 guards removed from drawScaledSprite. Compiler-only matches reached 4,908 of 5,919 (82.92%). All linked C functions and the complete US ROM match retail.
+
 ## Game ring display list - 2026-12-27
 
 [Note 4561](WORKING_NOTES/4561-game-ring-display-list-20261227.md) records all five guards removed from submitRingDisplayList. Compiler-only matches reached 4,907 of 5,919 (82.90%). All linked C functions and the complete US ROM match retail.

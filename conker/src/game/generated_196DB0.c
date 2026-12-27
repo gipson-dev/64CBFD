@@ -81,7 +81,7 @@ typedef struct {
     u8 retained4A[2];
 } SpriteDraw15169A48;
 
-extern u32 D_800D2C9C, D_800A4AC8[];
+extern u32 D_800D2C9C, D_800A4AC8[][2];
 Gfx *func_1513F4E4(Gfx *, u8, u8 *);
 s32 func_15094F70(s32, structC1D70Source *, s32, u8 *, s32, s32, s32, s32, s32);
 Gfx *func_15142FBC(Gfx *, u32, u32, u8 *);
@@ -95,7 +95,7 @@ Gfx *func_15169A48(Gfx *commands, void *record, s16 view) {
     u8 dirty;
     s32 offset;
     u32 depth;
-    u32 *mode;
+    u32 (*modes)[2] = D_800A4AC8;
 
     if (state->scaleX == 0 || state->scaleY == 0) {
         return commands;
@@ -119,9 +119,8 @@ Gfx *func_15169A48(Gfx *commands, void *record, s16 view) {
         gDPSetPrimDepth(commands++, 0x795A, 0);
     }
     depth = state->depthMode == 2 ? 0x100000 : 0;
-    mode = &D_800A4AC8[state->renderMode * 2];
-    commands = func_15142FBC(commands, depth | (D_800D2C9C | 0x2CA0),
-                            mode[1] | mode[0] | 4, &dirty);
+    commands = func_15142FBC(commands, depth | D_800D2C9C | 0x20 | 0x80 | 0x400 | 0x2800,
+                            modes[state->renderMode][0] | modes[state->renderMode][1] | 4, &dirty);
     return func_1509629C(commands, state->texture, (f32)state->scaleX, (f32)state->scaleY,
                          state->x, state->y, state->sourceWidth, state->sourceHeight,
                          flags, state->textureOffsetX, state->textureOffsetY, state->phase >> 8);

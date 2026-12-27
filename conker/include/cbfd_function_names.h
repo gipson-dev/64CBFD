@@ -1037,4 +1037,6 @@
 
 #define func_151668B8 submitRingDisplayList
 
+#define func_15169A48 drawScaledSprite
+
 #endif
