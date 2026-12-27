@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game owner cleanup - 2026-12-27
+
+[Note 4547](WORKING_NOTES/4547-game-owner-cleanup-20261227.md) records two direct matches and eight guards removed. Compiler-only matches reach 4,889 of 5,919 (82.60%). All linked C functions and the complete US ROM match retail.
+
 ## Game timed composite bursts - 2026-12-27
 
 [Note 4546](WORKING_NOTES/4546-game-timed-composite-bursts-20261227.md) records two direct matches and 34 guards removed. Compiler-only matches reach 4,887 of 5,919 (82.56%). All linked C functions and the complete US ROM match retail.

@@ -879,8 +879,7 @@ void func_151C94D4(u8 *owner) {
         func_1000FD38(func_151C87AC, state, 0);
     }
 
-    resource = *(void **)(owner + 0x144);
-    state = owner + 0x110;
+    resource = *(void **)(state + 0x34);
     if (resource != NULL) {
         func_1516972C(resource);
     }
@@ -925,8 +924,7 @@ void func_151C95D8(u8 *owner) {
         func_1000FD38(func_151C87AC, state, 0);
     }
 
-    resource = *(void **)(owner + 0x144);
-    state = owner + 0x110;
+    resource = *(void **)(state + 0x34);
     if (resource != NULL) {
         func_1516972C(resource);
     }

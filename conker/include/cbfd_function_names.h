@@ -1009,4 +1009,7 @@
 #define func_151A2F0C submitTimedCompositeBurst
 #define func_151A3150 submitAlternateTimedCompositeBurst
 
+#define func_151C94D4 releaseResourcesAndDestroyOwner
+#define func_151C95D8 releaseResourcesAndDestroyAlternateOwner
+
 #endif
