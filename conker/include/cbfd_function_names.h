@@ -953,4 +953,6 @@
 
 #define func_151EC1F0 drawTimedHudPanel
 
+#define func_150DF820 updateActorWaterState
+
 #endif

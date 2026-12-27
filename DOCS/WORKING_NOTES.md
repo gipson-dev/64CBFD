@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game actor water transition - 2026-12-27
+
+[Note 4523](WORKING_NOTES/4523-game-actor-water-transition-20261227.md) records the direct match for updateActorWaterState. Removing 16 guard rows brings compiler-only matches to 4,865 of 5,919 (82.19%). All linked C functions and the complete US ROM match retail.
+
 ## Game player Z flag callback - 2026-12-27
 
 [Note 4522](WORKING_NOTES/4522-game-player-z-flag-20261227.md) records the direct match for updatePlayerZFlag. Removing two guard rows brings compiler-only matches to 4,864 of 5,919 (82.18%). All linked C functions and the complete US ROM match retail.

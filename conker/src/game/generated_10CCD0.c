@@ -5,21 +5,18 @@
 extern f32 D_800A0F60;
 extern f32 D_800A0F64;
 
-void func_150DF820(struct108 *arg0) {
-    s32 flags;
+void func_150DF820(struct108 *actor) {
+    /* Keep the flag updates separate. IDO emits each intermediate store. */
+    actor->unk84 &= ~0x4000;
+    actor->unk84 |= 4;
+    actor->unk84 &= ~0x1010;
 
-    *(volatile s32 *)&arg0->unk84 = flags = arg0->unk84 & ~0x4000;
-    *(volatile s32 *)&arg0->unk84 = flags = flags | 4;
-    *(volatile s32 *)&arg0->unk84 = flags = flags & ~0x1010;
-    flags |= 0x1010;
-
-    if (arg0->unk3D0->in_water != 0) {
-        arg0->unk84 = flags;
-        flags &= ~4;
-        *(volatile s32 *)&arg0->unk84 = flags;
-        arg0->unk374 = D_800A0F60;
-    } else if (arg0->unk374 == D_800A0F64) {
-        arg0->unk1B4 = 3;
-        func_15124B18(arg0);
+    if (actor->unk3D0->in_water != 0) {
+        actor->unk84 |= 0x1010;
+        actor->unk84 &= ~4;
+        actor->unk374 = D_800A0F60;
+    } else if (actor->unk374 == D_800A0F64) {
+        actor->unk1B4 = 3;
+        func_15124B18(actor);
     }
 }
