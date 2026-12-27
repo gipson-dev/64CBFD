@@ -41838,14 +41838,6 @@ generated_179F30,func_1514EECC,0x218,0xa3a000c4,0xa3a000bf,-,-,"Normalize proved
 generated_179F30,func_1514EECC,0x21c,0xa3b9006e,0xe7a200b0,-,-,"Normalize proved unused frame gap, preserved absolute packet addresses, COP1 bit-transfer roles and independent initialization",,,false
 generated_179F30,func_1514EECC,0x220,0xe7ac00b8,0xa3b90066,-,-,"Normalize proved unused frame gap, preserved absolute packet addresses, COP1 bit-transfer roles and independent initialization",,,false
 generated_179F30,func_1514EECC,0x238,0x27bd0128,0x27bd0120,-,-,"Normalize proved unused frame gap, preserved absolute packet addresses, COP1 bit-transfer roles and independent initialization",,,false
-generated_17CAF0,func_1514FF44,0x0,0x27bdff40,0x27bdff48,-,-,Normalize proved private frame/vector value-object layout and commutative floating multiply operand order,,,false
-generated_17CAF0,func_1514FF44,0x4c,0xafa700cc,0xafa700c4,-,-,Normalize proved private frame/vector value-object layout and commutative floating multiply operand order,,,false
-generated_17CAF0,func_1514FF44,0x90,0x8fb500d0,0x8fb500c8,-,-,Normalize proved private frame/vector value-object layout and commutative floating multiply operand order,,,false
-generated_17CAF0,func_1514FF44,0x98,0x27b400b4,0x27b400a8,-,-,Normalize proved private frame/vector value-object layout and commutative floating multiply operand order,,,false
-generated_17CAF0,func_1514FF44,0xb4,0x46002182,0x46040182,-,-,Normalize proved private frame/vector value-object layout and commutative floating multiply operand order,,,false
-generated_17CAF0,func_1514FF44,0x12c,0x46188482,0x4610c482,-,-,Normalize proved private frame/vector value-object layout and commutative floating multiply operand order,,,false
-generated_17CAF0,func_1514FF44,0x150,0x46144282,0x4608a282,-,-,Normalize proved private frame/vector value-object layout and commutative floating multiply operand order,,,false
-generated_17CAF0,func_1514FF44,0x230,0x27bd00c0,0x27bd00b8,-,-,Normalize proved private frame/vector value-object layout and commutative floating multiply operand order,,,false
 generated_1B7870,func_1518A3C0,0x34,0x24190001,0x24090001,-,-,"Normalize symbolically proved initializer register allocation, independent stores and repeated color constant",,,false
 generated_1B7870,func_1518A3C0,0x7c,0x93a900cf,0x93b900cf,-,-,"Normalize symbolically proved initializer register allocation, independent stores and repeated color constant",,,false
 generated_1B7870,func_1518A3C0,0x88,0xa3b9006a,0xa3aa006a,-,-,"Normalize symbolically proved initializer register allocation, independent stores and repeated color constant",,,false
@@ -42484,14 +42476,6 @@ generated_196DB0,func_15169A48,0x1f0,0xafa90028,0xafaa0028,-,-,"Normalize sprite
 generated_196DB0,func_15169A48,0x1f4,0x860c0026,0x860d0026,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
 generated_196DB0,func_15169A48,0x1fc,0xc5203,0xd5a03,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
 generated_196DB0,func_15169A48,0x204,0xafaa002c,0xafab002c,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
-generated_17CAF0,func_15150178,0x0,0x27bdff38,0x27bdff48,-,-,Normalize proved private frame/vector value-object layout and commutative floating multiply operand order,,,false
-generated_17CAF0,func_15150178,0x4c,0xafa700d4,0xafa700c4,-,-,Normalize proved private frame/vector value-object layout and commutative floating multiply operand order,,,false
-generated_17CAF0,func_15150178,0x80,0x8fb600d8,0x8fb600c8,-,-,Normalize proved private frame/vector value-object layout and commutative floating multiply operand order,,,false
-generated_17CAF0,func_15150178,0x88,0x27b500bc,0x27b500a8,-,-,Normalize proved private frame/vector value-object layout and commutative floating multiply operand order,,,false
-generated_17CAF0,func_15150178,0xc4,0x46002182,0x46040182,-,-,Normalize proved private frame/vector value-object layout and commutative floating multiply operand order,,,false
-generated_17CAF0,func_15150178,0x180,0x46188482,0x4610c482,-,-,Normalize proved private frame/vector value-object layout and commutative floating multiply operand order,,,false
-generated_17CAF0,func_15150178,0x1a4,0x46144282,0x4608a282,-,-,Normalize proved private frame/vector value-object layout and commutative floating multiply operand order,,,false
-generated_17CAF0,func_15150178,0x284,0x27bd00c8,0x27bd00b8,-,-,Normalize proved private frame/vector value-object layout and commutative floating multiply operand order,,,false
 generated_203E20,func_151D69B4,0x130,0x860c0010,0x3c013f80,-,-,Schedule band initialization after the localized emitter,,,false
 generated_203E20,func_151D69B4,0x134,0x3c013f80,0x44810000,-,-,Schedule band initialization after the localized emitter,,,false
 generated_203E20,func_151D69B4,0x138,0x44810000,0x240f000f,-,-,Schedule band initialization after the localized emitter,,,false

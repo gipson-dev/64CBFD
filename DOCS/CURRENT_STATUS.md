@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game band emitters update - 2026-12-27
+
+[Note 4460](WORKING_NOTES/4460-game-band-emitters-20261227.md) records direct matches for emitBasisBandRequests and emitAngularBandRequests, removing 16 guards. Direct counts reach 4,819 of 5,919 (81.42%) overall and 4,204 of 5,246 (80.14%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game dual height effects update - 2026-12-27
 
 [Note 4459](WORKING_NOTES/4459-game-dual-height-effects-20261227.md) records the original 224-byte frame for emitLocalizedAndBandEffects and 39 fewer guards. The band setup still needs 57 scheduling guards. Direct counts remain 4,817 of 5,919 overall and 4,202 of 5,246 in Game. The full US ROM remains byte-exact.

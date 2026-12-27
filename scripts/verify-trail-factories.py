@@ -1,4 +1,4 @@
-"""Validate the 17CAF0 literal pool at build time, or test both emitters standalone."""
+"""Validate the 17CAF0 literal pool at build time, or test the trail emitters standalone."""
 import csv
 from pathlib import Path
 import struct
@@ -10,8 +10,9 @@ sys.path.insert(0, str(ROOT))
 from tools.pad_generated_object import ELF_HEADER, SECTION_HEADER, parse_object, read_c_string
 
 GAME = ROOT / 'conker'
-POOL = 0x800A5FFC
-TARGETS = [(0x15153CCC, 588, 104, 148), (0x15153F18, 672, 88, 132)]
+POOL = 0x800A5FF0
+TARGETS = [(0x1514FF44, 564, 112, 156), (0x15150178, 648, 96, 140),
+           (0x1515080C, 1296, 188, 192), (0x15153CCC, 588, 104, 148), (0x15153F18, 672, 88, 132)]
 
 
 def check_pool(obj):
@@ -25,8 +26,8 @@ def check_pool(obj):
     strings = data[names[4]:names[4] + names[5]]
     pool, = [s for s in sections if read_c_string(strings, s[0]) == '.rodata']
     literals = data[pool[4]:pool[4] + pool[5]]
-    if pool[1] != 1 or pool[2] & 3 != 2 or literals != struct.pack('>ff8x', 1.7, 1.7):
-        raise ValueError('Expected two read-only 1.7f literals and alignment padding')
+    if pool[1] != 1 or pool[2] & 3 != 2 or literals != struct.pack('>5I12x', 0x3FB33333, 0x3FB33333, 0x3F0F9DB3, 0x3FD9999A, 0x3FD9999A):
+        raise ValueError('Expected the five 17CAF0 literals in retail order and zero alignment padding')
     text, symbols, refs = parse_object(obj)
     expected = {}
     for index, (entry, size, high, low) in enumerate(TARGETS):
@@ -49,7 +50,7 @@ def guest(module, words, symbols, angular):
         case = module.Case(seed=index % 8, mutation=(index // 8) % 8,
                            phase=(index % 2) * 8, channel=index, **options)
         initial = module.fixture(case, symbols)
-        module.put(initial, POOL + 4 * angular, 0x3FD9999A)
+        module.put(initial, POOL + 12 + 4 * angular, 0x3FD9999A)
         memory, calls, payloads, integers, reals, submits = module.reference(initial, case, symbols)
         model = module.Machine(words, initial, case, module.ENTRY, symbols).run()
         assert module.public(model.memory, case) == module.public(memory, case)
@@ -79,12 +80,12 @@ def verify(tmp):
     rom = (GAME / 'conker.us.bin').read_bytes()
     with (GAME / 'retail_word_patches.us.csv').open() as stream:
         guards = {row['function'] for row in csv.DictReader(stream)}
-    for (entry, size, _, _), module in zip(TARGETS, (localized, angular)):
+    for (entry, size, _, _), module in zip(TARGETS[3:], (localized, angular)):
         name = f'func_{entry:08X}'
         assert name not in guards and entry == module.ENTRY
         start = symbols[name]['value']
         reloc = {k-start: v for k, v in refs.items() if start <= k < start+size}
-        addresses = {'.rodata': POOL, 'D_800A5FFC': POOL, 'D_800A6000': POOL+4}
+        addresses = {'.rodata': POOL, 'D_800A5FFC': POOL+12, 'D_800A6000': POOL+16}
         for values in reloc.values():
             for _, target in values:
                 if target.startswith('func_'):

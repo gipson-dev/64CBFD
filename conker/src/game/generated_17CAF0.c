@@ -41,7 +41,6 @@ typedef struct {
     u8 mode38, reserved39[3];
     f32 chance3C;
 } EffectEmitterSettings1514FF44;
-extern f32 D_800A5FF0;
 void *func_151D9014(void *, f32 *, u8, f32, s16, u8, f32, u8,
                   f32, f32, u8, s32, u8, u8, u8, s32);
 void func_1514FF44(CachedVectorBasis17CAF0 *, EffectEmitterSettings1514FF44 *,
@@ -282,48 +281,51 @@ void func_1514FEFC(s32 arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
                    (EffectEmitterSettings1514FF44 *)arg1, arg2, arg3, arg4);
 }
 
+/* IDO evaluates the draw arguments left to right. Sequence them explicitly
+ * on other compilers so the same random samples reach the same fields. */
+#if defined(__sgi) && !defined(__GNUC__)
+#define TRAIL_INTEGER(name) ((u32)func_150ADA20())
+#define TRAIL_REAL(name) func_150ADA68()
+#define TRAIL_CHANNEL(word) (((u8 *)&(word))[3])
+#else
+#define TRAIL_INTEGER(name) (name)
+#define TRAIL_REAL(name) (name)
+#define TRAIL_CHANNEL(word) ((u8)(word))
+#endif
+
 /* Emit randomized requests through the cached local vector basis. */
 void func_1514FF44(CachedVectorBasis17CAF0 *basis,
                    EffectEmitterSettings1514FF44 *settings,
                    s32 context, u8 channel, s32 extra) {
-    f32 velocity[3];
-    f32 radiusSample;
-    f32 valueSample1C;
-    f32 valueSample28;
-    f32 chanceSample34;
-    f32 chanceSample3C;
-    f32 cachedParameter;
-    u32 durationRandom;
-    u32 alphaRandom;
     u32 remaining;
+    f32 velocity[3];
 
     if (func_1514F6E8(basis) != 0) {
-        durationRandom = (u32)func_150ADA20();
-        remaining = durationRandom % ((u32)settings->countRange + 1U)
+        remaining = (u32)func_150ADA20() % ((u32)settings->countRange + 1U)
                     + settings->countBase;
         if (remaining != 0) {
-            cachedParameter = D_800A5FF0;
             do {
-                radiusSample = func_150ADA68();
                 func_1514F808((f32 *)basis,
-                    radiusSample * settings->radiusRange + settings->radiusBase,
+                    func_150ADA68() * settings->radiusRange + settings->radiusBase,
                     velocity);
-                valueSample1C = func_150ADA68();
-                durationRandom = (u32)func_150ADA20();
-                alphaRandom = (u32)func_150ADA20();
-                valueSample28 = func_150ADA68();
-                chanceSample34 = func_150ADA68();
-                chanceSample3C = func_150ADA68();
+#if !defined(__sgi) || defined(__GNUC__)
+                f32 value1C = func_150ADA68();
+                u32 duration = (u32)func_150ADA20();
+                u32 alpha = (u32)func_150ADA20();
+                f32 value28 = func_150ADA68();
+                f32 chance34 = func_150ADA68();
+                f32 chance3C = func_150ADA68();
+#endif
                 func_151D9014(settings, velocity, settings->selector,
-                    valueSample1C * settings->valueRange20 + settings->valueBase1C,
-                    durationRandom % ((u32)settings->durationRange + 1U)
+                    TRAIL_REAL(value1C) * settings->valueRange20 + settings->valueBase1C,
+                    TRAIL_INTEGER(duration) % ((u32)settings->durationRange + 1U)
                         + settings->durationBase,
-                    alphaRandom % ((u32)settings->alphaRange + 1U)
+                    TRAIL_INTEGER(alpha) % ((u32)settings->alphaRange + 1U)
                         + settings->alphaBase,
-                    valueSample28 * settings->valueRange2C + settings->valueBase28,
-                    chanceSample34 < settings->chance34,
-                    cachedParameter, cachedParameter, 1, context, settings->mode38,
-                    chanceSample3C < settings->chance3C, channel, extra);
+                    TRAIL_REAL(value28) * settings->valueRange2C + settings->valueBase28,
+                    TRAIL_REAL(chance34) < settings->chance34,
+                    1.4f, 1.4f, 1, context, settings->mode38,
+                    TRAIL_REAL(chance3C) < settings->chance3C, channel, extra);
                 remaining--;
             } while (remaining != 0);
         }
@@ -334,56 +336,53 @@ typedef struct {
     s16 firstBase, firstRange, secondBase, secondRange;
 } AngularEmitterDirection15150178;
 
-extern f32 D_800A5FF4;
 void func_15143794(s16, s16, f32, f32 *);
 
 /* Emit requests from live angular ranges and the shared randomized settings. */
+#define BAND_SETTINGS ((EffectEmitterSettings1514FF44 *)payload)
+#define BAND_ANGLES ((AngularEmitterDirection15150178 *)descriptor)
 void func_15150178(void *descriptor, void *payload, s32 context, u8 channel, s32 extra) {
-    f32 velocity[3];
-    f32 radiusSample;
-    f32 valueSample1C;
-    f32 valueSample28;
-    f32 chanceSample34;
-    f32 chanceSample3C;
-    f32 cachedParameter;
-    u32 first;
-    u32 second;
     u32 remaining;
-    AngularEmitterDirection15150178 *direction = descriptor;
-    EffectEmitterSettings1514FF44 *settings = payload;
+    f32 velocity[3];
 
-    first = (u32)func_150ADA20();
-    remaining = first % ((u32)settings->countRange + 1U) + settings->countBase;
+    remaining = (u32)func_150ADA20() % ((u32)BAND_SETTINGS->countRange + 1U) + BAND_SETTINGS->countBase;
     if (remaining != 0) {
-        cachedParameter = D_800A5FF4;
         do {
-            first = (u32)func_150ADA20();
-            second = (u32)func_150ADA20();
-            radiusSample = func_150ADA68();
-            func_15143794((s16)(first % ((u32)direction->firstRange + 1U)
-                                   + direction->firstBase),
-                          (s16)(second % ((u32)direction->secondRange + 1U)
-                                    + direction->secondBase),
-                          radiusSample * settings->radiusRange + settings->radiusBase,
-                          velocity);
-            valueSample1C = func_150ADA68();
-            first = (u32)func_150ADA20();
-            second = (u32)func_150ADA20();
-            valueSample28 = func_150ADA68();
-            chanceSample34 = func_150ADA68();
-            chanceSample3C = func_150ADA68();
-            func_151D9014(settings, velocity, settings->selector,
-                valueSample1C * settings->valueRange20 + settings->valueBase1C,
-                first % ((u32)settings->durationRange + 1U) + settings->durationBase,
-                second % ((u32)settings->alphaRange + 1U) + settings->alphaBase,
-                valueSample28 * settings->valueRange2C + settings->valueBase28,
-                chanceSample34 < settings->chance34,
-                cachedParameter, cachedParameter, 1, context, settings->mode38,
-                chanceSample3C < settings->chance3C, channel, extra);
+#if !defined(__sgi) || defined(__GNUC__)
+            u32 first = (u32)func_150ADA20();
+            u32 second = (u32)func_150ADA20();
+#endif
+            func_15143794(
+                (s16)(TRAIL_INTEGER(first) % ((u32)BAND_ANGLES->firstRange + 1U)
+                      + BAND_ANGLES->firstBase),
+                (s16)(TRAIL_INTEGER(second) % ((u32)BAND_ANGLES->secondRange + 1U)
+                      + BAND_ANGLES->secondBase),
+                func_150ADA68() * BAND_SETTINGS->radiusRange + BAND_SETTINGS->radiusBase,
+                velocity);
+#if !defined(__sgi) || defined(__GNUC__)
+            f32 value1C = func_150ADA68();
+            u32 duration = (u32)func_150ADA20();
+            u32 alpha = (u32)func_150ADA20();
+            f32 value28 = func_150ADA68();
+            f32 chance34 = func_150ADA68();
+            f32 chance3C = func_150ADA68();
+#endif
+            func_151D9014(payload, velocity, BAND_SETTINGS->selector,
+                TRAIL_REAL(value1C) * BAND_SETTINGS->valueRange20 + BAND_SETTINGS->valueBase1C,
+                TRAIL_INTEGER(duration) % ((u32)BAND_SETTINGS->durationRange + 1U)
+                    + BAND_SETTINGS->durationBase,
+                TRAIL_INTEGER(alpha) % ((u32)BAND_SETTINGS->alphaRange + 1U)
+                    + BAND_SETTINGS->alphaBase,
+                TRAIL_REAL(value28) * BAND_SETTINGS->valueRange2C + BAND_SETTINGS->valueBase28,
+                TRAIL_REAL(chance34) < BAND_SETTINGS->chance34,
+                1.4f, 1.4f, 1, context, BAND_SETTINGS->mode38,
+                TRAIL_REAL(chance3C) < BAND_SETTINGS->chance3C, channel, extra);
             remaining--;
         } while (remaining != 0);
     }
 }
+#undef BAND_SETTINGS
+#undef BAND_ANGLES
 
 
 typedef struct { f32 x, y, z; } EffectPositionEC420;
@@ -536,7 +535,6 @@ typedef struct {
     s32 count;
 } PointModifier161520;
 
-extern f32 D_800A5FF8;
 s32 allocate_memory(s32, s32, s32, s32);
 
 /* Emit at most one point per selector. Each draw ranks the unused slots. */
@@ -565,7 +563,7 @@ void func_1515080C(ExtendedPointConfiguration161520 *input, s32 *selectors, f32 
     request.scale[0] = 1.0f;
     request.scale[1] = 1.0f;
     request.scale[2] = 1.0f;
-    request.field04 = D_800A5FF8;
+    request.field04 = 0.56100005f;
     request.field40[1] = 0.0f;
     /* Keep the individual flag terms in the order used to assemble the mask. */
     request.flags = (flag4000 ? 0x4000 : 0)
@@ -2159,17 +2157,6 @@ void func_15153C84(s32 arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
     func_15153CCC(temp, (LocalizedTrailInput *)arg1, arg2, arg3, arg4);
 }
 
-/* IDO evaluates the draw arguments left to right. Sequence them explicitly
- * on other compilers so the same random samples reach the same fields. */
-#if defined(__sgi) && !defined(__GNUC__)
-#define TRAIL_INTEGER(name) ((u32)func_150ADA20())
-#define TRAIL_REAL(name) func_150ADA68()
-#define TRAIL_CHANNEL(word) (((u8 *)&(word))[3])
-#else
-#define TRAIL_INTEGER(name) (name)
-#define TRAIL_REAL(name) (name)
-#define TRAIL_CHANNEL(word) ((u8)(word))
-#endif
 void func_15153CCC(void *arg0, LocalizedTrailInput *arg1, s32 arg2,
                     s32 arg3, s32 arg4) {
     s32 remaining;
