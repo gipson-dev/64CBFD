@@ -167,10 +167,7 @@ void func_15166F6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 /* Note 319: guarded expansion preserves retail's display-list cursor schedule. */
-Gfx *func_15166FD8(Gfx *arg0, u8 arg1, u8 arg2) {
-    Gfx *g = arg0++;
-
-    g->words.w0 = 0xDA380003;
-    g->words.w1 = (u32) D_80089470;
-    return arg0;
+Gfx *func_15166FD8(Gfx *commands, u8 unused1, u8 unused2) {
+    gSPMatrix(commands++, (Mtx *)D_80089470, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+    return commands;
 }

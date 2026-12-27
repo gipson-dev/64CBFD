@@ -849,4 +849,9 @@
 
 #define func_151A8340 subdivideDirectionVertices
 
+#define func_15096934 appendPrimitiveColorResetList
+#define func_1510E634 appendQuadModelViewReset
+#define func_15166FD8 appendEffectModelViewReset
+#define func_15094F40 appendTextureImageResetList
+
 #endif

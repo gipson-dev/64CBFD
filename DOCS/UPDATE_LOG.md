@@ -1,5 +1,9 @@
 # Update Log
 
+## Game display-list resets - 2026-12-27
+
+[Note 4471](WORKING_NOTES/4471-game-display-list-resets-20261227.md) records four compiler-only graphics helpers and removes 34 guards. Direct counts reach 4,832 of 5,919 (81.64%) overall and 4,217 of 5,246 (80.39%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game midpoint subdivision - 2026-12-27
 
 [Note 4470](WORKING_NOTES/4470-game-midpoint-subdivision-20261227.md) records a direct match for subdivideDirectionVertices and removes the final 22 guards from this function. Direct counts reach 4,828 of 5,919 (81.57%) overall and 4,213 of 5,246 (80.31%) in Game. All linked functions and the complete US ROM match retail.

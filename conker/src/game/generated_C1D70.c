@@ -160,14 +160,20 @@ void func_15094EA0(s32 index) {
     func_150A7A48(model, projection, D_800D2CA8[index]);
 }
 
-u32 *func_15094F40(u32 *arg0) {
-    u32 *temp_v1 = arg0;
+/* Keep the legacy word and byte cursor interfaces. Like gSPDisplayList, emit
+ * the command in one macro expansion so IDO schedules both stores together. */
+#define APPEND_VIEW_LIST(commands, list)                              \
+    {                                                       \
+        u32 *packet = (u32 *)commands;                      \
+        commands += sizeof(Gfx) / sizeof(*commands);        \
+        packet[0] = (u32)G_DL << 24;                        \
+        packet[1] = (u32)(list);                            \
+    }
 
-    arg0 += 2;
-    temp_v1[0] = 0xDE000000;
-    temp_v1[1] = (u32) D_800873D0;
+u32 *func_15094F40(u32 *commands) {
+    APPEND_VIEW_LIST(commands, D_800873D0);
     D_800D2CA0 = 0;
-    return arg0;
+    return commands;
 }
 
 s32 func_15094F70(s32 arg0, structC1D70Source *arg1, s32 arg2, u8 *arg3,
@@ -595,14 +601,12 @@ Gfx *func_1509629C(Gfx *output, structC1D70Source *texture,
     return output;
 }
 
-u8 *func_15096934(u8 *arg0) {
+u8 *func_15096934(u8 *commands) {
     extern u32 D_80087408;
     extern u8 D_800D2DAB;
-    u8 *ptr = arg0;
-
-    *(u32 *) (ptr + 0) = 0xde000000;
-    *(u32 *) (ptr + 4) = (u32) &D_80087408;
-    arg0 = arg0 + 8;
+    APPEND_VIEW_LIST(commands, &D_80087408);
     D_800D2DAB = 0;
-    return arg0;
+    return commands;
 }
+
+#undef APPEND_VIEW_LIST

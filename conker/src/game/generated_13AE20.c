@@ -298,11 +298,8 @@ s32 func_1510E388(void *indirectVertices, void *packedVertices,
 }
 
 /* Note 317: guarded expansion preserves the retail display-list cursor lifetime. */
-Gfx *func_1510E634(Gfx *arg0, s32 arg1, s32 arg2) {
+Gfx *func_1510E634(Gfx *commands, s32 unused1, s32 unused2) {
     extern u8 D_80089470[];
-    Gfx *g = arg0++;
-
-    g->words.w0 = 0xDA380003;
-    g->words.w1 = (u32) D_80089470;
-    return arg0;
+    gSPMatrix(commands++, (Mtx *)D_80089470, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+    return commands;
 }
