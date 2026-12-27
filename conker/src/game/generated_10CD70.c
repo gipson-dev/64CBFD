@@ -212,6 +212,9 @@ s32 func_150DFDD0(TileOwner150DFDD0 *owner, TileFade150DFDD0 *fade) {
     f32 progress;
     s32 tileOffset;
     s32 position;
+    u32 word;
+    s32 index;
+
     if (fade->active != 0) {
         owner->state = 2;
         fade->remaining -= D_800BE9A4;
@@ -226,11 +229,18 @@ s32 func_150DFDD0(TileOwner150DFDD0 *owner, TileFade150DFDD0 *fade) {
     }
     command = owner->model->commands;
     if (command != NULL) {
-        while ((command->word0 >> 24) != 0xF2) command++;
-        tileOffset = 2 - (s32)((command->word0 >> 12) & 0xFFF) / 3;
+        /* Find the first G_SETTILESIZE. On N64 the opcode is the leading byte. */
+        index = 0;
+#if defined(__sgi) && !defined(__GNUC__)
+        while (*(s8 *)&command[index] != (s8)0xF2) index++;
+#else
+        while ((command[index].word0 >> 24) != 0xF2) index++;
+#endif
+        word = command[index].word0;
+        tileOffset = 2 - (s32)((word >> 12) & 0xFFF) / 3;
         while (tileOffset < 0) tileOffset += 64;
         position = (s32)(500.0f * progress + 2.0f);
-        command->word0 = 0xF2000000 | ((position & 0xFFF) << 12) | (tileOffset & 0xFFF);
+        command[index].word0 = 0xF2000000 | ((position & 0xFFF) << 12) | (tileOffset & 0xFFF);
     }
     return 0;
 }

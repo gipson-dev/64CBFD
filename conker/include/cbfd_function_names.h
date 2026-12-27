@@ -955,4 +955,6 @@
 
 #define func_150DF820 updateActorWaterState
 
+#define func_150DFDD0 updateTileFade
+
 #endif

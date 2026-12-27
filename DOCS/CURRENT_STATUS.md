@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game tile fade callback - 2026-12-27
+
+[Note 4524](WORKING_NOTES/4524-game-tile-fade-20261227.md) records the direct match for updateTileFade. Removing 31 guard rows brings compiler-only matches to 4,866 of 5,919 (82.21%). All linked C functions and the complete US ROM match retail.
+
 ## Game actor water transition - 2026-12-27
 
 [Note 4523](WORKING_NOTES/4523-game-actor-water-transition-20261227.md) records the direct match for updateActorWaterState. Removing 16 guard rows brings compiler-only matches to 4,865 of 5,919 (82.19%). All linked C functions and the complete US ROM match retail.
