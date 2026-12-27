@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game actor pulse matrix - 2026-12-26
+
+[Note 4406](WORKING_NOTES/4406-game-actor-pulse-direct-20261226.md) records one direct match and two fewer guards. Direct matches reach 4,771 of 5,919 (80.60%), including 4,156 of 5,246 Game functions (79.22%). All linked C functions and the complete US ROM match retail.
+
 ## Game exponential and radial effect - 2026-12-26
 
 [Note 4405](WORKING_NOTES/4405-game-exponential-and-radial-direct-20261226.md) records two direct matches and 105 fewer guards. Direct matches reach 4,770 of 5,919 (80.59%), including 4,155 of 5,246 Game functions (79.20%). All linked C functions and the complete US ROM match retail.

@@ -719,4 +719,6 @@
 #define func_1504A2B0 approximateExponential
 #define func_150C16C0 spawnRadialAngleEffect
 
+#define func_1512D070 applyActorPulseMatrix
+
 #endif

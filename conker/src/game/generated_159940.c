@@ -239,6 +239,7 @@ void func_1512D070(u8 *actor) {
     Mtx fixed;
     f32 matrix[4][4];
     f32 scale;
+    f32 pulse;
 
     if ((*(u32 *)(actor + 0x2C)) & 0x80000) {
         scale = D_800A36C0;
@@ -263,11 +264,13 @@ void func_1512D070(u8 *actor) {
             (f32 *)(actor + 0x7D8), 0.2f, D_800A36D8, *(f32 *)(actor + 0x7B4));
     }
     guMtxIdentF(matrix);
+    /* Reload the amplitude after each trig call, as in the original matrix update. */
     scale = func_150AD78C(*(f32 *)(actor + 0x7B0));
-    matrix[0][0] = (*(f32 *)(actor + 0x7DC) + *(f32 *)(actor + 0x7DC)) +
-        (scale * *(f32 *)(actor + 0x7DC) + scale * *(f32 *)(actor + 0x7DC)) + 1.0f;
+    pulse = *(f32 *)(actor + 0x7DC);
+    matrix[0][0] = (scale * pulse + scale * pulse) + (pulse + pulse) + 1.0f;
     scale = func_150AD780(*(f32 *)(actor + 0x7B0));
-    matrix[1][1] = (*(f32 *)(actor + 0x7DC) + scale * *(f32 *)(actor + 0x7DC)) + 1.0f;
+    pulse = *(f32 *)(actor + 0x7DC);
+    matrix[1][1] = (pulse + scale * pulse) + 1.0f;
     guMtxF2L(matrix, &fixed);
     guMtxCatL(actor[0x23D] + D_800DC2A0[D_800BE9C0], &fixed,
         actor[0x23D] + D_800DC2A0[D_800BE9C0]);
