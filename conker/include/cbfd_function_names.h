@@ -892,4 +892,6 @@
 
 #define func_150B06B0 emitImpactBurstAndTrails
 
+#define func_150C0C38 updateTrailEmitter
+
 #endif

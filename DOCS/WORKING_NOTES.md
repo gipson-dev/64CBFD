@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game trail emitter index - 2026-12-27
+
+[Note 4491](WORKING_NOTES/4491-game-trail-emitter-index-20261227.md) records two fewer guards in updateTrailEmitter. IDO now saves and restores the entry offset in the retail stack slot. Compiler-only matches remain at 4,843 of 5,919 (81.82%). All 5,919 linked C functions and the complete US ROM match retail.
+
 ## Game impact trail schedule - 2026-12-27
 
 [Note 4490](WORKING_NOTES/4490-game-impact-trail-schedule-20261227.md) records seven fewer guards in emitImpactBurstAndTrails. All 47 relocation sites now match directly. Compiler-only matches remain at 4,843 of 5,919 (81.82%). All 5,919 linked C functions and the complete US ROM match retail.

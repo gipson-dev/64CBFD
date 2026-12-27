@@ -117,7 +117,7 @@ void func_150C0C38(TrailOwner *owner) {
     s32 cursor;
     TrailEffect p;
     TrailOwner *payload;
-    s32 index;
+    s16 index; /* Same signed slot as freeHead, active and next. */
     u8 emit;
     u8 angle;
     f32 speed, x, z;

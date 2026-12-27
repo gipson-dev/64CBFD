@@ -42,9 +42,23 @@ def verify(entry, source, words, relocations, limit, recovered):
         raw = schedule(GAME / obj, name, words, relocations)
     padded = GAME / "build" / (source + ".o")
     linked = schedule(padded, name, words, relocations)
-    if entry == 0x150B06B0:
+    if entry in (0x150B06B0, 0x150C0C38):
         assert [refs for _, refs in raw] == [refs for _, refs in linked]
-    assert Counter(raw) == Counter(linked)
+    normalized = raw
+    if entry == 0x150C0C38:
+        # The saved entry offset must survive the payload copy at sp + 0x60.
+        assert raw[277:279] == linked[277:279]
+        assert b"".join(word for word, _ in raw[277:279]) == bytes.fromhex("AFA70060 8FA70060")
+        # IDO may materialize a second positive zero in f12 for Y and Z.
+        if raw[133] != linked[133]:
+            assert raw[132:134] == [(bytes.fromhex(op), ()) for op in ("44801000", "44806000")]
+            normalized = raw.copy()
+            normalized[133] = (bytes(4), ())
+            for i in range(143, 157):
+                word, refs = raw[i]
+                if word in (bytes.fromhex("E7AC00CC"), bytes.fromhex("E7AC00D0")):
+                    normalized[i] = (bytes.fromhex("E7A2") + word[2:], refs)
+    assert Counter(normalized) == Counter(linked)
     with (GAME / "conker.us.bin").open("rb") as image:
         image.seek(0x2D4B0 + entry - 0x15000000)
         expected = struct.unpack(f">{words}I", image.read(words * 4))
@@ -76,3 +90,4 @@ if __name__ == "__main__":
     verify(0x151A4590, "src/game/generated_1D0840.c", 42, 3, 11, range(0x3C, 0x6C, 4))
     verify(0x150AF738, "src/game/generated_DC6B0.c", 22, 1, 0, set())
     verify(0x150B06B0, "src/game/generated_DDB60.c", 236, 47, 27, range(0x2A4, 0x2FC, 4))
+    verify(0x150C0C38, "src/game/generated_EDE60.c", 344, 19, 17, {0x454, 0x458})
