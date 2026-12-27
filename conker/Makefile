@@ -73,7 +73,7 @@ EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game
                           $(SRC_DIR)/game/matrix_fixed.c $(SRC_DIR)/game/matrix_integer.c \
                           $(SRC_DIR)/game/ring_motion.c $(SRC_DIR)/game/impact_spread.c $(SRC_DIR)/game/marker_tint.c \
                           $(SRC_DIR)/game/script_effect_matrix13.c $(SRC_DIR)/game/script_effect_matrix9.c
-C_FILES   = $(filter-out $(RADIAL_LITERAL_SOURCES) $(EMITTER_LITERAL_SOURCES) $(SRC_DIR)/game/actor_visibility.c $(SRC_DIR)/game/actor_defaults.c $(SRC_DIR)/game/path_steering.c $(SRC_DIR)/game/mode_angle_pair.c $(SRC_DIR)/game/directed_model.c $(SRC_DIR)/game/settings_menu.c $(SRC_DIR)/game/scene_sound.c,$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
+C_FILES   = $(filter-out $(SRC_DIR)/game/reverse_effect_a.c $(SRC_DIR)/game/reverse_effect_b.c $(RADIAL_LITERAL_SOURCES) $(EMITTER_LITERAL_SOURCES) $(SRC_DIR)/game/actor_visibility.c $(SRC_DIR)/game/actor_defaults.c $(SRC_DIR)/game/path_steering.c $(SRC_DIR)/game/mode_angle_pair.c $(SRC_DIR)/game/directed_model.c $(SRC_DIR)/game/settings_menu.c $(SRC_DIR)/game/scene_sound.c,$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
 H_FILES   = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.h))
 BIN_FILES = $(foreach dir,$(BIN_DIRS),$(wildcard $(dir)/*.bin))
 
@@ -287,7 +287,13 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E2180.c.o: private RETAIL_POOL_CHECK := 
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E2180.c.o: ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E2180.c.o: private RETAIL_LITERAL_reversed_direction := D_800AA3D4
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E2180.c.o: $(SRC_DIR)/game/reversed_direction.c
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E2180.c.o: private RETAIL_LITERAL_UNITS := reversed_direction
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E2180.c.o: private RETAIL_LITERAL_UNITS := reversed_direction reverse_effect_b
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E2180.c.o: private RETAIL_LITERAL_reverse_effect_b := D_800AA3E8
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E2180.c.o: $(SRC_DIR)/game/reverse_effect_b.c
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1D92F0.c.o: private RETAIL_LITERAL_UNITS := reverse_effect_a
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1D92F0.c.o: private RETAIL_LITERAL_reverse_effect_a := D_800A9DD4
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1D92F0.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1D92F0.c.o: $(SRC_DIR)/game/reverse_effect_a.c ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1CBE20.c.o: private RETAIL_LITERAL_UNITS := update_source_actor
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1CBE20.c.o: private RETAIL_RODATA_SYMBOL := D_800A8CD4
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1CBE20.c.o: private RETAIL_LITERAL_update_source_actor := D_800A8CD8

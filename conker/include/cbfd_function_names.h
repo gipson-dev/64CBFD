@@ -709,4 +709,7 @@
 #define func_15038468 computeModeAnglePair
 #define func_150B0094 spawnDirectedModelAttachment
 
+#define func_151AF388 spawnReverseVelocityEffectA
+#define func_151B50F4 spawnReverseVelocityEffectB
+
 #endif

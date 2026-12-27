@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game reversed-velocity effects - 2026-12-26
+
+[Note 4402](WORKING_NOTES/4402-game-reverse-effects-direct-20261226.md) records two direct matches and 20 fewer guards. Direct matches reach 4,766 of 5,919 (80.52%), including 4,151 of 5,246 Game functions (79.13%). All linked C functions and the complete US ROM match retail.
+
 ## Game path steering - 2026-12-26
 
 [Note 4401](WORKING_NOTES/4401-game-path-steering-direct-20261226.md) records one direct match and 18 fewer guards. Direct matches reach 4,764 of 5,919 (80.49%), including 4,149 of 5,246 Game functions (79.09%). All linked C functions and the complete US ROM match retail.
