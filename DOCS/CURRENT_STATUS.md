@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game directional particle - 2026-12-27
+
+[Note 4510](WORKING_NOTES/4510-game-directional-particle-20261227.md) records eight stack guards retired from emitDirectionalParticle. Eight floating-point register guards remain. Compiler-only matches remain at 4,852 of 5,919 (81.97%). All linked C functions and the full US ROM match retail.
+
 ## Game linked matrix offset - 2026-12-27
 
 [Note 4509](WORKING_NOTES/4509-game-linked-matrix-offset-20261227.md) records the direct match for transformLinkedMatrixOffset. Removing all 38 guards brings compiler-only matches to 4,852 of 5,919 (81.97%). All 5,919 linked C functions and the complete US ROM match retail.

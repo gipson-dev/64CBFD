@@ -389,8 +389,12 @@ s32 func_151A26EC(vertex *, vertex *, vertex *, f32, f32, f32, s16, u8, s16, s16
 /* Add a randomized velocity offset and submit the directional particle. */
 void func_150E03F8(f32 x, f32 y, f32 z, f32 dx, f32 dy, f32 dz, u8 *owner) {
     vertex position, velocity, zero;
-    f32 first, second, speed, multiplier;
-    u32 integer0, integer1;
+    f32 speed;
+    f32 second;
+    u32 integer1;
+    u32 integer0;
+    f32 first;
+    f32 multiplier;
 
     position.x = x;
     position.y = y;

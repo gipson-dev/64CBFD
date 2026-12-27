@@ -929,4 +929,6 @@
 
 #define func_151B76CC transformLinkedMatrixOffset
 
+#define func_150E03F8 emitDirectionalParticle
+
 #endif
