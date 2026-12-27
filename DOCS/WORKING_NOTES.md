@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game owner packet scheduling - 2026-12-27
+
+[Note 4478](WORKING_NOTES/4478-game-owner-packet-scheduling-20261227.md) records 44 fewer guard rows across two Game callbacks. Both remain guarded. The compiler-only count holds at 4,840 of 5,919 (81.77%) and all linked functions and the complete US ROM match retail.
+
 ## Game fixed-size owner packets - 2026-12-27
 
 [Note 4477](WORKING_NOTES/4477-game-paired-packets-direct-20261227.md) records direct matches for both owner packet callbacks and removes their 22 remaining guards. Direct counts reach 4,840 of 5,919 (81.77%) overall and 4,225 of 5,246 (80.54%) in Game. All linked functions and the complete US ROM match retail.

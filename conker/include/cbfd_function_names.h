@@ -867,4 +867,7 @@
 #define func_1514E00C attachSize20EffectPacket
 #define func_1514E194 attachSize16EffectPacket
 
+#define func_1514D64C attachPairedOwnerEffects
+#define func_1514E31C attachOwnerEffectWithVerticalVector
+
 #endif
