@@ -1,5 +1,9 @@
 # Update Log
 
+## Game path steering - 2026-12-26
+
+[Note 4401](WORKING_NOTES/4401-game-path-steering-direct-20261226.md) records one direct match and 18 fewer guards. Direct matches reach 4,764 of 5,919 (80.49%), including 4,149 of 5,246 Game functions (79.09%). All linked C functions and the complete US ROM match retail.
+
 ## Game actor defaults, angle pairs and directed models - 2026-12-26
 
 [Note 4400](WORKING_NOTES/4400-game-three-literals-direct-20261226.md) records three direct matches and 37 fewer guards. Direct matches reach 4,763 of 5,919 (80.47%), including 4,148 of 5,246 Game functions (79.07%). All linked C functions and the complete US ROM match retail.

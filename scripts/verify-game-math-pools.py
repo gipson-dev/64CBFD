@@ -46,7 +46,7 @@ def check_pool(obj, value, entry, size):
         0x1519EB8C: (12, 32), 0x151A0E40: (4, 8), 0x151A0F28: (4, 8),
         0x150E5AE0: (844, 848), 0x150EBC80: (300, 304),
         0x1513A48C: (4, 8), 0x151DCDE0: (4, 8), 0x151254F4: (4, 8),
-        0x1505F188: (48, 52), 0x15038468: (288, 292), 0x150B0094: (124, 128),
+        0x1505F188: (48, 52), 0x150611E8: (848, 852), 0x15038468: (288, 292), 0x150B0094: (124, 128),
         0x150C4D20: (224, 228), 0x1501D044: (4, 12),
         0x1501B0A0: (4, 8), 0x15076D3C: (8, 12), 0x150FB188: (4, 12), 0x151B4EA4: (4, 16),
     }.get(entry, (0, 4))
@@ -65,7 +65,8 @@ def check_bindings(owner, args):
                "generated_1CC440.c.o.compact": PACKETS[2:],
                "generated_112F90.c.o.compact": [("primary", "D_800A1170", 0.017453292, 0x150E5AE0, 1252)],
                "generated_1188E0.c.o.compact": [("resource_effect_pair", "D_800A14FC", 1.640999913, 0x150EBC80, 568)],
-               "game_83300.c.o.compact": [("actor_defaults", "D_8009962C", -10000., 0x1505F188, 272)],
+               "game_83300.c.o.compact": [("actor_defaults", "D_8009962C", -10000., 0x1505F188, 272),
+                                          ("path_steering", "D_8009968C", 0.0025, 0x150611E8, 1012)],
                "generated_64120.c.o.compact": [("mode_angle_pair", "D_80098648", 57.295776, 0x15038468, 440)],
                "generated_DC6B0.c.o.compact": [("directed_model", "D_8009F7D8", 0.7, 0x150B0094, 556)],
                "generated_F21D0.c.o.compact": [("primary", "D_800A03F4", 0.1, 0x150C4D20, 380)],

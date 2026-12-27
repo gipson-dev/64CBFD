@@ -1,13 +1,12 @@
 """Check the actor initialization with the production recipe and the Note 2112 oracles."""
 import csv
 import json
-import shlex
 import struct
 import subprocess
 import tempfile
 from pathlib import Path
 
-from verify_ido_slots import GAME, payload
+from verify_ido_slots import GAME, compile_literal_slot, payload
 from tools.experiments.game_path_heading_turn_roles import bound_blob
 from tools.tests import test_game_object_defaults_match as tests
 from tools.experiments.game_actor_state_tick_integration import elf_slot_offset
@@ -16,17 +15,7 @@ from tools.experiments.game_actor_state_tick_integration import elf_slot_offset
 def verify(tmp):
     obj = "build/src/game_83300.c.o"
     name = "func_1505F188"
-    plan = subprocess.check_output(["make", "-Bn", obj], cwd=GAME, text=True)
-    command, = [line for line in plan.splitlines() if f" -o {obj}.actor_defaults.compact " in line]
-    args = shlex.split(next(part for part in command.split(" && ") if ".actor_defaults.compact" in part))
-    raw = tmp / "game_83300.c.o.actor_defaults.compact"
-    subprocess.run([*args[:-2], raw, args[-1]], cwd=GAME, check=True)
-    subprocess.run(["python3", "-B", "../scripts/verify-game-math-pools.py",
-                    tmp / "game_83300.c.o.compact", "--literal-object", f"D_8009962C={raw}"],
-                   cwd=GAME, check=True)
-    code, refs = payload(raw, name)
-    refs = {i: [(kind, "D_8009962C" if n == ".rodata" else n) for kind, n in row]
-            for i, row in refs.items()}
+    code, refs = compile_literal_slot(tmp, obj, "actor_defaults", "D_8009962C", -10000., 0x1505F188, 272)
     padded, bindings = payload(GAME / obj, name)
     assert refs == bindings and len(refs) == 6
     assert len(code) == len(padded) == 272

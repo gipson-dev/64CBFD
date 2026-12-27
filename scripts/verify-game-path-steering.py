@@ -1,13 +1,11 @@
 """Check the path steering schedule and caller against the retail fixture."""
 import csv
 import hashlib
-import shlex
 import struct
-import subprocess
 import tempfile
 from pathlib import Path
 
-from verify_ido_slots import GAME, payload
+from verify_ido_slots import GAME, compile_literal_slot, payload
 from tools.experiments.game_path_heading_turn_roles import bound_blob
 from tools.experiments.game_actor_state_tick_integration import elf_slot_offset
 
@@ -20,46 +18,13 @@ from unicorn.mips_const import (UC_MIPS_REG_A0, UC_MIPS_REG_A2, UC_MIPS_REG_F0, 
 def verify(tmp):
     obj = "build/src/game_83300.c.o"
     name = "func_150611E8"
-    plan = subprocess.check_output(["make", "-Bn", obj], cwd=GAME, text=True)
-    command = next(line for line in plan.splitlines() if "/cc -c " in line and obj + ".compact " in line)
-    args = shlex.split(command)
-    recipe = next(line for line in plan.splitlines() if line.endswith(" > " + args[-1]))
-    processed = tmp / "owner.c"
-    with processed.open("wb") as stream:
-        subprocess.run(shlex.split(recipe.split(" > ")[0]), cwd=GAME, stdout=stream, check=True)
-    raw = tmp / "raw.o"
-    subprocess.run([*args[:-2], raw, processed], cwd=GAME, check=True)
-    code, refs = payload(raw, name)
+    code, refs = compile_literal_slot(tmp, obj, "path_steering", "D_8009968C", 0.0025, 0x150611E8, 1012)
     padded, bindings = payload(GAME / obj, name)
     assert refs == bindings and len(refs) == 12
     assert len(code) == len(padded) == 1012
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == name]
-    assert len(rows) == 18
-    patched = bytearray(code)
-    fields = {200: (11,), 203: (11,), 206: (11, 6), 207: (11,), 209: (16, 11, 6),
-              213: (16,), 214: (16, 11, 6), 215: (16,), 219: (6,), 222: (16,),
-              227: (16,), 232: (16,), 233: (16,), 235: (11,), 236: (11,), 240: (11,), 242: (16, 11)}
-    registers = {16: 2, 2: 6, 6: 4, 4: 18, 18: 16}
-    for row in rows:
-        pos = int(row["offset"], 0)
-        i = pos // 4
-        old = struct.unpack_from(">I", code, pos)[0]
-        assert old == int(row["expected"], 0)
-        if i == 154:
-            # Only swap the two operands of the endpoint equality branch.
-            assert old >> 26 == 4
-            word = (old & 0xFC00FFFF) | ((old >> 21 & 31) << 16) | ((old >> 16 & 31) << 21)
-        else:
-            word = old
-            for shift in fields[i]:
-                reg = (old >> shift) & 31
-                word ^= (reg ^ registers[reg]) << shift
-        assert word == int(row["replacement"], 0)
-        reloc = "R_MIPS_LO16:D_8009968C" if i == 213 else "-"
-        assert row["expected_relocations"] == row["replacement_relocations"] == reloc
-        struct.pack_into(">I", patched, pos, word)
-    assert patched == padded
+    assert not rows and code == padded
     rom = (GAME / "conker.us.bin").read_bytes()
     elf = (GAME / "build/conker.us.elf").read_bytes()
     pos = elf_slot_offset(elf, 0x150611E8, len(code))
