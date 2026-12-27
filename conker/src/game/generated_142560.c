@@ -502,6 +502,7 @@ void func_1511617C(u8 *state) {
     s16 oldY = *(s16 *)(state + 0x12);
     s32 velocity;
     s32 target;
+    f32 delta;
 
     *(f32 *)(state + 0x7C) = func_1510F648((f32)*(s16 *)(state + 0x10),
         (f32)*(s16 *)(state + 0x12), (f32)*(s16 *)(state + 0x14));
@@ -510,16 +511,16 @@ void func_1511617C(u8 *state) {
     }
     if (!(state[0x4F] & 4)) {
         velocity = *(s32 *)(state + 0x3C);
-        *(s32 *)(state + 0x3C) = (s32)((f32)velocity +
-            (f32)(s32)(0u - (u32)velocity) * D_800A2FA8);
+        delta = (f32)(s32)(0u - (u32)velocity) * D_800A2FA8;
+        *(s32 *)(state + 0x3C) = (s32)((f32)velocity + delta);
     } else {
         target = -20;
         if (D_800CC354[0] == 0x4B) {
             target = -40;
         }
         velocity = *(s32 *)(state + 0x3C);
-        *(s32 *)(state + 0x3C) = (s32)((f32)velocity +
-            (f32)(s32)((u32)target - (u32)velocity) * D_800A2FAC);
+        delta = (f32)(s32)((u32)target - (u32)velocity) * D_800A2FAC;
+        *(s32 *)(state + 0x3C) = (s32)((f32)velocity + delta);
     }
     *(s16 *)(state + 0x12) = (s32)(*(f32 *)(state + 0x7C) + (f32)*(s32 *)(state + 0x3C));
     *(s16 *)(state + 0x5C) = *(s16 *)(state + 0x12) - oldY;

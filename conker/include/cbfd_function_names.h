@@ -961,4 +961,6 @@
 
 #define func_151193F4 approachRecordValue
 
+#define func_1511617C updateHeightOffsetResponse
+
 #endif

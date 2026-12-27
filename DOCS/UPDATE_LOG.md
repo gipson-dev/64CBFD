@@ -1,5 +1,9 @@
 # Update Log
 
+## Game height offset response - 2026-12-27
+
+[Note 4527](WORKING_NOTES/4527-game-height-offset-response-20261227.md) records seven fewer guards for updateHeightOffsetResponse. Compiler-only matches remain at 4,868 of 5,919 (82.24%). All linked C functions and the complete US ROM match retail.
+
 ## Game signed halfword approach - 2026-12-27
 
 [Note 4526](WORKING_NOTES/4526-game-record-halfword-approach-20261227.md) records the direct match for approachRecordValue. Removing 32 guard rows brings compiler-only matches to 4,868 of 5,919 (82.24%). All linked C functions and the complete US ROM match retail.
