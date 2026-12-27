@@ -789,4 +789,6 @@
 
 #define func_150F33B0 updatePlayerZFlag
 
+#define func_1510448C drawScaledBlackOverlay
+
 #endif

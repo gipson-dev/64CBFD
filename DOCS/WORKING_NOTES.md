@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game scaled black overlay - 2026-12-27
+
+[Note 4440](WORKING_NOTES/4440-game-scaled-black-overlay-20261227.md) records a compiler-only match for drawScaledBlackOverlay and six fewer guard rows. Direct counts reach 4,801 of 5,919 (81.11%) overall and 4,186 of 5,246 (79.79%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game player Z flag - 2026-12-27
 
 [Note 4439](WORKING_NOTES/4439-game-player-z-flag-20261227.md) records two fewer guard rows for updatePlayerZFlag, with two remaining. Direct counts remain 4,800 of 5,919 (81.09%) overall and 4,185 of 5,246 (79.78%) in Game. All linked functions and the complete US ROM match retail.

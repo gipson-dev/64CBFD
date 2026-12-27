@@ -99,15 +99,16 @@ void func_151041E4(u8 *record) {
     }
 }
 
-s32 func_1510448C(s32 arg0, u8 *arg1, s16 arg2) {
-    s16 gate = arg2;
-    u8 **record = &arg1;
+/* Test the input byte before scaling. Values 1 through 4 still submit an overlay. */
+s32 func_1510448C(s32 commands, u8 *owner, s16 channel) {
+    s16 gate = channel;
+    u8 **record = &owner;
     s32 value;
 
-    if ((gate != 0) || ((value = (*record)[0x1B]) == 0)) {
-        return arg0;
+    if (gate != 0 || (value = (*record)[0x1B]) == 0) {
+        return commands;
     }
-    return (s32)func_1517F08C((Gfx *)arg0, ((value << 6) - value) >> 8, 0, 0, 0, arg2);
+    return (s32)func_1517F08C((Gfx *)commands, (value * 63) >> 8, 0, 0, 0, channel);
 }
 
 s32 func_151044F4(void) {

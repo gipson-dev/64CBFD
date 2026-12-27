@@ -736,12 +736,6 @@ game_981E0,func_1506EF5C,0x040,0xA18A0284,0xA3190284,-,-,Store the high output b
 game_981E0,func_1506EF5C,0x044,0x8C8D0000,0x8CD90000,-,-,Reload the active object for the second indexed byte store,,,false
 game_981E0,func_1506EF5C,0x048,0x01A97021,0x032E4021,-,-,Address the second indexed byte through retail's t0 lifetime,,,false
 game_981E0,func_1506EF5C,0x04C,0xA1C20285,0xA1090285,-,-,Store the low output byte from the retained packed value,,,false
-generated_131620,func_1510448C,0x30,0x0002C180,0x00022980,-,-,Form the scaled byte directly in the retail outgoing argument register,,,false
-generated_131620,func_1510448C,0x3C,0x87A8002A,0x87B9002A,-,-,Reload the signed gate through the retail temporary register,,,false
-generated_131620,func_1510448C,0x40,0x03022823,0x00A22823,-,-,Subtract from the retail outgoing argument register,,,false
-generated_131620,func_1510448C,0x44,0x0005CA03,0x0005C203,-,-,Shift the scaled value through the retail temporary register,,,false
-generated_131620,func_1510448C,0x48,0x03202825,0x03002825,-,-,Move the retail scaled temporary into the outgoing argument register,,,false
-generated_131620,func_1510448C,0x54,0xAFA80014,0xAFB90014,-,-,Store the signed gate from the retail temporary register,,,false
 generated_1BFCB0,func_151928B0,0x020,0x00601025,0x00000000,-,-,Keep the default branch delay slot empty,,,false
 generated_1BFCB0,func_151928B0,0x028,0x1020000B,0x1020000C,-,-,Extend the switch range branch across the shared epilogue,,,false
 generated_1BFCB0,func_151928B0,0x048,0x10000003,0x10000004,-,-,Extend the zero-result case branch across the shared epilogue,,,false
