@@ -529,7 +529,8 @@ Gfx *func_151A3BE4(u8 *owner, Gfx *output, s16 view) {
 }
 
 
-/* Submit the source-backed descriptor preset for the selected variant. */
+/* Submit the owner's attachment preset using its selector byte and the caller's variant.
+ * Clear Z first so IDO schedules the X and Y stores in retail order. */
 void func_151A4590(u8 * volatile owner, u8 variant) {
     OwnerPresetDescriptor1D0840 descriptor;
 
@@ -538,9 +539,9 @@ void func_151A4590(u8 * volatile owner, u8 variant) {
         descriptor.owner = owner;
         descriptor.ownerSelector = descriptor.owner[0x3B];
         descriptor.attachment = 1;
+        descriptor.vector[2] = 0.0f;
         descriptor.vector[0] = 0.0f;
         descriptor.vector[1] = 0.0f;
-        descriptor.vector[2] = 0.0f;
         descriptor.value20 = D_800A8D5C;
         descriptor.value24 = 3.0f;
         descriptor.value28 = 100;
