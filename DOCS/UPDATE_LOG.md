@@ -1,5 +1,9 @@
 # Update Log
 
+## Game actor high half - 2026-12-26
+
+[Note 4415](WORKING_NOTES/4415-game-actor-high-half-direct-20261226.md) records one direct match and seven fewer guards. Direct matches reach 4,780 of 5,919 (80.76%), including 4,165 of 5,246 Game functions (79.39%). All linked C functions and the complete US ROM match retail.
+
 ## Game actor record byte - 2026-12-26
 
 [Note 4414](WORKING_NOTES/4414-game-actor-record-byte-direct-20261226.md) records one direct match and five fewer guards. Direct matches reach 4,779 of 5,919 (80.74%), including 4,164 of 5,246 Game functions (79.37%). All linked C functions and the complete US ROM match retail.

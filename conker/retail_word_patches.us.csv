@@ -637,13 +637,6 @@ generated_B3020,func_15088270,0x01C,0x00001025,0x03E00008,-,-,Move the null-tabl
 generated_B3020,func_15088270,0x020,0x000E7080,0x00001025,-,-,Return zero in the null-table delay slot,
 generated_B3020,func_15088270,0x024,0x01C37821,0x01C32021,-,-,Form the record pointer in a0 from t6 and v1,
 generated_B3020,func_15088270,0x028,0xC5E40014,0xC4840014,-,-,Load the result float through the a0 record pointer,
-generated_F4D20,func_150C78E0,0x00C,0x3C03FFFF,0x3C020000,-,R_MIPS_HI16:D_800DBEF4,Begin loading the global state pointer before the flag test,
-generated_F4D20,func_150C78E0,0x010,0x3C020000,0x31CF0004,R_MIPS_HI16:D_800DBEF4,-,Test object flag 0x04 after the global high-half load,
-generated_F4D20,func_150C78E0,0x014,0x31CF0004,0x55E0000B,-,-,Branch over the update when object flag 0x04 is set,
-generated_F4D20,func_150C78E0,0x018,0x55E00009,0x8FBF0014,-,-,Reload ra in the taken branch delay slot,
-generated_F4D20,func_150C78E0,0x01C,0x8FBF0014,0x8C420000,-,R_MIPS_LO16:D_800DBEF4,Finish loading the global state pointer on the update path,
-generated_F4D20,func_150C78E0,0x020,0x8C420000,0x3C03FFFF,R_MIPS_LO16:D_800DBEF4,-,Materialize the high-half mask after the global pointer load,
-generated_F4D20,func_150C78E0,0x024,0x8C58021C,0x8C58021C,-,-,Retain the source word load before the dead pointer advance,0x244201E0
 game_1944C0,func_15167010,0x000,0x27BDFFE0,0x27BDFFD8,-,-,Reserve retail's three-register callback traversal frame,
 game_1944C0,func_15167010,0x004,0xAFBF001C,0xAFBF0024,-,-,Save ra at the top of the expanded frame,
 game_1944C0,func_15167010,0x008,0xAFB10018,0xAFB20020,-,-,Save the table end pointer in s2,

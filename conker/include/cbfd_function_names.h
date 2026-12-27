@@ -735,4 +735,6 @@
 
 #define func_150C7968 updateActorRecordByteFromState
 
+#define func_150C78E0 applyNegatedStateHighHalf
+
 #endif

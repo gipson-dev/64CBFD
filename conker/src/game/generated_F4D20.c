@@ -29,12 +29,15 @@ void func_150C7870(s32 arg0) {
     }
 }
 
-void func_150C78E0(u8 *arg0) {
-    if (!(*(arg0 + 0x73) & 4)) {
-        u8 *temp_v0 = D_800DBEF4;
+void func_150C78E0(u8 *actor) {
+    u8 *state;
 
-        *(u32 *) (arg0 + 0x3C) = -(s32) (*(u32 *) (temp_v0 + 0x21C) & 0xFFFF0000) & 0xFFFF0000;
-        func_151150BC(arg0);
+    if (!(actor[0x73] & 4)) {
+        state = D_800DBEF4;
+        /* Negate the upper half modulo 2^16, including 0x8000. */
+        *(u32 *)(actor + 0x3C) =
+            -(*(u32 *)((state += 0x1E0) + 0x3C) & 0xFFFF0000U) & 0xFFFF0000U;
+        func_151150BC(actor);
     }
 }
 
