@@ -729,4 +729,6 @@
 
 #define func_15079F6C writePackedActorFields
 
+#define func_150142EC initializeScaledRecordEffect
+
 #endif

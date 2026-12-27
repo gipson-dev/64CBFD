@@ -709,8 +709,8 @@ s32 func_150142EC(DispatchRecord40490 *record) {
     f32 firstHigh;
     f32 secondLow;
     f32 secondHigh;
+    u32 secondPacked;
     f32 factor;
-    u8 *effect;
 
     ((u8 *)record)[0x16] |= 4;
     if (D_80082FA0 >= 2) {
@@ -722,9 +722,9 @@ s32 func_150142EC(DispatchRecord40490 *record) {
     packed = *(u32 *)(((u8 *)record) + 0x1C);
     firstLow = (f32)(packed & 0xFFFF) * D_80096680;
     firstHigh = (f32)((packed >> 16) & 0xFFFF) * D_80096680;
-    packed = *(u32 *)(((u8 *)record) + 0x20);
-    secondLow = (f32)(packed & 0xFFFF) * D_80096680;
-    secondHigh = (f32)((packed >> 16) & 0xFFFF) * D_80096680;
+    secondPacked = *(u32 *)(((u8 *)record) + 0x20);
+    secondLow = (f32)(secondPacked & 0xFFFF) * D_80096680;
+    secondHigh = (f32)((secondPacked >> 16) & 0xFFFF) * D_80096680;
     factor = func_1514462C((struct134 *)record);
     packet.owner = record;
     packet.scaledLow = firstLow * factor * D_80096684;
@@ -732,11 +732,12 @@ s32 func_150142EC(DispatchRecord40490 *record) {
     packet.low = secondLow;
     packet.high = secondHigh;
     packet.zero = 0.0f;
-    /* The existing factory ABI carries the payload size in a pointer word. */
-    effect = (u8 *)func_15149130(300, -1, 0x29, -1, 0, 0,
-                               (struct37 *)sizeof(packet), 0xFF, 0);
-    if (effect != NULL) {
-        memcpy(effect + 0x28, &packet, sizeof(packet));
+    /* The packet retains the original owner. Reuse record for the factory result.
+     * The existing factory ABI carries the payload size in a pointer word. */
+    record = (DispatchRecord40490 *)func_15149130(300, -1, 0x29, -1, 0, 0,
+                                                 (struct37 *)sizeof(packet), 0xFF, 0);
+    if (record != NULL) {
+        memcpy((u8 *)record + 0x28, &packet, sizeof(packet));
     }
     return 1;
 }

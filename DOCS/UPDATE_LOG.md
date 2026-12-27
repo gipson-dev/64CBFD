@@ -1,5 +1,9 @@
 # Update Log
 
+## Game scaled record effect - 2026-12-26
+
+[Note 4411](WORKING_NOTES/4411-game-scaled-record-effect-direct-20261226.md) records one direct match and three fewer guards. Direct matches reach 4,776 of 5,919 (80.69%), including 4,161 of 5,246 Game functions (79.32%). All linked C functions and the complete US ROM match retail.
+
 ## Game packed actor fields - 2026-12-26
 
 [Note 4410](WORKING_NOTES/4410-game-packed-actor-fields-direct-20261226.md) records one direct match and two fewer guards. Direct matches reach 4,775 of 5,919 (80.67%), including 4,160 of 5,246 Game functions (79.30%). All linked C functions and the complete US ROM match retail.
