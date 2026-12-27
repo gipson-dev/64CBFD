@@ -547,7 +547,6 @@ s32 func_151C87E0(u8 *actor, u8 *owner) {
     s16 height;
     s16 baseRadius;
     s16 objectRadius;
-    f32 reciprocal;
 
     if (actor[4] < 0xBB && actor[4] != 0xFF) {
         radius = *(f32 *)(actor + 0x14C) * D_800D1C90[actor[4]]->unk1A;
@@ -573,9 +572,15 @@ s32 func_151C87E0(u8 *actor, u8 *owner) {
     direction.unk0 = endpoint.unk0 - origin.unk0;
     direction.unk4 = endpoint.unk4 - origin.unk4;
     direction.unk8 = endpoint.unk8 - origin.unk8;
-    if (!func_15145128(&direction, &direction, &length, &reciprocal)) {
-        return 0;
+
+    {
+        f32 reciprocal;
+
+        if (!func_15145128(&direction, &direction, &length, &reciprocal)) {
+            return 0;
+        }
     }
+
     if (func_151451F0(&origin, &direction, &center, radius, length,
             &firstPoint, &secondPoint, &firstDistance, &secondDistance)) {
         return 1;

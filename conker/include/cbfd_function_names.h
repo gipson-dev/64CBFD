@@ -1061,4 +1061,8 @@
 #define func_150CBF80 emitJointSurfaceEffects
 #define func_150D85AC emitActorContactEffects
 
+#define func_150CB1F4 emitTintedSurfaceFlash
+#define func_151C87E0 testOwnerSegmentAgainstActor
+#define func_1518A5F4 integrateDampedEffectMotion
+
 #endif

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game effect scope matches - 2026-12-27
+
+[Note 4578](WORKING_NOTES/4578-game-effect-scopes-20261227.md) records the removal of 77 guards across three new compiler-only matches. The remaining 999 guarded functions include 942 Game, 56 Init and one Debugger routine. Game now has 4,304 of 5,246 compiler-only matches (82.04%). The total is 4,920 of 5,919 (83.12%). All linked C functions and the complete US ROM match retail.
+
 ## Game surface effects - 2026-12-27
 
 [Note 4577](WORKING_NOTES/4577-game-surface-effects-20261227.md) records the removal of 88 guards across two surface effects. emitActorContactEffects is compiler-only and emitJointSurfaceEffects retains two guards. Game now has 4,301 of 5,246 compiler-only matches (81.99%). The total is 4,917 of 5,919 (83.07%). All linked C functions and the complete US ROM match retail.

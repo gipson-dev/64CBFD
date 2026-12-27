@@ -34716,31 +34716,6 @@ generated_F5800,func_150C8730,0x174,0x4600040D,0x4600848D,-,-,Normalize attached
 generated_F5800,func_150C8730,0x178,0x44038000,0x440F9000,-,-,Normalize attached matrix-effect temporary allocation,,,false
 generated_F5800,func_150C8730,0x180,0xA4430076,0xA44F0076,-,-,Normalize attached matrix-effect temporary allocation,,,false
 generated_F5800,func_150C8730,0x184,0xA443007A,0xA44F007A,-,-,Normalize attached matrix-effect temporary allocation,,,false
-generated_1F4650,func_151C87E0,0x08C,0x468034A0,0x27A6006C,-,-,Normalize closed segment-query address and branch schedule,,,false
-generated_1F4650,func_151C87E0,0x090,0x46124032,0x468034A0,-,-,Normalize closed segment-query address and branch schedule,,,false
-generated_1F4650,func_151C87E0,0x094,0x00000000,0x27A70040,-,-,Normalize closed segment-query address and branch schedule,,,false
-generated_1F4650,func_151C87E0,0x098,0x45020004,0x46124032,-,-,Normalize closed segment-query address and branch schedule,,,false
-generated_1F4650,func_151C87E0,0x09C,0x44812000,0x00000000,-,-,Normalize closed segment-query address and branch schedule,,,false
-generated_1F4650,func_151C87E0,0x0A0,0x10000041,0x45020004,-,-,Normalize closed segment-query address and branch schedule,,,false
-generated_1F4650,func_151C87E0,0x0A4,0x00001025,0x44812000,-,-,Normalize closed segment-query address and branch schedule,,,false
-generated_1F4650,func_151C87E0,0x0A8,0x44812000,0x1000003F,-,-,Normalize closed segment-query address and branch schedule,,,false
-generated_1F4650,func_151C87E0,0x0AC,0xC48A0014,0x00001025,-,-,Normalize closed segment-query address and branch schedule,,,false
-generated_1F4650,func_151C87E0,0x0B0,0x27A6006C,0x44812000,-,-,Normalize closed segment-query address and branch schedule,,,false
-generated_1F4650,func_151C87E0,0x0B4,0x46049002,0xC48A0014,-,-,Normalize closed segment-query address and branch schedule,,,false
-generated_1F4650,func_151C87E0,0x0B8,0xE7AA0098,0x46049002,-,-,Normalize closed segment-query address and branch schedule,,,false
-generated_1F4650,func_151C87E0,0x0BC,0xC4860018,0xE7AA0098,-,-,Normalize closed segment-query address and branch schedule,,,false
-generated_1F4650,func_151C87E0,0x0C0,0x27A70040,0xC4860018,-,-,Normalize closed segment-query address and branch schedule,,,false
-generated_1F4650,func_151C87E0,0x11C,0x02002825,0x46022182,-,-,Normalize independent segment-query normalizer argument schedule,,,false
-generated_1F4650,func_151C87E0,0x120,0x46022182,0xC7A40088,-,-,Normalize independent segment-query normalizer argument schedule,,,false
-generated_1F4650,func_151C87E0,0x124,0xC7A40088,0x460A3380,-,-,Normalize independent segment-query normalizer argument schedule,,,false
-generated_1F4650,func_151C87E0,0x128,0x460A3380,0x46046181,-,-,Normalize independent segment-query normalizer argument schedule,,,false
-generated_1F4650,func_151C87E0,0x12C,0x46046181,0xC7A40090,-,-,Normalize independent segment-query normalizer argument schedule,,,false
-generated_1F4650,func_151C87E0,0x130,0xC7A40090,0x46087281,-,-,Normalize independent segment-query normalizer argument schedule,,,false
-generated_1F4650,func_151C87E0,0x134,0x46087281,0xE7A60070,-,-,Normalize independent segment-query normalizer argument schedule,,,false
-generated_1F4650,func_151C87E0,0x138,0xE7A60070,0x46048181,-,-,Normalize independent segment-query normalizer argument schedule,,,false
-generated_1F4650,func_151C87E0,0x13C,0x46048181,0xE7AA0074,-,-,Normalize independent segment-query normalizer argument schedule,,,false
-generated_1F4650,func_151C87E0,0x140,0xE7AA0074,0xE7A60078,-,-,Normalize independent segment-query normalizer argument schedule,,,false
-generated_1F4650,func_151C87E0,0x148,0xE7A60078,0x02002825,-,-,Normalize independent segment-query normalizer argument schedule,,,false
 generated_1F4650,func_151C8FCC,0x4,0x44816000,0x44811000,-,-,"Normalize closed call-frame size, register allocation and instruction schedule",,,false
 generated_1F4650,func_151C8FCC,0x8,0x3C014220,0x3C010000,-,R_MIPS_HI16:D_800AAC70,"Normalize closed call-frame size, register allocation and instruction schedule",,,false
 generated_1F4650,func_151C8FCC,0xc,0x27BDFF08,0xC42C0000,-,R_MIPS_LO16:D_800AAC70,"Normalize closed call-frame size, register allocation and instruction schedule",,,false
@@ -45886,53 +45861,6 @@ generated_126F60,func_150FA520,0x490,0x25290000,0x256B0000,R_MIPS_LO16:D_800A548
 generated_126F60,func_150FA520,0x494,0x8D210000,0x8D610000,-,-,Rotate three particle and burst temporaries,,,false
 generated_126F60,func_150FA520,0x49C,0x8D2C0004,0x8D6C0004,-,-,Rotate three particle and burst temporaries,,,false
 generated_126F60,func_150FA520,0x4A4,0x8D210008,0x8D610008,-,-,Rotate three particle and burst temporaries,,,false
-generated_1B7870,func_1518A5F4,0x18,0x8FA50048,0x3C070000,-,R_MIPS_HI16:D_800BE9A4,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x1C,0x27AE0038,0x24E70000,-,R_MIPS_LO16:D_800BE9A4,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x20,0x3C070000,0x8FA50048,R_MIPS_HI16:D_800BE9A4,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x2C,0x24E70000,0x27AE0038,R_MIPS_LO16:D_800BE9A4,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0xDC,0xC4680010,0x3C013F00,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x218,0xC4680010,0x3C013F00,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x21C,0xC7A40038,0x44819000,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x220,0x3C013F00,0xC7A40038,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x224,0x44819000,0xC4680010,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x228,0x46044181,0x3C010000,-,R_MIPS_HI16:D_800BE9A8,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x22C,0x3C010000,0xC4220000,R_MIPS_HI16:D_800BE9A8,R_MIPS_LO16:D_800BE9A8,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x230,0xC4220000,0x46044181,R_MIPS_LO16:D_800BE9A8,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x23C,0x46023302,0xC4E00000,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x240,0xC4E00000,0x46023302,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x250,0x24020001,0x46023382,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x254,0x46023382,0x46085181,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x258,0x46085181,0x46023402,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x25C,0x46023402,0x00000000,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x260,0x00000000,0x460C9282,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x264,0x460C9282,0x00000000,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x268,0x00000000,0x46005202,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x26C,0x46005202,0x46082180,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x270,0x46082180,0xC4A40048,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x274,0xC4A40048,0x46003282,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x278,0x46003282,0x460A2200,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x27C,0x460A2200,0x460E9102,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x280,0x460E9102,0xE4A80048,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x284,0xE4A80048,0xC4E00000,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x288,0xC4E00000,0xC7A6003C,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x28C,0xC7A6003C,0x46002282,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x290,0x46002282,0x460A3200,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x294,0x460A3200,0xC4A6004C,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x298,0xC4A6004C,0x46004102,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x29C,0x46004102,0x46043280,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x2A0,0x46043280,0x46109182,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x2A4,0x46109182,0xE4AA004C,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x2A8,0xE4AA004C,0xC4E00000,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x2AC,0xC4E00000,0xC7A80040,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x2B0,0xC7A80040,0x46003102,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x2B4,0x46003102,0x46044280,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x2B8,0x46044280,0xC4A80050,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x2BC,0xC4A80050,0x46005182,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x2C0,0x46005182,0x46064100,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x2C4,0x46064100,0xE4A40050,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x2C8,0xE4A40050,0xC46A001C,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x2D0,0xC46A001C,0xC4640000,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
-generated_1B7870,func_1518A5F4,0x2D4,0xC4640000,0x24020001,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
 generated_1BF090,func_1519203C,0x168,0x93AF00F3,0x93AD00F3,-,-,Normalize surface effect temporary register allocation,,,false
 generated_1BF090,func_1519203C,0x174,0x000F7080,0x000DC080,-,-,Normalize surface effect temporary register allocation,,,false
 generated_1BF090,func_1519203C,0x178,0x032EC821,0x0338C821,-,-,Normalize surface effect temporary register allocation,,,false
@@ -54259,11 +54187,6 @@ game_A28B0,func_15078A60,0x208,0x3C014F00,0x93A5001B,-,-,Schedule independent ac
 game_A28B0,func_15078A60,0x210,0x93A5001B,0x3C014F00,-,-,Schedule independent actor heading and comparison loads,,,false
 game_A28B0,func_15078A60,0x504,0x3C030000,0x8FBF0014,R_MIPS_HI16:D_800D1893,-,Schedule independent actor heading and comparison loads,,,false
 game_A28B0,func_15078A60,0x50C,0x8FBF0014,0x3C030000,-,R_MIPS_HI16:D_800D1893,Schedule independent actor heading and comparison loads,,,false
-generated_F8590,func_150CB1F4,0x26C,0x8FA90134,0x44CEF800,-,-,Schedule FCSR restore and blue channel extraction before side test,,,false
-generated_F8590,func_150CB1F4,0x270,0x30E400FF,0xA3A700F1,-,-,Schedule FCSR restore and blue channel extraction before side test,,,false
-generated_F8590,func_150CB1F4,0x274,0x44CEF800,0x30E400FF,-,-,Schedule FCSR restore and blue channel extraction before side test,,,false
-generated_F8590,func_150CB1F4,0x278,0x24010001,0x8FA90134,-,-,Schedule FCSR restore and blue channel extraction before side test,,,false
-generated_F8590,func_150CB1F4,0x27C,0xA3A700F1,0x24010001,-,-,Schedule FCSR restore and blue channel extraction before side test,,,false
 generated_F9430,func_150CBF80,0x528,0x27A40070,0xC4200000,-,R_MIPS_LO16:D_800A06C4,Schedule ring span load before independent stack address,,,false
 generated_F9430,func_150CBF80,0x52C,0xC4200000,0x27A40070,R_MIPS_LO16:D_800A06C4,-,Schedule ring span load before independent stack address,,,false
 generated_F5800,func_150CA150,0x300,0x3C010000,0x27A400E4,R_MIPS_HI16:D_800A05A4,-,Schedule independent ring position copy and fade calculations,,,false
