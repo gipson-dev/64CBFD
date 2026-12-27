@@ -689,4 +689,6 @@
 
 #define func_15060BE0 updateActorAnchor
 
+#define func_15060D54 clearRemovedActorLinks
+
 #endif

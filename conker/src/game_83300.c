@@ -3951,21 +3951,15 @@ void func_15060BE0(struct127 *actor) {
     }
 }
 
-extern struct127 D_800CC5FC[24];
-extern u8 D_800CC335;
-
 /* Clear occupied actors' one-based links, using the retail wrapped address difference. */
 void func_15060D54(struct127 *removed) {
     s32 index;
 
-    if (D_800CC2D0[0].interaction_state != 0 &&
-        ((s32)((u32)removed - (u32)D_800CC2D0) / 0x32C) + 1 == D_800CC335) {
-        D_800CC335 = 0;
-    }
-    for (index = 0; index < 24; index++) {
-        if (D_800CC5FC[index].interaction_state != 0 &&
-            ((s32)((u32)removed - (u32)D_800CC2D0) / 0x32C) + 1 == D_800CC5FC[index].unk65) {
-            D_800CC5FC[index].unk65 = 0;
+    /* Slot 25 is outside the scan. IDO peels slot zero and unrolls the rest by four. */
+    for (index = 0; index < 25; index++) {
+        if (D_800CC2D0[index].interaction_state != 0 &&
+            ((s32)((u32)removed - (u32)D_800CC2D0) / (s32)sizeof(struct127)) + 1 == D_800CC2D0[index].unk65) {
+            D_800CC2D0[index].unk65 = 0;
         }
     }
 }

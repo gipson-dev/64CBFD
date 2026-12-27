@@ -1,5 +1,9 @@
 # Update Log
 
+## Game actor link clear - 2026-12-26
+
+[Note 4392](WORKING_NOTES/4392-game-actor-link-clear-direct-20261226.md) records the compiler-only match for clearRemovedActorLinks. All 31 guards were removed. Direct matches reached 4,756 of 5,919 (80.35%), including 4,141 of 5,246 Game functions (78.94%). All linked C functions and the complete US ROM match retail.
+
 ## Game actor anchor - 2026-12-26
 
 [Note 4391](WORKING_NOTES/4391-game-actor-anchor-direct-20261226.md) records the compiler-only match for updateActorAnchor. All 27 guards were removed. Direct matches reached 4,755 of 5,919 (80.33%), including 4,140 of 5,246 Game functions (78.92%). All linked C functions and the complete US ROM match retail.
