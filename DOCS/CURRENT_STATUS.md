@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game script record switches - 2026-12-26
+
+[Note 4420](WORKING_NOTES/4420-game-script-record-switches-20261226.md) records one direct match and ten fewer guards. Direct matches reach 4,784 of 5,919 (80.82%), including 4,169 of 5,246 Game functions (79.47%). All linked C functions and the complete US ROM match retail.
+
 ## Game randomized attachment step - 2026-12-26
 
 [Note 4419](WORKING_NOTES/4419-game-randomized-step-direct-20261226.md) records one direct match and 22 fewer guards. Direct matches reach 4,783 of 5,919 (80.81%), including 4,168 of 5,246 Game functions (79.45%). All linked C functions and the complete US ROM match retail.

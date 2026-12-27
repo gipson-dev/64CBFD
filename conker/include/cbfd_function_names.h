@@ -746,4 +746,7 @@
 
 #define func_1518F7C4 advanceRandomizedAttachmentStep
 
+#define func_1509ED74 queryScriptRecord
+#define func_1509E900 updateScriptRecord
+
 #endif

@@ -73,7 +73,9 @@ EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game
                           $(SRC_DIR)/game/matrix_fixed.c $(SRC_DIR)/game/matrix_integer.c \
                           $(SRC_DIR)/game/ring_motion.c $(SRC_DIR)/game/impact_spread.c $(SRC_DIR)/game/marker_tint.c \
                           $(SRC_DIR)/game/script_effect_matrix13.c $(SRC_DIR)/game/script_effect_matrix9.c
-C_FILES   = $(filter-out $(SRC_DIR)/game/linked_emission.c $(SRC_DIR)/game/ground_collision.c $(SRC_DIR)/game/reverse_effect_a.c $(SRC_DIR)/game/reverse_effect_b.c $(RADIAL_LITERAL_SOURCES) $(EMITTER_LITERAL_SOURCES) $(SRC_DIR)/game/actor_visibility.c $(SRC_DIR)/game/actor_defaults.c $(SRC_DIR)/game/path_steering.c $(SRC_DIR)/game/mode_angle_pair.c $(SRC_DIR)/game/directed_model.c $(SRC_DIR)/game/settings_menu.c $(SRC_DIR)/game/scene_sound.c,$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
+SCRIPT_RECORD_UNITS := script_record_query script_record_update
+SCRIPT_RECORD_SOURCES := $(addprefix $(SRC_DIR)/game/,$(addsuffix .c,$(SCRIPT_RECORD_UNITS)))
+C_FILES   = $(filter-out $(SCRIPT_RECORD_SOURCES) $(SRC_DIR)/game/linked_emission.c $(SRC_DIR)/game/ground_collision.c $(SRC_DIR)/game/reverse_effect_a.c $(SRC_DIR)/game/reverse_effect_b.c $(RADIAL_LITERAL_SOURCES) $(EMITTER_LITERAL_SOURCES) $(SRC_DIR)/game/actor_visibility.c $(SRC_DIR)/game/actor_defaults.c $(SRC_DIR)/game/path_steering.c $(SRC_DIR)/game/mode_angle_pair.c $(SRC_DIR)/game/directed_model.c $(SRC_DIR)/game/settings_menu.c $(SRC_DIR)/game/scene_sound.c,$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
 H_FILES   = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.h))
 BIN_FILES = $(foreach dir,$(BIN_DIRS),$(wildcard $(dir)/*.bin))
 
@@ -1481,5 +1483,10 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_F15D0.c.o: RETAIL_RODATA_SYMBOL := D_800A
 # Sound-record dispatch retains its original five-entry switch table.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_19F150.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A7000_game
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_CBDB0.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009F480_game
+# Each script switch has its own table base in the retail data section.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_CBDB0.c.o: private RETAIL_LITERAL_UNITS := $(SCRIPT_RECORD_UNITS)
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_CBDB0.c.o: private RETAIL_LITERAL_script_record_query := jtbl_8009F43C_game
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_CBDB0.c.o: private RETAIL_LITERAL_script_record_update := jtbl_8009F3F0_game
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_CBDB0.c.o: $(SCRIPT_RECORD_SOURCES)
 
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_AC030.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009BBFC_game
