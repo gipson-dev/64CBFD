@@ -100,7 +100,8 @@ void func_1512A390(void *camera) {
         return;
     }
     if (((MODE & 0x100) || MODE != 0x80) && FLOOR < CF(0x360) && CF(0x360) < CF(0x2FC)) {
-        TARGET = FLOOR = CF(0x360);
+        FLOOR = CF(0x360);
+        TARGET = FLOOR;
     } else {
         TARGET = FLOOR;
     }

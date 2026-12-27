@@ -979,4 +979,6 @@
 
 #define func_15129934 updateCameraRadiusFollow
 
+#define func_1512A390 updateCameraFloorTarget
+
 #endif

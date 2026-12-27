@@ -48174,15 +48174,6 @@ generated_157840,func_1512AD54,0x374,0x46005481,0x46089101,-,-,Schedule camera s
 generated_157840,func_1512AD54,0x378,0xE61202FC,0xE60402FC,-,-,Schedule camera smoothing arguments and floating registers,,,false
 generated_157840,func_1512A390,0x01C,0xAFAE0064,0xAFAE0058,-,-,Use retail tracked actor spill slot,,,false
 generated_157840,func_1512A390,0x060,0x8FA40064,0x8FA40058,-,-,Use retail tracked actor spill slot,,,false
-generated_157840,func_1512A390,0x348,0xC6020360,0xC6000360,-,-,Use retail secondary floor register,,,false
-generated_157840,func_1512A390,0x354,0xC6020360,0xC6000360,-,-,Use retail secondary floor register,,,false
-generated_157840,func_1512A390,0x360,0x4602303C,0x4600303C,-,-,Use retail secondary floor register,,,false
-generated_157840,func_1512A390,0x374,0x4608103C,0x4608003C,-,-,Use retail secondary floor register,,,false
-generated_157840,func_1512A390,0x384,0xE602035C,0xE600035C,-,-,Use retail secondary floor register,,,false
-generated_157840,func_1512A390,0x38C,0xE6020354,0xE6000354,-,-,Use retail secondary floor register,,,false
-generated_157840,func_1512A390,0x5BC,0xC6020360,0xC6000360,-,-,Use retail secondary floor register,,,false
-generated_157840,func_1512A390,0x5C4,0x46027032,0x46007032,-,-,Use retail secondary floor register,,,false
-generated_157840,func_1512A390,0x5DC,0x46121100,0x46120100,-,-,Use retail secondary floor register,,,false
 generated_157840,func_1512A390,0x7D4,0x8E02002C,0x8E0E002C,-,-,Use retail final mode and tracked actor registers,,,false
 generated_157840,func_1512A390,0x7E4,0x8E02002C,0x8E0E002C,-,-,Use retail final mode and tracked actor registers,,,false
 generated_157840,func_1512A390,0x80C,0x8E02002C,0x8E0E002C,-,-,Use retail final mode and tracked actor registers,,,false
