@@ -3300,6 +3300,7 @@ void func_1511CB44(WaveSurface *mesh) {
     f32 minimum, boundary;
     u8 framePad[8];
     s32 mode;
+    s32 rotationPad; /* Align the three texture rotation arguments with retail. */
     f32 step = 0.0f;
     s32 width, height;
 
@@ -3319,7 +3320,8 @@ void func_1511CB44(WaveSurface *mesh) {
     origin -= mesh->z;
     if (mesh->state == NULL) {
         fresh = 1;
-        state = mesh->state = (WaveSurfaceState *)allocate_memory(sizeof(WaveSurfaceState), 1, 0, 0);
+        mesh->state = (WaveSurfaceState *)allocate_memory(sizeof(WaveSurfaceState), 1, 0, 0);
+        state = mesh->state;
         state->phase = (u8 *)allocate_memory(mesh->count, 1, 0, 0);
         if (step != 0.0f) {
             /* Rotate from the original texture coordinates, centered on (8192, 8192). */

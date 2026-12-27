@@ -975,4 +975,6 @@
 
 #define func_15119FC0 updateHealthPickup
 
+#define func_1511CB44 updateWaveSurface
+
 #endif
