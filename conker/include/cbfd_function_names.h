@@ -1004,4 +1004,6 @@
 
 #define func_15178C9C measureRecordActorDistance
 
+#define func_15004AAC updateScaledVertexRadius
+
 #endif

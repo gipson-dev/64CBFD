@@ -448,31 +448,39 @@ void func_15004A4C(void) {
     }
 }
 
-/* Check the scaled vertex radius and count the result. */
+#define BOUNDS_SQUARE(value) ((value) * (value))
+
+/* Track the largest truncated squared distance, then take one square root. */
 void func_15004AAC(BoundsRecord *record, s32 unused) {
     s32 i;
     s32 maximum = 0;
+
     for (i = 0; i < record->count; i++) {
-        s16 vz = record->vertices[i].z;
-        f32 x = record->vertices[i].x * record->sx;
-        f32 y = record->vertices[i].y * record->sy;
-        f32 z = vz * record->sz;
-        s32 distance = z * z + (x * x + y * y);
-        if (maximum < distance) maximum = distance;
+        s32 distance = BOUNDS_SQUARE(record->vertices[i].x * record->sx) +
+                       BOUNDS_SQUARE(record->vertices[i].y * record->sy) +
+                       BOUNDS_SQUARE(record->vertices[i].z * record->sz);
+
+        if (maximum < distance) {
+            maximum = distance;
+        }
     }
+
     if (maximum != 0) {
-        s32 radius = sqrtf((f32)maximum);
+        maximum = sqrtf((f32)maximum);
         if (record->radius == 0) {
-            record->radius = radius;
-            record->maximum = radius;
+            record->radius = maximum;
+            record->maximum = maximum;
             D_800BE2A2++;
-        } else if (record->radius < radius || record->maximum < radius) {
+        } else if (record->radius < maximum || record->maximum < maximum) {
             D_800BE2A0++;
         } else {
             D_800BE2A4++;
         }
     }
 }
+
+#undef BOUNDS_SQUARE
+
 /* Search record byte IDs in either direction, retaining saturation fallbacks. */
 s32 func_15004BF0(s32 descending) {
     s32 id;

@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game scaled vertex radius - 2026-12-27
+
+[Note 4545](WORKING_NOTES/4545-game-scaled-vertex-radius-20261227.md) records 27 guards removed from updateScaledVertexRadius. Compiler-only matches reach 4,885 of 5,919 (82.53%). All linked C functions and the complete US ROM match retail.
+
 ## Game record actor distance - 2026-12-27
 
 [Note 4544](WORKING_NOTES/4544-game-record-actor-distance-20261227.md) records 16 guards removed from measureRecordActorDistance. Compiler-only matches reach 4,884 of 5,919 (82.51%). All linked C functions and the complete US ROM match retail.
