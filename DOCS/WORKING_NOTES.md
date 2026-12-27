@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game record color fade - 2026-12-27
+
+[Note 4517](WORKING_NOTES/4517-game-record-color-fade-20261227.md) records the direct match for updateRecordColorFade. Removing 84 guard rows brings compiler-only matches to 4,859 of 5,919 (82.09%). All linked C functions and the complete US ROM match retail.
+
 ## Game table fade callback - 2026-12-27
 
 [Note 4516](WORKING_NOTES/4516-game-table-fade-20261227.md) records the direct match for updateTableFadeRecord. Removing 27 guard rows brings compiler-only matches to 4,858 of 5,919 (82.07%). All linked C functions and the complete US ROM match retail.

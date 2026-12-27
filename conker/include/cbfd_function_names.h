@@ -943,4 +943,6 @@
 
 #define func_1516F024 updateTableFadeRecord
 
+#define func_1516FBCC updateRecordColorFade
+
 #endif

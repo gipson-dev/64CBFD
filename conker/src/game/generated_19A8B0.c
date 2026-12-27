@@ -906,11 +906,11 @@ void func_1516FA88(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4, s32 arg5) {
 }
 
 /* Keep fade math full-width and preserve retail's repeated width test.
- * Guards remove a redundant MIPS shift mask and normalize temporary scheduling. */
+ * Interpolate unsigned color endpoints using the doubled, capped phase. */
 s32 func_1516FBCC(u8 *record) {
     s16 width;
-    s32 factor;
-    u8 start;
+    s32 start;
+    s32 end;
     s32 value;
 
     value = record[0x1F];
@@ -923,7 +923,12 @@ s32 func_1516FBCC(u8 *record) {
             record[0x1F] = value;
         }
     } else if (value != 0) {
+        /* IDO emits SLLV, which uses only the low five bits of the count. */
+#if defined(__sgi) && !defined(__GNUC__)
+        value = (s32)((u32)value - ((u32)D_800BE9E4 << record[0x2F]));
+#else
         value = (s32)((u32)value - ((u32)D_800BE9E4 << (record[0x2F] & 31)));
+#endif
         if (value < 0) {
             value = 0;
         }
@@ -944,18 +949,22 @@ s32 func_1516FBCC(u8 *record) {
         *(s16 *)(record + 0x14) = *(s16 *)(record + 0x16);
         return 1;
     }
-    value = (s32)((u32)record[0x2C] + (u32)D_800BE9E4);
+    value = record[0x2C];
+    value += (u32)D_800BE9E4;
     if (value >= 128) {
         value = 127;
     }
     start = record[0x26];
-    factor = (s32)((u32)value << 1);
+    end = record[0x29];
     record[0x2C] = value;
-    record[0x1C] = ((s32)((u32)((s32)record[0x29] - start) * (u32)factor) >> 8) + start;
+    value = (s32)((u32)value << 1);
+    record[0x1C] = ((s32)((u32)(end - start) * (u32)value) >> 8) + start;
     start = record[0x27];
-    record[0x1D] = ((s32)((u32)((s32)record[0x2A] - start) * (u32)factor) >> 8) + start;
+    end = record[0x2A];
+    record[0x1D] = ((s32)((u32)(end - start) * (u32)value) >> 8) + start;
     start = record[0x28];
-    record[0x1E] = ((s32)((u32)((s32)record[0x2B] - start) * (u32)factor) >> 8) + start;
+    end = record[0x2B];
+    record[0x1E] = ((s32)((u32)(end - start) * (u32)value) >> 8) + start;
     return 0;
 }
 
