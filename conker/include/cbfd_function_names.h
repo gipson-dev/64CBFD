@@ -1035,4 +1035,6 @@
 
 #define func_150CF800 updateTransitionCompletionBurst
 
+#define func_151668B8 submitRingDisplayList
+
 #endif

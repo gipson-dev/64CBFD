@@ -19025,11 +19025,6 @@ generated_1104D0,func_150E35DC,0x0B4,0x1654FFE2,0xA26F0000,-,-,Normalize closed 
 generated_1104D0,func_150E35DC,0x0B8,0xA26F0000,0x826E0000,-,-,Normalize closed iterator address setup and outer-loop depth preload rotation,,,false
 generated_49D30,func_1502378C,0x04C,0x24120019,0x24140001,-,-,Normalize independent active-actor loop-limit and flag initialization schedule,,,false
 generated_49D30,func_1502378C,0x050,0x24140001,0x24120019,-,-,Normalize independent active-actor loop-limit and flag initialization schedule,,,false
-generated_193430,func_151668B8,0x0AC,0x8C6F0018,0x8C6A001C,-,-,Normalize closed render-mode register roles and independent table reads,,,false
-generated_193430,func_151668B8,0x0B0,0x8C78001C,0x8C6B0018,-,-,Normalize closed render-mode register roles and independent table reads,,,false
-generated_193430,func_151668B8,0x0B8,0x00A16825,0x00A1C025,-,-,Normalize closed render-mode register roles and independent table reads,,,false
-generated_193430,func_151668B8,0x0BC,0x35A52CA0,0x37052CA0,-,-,Normalize closed render-mode register roles and independent table reads,,,false
-generated_193430,func_151668B8,0x0CC,0x01F83025,0x014B3025,-,-,Normalize closed render-mode register roles and independent table reads,,,false
 generated_FF0E0,func_150D1F6C,0x018,0x14C1000B,0x14C1000C,-,-,Restore actor-command return-address reload and branch layout,,,false
 generated_FF0E0,func_150D1F6C,0x040,0x10000023,0xE444003C,-,-,Restore actor-command return-address reload and branch layout,,,false
 generated_FF0E0,func_150D1F6C,0x044,0xE444003C,0x10000025,-,-,Restore actor-command return-address reload and branch layout,0x8FBF0014,-,false

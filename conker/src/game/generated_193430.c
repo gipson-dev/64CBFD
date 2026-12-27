@@ -257,6 +257,6 @@ Gfx *func_151668B8(Gfx *commands, s32 unusedIndex, s32 unusedPacked, s32 unusedH
     D_800DD224 = 1;
     commands = (Gfx *)func_15094F70((s32)commands, (structC1D70Source *)D_800DD228,
                                   D_800DD220, D_800DD230, 0, 0, 0, D_800DD224, 3);
-    return func_15142FBC(commands, D_800D2C9C | 0x80000 | 0x2CA0,
-                         D_800A4AC8[7] | D_800A4AC8[6], &sync);
+    return func_15142FBC(commands, D_800D2C9C | 0x80000 | 0x20 | 0x80 | 0x400 | 0x2800,
+                         D_800A4AC8[6] | D_800A4AC8[7], &sync);
 }
