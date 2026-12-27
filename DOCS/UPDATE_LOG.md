@@ -1,5 +1,9 @@
 # Update Log
 
+## Game record damping direct match - 2026-12-27
+
+[Note 4579](WORKING_NOTES/4579-game-record-damping-20261227.md) records the removal of all 57 guards from integrateDampedRecordMotion. There are 998 guarded functions remaining. Game now has 4,305 of 5,246 compiler-only matches (82.06%). The total is 4,921 of 5,919 (83.14%). All linked C functions and the complete US ROM match retail.
+
 ## Game effect scope matches - 2026-12-27
 
 [Note 4578](WORKING_NOTES/4578-game-effect-scopes-20261227.md) records the removal of 77 guards across three new compiler-only matches. The remaining 999 guarded functions include 942 Game, 56 Init and one Debugger routine. Game now has 4,304 of 5,246 compiler-only matches (82.04%). The total is 4,920 of 5,919 (83.12%). All linked C functions and the complete US ROM match retail.

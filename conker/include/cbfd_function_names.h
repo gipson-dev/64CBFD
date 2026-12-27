@@ -1065,4 +1065,6 @@
 #define func_151C87E0 testOwnerSegmentAgainstActor
 #define func_1518A5F4 integrateDampedEffectMotion
 
+#define func_1513F728 integrateDampedRecordMotion
+
 #endif

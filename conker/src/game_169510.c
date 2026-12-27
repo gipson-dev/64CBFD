@@ -1158,22 +1158,31 @@ s32 func_1513F728(u8 *actor) {
     typedef struct { f32 x, y, z; } Vector;
     struct Motion { Vector velocity; f32 verticalAcceleration; f32 damping; Vector angular; } *motion;
     Vector previous;
-    u32 ticks;
-    f32 ax, ay, az;
-    motion = (struct Motion *)(actor + 0x110);
-    previous = motion->velocity;
-    for (ticks = (u32)D_800BE9E4; ticks != 0; ticks--) {
-        motion->velocity.x *= motion->damping;
-        motion->velocity.y *= motion->damping;
-        motion->velocity.z *= motion->damping;
+
+    {
+        u32 ticks;
+
+        motion = (struct Motion *)(actor + 0x110);
+        previous = motion->velocity;
+        for (ticks = (u32)D_800BE9E4; ticks != 0; ticks--) {
+            motion->velocity.x *= motion->damping;
+            motion->velocity.y *= motion->damping;
+            motion->velocity.z *= motion->damping;
+        }
     }
-    motion->velocity.y += motion->verticalAcceleration * D_800BE9A4;
-    ax = (motion->velocity.x - previous.x) * D_800BE9A8;
-    ay = (motion->velocity.y - previous.y) * D_800BE9A8;
-    az = (motion->velocity.z - previous.z) * D_800BE9A8;
-    *(f32 *)(actor + 0x34) += (previous.x + 0.5f * ax * D_800BE9A4) * D_800BE9A4;
-    *(f32 *)(actor + 0x38) += (previous.y + 0.5f * ay * D_800BE9A4) * D_800BE9A4;
-    *(f32 *)(actor + 0x3C) += (previous.z + 0.5f * az * D_800BE9A4) * D_800BE9A4;
+
+    {
+        f32 ax, ay, az;
+
+        motion->velocity.y += motion->verticalAcceleration * D_800BE9A4;
+        ax = (motion->velocity.x - previous.x) * D_800BE9A8;
+        ay = (motion->velocity.y - previous.y) * D_800BE9A8;
+        az = (motion->velocity.z - previous.z) * D_800BE9A8;
+        *(f32 *)(actor + 0x34) += (previous.x + 0.5f * ax * D_800BE9A4) * D_800BE9A4;
+        *(f32 *)(actor + 0x38) += (previous.y + 0.5f * ay * D_800BE9A4) * D_800BE9A4;
+        *(f32 *)(actor + 0x3C) += (previous.z + 0.5f * az * D_800BE9A4) * D_800BE9A4;
+    }
+
     *(f32 *)(actor + 0x40) += motion->angular.x * D_800BE9A4;
     *(f32 *)(actor + 0x44) += motion->angular.y * D_800BE9A4;
     *(f32 *)(actor + 0x48) += motion->angular.z * D_800BE9A4;
