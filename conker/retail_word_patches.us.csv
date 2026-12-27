@@ -20530,10 +20530,6 @@ generated_B3020,func_1508DC24,0xA90,0x8FB70044,0x8FB70044,-,-,Linearize qualifie
 generated_B3020,func_1508DC24,0xA94,0x8FBE0048,0x8FBE0048,-,-,Linearize qualified pickup-update semantic C origins and register lifetimes,,,false
 generated_B3020,func_1508DC24,0xA98,0x03E00008,0x03E00008,-,-,Linearize qualified pickup-update semantic C origins and register lifetimes,,,false
 generated_B3020,func_1508DC24,0xA9C,0x27BD0118,0x27BD0118,-,-,Linearize qualified pickup-update semantic C origins and register lifetimes,,,false
-generated_1FA770,func_151CE634,0x038,0x248401A0,0x5060000E,-,-,Advance the row in the taken empty-list delay slot,,,false
-generated_1FA770,func_151CE634,0x03C,0x1060000D,0x248401A0,-,-,Move the row increment after the empty-list test,,,false
-generated_1FA770,func_151CE634,0x040,0x00000000,0x00000000,-,-,Drop the displaced branch delay NOP,,,true
-generated_1FA770,func_151CE634,0x070,0x8C6A0020,0x8C6A0020,-,-,Advance the row after a nonempty list is exhausted,0x248401A0,-,false
 generated_E4070,func_150B6C90,0x054,0x3C040000,0x3C010000,R_MIPS_HI16:D_800D9898,R_MIPS_HI16:D_800D9890,Normalize fixed-layout pointer pair address fold and closed reset setup/loop allocation,,,false
 generated_E4070,func_150B6C90,0x058,0x3C010000,0x240F0003,R_MIPS_HI16:D_800D9890,-,Normalize fixed-layout pointer pair address fold and closed reset setup/loop allocation,,,false
 generated_E4070,func_150B6C90,0x05C,0x240F0003,0xA02F0000,-,R_MIPS_LO16:D_800D9890,Normalize fixed-layout pointer pair address fold and closed reset setup/loop allocation,,,false

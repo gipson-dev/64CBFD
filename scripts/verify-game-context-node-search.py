@@ -1,4 +1,4 @@
-"""Verify the context search, including ordered reads before branch scheduling."""
+"""Verify the context search, including direct IDO output and ordered reads."""
 import csv
 import itertools
 import shlex
@@ -27,18 +27,8 @@ def verify(tmp):
     assert refs == bindings and len(refs) == 6
     with (GAME / 'retail_word_patches.us.csv').open() as f:
         guards = [row for row in csv.DictReader(f) if row['function'] == NAME]
-    words = list(struct.unpack('>39I', code))
-    assert [int(row['offset'], 0) for row in guards] == [56, 60, 64, 112]
-    for row in reversed(guards):
-        i = int(row['offset'], 0) // 4
-        assert words[i] == int(row['expected'], 0)
-        if row['omit'] == 'true':
-            del words[i]
-        else:
-            words[i] = int(row['replacement'], 0)
-            if row['insert_after']:
-                words.insert(i+1, int(row['insert_after'], 0))
-    assert struct.pack('>39I', *words) == fitted
+    assert not guards
+    assert len(code) == 156 and code == fitted
     suite = model.ContextNodeSearchTests()
     suite.output = tmp
     suite.receipt = {}
@@ -75,8 +65,8 @@ def verify(tmp):
             assert not cpu.calls
             assert all(cpu.r[j] == cpu.before[j] for j in (*range(16, 24), 28, 29, 30, 31))
             seen[i].update(cpu.visits)
-    for visited, dead in zip(seen, (26, 25)):
-        assert visited == set(range(entry, entry+156, 4)) - {entry+4*dead}
+    for visited in seen:
+        assert visited == set(range(entry, entry+156, 4)) - {entry+4*25}
     suite.test_06_real_caller_forwarding_zero_return_and_saved_pointer_boundary()
     print('Guest', len(suite.cases)*2, 'caller windows', suite.receipt['caller_window_phases'])
 

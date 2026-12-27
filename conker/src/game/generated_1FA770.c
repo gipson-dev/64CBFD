@@ -304,12 +304,19 @@ void *func_151CE634(void *context) {
     for (phase = 0; phase < 2; phase++) {
         for (row = 0; row < 2; row++) {
             node = ((void *(*)[104])D_800DCE50)[row][D_800A5760[phase]];
-            while (node != NULL) {
-                if (*(s32 *)((u8 *)node + 0x20) == 11) {
-                    payload = *(u8 **)((u8 *)node + 0x98);
-                    if (*(void **)(payload + 0x48) == context) return node;
+            /* Test the head first so an empty row skips the node reads. */
+            goto check_node;
+visit_node:
+            if (*(s32 *)((u8 *)node + 0x20) == 11) {
+                payload = *(u8 **)((u8 *)node + 0x98);
+                if (*(void **)(payload + 0x48) == context) {
+                    return node;
                 }
-                node = *(void **)((u8 *)node + 8);
+            }
+            node = *(void **)((u8 *)node + 8);
+check_node:
+            if (node != NULL) {
+                goto visit_node;
             }
         }
     }
