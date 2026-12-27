@@ -5,7 +5,7 @@ import subprocess
 import sys
 import tempfile
 
-from verify_ido_slots import GAME, payload
+from verify_ido_slots import GAME, payload, compile_literal_slot
 from tools.experiments.game_actor_state_tick_integration import elf_slot_offset, symbol_rows
 from tools.experiments.game_path_heading_turn_roles import bound_blob
 from tools.tests import game_wave_surface_1511cb44_native as native
@@ -23,7 +23,11 @@ def verify(source, manifest):
     native.check(source, GAME)
     with tempfile.TemporaryDirectory(dir='/tmp') as tmp:
         raw = Path(tmp) / 'wave.bin'
-        # Resolve the two verified literals without applying any stack corrections.
+        direct, relocations = compile_literal_slot(
+            Path(tmp), 'build/src/game/generated_142560.c.o', 'wave_surface',
+            'D_800A3200', (0.81, 12000.), 0x1511CB44, 2128)
+        assert (direct, relocations) == (code, refs)
+        assert installed == (GAME / 'conker.us.bin').read_bytes()[0x149FF4:0x14A844]
         native.compile_raw(source, GAME, raw, manifest)
         assert raw.read_bytes() == installed
         guest = GAME.parent / 'tools/tests/game_wave_surface_1511cb44_guest.py'

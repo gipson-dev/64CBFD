@@ -54,6 +54,7 @@ def check_pool(obj, value, entry, size):
         0x150F4570: (328, 332), 0x151AF388: (4, 16), 0x151B50F4: (4, 16),
     }.get(entry, (0, 4))
     pairs = {
+        0x1511CB44: [(964, 968), (972, 976)],
         0x15136404: [(224, 228)],
         0x15136F50: [(316, 320), (324, 328), (568, 572), (576, 580), (988, 992), (1000, 1004)],
         0x151B4B78: [(8, 12)],
@@ -85,7 +86,8 @@ def check_pool(obj, value, entry, size):
 
 
 def check_bindings(owner, args):
-    targets = {"game_16EE20.c.o.compact": UNITS[:2],
+    targets = {"generated_142560.c.o.compact": [("wave_surface", "D_800A3200", (0.81, 12000.), 0x1511CB44, 2128)],
+               "game_16EE20.c.o.compact": UNITS[:2],
                "generated_18A8F0.c.o.compact": UNITS[2:],
                "generated_1CBE20.c.o.compact": PACKETS[:2],
                "generated_1CC440.c.o.compact": PACKETS[2:],

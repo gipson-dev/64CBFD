@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game wave surface literals - 2026-12-27
+
+[Note 4549](WORKING_NOTES/4549-game-wave-surface-literals-20261227.md) records one direct match and four guard rows removed. Compiler-only matches reach 4,891 of 5,919 (82.63%). All linked C functions and the complete US ROM match retail.
+
 ## Game object render modes - 2026-12-27
 
 [Note 4548](WORKING_NOTES/4548-game-object-render-modes-20261227.md) records one direct match and 89 guard rows removed. Compiler-only matches reach 4,890 of 5,919 (82.62%). All linked C functions and the complete US ROM match retail.
