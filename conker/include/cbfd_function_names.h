@@ -923,4 +923,6 @@
 
 #define func_150E1AB0 createDirectedTexturedQuads
 
+#define func_15172B20 placeQuadAtGroundContact
+
 #endif

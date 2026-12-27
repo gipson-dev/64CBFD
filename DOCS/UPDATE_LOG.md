@@ -1,5 +1,9 @@
 # Update Log
 
+## Game quad ground contact - 2026-12-27
+
+[Note 4507](WORKING_NOTES/4507-game-quad-ground-contact-20261227.md) records the direct match for placeQuadAtGroundContact. Removing all eleven guards brings compiler-only matches to 4,851 of 5,919 (81.96%). All 5,919 linked C functions and the complete US ROM match retail.
+
 ## Game directed textured quads - 2026-12-27
 
 [Note 4506](WORKING_NOTES/4506-game-directed-textured-quads-20261227.md) records the direct match for createDirectedTexturedQuads. Removing all ten guards brings compiler-only matches to 4,850 of 5,919 (81.94%). All 5,919 linked C functions and the complete US ROM match retail.

@@ -350,15 +350,22 @@ void func_1510E82C(s32, s32, s32, s32, s32, s32,
 /* Place a quad at a projected ground contact, if one exists. */
 s32 func_15172B20(Vtx *vertices, f32 x, f32 y, f32 z, f32 angle,
                   s32 radius, s32 scale, u8 imageControl) {
-    s32 hit, surface;
+    f32 sine, cosine;
+    f32 distance;
+    s32 surface;
     f32 height;
-    f32 radians = (angle - 90.0f) * D_800A7154;
-    f32 c = cosf(radians);
-    f32 s = sinf(radians);
-    x += (f32)radius * s;
-    z += (f32)radius * c;
+    s32 hit;
+    f32 radians;
+
+    radians = (angle - 90.0f) * D_800A7154;
+    cosine = cosf(radians);
+    sine = sinf(radians);
+    distance = (f32)radius;
+    x += distance * sine;
+    z += distance * cosine;
     func_1510E82C((s32)&hit, 0, (s32)&height, 0, (s32)&surface, 0,
                   x, y, z, y, 0, 0);
-    if (hit == 0 || height == D_800A7158) return 0;
+    if (hit == 0) return 0;
+    if (height == D_800A7158) return 0;
     return func_151725FC(vertices, (void *)hit, x, height, z, angle, scale, imageControl);
 }
