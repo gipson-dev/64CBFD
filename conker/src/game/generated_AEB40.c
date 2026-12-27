@@ -1520,19 +1520,20 @@ void func_15084C30(struct127 *arg0) {
     }
 }
 
-s32 func_15084CB0(s32 arg0) {
+/* A miss and a match in the first slot both select index zero. */
+s32 func_15084CB0(s32 resourceId) {
     s32 found = 0;
-    s32 i = 0;
+    s32 index = 0;
     s32 count = D_800BE590;
 
     if (count > 0) {
         do {
-            if (arg0 == D_800BE598[i]) {
-                found = i;
+            if (resourceId == D_800BE598[index]) {
+                found = index;
                 break;
             }
-            i += 1;
-        } while (i < count);
+            index++;
+        } while (index <= count - 1);
     }
     return found;
 }

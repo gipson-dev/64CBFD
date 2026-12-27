@@ -802,4 +802,6 @@
 
 #define func_15074A94 updateActorDistanceScale
 
+#define func_15084CB0 findCachedResourceIndex
+
 #endif

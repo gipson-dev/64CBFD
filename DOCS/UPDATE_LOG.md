@@ -1,5 +1,9 @@
 # Update Log
 
+## Game cached resource index - 2026-12-27
+
+[Note 4447](WORKING_NOTES/4447-game-cached-resource-index-20261227.md) records a compiler-only match for findCachedResourceIndex and removal of seven guards. Direct counts reach 4,807 of 5,919 (81.21%) overall and 4,192 of 5,246 (79.91%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game menu settings validator - 2026-12-27
 
 [Note 4446](WORKING_NOTES/4446-game-menu-settings-validator-20261227.md) records a compiler-only match for validateMenuSettings and removal of its last guard. Direct counts reach 4,806 of 5,919 (81.20%) overall and 4,191 of 5,246 (79.89%) in Game. All linked functions and the complete US ROM match retail.
