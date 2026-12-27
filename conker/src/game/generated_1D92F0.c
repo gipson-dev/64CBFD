@@ -1211,6 +1211,7 @@ u8 *func_151DA6F8(void *, void *, f32, s16, u8, f32, s32, u8,
 /* Emit a trail effect with randomized direction, speed and lifetime. */
 void func_151AEAB4(f32 *position, s32 mode, s32 channel) {
     /* Retain captured random values and the submitted velocity snapshot. */
+    u32 lastValue;
     struct {
         f32 firstSample;
         u32 firstValue, secondValue;
@@ -1221,7 +1222,6 @@ void func_151AEAB4(f32 *position, s32 mode, s32 channel) {
         u8 pitch, azimuth;
         f32 velocity[3];
     } local;
-    u32 lastValue;
     f32 speed, horizontal;
 
     local.azimuth = func_150ADA20();

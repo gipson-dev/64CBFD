@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game randomized trail - 2026-12-27
+
+[Note 4496](WORKING_NOTES/4496-game-randomized-trail-20261227.md) records 23 fewer guards in emitRandomizedTrail. Compiler-only matches remain at 4,844 of 5,919 (81.84%). All 5,919 linked C functions and the complete US ROM match retail.
+
 ## Game randomized velocity effect - 2026-12-27
 
 [Note 4495](WORKING_NOTES/4495-game-randomized-velocity-effect-20261227.md) records ten fewer guards in createRandomizedVelocityEffect. All stack accesses now match directly. Compiler-only matches remain at 4,844 of 5,919 (81.84%). All 5,919 linked C functions and the complete US ROM match retail.

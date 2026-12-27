@@ -85,6 +85,50 @@ static int run(void) {
     print('Three native profiles and two negative controls passed')
 
 
+def verify_trail(tmp, source, text, symbols, refs, rom, elf):
+    """Check the raw trail emitter independently of the production padder."""
+    from unittest.mock import patch
+    from tools.experiments import game_random_trail_151aeab4_recovery as trail
+    # Use the current ELF for service addresses instead of the adoption archive.
+    with patch.object(trail, 'FROZEN', ROOT):
+        from tools.tests import game_random_trail_151aeab4_oracle as oracle
+        from tools.tests import game_random_trail_151aeab4_native as harness
+        from tools.tests import game_random_trail_151aeab4_normalization as normalization
+        from tools.tests import game_random_trail_151aeab4_proof as proof
+
+    start = symbols[trail.NAME]['value']
+    assert symbols[trail.NAME]['size'] == 480
+    relocs = {i-start: v for i, v in refs.items() if start <= i < start+480}
+    raw = list(bound_blob(text[start:start+480], relocs))
+    original = trail.PIN['bound_source_words']
+    assert len(raw) == len(original) == 120
+    changed = [i for i in range(120) if raw[i] != original[i]]
+    assert len(changed) == 26
+    for i in changed:
+        assert raw[i] == original[i]-4 and raw[i] >> 21 & 31 == 29
+        assert 0x5C <= raw[i] & 0xFFFF < 0x94
+
+    truth = list(struct.unpack_from('>123I', rom, trail.ROM))
+    offset = elf_slot_offset(elf, trail.ENTRY, 492)
+    assert list(struct.unpack_from('>123I', elf, offset)) == truth
+    with (GAME / 'retail_word_patches.us.csv').open() as stream:
+        rows = [r for r in csv.DictReader(stream) if r['function'] == trail.NAME]
+    insertions = [int(r['offset'], 16)//4 for r in rows if r['insert_after']]
+    assert insertions == [18, 26, 52]
+    differences = [i for i, word in enumerate(raw)
+                   if word != truth[i+sum(j < i for j in insertions)]]
+    assert len(differences) == 33
+    assert differences == [int(r['offset'], 16)//4 for r in rows]
+
+    normalized = normalization.derive(original)
+    proof.prove(truth, normalized)
+    for case in oracle.cases():
+        oracle.verify(raw, case)
+    with patch.object(harness, 'p', tmp), patch.dict(trail.PIN, body=body(source, trail.NAME)):
+        harness.main()
+    print('Randomized trail stack layout, guest and native checks passed')
+
+
 def verify(tmp):
     source = (GAME / 'src/game/generated_1D92F0.c').read_text()
     rom = (GAME / 'conker.us.bin').read_bytes()
@@ -93,6 +137,7 @@ def verify(tmp):
         assert not any(row['function'] == match.FUNCTION for row in csv.DictReader(stream))
     obj, _ = compile_owner(ROOT, tmp, source, 'raw')
     text, symbols, refs = parse_object(obj)
+    verify_trail(tmp, source, text, symbols, refs, rom, elf)
     i, size = symbols[match.FUNCTION]['value'], symbols[match.FUNCTION]['size']
     assert size == 244
     relocs = {k-i: v for k, v in refs.items() if i <= k < i+size}

@@ -900,4 +900,6 @@
 
 #define func_151AE984 createRandomizedVelocityEffect
 
+#define func_151AEAB4 emitRandomizedTrail
+
 #endif
