@@ -941,4 +941,6 @@
 
 #define func_1516EED4 emitCounterGatedPreset
 
+#define func_1516F024 updateTableFadeRecord
+
 #endif

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game table fade callback - 2026-12-27
+
+[Note 4516](WORKING_NOTES/4516-game-table-fade-20261227.md) records the direct match for updateTableFadeRecord. Removing 27 guard rows brings compiler-only matches to 4,858 of 5,919 (82.07%). All linked C functions and the complete US ROM match retail.
+
 ## Game counter-gated effect preset - 2026-12-27
 
 [Note 4515](WORKING_NOTES/4515-game-counter-preset-20261227.md) records the direct match for emitCounterGatedPreset. Removing 38 guard rows brings compiler-only matches to 4,857 of 5,919 (82.06%). All linked C functions and the complete US ROM match retail.

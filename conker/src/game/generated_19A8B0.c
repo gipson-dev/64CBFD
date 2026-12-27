@@ -677,10 +677,10 @@ void func_1516EED4(s32 slot, s32 threshold, s32 flags, s32 context) {
 }
 
 /* Snapshot the preset tables, fade a full word, then update motion and size.
- * Live tail operands retain the frame; guards normalize temporary scheduling. */
+ * Read the step and extent again after movement, which may change both. */
 s32 func_1516F024(u8 *record) {
-    s32 step;
-    s32 coefficient;
+    u8 *intensity;
+    s32 *step;
     s32 value;
     s32 extent;
     s32 index;
@@ -690,32 +690,33 @@ s32 func_1516F024(u8 *record) {
     ByteTable11_19A8B0 fades = D_8008CBE8;
     s32 limit;
 
+    intensity = record + 0x1F;
+    step = &D_800BE9E4;
     index = record[0x2C];
-    value = record[0x1F];
+    value = *intensity;
 
     if (record[0x24] != 0) {
         limit = limits.values[index];
         if (value != limit) {
-            value = (s32)((u32)value + ((u32)D_800BE9E4 << 4));
+            value += (u32)*step << 4;
             if (value > limit) {
                 value = limit;
             }
-            record[0x1F] = value;
+            *intensity = value;
         }
     } else if (value != 0) {
-        value = (s32)((u32)value - (u32)D_800BE9E4 * fades.values[index]);
+        value -= (u32)*step * fades.values[index];
         if (value < 0) {
             value = 0;
         }
-        record[0x1F] = value;
+        *intensity = value;
     }
     if (record[0x24] == 0 && value == 0) {
         return 1;
     }
     func_1516F864(record);
-    step = D_800BE9E4;
-    coefficient = growth.values[index];
-    extent = (s32)((u32)*(s16 *)(record + 0x14) + (u32)step * coefficient);
+    extent = *(s16 *)(record + 0x14);
+    extent += (u32)*step * growth.values[index];
     *(s16 *)(record + 0x16) = extent;
     *(s16 *)(record + 0x14) = extent;
     if (index == 3) {
