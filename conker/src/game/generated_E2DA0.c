@@ -261,7 +261,7 @@ void *func_15130280(RandomParticleDefinition150B5E34 *,u8,void *,s32,u8,s32);
 /* Build the randomized companion particle and return its allocation result. */
 void *func_150B5E34(CompositePositionStorage150B5A3C *position,u8 mode,s32 extra) {
     RandomParticleDefinition150B5E34 packet;
-    u32 firstFlag;
+    u32 secondFlag, firstFlag;
     packet.paletteIndex=43;
     packet.code08=0x4403;
     packet.flags00=0x200005;
@@ -292,7 +292,9 @@ void *func_150B5E34(CompositePositionStorage150B5A3C *position,u8 mode,s32 extra
     packet.parameter=0.0f;
     packet.scale=1.0f;
     firstFlag=(func_150ADA20()&1)?0x40:0;
-    packet.flags58=((func_150ADA20()&1)?0x80:0)|1|firstFlag|0xC200;
+    secondFlag = (func_150ADA20() & 1) ? 0x80 : 0;
+    /* Separate render bits preserve the original IDO register order. */
+    packet.flags58 = secondFlag | 1 | firstFlag | 0x200 | 0x4000 | 0x8000;
     packet.value60=6;
     packet.value61=6;
     packet.value62=-1;

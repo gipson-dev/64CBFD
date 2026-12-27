@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game particle render flags - 2026-12-27
+
+[Note 4554](WORKING_NOTES/4554-game-particle-render-flags-20261227.md) records two direct matches and 42 removed guards. Compiler-only matches reached 4,897 of 5,919 (82.73%). All linked C functions and the complete US ROM match retail.
+
 ## Game menu radial packets - 2026-12-27
 
 [Note 4553](WORKING_NOTES/4553-game-menu-radial-packet-20261227.md) records two direct matches and 38 removed guards. Compiler-only matches reached 4,895 of 5,919 (82.70%). All linked C functions and the complete US ROM match retail.

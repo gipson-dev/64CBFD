@@ -1017,4 +1017,7 @@
 
 #define func_150B82D0 emitMenuParticleBurst
 
+#define func_150B5E34 emitRandomCompanionParticle
+#define func_151DC034 emitSelectedSprayParticle
+
 #endif

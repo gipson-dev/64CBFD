@@ -1489,7 +1489,8 @@ void func_151DC034(TrailPosition151DA6F8 *point, f32 size, u8 alpha, s16 lifetim
     first = (func_150ADA20() & 1) ? 0x80 : 0;
     second = (func_150ADA20() & 1) ? 0x40 : 0;
     base = D_800AB330[selector] ? 0x800000 : 0;
-    p.renderFlags = base | 1 | second | first | 0xC200 | 0x10000;
+    /* Keep the selector bit independent of the four fixed render flags. */
+    p.renderFlags = base | 1 | second | first | 0x200 | 0x4000 | 0x8000 | 0x10000;
     p.callbacks[0] = 6;
     p.callbacks[1] = 8;
     p.callbacks[2] = -1;
