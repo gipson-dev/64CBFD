@@ -878,4 +878,6 @@
 
 #define func_151CA6A0 createCornerAndRingMarkers
 
+#define func_151CCF08 createPairedSpriteRows
+
 #endif

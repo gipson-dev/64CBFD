@@ -1,5 +1,9 @@
 # Update Log
 
+## Game paired sprite rows - 2026-12-27
+
+[Note 4483](WORKING_NOTES/4483-game-paired-sprite-rows-direct-20261227.md) records the removal of all 66 guards from createPairedSpriteRows. Compiler-only matches now total 4,842 of 5,919 (81.80%), including 4,227 of 5,246 Game functions (80.58%). All 5,919 linked C functions and the complete US ROM match retail.
+
 ## Game corner and ring markers - 2026-12-27
 
 [Note 4482](WORKING_NOTES/4482-game-corner-ring-direct-20261227.md) records the removal of all 16 guards from createCornerAndRingMarkers. Compiler-only matches now total 4,841 of 5,919 (81.79%), including 4,226 of 5,246 Game functions (80.56%). All 5,919 linked C functions and the complete US ROM match retail.

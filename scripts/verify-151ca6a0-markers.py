@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the unpadded corner and ring builder against US Game text."""
+"""Check two unpadded sprite builders against US Game text."""
 import csv
 from pathlib import Path
 import struct
@@ -11,13 +11,15 @@ GAME = Path(__file__).resolve().parents[1] / "conker"
 sys.path.insert(0, str(GAME.parent))
 from tools.pad_generated_object import parse_object
 
-ENTRY = 0x151CA6A0
-NAME = f"func_{ENTRY:08X}"
+BUILDERS = {
+    0x151CA6A0: (267, 22),  # Four corners and twelve ring markers
+    0x151CCF08: (199, 10),  # Two rows of four sprites
+}
 
 
 def main():
     with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
-        assert not any(row["function"] == NAME for row in csv.DictReader(stream))
+        guarded = {row["function"] for row in csv.DictReader(stream)}
     flags = """
         -c -32 -G 0 -Xfullwarn -Xcpluscomm -signed -nostdinc -non_shared
         -Wab,-r4300_mul -D_LANGUAGE_C -D_FINALROM -DF3DEX_GBI_2 -D_MIPS_SZLONG=32
@@ -31,9 +33,16 @@ def main():
                         "src/game/generated_1F4650.c"], cwd=GAME, check=True)
         text, functions, refs = parse_object(GAME / obj)
 
-    start = functions[NAME]["value"]
-    size = functions[NAME]["size"]
-    assert size == 267 * 4
+    for entry, (words, relocations) in BUILDERS.items():
+        name = f"func_{entry:08X}"
+        assert name not in guarded, name
+        check_builder(text, functions, refs, name, entry, words, relocations)
+
+
+def check_builder(text, functions, refs, name, entry, words, relocations):
+    start = functions[name]["value"]
+    size = functions[name]["size"]
+    assert size == words * 4
     code = bytearray(text[start:start + size])
     sites = 0
     for offset in range(0, size, 4):
@@ -48,11 +57,11 @@ def main():
             assert word & mask == 0, (symbol, offset)
             struct.pack_into(">I", code, offset, word | bits)
             sites += 1
-    assert sites == 22
+    assert sites == relocations
     with (GAME / "conker.us.bin").open("rb") as image:
-        image.seek(0x2D4B0 + ENTRY - 0x15000000)
-        assert image.read(size) == code, NAME
-    print(f"{NAME}: 267 raw words, 22 relocations, zero guards")
+        image.seek(0x2D4B0 + entry - 0x15000000)
+        assert image.read(size) == code, name
+    print(f"{name}: {words} raw words, {sites} relocations, zero guards")
 
 
 if __name__ == "__main__":

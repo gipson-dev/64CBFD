@@ -2347,13 +2347,13 @@ void func_151CCF08(u8 *owner, u8 slot, s8 kind, u8 channel) {
     sprite.value3C = 32;
     sprite.zero40 = 0;
     sprite.value41 = 0;
+    sprite.slot = owner[0x23D];
     sprite.offsetX = 0;
     sprite.offsetY = 0;
     sprite.scaleX = 1;
     sprite.scaleY = 1;
     sprite.width = 35.75f;
     sprite.height = 16;
-    sprite.slot = owner[0x23D];
     /* Share the four resource IDs. Only the second row adds flag 4. */
     for (row = 0; row < 2; row++) {
         RowResources151CCF08 resources;
