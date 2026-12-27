@@ -1,5 +1,9 @@
 # Update Log
 
+## Game timed effect record - 2026-12-27
+
+[Note 4489](WORKING_NOTES/4489-game-timed-effect-direct-20261227.md) records the removal of all 15 guards from createTimedEffectRecord. Compiler-only matches now total 4,843 of 5,919 (81.82%), including 4,228 of 5,246 Game functions (80.59%). All 5,919 linked C functions and the complete US ROM match retail.
+
 ## Game dual impact position scheduling - 2026-12-27
 
 [Note 4488](WORKING_NOTES/4488-game-impact-position-schedule-20261227.md) records 38 fewer guards in submitDualImpactEffects. The function now emits 163 of 185 words directly. Compiler-only matches remain at 4,842 of 5,919 (81.80%). All 5,919 linked C functions and the complete US ROM match retail.

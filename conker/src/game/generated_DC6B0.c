@@ -18,16 +18,17 @@ u8 *func_151149AC(u8);
 
 s32 func_15131828();
 s32 func_15131958();
-s32 func_1515FF74();
+void *func_1515FF74(void *, s32, u8, s32);
 
 typedef struct {
-    s8 unk0;
-    s8 unk1;
-    s8 unk2;
-    u8 pad3;
-    s16 unk4;
-    s8 unk6;
-} UnkAF738;
+    s8 flags;
+    s8 updateCallback;
+    s8 kind;
+    u8 reserved3;
+    s16 duration;
+    s8 drawCallback;
+    u8 reserved7;
+} TimedEffectHeaderAF738;
 
 typedef struct {
     f32 offset;
@@ -200,15 +201,16 @@ s32 func_150AF6E4(u8 *arg0, s32 arg1) {
     return 1;
 }
 
-void func_150AF738(s16 arg0, u8 arg1, s32 arg2) {
-    UnkAF738 sp18;
+/* The allocator copies all eight bytes. Leave the two reserved bytes untouched. */
+void func_150AF738(s16 duration, u8 selector, s32 category) {
+    TimedEffectHeaderAF738 header;
 
-    sp18.unk0 = 1;
-    sp18.unk1 = -1;
-    sp18.unk2 = 2;
-    sp18.unk4 = arg0;
-    sp18.unk6 = 0;
-    func_1515FF74(&sp18, 0, arg1, arg2);
+    header.flags = 1;
+    header.updateCallback = -1;
+    header.kind = 2;
+    header.duration = duration;
+    header.drawCallback = 0;
+    func_1515FF74(&header, 0, selector, category);
 }
 
 void func_150AF790(u8 arg0, u8 *arg1) {

@@ -888,4 +888,6 @@
 
 #define func_151A4590 submitOwnerDescriptorPreset
 
+#define func_150AF738 createTimedEffectRecord
+
 #endif
