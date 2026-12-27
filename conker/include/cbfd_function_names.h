@@ -921,4 +921,6 @@
 
 #define func_151B4A14 writeCapturedObjectRenderModes
 
+#define func_150E1AB0 createDirectedTexturedQuads
+
 #endif

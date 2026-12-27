@@ -33,9 +33,8 @@ void func_150E1AB0(s32 unused0, f32 x, f32 y, f32 z,
     s32 count19, u8 flag20, u8 flag21, f32 value22, f32 value23,
     f32 value24, f32 value25, f32 value26, f32 value27) {
     QuadFactoryRecordE1AB0 *created;
-    f32 dx, dz;
     s32 i;
-    u16 width, height;
+    u32 width, height;
 
     created = func_15167A68(11, 0, 256, 1, 255, 1);
     if (created == NULL) return;
@@ -43,10 +42,9 @@ void func_150E1AB0(s32 unused0, f32 x, f32 y, f32 z,
     created->x = x;
     created->y = y;
     created->z = z;
-    dx = targetX - x;
-    dz = targetZ - z;
-    created->yaw = func_150484A0(-dx, -dz);
-    created->pitch = func_150484A0(targetY - y, sqrtf(dx * dx + dz * dz));
+    created->yaw = func_150484A0(-(targetX - x), -(targetZ - z));
+    created->pitch = func_150484A0(targetY - y,
+        sqrtf((targetX - x) * (targetX - x) + (targetZ - z) * (targetZ - z)));
     created->zeroC4 = 0.0f;
     created->zeroC8 = 0.0f;
     created->zeroCC = 0.0f;
@@ -82,20 +80,21 @@ void func_150E1AB0(s32 unused0, f32 x, f32 y, f32 z,
         created->countD6 = 1;
         created->countE0 = -1;
     }
+    /* Use the last texel on each axis. Narrow after conversion to 5 fractional bits. */
     for (i = 0; i != 2; i++) {
         width = (u32)D_8008CA4C[created->textureIndex]->width - 1U;
         height = (u32)D_8008CA4C[created->textureIndex]->height - 1U;
         created->vertices[i * 4 + 2].v.tc[0] = 0x2000;
         created->vertices[i * 4 + 2].v.tc[1] = 0x2000;
         created->vertices[i * 4 + 2].v.flag = 0;
-        created->vertices[i * 4 + 0].v.tc[0] = ((u32)width << 5) + 0x2000;
+        created->vertices[i * 4 + 0].v.tc[0] = (u16)(width << 5) + 0x2000;
         created->vertices[i * 4 + 0].v.tc[1] = 0x2000;
         created->vertices[i * 4 + 0].v.flag = 0;
         created->vertices[i * 4 + 3].v.tc[0] = 0x2000;
-        created->vertices[i * 4 + 3].v.tc[1] = ((u32)height << 5) + 0x2000;
+        created->vertices[i * 4 + 3].v.tc[1] = (u16)(height << 5) + 0x2000;
         created->vertices[i * 4 + 3].v.flag = 0;
-        created->vertices[i * 4 + 1].v.tc[0] = ((u32)width << 5) + 0x2000;
-        created->vertices[i * 4 + 1].v.tc[1] = ((u32)height << 5) + 0x2000;
+        created->vertices[i * 4 + 1].v.tc[0] = (u16)(width << 5) + 0x2000;
+        created->vertices[i * 4 + 1].v.tc[1] = (u16)(height << 5) + 0x2000;
         created->vertices[i * 4 + 1].v.flag = 0;
     }
     created->phaseDB = 0;

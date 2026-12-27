@@ -1,5 +1,9 @@
 # Update Log
 
+## Game directed textured quads - 2026-12-27
+
+[Note 4506](WORKING_NOTES/4506-game-directed-textured-quads-20261227.md) records the direct match for createDirectedTexturedQuads. Removing all ten guards brings compiler-only matches to 4,850 of 5,919 (81.94%). All 5,919 linked C functions and the complete US ROM match retail.
+
 ## Game object render modes - 2026-12-27
 
 [Note 4505](WORKING_NOTES/4505-game-object-render-modes-20261227.md) records eleven fewer register corrections for writeCapturedObjectRenderModes. Compiler-only matches remain at 4,849 of 5,919 (81.92%). All 5,919 linked C functions and the complete US ROM match retail.
