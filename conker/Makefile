@@ -197,6 +197,8 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_21D420.c.o: OPT_FLAGS := -O2
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_21C4F0.c.o: OPT_FLAGS := -O2
 # Retail object for this slice was built without loop unrolling.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_E4070.c.o: OPT_FLAGS := -O2 -g3 -Wo,-loopunroll,0
+# The two class 53 command tables share a pool at offsets 0 and 0x30.
+$(BUILD_DIR)/$(SRC_DIR)/game_18D770.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A6A18_game
 $(BUILD_DIR)/$(SRC_DIR)/game_36680.c.o: RETAIL_RODATA_SYMBOL := jtbl_80095B78_game
 $(BUILD_DIR)/$(SRC_DIR)/game_3BA70.c.o: RETAIL_RODATA_SYMBOL := jtbl_800961D0_game
 $(BUILD_DIR)/$(SRC_DIR)/game_DBA60.c.o: RETAIL_RODATA_SYMBOL := D_8009F774

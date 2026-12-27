@@ -209,7 +209,8 @@ void func_151604A0(void *owner, s32 payload, u8 command) {
         case 0x1C:
         case 0x1F:
         case 0x22:
-            if (*event != RECORD->unk12) {
+            /* Compare the event byte with struct225.unk12 before reading the child. */
+            if (*event != ((u8 *)owner)[0x12]) {
                 break;
             }
             switch (command) {

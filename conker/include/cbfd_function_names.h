@@ -810,4 +810,6 @@
 
 #define func_15115F68 updateClampedPackedScalar
 
+#define func_151604A0 dispatchClass53OwnerEvent
+
 #endif

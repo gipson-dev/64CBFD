@@ -1,5 +1,9 @@
 # Update Log
 
+## Game class 53 owner event dispatch - 2026-12-27
+
+[Note 4452](WORKING_NOTES/4452-game-class53-owner-event-20261227.md) records a compiler-only match for dispatchClass53OwnerEvent and removal of six guards. Direct counts reach 4,811 of 5,919 (81.28%) overall and 4,196 of 5,246 (79.98%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game radial effect stores - 2026-12-27
 
 [Note 4451](WORKING_NOTES/4451-game-radial-effect-stores-20261227.md) records removal of two halfword store guards from emitRadialEffectAndResetTimer. Two pointer guards remain. Compiler-only counts stay at 4,810 of 5,919 (81.26%) overall and 4,195 of 5,246 (79.97%) in Game. All linked functions and the complete US ROM match retail.
