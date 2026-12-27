@@ -745,6 +745,7 @@ s32 func_150142EC(DispatchRecord40490 *record) {
 /* Build the direction, snapshot the range, then submit the complete effect payload. */
 s32 func_150144B8(DispatchRecord40490 *record) {
     TransformedEffectPayload150144B8 packet;
+    f32 angleScale;
     f32 matrix[4][4];
     struct17 point;
 
@@ -757,8 +758,9 @@ s32 func_150144B8(DispatchRecord40490 *record) {
     func_150A7960(matrix, 0.0f, 100.0f, 0.0f,
                  &point.unk0, &point.unk4, &point.unk8);
     func_15145974(&point, &packet.yaw, &packet.pitch);
-    packet.yaw *= D_80096688;
-    packet.pitch *= D_80096688;
+    angleScale = D_80096688;
+    packet.yaw *= angleScale;
+    packet.pitch *= angleScale;
     packet.minimum = *(u32 *)((u8 *)record + 0x18) & 0xFF;
     packet.extraRange = (*(u32 *)((u8 *)record + 0x18) >> 8) & 0xFF;
     packet.selected = (u32)func_150ADA20() % (packet.extraRange + 1) + packet.minimum;

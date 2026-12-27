@@ -912,4 +912,6 @@
 
 #define func_150B9ED0 querySurfaceAndEmitImpactEffects
 
+#define func_150144B8 initializeTransformedRecordEffect
+
 #endif

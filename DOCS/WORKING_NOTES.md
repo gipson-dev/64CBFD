@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game transformed record effect - 2026-12-27
+
+[Note 4502](WORKING_NOTES/4502-game-transformed-record-effect-20261227.md) records the direct match for initializeTransformedRecordEffect. Removing all six guards brings compiler-only matches to 4,848 of 5,919 (81.91%). All 5,919 linked C functions and the complete US ROM match retail.
+
 ## Game surface impact effects - 2026-12-27
 
 [Note 4501](WORKING_NOTES/4501-game-surface-impact-effects-20261227.md) records the direct match for querySurfaceAndEmitImpactEffects. Removing all 103 guards brings compiler-only matches to 4,847 of 5,919 (81.89%). All 5,919 linked C functions and the complete US ROM match retail.
