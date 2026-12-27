@@ -3627,18 +3627,16 @@ void func_150746F0(void) {
         }
     }
 }
-void func_150747E4(void) {
-    struct127 *temp_a0;
-    s32 index;
-    s32 value;
 
-    index = D_800D154C->unk65;
-    if (index != 0) {
-        index--;
-        value = D_800D1580;
-        temp_a0 = &D_800CC2D0[index];
-        temp_a0->unk218 = NULL;
-        temp_a0->unk232 = value;
+/* Slot zero means no selection. Nonzero actor slots are one-based. */
+void func_150747E4(void) {
+    struct127 *actor;
+    s32 slot = D_800D154C->unk65;
+
+    if (slot != 0) {
+        actor = &D_800CC2D0[--slot];
+        actor->unk232 = D_800D1580;
+        actor->unk218 = NULL;
     }
 }
 

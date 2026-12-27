@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game selected actor state - 2026-12-27
+
+[Note 4444](WORKING_NOTES/4444-game-selected-actor-state-20261227.md) records a compiler-only match for resetSelectedActorState and ten fewer guard rows. Direct counts reach 4,804 of 5,919 (81.16%) overall and 4,189 of 5,246 (79.85%) in Game. All linked functions and the complete US ROM match retail.
+
 ## Game script actor command - 2026-12-27
 
 [Note 4443](WORKING_NOTES/4443-game-script-actor-command-20261227.md) records a compiler-only match for dispatchScriptActorCommand and nine fewer guard rows. Direct counts reach 4,803 of 5,919 (81.15%) overall and 4,188 of 5,246 (79.83%) in Game. All linked functions and the complete US ROM match retail.

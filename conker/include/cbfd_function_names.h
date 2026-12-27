@@ -797,4 +797,6 @@
 
 #define func_150771F0 dispatchScriptActorCommand
 
+#define func_150747E4 resetSelectedActorState
+
 #endif
