@@ -73,7 +73,7 @@ EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game
                           $(SRC_DIR)/game/matrix_fixed.c $(SRC_DIR)/game/matrix_integer.c \
                           $(SRC_DIR)/game/ring_motion.c $(SRC_DIR)/game/impact_spread.c $(SRC_DIR)/game/marker_tint.c \
                           $(SRC_DIR)/game/script_effect_matrix13.c $(SRC_DIR)/game/script_effect_matrix9.c
-C_FILES   = $(filter-out $(SRC_DIR)/game/ground_collision.c $(SRC_DIR)/game/reverse_effect_a.c $(SRC_DIR)/game/reverse_effect_b.c $(RADIAL_LITERAL_SOURCES) $(EMITTER_LITERAL_SOURCES) $(SRC_DIR)/game/actor_visibility.c $(SRC_DIR)/game/actor_defaults.c $(SRC_DIR)/game/path_steering.c $(SRC_DIR)/game/mode_angle_pair.c $(SRC_DIR)/game/directed_model.c $(SRC_DIR)/game/settings_menu.c $(SRC_DIR)/game/scene_sound.c,$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
+C_FILES   = $(filter-out $(SRC_DIR)/game/linked_emission.c $(SRC_DIR)/game/ground_collision.c $(SRC_DIR)/game/reverse_effect_a.c $(SRC_DIR)/game/reverse_effect_b.c $(RADIAL_LITERAL_SOURCES) $(EMITTER_LITERAL_SOURCES) $(SRC_DIR)/game/actor_visibility.c $(SRC_DIR)/game/actor_defaults.c $(SRC_DIR)/game/path_steering.c $(SRC_DIR)/game/mode_angle_pair.c $(SRC_DIR)/game/directed_model.c $(SRC_DIR)/game/settings_menu.c $(SRC_DIR)/game/scene_sound.c,$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
 H_FILES   = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.h))
 BIN_FILES = $(foreach dir,$(BIN_DIRS),$(wildcard $(dir)/*.bin))
 
@@ -346,6 +346,10 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_179F30.c.o: $(SRC_DIR)/game/owner_mode.c
 # The attachment callback uses the original secondary effect scale.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_126F60.c.o: RETAIL_RODATA_SYMBOL := D_800A1D94
 # Linked pair projection uses the original 381.0f radius literal.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_121A20.c.o: private RETAIL_LITERAL_UNITS := linked_emission
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_121A20.c.o: private RETAIL_LITERAL_linked_emission := D_800A1A70
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_121A20.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_121A20.c.o: $(SRC_DIR)/game/linked_emission.c include/linked_motion.h ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_121A20.c.o: RETAIL_RODATA_SYMBOL := D_800A1AA4
 # The preset dispatcher and all seven callers share the range and return types.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_191C30.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A6B38_game

@@ -51,7 +51,7 @@ def check_pool(obj, value, entry, size):
         0x1505F188: (48, 52), 0x150611E8: (848, 852), 0x15038468: (288, 292), 0x150B0094: (124, 128),
         0x150C4D20: (224, 228), 0x1501D044: (4, 12),
         0x1501B0A0: (4, 8), 0x15076D3C: (8, 12), 0x150FB188: (4, 12), 0x151B4EA4: (4, 16),
-        0x1503ECA0: (112, 124), 0x151AF388: (4, 16), 0x151B50F4: (4, 16),
+        0x150F4570: (328, 332), 0x1503ECA0: (112, 124), 0x151AF388: (4, 16), 0x151B50F4: (4, 16),
     }.get(entry, (0, 4))
     expected = {hi: [("R_MIPS_HI16", ".rodata")], lo: [("R_MIPS_LO16", ".rodata")]}
     addends = {}
@@ -85,6 +85,7 @@ def check_bindings(owner, args):
                "generated_20A290.c.o.compact": [("primary", "D_800AB558", 0.2, 0x151DCDE0, 264)],
                "game_14FF90.c.o.compact": [("camera_target", "D_800A352C", 0.017453292, 0x151254F4, 160)],
                "generated_126F60.c.o.compact": [("resource_matrix", "D_800A1DC0", 0.3, 0x150FB188, 96)],
+               "generated_121A20.c.o.compact": [("linked_emission", "D_800A1A70", 6.2831855, 0x150F4570, 864)],
                "generated_6B320.c.o.compact": [("ground_collision", "D_80098928", (0.4, 0.8), 0x1503ECA0, 536)],
                "generated_1D92F0.c.o.compact": [("reverse_effect_a", "D_800A9DD4", 0.13000001, 0x151AF388, 328)],
                "generated_1E2180.c.o.compact": [("reversed_direction", "D_800AA3D4", 0.20500001, 0x151B4EA4, 316),

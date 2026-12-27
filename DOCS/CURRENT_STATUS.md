@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game linked motion emission - 2026-12-26
+
+[Note 4404](WORKING_NOTES/4404-game-linked-emission-direct-20261226.md) records one direct match and two fewer guards. Direct matches reach 4,768 of 5,919 (80.55%), including 4,153 of 5,246 Game functions (79.17%). All linked C functions and the complete US ROM match retail.
+
 ## Game ground collision - 2026-12-26
 
 [Note 4403](WORKING_NOTES/4403-game-ground-collision-direct-20261226.md) records one direct match and 15 fewer guards. Direct matches reach 4,767 of 5,919 (80.54%), including 4,152 of 5,246 Game functions (79.15%). All linked C functions and the complete US ROM match retail.

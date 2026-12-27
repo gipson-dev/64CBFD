@@ -714,4 +714,6 @@
 
 #define func_1503ECA0 resolveRecordGroundCollisions
 
+#define func_150F4570 spawnLinkedMotionEffect
+
 #endif
