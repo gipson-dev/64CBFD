@@ -21315,31 +21315,6 @@ generated_142560,func_1511617C,0x128,0x46062280,0x46085480,-,-,Normalize height 
 generated_142560,func_1511617C,0x12C,0x4600520D,0x4600910D,-,-,Normalize height response closed private frame and FP allocation,,,false
 generated_142560,func_1511617C,0x130,0x44084000,0x44082000,-,-,Normalize height response closed private frame and FP allocation,,,false
 generated_142560,func_1511617C,0x154,0x27BD0020,0x27BD0028,-,-,Normalize height response closed private frame and FP allocation,,,false
-game_A28B0,func_15076D3C,0x008,0x24420000,0x3C010000,R_MIPS_LO16:D_800D154C,R_MIPS_HI16:D_8009A144,Normalize packed scale independent coefficient-load schedule,,,false
-game_A28B0,func_15076D3C,0x00C,0xAFBF0014,0xC4200000,-,R_MIPS_LO16:D_8009A144,Normalize packed scale independent coefficient-load schedule,,,false
-game_A28B0,func_15076D3C,0x010,0x3C0F0000,0x24420000,R_MIPS_HI16:D_800D1891,R_MIPS_LO16:D_800D154C,Normalize packed scale independent coefficient-load schedule,,,false
-game_A28B0,func_15076D3C,0x014,0x91EF0000,0xAFBF0014,R_MIPS_LO16:D_800D1891,-,Normalize packed scale independent coefficient-load schedule,,,false
-game_A28B0,func_15076D3C,0x018,0x3C0E0000,0x3C0F0000,R_MIPS_HI16:D_800D1890,R_MIPS_HI16:D_800D1891,Normalize packed scale independent coefficient-load schedule,,,false
-game_A28B0,func_15076D3C,0x01C,0x91CE0000,0x91EF0000,R_MIPS_LO16:D_800D1890,R_MIPS_LO16:D_800D1891,Normalize packed scale independent coefficient-load schedule,,,false
-game_A28B0,func_15076D3C,0x020,0x3C0A0000,0x3C0E0000,R_MIPS_HI16:D_800D1893,R_MIPS_HI16:D_800D1890,Normalize packed scale independent coefficient-load schedule,,,false
-game_A28B0,func_15076D3C,0x024,0x000FC200,0x91CE0000,-,R_MIPS_LO16:D_800D1890,Normalize packed scale independent coefficient-load schedule,,,false
-game_A28B0,func_15076D3C,0x028,0x914A0000,0x3C0A0000,R_MIPS_LO16:D_800D1893,R_MIPS_HI16:D_800D1893,Normalize packed scale independent coefficient-load schedule,,,false
-game_A28B0,func_15076D3C,0x02C,0x3C090000,0x000FC200,R_MIPS_HI16:D_800D1892,-,Normalize packed scale independent coefficient-load schedule,,,false
-game_A28B0,func_15076D3C,0x030,0x01D81825,0x914A0000,-,R_MIPS_LO16:D_800D1893,Normalize packed scale independent coefficient-load schedule,,,false
-game_A28B0,func_15076D3C,0x034,0x91290000,0x3C090000,R_MIPS_LO16:D_800D1892,R_MIPS_HI16:D_800D1892,Normalize packed scale independent coefficient-load schedule,,,false
-game_A28B0,func_15076D3C,0x038,0x0003CC00,0x01D81825,-,-,Normalize packed scale independent coefficient-load schedule,,,false
-game_A28B0,func_15076D3C,0x03C,0x00191C03,0x91290000,-,R_MIPS_LO16:D_800D1892,Normalize packed scale independent coefficient-load schedule,,,false
-game_A28B0,func_15076D3C,0x040,0x44832000,0x0003CC00,-,-,Normalize packed scale independent coefficient-load schedule,,,false
-game_A28B0,func_15076D3C,0x044,0x000A5A00,0x00191C03,-,-,Normalize packed scale independent coefficient-load schedule,,,false
-game_A28B0,func_15076D3C,0x048,0x012B3825,0x44832000,-,-,Normalize packed scale independent coefficient-load schedule,,,false
-game_A28B0,func_15076D3C,0x04C,0x00076400,0x000A5A00,-,-,Normalize packed scale independent coefficient-load schedule,,,false
-game_A28B0,func_15076D3C,0x050,0x468021A0,0x012B3825,-,-,Normalize packed scale independent coefficient-load schedule,,,false
-game_A28B0,func_15076D3C,0x054,0x000C3C03,0x00076400,-,-,Normalize packed scale independent coefficient-load schedule,,,false
-game_A28B0,func_15076D3C,0x058,0x44875000,0x468021A0,-,-,Normalize packed scale independent coefficient-load schedule,,,false
-game_A28B0,func_15076D3C,0x05C,0x3C010000,0x000C3C03,R_MIPS_HI16:D_8009A144,-,Normalize packed scale independent coefficient-load schedule,,,false
-game_A28B0,func_15076D3C,0x060,0xC4200000,0x44875000,R_MIPS_LO16:D_8009A144,-,Normalize packed scale independent coefficient-load schedule,,,false
-game_A28B0,func_15076D3C,0x064,0x46805420,0x8C4F0000,-,-,Normalize packed scale independent coefficient-load schedule,,,false
-game_A28B0,func_15076D3C,0x068,0x8C4F0000,0x46805420,-,-,Normalize packed scale independent coefficient-load schedule,,,false
 generated_1B8F40,func_1518BBF4,0x020,0x12000025,0x12000026,-,-,Retarget null-owner exit across the closed loop-rotation word,,,false
 generated_1B8F40,func_1518BBF4,0x0B0,0x1674FFE4,0xA22E0000,-,-,Place the depth decrement store before the rotated back edge,,,false
 generated_1B8F40,func_1518BBF4,0x0B4,0xA22E0000,0x5674FFE4,-,-,Rotate the next-row depth load into the likely back-edge delay slot,0x822E0000,,false

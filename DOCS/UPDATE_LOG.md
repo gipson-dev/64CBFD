@@ -1,5 +1,9 @@
 # Update Log
 
+## Game packed actor scale - 2026-12-26
+
+[Note 4397](WORKING_NOTES/4397-game-packed-scale-direct-20261226.md) records a direct match for applyPackedActorScale and removes all 25 guards. Direct matches reach 4,757 of 5,919 (80.37%), including 4,142 of 5,246 Game functions (78.96%). All linked C functions and the complete US ROM match retail.
+
 ## Game payload copy - 2026-12-26
 
 [Note 4396](WORKING_NOTES/4396-game-payload-copy-guards-20261226.md) records three fewer guards for createActorWithPayload. Seven remain. Direct matches remain at 4,756 of 5,919 (80.35%), including 4,141 of 5,246 Game functions (78.94%). All linked C functions and the complete US ROM match retail.

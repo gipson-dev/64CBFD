@@ -699,4 +699,6 @@
 
 #define func_151407D0 createActorWithPayload
 
+#define func_15076D3C applyPackedActorScale
+
 #endif
