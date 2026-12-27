@@ -268,7 +268,7 @@ Gfx *func_151564F8(Gfx *output, TaperedTriangleOwner151564F8 *owner, s16 view) {
     renderFlags = 0;
     if (flags & 2) renderFlags = 0x200;
     if (flags & 4) renderFlags |= 0x400;
-    output = func_15142B7C(output, (renderFlags | 5) | 0x200000, 0x1F0600);
+    output = func_15142B7C(output, (renderFlags | 1 | 4) | 0x200000, 0x1F0600);
     output = func_15142C10(output, 0, 0, 0, owner->alpha, &sync);
     output = func_15142CF0(output, 0, 0, 0, 0, 0, 0, &sync);
     output = func_1513F4E4(output, materialHigh, &sync);

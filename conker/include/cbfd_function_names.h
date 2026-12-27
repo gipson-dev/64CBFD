@@ -1043,4 +1043,6 @@
 
 #define func_1515AB88 emitPairedOscillations
 
+#define func_151564F8 drawTaperedTriangle
+
 #endif

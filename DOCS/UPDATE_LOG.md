@@ -1,5 +1,9 @@
 # Update Log
 
+## Game tapered triangle renderer - 2026-12-27
+
+[Note 4566](WORKING_NOTES/4566-game-tapered-triangle-20261227.md) records 71 guards removed from drawTaperedTriangle. The function retains 37 guards. Compiler-only matches remain at 4,910 of 5,919 (82.95%). All linked C functions and the complete US ROM match retail.
+
 ## Game paired oscillations - 2026-12-27
 
 [Note 4565](WORKING_NOTES/4565-game-paired-oscillations-20261227.md) records seven register guards removed from emitPairedOscillations. Six literal guards remain. Compiler-only matches remain at 4,910 of 5,919 (82.95%). All linked C functions and the complete US ROM match retail.
