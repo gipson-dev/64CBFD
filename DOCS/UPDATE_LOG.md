@@ -1,5 +1,9 @@
 # Update Log
 
+## Game randomized velocity effect - 2026-12-27
+
+[Note 4495](WORKING_NOTES/4495-game-randomized-velocity-effect-20261227.md) records ten fewer guards in createRandomizedVelocityEffect. All stack accesses now match directly. Compiler-only matches remain at 4,844 of 5,919 (81.84%). All 5,919 linked C functions and the complete US ROM match retail.
+
 ## Game attachment effect length - 2026-12-27
 
 [Note 4494](WORKING_NOTES/4494-game-attachment-effect-length-20261227.md) records two fewer guards in emitActorAttachmentEffect. The length spill and reload now match directly. Compiler-only matches remain at 4,844 of 5,919 (81.84%). All 5,919 linked C functions and the complete US ROM match retail.

@@ -898,4 +898,6 @@
 
 #define func_151C2F48 emitProjectileExpiryEffects
 
+#define func_151AE984 createRandomizedVelocityEffect
+
 #endif

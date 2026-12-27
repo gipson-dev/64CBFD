@@ -1183,13 +1183,16 @@ s32 func_150ADA20(void);
 /* Construct a randomized effect from three incoming floating-point values. */
 void *func_151AE984(void *position, f32 x, f32 y, f32 z,
                     u8 mode, u8 selector) {
+    f32 scale = D_800A9D8C;
     f32 velocity[3];
-    f32 first, second;
-    u32 firstValue, secondValue;
+    f32 second;
+    u32 secondValue, firstValue;
+    f32 first;
 
-    velocity[0] = -x * D_800A9D8C;
-    velocity[1] = -y * D_800A9D8C;
-    velocity[2] = -z * D_800A9D8C;
+    velocity[0] = -x * scale;
+    velocity[1] = -y * scale;
+    velocity[2] = -z * scale;
+    /* Draw in float, integer, integer, float order before the effect call. */
     first = func_150ADA68();
     firstValue = func_150ADA20();
     secondValue = func_150ADA20();

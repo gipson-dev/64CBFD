@@ -108,3 +108,4 @@ if __name__ == "__main__":
     verify(0x150B06B0, "src/game/generated_DDB60.c", 236, 47, 27, range(0x2A4, 0x2FC, 4))
     verify(0x150C0C38, "src/game/generated_EDE60.c", 344, 19, 17, {0x454, 0x458})
     verify(0x151C2F48, "src/game/generated_1EF500.c", 213, 16, 6, {0x1C, 0x5C})
+    verify(0x151AE984, "src/game/generated_1D92F0.c", 76, 11, 7, range(0x20, 0x130, 4))
