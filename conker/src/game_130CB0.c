@@ -133,11 +133,9 @@ struct127 *func_1505EEF4(s32 key);
 void func_15103C14(u32 soundId, s32 actorKey, u32 variants, s32 cooldownIndex, s32 paired) {
     struct127 *actor;
     s32 primary;
-    u16 *cooldown;
 
-    cooldown = &D_800D9AB0[cooldownIndex];
     primary = 0;
-    if (*cooldown != 0 && soundId != 0x58D) {
+    if (D_800D9AB0[cooldownIndex] != 0 && soundId != 0x58D) {
         return;
     }
     actor = func_1505EEF4(actorKey);
@@ -146,9 +144,9 @@ void func_15103C14(u32 soundId, s32 actorKey, u32 variants, s32 cooldownIndex, s
     }
     if (variants != 0) {
         if (paired != 0) {
-            soundId = soundId + ((u32)func_150ADA20() % variants) * 2;
+            soundId += ((u32)func_150ADA20() % variants) * 2;
         } else {
-            soundId = soundId + (u32)func_150ADA20() % variants;
+            soundId += (u32)func_150ADA20() % variants;
         }
     }
     if (actor->camera != NULL) {
@@ -166,5 +164,5 @@ void func_15103C14(u32 soundId, s32 actorKey, u32 variants, s32 cooldownIndex, s
                       (s32)func_15103AA0, (void *)(((u32)paired << 15) | 20),
                       (s32)actor, 0x100, 0);
     }
-    *cooldown = 600;
+    D_800D9AB0[cooldownIndex] = 600;
 }

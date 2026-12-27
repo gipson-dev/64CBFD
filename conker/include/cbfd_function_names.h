@@ -914,4 +914,6 @@
 
 #define func_150144B8 initializeTransformedRecordEffect
 
+#define func_15103C14 playActorSoundVariantWithCooldown
+
 #endif

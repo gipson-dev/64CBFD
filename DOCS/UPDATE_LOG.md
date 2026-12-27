@@ -1,5 +1,9 @@
 # Update Log
 
+## Game actor sound variant - 2026-12-27
+
+[Note 4503](WORKING_NOTES/4503-game-actor-sound-variant-20261227.md) records the direct match for playActorSoundVariantWithCooldown. Removing both guards brings compiler-only matches to 4,849 of 5,919 (81.92%). All 5,919 linked C functions and the complete US ROM match retail.
+
 ## Game transformed record effect - 2026-12-27
 
 [Note 4502](WORKING_NOTES/4502-game-transformed-record-effect-20261227.md) records the direct match for initializeTransformedRecordEffect. Removing all six guards brings compiler-only matches to 4,848 of 5,919 (81.91%). All 5,919 linked C functions and the complete US ROM match retail.
