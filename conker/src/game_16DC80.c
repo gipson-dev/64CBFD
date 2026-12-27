@@ -307,24 +307,46 @@ void func_1514143C(struct210 *object) {
 }
 
 s32 func_15141478(u8 *actor) {
-    f32 sample;
-    u8 *runtime;
-    u8 *payload;
-    payload = actor + 0x110;
-    runtime = actor + 0x170;
-    *(f32 *)(actor + 0x180) -= D_800BE9A4;
-    if (*(f32 *)(actor + 0x180) < 0.0f) {
+    typedef struct {
+        f32 pivot, lower, upper, target;
+        f32 timer, interval, smoothing;
+    } InterpolationState;
+    typedef struct {
+        u8 pad[0x48];
+        f32 current;
+    } InterpolationPayload;
+    InterpolationState *runtime;
+    InterpolationPayload *payload;
+
+    payload = (InterpolationPayload *)(actor + 0x110);
+    runtime = (InterpolationState *)(actor + 0x170);
+    runtime->timer -= D_800BE9A4;
+    if (runtime->timer < 0.0f) {
+        /* IDO evaluates each draw before loading the live interval fields.
+         * Sequence those reads explicitly on native builds. */
+#if defined(__GNUC__) || defined(_MSC_VER)
+        f32 sample;
         sample = func_150ADA68();
-        *(f32 *)(runtime + 0x10) = sample * *(f32 *)(runtime + 0x14);
+        runtime->timer = sample * runtime->interval;
         if (func_150ADA20() & 3) {
             sample = func_150ADA68();
-            *(f32 *)(runtime + 0xC) = sample * (*(f32 *)(runtime + 0) - *(f32 *)(runtime + 4)) + *(f32 *)(runtime + 4);
+            runtime->target = sample * (runtime->pivot - runtime->lower) + runtime->lower;
         } else {
             sample = func_150ADA68();
-            *(f32 *)(runtime + 0xC) = sample * (*(f32 *)(runtime + 8) - *(f32 *)(runtime + 0)) + *(f32 *)(runtime + 0);
+            runtime->target = sample * (runtime->upper - runtime->pivot) + runtime->pivot;
         }
+#else
+        runtime->timer = runtime->interval * func_150ADA68();
+        if (func_150ADA20() & 3) {
+            runtime->target = runtime->lower +
+                (runtime->pivot - runtime->lower) * func_150ADA68();
+        } else {
+            runtime->target = runtime->pivot +
+                (runtime->upper - runtime->pivot) * func_150ADA68();
+        }
+#endif
     }
-    *(f32 *)(payload + 0x48) += (*(f32 *)(runtime + 0xC) - *(f32 *)(payload + 0x48)) * *(f32 *)(runtime + 0x18);
+    payload->current += (runtime->target - payload->current) * runtime->smoothing;
     return 1;
 }
 

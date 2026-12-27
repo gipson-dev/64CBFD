@@ -894,4 +894,6 @@
 
 #define func_150C0C38 updateTrailEmitter
 
+#define func_15141478 updateTimedInterpolation
+
 #endif
