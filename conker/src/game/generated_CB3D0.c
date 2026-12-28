@@ -169,16 +169,15 @@ extern s8 D_800E0BE0[];
 
 /* Evaluate one script query; command words retain the retail unsigned wraps. */
 s32 func_1509E3DC(s32 unused, s32 command, s32 *args) {
-    u32 dx, dz;
-    s32 x, z;
+    u32 xWord, zWord;
     struct127 *actor;
     (void)unused;
     switch (command) {
     case 0: return (s32)func_150CF040(args[2], args[3]);
     case 1:
-        dx = (u32)args[2] - (u32)args[4];
-        dz = (u32)args[3] - (u32)args[5];
-        return (s32)sqrtf((f32)(s32)(dx * dx + dz * dz));
+        xWord = (u32)args[2] - (u32)args[4];
+        zWord = (u32)args[3] - (u32)args[5];
+        return (s32)sqrtf((f32)(s32)(xWord * xWord + zWord * zWord));
     case 2: return func_1508CA88();
     case 3: return func_1508C9CC();
     case 4: return func_1508C5B8(args[2], args[3]);
@@ -200,9 +199,10 @@ s32 func_1509E3DC(s32 unused, s32 command, s32 *args) {
     case 18:
         actor = func_15083E90((u8)args[2]);
         if (actor != NULL) {
-            x = (s32)actor->x_position;
-            z = (s32)actor->z_position;
-            return (s32)(((u32)x << 16) | ((u32)z & 0xFFFF));
+            /* Truncate signed coordinates before packing their low halves. */
+            xWord = (s32)actor->x_position;
+            zWord = (s32)actor->z_position;
+            return (s32)((xWord << 16) | (zWord & 0xFFFF));
         }
         return 0;
     case 19:
@@ -211,6 +211,9 @@ s32 func_1509E3DC(s32 unused, s32 command, s32 *args) {
             return (s16)(s32)actor->y_position;
         }
         return 0;
+    /* Unrecognized commands use a separate zero return in the retail switch. */
+    default: goto unsupported;
     }
+unsupported:
     return 0;
 }

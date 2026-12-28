@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game script query direct match - 2026-12-28
+
+[Note 4662](WORKING_NOTES/4662-game-script-query-direct-20261228.md) removes all 32 guards from evaluateScriptQuery. Game reaches 4,351 guard-free functions and the total reaches 4,968 of 5,919 (83.93%). The ledger contains 82,287 rows across 951 functions. All 5,919 linked functions and the complete US ROM match.
+
 ## HUD sprite renderer guard reduction - 2026-12-28
 
 [Note 4661](WORKING_NOTES/4661-game-hud-sprite-guards-20261228.md) reduces drawHudSprites from 17 guards to four. The ledger now contains 82,319 rows across 952 routines. The guard-free count stays at 4,967 of 5,919 (83.92%). All 5,919 linked functions and the complete US ROM match.

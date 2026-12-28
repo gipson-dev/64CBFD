@@ -197,6 +197,11 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_6CEA0.c.o: RETAIL_PAIRED_FUNCTION := func
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_6CEA0.c.o: RETAIL_PAIR_FLAGS :=
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_21D420.c.o: OPT_FLAGS := -O2
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_21C4F0.c.o: OPT_FLAGS := -O2
+# The query switch follows the 27-entry command table in this owner.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_CB3D0.c.o: private RETAIL_RODATA_SYMBOL := jtbl_8009F304
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_CB3D0.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-script-query-table.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_CB3D0.c.o: ../scripts/verify-script-query-table.py
+
 # Retail object for this slice was built without loop unrolling.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_E4070.c.o: private RETAIL_LITERAL_UNITS := menu_particle_burst
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_E4070.c.o: private RETAIL_LITERAL_menu_particle_burst := D_8009FD68
