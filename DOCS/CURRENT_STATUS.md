@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game actor expiry timer - 2026-12-28
+
+[Note 4671](WORKING_NOTES/4671-game-actor-expiry-timer-20261228.md) removes all 19 guards from updateActorExpiryTimer. Game reaches 4,361 guard-free functions and the total reaches 4,978 of 5,919 (84.10%). The remaining 81,937 rows cover 941 functions (885 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game vertex texture shift - 2026-12-28
 
 [Note 4670](WORKING_NOTES/4670-game-vertex-texture-shift-20261228.md) reduces shiftVertexTextureCoordinates from 40 guards to seven. The ledger contains 81,956 rows across 942 functions (886 Game, 55 Init and one Debugger). The guard-free count remains 4,977 of 5,919 (84.09%). All 5,919 linked functions and the complete US ROM match.

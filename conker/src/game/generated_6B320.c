@@ -381,7 +381,9 @@ s32 func_1503EEC0(s32 index) {
 
     func_1503ECA0(index);
     entry = &D_800C6660[index];
-    value = *(s16 *)((u8 *)entry + 0xC) - D_800BE9E4;
+    /* Expiry uses the full difference even when the stored halfword wraps. */
+    value = *(s16 *)((u8 *)entry + 0xC);
+    value = (s32)((u32)value - (u32)D_800BE9E4);
     *(s16 *)((u8 *)entry + 0xC) = value;
 
     if (value <= 0) {
