@@ -1113,4 +1113,6 @@
 
 #define func_15049688 smoothWrappedAngleVelocity
 
+#define func_151058B4 emitMapTrailParticles
+
 #endif

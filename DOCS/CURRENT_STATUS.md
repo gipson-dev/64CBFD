@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game map trail emitter guard reduction - 2026-12-27
+
+[Note 4606](WORKING_NOTES/4606-game-map-trail-emitter-20261227.md) removes 37 of 47 guards from emitMapTrailParticles. The remaining 83,770 rows cover 986 functions. Compiler-only matches remain at 4,317 of 5,246 Game functions and 4,933 of 5,919 overall. The full US ROM still matches retail.
+
 ## Game angular smoother direct match - 2026-12-27
 
 [Note 4605](WORKING_NOTES/4605-game-angular-smoother-direct-20261227.md) removes the last 18 guards from smoothWrappedAngleVelocity. All 85 words now match directly. There are 986 guarded functions remaining. Game has 4,317 of 5,246 compiler-only matches (82.29%). The total is 4,933 of 5,919 (83.34%). All linked C functions and the complete US ROM match retail.

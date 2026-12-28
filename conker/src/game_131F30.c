@@ -478,10 +478,10 @@ typedef struct { f32 bottom, top; MapTrailPacket131F30 packet; MapTrailHeader131
 
 /* Emit randomized trail particles while the local floating count exceeds one. */
 void func_151058B4(MapTrailRecord131F30 *record) {
-    f32 rangeScale, rangeBase;
     MapTrailEmitter131F30 *emitter;
-    MapTrailScratch131F30 scratch;
+    f32 rangeScale, rangeBase;
     u32 first, second;
+    MapTrailScratch131F30 scratch;
     f32 remaining;
 
     if (func_151464B8(record->emitter.gate) == 0) {
