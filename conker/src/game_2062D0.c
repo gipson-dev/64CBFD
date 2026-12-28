@@ -732,6 +732,8 @@ s32 func_151DA6A8(u8 *actor) {
     }
     return 1;
 }
+
+/* Configure the trail and copy its initial values only after allocation succeeds. */
 u8 *func_151DA6F8(void *position, void *velocity, f32 scale, s16 duration,
     u8 mode, f32 time, s32 requestSelector, u8 opaque, f32 first, f32 second,
     u8 fade, u8 selector, s32 extraBytes, s16 firstValue, s16 secondValue,
@@ -740,10 +742,11 @@ u8 *func_151DA6F8(void *position, void *velocity, f32 scale, s16 duration,
     TrailRequest151DA6F8 request;
     TrailDescriptor151DA6F8 descriptor;
     TrailPayload151DA6F8 payload;
-    TrailRender151DA6F8 render;
-    u8 flags;
+    s32 flags;
     s32 firstContribution, secondContribution;
-    s32 firstFlag, secondFlag, fadeFlag, fadeAlpha;
+    s32 firstFlag;
+    TrailRender151DA6F8 render;
+    s32 secondFlag, fadeFlag, fadeAlpha;
 
     request.selector = requestSelector;
     request.position = *(TrailPosition151DA6F8 *)position;
@@ -758,6 +761,7 @@ u8 *func_151DA6F8(void *position, void *velocity, f32 scale, s16 duration,
     descriptor.limit = D_800AB498;
     firstContribution = D_800AB404[selector] ? 0x20 : 0;
     secondContribution = D_800AB330[selector] ? 0x80 : 0;
+    /* Keep the table bits word-sized until the descriptor byte store. */
     flags = (secondContribution | 8) | firstContribution;
     flags |= 0x40;
     descriptor.flags = flags;
