@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game side-effect ring update direct match - 2026-12-28
+
+[Note 4629](WORKING_NOTES/4629-game-side-effect-ring-direct-20261228.md) removes all 18 guards from updateSideEffectRing. The ledger has 83,162 rows across 973 functions. All 5,919 linked functions and the complete US ROM still match.
+
 ## Game cosine phase and sound direct match - 2026-12-28
 
 [Note 4628](WORKING_NOTES/4628-game-cosine-phase-sound-direct-20261228.md) removes all nine guards from updateCosineMotionAndSound. The ledger has 83,180 rows across 974 functions. All 5,919 linked functions and the complete US ROM still match.

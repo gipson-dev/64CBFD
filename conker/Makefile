@@ -71,7 +71,7 @@ EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game
                           $(SRC_DIR)/game/update_source_actor.c \
                           $(SRC_DIR)/game/fixed_debug_packet.c $(SRC_DIR)/game/alternate_debug_packet.c \
                           $(SRC_DIR)/game/matrix_fixed.c $(SRC_DIR)/game/matrix_integer.c \
-                          $(SRC_DIR)/game/ring_motion.c $(SRC_DIR)/game/impact_spread.c $(SRC_DIR)/game/marker_tint.c $(SRC_DIR)/game/segment_child.c $(SRC_DIR)/game/alternate_rotation.c \
+                          $(SRC_DIR)/game/ring_motion.c $(SRC_DIR)/game/impact_spread.c $(SRC_DIR)/game/marker_tint.c $(SRC_DIR)/game/segment_child.c $(SRC_DIR)/game/alternate_rotation.c $(SRC_DIR)/game/side_effect_ring.c \
                           $(SRC_DIR)/game/script_effect_matrix13.c $(SRC_DIR)/game/script_effect_matrix9.c $(SRC_DIR)/game/actor_distance_scale.c
 SCRIPT_RECORD_UNITS := script_record_query script_record_update
 SCRIPT_RECORD_SOURCES := $(addprefix $(SRC_DIR)/game/,$(addsuffix .c,$(SCRIPT_RECORD_UNITS)))
@@ -342,7 +342,9 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1CBE20.c.o: private RETAIL_LITERAL_update
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1CBE20.c.o: $(SRC_DIR)/game/update_source_actor.c
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1CBE20.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1CBE20.c.o: ../scripts/verify-game-math-pools.py
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_1CC440.c.o: private RETAIL_LITERAL_UNITS := fixed_debug_packet alternate_debug_packet
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1CC440.c.o: private RETAIL_LITERAL_UNITS := fixed_debug_packet alternate_debug_packet side_effect_ring
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1CC440.c.o: private RETAIL_LITERAL_side_effect_ring := D_800A8CF0
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1CC440.c.o: $(SRC_DIR)/game/side_effect_ring.c include/game/side_effect_ring.h
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1CC440.c.o: private RETAIL_LITERAL_fixed_debug_packet := D_800A8D20
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1CC440.c.o: $(SRC_DIR)/game/fixed_debug_packet.c
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1CC440.c.o: private RETAIL_LITERAL_alternate_debug_packet := D_800A8D24

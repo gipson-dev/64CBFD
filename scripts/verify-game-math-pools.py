@@ -51,7 +51,7 @@ def check_pool(obj, value, entry, size):
         0x1505F188: (48, 52), 0x150611E8: (848, 852), 0x15038468: (288, 292), 0x150B0094: (124, 128),
         0x150C4D20: (224, 228), 0x1501D044: (4, 12),
         0x1501B0A0: (4, 8), 0x15076D3C: (8, 12), 0x150FB188: (4, 12), 0x151B4EA4: (4, 16),
-        0x150F4570: (328, 332), 0x15187D6C: (12, 28), 0x151AE984: (4, 16), 0x151AF388: (4, 16), 0x151B50F4: (4, 16),
+        0x150F4570: (328, 332), 0x15187D6C: (12, 28), 0x1519F4F0: (112, 128), 0x151AE984: (4, 16), 0x151AF388: (4, 16), 0x151B50F4: (4, 16),
     }.get(entry, (0, 4))
     pairs = {
         0x1511CB44: [(964, 968), (972, 976)],
@@ -90,7 +90,7 @@ def check_bindings(owner, args):
                "game_16EE20.c.o.compact": UNITS[:2],
                "generated_18A8F0.c.o.compact": UNITS[2:],
                "generated_1CBE20.c.o.compact": PACKETS[:2],
-               "generated_1CC440.c.o.compact": PACKETS[2:],
+               "generated_1CC440.c.o.compact": [("side_effect_ring", "D_800A8CF0", 20000., 0x1519F4F0, 768), *PACKETS[2:]],
                "generated_112F90.c.o.compact": [("primary", "D_800A1170", 0.017453292, 0x150E5AE0, 1252)],
                "generated_1188E0.c.o.compact": [("resource_effect_pair", "D_800A14FC", 1.640999913, 0x150EBC80, 568)],
                "game_981E0.c.o.compact": [("actor_distance_scale", "D_8009A0E8",
