@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game color table reset - 2026-12-28
+
+[Note 4701](WORKING_NOTES/4701-game-color-table-reset-scheduling-20261228.md) removes four of 17 guards from resetMenuColorTable. The compiler-only count remains 4,994 of 5,919 (84.37%). The remaining 81,161 rows cover 925 functions (870 Game, 54 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Init released node recycler - 2026-12-28
 
 [Note 4700](WORKING_NOTES/4700-init-released-node-recycler-scheduling-20261228.md) removes two of 19 guards from recycleReleasedResourceNodes. The compiler-only count remains 4,994 of 5,919 (84.37%). The remaining 81,165 rows cover 925 functions (870 Game, 54 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

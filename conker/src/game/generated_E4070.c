@@ -14,6 +14,7 @@ void *func_151A4FD0(s32, u32, s32, s32, s32, s32, u8, u32);
 
 extern u8 D_800D98A4[];
 extern u8 D_800D9898[];
+extern void *D_800D989C;
 extern u8 D_800D98C0[];
 extern void *D_800D9894;
 extern s32 D_800BE9E4;
@@ -78,7 +79,12 @@ void func_150B6C90(void) {
     D_800D9894 = func_151A4FD0(0, 0, 255, 0, 0, D_800BE9E8, 0, 0);
     D_800D9890 = 3;
     ((void **)D_800D9898)[0] = NULL;
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Retail gives the second pointer in the ten-slot table its own symbol. */
+    D_800D989C = NULL;
+#else
     ((void **)D_800D9898)[1] = NULL;
+#endif
     current = (void **)D_800D98A0;
     do {
         current[1] = NULL;
