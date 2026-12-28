@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game attachment burst - 2026-12-28
+
+[Note 4637](WORKING_NOTES/4637-game-attachment-burst-20261228.md) removes all 83 guards from emitAttachmentBurst. The ledger has 82,830 rows across 968 functions. All 5,919 linked functions and the complete US ROM still match.
+
 ## Game composite bursts - 2026-12-28
 
 [Note 4636](WORKING_NOTES/4636-game-composite-bursts-20261228.md) removes all 102 guards from emitCompositeBurst and emitLargeCompositeBurst. The ledger has 82,913 rows across 969 functions. All 5,919 linked functions and the complete US ROM still match.

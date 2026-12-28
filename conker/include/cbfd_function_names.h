@@ -1150,5 +1150,6 @@
 #define func_150C88D0 createRingEffect
 #define func_150B5A3C emitCompositeBurst
 #define func_150B5C38 emitLargeCompositeBurst
+#define func_150F0A24 emitAttachmentBurst
 
 #endif
