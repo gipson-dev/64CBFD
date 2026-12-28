@@ -1075,4 +1075,6 @@
 
 #define func_15079B30 executeActorScriptFieldCommand
 
+#define func_10010154 playActorPositionalSound
+
 #endif

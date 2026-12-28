@@ -704,12 +704,11 @@ void func_100100E0(s32 callback, s32 owner, s32 key, s32 newCallback, s32 newOwn
         } while (current < &D_80041FE0[limit]);
     }
 }
-s32 func_10010154(u16 arg0, void *arg1, u16 arg2, s16 arg3, u16 arg4) {
-    struct127 *actor;
+s32 func_10010154(u16 sound, void *input, u16 volume, s16 minimum, u16 maximum) {
     s32 handle;
-    s32 flags;
+    u32 flags;
+    struct127 *actor = input;
 
-    actor = arg1;
     handle = 0;
     flags = 0;
     if ((actor->interaction_state == 0) ||
@@ -718,17 +717,19 @@ s32 func_10010154(u16 arg0, void *arg1, u16 arg2, s16 arg3, u16 arg4) {
     }
 
     if (actor->camera != NULL) {
-        handle = func_10010BE8(actor->unk8E, (s32)actor, arg2, 0x40, 0,
-                              (((u32)actor->unk184 >> 3) & 0x30) << 1,
+        /* Direct playback reuses the handle, but selects the requested sound. */
+        flags = actor->unk184;
+        handle = func_10010BE8(actor->unk8E, sound, volume, 0x40, 0,
+                              ((flags >> 3) & 0x30) << 1,
                               D_80041FD9);
         actor->unk8E = handle;
-        return actor->unk8E;
+        goto done;
     }
 
     if (actor->id == 0x16) {
-        arg3 *= 2;
-        if (arg4 < arg3) {
-            arg3 = arg4 - 0xC8;
+        minimum *= 2;
+        if (maximum < minimum) {
+            minimum = maximum - 0xC8;
         }
     } else if ((actor->id == 5) || (actor->id == 0x4F) ||
                (actor->id == 0x83)) {
@@ -738,17 +739,22 @@ s32 func_10010154(u16 arg0, void *arg1, u16 arg2, s16 arg3, u16 arg4) {
         flags = 0x100;
     }
 
+    /* Retire only the sound belonging to this actor identity. */
     func_1000FD38((s32)func_1000EE70, (s32)actor,
                   actor->unique_id | 0x10000);
     if (actor->interaction_state != 0) {
-        handle = func_1000FA64(arg0, (s16)actor->x_position,
+        handle = func_1000FA64(sound, (s16)actor->x_position,
                                (s16)actor->y_position,
-                               (s16)actor->z_position, arg2, arg4, arg3,
+                               (s16)actor->z_position, volume, maximum, minimum,
                                (s32)func_1000EE70, actor,
                                actor->unique_id | 0x10000, flags, 0);
     }
 
     actor->unk8E = handle;
+
+done:
+    /* If retirement deactivated the actor, no allocator provided a handle. */
+    return handle;
 }
 s32 func_10010344(u16 arg0, void *arg1, s32 arg2, s16 arg3, u16 arg4) {
     struct127 *actor;

@@ -1,5 +1,9 @@
 # Update Log
 
+## Init actor sound creation - 2026-12-27
+
+[Note 4584](WORKING_NOTES/4584-init-actor-sound-20261227.md) records the corrected sound ID and explicit handle return in playActorPositionalSound. Its guard count fell from 46 to six. There are 998 guarded functions remaining. Init retains 436 of 492 compiler-only matches (88.62%). The total is 4,921 of 5,919 (83.14%). All linked C functions and the complete US ROM match retail.
+
 ## Game actor script field scheduling - 2026-12-27
 
 [Note 4583](WORKING_NOTES/4583-game-actor-script-fields-20261227.md) records the recovery of 19 guarded positions in executeActorScriptFieldCommand. There are 998 guarded functions remaining. Game now has 4,305 of 5,246 compiler-only matches (82.06%). The total is 4,921 of 5,919 (83.14%). All linked C functions and the complete US ROM match retail.
