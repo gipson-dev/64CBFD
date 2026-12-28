@@ -1,5 +1,9 @@
 # Update Log
 
+## Game sphere intersection local scope - 2026-12-28
+
+[Note 4646](WORKING_NOTES/4646-game-sphere-intersection-20261228.md) removes 33 scheduling guards from intersectRaySphere. One multiply operand-order guard remains. The ledger has 82,527 rows across 963 functions. All 5,919 linked functions and the complete US ROM still match.
+
 ## Game sphere intersection - 2026-12-28
 
 [Note 4645](WORKING_NOTES/4645-game-sphere-intersection-20261228.md) reduces intersectRaySphere from 53 to 34 guards. The ledger has 82,560 rows across 963 functions. All 5,919 linked functions and the complete US ROM still match.

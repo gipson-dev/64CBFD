@@ -1508,7 +1508,6 @@ s32 func_151452C4(struct17 *originInput, struct17 *directionInput, struct17 *cen
     f32 root;
     f32 first;
     f32 second;
-    struct17 relative;
 
     x = center->unk0 - originInput->unk0;
     y = center->unk4 - originInput->unk4;
@@ -1536,11 +1535,16 @@ s32 func_151452C4(struct17 *originInput, struct17 *directionInput, struct17 *cen
     secondPoint->unk4 = second * direction.point.unk4 + origin.unk4;
     secondPoint->unk8 = second * direction.point.unk8 + origin.unk8;
     *secondDistance = second;
-    relative.unk0 = firstPoint->unk0 - originInput->unk0;
-    relative.unk4 = firstPoint->unk4 - originInput->unk4;
-    relative.unk8 = firstPoint->unk8 - originInput->unk8;
-    if (func_15144A74((f32 *)&relative, (f32 *)directionInput) < 0.0f) {
-        return 0;
+
+    {
+        struct17 relative;
+
+        relative.unk0 = firstPoint->unk0 - originInput->unk0;
+        relative.unk4 = firstPoint->unk4 - originInput->unk4;
+        relative.unk8 = firstPoint->unk8 - originInput->unk8;
+        if (func_15144A74((f32 *)&relative, (f32 *)directionInput) < 0.0f) {
+            return 0;
+        }
     }
     return 1;
 }

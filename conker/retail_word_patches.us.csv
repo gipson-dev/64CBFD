@@ -8373,39 +8373,6 @@ game_16EE20,func_15144CEC,0x174,0xC58A0038,0xC5720038,-,-,Normalize projection w
 game_16EE20,func_15144CEC,0x178,0x46045181,0x46109101,-,-,Normalize projection wrapper closed temporary allocation and independent four-word capture schedule,,,false
 game_16EE20,func_15144CEC,0x17C,0xE6060004,0xE6040004,-,-,Normalize projection wrapper closed temporary allocation and independent four-word capture schedule,,,false
 game_16EE20,func_151452C4,0x78,0x46004282,0x46080282,-,-,Preserve retail X product operand order,,,false
-game_16EE20,func_151452C4,0x114,0x27A40028,0x460A4180,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x118,0x460A4180,0xE4460000,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x11C,0xE4460000,0xC7A4005C,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x120,0xC7A4005C,0xC7AA0050,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x124,0xC7AA0050,0x46040202,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x128,0x46040202,0x460A4180,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x12C,0x460A4180,0xE4460004,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x130,0xE4460004,0xC7A40060,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x134,0xC7A40060,0xC7AA0054,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x138,0xC7AA0054,0x46040202,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x13C,0x46040202,0x460A4180,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x140,0x460A4180,0xE4460008,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x144,0xE4460008,0x8FAC0088,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x148,0x8FAC0088,0xE5800000,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x14C,0xE5800000,0xC7A40058,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x150,0xC7A40058,0xC7AA004C,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x154,0xC7AA004C,0x46041202,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x158,0x46041202,0x460A4180,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x15C,0x460A4180,0xE4660000,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x160,0xE4660000,0xC7A4005C,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x164,0xC7A4005C,0xC7AA0050,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x168,0xC7AA0050,0x46041202,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x16C,0x46041202,0x460A4180,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x170,0x460A4180,0xE4660004,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x174,0xE4660004,0xC7A40060,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x178,0xC7A40060,0xC7AA0054,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x17C,0xC7AA0054,0x46041202,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x180,0x46041202,0x460A4180,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x184,0x460A4180,0xE4660008,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x188,0xE4660008,0x8FAD008C,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x18C,0x8FAD008C,0xE5A20000,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x190,0xE5A20000,0xC4440000,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
-game_16EE20,func_151452C4,0x198,0xC4440000,0x27A40028,-,-,Delay relative vector address setup until both sphere intersections are stored,,,false
 game_16EE20,func_15145CD0,0x8,0xAFB2002C,0xAFB10028,-,-,Normalize point-list closed saved-register cycle and independent prologue schedule,,,false
 game_16EE20,func_15145CD0,0x10,0x00808025,0x00E08025,-,-,Normalize point-list closed saved-register cycle and independent prologue schedule,,,false
 game_16EE20,func_15145CD0,0x14,0x00E09025,0x00808825,-,-,Normalize point-list closed saved-register cycle and independent prologue schedule,,,false

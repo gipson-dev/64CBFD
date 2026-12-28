@@ -9,6 +9,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -28,7 +29,7 @@ DOT = 0x15144A74
 def verify(tmp):
     with (GAME / 'retail_word_patches.us.csv').open() as stream:
         rows = [r for r in csv.DictReader(stream) if r['function'] == NAME]
-    assert len(rows) == 34
+    assert len(rows) == 1
     plan = subprocess.check_output(['make', '-Bn', OWNER], cwd=GAME, text=True)
     cmd, = [shlex.split(line) for line in plan.splitlines() if f' -o {OWNER}.compact ' in line]
     raw = tmp / 'sphere.o'
@@ -38,11 +39,8 @@ def verify(tmp):
     assert len(code) == len(fit) == 504 and refs == bindings and len(refs) == 1
     trial, fitted = (list(bound_blob(blob, refs)) for blob in (code, fit))
     changed = {4*i for i in range(126) if trial[i] != fitted[i]}
-    assert changed == {int(row['offset'], 0) for row in rows}
+    assert changed == {0x78} == {int(row['offset'], 0) for row in rows}
     assert trial[30] == 0x46004282 and fitted[30] == 0x46080282
-    for i in range(126):
-        if i != 30:
-            assert trial[i] == fitted[model.screen.SCHEDULE.get(i*4, i*4)//4]
     rom = (GAME / 'conker.us.bin').read_bytes()
     elf = (GAME / 'build/conker.us.elf').read_bytes()
 
@@ -58,9 +56,11 @@ def verify(tmp):
     case.trial, case.normalized = trial, fitted
     case.connected = dict(zip(range(DOT, DOT+52, 4), words(DOT, 13)))
     case.coverage = set()
-    case.test_external_aliases_now_include_complete_private_memory_and_write_order()
-    case.test_private_output_windows_and_incoming_homes_have_layout_specific_results()
-    case.test_varied_finite_origins_directions_and_external_aliases()
+    # The live compiler output already follows the retail instruction schedule.
+    with patch.object(model.screen, 'SCHEDULE', {}):
+        case.test_external_aliases_now_include_complete_private_memory_and_write_order()
+        case.test_private_output_windows_and_incoming_homes_have_layout_specific_results()
+        case.test_varied_finite_origins_directions_and_external_aliases()
     print('3724 guest cases, full sphere and dot product coverage', flush=True)
 
     parent = words(PARENT, (ENTRY-PARENT)//4)
