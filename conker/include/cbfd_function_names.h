@@ -806,6 +806,7 @@
 
 #define func_15100230 dispatchLinkedOwnerEvent
 #define func_150F7310 dispatchEffectRayOwnerEvent
+#define func_151152A8 restoreRecordValue
 #define func_150F15F8 dispatchOwnerEvent
 
 #define func_150721A4 submitPackedActorCommand

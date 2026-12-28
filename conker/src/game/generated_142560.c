@@ -92,7 +92,7 @@ void func_151152A8(u8 *record) {
     }
     current = *(s16 *)(record + 0x12);
     difference = (s32)((u32)baseline - (u32)current);
-    if (record[0x4F] & 4) {
+    if ((u8)(record[0x4F] & 4)) {
         packed = *(s32 *)(record + 0x3C);
         if (difference < (s16)packed) {
             *(s16 *)(record + 0x12) = (u32)current -

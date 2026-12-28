@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game record value restore direct - 2026-12-28
+
+[Note 4669](WORKING_NOTES/4669-game-record-value-restore-direct-20261228.md) removes all 25 guards from restoreRecordValue. Game reaches 4,360 guard-free functions and the total reaches 4,977 of 5,919 (84.09%). The remaining 81,989 rows cover 942 functions (886 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game owner events direct - 2026-12-28
 
 [Note 4668](WORKING_NOTES/4668-game-owner-events-direct-20261228.md) removes all 32 guards across four Game owner event callbacks. Game reaches 4,359 guard-free functions and the total reaches 4,976 of 5,919 (84.07%). The remaining 82,014 rows cover 943 functions (887 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
