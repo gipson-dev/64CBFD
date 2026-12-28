@@ -1,5 +1,9 @@
 # Update Log
 
+## Six-part effect direct match - 2026-12-28
+
+[Note 4649](WORKING_NOTES/4649-game-six-part-effect-20261228.md) removes all 22 scheduling guards from createSixPartEffect. The ledger contains 82,492 rows across 960 functions. All 5,919 linked functions and the complete US ROM match.
+
 ## Paired oscillations direct match - 2026-12-28
 
 [Note 4648](WORKING_NOTES/4648-game-paired-oscillations-20261228.md) removes the final six guards from emitPairedOscillations. The ledger contains 82,514 rows across 961 functions. All 5,919 linked functions and the complete US ROM match.

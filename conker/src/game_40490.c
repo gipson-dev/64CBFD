@@ -834,7 +834,7 @@ s32 func_1501474C(DispatchRecord40490 *record) {
 /* Build six child effects, transferring their ownership only on factory success. */
 s32 func_15014B60(DispatchRecord40490 *record) {
     SixPartEffectPayload15014B60 packet;
-    s32 red, green;
+    f32 scaleUnit, scaleFactor;
     Header2 position;
     Header header;
     u32 value;
@@ -851,15 +851,21 @@ s32 func_15014B60(DispatchRecord40490 *record) {
     value = osGetCount();
     packet.rotation.unk4 = (f32)(((u32)func_150ADA20() * value) & 0xFFFF) * D_8009669C * 360.0f;
     value = osGetCount();
-    packet.rotation.unk8 = (f32)(((u32)func_150ADA20() * value) & 0xFFFF) * D_800966A8 * 360.0f;
-    packet.scale[0] = (f32)(*(u32 *)((u8 *)record + 0x18) & 0xFFFF) * D_800966A0 * D_800966A4;
-    packet.scale[1] = (f32)((*(u32 *)((u8 *)record + 0x18) >> 16) & 0xFFFF) * D_800966A0 * D_800966A4;
-    packet.scale[2] = (f32)(*(u32 *)((u8 *)record + 0x1C) & 0xFFFF) * D_800966A0 * D_800966A4;
+    /* The loop index slot holds the last random sample until the child loop. */
+    index = func_150ADA20();
+    scaleUnit = D_800966A0;
+    scaleFactor = D_800966A4;
+    packet.rotation.unk8 = (f32)(((u32)index * value) & 0xFFFF) * D_800966A8 * 360.0f;
+    packet.scale[0] = (f32)(*(u32 *)((u8 *)record + 0x18) & 0xFFFF) * scaleUnit * scaleFactor;
+    packet.scale[1] = (f32)((*(u32 *)((u8 *)record + 0x18) >> 16) & 0xFFFF) * scaleUnit * scaleFactor;
+    packet.scale[2] = (f32)(*(u32 *)((u8 *)record + 0x1C) & 0xFFFF) * scaleUnit * scaleFactor;
     packet.finalScale = (f32)((*(u32 *)((u8 *)record + 0x1C) >> 16) & 0xFFFF) * D_800966AC * D_800966B0;
     position.unk0 = *(s16 *)((u8 *)record + 0);
     position.unk4 = *(s16 *)((u8 *)record + 2);
     position.unk8 = *(s16 *)((u8 *)record + 4);
     for (index = 0; index < 6; index++) {
+        s16 red, green;
+
         header.unk0 = 2;
         header.unk1 = -1;
         header.unk2 = 300;
