@@ -3651,10 +3651,10 @@ void func_15007668(void);
 
 /* Fade between the menu and the alternate panel, changing the actor animation at zero opacity. */
 void func_151DF1BC(void) {
+    struct127 *actor;
     s32 opacity;
     s32 animation;
-    struct127 *actor;
-    struct127 *volatile found;
+    struct127 *found;
 
     found = (struct127 *)func_15083E90(9);
     if (D_800E0A96 != -1) {
@@ -3672,11 +3672,10 @@ void func_151DF1BC(void) {
             actor = found;
             if (actor != NULL) {
                 actor->unk232 = animation;
-                D_800D154C = actor;
+                D_800D154C = found;
                 D_800C3E78 = D_800D154C - D_800CC2D0;
                 /* The animation ID slot now holds the resolved animation. */
                 animation = func_1507BB28(0, actor->unk232);
-                actor = found;
                 actor->unk218 = (struct216 *)animation;
                 actor->unk21C = 0;
                 actor->pad201[0] = 20;
@@ -3712,13 +3711,11 @@ void func_151DF1BC(void) {
     }
     if (found != NULL) {
         if (func_151F2CDC() == 1) {
-            actor = found;
-            if (!actor->unk1FF) {
-                actor->unk1FF = 1;
+            if (!found->unk1FF) {
+                found->unk1FF = 1;
             }
         } else {
-            actor = found;
-            actor->unk1FF = 0;
+            found->unk1FF = 0;
         }
     }
     if (D_8008FEF8) {
