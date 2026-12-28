@@ -93,25 +93,18 @@ void func_1501A220(s32 viewCount, s32 projectionMode) {
 }
 /* Initialize both display-list rows and publish their command cursors. */
 void func_1501A39C(void) {
-    s32 *input;
-    s32 *output;
-    u32 viewportOffset;
+    s32 row;
     Gfx *commands;
 
-    input = D_800BE9C8;
-    output = D_800BE9D8;
-    viewportOffset = 0;
-    do {
-        commands = (Gfx *)*input;
+    for (row = 0; row < 2; row++) {
+        commands = (Gfx *)D_800BE9C8[row];
         gSPSegment(commands++, 0, 0);
         gSPSegment(commands++, 0, 0);
         gSPDisplayList(commands++, D_8002C930);
         gDPSetDepthImage(commands++, D_800BE9C4);
-        gSPViewport(commands++, (u32)D_800BE628 + viewportOffset + 0x40);
-        input++;
-        *output++ = (s32)commands;
-        viewportOffset += 0x10;
-    } while (output != &D_800BE9E0);
+        gSPViewport(commands++, (u32)D_800BE628 + row * 0x10 + 0x40);
+        D_800BE9D8[row] = (s32)commands;
+    }
 }
 
 /* Append pipe sync and the selected view's clipped scissor rectangle. */

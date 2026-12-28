@@ -580,6 +580,7 @@
 #define func_151002BC validateLinkedRecord
 
 #define func_1501A220 initializeViewProjections
+#define func_1501A39C initializeDisplayListRows
 
 #define func_151EF610 advanceRandomState30
 

@@ -1,5 +1,9 @@
 # Update Log
 
+## Game display-list row scheduling - 2026-12-28
+
+[Note 4703](WORKING_NOTES/4703-game-display-list-rows-scheduling-20261228.md) retires all 38 guards from initializeDisplayListRows. Game now has 4,378 guard-free functions and the total is 4,996 of 5,919 (84.41%). The remaining 81,106 rows cover 923 functions (868 Game, 54 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game view channel update - 2026-12-28
 
 [Note 4702](WORKING_NOTES/4702-game-view-channel-update-scheduling-20261228.md) retires all 17 guards from updateViewScriptChannels. Game now has 4,377 guard-free functions and the total is 4,995 of 5,919 (84.39%). The remaining 81,144 rows cover 924 functions (869 Game, 54 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

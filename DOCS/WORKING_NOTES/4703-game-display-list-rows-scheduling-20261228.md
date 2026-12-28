@@ -1,0 +1,7 @@
+# Game display-list row scheduling - 2026-12-28
+
+[initializeDisplayListRows](../../conker/src/game_476D0.c#L95) (func_1501A39C) now indexes both cursor tables and the viewport offset with the same row number. The frame driver and graphics task submission still call the same void entry point. The normal IDO profile emits all 61 words in the 0x18-byte frame. This retires the 38 guards and the second no-unroll compile from [Note 1454](1454-two-row-display-list-setup-guarded-match-20261016.md).
+
+The compiler uses D_800BE9D8 + 8 for the loop end at D_800BE9E0. The padder keeps both HI16/LO16 pairs in compiler order. The [row verifier](../../scripts/verify-display-list-rows.py) checks raw and fitted bytes, all 12 relocations and the bound retail words at ROM offset 0x4784C. It exercises both stack phases across 344 fixtures, including overlapping buffers. Native 32-bit SDK builds passed all 344 fixtures each at -O0, -O2 and -O3 with UBSan. Skipping row two and shifting the viewport both failed as expected.
+
+Compared with 928562749 only game_476D0.c.o changed among 1,475 production objects. The math pool check passed. Independent and production links preserved the entire ELF including 20,292 symbols. The map, binary and progress CSV stayed identical. All 132 retained assembly entries passed inventory checks. The 67,108,864-byte US ROM verified against SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a.

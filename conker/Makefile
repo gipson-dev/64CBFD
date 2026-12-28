@@ -1178,17 +1178,15 @@ $(BUILD_DIR)/$(SRC_DIR)/game_33990.c.o: \
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $@.nounroll.compact $@.padded.s
 
-# Only the two-row graphics initializer uses the retail no-unroll profile.
-# Keep every neighboring function in the established normal-profile object.
+# Preserve separate HI16 pairs for the row cursor array and its end.
 $(BUILD_DIR)/$(SRC_DIR)/game_476D0.c.o: \
 		$(SRC_DIR)/game_476D0.c ../scripts/verify-game-math-pools.py $(RETAIL_LAYOUT) ../tools/pad_c_object.py ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<
-	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) -Wo,-loopunroll,0 $(MIPSBIT) -o $@.nounroll.compact $<
 	$(PYTHON) ../scripts/verify-game-math-pools.py $@.compact
 	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) game_476D0 $@.padded.s \
-		--rodata-symbol D_800968F4 --function-object func_1501A39C=$@.nounroll.compact --word-patches retail_word_patches.us.csv
+		--rodata-symbol D_800968F4 --preserve-relocation-order func_1501A39C --word-patches retail_word_patches.us.csv
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
-	rm -f $@.compact $@.nounroll.compact $@.padded.s
+	rm -f $@.compact $@.padded.s
 
 # The recovered audio bootstrap perturbs IDO's translation-unit state for the
 # already matched routines that follow it. Compile only that function from the
