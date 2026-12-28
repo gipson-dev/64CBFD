@@ -18052,16 +18052,7 @@ generated_193430,func_15166118,0x0C8,0x8FAA0020,0x8FAB0020,-,-,"Normalize closed
 generated_193430,func_15166118,0x0CC,0xA0EA00A0,0xA10B00A0,-,-,"Normalize closed allocator-result, quad-loop and parameter-store register allocation",,,false
 generated_193430,func_15166118,0x0D0,0x8FAB0024,0x8FAC0024,-,-,"Normalize closed allocator-result, quad-loop and parameter-store register allocation",,,false
 generated_193430,func_15166118,0x0D8,0xA0EB00A1,0xA10C00A1,-,-,"Normalize closed allocator-result, quad-loop and parameter-store register allocation",,,false
-generated_203E20,func_151D7000,0x4c,0x5020000B,0x1020000A,-,-,Normalize closed signed-low16 cash-label clamp and private halfword spill layout,,,false
-generated_203E20,func_151D7000,0x50,0x00C02025,0x00000000,-,-,Normalize closed signed-low16 cash-label clamp and private halfword spill layout,,,false
-generated_203E20,func_151D7000,0x58,0x01040019,0x00880019,-,-,Normalize closed signed-low16 cash-label clamp and private halfword spill layout,,,false
-generated_203E20,func_151D7000,0x60,0x3049FFFF,0x00024C00,-,-,Normalize closed signed-low16 cash-label clamp and private halfword spill layout,,,false
-generated_203E20,func_151D7000,0x64,0x00095400,0x00091403,-,-,Normalize closed signed-low16 cash-label clamp and private halfword spill layout,,,false
-generated_203E20,func_151D7000,0x68,0x000A5C03,0x04430004,-,-,Normalize closed signed-low16 cash-label clamp and private halfword spill layout,,,false
-generated_203E20,func_151D7000,0x6c,0x05610002,0x00C02025,-,-,Normalize closed signed-low16 cash-label clamp and private halfword spill layout,,,false
-generated_203E20,func_151D7000,0x70,0x01201025,0x10000001,-,-,Normalize closed signed-low16 cash-label clamp and private halfword spill layout,,,false
-generated_203E20,func_151D7000,0x7c,0xA7A2001C,0xA7A2001A,-,-,Normalize closed signed-low16 cash-label clamp and private halfword spill layout,,,false
-generated_203E20,func_151D7000,0x88,0x97A2001C,0x87A2001A,-,-,Normalize closed signed-low16 cash-label clamp and private halfword spill layout,,,false
+generated_203E20,func_151D7000,0x58,0x01040019,0x00880019,-,-,Exchange commutative lifetime and rate operands in the cash fade multiply,,,false
 game_C8950,func_1509B950,0x28,0x030F5023,0x030F1823,-,-,Normalize closed zero tail padding and size register lifetimes,,,false
 game_C8950,func_1509B950,0x2C,0x004A4021,0x00434021,-,-,Normalize closed zero tail padding and size register lifetimes,,,false
 game_C8950,func_1509B950,0x30,0x01091821,0x01091021,-,-,Normalize closed zero tail padding and size register lifetimes,,,false

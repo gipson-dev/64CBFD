@@ -289,16 +289,19 @@ s32 func_151D6E60(BufferedMatrixOwner151D6E60 *owner) {
 s32 func_151D7000(u8 *owner) {
     u8 *actor;
     u8 *label;
-    s16 remaining;
-    u16 opacity;
+    s32 remaining;
+    s16 opacity;
+
     label = *(u8 **)(owner + 0x48);
     actor = *(u8 **)label;
     if (*(s32 *)actor == 0 || label[4] != actor[0x3B]) return 0;
     remaining = *(s16 *)(owner + 0xE);
-    opacity = 255;
     if (remaining < *(s16 *)(label + 0xC)) {
+        /* Clamp the signed low halfword before passing the alpha byte. */
         opacity = remaining * *(s16 *)(label + 0xE);
-        if ((s16)opacity < 0) opacity = 0;
+        if (opacity < 0) opacity = 0;
+    } else {
+        opacity = 255;
     }
     func_150432CC((s32)actor, 0x109);
     func_1504332C(50, 125, 28, opacity);
