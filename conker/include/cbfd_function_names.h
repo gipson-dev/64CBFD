@@ -1156,5 +1156,6 @@
 #define func_1518A3C0 createTaggedDynamicsEffect
 #define func_1512D748 startActorOscillationEnvelope
 #define func_15174BF0 spawnJitteredGroundParticles
+#define func_151A5660 emitHeightSampledRegionParticles
 
 #endif

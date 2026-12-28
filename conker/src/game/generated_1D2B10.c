@@ -87,8 +87,7 @@ void func_151A5660(u8 *owner) {
         packet.field34 = 16;
         packet.value3C = state->value10;
         do {
-            mode = state->source->mode & 3;
-            switch (mode) {
+            switch (state->source->mode & 3) {
             case 2:
                 angle = (u8)(u32)(state->source->angle * D_800A8D80);
                 cosine2 = func_151423D8((u8)(angle - 64));
@@ -104,7 +103,7 @@ void func_151A5660(u8 *owner) {
                 mode = state->queryHeight;
                 goto sampledQuery;
             case 0:
-                angle = (u32)func_150ADA20();
+                angle = (u32)func_150ADA20() & 255;
                 cosine0 = func_151423D8((u8)(angle - 64));
                 sine0 = func_151423D8((u8)angle);
                 radius0 = func_150ADA68() * (f32)state->source->radius;
@@ -115,7 +114,7 @@ void func_151A5660(u8 *owner) {
                 mode = state->queryHeight;
                 goto sampledQuery;
             case 1:
-                angle = (u32)func_150ADA20();
+                angle = (u32)func_150ADA20() & 255;
                 cosine1 = func_151423D8((u8)(angle - 64));
                 sine1 = func_151423D8((u8)angle);
                 radius1 = func_150ADA68() * (f32)state->source->radius;
@@ -127,8 +126,8 @@ void func_151A5660(u8 *owner) {
             default:
                 packet.position.x = (f32)state->source->x;
                 packet.position.z = (f32)state->source->z;
-                lower = (f32)(state->source->y - state->source->height);
                 upper = (f32)(state->source->y + state->source->height);
+                lower = (f32)(state->source->y - state->source->height);
                 break;
             }
             mode = state->queryHeight;
