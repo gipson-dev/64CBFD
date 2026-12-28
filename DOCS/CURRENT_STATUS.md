@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game route control points - 2026-12-28
+
+[Note 4751](WORKING_NOTES/4751-game-route-control-points-20261228.md) retires all 83 guards from buildRouteControlPoints. Game now has 4,394 of 5,246 guard-free functions (83.76%) and the total is 5,013 of 5,919 (84.69%). The remaining 80,019 rows cover 906 functions (852 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game category boundaries - 2026-12-28
 
 [Note 4750](WORKING_NOTES/4750-game-category-boundaries-20261228.md) reduces buildCategoryHeightBoundaries from 35 guards to 12. Game now has 4,393 of 5,246 guard-free functions (83.74%) and the total is 5,012 of 5,919 (84.68%). The remaining 80,102 rows cover 907 functions (853 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

@@ -1614,61 +1614,39 @@ void func_15088D58(u8 *actor) {
 
 /* Build four control points, using the first type-four route neighbor. */
 void func_15088F30(u8 *record, f32 *xOutput, f32 *yOutput, f32 *zOutput) {
-    f32 *x;
-    f32 *y;
-    f32 *z;
+    const s32 empty = 0xFF;
     u8 *cursor;
-    u8 *table;
     u8 *route;
     u8 *other;
     s32 slot;
-    s32 id;
     s32 candidate;
     s32 i;
-    s32 currentX;
-    s32 nextX;
-    f32 speed;
     f32 deltaX;
     f32 deltaZ;
 
-    slot = 0;
-    cursor = record;
-    x = xOutput;
-    y = yOutput;
-    z = zOutput;
-    do {
-        id = cursor[0x2B];
-        cursor++;
-        if (id != 0xFF) {
-            table = D_800D2350;
-            route = table + id * 0x10;
+    for (slot = 0, cursor = record; slot < 4; slot++, cursor++) {
+        if (cursor[0x2B] != empty) {
+            route = D_800D2350 + cursor[0x2B] * 0x10;
             other = route;
             for (i = 0; i < 5; i++) {
-                candidate = route[i + 9];
-                if (candidate != 0xFF && table[candidate * 0x10 + 0xE] == 4) {
-                    other = (u8 *)((s16 *)table + candidate * 8);
+                candidate = (route + i)[9];
+                if (empty != candidate && ((u8 (*)[16])D_800D2350)[candidate][0xE] == 4) {
+                    other = D_800D2350 + (candidate << 4);
                     i = 5;
                 }
             }
-            currentX = *(s16 *)(route + 0);
-            nextX = *(s16 *)(other + 0);
-            speed = *(f32 *)record;
-            deltaX = (f32)(nextX - currentX);
+            /* Capture both deltas before writing X. Z uses the live scale after Y. */
+            deltaX = (f32)(*(s16 *)other - *(s16 *)route);
             deltaZ = (f32)(*(s16 *)(other + 4) - *(s16 *)(route + 4));
-            speed = deltaX * speed;
-            *x = (f32)currentX + speed;
-            *y = (f32)*(s16 *)(route + 2);
-            *z = (f32)*(s16 *)(route + 4) + deltaZ * *(f32 *)record;
+            xOutput[slot] = deltaX * *(f32 *)record + (f32)*(s16 *)route;
+            yOutput[slot] = (f32)*(s16 *)(route + 2);
+            zOutput[slot] = deltaZ * *(f32 *)record + (f32)*(s16 *)(route + 4);
         } else {
-            *x = (f32)(slot * 64);
-            *y = 0.0f;
-            *z = 0.0f;
+            xOutput[slot] = (f32)(slot * 64);
+            yOutput[slot] = 0.0f;
+            zOutput[slot] = 0.0f;
         }
-        slot++;
-        x++;
-        y++;
-        z++;
-    } while (slot != 4);
+    }
 }
 
 /* Prefer the first matching class; retain the last type match as fallback. */
