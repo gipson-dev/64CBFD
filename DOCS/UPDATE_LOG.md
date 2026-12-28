@@ -1,5 +1,9 @@
 # Update Log
 
+## Game texture tile scan - 2026-12-28
+
+[Note 4710](WORKING_NOTES/4710-game-texture-tile-scan-scheduling-20261228.md) reduces findTextureTileRun from 21 guards to five. Game retains 4,380 guard-free functions and the total is 4,999 of 5,919 (84.46%). The remaining 81,041 rows cover 920 functions (866 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game zone neighbor visitor - 2026-12-28
 
 [Note 4709](WORKING_NOTES/4709-game-zone-neighbor-visitor-20261228.md) simplifies the byte mask in visitZoneNeighbors and verifies identical IDO output with the same six guards. Game retains 4,380 guard-free functions and the total is 4,999 of 5,919 (84.46%). The remaining 81,057 rows cover 920 functions (866 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

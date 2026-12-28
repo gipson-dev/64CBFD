@@ -15,22 +15,18 @@ from tools.experiments.game_actor_state_tick_integration import elf_slot_offset
 match = suite.match
 GAME = suite.ROOT / "conker"
 UNIT = "src/game/generated_1C2C60.c"
-RAW_SHA = "b93c63973842ed21acd638c2074b4de5f5c7a696ff6d699100aa7d6fc33f45d9"
-# Register numbers for the IDO temporaries and their retail counterparts.
-ROLES = {
-    41: {25: 5}, 43: {25: 5, 11: 25}, 44: {11: 25},
-    47: {12: 11}, 48: {12: 11, 14: 12}, 49: {14: 12},
-    53: {15: 14}, 55: {24: 13}, 56: {15: 14, 13: 15}, 57: {13: 15},
-    58: {24: 13, 25: 24}, 59: {25: 24}, 61: {11: 25},
-    62: {11: 25, 12: 11}, 64: {12: 11}, 66: {15: 14},
-}
-SWAPS = (15, 17, 23, 25, 27, 44)
+RAW_SHA = "1c7a3a8561d9fa62c40bc76695fef08997b85c98a3567cf22880040ef480ce37"
+# Only operand order differs in five equality branches. No register remapping.
+ROLES = {}
+SWAPS = (15, 17, 23, 25, 27)
 
 
 def verify(tmp, out):
     obj = "build/" + UNIT + ".o"
     plan = subprocess.check_output(["make", "-Bn", obj], cwd=GAME, text=True)
-    cmd, = [shlex.split(line) for line in plan.splitlines() if f" -o {obj}.compact " in line]
+    assert f"--function-object {match.FUNCTION}={obj}.scan.compact" in plan
+    cmd, = [shlex.split(line) for line in plan.splitlines() if f" -o {obj}.scan.compact " in line]
+    assert "-Wo,-nordstore" in cmd
     raw = tmp / "scan.o"
     subprocess.run([*cmd[:-2], raw, UNIT], cwd=GAME, check=True)
     code, refs = match.function_blob(raw)

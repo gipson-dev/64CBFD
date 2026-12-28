@@ -989,11 +989,12 @@ endif
 ifeq ($(VERSION),us)
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1C2C60.c.o: $(SRC_DIR)/game/generated_1C2C60.c asm/1C2C60.s include/structs.h ../tools/check_actor_ring_proximity_151987cc_pool.py ../tools/experiments/game_actor_ring_proximity_151987cc_manifest.json game_flamethrower_15198570_owner.json ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<
+	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -Wo,-nordstore -o $@.scan.compact $<
 	$(PYTHON) ../tools/check_actor_ring_proximity_151987cc_pool.py $@.compact --bind-assembly $@.bound.s --owner-manifest game_flamethrower_15198570_owner.json
 	$(AS) $(ASFLAGS) -o $@.bound.compact $@.bound.s
-	$(PYTHON) ../tools/pad_generated_object.py $@.bound.compact asm/1C2C60.s $@.padded.s --word-patches retail_word_patches.us.csv --filename generated_1C2C60
+	$(PYTHON) ../tools/pad_generated_object.py $@.bound.compact asm/1C2C60.s $@.padded.s --word-patches retail_word_patches.us.csv --filename generated_1C2C60 --function-object func_15195868=$@.scan.compact
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
-	$(RM) $@.compact $@.padded.s $@.bound.compact $@.bound.s
+	$(RM) $@.compact $@.scan.compact $@.padded.s $@.bound.compact $@.bound.s
 endif
 
 # Rotate UV pairs two at a time. Keep the slot builder on its original profile.

@@ -134,10 +134,13 @@ s32 func_15195868(u8 *displayList, s32 assetId, s32 occurrence, s32 *tileCount) 
             }
         }
     }
-    assetId = (s8)opcode;
-    while (assetId != (s8)G_SETTILESIZE) {
-        index++;
-        assetId = *(s8 *)(displayList + (index << 3));
+    /* Check the current command before advancing to the first tile size. */
+    second = (s8)opcode;
+    if ((s8)G_SETTILESIZE != second) {
+        do {
+            index++;
+            assetId = *(s8 *)(displayList + (index << 3));
+        } while (assetId != (s8)G_SETTILESIZE);
     }
     next = index;
     do {
