@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game capture request - 2026-12-28
+
+[Note 4730](WORKING_NOTES/4730-game-capture-request-20261228.md) reduces queueCaptureRequest from 22 guards to ten. Game retains 4,386 of 5,246 guard-free functions (83.61%) and the total remains 5,005 of 5,919 (84.56%). The remaining 80,648 rows cover 914 functions (860 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game main resource loader - 2026-12-28
 
 [Note 4729](WORKING_NOTES/4729-game-main-resource-loader-20261228.md) reduces loadMainResource from eight guards to six. Game retains 4,386 of 5,246 guard-free functions (83.61%) and the total remains 5,005 of 5,919 (84.56%). The remaining 80,660 rows cover 914 functions (860 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

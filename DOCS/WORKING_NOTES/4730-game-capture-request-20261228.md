@@ -1,0 +1,9 @@
+# Game capture request - 2026-12-28
+
+[queueCaptureRequest](../../conker/src/game/generated_1A11B0.c#L125) (func_151745F0) emits 29 of 39 words directly, up from 17 in [Note 1387](1387-capture-request-compiler-roles-and-guarded-byte-match-20261015.md). The final alignment word remains zero. The function queues the first available record, optionally copies nine words of payload and returns one if all three slots are occupied.
+
+The explicit end pointer and do-while loop recover the retail cursor and endpoint registers. The function-specific IDO profile uses -Wo,-loopunroll,0 to keep the scan rolled and -Wab,-noxbb to keep copy setup after the null check. The default compilation expands the loop, so the padder selects the paired object for this function alone. The other two routines retain their original code and bindings. Ten guards remain for two high-address loads and eight argument loads and stores. The source preserves field order.
+
+[Verification](../../scripts/verify-capture-request.py) checks each guard and relocation, the complete linked slot and its alignment. Across 14,336 guest cases, the raw and retail functions agree on memory and result. Their private register and execution traces can differ. Native tests at -O2 and -O0 each passed 2,048 cases including aliased payloads and full queues. Both profiles rejected wrong state, incorrect Z, partial copy and incorrect full-queue status. The native inventory verified 805 symbols. No direct JAL to the entry was found in the US binary. The tests exercise the leaf ABI directly.
+
+Against 4693cb892 the independent link and production build preserved the ELF with 20,292 symbols, all 1,475 fitted objects, map, binary and progress CSV. Only the capture owner commands changed. All 5,919 linked functions match without drift and 132 assembly entries remain. The complete 67,108,864-byte US ROM matches SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a.

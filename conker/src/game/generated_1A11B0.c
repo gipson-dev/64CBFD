@@ -124,10 +124,10 @@ Gfx *func_151742EC(Gfx *dl, volatile s32 view) {
 /* Queue a position and optional payload in the first unused capture record. */
 s32 func_151745F0(f32 x, f32 y, f32 z, const CapturePayload1A11B0 *payload,
                  s8 callback, s32 value) {
+    CaptureRequest1A11B0 *end = D_800DD3FC;
     CaptureRequest1A11B0 *request = D_800DD348;
 
-loop:
-    {
+    do {
         if (request->state == 0) {
             request->x = x;
             request->y = y;
@@ -141,9 +141,6 @@ loop:
             return 0;
         }
         request++;
-    }
-    if (request == D_800DD3FC) {
-        return 1;
-    }
-    goto loop;
+    } while (request != end);
+    return 1;
 }
