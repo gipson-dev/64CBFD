@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game scene display list cursor - 2026-12-27
+
+[Note 4599](WORKING_NOTES/4599-game-scene-display-list-cursor-20261227.md) retires one cursor addition guard in relocateSceneDisplayListAddresses. Nine guards remain in that routine. There are 990 guarded functions remaining. Game has 4,313 of 5,246 compiler-only matches (82.22%). The total is 4,929 of 5,919 (83.27%). All linked C functions and the complete US ROM match retail.
+
 ## Game HUD sprite reset direct match - 2026-12-27
 
 [Note 4598](WORKING_NOTES/4598-game-hud-sprite-reset-direct-20261227.md) records a direct C match for resetHudSpriteKindsAndCooldown, retiring all nine guards. There are 990 guarded functions remaining. Game now has 4,313 of 5,246 compiler-only matches (82.22%). The total is 4,929 of 5,919 (83.27%). All linked C functions and the complete US ROM match retail.

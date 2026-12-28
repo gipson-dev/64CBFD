@@ -1104,4 +1104,6 @@
 
 #define func_1508F060 resetHudSpriteKindsAndCooldown
 
+#define func_15004CE0 relocateSceneDisplayListAddresses
+
 #endif

@@ -508,19 +508,20 @@ s32 func_15004BF0(s32 descending) {
     }
     return id;
 }
-void func_15004CE0(s8 *arg0, s32 arg1) {
-    s32 i = 0;
-    s8 *cur = arg0;
+void func_15004CE0(s8 *commands, s32 assetBase) {
+    u32 i = 0;
+    s8 *cur = commands;
     s32 opcode;
 
+    /* Retail reads the opening opcode twice for a nonempty list. */
     if (cur[0] != -0x21) {
         opcode = *(volatile s8 *)cur;
         do {
             if ((opcode == -0x24) && ((u8)cur[3] == 0xE) && (*(u32 *)(cur + 4) < 0x80000000U)) {
-                *(u32 *)(cur + 4) += arg1;
+                *(u32 *)(cur + 4) += assetBase;
             }
             i++;
-            cur = (s8 *)((u32)arg0 + (i << 3));
+            cur = (i << 3) + commands;
             opcode = cur[0];
         } while (opcode != -0x21);
     }

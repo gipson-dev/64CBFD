@@ -745,7 +745,6 @@ game_30E90,func_15004CE0,0x024,0x2409FFDC,0x2408FFDC,-,-,Keep the move-word opco
 game_30E90,func_15004CE0,0x028,0x14A90009,0x15050009,-,-,Test the opcode through retail's t0 and a1 lifetimes,,,false
 game_30E90,func_15004CE0,0x034,0x554F0007,0x552F0007,-,-,Test the move-word index through retail's t1 lifetime,,,false
 game_30E90,func_15004CE0,0x040,0x00AB082B,0x00AA082B,-,-,Compare the payload against retail's t2 address limit,,,false
-game_30E90,func_15004CE0,0x054,0x00991821,0x03241821,-,-,Commute the indexed command pointer addition to retail operand order,,,false
 game_30E90,func_15004CE0,0x05C,0x14A8FFF2,0x14E5FFF2,-,-,Test the refreshed opcode against retail's a3 sentinel lifetime,,,false
 game_1944C0,func_15168B44,0x000,0x8C820014,0x8C830014,-,-,Retain the packed counter word in retail's v1 lifetime,,,false
 game_1944C0,func_15168B44,0x004,0x3C01FFFF,0x2418001E,-,-,Schedule retail's first timer constant before the independent mask,,,false
