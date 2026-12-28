@@ -71,7 +71,7 @@ EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game
                           $(SRC_DIR)/game/update_source_actor.c \
                           $(SRC_DIR)/game/fixed_debug_packet.c $(SRC_DIR)/game/alternate_debug_packet.c \
                           $(SRC_DIR)/game/matrix_fixed.c $(SRC_DIR)/game/matrix_integer.c \
-                          $(SRC_DIR)/game/ring_motion.c $(SRC_DIR)/game/impact_spread.c $(SRC_DIR)/game/marker_tint.c \
+                          $(SRC_DIR)/game/ring_motion.c $(SRC_DIR)/game/impact_spread.c $(SRC_DIR)/game/marker_tint.c $(SRC_DIR)/game/segment_child.c \
                           $(SRC_DIR)/game/script_effect_matrix13.c $(SRC_DIR)/game/script_effect_matrix9.c $(SRC_DIR)/game/actor_distance_scale.c
 SCRIPT_RECORD_UNITS := script_record_query script_record_update
 SCRIPT_RECORD_SOURCES := $(addprefix $(SRC_DIR)/game/,$(addsuffix .c,$(SCRIPT_RECORD_UNITS)))
@@ -449,9 +449,10 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_DDB60.c.o: RETAIL_RODATA_SYMBOL := D_8009
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_DF260.c.o: RETAIL_RODATA_SYMBOL := D_8009F8E0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_E2880.c.o: RETAIL_RODATA_SYMBOL := D_8009FC20
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1BFDD0.c.o: RETAIL_RODATA_SYMBOL := D_800A8180
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_1F4650.c.o: private RETAIL_LITERAL_UNITS := marker_tint
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1F4650.c.o: private RETAIL_LITERAL_UNITS := marker_tint segment_child
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1F4650.c.o: private RETAIL_LITERAL_segment_child := D_800AAC70
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1F4650.c.o: private RETAIL_LITERAL_marker_tint := D_800AAEBC
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_1F4650.c.o: $(SRC_DIR)/game/marker_tint.c include/structs.h
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1F4650.c.o: $(SRC_DIR)/game/marker_tint.c $(SRC_DIR)/game/segment_child.c include/structs.h
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_11C2B0.c.o: private RETAIL_LITERAL_UNITS := ring_motion
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_11C2B0.c.o: private RETAIL_LITERAL_ring_motion := D_800A1828
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_11C2B0.c.o: $(SRC_DIR)/game/ring_motion.c include/structs.h

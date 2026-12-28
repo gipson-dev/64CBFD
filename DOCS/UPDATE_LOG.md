@@ -1,5 +1,9 @@
 # Update Log
 
+## Game segment child constructor - 2026-12-28
+
+[Note 4624](WORKING_NOTES/4624-game-segment-child-20261228.md) restores the retail 240-byte frame in createSegmentChild and reduces its guards from 93 to six. The ledger has 83,212 rows across 978 functions. All 5,919 linked functions and the complete US ROM still match.
+
 ## Game packed layout record allocator - 2026-12-27
 
 [Note 4623](WORKING_NOTES/4623-game-packed-layout-record-20261227.md) removes all 46 guards from allocatePackedLayoutRecord. IDO now emits all 64 words directly. The ledger has 83,299 rows across 978 functions. All 5,919 linked functions and the complete US ROM still match.

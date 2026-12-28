@@ -1140,5 +1140,6 @@
 #define func_1509E730 dispatchAudioScriptCommand
 #define func_151DD8C0 applyRecordedInputSample
 #define func_15195984 allocatePackedLayoutRecord
+#define func_151C8FCC createSegmentChild
 
 #endif
