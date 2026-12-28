@@ -157,27 +157,22 @@ extern u8 D_80091918[];
  * its wider meaning is not inferred from this callback alone. */
 void func_150B6E3C(void *data) {
     SlidingMenuRecord150B6E3C *record = data;
-    f32 target;
     f32 distance;
-    s32 step;
     s32 opacity;
     s32 amount;
 
     if (record->transitionPhase != 0 && record->frameCursor == record->frameGate) {
-        target = (f32)record->targetY;
-        if (record->yPosition < target) {
-            distance = -(record->yPosition - target);
+        if (record->yPosition < (f32)record->targetY) {
+            distance = -(record->yPosition - (f32)record->targetY);
         } else {
-            distance = record->yPosition - target;
+            distance = record->yPosition - (f32)record->targetY;
         }
-        step = D_800BE9E4 * 3;
-        if (!((f32)step < distance)) {
+        if (!((f32)(D_800BE9E4 * 3) < distance)) {
             goto settled;
         }
     }
 
-    step = D_800BE9E4 * 3;
-    record->yPosition -= (f32)step;
+    record->yPosition -= (f32)(D_800BE9E4 * 3);
     if (record->yPosition <= 140.0f) {
         record->frameCursor = record->frameCursor + 256;
         if (record->frameCursor >= (record->frameLimit << 8)) {
@@ -198,11 +193,11 @@ void func_150B6E3C(void *data) {
     return;
 
 settled:
-    record->yPosition = target;
+    record->yPosition = (f32)record->targetY;
     if (record->targetY == 170) {
-        opacity = (s32)((u32)record->opacity + ((u32)D_800BE9E4 << 3));
+        opacity = record->opacity;
+        opacity = (s32)((u32)opacity + ((u32)D_800BE9E4 << 3));
         if (opacity >= 256) {
-            opacity = 0;
             record->transitionPhase = (s32)((u32)record->transitionPhase + 1U);
             if (record->transitionPhase == 3) {
                 record->image = D_80091918;
@@ -214,6 +209,8 @@ settled:
                 record->frameGate = 0;
                 return;
             }
+            /* Only intermediate phases restart the fade from transparent. */
+            opacity = 0;
         }
         record->opacity = opacity;
         return;

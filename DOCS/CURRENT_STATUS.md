@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game sliding menu direct match - 2026-12-28
+
+[Note 4663](WORKING_NOTES/4663-game-sliding-menu-direct-20261228.md) removes all 114 guards from updateSlidingMenuFrameAndOpacity. Game reaches 4,352 guard-free functions and the total reaches 4,969 of 5,919 (83.95%). The ledger contains 82,173 rows across 950 functions. All 5,919 linked functions and the complete US ROM match.
+
 ## Game script query direct match - 2026-12-28
 
 [Note 4662](WORKING_NOTES/4662-game-script-query-direct-20261228.md) removes all 32 guards from evaluateScriptQuery. Game reaches 4,351 guard-free functions and the total reaches 4,968 of 5,919 (83.93%). The ledger contains 82,287 rows across 951 functions. All 5,919 linked functions and the complete US ROM match.

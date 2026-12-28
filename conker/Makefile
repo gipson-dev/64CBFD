@@ -207,7 +207,11 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_E4070.c.o: private RETAIL_LITERAL_UNITS :
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_E4070.c.o: private RETAIL_LITERAL_menu_particle_burst := D_8009FD68
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_E4070.c.o: private RETAIL_POOL_CHECK := ../scripts/verify_menu_burst_pool.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_E4070.c.o: $(SRC_DIR)/game/menu_particle_burst.c ../scripts/verify_menu_burst_pool.py
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_E4070.c.o: OPT_FLAGS := -O2 -g3 -Wo,-loopunroll,0
+# Keep the existing owner and particle profile. Only the frame callback uses -O2.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_E4070.c.o: private RETAIL_PRIMARY_FLAGS := -O2 -g3 -Wo,-loopunroll,0
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_E4070.c.o: private OPT_FLAGS :=
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_E4070.c.o: private RETAIL_PAIRED_FUNCTION := func_150B6E3C
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_E4070.c.o: private RETAIL_PAIR_FLAGS := -O2
 # The two class 53 command tables share a pool at offsets 0 and 0x30.
 $(BUILD_DIR)/$(SRC_DIR)/game_18D770.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A6A18_game
 $(BUILD_DIR)/$(SRC_DIR)/game_36680.c.o: RETAIL_RODATA_SYMBOL := jtbl_80095B78_game
