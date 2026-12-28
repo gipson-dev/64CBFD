@@ -326,8 +326,7 @@ init_8F90,func_1000A348,0x0B0,0xACC20010,0xACE20010,-,-,Retain the alternate fre
 debugger,func_16000F8C,0x38,0x8FA20054,0x8FA30054,,,Keep raw float bits in v1
 debugger,func_16000F8C,0x40,0x00411824,0x00611024,,,Mask raw float bits from v1 into v0
 debugger,func_16000F8C,0x44,0x0003CDC2,0x0002CDC2,,,Shift exponent mask from v0
-debugger,func_16000F8C,0x54,0x00024040,0x00031040,,,Double raw float bits from v1 into v0
-debugger,func_16000F8C,0x58,0x11000006,0x10400006,,,Test doubled float bits in v0
+debugger,func_16000F8C,0x54,0x00421021,0x00031040,,,Shift v1 into v0 for unsigned doubling instead of adding v0 to itself
 game_161520,func_15135480,0x048,0x54590005,0x57220005,-,-,Use loaded event value as first branch operand,
 game_161520,func_15135480,0x0AC,0x10490005,0x11220005,-,-,Use loaded event value as first branch operand,
 game_83300,func_15058F24,0x014,0xAFA60018,0x3C014110,-,-,Schedule the surface-offset constant instead of IDO's unused third-parameter home,,,false

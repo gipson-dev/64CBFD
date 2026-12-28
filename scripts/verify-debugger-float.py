@@ -33,7 +33,10 @@ def images(tmp):
     assert len(code) == len(fitted) == 184 and refs == bindings and len(refs) == 13
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         guards = [r for r in csv.DictReader(stream) if r["function"] == NAME]
-    assert [int(r["offset"], 0) for r in guards] == [56, 64, 68, 84, 88]
+    assert [int(r["offset"], 0) for r in guards] == [56, 64, 68, 84]
+    # IDO now emits the retail zero branch directly after unsigned doubling.
+    assert struct.unpack_from(">2I", code, 84) == (0x00421021, 0x10400006)
+    assert struct.unpack_from(">2I", fitted, 84) == (0x00031040, 0x10400006)
     patched = bytearray(code)
     for row in guards:
         offset = int(row["offset"], 0)
@@ -132,7 +135,7 @@ def native(tmp):
     body = re.search(r"^void func_16000F8C\([^;]*?\) \{.*?^}", (GAME / SOURCE).read_text(), re.M | re.S)[0]
     path, exe = tmp / "float.c", tmp / "float"
     for opt in ("-O0", "-O2", "-O3"):
-        for variant, expected in [(body, 0), (body.replace("bits << 1", "bits"), 2)]:
+        for variant, expected in [(body, 0), (body.replace("bits += bits;", ""), 2)]:
             path.write_text(DRIVER.replace("@body", variant) + START)
             subprocess.run(native_command(opt) + ["-mstackrealign", str(path), "-o", str(exe)],
                            cwd=GAME.parent, check=True)
