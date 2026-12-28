@@ -86,6 +86,11 @@ def verify(entry, source, words, relocations, limit, recovered, owner=None):
     offsets = {int(row["offset"], 16) for row in guards}
     assert len(offsets) == len(guards) <= limit
     assert offsets.isdisjoint(recovered)
+    if entry == 0x150C01DC:
+        # IDO writes the flags and five bytes before the two shared scales.
+        # Retail writes the scales first. No other movement is needed.
+        assert linked == raw[:163] + raw[169:171] + raw[163:169] + raw[171:]
+        assert raw[169:171] == [(bytes.fromhex(op), ()) for op in ("E7A00088", "E7A0008C")]
     if entry == 0x151C2F48:
         # Six manifest rows move three instructions, shifting the intervening
         # offsets. Check the permutation and the scale spill independently.
@@ -111,7 +116,7 @@ def verify(entry, source, words, relocations, limit, recovered, owner=None):
 
 
 if __name__ == "__main__":
-    verify(0x150C01DC, "src/game/generated_EC420.c", 185, 24, 22, range(0x80, 0x28C, 4))
+    verify(0x150C01DC, "src/game/generated_EC420.c", 185, 24, 8, range(0, 0x28C, 4))
     verify(0x150F802C, "src/game/owner_position_effect.c", 100, 6, 0, set(),
            owner="src/game/generated_124920.c")
     verify(0x151AABC4, "src/game/generated_1D6E80.c", 126, 18, 18, range(0x11C, 0x148, 4))

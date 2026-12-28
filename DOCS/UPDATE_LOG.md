@@ -1,5 +1,9 @@
 # Update Log
 
+## Game dual impact position snapshot - 2026-12-27
+
+[Note 4587](WORKING_NOTES/4587-game-dual-impact-position-20261227.md) records 14 fewer guards in submitDualImpactEffects, with eight remaining. There are 996 guarded functions remaining. Game now has 4,307 of 5,246 compiler-only matches (82.10%). The total is 4,923 of 5,919 (83.17%). All linked C functions and the complete US ROM match retail.
+
 ## Game owner position effect direct match - 2026-12-27
 
 [Note 4586](WORKING_NOTES/4586-game-owner-position-effect-direct-20261227.md) records the removal of all 23 guards from createOwnerPositionEffect. There are 996 guarded functions remaining. Game now has 4,307 of 5,246 compiler-only matches (82.10%). The total is 4,923 of 5,919 (83.17%). All linked C functions and the complete US ROM match retail.
