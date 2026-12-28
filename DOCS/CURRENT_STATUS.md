@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game alternate rotation matrix direct match - 2026-12-28
+
+[Note 4627](WORKING_NOTES/4627-game-alternate-rotation-direct-20261228.md) removes all ten guards from buildAlternateRotationMatrix. The ledger has 83,189 rows across 975 functions. All 5,919 linked functions and the complete US ROM still match.
+
 ## Game randomized velocity direct match - 2026-12-28
 
 [Note 4626](WORKING_NOTES/4626-game-randomized-velocity-direct-20261228.md) removes the final seven guards from createRandomizedVelocityEffect. All 76 words now match directly. The ledger has 83,199 rows across 976 functions. All 5,919 linked functions and the complete US ROM still match.

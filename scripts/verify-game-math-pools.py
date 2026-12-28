@@ -51,7 +51,7 @@ def check_pool(obj, value, entry, size):
         0x1505F188: (48, 52), 0x150611E8: (848, 852), 0x15038468: (288, 292), 0x150B0094: (124, 128),
         0x150C4D20: (224, 228), 0x1501D044: (4, 12),
         0x1501B0A0: (4, 8), 0x15076D3C: (8, 12), 0x150FB188: (4, 12), 0x151B4EA4: (4, 16),
-        0x150F4570: (328, 332), 0x151AE984: (4, 16), 0x151AF388: (4, 16), 0x151B50F4: (4, 16),
+        0x150F4570: (328, 332), 0x15187D6C: (12, 28), 0x151AE984: (4, 16), 0x151AF388: (4, 16), 0x151B50F4: (4, 16),
     }.get(entry, (0, 4))
     pairs = {
         0x1511CB44: [(964, 968), (972, 976)],
@@ -115,6 +115,7 @@ def check_bindings(owner, args):
                "generated_77760.c.o.compact": [("primary", "D_800990A0", (0.69314718, 3.402823466e38, 0.69314718), 0x1504A2B0, 324)],
                "generated_EEB10.c.o.compact": [("primary", "D_800A01F0", (17.4, 20.2, 24.7, 0.2, 0.4), 0x150C16C0, 696)],
                "generated_6B320.c.o.compact": [("ground_collision", "D_80098928", (0.4, 0.8), 0x1503ECA0, 536)],
+               "generated_1B1600.c.o.compact": [("alternate_rotation", "D_8008D578", 0.01745329238, 0x15187D6C, 332)],
                "generated_1D92F0.c.o.compact": [("primary", "D_800A9D8C", 0.1030000076, 0x151AE984, 304),
                                                 ("reverse_effect_a", "D_800A9DD4", 0.13000001, 0x151AF388, 328)],
                "generated_1E2180.c.o.compact": [("reversed_direction", "D_800AA3D4", 0.20500001, 0x151B4EA4, 316),

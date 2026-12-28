@@ -71,7 +71,7 @@ EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game
                           $(SRC_DIR)/game/update_source_actor.c \
                           $(SRC_DIR)/game/fixed_debug_packet.c $(SRC_DIR)/game/alternate_debug_packet.c \
                           $(SRC_DIR)/game/matrix_fixed.c $(SRC_DIR)/game/matrix_integer.c \
-                          $(SRC_DIR)/game/ring_motion.c $(SRC_DIR)/game/impact_spread.c $(SRC_DIR)/game/marker_tint.c $(SRC_DIR)/game/segment_child.c \
+                          $(SRC_DIR)/game/ring_motion.c $(SRC_DIR)/game/impact_spread.c $(SRC_DIR)/game/marker_tint.c $(SRC_DIR)/game/segment_child.c $(SRC_DIR)/game/alternate_rotation.c \
                           $(SRC_DIR)/game/script_effect_matrix13.c $(SRC_DIR)/game/script_effect_matrix9.c $(SRC_DIR)/game/actor_distance_scale.c
 SCRIPT_RECORD_UNITS := script_record_query script_record_update
 SCRIPT_RECORD_SOURCES := $(addprefix $(SRC_DIR)/game/,$(addsuffix .c,$(SCRIPT_RECORD_UNITS)))
@@ -375,6 +375,10 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1570E0.c.o: RETAIL_RODATA_SYMBOL := D_800
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_159940.c.o: RETAIL_RODATA_SYMBOL := D_800A36A0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_15BD90.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A376C
 # Bind the shadow projection constants at their original pool address.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1B1600.c.o: private RETAIL_LITERAL_UNITS := alternate_rotation
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1B1600.c.o: private RETAIL_LITERAL_alternate_rotation := D_8008D578
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1B1600.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1B1600.c.o: $(SRC_DIR)/game/alternate_rotation.c ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1B1600.c.o: RETAIL_RODATA_SYMBOL := D_800A7354
 # Preserve the twelve-record effect loop without unrolling; all other owner bodies remain fixed.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1B1600.c.o: RETAIL_PAIRED_FUNCTION := func_15187978
