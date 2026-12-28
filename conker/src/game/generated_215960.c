@@ -2024,31 +2024,32 @@ void *func_1502B6BC(s32 *, s32, s32 *, s32, ...);
 s32 func_1510CE60(void *, s32, s32, s32, s32 *);
 
 void func_151EDF4C(void) {
+    s32 resourceId;
     u32 *resource;
     volatile u32 *command;
     u8 *vertices;
     u32 word;
-    u8 opcode;
+    u32 opcode;
     u32 otherMode;
-    u32 vertexFlag;
-    s32 resourceId;
+    s32 index;
 
     D_80090138 = NULL;
     D_800E0C7C = allocate_memory(0x1A8, 1, 0, 0);
     if (D_800E0C7C != NULL) {
         D_80090138 = (MenuResource151EDF4C *)(D_800E0C7C + 0x40);
-        vertexFlag = 0x00100000;
-        for (resourceId = 0x1C5; resourceId < 0x1E3; resourceId++) {
+        /* The 30 records follow two 32-byte headers. */
+        index = 0;
+        otherMode = 0x0F0A4000;
+        for (resourceId = 0x1C5; resourceId < 0x1E3; resourceId++, index++) {
             resource = func_1502B6BC(NULL, 1, NULL, 2, 9, resourceId);
-            D_80090138[resourceId - 0x1C5].allocation = resource;
-            D_80090138[resourceId - 0x1C5].commands = (u32 *)resource[0];
-            func_1510CE60(D_80090138[resourceId - 0x1C5].commands,
+            D_80090138[index].allocation = resource;
+            D_80090138[index].commands = (u32 *)resource[0];
+            func_1510CE60(D_80090138[index].commands,
                 0, 1, 0x3E,
-                &D_80090138[resourceId - 0x1C5].textures);
-            otherMode = 0x0F0A4000;
-            command = D_80090138[resourceId - 0x1C5].commands;
+                &D_80090138[index].textures);
+            command = D_80090138[index].commands;
             do {
-                opcode = *command >> 24;
+                opcode = (u8)(command[0] >> 24);
                 if (opcode == 1) {
                     command[1] += (u32)resource;
                     /* Retail reads the relocated word back before vertex writes. */
@@ -2068,9 +2069,10 @@ void func_151EDF4C(void) {
                     command[1] = 0xFFFFF3F8;
                 }
                 if (opcode == 0xEF) {
-                    word = command[0];
+                    /* Publish the low word before updating the flags. */
+                    word = command[0] | 0x00100000;
                     command[1] = otherMode;
-                    command[0] = word | vertexFlag;
+                    command[0] = word;
                 }
                 command += 2;
             } while (opcode != 0xDF);

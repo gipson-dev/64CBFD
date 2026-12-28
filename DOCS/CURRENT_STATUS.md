@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game menu resource scheduling - 2026-12-28
+
+[Note 4685](WORKING_NOTES/4685-game-menu-resource-scheduling-20261228.md) removes 60 of 72 guards from initializeMenuResources. Game retains 4,373 guard-free functions and the total is 4,990 of 5,919 (84.30%). The remaining 81,474 rows cover 929 functions (873 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game display sprite slot direct match - 2026-12-28
 
 [Note 4684](WORKING_NOTES/4684-game-display-sprite-slot-direct-20261228.md) removes all 12 guards from spawnCameraDisplaySprite. Game now has 4,373 guard-free functions and the total is 4,990 of 5,919 (84.30%). The remaining 81,534 rows cover 929 functions (873 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
