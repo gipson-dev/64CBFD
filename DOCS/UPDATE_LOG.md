@@ -1,5 +1,9 @@
 # Update Log
 
+## Game packed event mask - 2026-12-28
+
+[Note 4735](WORKING_NOTES/4735-game-packed-event-mask-20261228.md) records the removal of all 22 guards from applyMaskedActorCounterEvent. Game now has 4,387 of 5,246 guard-free functions (83.63%) and the total is 5,006 of 5,919 (84.58%). The remaining 80,576 rows cover 913 functions (859 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game selection pair event - 2026-12-28
 
 [Note 4734](WORKING_NOTES/4734-game-selection-pair-event-20261228.md) reduces handleSelectionPairEvent from 15 guards to one. Game retains 4,386 of 5,246 guard-free functions (83.61%) and the total remains 5,005 of 5,919 (84.56%). The remaining 80,598 rows cover 914 functions (860 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

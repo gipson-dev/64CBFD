@@ -3657,25 +3657,21 @@ void func_15074870(void) {
 }
 
 void func_1507488C(void) {
-    u8 temp_v0;
-    s32 temp_v1;
-    u8 temp_a0;
-    u8 temp_a1;
-    struct127 *temp_a2;
+    u8 index;
+    u8 mask;
+    u8 gate;
+    struct127 *actor;
 
-    temp_v1 = D_800D1580;
-    temp_a2 = D_800D154C;
-    temp_v0 = temp_v1 >> 16;
-    temp_a0 = temp_v1 >> 8;
-    temp_a1 = temp_v1;
-    temp_a1 &= 1;
-
-    if ((((s32 *)&temp_a2->unk2E4)[temp_v0] & temp_a0) != 0) {
-        temp_a1 ^= 1;
+    index = D_800D1580 >> 16;
+    mask = D_800D1580 >> 8;
+    gate = D_800D1580 & 1;
+    actor = D_800D154C;
+    if ((*(s32 *)((u8 *)actor + 0x2E4 + index * 4) & mask) != 0) {
+        gate ^= 1;
     }
-
-    if (temp_a1 != 0) {
-        temp_a2->unk138 += temp_v1 >> 24;
+    if (gate != 0) {
+        /* The signed high byte adjusts the counter modulo 256. */
+        actor->unk138 += (u8)(D_800D1580 >> 24);
     }
 }
 

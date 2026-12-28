@@ -475,28 +475,6 @@ game_14FF90,func_15125490,0x48,0x54200005,0x14200004,-,-,Branch directly to the 
 game_14FF90,func_15125490,0x4C,0x00601025,0x00000000,-,-,Remove the redundant taken-path actor copy,,,false
 game_14FF90,func_15125490,0x58,0x00001825,0x00001025,-,-,Keep the actor in v0 and the truncated distance in v1,,,false
 game_14FF90,func_15125490,0x5C,0x00601025,0x00000000,-,-,Omit the redundant final actor copy,,,true
-game_981E0,func_1507488C,0x00,0x3C020000,0x3C030000,R_MIPS_HI16:D_800D1580,R_MIPS_HI16:D_800D1580,Keep the packed event value in retail's v1 lifetime,,,false
-game_981E0,func_1507488C,0x04,0x8C420000,0x8C630000,R_MIPS_LO16:D_800D1580,R_MIPS_LO16:D_800D1580,Complete the packed event value load through v1,,,false
-game_981E0,func_1507488C,0x08,0x3C030000,0x3C060000,R_MIPS_HI16:D_800D154C,R_MIPS_HI16:D_800D154C,Keep the active actor pointer in retail's a2 lifetime,,,false
-game_981E0,func_1507488C,0x0C,0x8C630000,0x8CC60000,R_MIPS_LO16:D_800D154C,R_MIPS_LO16:D_800D154C,Complete the active actor pointer load through a2,,,false
-game_981E0,func_1507488C,0x10,0x00027C03,0x00031403,-,-,Extract the table index through retail's v0 lifetime,,,false
-game_981E0,func_1507488C,0x14,0x31F800FF,0x304E00FF,-,-,Normalize the table index through retail's t6 lifetime,,,false
-game_981E0,func_1507488C,0x18,0x0018C880,0x000EC880,-,-,Scale the table index from retail's t6 lifetime,,,false
-game_981E0,func_1507488C,0x1C,0x00794021,0x00D94021,-,-,Add the table offset to the actor held in a2,,,false
-game_981E0,func_1507488C,0x24,0x00025203,0x00032203,-,-,Extract the event mask through retail's a0 lifetime,,,false
-game_981E0,func_1507488C,0x28,0x314B00FF,0x308F00FF,-,-,Normalize the event mask through retail's t7 lifetime,,,false
-game_981E0,func_1507488C,0x2C,0x304E0001,0x00602825,-,-,Copy the packed value into the retail byte-toggle lifetime,,,false
-game_981E0,func_1507488C,0x30,0x012B6024,0x30B80001,-,-,Extract the initial toggle bit through retail's t8 lifetime,,,false
-game_981E0,func_1507488C,0x34,0x11800004,0x012F5024,-,-,Apply the normalized mask through retail's t2 lifetime,,,false
-game_981E0,func_1507488C,0x38,0x31C400FF,0x11400003,-,-,Branch over the toggle using retail's masked condition,,,false
-game_981E0,func_1507488C,0x3C,0x01C02025,0x03002825,-,-,Move the initial toggle into a1 in the branch delay slot,,,false
-game_981E0,func_1507488C,0x40,0x388D0001,0x3B0B0001,-,-,Invert the toggle through retail's t3 lifetime,,,false
-game_981E0,func_1507488C,0x44,0x31A400FF,0x316500FF,-,-,Normalize the inverted toggle back into a1,,,false
-game_981E0,func_1507488C,0x48,0x10800005,0x10A00005,-,-,Test the final toggle held in retail's a1 lifetime,,,false
-game_981E0,func_1507488C,0x50,0x906F0138,0x90CD0138,-,-,Load the actor counter through retail's a2 and t5 lifetimes,,,false
-game_981E0,func_1507488C,0x54,0x0002C603,0x00037E03,-,-,Extract the signed increment through retail's t7 lifetime,,,false
-game_981E0,func_1507488C,0x58,0x01F8C821,0x01AFC021,-,-,Add the counter and increment through retail's t8 lifetime,,,false
-game_981E0,func_1507488C,0x5C,0xA0790138,0xA0D80138,-,-,Store the updated counter through the actor held in a2,,,false
 game_981E0,func_1506EF5C,0x000,0x3C040000,0x3C060000,R_MIPS_HI16:D_800D154C,R_MIPS_HI16:D_800D154C,Keep the active-object global address in retail's a2 lifetime,,,false
 game_981E0,func_1506EF5C,0x004,0x24840000,0x24C60000,R_MIPS_LO16:D_800D154C,R_MIPS_LO16:D_800D154C,Complete the active-object global address through a2,,,false
 game_981E0,func_1506EF5C,0x008,0x8C8F0000,0x8CCB0000,-,-,Load the first active object through retail's t3 lifetime,,,false
