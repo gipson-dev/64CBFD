@@ -1,4 +1,4 @@
-"""Verify the attachment preset constructor, promoted channel and eight register guards."""
+"""Verify the attachment preset constructor, promoted channel and direct IDO match."""
 import contextlib
 import csv
 import io
@@ -33,11 +33,21 @@ def images(tmp, elf):
     manifest = json.loads((GAME / "game_flamethrower_15198570_owner.json").read_text())
     assert hashlib.sha256(code).hexdigest() == manifest["raw_owner_functions"][NAME]["sha256"]
     assert hashlib.sha256(parse_object(raw)[0]).hexdigest() == manifest["raw_text_sha256"]
-    assert len(code) == len(fitted) == 784 and len(refs) == 12 and refs == bindings
+    # The pool manifest covers the default owner. Only this slot uses the preset profile.
+    assert f"--function-object {NAME}={obj}.preset.compact" in plan
+    assert f"--function-object func_15195868={obj}.scan.compact" in plan
+    preset, = [shlex.split(line) for line in plan.splitlines() if f" -o {obj}.preset.compact " in line]
+    assert preset[:-4] == cmd[:-3] and preset[-4:] == ["-Wo,-noprecolor", "-o", obj + ".preset.compact", SOURCE]
+    selected = tmp / "selected.o"
+    subprocess.run(preset[:-2] + [selected, SOURCE], cwd=GAME, check=True)
+    direct, selected_refs = payload(selected, NAME)
+    assert len(direct) == 784 and direct == fitted
+    assert len(refs) == 12 and refs == selected_refs == bindings
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         offsets = [int(row[2], 0) for row in csv.reader(stream) if row[1] == NAME]
-    assert offsets == [i for i in range(0, 784, 4) if code[i:i+4] != fitted[i:i+4]]
-    assert offsets == [652, 664, 668, 672, 688, 700, 708, 720]
+    assert not offsets
+    changed = [i for i in range(0, 784, 4) if code[i:i+4] != direct[i:i+4]]
+    assert changed == [652, 664, 668, 672, 688, 700, 708, 720]
     symbols = {name: r[1] for _, name, r, _ in symbol_rows(elf) if name}
     at = elf_slot_offset(elf, 0x15196438, 784)
     rom = (GAME / "conker.us.bin").read_bytes()
@@ -47,7 +57,7 @@ def images(tmp, elf):
         at = elf_slot_offset(elf, pc, size)
         pos = pc - 0x15000000 + 0x2D4B0
         assert rom[pos:pos+size] == elf[at:at+size]
-    return {"raw": bound_blob(code, refs, symbols), "padded": bound_blob(fitted, bindings, symbols),
+    return {"raw": bound_blob(direct, selected_refs, symbols), "padded": bound_blob(fitted, bindings, symbols),
             "retail": list(struct.unpack(">196I", retail))}
 
 
@@ -85,7 +95,7 @@ def verify(tmp):
                     models.append(model)
                 raw, padded, retail = models
                 assert guest.state(padded) == guest.state(retail)
-                assert raw.memory == retail.memory and raw.full_calls == retail.full_calls
+                assert guest.state(raw) == guest.state(retail) and raw.full_calls == retail.full_calls
             print("Full memory and outgoing words agree", len(list(guest.cases())), len(list(guest.alias_cases())))
             with contextlib.redirect_stdout(io.StringIO()):
                 aliases = guest.aliases()

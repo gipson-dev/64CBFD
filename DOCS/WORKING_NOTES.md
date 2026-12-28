@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game actor preset direct match - 2026-12-28
+
+[Note 4726](WORKING_NOTES/4726-game-actor-preset-direct-20261228.md) removes all eight guards from createActorPresetEffect. Game now has 4,386 of 5,246 guard-free functions (83.61%) and the total is 5,005 of 5,919 (84.56%). The remaining 80,682 rows cover 914 functions (860 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game record resource cleanup - 2026-12-28
 
 [Note 4725](WORKING_NOTES/4725-game-record-resource-cleanup-20261228.md) reduces releaseRecordResources from five guards to three. Game retains 4,385 of 5,246 guard-free functions (83.59%) and the total remains 5,004 of 5,919 (84.54%). The remaining 80,690 rows cover 915 functions (861 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

@@ -30295,14 +30295,6 @@ generated_1C2C60,func_15195FF0,0x304,0x8fb30010,0x8fb30010,-,-,"Closed texture p
 generated_1C2C60,func_15195FF0,0x308,0x8fb40014,0x8fb40014,-,-,"Closed texture phase/tile/slot/link roles, address setup and independent schedule",,,false
 generated_1C2C60,func_15195FF0,0x30c,0x3e00008,0x3e00008,-,-,"Closed texture phase/tile/slot/link roles, address setup and independent schedule",,,false
 generated_1C2C60,func_15195FF0,0x310,0x27bd0080,0x27bd0080,-,-,"Closed texture phase/tile/slot/link roles, address setup and independent schedule",,,false
-generated_1C2C60,func_15196438,0x28c,0x8fa7003c,0x8fa3003c,-,-,"Closed preset-field schedule, payload/selector roles and unsigned-byte outgoing ABI word",,,false
-generated_1C2C60,func_15196438,0x298,0x80e30007,0x80650007,-,-,"Closed preset-field schedule, payload/selector roles and unsigned-byte outgoing ABI word",,,false
-generated_1C2C60,func_15196438,0x29c,0x1061000a,0x10a1000a,-,-,"Closed preset-field schedule, payload/selector roles and unsigned-byte outgoing ABI word",,,false
-generated_1C2C60,func_15196438,0x2a0,0x36880,0x56880,-,-,"Closed preset-field schedule, payload/selector roles and unsigned-byte outgoing ABI word",,,false
-generated_1C2C60,func_15196438,0x2b0,0xafa7003c,0xafa3003c,-,-,"Closed preset-field schedule, payload/selector roles and unsigned-byte outgoing ABI word",,,false
-generated_1C2C60,func_15196438,0x2bc,0x8fa7003c,0x8fa3003c,-,-,"Closed preset-field schedule, payload/selector roles and unsigned-byte outgoing ABI word",,,false
-generated_1C2C60,func_15196438,0x2c4,0xe4e00038,0xe4600038,-,-,"Closed preset-field schedule, payload/selector roles and unsigned-byte outgoing ABI word",,,false
-generated_1C2C60,func_15196438,0x2d0,0xe4f20038,0xe4720038,-,-,"Closed preset-field schedule, payload/selector roles and unsigned-byte outgoing ABI word",,,false
 generated_1C2C60,func_15196B4C,0x0,0x27bdfee0,0x27bdfee0,-,-,Closed actor ring emitter allocation and quiet FP schedule; independent whole transfer,,,false
 generated_1C2C60,func_15196B4C,0x4,0xafb00048,0xafb00048,-,-,Closed actor ring emitter allocation and quiet FP schedule; independent whole transfer,,,false
 generated_1C2C60,func_15196B4C,0x8,0x808025,0x808025,-,-,Closed actor ring emitter allocation and quiet FP schedule; independent whole transfer,,,false
