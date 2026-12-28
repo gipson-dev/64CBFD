@@ -1,5 +1,9 @@
 # Update Log
 
+## Game weighted emitter - 2026-12-28
+
+[Note 4714](WORKING_NOTES/4714-game-weighted-emitter-scheduling-20261228.md) reduces emitWeightedEventChildren from 54 guards to 14. Game retains 4,381 of 5,246 guard-free functions (83.51%) and the total remains 5,000 of 5,919 (84.47%). The remaining 80,877 rows cover 919 functions (865 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game matrix phase - 2026-12-28
 
 [Note 4713](WORKING_NOTES/4713-game-matrix-phase-scheduling-20261228.md) retires all 24 guards from scaleActorMatrixByPhase. Game now has 4,381 of 5,246 guard-free functions (83.51%) and the total is 5,000 of 5,919 (84.47%). The remaining 80,917 rows cover 919 functions (865 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

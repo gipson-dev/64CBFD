@@ -1113,6 +1113,7 @@ void func_150E90DC(void) {
     }
 }
 
+/* Emit nearby type 0x37 children from a weighted descriptor list. */
 void func_150E9178(u8 *record) {
     void *result;
     f32 limit;
@@ -1120,17 +1121,17 @@ void func_150E9178(u8 *record) {
     f32 second;
     f32 parameter;
     EventPayload113D60 *payload;
+    ExtendedEventPositionPayload113D60 child;
     EventWeightNode113D60 *node;
     f32 *origin;
     f32 fraction;
     f32 dx;
     f32 dy;
     f32 dz;
-    ExtendedEventPositionPayload113D60 child;
 
     origin = func_15144B34(D_800BE9E8);
-    fraction = func_150ADA68();
     payload = (EventPayload113D60 *)(record + 0x28);
+    fraction = func_150ADA68();
     payload->field08 += ((payload->field00 + fraction * payload->field04) * D_800BE9A4) * D_800DCD90;
     if (payload->field08 > 1.0f) {
         parameter = D_800A13B8;
