@@ -882,30 +882,6 @@ game_A28B0,func_15077404,0x088,0xA08A0246,0xA06B0246,-,-,Store the packed high b
 game_A28B0,func_15077404,0x08C,0x8CAB0000,0x8CAC0000,-,-,Reload the object through retail's t4 lifetime,,,false
 game_A28B0,func_15077404,0x090,0x03E00008,0xA1820249,-,-,Store the packed low byte before returning,0x03E00008,-,false
 game_A28B0,func_15077404,0x094,0xA1630249,0x00000000,-,-,Restore retail's empty active-path return delay slot,,,false
-generated_E4070,func_150B73F0,0x000,0x848E0024,0x84880024,-,-,Use retail's progress register in the closed interpolation allocation cycle,,,false
-generated_E4070,func_150B73F0,0x004,0x8C98001C,0x8C87001C,-,-,Use retail's duration register in the closed interpolation allocation cycle,,,false
-generated_E4070,func_150B73F0,0x008,0x84850018,0x84820018,-,-,Use retail's first X endpoint register in the closed interpolation allocation cycle,,,false
-generated_E4070,func_150B73F0,0x00C,0x000E7C00,0x00087400,-,-,Shift the progress value through retail's temporary register,,,false
-generated_E4070,func_150B73F0,0x010,0x01F8001A,0x01C7001A,-,-,Divide through retail's progress and duration registers,,,false
-generated_E4070,func_150B73F0,0x014,0x84990020,0x84850020,-,-,Use retail's second X endpoint register,,,false
-generated_E4070,func_150B73F0,0x018,0x00001012,0x00004812,-,-,Keep the interpolation scale in retail's register,,,false
-generated_E4070,func_150B73F0,0x01C,0x8487001A,0x8483001A,-,-,Use retail's first Y endpoint register,,,false
-generated_E4070,func_150B73F0,0x020,0x03254023,0x00A27823,-,-,Compute the X delta through retail's endpoint registers,,,false
-generated_E4070,func_150B73F0,0x024,0x01020019,0x01E90019,-,-,Multiply the X delta through retail's allocation,,,false
-generated_E4070,func_150B73F0,0x028,0x848B0022,0x84860022,-,-,Use retail's second Y endpoint register,,,false
-generated_E4070,func_150B73F0,0x02C,0x17000002,0x14E00002,-,-,Check the duration through retail's register,,,false
-generated_E4070,func_150B73F0,0x03C,0x17010004,0x14E10004,-,-,Preserve retail's signed-division overflow check register,,,false
-generated_E4070,func_150B73F0,0x044,0x15E10002,0x15C10002,-,-,Preserve retail's shifted-progress overflow check register,,,false
-generated_E4070,func_150B73F0,0x050,0x00004812,0x0000C012,-,-,Read the X product through retail's register,,,false
-generated_E4070,func_150B73F0,0x054,0x01676023,0x00C35823,-,-,Compute the Y delta through retail's endpoint registers,,,false
-generated_E4070,func_150B73F0,0x058,0x00095403,0x0018CC03,-,-,Shift the X product through retail's register,,,false
-generated_E4070,func_150B73F0,0x05C,0x01820019,0x01690019,-,-,Multiply the Y delta through retail's allocation,,,false
-generated_E4070,func_150B73F0,0x060,0x00AA1821,0x03225021,-,-,Add the first X endpoint through retail's result register,,,false
-generated_E4070,func_150B73F0,0x064,0x44832000,0x448A2000,-,-,Move the interpolated X value through retail's FP input register,,,false
-generated_E4070,func_150B73F0,0x070,0x00006812,0x00006012,-,-,Read the Y product through retail's register,,,false
-generated_E4070,func_150B73F0,0x074,0x000D7403,0x000C6C03,-,-,Shift the Y product through retail's register,,,false
-generated_E4070,func_150B73F0,0x078,0x00EE3021,0x01A37021,-,-,Add the first Y endpoint through retail's result register,,,false
-generated_E4070,func_150B73F0,0x07C,0x44864000,0x448E4000,-,-,Move the interpolated Y value through retail's FP input register,,,false
 generated_11C2B0,func_150F15F8,0x018,0x8FA90020,0x8FAA0020,-,-,Keep the object base in retail's identity register,,,false
 generated_11C2B0,func_150F15F8,0x024,0x25260028,0x25460028,-,-,Form the owner-record address from retail's object-base register,,,false
 generated_11C2B0,func_150F15F8,0x030,0x8FA30024,0x8FA80024,-,-,Load the byte-owner pointer through retail's identity register,,,false

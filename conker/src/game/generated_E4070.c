@@ -363,18 +363,37 @@ void func_150B7220(s32 x, s32 y, s32 duration, s32 priority) {
     func_15169900(&descriptor, priority);
 }
 
-void func_150B73F0(u8 *arg0) {
-    s32 scale;
-    s32 x;
-    s32 y;
+typedef struct {
+    u8 padding00[0x18];
+    s16 startX, startY;
+    s32 duration;
+    s16 endX, endY;
+    s16 elapsed;
+    u8 padding26[6];
+    f32 x, y;
+} MenuInterpolationRecord;
 
-    scale = (*(s16 *)(arg0 + 0x24) << 16) / *(s32 *)(arg0 + 0x1C);
-    x = (((*(s16 *)(arg0 + 0x20) - *(s16 *)(arg0 + 0x18)) * scale) >> 16) +
-        *(s16 *)(arg0 + 0x18);
-    y = (((*(s16 *)(arg0 + 0x22) - *(s16 *)(arg0 + 0x1A)) * scale) >> 16) +
-        *(s16 *)(arg0 + 0x1A);
-    *(f32 *)(arg0 + 0x2C) = (f32)x;
-    *(f32 *)(arg0 + 0x30) = (f32)y;
+void func_150B73F0(void *data) {
+    MenuInterpolationRecord *record = data;
+    s32 startX;
+    s32 startY;
+    s32 endX;
+    s32 endY;
+    s32 duration;
+    s32 elapsed;
+    s32 scale;
+
+    startX = record->startX;
+    startY = record->startY;
+    endX = record->endX;
+    endY = record->endY;
+    duration = record->duration;
+    elapsed = record->elapsed;
+    /* Signed 16.16 progress. The caller must supply a valid signed divisor. */
+    scale = (elapsed * 65536) / duration;
+    /* Keep the low product word before the signed arithmetic shift. */
+    record->x = (f32)(((s32)((u32)(endX - startX) * (u32)scale) >> 16) + startX);
+    record->y = (f32)(((s32)((u32)(endY - startY) * (u32)scale) >> 16) + startY);
 }
 
 extern u8 D_800918DC[];

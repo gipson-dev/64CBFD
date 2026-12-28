@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game menu interpolation direct match - 2026-12-28
+
+[Note 4664](WORKING_NOTES/4664-game-menu-interpolation-direct-20261228.md) removes all 24 guards from interpolateMenuPosition. Game reaches 4,353 guard-free functions and the total reaches 4,970 of 5,919 (83.97%). The ledger contains 82,149 rows across 949 functions. All 5,919 linked functions and the complete US ROM match.
+
 ## Game sliding menu direct match - 2026-12-28
 
 [Note 4663](WORKING_NOTES/4663-game-sliding-menu-direct-20261228.md) removes all 114 guards from updateSlidingMenuFrameAndOpacity. Game reaches 4,352 guard-free functions and the total reaches 4,969 of 5,919 (83.95%). The ledger contains 82,173 rows across 950 functions. All 5,919 linked functions and the complete US ROM match.
