@@ -1,5 +1,5 @@
 {
-  "raw_text_sha256": "bd3e586d7de5e0bf74993c4c0e23c3df329e38a393bd2fc180bcc2e4db70d39c",
+  "raw_text_sha256": "87b3c1925d01943325a2585dc00bfa8c6c3750e7d67229010e25286585dc0de9",
   "raw_owner_functions": {
     "func_151957B0": {
       "value": 0,
@@ -84,7 +84,7 @@
     "func_15198110": {
       "value": 29484,
       "size": 1120,
-      "sha256": "4bcf18a9092c6d113abddd2c43f4f1192d26347e51c89a1a537f3efa68bd831b"
+      "sha256": "00b6f391a19b60ad6c835f39b72e1afb8c59510f8653ed11e69ae8f13a0fef55"
     },
     "func_15196B4C": {
       "value": 4988,
@@ -3000,13 +3000,13 @@
         ".rodata"
       ]
     ],
-    "29708": [
+    "29712": [
       [
         "R_MIPS_HI16",
         "D_800A8AB8"
       ]
     ],
-    "29712": [
+    "29716": [
       [
         "R_MIPS_LO16",
         "D_800A8AB8"
@@ -3030,31 +3030,31 @@
         "D_800A8AC0"
       ]
     ],
-    "29752": [
+    "29756": [
       [
         "R_MIPS_LO16",
         "D_800A8AC0"
       ]
     ],
-    "29768": [
+    "29772": [
       [
         "R_MIPS_HI16",
         "D_800A8AC4"
       ]
     ],
-    "29780": [
+    "29776": [
       [
         "R_MIPS_LO16",
         "D_800A8AC4"
       ]
     ],
-    "29784": [
+    "29816": [
       [
         "R_MIPS_HI16",
         "D_800A8AC8"
       ]
     ],
-    "29824": [
+    "29820": [
       [
         "R_MIPS_LO16",
         "D_800A8AC8"
@@ -3175,11 +3175,11 @@
       ]
     ]
   },
-  "source_SHA256": "5ac0c35ff9638ecdd1c44ea3222e102f6c75d21bfec671c2d20b32cf93299d18",
+  "source_SHA256": "0fb1f271ea2c3a6425fc4c46754419345011a1251bc2bbd365f650cbd309d2ad",
   "source": "conker/src/game/generated_1C2C60.c",
-  "qualification": "The ring updater now emits all 257 words directly. All 68 neighbors retain their bytes and relative relocations after the four-byte shift.",
+  "qualification": "The ring segment spawner emits all 280 words directly after literal binding. All 68 neighbors retain their original bytes, extents and relocations.",
   "raw_other_functions_unchanged": 68,
-  "profile_function": "func_15196748",
+  "profile_function": "func_15198110",
   "matching_credit": 0,
   "profile_only": true,
   "literal_profile": "proximity_expiration_and_spawn"

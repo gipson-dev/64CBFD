@@ -1081,4 +1081,6 @@
 
 #define func_150DECC0 scatterPointEffects
 
+#define func_15198110 spawnRingSegments
+
 #endif

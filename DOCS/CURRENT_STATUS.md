@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game ring segment spawner direct match - 2026-12-27
+
+[Note 4590](WORKING_NOTES/4590-game-ring-segments-direct-20261227.md) records the removal of all 25 guards from spawnRingSegments. There are 993 guarded functions remaining. Game now has 4,310 of 5,246 compiler-only matches (82.16%). The total is 4,926 of 5,919 (83.22%). All linked C functions and the complete US ROM match retail.
+
 ## Game scatter point effects direct match - 2026-12-27
 
 [Note 4589](WORKING_NOTES/4589-game-scatter-point-effects-20261227.md) records the removal of all 33 guards from scatterPointEffects. There are 994 guarded functions remaining. Game now has 4,309 of 5,246 compiler-only matches (82.14%). The total is 4,925 of 5,919 (83.21%). All linked C functions and the complete US ROM match retail.

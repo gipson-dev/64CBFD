@@ -3363,12 +3363,6 @@ void func_15198110(u8 *owner, s32 index) {
     EffectRecord15196748 *records;
     RingSpawnPreset15198110 *preset;
     s32 cursor;
-    RingSpawnRequest15198110 request;
-    RingSpawnMotion15198110 motion;
-    u8 yaw, pitch;
-    f32 yawQuarter, yawValue, pitchQuarter, pitchValue;
-    f32 radius, x, y, z;
-    void *created;
 
     payload = *(EffectPayload15196438 **)(owner + 0x98);
     records = *(EffectRecord15196748 **)(owner + 0x94);
@@ -3381,6 +3375,13 @@ void func_15198110(u8 *owner, s32 index) {
         cursor = 0;
     }
     if (payload->field70 > 1.0f && cursor != *(s8 *)(owner + 0x2E)) {
+        RingSpawnRequest15198110 request;
+        RingSpawnMotion15198110 motion;
+        u8 yaw, pitch;
+        f32 yawQuarter, yawValue, pitchQuarter, pitchValue;
+        f32 radius, x, y, z;
+        void *created;
+
         request.field08 = 0;
         motion.startValue = 25137.0f;
         motion.endValue = 6733.0f;
