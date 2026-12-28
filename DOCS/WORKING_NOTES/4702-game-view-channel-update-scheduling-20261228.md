@@ -1,0 +1,12 @@
+# Game view channel update - 2026-12-28
+
+[updateViewScriptChannels](../../conker/src/game/generated_10ED10.c#L16) (func_150E1860) emits all 147 instructions and 16 relocations directly under IDO -O2 -g3. This retires all 17 guards from [Note 3017](3017-game-four-channel-view-callback-match-20261213.md). The original 104-byte frame and one zero alignment word remain.
+
+A single channel index walks the query, target, current, velocity and output arrays. The compiler now schedules the timestep and target loads in retail order. The loop limit is the output array's one-past-end address D_800889D0 + 16, which resolves to D_800889E0. The Makefile preserves IDO's relocation order so the linker pairs the two high halves with their respective low addends. No instruction or relocation is rewritten by a guard.
+
+## Verification
+
+- Run `PYTHONPATH=. python3 -B scripts/verify-view-channel-update.py` in WSL with the production build and US image. Fresh raw and fitted objects agree on every instruction and ordered relocation. Six independent GNU links check the US address and two alternate bases, including 0x80347FF0 where adding 16 changes the adjusted upper half.
+- All 1,712 guest cases passed and reached all 145 reachable instructions. Two words are unreachable. The original slot-35 dispatcher passed 528 cases plus the slot-zero bypass. Another 1,440 cases exercised both script wrappers and the scalar smoother with modeled script leaves. These are execution tests of the callback and its immediate dependencies.
+- The native submission stub follows the current s32 variadic declaration from game_C8950.c. SDK32 passed 515 vectors through three call routes per profile at -O0, -O2 and -O3 with UBSan and float conversion checks. Both optimized builds used LTO with fatal type checks. Seven mutations were rejected. The alias probe verified 778 distinct names. Unrelated return and duplicate Make recipe warnings remain.
+- The only changed fitted object contains this one function. Compared with 95dc81688 the end-address bindings at +0x74 and +0x90 now use the array symbol, with a low addend of 16. The other 1,474 object hashes stayed fixed. Independent linking and production preserved the ELF including 20,292 symbols, map, binary and progress CSV. All 5,919 linked functions match without drift. The inventory retains 132 assembly entries. The 67,108,864-byte US ROM verified against SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a.

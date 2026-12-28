@@ -440,6 +440,8 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_EB020.c.o: include/structs.h
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1B5370.c.o: RETAIL_RODATA_SYMBOL := D_800A7398
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1B8F40.c.o: private RETAIL_ORDERED_FUNCTIONS := func_1518BBF4
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1104D0.c.o: private RETAIL_ORDERED_FUNCTIONS := func_150E35DC
+# Keep distinct HI16 pairs for the output array and its one-past-end address.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_10ED10.c.o: private RETAIL_ORDERED_FUNCTIONS := func_150E1860
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1B8F40.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A7410
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_B21B0.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009D970
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_F21D0.c.o: private RETAIL_RODATA_SYMBOL := D_800A03F4

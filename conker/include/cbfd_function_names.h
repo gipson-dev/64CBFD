@@ -964,6 +964,7 @@
 
 #define func_151B4A14 writeCapturedObjectRenderModes
 
+#define func_150E1860 updateViewScriptChannels
 #define func_150E1AB0 createDirectedTexturedQuads
 
 #define func_15172B20 placeQuadAtGroundContact

@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game view channel update - 2026-12-28
+
+[Note 4702](WORKING_NOTES/4702-game-view-channel-update-scheduling-20261228.md) retires all 17 guards from updateViewScriptChannels. Game now has 4,377 guard-free functions and the total is 4,995 of 5,919 (84.39%). The remaining 81,144 rows cover 924 functions (869 Game, 54 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game color table reset - 2026-12-28
 
 [Note 4701](WORKING_NOTES/4701-game-color-table-reset-scheduling-20261228.md) removes four of 17 guards from resetMenuColorTable. The compiler-only count remains 4,994 of 5,919 (84.37%). The remaining 81,161 rows cover 925 functions (870 Game, 54 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
