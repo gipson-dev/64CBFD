@@ -1,5 +1,9 @@
 # Update Log
 
+## Game route record separation - 2026-12-28
+
+[Note 4678](WORKING_NOTES/4678-game-route-record-separation-20261228.md) removes all 15 guards from packRouteRecordSeparation. Game reaches 4,368 guard-free functions and the total reaches 4,985 of 5,919 (84.22%). The remaining 81,747 rows cover 934 functions (878 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game actor route index - 2026-12-28
 
 [Note 4677](WORKING_NOTES/4677-game-actor-route-index-20261228.md) removes all 22 guards from findActorRouteIndex. Game reaches 4,367 guard-free functions and the total reaches 4,984 of 5,919 (84.20%). The remaining 81,762 rows cover 935 functions (879 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

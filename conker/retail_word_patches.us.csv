@@ -11984,21 +11984,6 @@ generated_12DAB0,func_15101148,0x20,0x00000000,0x01E02025,-,-,Normalize first ow
 generated_12DAB0,func_15101090,0x10,0x95C401A0,0x95CF01A0,-,-,Normalize unsigned handle register and call-delay argument copy,,,false
 generated_12DAB0,func_15101090,0x14,0x50800004,0x51E00004,-,-,Normalize unsigned handle register and call-delay argument copy,,,false
 generated_12DAB0,func_15101090,0x20,0x00000000,0x01E02025,-,-,Normalize unsigned handle register and call-delay argument copy,,,false
-generated_B3020,func_150882E4,0x3C,0x01E63021,0x01E62821,-,-,Normalize separation query cursor and dead-input arithmetic register roles,,,false
-generated_B3020,func_150882E4,0x40,0x00402825,0x00403025,-,-,Normalize separation query cursor and dead-input arithmetic register roles,,,false
-generated_B3020,func_150882E4,0x44,0x80B80029,0x80D80029,-,-,Normalize separation query cursor and dead-input arithmetic register roles,,,false
-generated_B3020,func_150882E4,0x48,0x54D8001A,0x54B8001A,-,-,Normalize separation query cursor and dead-input arithmetic register roles,,,false
-generated_B3020,func_150882E4,0x60,0xC4AA0008,0xC4CA0008,-,-,Normalize separation query cursor and dead-input arithmetic register roles,,,false
-generated_B3020,func_150882E4,0x6C,0x84AD0024,0x84CC0024,-,-,Normalize separation query cursor and dead-input arithmetic register roles,,,false
-generated_B3020,func_150882E4,0x78,0x000D7100,0x000C6900,-,-,Normalize separation query cursor and dead-input arithmetic register roles,,,false
-generated_B3020,func_150882E4,0x88,0x44199000,0x44189000,-,-,Normalize separation query cursor and dead-input arithmetic register roles,,,false
-generated_B3020,func_150882E4,0x8C,0x012B6021,0x012B2021,-,-,Normalize separation query cursor and dead-input arithmetic register roles,,,false
-generated_B3020,func_150882E4,0x90,0x018E7823,0x008D7023,-,-,Normalize separation query cursor and dead-input arithmetic register roles,,,false
-generated_B3020,func_150882E4,0x94,0x01F92023,0x01D82023,-,-,Normalize separation query cursor and dead-input arithmetic register roles,,,false
-generated_B3020,func_150882E4,0x9C,0x00045200,0x0004CA00,-,-,Normalize separation query cursor and dead-input arithmetic register roles,,,false
-generated_B3020,func_150882E4,0xA4,0x00045200,0x0004CA00,-,-,Normalize separation query cursor and dead-input arithmetic register roles,,,false
-generated_B3020,func_150882E4,0xAC,0x01471025,0x03271025,-,-,Normalize separation query cursor and dead-input arithmetic register roles,,,false
-generated_B3020,func_150882E4,0xBC,0x24A50084,0x24C60084,-,-,Normalize separation query cursor and dead-input arithmetic register roles,,,false
 generated_B3020,func_150883B0,0x68,0x240C032C,0x240D032C,-,-,Normalize forward selector register roles and commutative actor addresses,,,false
 generated_B3020,func_150883B0,0x70,0x01EC0019,0x01ED0019,-,-,Normalize forward selector register roles and commutative actor addresses,,,false
 generated_B3020,func_150883B0,0x7C,0x3C0D0000,0x3C0C0000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Normalize forward selector register roles and commutative actor addresses,,,false
