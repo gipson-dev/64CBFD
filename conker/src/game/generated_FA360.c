@@ -301,16 +301,13 @@ void func_150CD7F8(u8 *record) {
     }
 }
 
-void func_150CDB6C(s32 arg0) {
-    if (arg0 >= 0) {
-        if (arg0 < 0x100) {
-            u8 *temp_v0 = D_80088870;
+void func_150CDB6C(s32 intensity) {
+    u8 *state;
 
-            if (temp_v0 != 0) {
-                u8 *temp_v1 = temp_v0 + 0x28;
-
-                *(f32 *) (temp_v1 + 4) = arg0 * D_800A07A4;
-            }
-        }
+    /* Ignore out-of-range requests and leave the current intensity unchanged. */
+    if (intensity >= 0 && intensity < 0x100 && D_80088870 != NULL) {
+        state = D_80088870;
+        state += 0x28;
+        *(f32 *)(state + 4) = intensity * D_800A07A4;
     }
 }

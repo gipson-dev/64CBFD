@@ -355,13 +355,6 @@ game_83300,func_15058F24,0x1DC,0xE4880024,0xE4840024,-,-,Store sinking gravity i
 game_83300,func_15058F24,0x1E4,0xE4880024,0xE4840024,-,-,Store sinking gravity after clamping from retail's f4 lifetime,,,false
 game_83300,func_15058F24,0x1F0,0x44812000,0x44815000,-,-,Materialize the terminal-velocity scale through retail's f10 lifetime,,,false
 game_83300,func_15058F24,0x1F8,0x46142082,0x46145082,-,-,Compute terminal velocity through retail's f2 lifetime,,,false
-generated_FA360,func_150CDB6C,0x000,0x0480000C,0x0480000D,-,-,Extend negative-range branch across inserted pointer materialization,
-generated_FA360,func_150CDB6C,0x008,0x1020000A,0x1020000B,-,-,Extend upper-range branch across inserted pointer materialization,
-generated_FA360,func_150CDB6C,0x014,0x10400007,0x10400008,-,-,Extend null-pointer branch across inserted pointer materialization,
-generated_FA360,func_150CDB6C,0x02C,0x46083282,0x24430028,-,-,Materialize retail destination pointer before the multiply,
-generated_FA360,func_150CDB6C,0x030,0xE44A002C,0x46083282,-,-,Move multiply after destination pointer materialization,
-generated_FA360,func_150CDB6C,0x034,0x03E00008,0xE46A0004,-,-,Store through retail destination pointer,
-generated_FA360,func_150CDB6C,0x038,0x00000000,0x03E00008,-,-,Move return after retail store,
 game_161520,func_1513A594,0x030,0x8FAF0018,0x8FA20018,-,-,Reload wrapper object through retail pointer register,
 game_161520,func_1513A594,0x038,0x8DE001D4,0x8C4F01D4,-,-,Load retained field through retail pointer register,0x11E00001
 game_161520,func_1513A594,0x03C,0x03E00008,0x00000000,-,-,Restore redundant branch delay slot before return,0x03E00008

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game motion intensity - 2026-12-28
+
+[Note 4754](WORKING_NOTES/4754-game-motion-intensity-20261228.md) retires seven guards from setMotionTargetIntensity. Game now has 4,397 of 5,246 guard-free functions (83.82%) and the total is 5,016 of 5,919 (84.74%). The remaining 79,974 rows cover 903 functions (849 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game cash label fade - 2026-12-28
 
 [Note 4753](WORKING_NOTES/4753-game-cash-label-direct-20261228.md) retires the final guard from drawAttachedCashLabel. Game now has 4,396 of 5,246 guard-free functions (83.80%) and the total is 5,015 of 5,919 (84.73%). The remaining 79,981 rows cover 904 functions (850 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
