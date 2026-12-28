@@ -1,5 +1,9 @@
 # Update Log
 
+## Game position record jitter - 2026-12-28
+
+[Note 4672](WORKING_NOTES/4672-game-position-record-jitter-20261228.md) removes all 54 guards from updatePositionRecordJitter. Game reaches 4,362 guard-free functions and the total reaches 4,979 of 5,919 (84.12%). The remaining 81,883 rows cover 940 functions (884 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game actor expiry timer - 2026-12-28
 
 [Note 4671](WORKING_NOTES/4671-game-actor-expiry-timer-20261228.md) removes all 19 guards from updateActorExpiryTimer. Game reaches 4,361 guard-free functions and the total reaches 4,978 of 5,919 (84.10%). The remaining 81,937 rows cover 941 functions (885 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

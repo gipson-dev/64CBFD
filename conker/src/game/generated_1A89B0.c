@@ -44,9 +44,10 @@ s32 func_1517B500(PositionRecord1A89B0 *input, s16 *output, s32 *counter, u8 *un
 
     *counter = (s32)((u32)*counter * 3u) / 2;
     value = *counter;
-    range = D_80095CE1[input->tableIndex * 10];
-    if (value >= (range << 8)) {
-        *counter = value - (range << 8);
+
+    /* Compare and subtract the same table threshold scaled by 256. */
+    if (value >= (D_80095CE1[input->tableIndex * 10] << 8)) {
+        *counter = value - (D_80095CE1[input->tableIndex * 10] << 8);
     }
     output[0] = input->position[0];
     output[1] = input->position[1];
