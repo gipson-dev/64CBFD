@@ -20501,49 +20501,6 @@ generated_139FC0,func_1510D0EC,0x250,0x020C1021,0x02181021,-,-,Normalize resolve
 generated_139FC0,func_1510D0EC,0x254,0x51600007,0x51E00007,-,-,Normalize resolver temporary roles and private spill schedule,,,false
 generated_139FC0,func_1510D0EC,0x268,0x246E0001,0x24790001,-,-,Normalize resolver temporary roles and private spill schedule,,,false
 generated_139FC0,func_1510D0EC,0x26C,0xA04E0000,0xA0590000,-,-,Normalize resolver temporary roles and private spill schedule,,,false
-generated_113D60,func_150E75A0,0x028,0x241900FF,0x24190004,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x02C,0xA3AE0084,0xA3AE0028,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x034,0x240E00FF,0x241800FF,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x038,0x24180004,0x00002825,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x044,0x240F00FF,0x240F00E6,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x048,0x00002825,0xAC880004,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x04C,0xAC880004,0x93AB0097,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x050,0x93AB0097,0x93A90028,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x058,0x93A90084,0x356C0040,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x05C,0x356C0040,0x87AE00A6,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x060,0xA7AC0040,0xA3A9003C,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x064,0x87AB00A2,0x87AD00A2,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x068,0x93AC009B,0x93A9009B,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x06C,0x87AD00A6,0xA7AC0040,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x070,0xA7AA003E,0x240B00FF,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x074,0x240A00FF,0x240C00FF,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x078,0xA3A9003C,0xA7AA003E,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x07C,0x240800E6,0x240800BE,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x080,0x240900BE,0x240A00FF,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x084,0xA3AA004B,0xA3AB004C,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x088,0xA7AB0042,0xA3AC004D,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x08C,0xA3AC004A,0xA7AE0044,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x090,0x93AA009F,0x93AE009F,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x09C,0xA3AE004C,0xA3B90046,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x0A0,0xA3B9004D,0xA3B80047,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x0A4,0xA3B80046,0xA3AF0048,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x0A8,0xA3AF0047,0xA3A80049,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x0AC,0xA3A80048,0xA3AA004B,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x0B0,0xA3A90049,0xA7AD0042,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x0B4,0xA7AD0044,0xA3A9004A,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x0BC,0x240E0001,0x24190001,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x0C0,0x2419000A,0x2418000A,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x0C4,0x24180007,0x240F0007,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x0C8,0x240F003C,0x2408003C,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x0CC,0x24080080,0x24090080,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x0D0,0x24090020,0x240A0020,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x0E0,0xAFAE0050,0xAFB90050,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x0F0,0xA3B9006D,0xA3B8006D,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x0F4,0xAFB8005C,0xAFAF005C,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x0F8,0xAFAF0060,0xAFA80060,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x0FC,0xAFA80064,0xAFA90064,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x100,0xAFA90068,0xAFAA0068,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
-generated_113D60,func_150E75A0,0x110,0xA3AA004F,0xA3AE004F,-,-,Normalize positioned descriptor private tag slot and independent register/store scheduling,,,false
 generated_71820,func_1504715C,0x010,0x3C190000,0x240C0002,R_MIPS_HI16:D_800DBEF4,-,Normalize height-result registers and scheduling; restore tail-merged metadata/return loads,,,false
 generated_71820,func_1504715C,0x020,0x05E30019,0x05E3001A,-,-,Normalize height-result registers and scheduling; restore tail-merged metadata/return loads,,,false
 generated_71820,func_1504715C,0x02C,0xC4B2001C,0xC4AA0180,-,-,Normalize height-result registers and scheduling; restore tail-merged metadata/return loads,,,false
@@ -30989,51 +30946,6 @@ game_1944C0,func_151674F8,0x528,0x3739FFFF,0x35CEFFFF,-,-,Normalize render-list 
 game_1944C0,func_151674F8,0x52C,0x240B0001,0x24190001,-,-,Normalize render-list parent closed GPR roles and four independent setup words,,,false
 game_1944C0,func_151674F8,0x530,0xAC6B0004,0xAC790004,-,-,Normalize render-list parent closed GPR roles and four independent setup words,,,false
 game_1944C0,func_151674F8,0x534,0xAC790000,0xAC6E0000,-,-,Normalize render-list parent closed GPR roles and four independent setup words,,,false
-generated_EC420,func_150BFFE0,0x5C,0x3C010000,0x3C010000,R_MIPS_HI16:D_800A013C,R_MIPS_HI16:D_800A0138,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x60,0xC4240000,0xC4240000,R_MIPS_LO16:D_800A013C,R_MIPS_LO16:D_800A0138,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x64,0x3C01420C,0x3C010000,-,R_MIPS_HI16:D_800A013C,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x68,0x44815000,0xC4260000,-,R_MIPS_LO16:D_800A013C,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x6C,0x3C014170,0x3C01420C,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x70,0xE7B20054,0xC7A80094,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x74,0xC7A60094,0x44818000,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x78,0x44819000,0xC7AA0098,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x7C,0xC7A80098,0x3C014170,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x80,0x3C01421C,0xE7A6005C,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x84,0xE7A4005C,0x44813000,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x88,0x44812000,0x3C01421C,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x8C,0x3C010000,0xE7B20054,R_MIPS_HI16:D_800A0140,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x90,0xE7A60060,0xE7A80060,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x94,0x460A4400,0x46105480,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x98,0xC4260000,0x44814000,R_MIPS_LO16:D_800A0140,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x9C,0x3C010000,0x3C010000,R_MIPS_HI16:D_800A0144,R_MIPS_HI16:D_800A0140,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0xA0,0xC4280000,0xC42A0000,R_MIPS_LO16:D_800A0144,R_MIPS_LO16:D_800A0140,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0xD0,0x3C010000,0x3C010000,R_MIPS_HI16:D_800A0138,R_MIPS_HI16:D_800A0144,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0xD4,0xC42A0000,0xC4300000,R_MIPS_LO16:D_800A0138,R_MIPS_LO16:D_800A0144,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0xF8,0x240900A1,0x240900C8,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0xFC,0xE7B00064,0x240F0054,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x100,0x240F00C8,0x2418007B,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x104,0x24180054,0x241900A4,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x108,0x2419007B,0x240800A1,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x10C,0x240800A4,0xA3A9004A,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x110,0xA3A90049,0x240A009B,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x114,0x240A009B,0x240B0064,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x118,0x240B0064,0x240C00FF,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x11C,0x240C00FF,0x240D001E,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x120,0x240D001E,0x240E0008,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x124,0x240E0008,0xE7B20064,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x12C,0xE7B20074,0xE7A40058,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x130,0xC4300000,0xC7A4009C,R_MIPS_LO16:D_800A0148,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x134,0xC7B2009C,0xC4320000,-,R_MIPS_LO16:D_800A0148,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x138,0xA3AF004A,0xA3AF0045,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x13C,0xA3B80045,0xA3B80046,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x140,0xA3B90046,0xA3B90048,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x144,0xA3A80048,0xA3A80049,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x1D0,0xE7A40078,0xE7A60074,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x1D4,0xE7A6007C,0xE7A80078,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x1D8,0xE7A80080,0xE7AA007C,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x1DC,0xE7AA0058,0xE7B00080,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x1E0,0xE7B00090,0xE7A40068,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
-generated_EC420,func_150BFFE0,0x1E8,0xE7B20068,0xE7B20090,-,-,Normalize complete emission preset compiler allocation and schedule,,,false
 generated_EC420,func_150C01DC,0x28C,0xAFAE0090,0xE7A00088,-,-,Normalize dual impact preset independent instruction schedule,,,false
 generated_EC420,func_150C01DC,0x290,0xA3B80094,0xE7A0008C,-,-,Normalize dual impact preset independent instruction schedule,,,false
 generated_EC420,func_150C01DC,0x294,0xA3A80095,0xAFAE0090,-,-,Normalize dual impact preset independent instruction schedule,,,false

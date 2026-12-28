@@ -543,29 +543,34 @@ void func_150E7290(u8 index, u8 slot, s32 context) {
 s32 func_150E75A0(f32 *position, f32 scale, s16 id, u8 flags, u8 duration,
                  u8 opacity, s16 size0, s16 size1, s32 *pair, s32 mode,
                  u8 slot, s32 context) {
-    u8 tag[1];
+#if defined(__sgi) && !defined(__GNUC__)
+    /* IDO places the sampled tag at sp+0x28 and the descriptor at sp+0x2C. */
+    u32 reserved;
+#endif
     EmitterDescriptor113D60 descriptor;
+    u8 tag[1];
 
     /* Retain the sampled tag across the two-word position copy. */
     tag[0] = D_80088A64;
 
     descriptor.position = *(EmitterPosition113D60 *)position;
+    descriptor.scale[0] = scale;
+    descriptor.scale[1] = scale;
     descriptor.tag = tag[0];
     descriptor.id = id;
     descriptor.flags = flags | 0x40;
+    descriptor.size0 = size0;
     descriptor.size1 = size1;
-    descriptor.field20 = 255;
-    descriptor.field21 = 255;
     descriptor.kind = 4;
     descriptor.field1B = 255;
     descriptor.field1C = 230;
     descriptor.field1D = 190;
-    descriptor.field1F = 255;
-    descriptor.size0 = size0;
     descriptor.duration = duration;
-    descriptor.scale[0] = scale;
-    descriptor.scale[1] = scale;
+    descriptor.field1F = 255;
+    descriptor.field20 = 255;
+    descriptor.field21 = 255;
     descriptor.field22 = 255;
+    descriptor.opacity = opacity;
     descriptor.field24 = 1;
     descriptor.field28 = 0;
     descriptor.field2C = 0;
@@ -575,7 +580,6 @@ s32 func_150E75A0(f32 *position, f32 scale, s16 id, u8 flags, u8 duration,
     descriptor.field34 = 60;
     descriptor.field38 = 128;
     descriptor.field3C = 32;
-    descriptor.opacity = opacity;
     return func_1515548C(&descriptor, 0, pair, mode, 0, slot, context);
 }
 
