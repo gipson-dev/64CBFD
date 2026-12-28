@@ -1976,8 +1976,6 @@ xlitob,_Litob,0x284,0x8FB20024,0x8FB10020,-,-,Normalize integer formatter compil
 xlitob,_Litob,0x288,0x8FB30028,0x8FB20024,-,-,Normalize integer formatter compiler allocation,,,false
 xlitob,_Litob,0x28C,0x03E00008,0x8FB30028,-,-,Normalize integer formatter compiler allocation,,,false
 xlitob,_Litob,0x290,0x27BD0090,0x03E00008,-,-,Normalize integer formatter compiler allocation,0x27BD0090,-,false
-init_B1B0,func_1000C530,0x038,0x30EA00FF,0x313800FF,-,-,Schedule independent mode and value byte masks,,,false
-init_B1B0,func_1000C530,0x03C,0x313800FF,0x30EA00FF,-,-,Schedule independent mode and value byte masks,,,false
 init_EB00,func_10011BB8,0x014,0x15C00079,0x15C00075,,,Normalize recovered audio update compiler allocation and schedule,,,false
 init_EB00,func_10011BB8,0x020,0x3C060000,0x3C050000,R_MIPS_HI16:D_80082FA0,R_MIPS_HI16:D_80082FA0,Normalize recovered audio update compiler allocation and schedule,,,false
 init_EB00,func_10011BB8,0x024,0x15E00075,0x15E00071,,,Normalize recovered audio update compiler allocation and schedule,,,false
@@ -31705,8 +31703,6 @@ generated_1355D0,func_15108120,0x148,0xE7B20058,0xE7B00058,-,-,Normalize proved 
 generated_1355D0,func_15108120,0x14c,0xE7A4005C,0xE7B2005C,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
 generated_1355D0,func_15108120,0x150,0xE7A6006C,0xE7A4006C,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
 generated_1355D0,func_15108120,0x158,0xE7A80010,0xE7A60010,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_18A8F0,func_1515E278,0x88,0x24420000,0x24630000,R_MIPS_LO16:D_800DCD20,R_MIPS_LO16:D_800DCD23,Normalize proved independent address-completion schedule; preserve complete integer logic and private objects,,,false
-generated_18A8F0,func_1515E278,0x8c,0x24630000,0x24420000,R_MIPS_LO16:D_800DCD23,R_MIPS_LO16:D_800DCD20,Normalize proved independent address-completion schedule; preserve complete integer logic and private objects,,,false
 generated_183640,func_151564F8,0xc0,0x96020044,0x960E0044,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
 generated_183640,func_151564F8,0xd4,0x304EFF00,0x31CFFF00,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
 generated_183640,func_151564F8,0xd8,0x000E7A03,0x000FC203,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false

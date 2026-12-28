@@ -37,8 +37,7 @@ def images(tmp):
     assert refs == bindings and len(refs) == 23 and len(code) == len(fitted) == 696
     with (GAME / "retail_word_patches.us.csv").open() as ledger:
         rows = [r for r in csv.DictReader(ledger) if r["function"] == NAME]
-    assert len(rows) == 2 and {int(r["offset"], 0) for r in rows} == {56, 60}
-    assert code[:56] + code[60:64] + code[56:60] + code[64:] == fitted
+    assert not rows and code == fitted
     retail = (GAME / "conker.us.bin").read_bytes()[0xC530:0xC7E8]
     elf = (GAME / "build/conker.us.elf").read_bytes()
     pos = elf_slot_offset(elf, ENTRY, 696)

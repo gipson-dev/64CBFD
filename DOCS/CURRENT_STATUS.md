@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game point shading and Init audio state - 2026-12-28
+
+[Note 4768](WORKING_NOTES/4768-game-init-shading-audio-20261228.md) removes the final two guards each from shadePointColor and updatePackedAudioState. Game reaches 4,407 / 5,246 (84.01%) and Init reaches 440 / 492 (89.43%) guard-free. Overall 5,027 / 5,919 (84.93%) are guard-free. The remaining 79,655 rows cover 892 functions (839 Game, 52 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game point color shading - 2026-12-28
 
 [Note 4767](WORKING_NOTES/4767-game-point-color-shading-20261228.md) retires 16 of 18 guards from shadePointColor. Game now has 4,406 of 5,246 guard-free functions (83.99%) and the total is 5,025 of 5,919 (84.90%). The remaining 79,659 rows cover 894 functions (840 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

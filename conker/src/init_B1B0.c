@@ -577,8 +577,8 @@ s32 func_1000C530(s32 packed, u8 channel, f32 arg2, f32 arg3, f32 arg4) {
     oldValue = ((u32)packed >> 8) & 0xFF;
     oldMode = ((u32)packed >> 16) & 0xFF;
     fade = packed & 0xFF000000;
-    value = oldValue;
-    mode = oldMode;
+    /* Keep the copies together so IDO schedules the mode and value masks in retail order. */
+    value = oldValue; mode = oldMode;
 
     /* An active state 2 accepts a refresh only from another state 2 request. */
     if (D_80041F08 != 0) {

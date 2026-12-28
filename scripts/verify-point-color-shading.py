@@ -34,15 +34,7 @@ def verify(folder):
     assert len(data) == len(code) == 452 and len(refs) == len(bindings) == 8
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [row for row in csv.DictReader(stream) if row["function"] == NAME]
-    offsets = [i for i in range(0, 452, 4)
-               if data[i:i+4] != code[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert offsets == [136, 140] == [int(row["offset"], 0) for row in rows]
-    for i, row in zip(offsets, rows):
-        for key, blob, relocs in (("expected", data, refs), ("replacement", code, bindings)):
-            assert int(row[key], 0) == struct.unpack_from(">I", blob, i)[0]
-            assert row[key + "_relocations"] == ":".join(relocs[i][0])
-        other = offsets[1] if i == offsets[0] else offsets[0]
-        assert data[i:i+4] == code[other:other+4] and refs[i] == bindings[other]
+    assert not rows and (data, refs) == (code, bindings)
 
     # Supply the historical oracles with the current three streams.
     elf = GAME / "build/conker.us.elf"

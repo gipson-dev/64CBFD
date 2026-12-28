@@ -403,8 +403,8 @@ void func_1515E278(volatile s32 x, volatile s32 y, s32 z, s32 mask,
     } else {
         output = rgb;
         scale = 256 - ((((u32)shade >> 5) & 3) << 6);
-        source = D_800DCD20;
-        end = &D_800DCD23;
+        /* Keep these initializers together for IDO to finish the end address first. */
+        source = D_800DCD20; end = &D_800DCD23;
         do {
             *output++ = (*source++ * scale) >> 8;
         } while (source != end);
