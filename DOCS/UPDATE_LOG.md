@@ -1,5 +1,9 @@
 # Update Log
 
+## Ground contact effect direct match - 2026-12-28
+
+[Note 4654](WORKING_NOTES/4654-game-ground-contact-effect-20261228.md) removes all 28 guards from updateGroundContactEffect. The ledger contains 82,431 rows across 955 functions. All 5,919 linked functions and the complete US ROM match.
+
 ## Paired owner effects direct match - 2026-12-28
 
 [Note 4653](WORKING_NOTES/4653-game-paired-owner-effects-20261228.md) removes all 14 guards from attachPairedOwnerEffects. The ledger contains 82,459 rows across 956 functions. All 5,919 linked functions and the complete US ROM match.

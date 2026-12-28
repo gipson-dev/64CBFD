@@ -102,6 +102,7 @@
 #define func_151B1AB0 spawnOwnerEffect15
 #define func_1518AB60 createOwnerCommand1E
 #define func_1518AADC createOwnerCommand1D
+#define func_15192358 updateGroundContactEffect
 #define func_15192920 spawnOwnerEffect14
 #define func_15192D48 createTimedOwnerEffect18
 

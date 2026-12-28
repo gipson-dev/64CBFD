@@ -65,7 +65,7 @@ RADIAL_LITERAL_SOURCES := $(addprefix $(SRC_DIR)/game/,$(addsuffix .c,$(RADIAL_L
 EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/paired_oscillations.c \
                           $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game/surface_emitter.c \
                           $(SRC_DIR)/game/motion_sampler.c $(SRC_DIR)/game/height_fade.c $(SRC_DIR)/game/ground_emitter.c $(SRC_DIR)/game/child_emission.c \
-                          $(SRC_DIR)/game/owner_mode.c $(SRC_DIR)/game/surface_effect.c $(SRC_DIR)/game/paired_owner_effects.c $(SRC_DIR)/game/extended_owner_packet.c $(SRC_DIR)/game/owner_position_effect.c $(SRC_DIR)/game/actor_trail_effect.c $(SRC_DIR)/game/actor_trail_player_effect.c \
+                          $(SRC_DIR)/game/owner_mode.c $(SRC_DIR)/game/surface_effect.c $(SRC_DIR)/game/ground_contact_effect.c $(SRC_DIR)/game/paired_owner_effects.c $(SRC_DIR)/game/extended_owner_packet.c $(SRC_DIR)/game/owner_position_effect.c $(SRC_DIR)/game/actor_trail_effect.c $(SRC_DIR)/game/actor_trail_player_effect.c \
                           $(SRC_DIR)/game/viewport_renderer.c $(SRC_DIR)/game/six_point_trail.c $(SRC_DIR)/game/timed_oscillation.c \
                           $(SRC_DIR)/game/resource_matrix.c $(SRC_DIR)/game/resource_effect_pair.c \
                           $(SRC_DIR)/game/reversed_direction.c \
@@ -1432,6 +1432,10 @@ endif
 
 # Ground-effect presets retain the original seventeen-entry switch table.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1BF090.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A811C
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1BF090.c.o: private RETAIL_LITERAL_UNITS := ground_contact_effect
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1BF090.c.o: private RETAIL_LITERAL_ground_contact_effect := D_800A80FC
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1BF090.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1BF090.c.o: $(SRC_DIR)/game/ground_contact_effect.c include/game/ground_contact_effect.h ../scripts/verify-game-math-pools.py
 
 
 ifeq ($(VERSION),us)
