@@ -814,7 +814,7 @@ ifeq ($(VERSION),us)
 # Keep the HUD growth loop rolled without changing its neighbors.
 $(BUILD_DIR)/$(SRC_DIR)/game_BC510.c.o: private HUD_UPDATE := -Wo,-loopunroll,0
 $(BUILD_DIR)/$(SRC_DIR)/game_BC510.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009DD4C_game
-$(BUILD_DIR)/$(SRC_DIR)/game_BC510.c.o: Makefile
+$(BUILD_DIR)/$(SRC_DIR)/game_BC510.c.o: Makefile $(SRC_DIR)/game/translation_units/hud_sprites.c include/game/hud_sprite.h
 # Preserve the default profile for neighbors of the state 1 actor update.
 $(BUILD_DIR)/$(SRC_DIR)/game_77AD0.c.o: \
 		$(SRC_DIR)/game_77AD0.c $(RETAIL_LAYOUT) ../tools/pad_c_object.py ../tools/pad_generated_object.py \
@@ -1147,11 +1147,13 @@ $(RETAIL_PAD_PLAIN_O_FILES): $(BUILD_DIR)/%.c.o: %.c $(RETAIL_LAYOUT) ../tools/p
 	$(if $(QUAD_BASIS),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(QUAD_BASIS) $(MIPSBIT) -o $@.basis.compact $<)
 	$(if $(RETAIL_LITERAL_UNITS),$(foreach unit,$(RETAIL_LITERAL_UNITS),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.$(unit).compact $(RETAIL_LITERAL_DIR)/$(unit).c &&) :)
 	$(if $(HUD_UPDATE),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(HUD_UPDATE) $(MIPSBIT) -o $@.hud.compact $<)
+	$(if $(HUD_UPDATE),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.sprites.compact $(SRC_DIR)/game/translation_units/hud_sprites.c)
+	$(if $(HUD_UPDATE),$(PYTHON) ../scripts/verify-game-effect-pools.py D_8009DD20 $@.sprites.compact)
 	$(if $(RETAIL_EFFECT_POOL),$(PYTHON) ../scripts/verify-game-effect-pools.py $(RETAIL_RODATA_SYMBOL) $@.compact)
 	$(if $(RETAIL_POOL_CHECK),$(PYTHON) ../tools/$(RETAIL_POOL_CHECK) $@.compact $(literal_objects))
-	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) $(basename $(notdir $<)) $@.padded.s --word-patches retail_word_patches.us.csv $(if $(QUAD_BASIS),--function-object func_1513D6FC=$@.basis.compact) $(if $(HUD_UPDATE),--function-object func_1508F9F4=$@.hud.compact) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL)) $(foreach fn,$(RETAIL_ORDERED_FUNCTION) $(RETAIL_ORDERED_FUNCTIONS),--preserve-relocation-order $(fn)) $(foreach pair,$(RETAIL_SLOT_TAILS),--slot-tail $(pair)) $(if $(RETAIL_FINAL_ALIGNMENT),--retain-final-alignment) $(literal_objects)
+	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) $(basename $(notdir $<)) $@.padded.s --word-patches retail_word_patches.us.csv $(if $(QUAD_BASIS),--function-object func_1513D6FC=$@.basis.compact) $(if $(HUD_UPDATE),--function-object func_1508F9F4=$@.hud.compact --function-object func_15090630=$@.sprites.compact --function-rodata func_15090630=D_8009DD20) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL)) $(foreach fn,$(RETAIL_ORDERED_FUNCTION) $(RETAIL_ORDERED_FUNCTIONS),--preserve-relocation-order $(fn)) $(foreach pair,$(RETAIL_SLOT_TAILS),--slot-tail $(pair)) $(if $(RETAIL_FINAL_ALIGNMENT),--retain-final-alignment) $(literal_objects)
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
-	rm -f $@.compact $(if $(QUAD_BASIS),$@.basis.compact) $(if $(HUD_UPDATE),$@.hud.compact) $@.padded.s $(foreach unit,$(RETAIL_LITERAL_UNITS),$@.$(unit).compact)
+	rm -f $@.compact $(if $(QUAD_BASIS),$@.basis.compact) $(if $(HUD_UPDATE),$@.hud.compact $@.sprites.compact) $@.padded.s $(foreach unit,$(RETAIL_LITERAL_UNITS),$@.$(unit).compact)
 
 # Keep normal-profile neighbors; select the settings loader's scalar checksum
 # and explicit four-byte groups from its no-unroll object.

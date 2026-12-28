@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## HUD sprite renderer guard reduction - 2026-12-28
+
+[Note 4661](WORKING_NOTES/4661-game-hud-sprite-guards-20261228.md) reduces drawHudSprites from 17 guards to four. The ledger now contains 82,319 rows across 952 routines. The guard-free count stays at 4,967 of 5,919 (83.92%). All 5,919 linked functions and the complete US ROM match.
+
 ## Piecewise envelope direct match - 2026-12-28
 
 [Note 4660](WORKING_NOTES/4660-game-piecewise-envelope-direct-20261228.md) removes all 13 guards from updatePiecewiseEnvelope. Game reaches 4,350 guard-free functions and the total reaches 4,967 of 5,919 (83.92%). The ledger contains 82,332 rows across 952 functions. All 5,919 linked functions and the complete US ROM match.

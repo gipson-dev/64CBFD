@@ -7,6 +7,7 @@ from tools.pad_generated_object import ELF_HEADER, SECTION_HEADER, read_c_string
 
 # Big-endian float words from US offsets 0x244CD0, 0x245184, 0x2454D8, 0x245818, 0x245B08, 0x246EB4, 0x24F000 and 0x24FF48.
 POOLS = {
+    "game_BC510": ("D_8009DD20", "be4ccccd 3e4ccccd"),  # HUD sprite scales
     "generated_EEE70": ("D_800A0210", "408147ae 3ecccccd bf666666 3dcccccd 3f666666"),
     "generated_F9430": ("D_800A06C4", "415e6667"),
     "generated_100810": ("D_800A0A18", "43360b61 3f4e147c 3e645a1d 3f256042 bf4b4396"),

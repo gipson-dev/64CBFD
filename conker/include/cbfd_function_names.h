@@ -1108,6 +1108,7 @@
 #define func_1507A4D4 setActorScript94Bits
 
 #define func_1508F060 resetHudSpriteKindsAndCooldown
+#define func_15090630 drawHudSprites
 
 #define func_15004CE0 relocateSceneDisplayListAddresses
 
