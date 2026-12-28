@@ -1180,6 +1180,7 @@
 #define func_1501E2F8 catchUpActiveSequence
 #define func_1509E730 dispatchAudioScriptCommand
 #define func_151DD8C0 applyRecordedInputSample
+#define func_15195868 findTextureTileRun
 #define func_15195984 allocatePackedLayoutRecord
 #define func_151C8FCC createSegmentChild
 #define func_15187D6C buildAlternateRotationMatrix

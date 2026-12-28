@@ -127,7 +127,8 @@ s32 func_15195868(u8 *displayList, s32 assetId, s32 occurrence, s32 *tileCount) 
         if ((s8)G_ENDDL == opcode) {
             return -1;
         }
-        if (D_800B0E58[assetId] == ((s32 *)displayList)[index * 2 + 1] || assetId == 0) {
+        /* Read the image address even for wildcard asset zero. */
+        if (*(s32 *)(displayList + index * 8 + 4) == D_800B0E58[assetId] || assetId == 0) {
             if (occurrence-- <= 0) {
                 break;
             }
