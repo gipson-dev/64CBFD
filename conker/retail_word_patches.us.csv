@@ -7721,21 +7721,7 @@ generated_CDE80,func_150A2E4C,0x074,0x46062401,0x46045181,-,-,Normalize plane-si
 generated_CDE80,func_150A2E4C,0x078,0x4608803E,0x4608303E,-,-,Normalize plane-side predicate floating-point allocation,,,false
 generated_6A3D0,func_1503D774,0x078,0xAC6A0000,0x00001025,-,-,Normalize lazy-loader final independent status and publication schedule,,,false
 generated_6A3D0,func_1503D774,0x07C,0x00001025,0xAC6A0000,-,-,Normalize lazy-loader final independent status and publication schedule,,,false
-generated_B3020,func_15086BD0,0x00C,0x14A20004,0x14A20004,-,-,Normalize sentinel-gated coordinate distance schedule,0x00000000,-,false
-generated_B3020,func_15086BD0,0x010,0x3C030000,0x44800000,R_MIPS_HI16:D_800D2350,-,Normalize sentinel-gated coordinate distance schedule,,,false
-generated_B3020,func_15086BD0,0x014,0x44800000,0x03E00008,-,-,Normalize sentinel-gated coordinate distance schedule,,,false
-generated_B3020,func_15086BD0,0x018,0x03E00008,0x00000000,-,-,Normalize sentinel-gated coordinate distance schedule,,,false
-generated_B3020,func_15086BD0,0x01C,0x00000000,0x3C020000,-,R_MIPS_HI16:D_800D2350,Normalize sentinel-gated coordinate distance schedule,,,false
-generated_B3020,func_15086BD0,0x020,0x8C630000,0x8C420000,R_MIPS_LO16:D_800D2350,R_MIPS_LO16:D_800D2350,Normalize sentinel-gated coordinate distance schedule,,,false
-generated_B3020,func_15086BD0,0x02C,0x01C31021,0x004F3021,-,-,Normalize sentinel-gated coordinate distance schedule,,,false
-generated_B3020,func_15086BD0,0x030,0x01E33021,0x004E1821,-,-,Normalize sentinel-gated coordinate distance schedule,,,false
-generated_B3020,func_15086BD0,0x034,0x84D90000,0x84780000,-,-,Normalize sentinel-gated coordinate distance schedule,,,false
-generated_B3020,func_15086BD0,0x038,0x84580000,0x84D90000,-,-,Normalize sentinel-gated coordinate distance schedule,,,false
-generated_B3020,func_15086BD0,0x03C,0x84CA0002,0x84690002,-,-,Normalize sentinel-gated coordinate distance schedule,,,false
-generated_B3020,func_15086BD0,0x040,0x84490002,0x84CA0002,-,-,Normalize sentinel-gated coordinate distance schedule,,,false
-generated_B3020,func_15086BD0,0x058,0x84CD0004,0x846C0004,-,-,Normalize sentinel-gated coordinate distance schedule,,,false
-generated_B3020,func_15086BD0,0x05C,0x844C0004,0x84CD0004,-,-,Normalize sentinel-gated coordinate distance schedule,,,false
-generated_B3020,func_15086BD0,0x090,0x00000000,0x00000000,-,-,Retain duplicate coordinate distance return,0x03E00008,-,false
+generated_B3020,func_15086BD0,0x094,0x00000000,0x00000000,-,-,Retain duplicate coordinate distance return,0x03E00008,-,false
 game_57FA0,func_1502AB04,0x94,0x8E0DFFFC,0x8E0CFFFC,-,-,Normalize cache installer peel descriptor temporary and independent store schedule,,,false
 game_57FA0,func_1502AB04,0x98,0xAC470000,0x24420010,-,-,Normalize cache installer peel descriptor temporary and independent store schedule,,,false
 game_57FA0,func_1502AB04,0x9C,0x24E70008,0x24630010,-,-,Normalize cache installer peel descriptor temporary and independent store schedule,,,false

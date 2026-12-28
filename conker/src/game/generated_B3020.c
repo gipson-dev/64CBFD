@@ -463,19 +463,25 @@ s32 func_15086364(s32 start, s8 goalCount, s8 avoidCount, u8 *goals, u8 *avoid) 
 }
 
 
-f32 func_15086BD0(s32 arg0, s32 arg1) {
+/* A missing route endpoint contributes no distance to the path. */
+f32 func_15086BD0(s32 firstIndex, s32 secondIndex) {
+    u8 *table;
     u8 *first;
     u8 *second;
+    s32 firstOffset, secondOffset;
     f32 x;
     f32 y;
     f32 z;
 
-    if ((arg0 == 0xFF) || (arg1 == 0xFF)) {
+    if ((firstIndex == 0xFF) || (secondIndex == 0xFF)) {
         return 0.0f;
     }
 
-    first = D_800D2350 + arg0 * 16;
-    second = D_800D2350 + arg1 * 16;
+    table = D_800D2350;
+    firstOffset = firstIndex * 16;
+    secondOffset = secondIndex * 16;
+    first = table + firstOffset;
+    second = table + secondOffset;
     x = (f32)(*(s16 *)(first + 0) - *(s16 *)(second + 0));
     y = (f32)(*(s16 *)(first + 2) - *(s16 *)(second + 2));
     z = (f32)(*(s16 *)(first + 4) - *(s16 *)(second + 4));
