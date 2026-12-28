@@ -970,38 +970,38 @@ GameQueryRecord *func_151438D8(s32 start, s32 end, u16 flags, GameQueryRecord *q
     }
     return result;
 }
-void func_15143D18(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3) {
-    s32 value1;
-    s32 value0;
+void func_15143D18(s32 *first, s32 *last, s32 lower, s32 upper) {
+    s32 endpointsXor;
+    s32 newLast;
+    s32 lastValue;
+    s32 firstValue;
 
-    if (arg3 < arg2) {
-        s32 tmp;
-        s32 newArg3;
+    if (upper < lower) {
+        s32 boundsXor;
+        s32 newUpper;
 
-        tmp = arg2 ^ arg3;
-        newArg3 = arg3 ^ tmp;
-        arg3 = newArg3;
-        arg2 = tmp ^ newArg3;
+        boundsXor = lower ^ upper;
+        newUpper = upper ^ boundsXor;
+        upper = newUpper;
+        lower = boundsXor ^ newUpper;
     }
 
-    value1 = *arg1;
-    value0 = *arg0;
-    if (value1 < value0) {
-        s32 tmp;
-
-        tmp = value0 ^ value1;
-        *arg0 = tmp;
-        value1 = *arg1 ^ tmp;
-        *arg1 = value1;
-        value0 = *arg0 ^ value1;
-        *arg0 = value0;
+    lastValue = *last;
+    firstValue = *first;
+    if (lastValue < firstValue) {
+        endpointsXor = *last ^ *first;
+        *first = endpointsXor;
+        newLast = *last ^ endpointsXor;
+        *last = newLast;
+        *first ^= *last;
     }
 
-    if (value0 < arg2) {
-        *arg0 = arg2;
+    /* Clip each end independently. A disjoint range may end up reversed. */
+    if (*first < lower) {
+        *first = lower;
     }
-    if (arg3 < *arg1) {
-        *arg1 = arg3;
+    if (upper < *last) {
+        *last = upper;
     }
 }
 

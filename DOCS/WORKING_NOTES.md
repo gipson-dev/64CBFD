@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game range clamp scheduling - 2026-12-28
+
+[Note 4693](WORKING_NOTES/4693-game-range-clamp-scheduling-20261228.md) retires all 13 guards from orderAndClipRange. Game now has 4,374 guard-free functions. The total is 4,992 of 5,919 (84.34%). The remaining 81,244 rows cover 927 functions (872 Game, 54 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Init planar audio pan scheduling - 2026-12-28
 
 [Note 4692](WORKING_NOTES/4692-init-planar-audio-pan-scheduling-20261228.md) retires all 26 guards from encodePlanarAudioPan. Init now has 438 guard-free functions. The total is 4,991 of 5,919 (84.32%). The remaining 81,257 rows cover 928 functions (873 Game, 54 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

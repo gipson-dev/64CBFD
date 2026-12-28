@@ -1197,6 +1197,7 @@
 #define func_151A5660 emitHeightSampledRegionParticles
 #define func_15006590 readEepromSavePage
 #define func_1510E388 solveTrianglePlaneSlopes
+#define func_15143D18 orderAndClipRange
 #define func_151452C4 intersectRaySphere
 #define func_15194810 emitTrailAndRegisterPlayerEffect
 #define func_15014B60 createSixPartEffect
