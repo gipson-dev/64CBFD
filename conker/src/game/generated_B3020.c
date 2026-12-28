@@ -57,10 +57,9 @@ extern f32 D_8009D9C8;
 s32 func_15085BE8(void) {
     s32 overlap = 0;
     s32 i;
-    u8 category;
-    f32 lower;
+    u8 category, next, current;
+    f32 lower, height;
     f32 upper;
-    u8 *row;
     f32 minimum[6];
     f32 maximum[6];
 
@@ -71,14 +70,13 @@ s32 func_15085BE8(void) {
         maximum[i] = upper;
     }
     for (i = 0; i < D_80087290; i++) {
-        row = D_800D2350 + i * 16;
-        category = row[6];
-        upper = (f32)*(s16 *)(row + 2);
-        if (upper < minimum[category]) {
-            minimum[category] = upper;
+        category = D_800D2350[i * 16 + 6];
+        height = (f32)*(s16 *)(D_800D2350 + i * 16 + 2);
+        if (height < minimum[category]) {
+            minimum[category] = height;
         }
-        if (maximum[category] < upper) {
-            maximum[category] = upper;
+        if (maximum[category] < height) {
+            maximum[category] = height;
         }
     }
     D_800D2358 = 0;
@@ -88,9 +86,12 @@ s32 func_15085BE8(void) {
             D_800D2358++;
         }
     }
+    /* The compact list can skip empty categories between adjacent ranges. */
     for (i = 0; i < D_800D2358 - 1; i++) {
-        upper = maximum[D_800D237C[i]];
-        lower = minimum[D_800D237C[i + 1]];
+        current = D_800D237C[i];
+        next = D_800D237C[i + 1];
+        upper = maximum[current];
+        lower = minimum[next];
         D_800D2360[i] = (lower + upper) * 0.5f;
         if (lower < upper) {
             overlap = 1;

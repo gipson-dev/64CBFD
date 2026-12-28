@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game category boundaries - 2026-12-28
+
+[Note 4750](WORKING_NOTES/4750-game-category-boundaries-20261228.md) reduces buildCategoryHeightBoundaries from 35 guards to 12. Game now has 4,393 of 5,246 guard-free functions (83.74%) and the total is 5,012 of 5,919 (84.68%). The remaining 80,102 rows cover 907 functions (853 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game packed peer lookup - 2026-12-28
 
 [Note 4749](WORKING_NOTES/4749-game-packed-peer-lookup-20261228.md) retires all 60 guards and three insertions from findPackedPeer. Game now has 4,393 of 5,246 guard-free functions (83.74%) and the total is 5,012 of 5,919 (84.68%). The remaining 80,125 rows cover 907 functions (853 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
