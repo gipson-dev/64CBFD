@@ -19,34 +19,31 @@ extern u8 *D_800CC5EC;
 /* Register this record once, then propagate its staged transition to peers. */
 void func_1511F990(u8 *record, s32 action) {
     s32 category;
-    s32 flags;
     s32 mode;
     s32 shared;
     s32 inserted;
     s32 index;
-    s32 count;
     s32 other;
     s32 otherMode;
     u8 *peer;
 
     category = (s8)(*(s32 *)(record + 0x3C) >> 16);
-    flags = record[0x73];
-    count = D_800DBFC0;
     inserted = 0;
-    mode = flags & 3;
-    shared = flags & 4;
-    for (index = 0; index < count; index++) {
+    /* IDO combines the two flag tests into a single byte load. */
+    mode = record[0x73] & 3;
+    shared = record[0x73] & 4;
+    for (index = 0; index < D_800DBFC0; index++) {
         if (D_800DBFC8[index].record == record) {
             break;
         }
     }
-    if (index == count) {
+    if (index == D_800DBFC0) {
         if (index >= 4) {
             return;
         }
         D_800DBFC8[index].record = record;
         D_800DBFC8[index].category = category;
-        D_800DBFC0 = (s32)((u32)count + 1);
+        D_800DBFC0 = (s32)((u32)D_800DBFC0 + 1);
         inserted = 1;
     }
     if (category >= 0) {
@@ -80,13 +77,11 @@ void func_1511F990(u8 *record, s32 action) {
                 }
             }
         } else if (mode == 1 || mode == 2) {
-            /* The read-only lookup leaves the captured count valid here. */
-            for (other = 0; other < count; other++) {
+            for (other = 0; other < D_800DBFC0; other++) {
                 if (other != index && D_800DBFC8[other].category == category) {
                     if (shared != 0 || (D_800DBFC8[other].record[0x73] & 4) == 0) {
                         peer = D_800DBFC8[other].record;
-                        flags = peer[0x73];
-                        otherMode = flags & 3;
+                        otherMode = peer[0x73] & 3;
                         if (otherMode == 3 && mode == 2) {
                             continue;
                         }
@@ -94,9 +89,8 @@ void func_1511F990(u8 *record, s32 action) {
                             continue;
                         }
                         peer[0x73] &= 0xFC;
-                        /* A peer write can change the table or count through an alias. */
+                        /* Reload the entry and loop bound after a possible aliasing write. */
                         D_800DBFC8[other].record[0x73] |= mode;
-                        count = D_800DBFC0;
                     }
                 }
             }

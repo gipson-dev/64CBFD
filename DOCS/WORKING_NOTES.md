@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game record mode registry loop - 2026-12-27
+
+[Note 4613](WORKING_NOTES/4613-game-record-mode-loop-20261227.md) removes 21 guards from registerAndPropagateRecordMode. All 2,873 guest access traces now agree with retail. The remaining 83,580 rows cover 986 functions. Compiler-only matches remain at 4,317 of 5,246 Game functions and 4,933 of 5,919 overall. The full US ROM still matches retail.
+
 ## Game record mode branch recovery - 2026-12-27
 
 [Note 4612](WORKING_NOTES/4612-game-record-mode-branches-20261227.md) removes three guards from registerAndPropagateRecordMode and reviews all three flagged branch inversions. The remaining 83,601 rows cover 986 functions. Compiler-only matches remain at 4,317 of 5,246 Game functions and 4,933 of 5,919 overall. The full US ROM still matches retail.
