@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game wave vertex - 2026-12-28
+
+[Note 4756](WORKING_NOTES/4756-game-wave-vertex-direct-20261228.md) retires three guards from deformWaveVertices. Game now has 4,399 of 5,246 guard-free functions (83.85%) and the total is 5,018 of 5,919 (84.78%). The remaining 79,923 rows cover 901 functions (847 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game transformed quad - 2026-12-28
 
 [Note 4755](WORKING_NOTES/4755-game-transformed-quad-direct-20261228.md) retires 48 guards from buildTransformedQuadVertices. Game now has 4,398 of 5,246 guard-free functions (83.84%) and the total is 5,017 of 5,919 (84.76%). The remaining 79,926 rows cover 902 functions (848 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

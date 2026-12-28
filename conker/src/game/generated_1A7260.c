@@ -54,25 +54,29 @@ f32 sinf(f32);
 
 /* Deform both vertex banks from their phases, then advance each wave once. */
 void func_15179DB0(u8 index) {
-    WaveState15179DB0 *state;
     s16 displacement;
     s32 i;
-    s32 j;
     f32 factor;
     Vtx *vertices[2];
     f32 *phases[2];
     f32 *steps[2];
+    s32 j;
 
-    state = &D_8008D0B0[index];
     vertices[1] = D_800DDE80[index].first;
     vertices[0] = D_800DDE80[index].second;
-    phases[0] = &state->phase[0];
-    phases[1] = &state->phase[1];
-    steps[0] = &state->step[0];
-    steps[1] = &state->step[1];
+    phases[0] = &D_8008D0B0[index].phase[0];
+    phases[1] = &D_8008D0B0[index].phase[1];
+    steps[0] = &D_8008D0B0[index].step[0];
+    steps[1] = &D_8008D0B0[index].step[1];
     factor = D_800A7218;
     for (i = 0; i < 2; i++) {
-        displacement = (s32)(sinf(*phases[i] * factor) * state->amplitude);
+        /* Read amplitude after sampling, even if the provider updates the wave. */
+#if defined(__sgi) && !defined(__GNUC__)
+        displacement = (s32)(D_8008D0B0[index].amplitude * sinf(*phases[i] * factor));
+#else
+        f32 sample = sinf(*phases[i] * factor);
+        displacement = (s32)(sample * D_8008D0B0[index].amplitude);
+#endif
         vertices[i][2].v.ob[0] = displacement;
         vertices[i][3].v.ob[0] = displacement;
         /* Negate after shifting so negative odd displacements round as on MIPS. */

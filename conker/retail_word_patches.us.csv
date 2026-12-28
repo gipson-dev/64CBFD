@@ -21511,9 +21511,6 @@ generated_1A7260,func_1517A3A0,0x27C,0x27180000,0x25290000,R_MIPS_LO16:D_8008CDF
 generated_1A7260,func_1517A3A0,0x280,0x3C0FDE00,0x3C0ADE00,-,-,Preserve piece renderer mode and final display-list temporary registers,,,false
 generated_1A7260,func_1517A3A0,0x284,0xAC4F0000,0xAC4A0000,-,-,Preserve piece renderer mode and final display-list temporary registers,,,false
 generated_1A7260,func_1517A3A0,0x288,0xAC580004,0xAC490004,-,-,Preserve piece renderer mode and final display-list temporary registers,,,false
-generated_1A7260,func_15179DB0,0x0,0x27BDFF78,0x27BDFF80,-,-,Preserve the retail wave frame and absolute incoming argument home,,,false
-generated_1A7260,func_15179DB0,0x4,0xAFA40088,0xAFA40080,-,-,Preserve the retail wave frame and absolute incoming argument home,,,false
-generated_1A7260,func_15179DB0,0x22C,0x27BD0088,0x27BD0080,-,-,Preserve the retail wave frame and absolute incoming argument home,,,false
 generated_1B0740,func_15183290,0x58,0x8FAB0080,0x8FAC0080,-,-,Normalize closed effect dispatcher temporary roles and commutative address operands,,,false
 generated_1B0740,func_15183290,0x64,0x000B6080,0x000C6880,-,-,Normalize closed effect dispatcher temporary roles and commutative address operands,,,false
 generated_1B0740,func_15183290,0x68,0x018B6021,0x01AC6821,-,-,Normalize closed effect dispatcher temporary roles and commutative address operands,,,false
