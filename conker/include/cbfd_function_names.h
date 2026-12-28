@@ -56,6 +56,7 @@
 #define func_150174C0 adjustTagTwoDescriptorEntries
 #define func_15012370 rebuildViewProjectionMatrices
 #define func_151C5588 spawnRandomizedEffect
+#define func_151C577C emitEndpointImpactBurst
 
 #define func_1000FD38 stopMatchingActorSounds
 #define func_150356C8 reserveProjectionDrawRecord

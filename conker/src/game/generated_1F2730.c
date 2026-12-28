@@ -186,38 +186,39 @@ void func_151C577C(f32 *from, f32 *to, f32 *axis, u8 mist, u8 spray, u8 particle
     struct17 direction, first, second;
     struct17 plane, radial;
     s16 remaining;
-    f32 magnitude;
+    f32 scaleOrSpeed;
     struct17 velocity;
     s32 count;
     ParticleDefinition151C5F44 packet;
     f32 extra;
-    f32 factor, angle;
-    u32 sampleA, sampleB;
+    f32 factor, radiusOrAngle;
+    u32 sampleB, sampleA;
 
     if (!func_15137C64(&start, &end.basis, &direction, &first, &second,
                        (struct17 *)from, (struct17 *)to, (struct17 *)axis)) return;
-    angle = func_150ADA68();
-    sampleB = func_150ADA20();
+    scaleOrSpeed = func_150ADA68();
     sampleA = func_150ADA20();
-    func_151DC034(&start, angle * 24.0f + 168.0f, sampleB % 101U + 155,
-                  (sampleA & 7) + 15, 1, slot, context);
+    sampleB = func_150ADA20();
+    func_151DC034(&start, scaleOrSpeed * 24.0f + 168.0f, sampleA % 101U + 155,
+                  (sampleB & 7) + 15, 1, slot, context);
 
     if (spray) {
         remaining = (u32)func_150ADA20() % 3U + 5;
         factor = D_800AAACC;
         while (remaining) {
-            magnitude = (func_150ADA68() * 33.0f + 60.0f) * factor;
-            func_15143874(func_150ADA20() & 255, magnitude, &plane.unk0, &plane.unk4);
+            /* Reuse the radius temporary for the angle after projecting the plane. */
+            radiusOrAngle = (func_150ADA68() * 33.0f + 60.0f) * factor;
+            func_15143874(func_150ADA20() & 255, radiusOrAngle, &plane.unk0, &plane.unk4);
             radial.unk0 = first.unk0 * plane.unk0 + second.unk0 * plane.unk4;
             radial.unk4 = first.unk4 * plane.unk0 + second.unk4 * plane.unk4;
             radial.unk8 = first.unk8 * plane.unk0 + second.unk8 * plane.unk4;
-            angle = func_150ADA68();
-            sampleA = func_150ADA20();
+            radiusOrAngle = func_150ADA68();
             sampleB = func_150ADA20();
-            magnitude = func_150ADA68();
+            sampleA = func_150ADA20();
+            scaleOrSpeed = func_150ADA68();
             func_150ADA20(); /* Retail advances the generator before submission. */
-            func_151DA6F8(&start, &radial, angle * D_800AAAD0 + D_800AAAD4,
-                          sampleA % 9U + 18, sampleB % 156U + 100, magnitude * 4.0f + 4.0f,
+            func_151DA6F8(&start, &radial, radiusOrAngle * D_800AAAD0 + D_800AAAD4,
+                          sampleB % 9U + 18, sampleA % 156U + 100, scaleOrSpeed * 4.0f + 4.0f,
                           3, 0, 1.0f, 1.0f, 1, 1, 0, 16, 15, 0, slot, context);
             remaining--;
         }
@@ -227,16 +228,16 @@ void func_151C577C(f32 *from, f32 *to, f32 *axis, u8 mist, u8 spray, u8 particle
     if (mist) {
         count = (u32)func_150ADA20() % 6U + 5;
         while (count) {
-            magnitude = (func_150ADA68() * 150.0f + 200.0f) * factor;
-            velocity.unk0 = direction.unk0 * magnitude;
-            velocity.unk4 = direction.unk4 * magnitude;
-            velocity.unk8 = direction.unk8 * magnitude;
-            angle = func_150ADA68();
+            scaleOrSpeed = (func_150ADA68() * 150.0f + 200.0f) * factor;
+            velocity.unk0 = direction.unk0 * scaleOrSpeed;
+            velocity.unk4 = direction.unk4 * scaleOrSpeed;
+            velocity.unk8 = direction.unk8 * scaleOrSpeed;
+            radiusOrAngle = func_150ADA68();
             sampleA = func_150ADA20();
             sampleB = func_150ADA20();
-            magnitude = func_150ADA68();
-            func_151D9014(&end.basis, &velocity.unk0, 1, angle * D_800AAAE0 + D_800AAAE4,
-                          sampleA % 11U + 5, sampleB % 156U + 100, magnitude * 60.0f + 80.0f,
+            scaleOrSpeed = func_150ADA68();
+            func_151D9014(&end.basis, &velocity.unk0, 1, radiusOrAngle * D_800AAAE0 + D_800AAAE4,
+                          sampleA % 11U + 5, sampleB % 156U + 100, scaleOrSpeed * 60.0f + 80.0f,
                           0, 1.0f, 1.0f, 1, 0, 1, 0, slot, context);
             count--;
         }
