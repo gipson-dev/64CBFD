@@ -19419,15 +19419,6 @@ generated_1CC440,func_151A25E0,0x0F4,0x00004812,0x00005812,-,-,Derive effect ram
 generated_1CC440,func_151A25E0,0x0F8,0xA0890042,0xA08B0042,-,-,Derive effect ramp GPR lifetimes and independent timer-load schedule,,,false
 generated_1CC440,func_151A25E0,0x0FC,0xA0890041,0xA08B0041,-,-,Derive effect ramp GPR lifetimes and independent timer-load schedule,,,false
 generated_1CC440,func_151A25E0,0x100,0xA0890040,0xA08B0040,-,-,Derive effect ramp GPR lifetimes and independent timer-load schedule,,,false
-generated_137ED0,func_1510ADD8,0x064,0x46025301,0x46025401,-,-,Derive closed cosine-motion FPR roles and adjacent phase/period reads,,,false
-generated_137ED0,func_1510ADD8,0x070,0xE48C0060,0xE4900060,-,-,Derive closed cosine-motion FPR roles and adjacent phase/period reads,,,false
-generated_137ED0,func_1510ADD8,0x078,0xC4260000,0xC4320000,R_MIPS_LO16:D_800A26B4,R_MIPS_LO16:D_800A26B4,Derive closed cosine-motion FPR roles and adjacent phase/period reads,,,false
-generated_137ED0,func_1510ADD8,0x07C,0xC4900080,0xC4860080,-,-,Derive closed cosine-motion FPR roles and adjacent phase/period reads,,,false
-generated_137ED0,func_1510ADD8,0x088,0x4610303E,0x4606903E,-,-,Derive closed cosine-motion FPR roles and adjacent phase/period reads,,,false
-generated_137ED0,func_1510ADD8,0x0B8,0xC4800080,0xC4220000,-,R_MIPS_LO16:D_800A26B8,Derive closed cosine-motion FPR roles and adjacent phase/period reads,,,false
-generated_137ED0,func_1510ADD8,0x0BC,0xC4220000,0xC4800080,R_MIPS_LO16:D_800A26B8,-,Derive closed cosine-motion FPR roles and adjacent phase/period reads,,,false
-generated_137ED0,func_1510ADD8,0x0D8,0x46020301,0x46020101,-,-,Derive closed cosine-motion FPR roles and adjacent phase/period reads,,,false
-generated_137ED0,func_1510ADD8,0x0E8,0xE48C0080,0xE4840080,-,-,Derive closed cosine-motion FPR roles and adjacent phase/period reads,,,false
 generated_49D30,func_1501E2F8,0x014,0xAFB20020,0x3C130000,-,R_MIPS_HI16:D_800C3C8C,Schedule sequence table addresses and callee saves in the retail prologue,,,false
 generated_49D30,func_1501E2F8,0x018,0xAFB1001C,0x3C140000,-,R_MIPS_HI16:D_800C35EA,Schedule sequence table addresses and callee saves in the retail prologue,,,false
 generated_49D30,func_1501E2F8,0x01C,0x3C130000,0x3C150000,R_MIPS_HI16:D_800C3C8C,R_MIPS_HI16:D_800C35B0,Schedule sequence table addresses and callee saves in the retail prologue,,,false

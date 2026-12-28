@@ -1142,5 +1142,6 @@
 #define func_15195984 allocatePackedLayoutRecord
 #define func_151C8FCC createSegmentChild
 #define func_15187D6C buildAlternateRotationMatrix
+#define func_1510ADD8 updateCosineMotionAndSound
 
 #endif

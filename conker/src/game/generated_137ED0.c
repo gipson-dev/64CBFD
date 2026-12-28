@@ -61,23 +61,23 @@ void func_1510AA44(u8 *state) {
 /* Advance cosine motion and signal the alternating half/full-period crossings. */
 void func_1510ADD8(u8 *state) {
     f32 value;
-    f32 previous;
 
     *(f32 *)(state + 0x80) += D_800A26B0 * (f32)D_800BE9E4 / 60.0f;
     value = cosf(*(f32 *)(state + 0x80)) * 10.0f;
-    previous = *(f32 *)state - value;
+    *(f32 *)(state + 0x60) = *(f32 *)state - value;
     *(f32 *)state = value;
-    *(f32 *)(state + 0x60) = previous;
     if (*(s32 *)(state + 0x7C) == 0) {
         if (D_800A26B4 <= *(f32 *)(state + 0x80)) {
             *(s32 *)(state + 0x7C) = 1;
             func_15114D24(state, 0x4CA, 12000, 200, 1000, 4);
         }
-    } else if (D_800A26B8 <= *(f32 *)(state + 0x80)) {
-        previous = *(f32 *)(state + 0x80) - D_800A26B8;
-        *(s32 *)(state + 0x7C) = 0;
-        *(f32 *)(state + 0x80) = previous;
-        func_15114D24(state, 0x4CB, 12000, 200, 1000, 4);
+    } else {
+        f32 period = D_800A26B8;
+        if (period <= *(f32 *)(state + 0x80)) {
+            *(f32 *)(state + 0x80) -= period;
+            *(s32 *)(state + 0x7C) = 0;
+            func_15114D24(state, 0x4CB, 12000, 200, 1000, 4);
+        }
     }
 }
 
