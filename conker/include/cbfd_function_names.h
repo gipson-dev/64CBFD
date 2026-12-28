@@ -360,6 +360,7 @@
 #define func_1508ECC0 findPackedPeer
 #define func_15085BE8 buildCategoryHeightBoundaries
 #define func_15088F30 buildRouteControlPoints
+#define func_150883B0 selectForwardRouteActor
 #define func_10003ACC clearBothFramebuffers
 #define func_150DFCA8 updateVerticalTargetVelocity
 #define func_15086BD0 measureRouteNodeDistance

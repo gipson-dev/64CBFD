@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game forward route actor - 2026-12-28
+
+[Note 4752](WORKING_NOTES/4752-game-forward-route-actor-20261228.md) retires all 37 guards from selectForwardRouteActor. Game now has 4,395 of 5,246 guard-free functions (83.78%) and the total is 5,014 of 5,919 (84.71%). The remaining 79,982 rows cover 905 functions (851 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game route control points - 2026-12-28
 
 [Note 4751](WORKING_NOTES/4751-game-route-control-points-20261228.md) retires all 83 guards from buildRouteControlPoints. Game now has 4,394 of 5,246 guard-free functions (83.76%) and the total is 5,013 of 5,919 (84.69%). The remaining 80,019 rows cover 906 functions (852 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
