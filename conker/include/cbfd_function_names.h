@@ -1153,5 +1153,6 @@
 #define func_150F0A24 emitAttachmentBurst
 #define func_150BFFE0 emitElevatedActorPreset
 #define func_150E75A0 submitPositionedEmitter
+#define func_1518A3C0 createTaggedDynamicsEffect
 
 #endif

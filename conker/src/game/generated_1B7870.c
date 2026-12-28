@@ -56,18 +56,18 @@ void *func_1518A3C0(EffectPoint1518A3C0 *position,
     dynamics.velocity = *velocity;
     dynamics.acceleration = *acceleration;
     dynamics.scale = scale;
-    descriptor.field02 = 1;
-    descriptor.field03 = 1;
     dynamics.value28 = value28;
     dynamics.value2C = value2C;
     descriptor.kind = kind;
+    descriptor.field02 = 1;
+    descriptor.field03 = 1;
     descriptor.duration = duration;
     if (alternateVariant != 0) {
         descriptor.variant = D_8008D5B8[(u32)func_150ADA20() & 1U];
     } else {
         descriptor.variant = D_8008D5B0[(u32)func_150ADA20() & 1U];
     }
-    descriptor.colors[0] = 255;
+    descriptor.field08 = 0;
     descriptor.field0C = 0x220205;
     descriptor.field10 = 0x40600;
     descriptor.field25 = 7;
@@ -75,9 +75,9 @@ void *func_1518A3C0(EffectPoint1518A3C0 *position,
     descriptor.field18 = 0x4A;
     descriptor.field1C = 0x80;
     descriptor.field20 = 0x20;
-    descriptor.field08 = 0;
     descriptor.field24 = 0;
     descriptor.enabled = 1;
+    descriptor.colors[0] = 255;
     descriptor.colors[1] = 255;
     descriptor.colors[2] = 255;
     descriptor.colors[3] = 255;

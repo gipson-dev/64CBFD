@@ -1,5 +1,9 @@
 # Update Log
 
+## Game tagged dynamics - 2026-12-28
+
+[Note 4639](WORKING_NOTES/4639-game-tagged-dynamics-20261228.md) removes all 33 guards from createTaggedDynamicsEffect. The ledger has 82,709 rows across 965 functions. All 5,919 linked functions and the complete US ROM still match.
+
 ## Game emitter presets - 2026-12-28
 
 [Note 4638](WORKING_NOTES/4638-game-emitter-presets-20261228.md) removes all 88 guards from emitElevatedActorPreset and submitPositionedEmitter. The ledger has 82,742 rows across 966 functions. All 5,919 linked functions and the complete US ROM still match.
