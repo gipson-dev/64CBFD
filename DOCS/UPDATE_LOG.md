@@ -1,5 +1,9 @@
 # Update Log
 
+## Game animation record dispatch - 2026-12-28
+
+[Note 4727](WORKING_NOTES/4727-game-animation-record-dispatch-20261228.md) reduces dispatchActorAnimationRecords from 17 guards to six. Game retains 4,386 of 5,246 guard-free functions (83.61%) and the total remains 5,005 of 5,919 (84.56%). The remaining 80,671 rows cover 914 functions (860 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game actor preset direct match - 2026-12-28
 
 [Note 4726](WORKING_NOTES/4726-game-actor-preset-direct-20261228.md) removes all eight guards from createActorPresetEffect. Game now has 4,386 of 5,246 guard-free functions (83.61%) and the total is 5,005 of 5,919 (84.56%). The remaining 80,682 rows cover 914 functions (860 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

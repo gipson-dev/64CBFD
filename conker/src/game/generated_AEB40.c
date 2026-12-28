@@ -822,10 +822,13 @@ u8 *func_15083568(u8 *actor, s32 animation, f32 scale, s32 mode) {
                 created = func_15083AC8(actor, record[1], record[0], 0,
                     record[2], record[4], record[5], record[6], scale);
             } else {
+                s32 animationId = animation + 1;
+                u8 *payload = record + 8;
                 created = func_15030AF4(actor, record[0], record[1], record[7],
-                    record[4], record[5], mode, animation + 1, record[2],
-                    record + 8, record[3] == 2 ? record[6] : -1, record[14], record[15]);
+                    record[4], record[5], mode, animationId, record[2],
+                    payload, record[3] == 2 ? record[6] : -1, record[14], record[15]);
             }
+            /* Keep the original record cursor but recheck the count after each callback. */
             i++;
             record += 16;
         } while (i < descriptor->count);
