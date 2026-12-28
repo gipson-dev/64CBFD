@@ -1,5 +1,9 @@
 # Update Log
 
+## Game tail reference event - 2026-12-28
+
+[Note 4732](WORKING_NOTES/4732-game-offset-reference-event-20261228.md) reduces handleTailReferenceEvent from 18 guards to one. Game retains 4,386 of 5,246 guard-free functions (83.61%) and the total remains 5,005 of 5,919 (84.56%). The remaining 80,628 rows cover 914 functions (860 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game plane-side predicate - 2026-12-28
 
 [Note 4731](WORKING_NOTES/4731-game-plane-side-20261228.md) reduces isOnNonpositivePlaneSide from 20 guards to 17. Game retains 4,386 of 5,246 guard-free functions (83.61%) and the total remains 5,005 of 5,919 (84.56%). The remaining 80,645 rows cover 914 functions (860 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

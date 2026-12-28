@@ -1,0 +1,9 @@
+# Game tail reference event - 2026-12-28
+
+[handleTailReferenceEvent](../../conker/src/game/generated_1E73B0.c#L214) (func_151BA468) emits 43 of 44 instructions directly, up from 26 in [Note 1701](1701-offset-reference-event-match-20261024.md). The byte-array view of the variable allocation keeps the owner first in the address addition. Reading the stored identity as a signed word and its address bits as unsigned gives IDO the retail register lifetimes. Only the swap path needs to retain the first packet word. The 24-byte frame and release relocation at +0x50 are unchanged.
+
+At +0x8C the remaining guard exchanges the registers compared by BNEL (546C0005 to 55830005). The branch condition, target and delay slot are unchanged. The first identity still takes priority. When event and tail storage overlap, the replacement identity must be written before reading the new tag.
+
+[Verification](../../scripts/verify-offset-reference-event.py) ran 19,440 guest cases including seven overlap layouts, 288 release-chain cases, 3,072 caller cases and 40 access fault prefixes. The only direct caller at ROM 0x168F6C selects this handler for type 2. At each of -O0, -O2 and -O3 the 32-bit native harness passed 1,572,864 handler cases and 131,072 caller cases and rejected ten controls. The tests use the current C handler, caller and release routine. External services are modeled.
+
+Against 68a6e96e1 all 55 other raw owner functions retained code and bindings. The owner still emits six compiler warnings. The name check verified 807 native symbols. The full Make plan, 1,475 fitted objects, independent and production ELF with 20,292 symbols, map, binary and progress CSV matched the baseline. All 5,919 linked functions match without drift and 132 assembly entries remain. The 67,108,864-byte US ROM verified against SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a.

@@ -212,17 +212,18 @@ typedef struct {
 
 /* Handle removal and ordered pair swaps through the owner's variable tail. */
 void func_151BA468(struct132 *owner, s32 pairAddress, u8 command) {
+    typedef u8 (*OwnerBytes)[];
     u8 *packet = (u8 *)pairAddress;
     OffsetReference1E73B0 *link;
     s32 first, current;
     u8 *reference;
 
-    link = (OffsetReference1E73B0 *)((u8 *)owner + *(s32 *)((u8 *)owner + 0x50) + 0xF8);
-    reference = (u8 *)link->value;
+    link = (OffsetReference1E73B0 *)&(*(OwnerBytes)owner)[*(s32 *)((u8 *)owner + 0x50) + 0xF8];
+    /* Compare the stored identity as a word. Only removal needs its address. */
     current = link->value;
+    reference = (u8 *)*(u32 *)&link->value;
     if (command == 0) {
-        first = *(s32 *)packet;
-        if (reference == (u8 *)first || reference[0x3B] == packet[4]) {
+        if (*(s32 *)packet == (s32)reference || reference[0x3B] == packet[4]) {
             func_1516972C((struct102 *)owner);
         }
     } else {
