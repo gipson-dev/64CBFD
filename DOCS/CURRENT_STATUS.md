@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game effect descriptor scheduling - 2026-12-28
+
+[Note 4682](WORKING_NOTES/4682-game-effect-descriptor-scheduling-20261228.md) removes 147 of 156 guards from dispatchActorEffectDescriptor. Game remains at 4,371 guard-free functions and the total remains 4,988 of 5,919 (84.27%). The remaining 81,578 rows cover 931 functions (875 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Native effect names - 2026-12-28
 
 [Note 4681](WORKING_NOTES/4681-native-effect-names-20261228.md) separates two pairs of colliding native names. All 758 aliases now emit distinct symbols. The compiler-only count remains 4,988 of 5,919 (84.27%). All linked functions and the complete US ROM match.

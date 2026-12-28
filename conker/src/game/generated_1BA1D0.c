@@ -412,7 +412,7 @@ s32 func_1518D1C0(void *object, s16 selector, s16 value, u8 replace, u8 priority
         return 0;
     }
     if (replace) {
-        for (group = D_800DCE50; group != D_800DCE50 + 0x340; group += 0x1A0) {
+        for (group = D_800DCE50; group < D_800DCE50 + sizeof(D_800DCE50); group += 0x1A0) {
             node = *(u8 **)(group + 0x84);
             D_800DD190++;
             while (node != NULL) {
@@ -420,6 +420,7 @@ s32 func_1518D1C0(void *object, s16 selector, s16 value, u8 replace, u8 priority
                 if (actor == *(u8 **)(node + 0x18) || actor[0x3B] == node[0x1C]) {
                     func_1516972C((struct102 *)node);
                 }
+                /* A release can redirect the saved successor at this depth. */
                 node = D_800DD198[D_800DD190];
             }
             D_800DD190--;

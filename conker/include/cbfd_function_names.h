@@ -818,6 +818,7 @@
 #define func_1514A4EC integrateDampedActorMotion
 #define func_150DB9E0 advanceAttachedEffect
 #define func_1519D240 integrateAttachmentParticleRing
+#define func_1518D1C0 dispatchActorEffectDescriptor
 #define func_150F15F8 dispatchOwnerEvent
 
 #define func_150721A4 submitPackedActorCommand
