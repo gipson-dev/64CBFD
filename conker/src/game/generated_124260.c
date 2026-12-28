@@ -71,7 +71,6 @@ void *func_150F6DE4(u8 *owner) {
     u8 i;
     AttachedEffectPayload150F6DE4 *stored;
     u8 *effect;
-    AttachedEffectDescriptor150F6DE4 descriptor;
 
     /* Retail copies the entire payload, including bytes it leaves untouched. */
     payload.owner = owner;
@@ -86,50 +85,53 @@ void *func_150F6DE4(u8 *owner) {
         stored = (AttachedEffectPayload150F6DE4 *)(effect + 0x28);
         memcpy(stored, &payload, sizeof(payload));
 
-        descriptor.mode08 = 0x4417;
-        descriptor.flags = 0x200004;
-        descriptor.field04 = 0;
-        descriptor.lifetime = 300;
-        descriptor.field0C = 0;
-        descriptor.field10 = 0;
-        descriptor.color14 = 255;
-        descriptor.color15 = 255;
-        descriptor.color16 = 255;
-        descriptor.color17 = 255;
-        descriptor.color1C = 255;
-        descriptor.height = 1511.0f;
-        descriptor.width = 1511.0f;
-        descriptor.position = D_800A5480;
-        descriptor.velocity = D_800A5480;
-        descriptor.acceleration = D_800A5480;
-        descriptor.enabled1E = 1;
-        descriptor.opacity20 = 255;
-        descriptor.enabled22 = 1;
-        descriptor.field54 = 0.0f;
-        descriptor.scale = 1.0f;
-        descriptor.renderFlags = 0x64C000;
-        descriptor.startCallback = 8;
-        descriptor.transformCallback = 6;
-        descriptor.updateCallback = -1;
-        descriptor.callback63 = -1;
-        descriptor.callback64 = 3;
-        descriptor.callback65 = 0;
-        descriptor.field5C = 0;
-        descriptor.callback66 = 255;
-        descriptor.field68 = 10;
-        descriptor.mode1D = 100;
-        descriptor.field6C = 20.0f;
-        descriptor.color18 = 0;
-        descriptor.color19 = 0;
-        descriptor.color1A = 255;
-        descriptor.color1B = 255;
-        stored->children[0] = func_15130280(&descriptor, 1, NULL, 0, effect[0xC], effect[1]);
+        {
+            AttachedEffectDescriptor150F6DE4 descriptor;
 
-        descriptor.color18 = 255;
-        descriptor.color19 = 0;
-        descriptor.color1A = 0;
-        descriptor.color1B = 255;
-        stored->children[1] = func_15130280(&descriptor, 1, NULL, 0, effect[0xC], effect[1]);
+            descriptor.mode08 = 0x4417;
+            descriptor.flags = 0x200004;
+            descriptor.field04 = 0;
+            descriptor.lifetime = 300;
+            descriptor.field0C = 0;
+            descriptor.field10 = 0;
+            descriptor.color14 = 255;
+            descriptor.color15 = 255;
+            descriptor.color16 = 255;
+            descriptor.color17 = 255;
+            descriptor.color1C = 255;
+            descriptor.width = descriptor.height = 1511.0f;
+            descriptor.position = D_800A5480;
+            descriptor.velocity = D_800A5480;
+            descriptor.acceleration = D_800A5480;
+            descriptor.enabled1E = 1;
+            descriptor.opacity20 = 255;
+            descriptor.enabled22 = 1;
+            descriptor.field54 = 0.0f;
+            descriptor.scale = 1.0f;
+            descriptor.renderFlags = 0x64C000;
+            descriptor.startCallback = 8;
+            descriptor.transformCallback = 6;
+            descriptor.updateCallback = -1;
+            descriptor.callback63 = -1;
+            descriptor.callback64 = 3;
+            descriptor.callback65 = 0;
+            descriptor.field5C = 0;
+            descriptor.callback66 = 255;
+            descriptor.field68 = 10;
+            descriptor.mode1D = 100;
+            descriptor.field6C = 20.0f;
+            descriptor.color18 = 0;
+            descriptor.color19 = 0;
+            descriptor.color1A = 255;
+            descriptor.color1B = 255;
+            stored->children[0] = func_15130280(&descriptor, 1, NULL, 0, effect[0xC], effect[1]);
+
+            descriptor.color18 = 255;
+            descriptor.color19 = 0;
+            descriptor.color1A = 0;
+            descriptor.color1B = 255;
+            stored->children[1] = func_15130280(&descriptor, 1, NULL, 0, effect[0xC], effect[1]);
+        }
     }
     return effect;
 }

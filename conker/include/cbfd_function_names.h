@@ -1077,4 +1077,6 @@
 
 #define func_10010154 playActorPositionalSound
 
+#define func_150F6DE4 createPairedAttachmentEffect
+
 #endif

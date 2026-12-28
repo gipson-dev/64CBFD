@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game paired attachment direct match - 2026-12-27
+
+[Note 4585](WORKING_NOTES/4585-game-paired-attachment-direct-20261227.md) records the removal of all 89 guards from createPairedAttachmentEffect. There are 997 guarded functions remaining. Game now has 4,306 of 5,246 compiler-only matches (82.08%). The total is 4,922 of 5,919 (83.16%). All linked C functions and the complete US ROM match retail.
+
 ## Init actor sound creation - 2026-12-27
 
 [Note 4584](WORKING_NOTES/4584-init-actor-sound-20261227.md) records the corrected sound ID and explicit handle return in playActorPositionalSound. Its guard count fell from 46 to six. There are 998 guarded functions remaining. Init retains 436 of 492 compiler-only matches (88.62%). The total is 4,921 of 5,919 (83.14%). All linked C functions and the complete US ROM match retail.
