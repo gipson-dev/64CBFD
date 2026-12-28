@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game route progress - 2026-12-28
+
+[Note 4748](WORKING_NOTES/4748-game-route-progress-20261228.md) retires all 88 guards from advanceRouteProgress. Game now has 4,392 of 5,246 guard-free functions (83.72%) and the total is 5,011 of 5,919 (84.66%). The remaining 80,185 rows cover 908 functions (854 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game path node offset - 2026-12-28
 
 [Note 4747](WORKING_NOTES/4747-game-path-node-offset-20261228.md) reduces writeRotatedPathOffset from 132 guards to three. Game now has 4,391 of 5,246 guard-free functions (83.70%) and the total is 5,010 of 5,919 (84.64%). The remaining 80,273 rows cover 909 functions (855 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

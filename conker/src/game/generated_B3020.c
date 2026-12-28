@@ -1455,10 +1455,7 @@ s32 func_15088A08(u8 *record, f32 delta) {
     extern s32 D_800E0C18[];
     s32 step = 0;
     f32 fraction;
-    s32 neighbor;
-    s32 middle;
-    s32 next;
-    u8 *routes;
+    u8 (*routes)[16]; /* The final byte of each route holds its kind. */
     s32 kind;
     s32 goal;
     s32 actorId;
@@ -1470,46 +1467,41 @@ s32 func_15088A08(u8 *record, f32 delta) {
 
     *(f32 *)(record + 8) += delta;
     fraction = *(f32 *)(record + 8);
+    /* Shift the four-node window in place before selecting its new end. */
     if (fraction < 0.0f) {
-        neighbor = record[0x2D];
-        middle = record[0x2C];
-        next = record[0x2B];
-        record[0x2E] = neighbor;
+        record[0x2E] = record[0x2D];
         *(f32 *)(record + 8) = fraction + 1.0f;
-        record[0x2D] = middle;
-        record[0x2C] = next;
-        record[0x2B] = func_150888A8(middle, next, *(s8 *)(record + 0x2F));
+        record[0x2D] = record[0x2C];
+        record[0x2C] = record[0x2B];
+        record[0x2B] = func_150888A8(record[0x2D], record[0x2C], *(s8 *)(record + 0x2F));
         step = -1;
     } else if (fraction >= 1.0f) {
-        neighbor = record[0x2C];
-        middle = record[0x2D];
-        next = record[0x2E];
         *(f32 *)(record + 8) = fraction - 1.0f;
-        record[0x2B] = neighbor;
-        record[0x2C] = middle;
-        record[0x2D] = next;
-        record[0x2E] = func_150888A8(middle, next, *(s8 *)(record + 0x2F));
+        record[0x2B] = record[0x2C];
+        record[0x2C] = record[0x2D];
+        record[0x2D] = record[0x2E];
+        record[0x2E] = func_150888A8(record[0x2C], record[0x2D], *(s8 *)(record + 0x2F));
         step = 1;
         if (D_800D23A8 == 0) {
-            routes = D_800D2350;
-            kind = routes[record[0x2C] * 0x10 + 0xF];
+            routes = (u8 (*)[16])D_800D2350;
+            kind = routes[record[0x2C]][15];
             if (kind == 5) {
                 D_800D2390 = 1;
-                kind = routes[record[0x2C] * 0x10 + 0xF];
+                kind = routes[record[0x2C]][15];
             }
             if (kind == 6) {
                 D_800D2390 = 2;
             }
         } else {
-            routes = D_800D2350;
-            kind = routes[record[0x2C] * 0x10 + 0xF];
+            routes = (u8 (*)[16])D_800D2350;
+            kind = routes[record[0x2C]][15];
             if (kind == 7) {
                 D_800D2390 = 1;
-                kind = routes[record[0x2C] * 0x10 + 0xF];
+                kind = routes[record[0x2C]][15];
             }
             if (kind == 8) {
                 D_800D2390 = 2;
-                kind = routes[record[0x2C] * 0x10 + 0xF];
+                kind = routes[record[0x2C]][15];
             }
             if (kind == 9) {
                 D_800D2390 = 3;
