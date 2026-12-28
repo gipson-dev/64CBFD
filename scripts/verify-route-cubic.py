@@ -69,7 +69,7 @@ def verify():
     with tempfile.TemporaryDirectory(dir=GAME / "build") as temp:
         obj = Path(temp).relative_to(GAME) / "scan.o"
         subprocess.run(["../ido/ido5.3_recomp/cc", *flags, "-o", obj, SOURCE], cwd=GAME, check=True)
-        for module, count in ((game_route_cubic_spline, 7), (game_route_spline_derivative, 24)):
+        for module in (game_route_cubic_spline, game_route_spline_derivative):
             name, entry, size = module.FUNCTION, module.ENTRY, module.WORDS * 4
             raw, refs = payload(GAME / obj, name)
             assert not refs and len(raw) == size
@@ -80,22 +80,20 @@ def verify():
             fmt = f">{module.WORDS}I"
             x, y = (list(struct.unpack(fmt, data)) for data in (raw, retail))
             module.normalization_proof(x, y)
-            guards = [r for r in rows if r["function"] == name]
-            assert len(guards) == count == sum(a != b for a, b in zip(x, y))
-            for row in guards:
-                j = int(row["offset"], 0) // 4
-                assert x[j] == int(row["expected"], 0)
-                x[j] = int(row["replacement"], 0)
-            assert x == y
+            assert not any(row["function"] == name for row in rows)
+            assert raw == retail
             outputs = list(exercise(retail, entry, cases))
-            assert outputs == list(exercise(raw, entry, cases))
-            if count == 7:
+            if module is game_route_cubic_spline:
                 values = [out[8] for out in outputs]
                 assert all(list(out[:8]) == case[0] and out[9] == 0xDEADBEEF
                            for out, case in zip(outputs, cases))
             else:
                 assert values == [out[8] for out in outputs]
-            print(name, count, "guards and 1024 raw/retail cases passed")
+                for out, (points, _, _, dest) in zip(outputs, cases):
+                    expected = points + [out[8], 0xDEADBEEF]
+                    expected[dest] = out[dest]
+                    assert list(out) == expected
+            print(name, "direct match and 1024 retail cases passed")
         native(cases, outputs, Path(temp))
 
 
@@ -128,13 +126,20 @@ void _start(void) {
 }
 """
     exe = folder / "native"
+    # Moving the center read past the slope write corrupts overlapping inputs.
+    lines = source.splitlines(keepends=True)
+    i, = [j for j, line in enumerate(lines) if line.startswith("    *slope =")]
+    assert lines[i - 1].strip() == "center = points[index + 1];"
+    lines[i - 1], lines[i] = lines[i], lines[i - 1]
+    mutant = "".join(lines)
     for opt in ("-O0", "-O2", "-O3"):
-        subprocess.run(["gcc", "-m32", "-msse2", "-mfpmath=sse", "-ffp-contract=off",
-                        "-nostdlib", "-static", "-fno-pie", "-no-pie", "-fsanitize=undefined",
-                        "-fsanitize-undefined-trap-on-error", opt, "-x", "c", "-", "-o", exe],
-                       input=source.encode(), check=True)
-        subprocess.run([exe], check=True, timeout=10)
-        print(opt, "1024 native cases passed for each helper")
+        for code, expected in ((source, 0), (mutant, 2)):
+            subprocess.run(["gcc", "-m32", "-msse2", "-mfpmath=sse", "-ffp-contract=off",
+                            "-nostdlib", "-static", "-fno-pie", "-no-pie", "-fsanitize=undefined",
+                            "-fsanitize-undefined-trap-on-error", opt, "-x", "c", "-", "-o", exe],
+                           input=code.encode(), check=True)
+            assert subprocess.run([exe], timeout=10).returncode == expected
+        print(opt, "1024 native cases per helper passed and late center read rejected")
 
 
 if __name__ == "__main__":

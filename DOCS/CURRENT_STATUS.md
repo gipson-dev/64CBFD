@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game route cubic direct matches - 2026-12-27
+
+[Note 4603](WORKING_NOTES/4603-game-route-cubic-direct-20261227.md) removes the last 31 guards from the two route cubic helpers. All 111 instructions now match directly. There are 987 guarded functions remaining. Game has 4,316 of 5,246 compiler-only matches (82.27%). The total is 4,932 of 5,919 (83.32%). All linked C functions and the complete US ROM match retail.
+
 ## Game actor projection direct match - 2026-12-27
 
 [Note 4602](WORKING_NOTES/4602-game-actor-projection-direct-20261227.md) removes the final guard from testReflectedActorProjection. All 61 words now match directly. There are 989 guarded functions remaining. Game has 4,314 of 5,246 compiler-only matches (82.23%). The total is 4,930 of 5,919 (83.29%). All linked C functions and the complete US ROM match retail.
