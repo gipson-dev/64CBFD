@@ -1,5 +1,9 @@
 # Update Log
 
+## Game cached asset lookup - 2026-12-28
+
+[Note 4676](WORKING_NOTES/4676-game-cached-asset-lookup-20261228.md) removes all 12 guards from lookupCachedAssetOffset. Game reaches 4,366 guard-free functions and the total reaches 4,983 of 5,919 (84.19%). The remaining 81,784 rows cover 936 functions (880 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game resource offset relocation - 2026-12-28
 
 [Note 4675](WORKING_NOTES/4675-game-resource-offset-relocation-20261228.md) removes all 17 guards from relocateResourceOffsets. Game reaches 4,365 guard-free functions and the total reaches 4,982 of 5,919 (84.17%). The remaining 81,796 rows cover 937 functions (881 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

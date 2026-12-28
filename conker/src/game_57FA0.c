@@ -8,7 +8,7 @@
 
 /* Generated placeholder declarations. */
 void func_1502AB04(s32 count, u32 *pairs, u32 generation, u32 address);
-s32 func_1502AC88(u32 arg0, s32 arg1, u32 *arg2);
+s32 func_1502AC88(u32 address, s32 index, u32 *descriptorOut);
 u32 *func_1502AF04(u32 base, void *buffer, u32 component, u32 count);
 u32 func_1502B020(u32 *size, u32 depth, ...);
 u32 *func_1502B110(u32 base, u32 count, void *buffer, u32 depth, ...);
@@ -62,8 +62,11 @@ void func_1502AB04(s32 arg0, u32 *pairs, u32 generation, u32 address) {
         address += 8;
     }
 }
-s32 func_1502AC88(u32 address, s32 arg1, u32 *arg2) {
-    u8 storage[0x40];
+s32 func_1502AC88(u32 address, s32 index, u32 *descriptorOut) {
+#ifdef __GNUC__
+    __attribute__((aligned(8)))
+#endif
+    union { double align; u8 bytes[0x40]; } storage;
     u8 *aligned;
     u32 offset;
     u32 i;
@@ -71,7 +74,7 @@ s32 func_1502AC88(u32 address, s32 arg1, u32 *arg2) {
     u32 *pairs;
     AssetTableCache57FA0 saved;
 
-    address += (u32)arg1 * 8;
+    address += (u32)index * 8;
     address |= 0x80000000;
     for (i = 0; i < 16; i++) {
         if (D_800C3D68[i].address == address) {
@@ -81,16 +84,17 @@ s32 func_1502AC88(u32 address, s32 arg1, u32 *arg2) {
             }
             D_800C3D68[15] = saved;
             D_800C3D68[15].generation = D_800C3D60;
-            *arg2 = D_800C3D68[15].descriptor;
+            *descriptorOut = D_800C3D68[15].descriptor;
             return D_800C3D68[15].offset;
         }
     }
     D_800C3D60++;
-    aligned = (u8 *)(((u32)storage + 15) & ~0xF);
+    /* The DMA buffer starts on an eight-byte boundary. Round up to sixteen. */
+    aligned = (u8 *)((unsigned long)(storage.bytes + 8) & ~0xFUL);
     func_10004514(address & 0x7FFFFFF0, aligned, ((address & 0xE) + 0x1F) & ~0xF, 1);
-    pairs = (u32 *)(aligned + (address & 0xF));
+    pairs = (u32 *)((unsigned long)aligned + (address & 0xF));
     offset = pairs[0];
-    *arg2 = pairs[1];
+    *descriptorOut = pairs[1];
     func_1502AB04(2, pairs, D_800C3D60, address);
     return offset;
 }
