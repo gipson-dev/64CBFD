@@ -58,104 +58,106 @@ struct260 *func_15149130(s16, s8, s8, s8, u8, u8, struct37 *, u8, s32);
 void func_150DECC0(struct17 *point, u8 slot, s32 context) {
     s32 heading, i;
 
-    ScatterEffect effect;
-    s32 pad2;
-    ScatterBurst burst;
-
     heading = D_800DBFF0[D_80082FA4].heading * 0.7111111283302307f;
-    effect.field00 = 15.0f;
-    effect.field04 = 0.20000000298023224f;
-    effect.field08 = 1.0f;
-    effect.field0C = 1.0f;
-    effect.rotation = D_800A5480;
-    effect.scale.unk0 = 1.0f;
-    effect.scale.unk4 = 1.0f;
-    effect.scale.unk8 = 1.0f;
-    effect.field44 = 0.0f;
-    effect.flags = 0x29E9;
-    effect.field58 = 0;
-    effect.field5C = 0;
-    effect.color[0] = 255;
-    effect.color[1] = 13;
-    effect.color[2] = 0;
-    effect.color[3] = 10;
-    effect.color[4] = 0;
-    effect.color[5] = 0;
-    effect.color[6] = 0;
-    effect.color[7] = 0;
-    effect.mode = 2;
-    effect.kind = 2;
-    effect.field6C = 0;
-    effect.field70 = 0;
-    effect.field72 = 35;
-    effect.field74 = 7;
-    effect.field78 = 0;
-    effect.field34 = effect.field3C = 0.0f;
 
-    for (i = 0; i < 15; i++) {
-        u8 group = D_800A0EC8[i];
-        effect.position.unk0 = D_800A0D60[i].unk0 + point->unk0;
-        effect.position.unk4 = D_800A0D60[i].unk4 + point->unk4;
-        effect.position.unk8 = D_800A0D60[i].unk8 + point->unk8;
-        effect.size = D_80088960[group] + func_150ADA68() * D_8008896C[group];
-
-        effect.velocityX = D_800A0E8C[i] * D_800A0E50[i] * 0.01900000125169754f;
-        effect.velocityZ = D_800A0E8C[i] * D_800A0E14[i] * 0.01900000125169754f;
-        effect.drift = func_150ADA68() * 0.20800000429153442f + -1.0320000648498535f;
-        effect.duration = (u32)func_150ADA20() % 111 + 130;
-        if ((u32)func_150ADA20() % 2) effect.resource = 196;
-        else effect.resource = 197;
-        func_1513264C(&effect, 3, 255, NULL, 0, slot, context);
-    }
-    func_15165F80(-1, point->unk0, point->unk4, point->unk8, 30, 50, 0, slot, context);
-
-    func_151D5404(point, 506.0f, 1013.0f, 0.0009871668880805373f, 15, 20, slot, context);
-    func_151D5334(point, 506.0f, 1013.0f, 0.0009871668880805373f, 5, slot, context);
-    func_151D5514(point, slot, context);
-    func_151D3FF4(point, slot, context);
-    /* Keep the float draw first when the host evaluates arguments right to left. */
-#if defined(__sgi) && !defined(__GNUC__)
-    func_151541B8(point, func_150ADA68() * 4.0f + 12.0f, 1.640999913f,
-                  (u32)func_150ADA20() % 56 + 200, 0.0f, slot, context);
-#else
     {
-        f32 sample = func_150ADA68();
-        func_151541B8(point, sample * 4.0f + 12.0f, 1.640999913f,
+        ScatterEffect effect;
+        s32 pad2;
+        ScatterBurst burst;
+
+        effect.field00 = 15.0f;
+        effect.field04 = 0.20000000298023224f;
+        effect.field08 = effect.field0C = 1.0f;
+        effect.rotation = D_800A5480;
+        effect.scale.unk0 = 1.0f;
+        effect.scale.unk4 = 1.0f;
+        effect.scale.unk8 = 1.0f;
+        effect.field44 = 0.0f;
+        effect.flags = 0x29E9;
+        effect.field58 = 0;
+        effect.field5C = 0;
+        effect.color[0] = 255;
+        effect.color[1] = 13;
+        effect.color[2] = 0;
+        effect.color[3] = 10;
+        effect.color[4] = 0;
+        effect.color[5] = 0;
+        effect.color[6] = 0;
+        effect.color[7] = 0;
+        effect.mode = 2;
+        effect.kind = 2;
+        effect.field6C = 0;
+        effect.field70 = 0;
+        effect.field72 = 35;
+        effect.field74 = 7;
+        effect.field78 = 0;
+        effect.field34 = effect.field3C = 0.0f;
+
+        for (i = 0; i < 15; i++) {
+            u8 group = D_800A0EC8[i];
+            effect.position.unk0 = D_800A0D60[i].unk0 + point->unk0;
+            effect.position.unk4 = D_800A0D60[i].unk4 + point->unk4;
+            effect.position.unk8 = D_800A0D60[i].unk8 + point->unk8;
+            effect.size = D_80088960[group] + func_150ADA68() * D_8008896C[group];
+
+            effect.velocityX = D_800A0E8C[i] * D_800A0E50[i] * 0.01900000125169754f;
+            effect.velocityZ = D_800A0E8C[i] * D_800A0E14[i] * 0.01900000125169754f;
+            effect.drift = func_150ADA68() * 0.20800000429153442f + -1.0320000648498535f;
+            effect.duration = (u32)func_150ADA20() % 111 + 130;
+            if ((u32)func_150ADA20() % 2) effect.resource = 196;
+            else effect.resource = 197;
+            func_1513264C(&effect, 3, 255, NULL, 0, slot, context);
+        }
+        func_15165F80(-1, point->unk0, point->unk4, point->unk8, 30, 50, 0, slot, context);
+
+        func_151D5404(point, 506.0f, 1013.0f, 0.0009871668880805373f, 15, 20, slot, context);
+        func_151D5334(point, 506.0f, 1013.0f, 0.0009871668880805373f, 5, slot, context);
+        func_151D5514(point, slot, context);
+        func_151D3FF4(point, slot, context);
+        /* Keep the float draw first when the host evaluates arguments right to left. */
+#if defined(__sgi) && !defined(__GNUC__)
+        func_151541B8(point, func_150ADA68() * 4.0f + 12.0f, 1.640999913f,
                       (u32)func_150ADA20() % 56 + 200, 0.0f, slot, context);
-    }
+#else
+        {
+            f32 sample = func_150ADA68();
+            func_151541B8(point, sample * 4.0f + 12.0f, 1.640999913f,
+                          (u32)func_150ADA20() % 56 + 200, 0.0f, slot, context);
+        }
 #endif
 
-    burst.count = (u32)func_150ADA20() % 4 + 3;
-    burst.duration = 190;
-    burst.radius = 250.0f;
-    burst.angle0 = heading - 64;
-    burst.range0 = 128;
-    burst.angle1 = -63;
-    burst.range1 = 90;
-    burst.position = *point;
-    burst.speed = 5.0f;
-    burst.speedRange = 10.0f;
-    burst.unk28 = 15.0f;
-    burst.unk2C = 15.0f;
-    burst.direction[0] = 0.0f;
-    burst.direction[1] = 0.0f;
-    burst.direction[2] = 0.0f;
-    burst.scale = 0.25f;
-    burst.scaleRange = 0.5f;
-    burst.unk44 = -0.699999988079071f;
-    burst.unk48 = -0.6200000047683716f;
-    burst.unk4C = -5.0f;
-    burst.unk50 = 10.0f;
-    burst.unk54 = 1;
-    burst.unk55 = 1;
-    burst.unk56 = 100;
-    burst.unk58 = 50;
-    func_151A6F00(&burst, 0, slot, context);
-    {
-        struct17 position = *point;
-        struct260 *child;
-        child = func_15149130(15, 8, -1, -1, 1, 0, (struct37 *)12, slot, context);
-        if (child) memcpy((u8 *)child + 40, &position, sizeof(position));
+        burst.count = (u32)func_150ADA20() % 4 + 3;
+        burst.duration = 190;
+        burst.radius = 250.0f;
+        burst.angle0 = heading - 64;
+        burst.range0 = 128;
+        burst.angle1 = -63;
+        burst.range1 = 90;
+        burst.position = *point;
+        burst.speed = 5.0f;
+        burst.speedRange = 10.0f;
+        burst.unk28 = 15.0f;
+        burst.unk2C = 15.0f;
+        burst.direction[0] = 0.0f;
+        burst.direction[1] = 0.0f;
+        burst.direction[2] = 0.0f;
+        burst.scale = 0.25f;
+        burst.scaleRange = 0.5f;
+        burst.unk44 = -0.699999988079071f;
+        burst.unk48 = -0.6200000047683716f;
+        burst.unk4C = -5.0f;
+        burst.unk50 = 10.0f;
+        burst.unk54 = 1;
+        burst.unk55 = 1;
+        burst.unk56 = 100;
+        burst.unk58 = 50;
+        func_151A6F00(&burst, 0, slot, context);
+        {
+            struct17 position = *point;
+            struct260 *child;
+            child = func_15149130(15, 8, -1, -1, 1, 0, (struct37 *)12, slot, context);
+            if (child) memcpy((u8 *)child + 40, &position, sizeof(position));
+        }
     }
 }
 

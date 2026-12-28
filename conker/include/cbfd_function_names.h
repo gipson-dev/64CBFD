@@ -1079,4 +1079,6 @@
 
 #define func_150F6DE4 createPairedAttachmentEffect
 
+#define func_150DECC0 scatterPointEffects
+
 #endif

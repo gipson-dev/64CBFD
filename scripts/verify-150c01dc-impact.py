@@ -41,6 +41,19 @@ def verify(entry, source, words, relocations, limit, recovered, owner=None):
         subprocess.run(["../ido/ido5.3_recomp/cc", *flags, "-o", obj,
                         source], cwd=GAME, check=True)
         raw = schedule(GAME / obj, name, words, relocations)
+        if entry == 0x150DECC0:
+            # Nine consecutive floats share the scatter command's literal base.
+            pool = Path(temp) / "scatter.bin"
+            subprocess.run(["mips-linux-gnu-objcopy", "-O", "binary", "-j", ".rodata",
+                            GAME / obj, pool], check=True)
+            with (GAME / "conker.us.bin").open("rb") as image:
+                image.seek(0x2459C4)
+                assert pool.read_bytes()[:36] == image.read(36)
+            offsets = [int.from_bytes(word[2:], "big") for word, refs in raw
+                       if refs == (("R_MIPS_LO16", ".rodata"),)]
+            assert offsets == list(range(0, 36, 4))
+            raw = [(word, tuple((kind, "D_800A0F04" if symbol == ".rodata" else symbol)
+                                for kind, symbol in refs)) for word, refs in raw]
         if entry == 0x150F802C:
             literal = Path(temp) / "extent.bin"
             subprocess.run(["mips-linux-gnu-objcopy", "-O", "binary", "-j", ".rodata",
@@ -128,6 +141,7 @@ def verify(entry, source, words, relocations, limit, recovered, owner=None):
 
 
 if __name__ == "__main__":
+    verify(0x150DECC0, "src/game/generated_10C170.c", 413, 57, 0, set())
     verify(0x150C01DC, "src/game/generated_EC420.c", 185, 24, 8, range(0, 0x28C, 4))
     verify(0x150F802C, "src/game/owner_position_effect.c", 100, 6, 0, set(),
            owner="src/game/generated_124920.c")
