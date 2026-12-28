@@ -1,5 +1,9 @@
 # Working Notes
 
+## Paired owner effects direct match - 2026-12-28
+
+[Note 4653](WORKING_NOTES/4653-game-paired-owner-effects-20261228.md) removes all 14 guards from attachPairedOwnerEffects. The ledger contains 82,459 rows across 956 functions. All 5,919 linked functions and the complete US ROM match.
+
 ## Joint surface effect direct match - 2026-12-28
 
 [Note 4652](WORKING_NOTES/4652-game-joint-surface-effect-20261228.md) removes all two guards from emitJointSurfaceEffects. The ledger contains 82,473 rows across 957 functions. All 5,919 linked functions and the complete US ROM match.

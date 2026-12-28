@@ -54,6 +54,7 @@ def check_pool(obj, value, entry, size):
         0x150F4570: (328, 332), 0x151B6254: (4, 8), 0x151B9690: (64, 88), 0x15187D6C: (12, 28), 0x150F0A24: (4, 8), 0x150F695C: (124, 128), 0x1514EECC: (160, 168), 0x1519F4F0: (112, 128), 0x151AE984: (4, 16), 0x151AF388: (4, 16), 0x151B50F4: (4, 16),
     }.get(entry, (0, 4))
     pairs = {
+        0x1514D64C: [(368, 372), (380, 384)],
         0x1511CB44: [(964, 968), (972, 976)],
         0x15136404: [(224, 228)],
         0x15136F50: [(316, 320), (324, 328), (568, 572), (576, 580), (988, 992), (1000, 1004)],
@@ -120,7 +121,8 @@ def check_bindings(owner, args):
                                                 ("reverse_effect_a", "D_800A9DD4", 0.13000001, 0x151AF388, 328)],
                "generated_1E34C0.c.o.compact": [("primary", "D_800AA454", 6.2831855, 0x151B6254, 188)],
                "generated_1E6B40.c.o.compact": [("primary", "D_800AA580", 0.01745329238, 0x151B9690, 724)],
-               "generated_179F30.c.o.compact": [("extended_owner_packet", "D_800A5E48", 0.15, 0x1514EECC, 580)],
+               "generated_179F30.c.o.compact": [("paired_owner_effects", "D_800A5DF8", (0.8, 0.6), 0x1514D64C, 800),
+                                                ("extended_owner_packet", "D_800A5E48", 0.15, 0x1514EECC, 580)],
                "generated_1228D0.c.o.compact": [("surface_effect", "D_800A1B74", 0.6, 0x150F695C, 412)],
                "generated_11C2B0.c.o.compact": [("attachment_burst", "D_800A1854", 14.88, 0x150F0A24, 456)],
                "generated_1E2180.c.o.compact": [("reversed_direction", "D_800AA3D4", 0.20500001, 0x151B4EA4, 316),

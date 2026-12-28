@@ -65,7 +65,7 @@ RADIAL_LITERAL_SOURCES := $(addprefix $(SRC_DIR)/game/,$(addsuffix .c,$(RADIAL_L
 EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/paired_oscillations.c \
                           $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game/surface_emitter.c \
                           $(SRC_DIR)/game/motion_sampler.c $(SRC_DIR)/game/height_fade.c $(SRC_DIR)/game/ground_emitter.c $(SRC_DIR)/game/child_emission.c \
-                          $(SRC_DIR)/game/owner_mode.c $(SRC_DIR)/game/surface_effect.c $(SRC_DIR)/game/extended_owner_packet.c $(SRC_DIR)/game/owner_position_effect.c $(SRC_DIR)/game/actor_trail_effect.c $(SRC_DIR)/game/actor_trail_player_effect.c \
+                          $(SRC_DIR)/game/owner_mode.c $(SRC_DIR)/game/surface_effect.c $(SRC_DIR)/game/paired_owner_effects.c $(SRC_DIR)/game/extended_owner_packet.c $(SRC_DIR)/game/owner_position_effect.c $(SRC_DIR)/game/actor_trail_effect.c $(SRC_DIR)/game/actor_trail_player_effect.c \
                           $(SRC_DIR)/game/viewport_renderer.c $(SRC_DIR)/game/six_point_trail.c $(SRC_DIR)/game/timed_oscillation.c \
                           $(SRC_DIR)/game/resource_matrix.c $(SRC_DIR)/game/resource_effect_pair.c \
                           $(SRC_DIR)/game/reversed_direction.c \
@@ -399,9 +399,10 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1B1600.c.o: RETAIL_PAIR_FLAGS := -Wo,-loo
 # Owner-mode dispatch uses its preserved ten-entry retail switch table.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_179F30.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A59AC
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_179F30.c.o: private RETAIL_ORDERED_FUNCTIONS := func_1514CA80
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_179F30.c.o: private RETAIL_LITERAL_UNITS := owner_mode extended_owner_packet
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_179F30.c.o: private RETAIL_LITERAL_UNITS := owner_mode paired_owner_effects extended_owner_packet
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_179F30.c.o: private RETAIL_LITERAL_paired_owner_effects := D_800A5DF8
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_179F30.c.o: private RETAIL_LITERAL_extended_owner_packet := D_800A5E48
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_179F30.c.o: $(SRC_DIR)/game/extended_owner_packet.c include/game/owner_packet.h ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_179F30.c.o: $(SRC_DIR)/game/paired_owner_effects.c $(SRC_DIR)/game/extended_owner_packet.c include/game/owner_packet.h ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_179F30.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_179F30.c.o: private RETAIL_LITERAL_owner_mode := jtbl_800A5E20
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_179F30.c.o: $(SRC_DIR)/game/owner_mode.c

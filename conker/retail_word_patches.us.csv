@@ -32572,20 +32572,6 @@ generated_126F60,func_150FB324,0x14c,0xafac0018,0xafaa0018,-,-,"Derived attachme
 generated_126F60,func_150FB324,0x158,0x93aa00a7,0x93ad00a7,-,-,"Derived attachment-effect private home bijection, stable owner-home reload, closed GPR roles and independent argument schedule; COP1 order literal",,,false
 generated_126F60,func_150FB324,0x168,0x8fa60044,0x8fa60078,-,-,"Derived attachment-effect private home bijection, stable owner-home reload, closed GPR roles and independent argument schedule; COP1 order literal",,,false
 generated_126F60,func_150FB324,0x170,0xafaa0014,0xafad0014,-,-,"Derived attachment-effect private home bijection, stable owner-home reload, closed GPR roles and independent argument schedule; COP1 order literal",,,false
-generated_179F30,func_1514D64C,0x00C,0x27BDFED0,0x27BDFED8,-,-,Remove unused compiler frame tail; all packet extents and saved roles remain within retail frame,,,false
-generated_179F30,func_1514D64C,0x164,0x44817000,0x44811000,-,-,Normalize closed phase-two COP1 bit-transfer register roles,,,false
-generated_179F30,func_1514D64C,0x16C,0x44818000,0x44816000,-,-,Normalize closed phase-two COP1 bit-transfer register roles,,,false
-generated_179F30,func_1514D64C,0x174,0xC4220000,0xC42E0000,R_MIPS_LO16:D_800A5DF8,R_MIPS_LO16:D_800A5DF8,Normalize closed phase-two COP1 bit-transfer register roles,,,false
-generated_179F30,func_1514D64C,0x180,0xC42C0000,0xC4300000,R_MIPS_LO16:D_800A5DFC,R_MIPS_LO16:D_800A5DFC,Normalize closed phase-two COP1 bit-transfer register roles,,,false
-generated_179F30,func_1514D64C,0x1DC,0xE7AE00CC,0xE7A200CC,-,-,Normalize closed phase-two COP1 bit-transfer register roles,,,false
-generated_179F30,func_1514D64C,0x1E0,0xE7AE00D0,0xE7A200D0,-,-,Normalize closed phase-two COP1 bit-transfer register roles,,,false
-generated_179F30,func_1514D64C,0x1E4,0xE7B000D4,0xE7AC00D4,-,-,Normalize closed phase-two COP1 bit-transfer register roles,,,false
-generated_179F30,func_1514D64C,0x1E8,0xE7A200DC,0xE7AE00DC,-,-,Normalize closed phase-two COP1 bit-transfer register roles,,,false
-generated_179F30,func_1514D64C,0x1EC,0xE7A200E0,0xE7AE00E0,-,-,Normalize closed phase-two COP1 bit-transfer register roles,,,false
-generated_179F30,func_1514D64C,0x208,0xE7AC00E4,0xE7B000E4,-,-,Normalize closed phase-two COP1 bit-transfer register roles,,,false
-generated_179F30,func_1514D64C,0x20C,0xE7AC00E8,0xE7B000E8,-,-,Normalize closed phase-two COP1 bit-transfer register roles,,,false
-generated_179F30,func_1514D64C,0x278,0xE7B00058,0xE7AC0058,-,-,Normalize closed phase-two COP1 bit-transfer register roles,,,false
-generated_179F30,func_1514D64C,0x314,0x27BD0130,0x27BD0128,-,-,Remove unused compiler frame tail; all packet extents and saved roles remain within retail frame,,,false
 generated_48FD0,func_1501C57C,0x0A0,0x10810005,0x54810006,-,-,Normalize the closed equivalent EEPROM fallback branch graph,,,false
 generated_48FD0,func_1501C57C,0x0A8,0x10810007,0x0C000000,-,R_MIPS_26:func_150064E0,Normalize the closed equivalent EEPROM fallback branch graph,,,false
 generated_48FD0,func_1501C57C,0x0B0,0x10000007,0x10000006,-,-,Normalize the closed equivalent EEPROM fallback branch graph,,,false

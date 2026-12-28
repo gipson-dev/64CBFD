@@ -62,10 +62,9 @@ def verify(tmp):
     print(count, 'cases per stream, 145 words visited, 17 bindings, zero guards')
 
     # Supply the live split sources in the layout expected by the Note 2932 harness.
-    owner = (GAME / OWNER).read_text()
-    common = owner[owner.index('typedef struct { f32 v[6];'):owner.index('extern f32 D_800A5E08')]
     header = (GAME / 'include/game/owner_packet.h').read_text()
-    packet = header[header.index('typedef struct {\n'):header.index('#endif')]
+    common = header[header.index('typedef struct { f32 v[6];'):header.index('#endif')]
+    packet = header[header.index('typedef struct {\n'):header.index('typedef struct { f32 v[6];')]
     pos = common.index('typedef struct { PacketRuntime1514 runtime;')
     common = common[:pos] + packet + common[pos:]
     unit = (GAME / OWNER.parent / 'extended_owner_packet.c').read_text()
