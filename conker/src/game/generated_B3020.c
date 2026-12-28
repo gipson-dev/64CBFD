@@ -4128,17 +4128,17 @@ typedef struct {
     u32 unk4;
     u16 entries[8];
 } PackedPeerRow;
-/* Find a different group entry in the first row containing the packed key. */
-s32 func_1508ECC0(u32 group, u32 value, u16 peerGroup) {
+/* Find another entry of the requested group in the first row containing the key. */
+s32 func_1508ECC0(u16 groupIn, u16 valueIn, u16 peerGroup) {
     u32 rowIndex;
     u32 keyIndex;
     u32 peerIndex;
     u16 key;
+    u16 group = groupIn, value = valueIn;
 
-    group = (u16)group;
-    value = (u16)value;
     for (rowIndex = 0; rowIndex < D_80087380; rowIndex++) {
         for (keyIndex = 0; keyIndex < ((PackedPeerRow *)D_800D23C0)[rowIndex].count; keyIndex++) {
+            /* Addition can carry into the group nibble before truncation. */
             key = (group << 12) + value;
             if (((PackedPeerRow *)D_800D23C0)[rowIndex].entries[keyIndex] == key) {
                 for (peerIndex = 0; peerIndex < ((PackedPeerRow *)D_800D23C0)[rowIndex].count; peerIndex++) {
