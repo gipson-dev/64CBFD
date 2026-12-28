@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game radial motion scheduling - 2026-12-27
+
+[Note 4593](WORKING_NOTES/4593-game-radial-motion-scheduling-20261227.md) records 12 fewer guards in emitRadialMotionParticle, with eight remaining. There are 992 guarded functions remaining. Game now has 4,311 of 5,246 compiler-only matches (82.18%). The total is 4,927 of 5,919 (83.24%). All linked C functions and the complete US ROM match retail.
+
 ## Game actor debris scheduling - 2026-12-27
 
 [Note 4592](WORKING_NOTES/4592-game-actor-debris-scheduling-20261227.md) records 34 fewer guards in emitActorBurstAndDebris, with eight remaining. There are 992 guarded functions remaining. Game now has 4,311 of 5,246 compiler-only matches (82.18%). The total is 4,927 of 5,919 (83.24%). All linked C functions and the complete US ROM match retail.

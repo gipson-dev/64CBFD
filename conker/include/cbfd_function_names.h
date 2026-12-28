@@ -1087,4 +1087,6 @@
 
 #define func_151BA518 emitActorBurstAndDebris
 
+#define func_151BC370 emitRadialMotionParticle
+
 #endif

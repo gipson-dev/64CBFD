@@ -83,6 +83,24 @@ def verify(entry, source, words, relocations, limit, recovered, owner=None):
                 word, refs = raw[i]
                 if word in (bytes.fromhex("E7AC00CC"), bytes.fromhex("E7AC00D0")):
                     normalized[i] = (bytes.fromhex("E7A2") + word[2:], refs)
+    if entry == 0x151BC370:
+        # The frame clock and velocity multiplier exchange f2 and f12.
+        normalized = raw.copy()
+        for i in (37, 52, 55, 57, 61, 64, 67, 69):
+            word, refs = raw[i]
+            bits = int.from_bytes(word, "big")
+            shift = 6 if i == 52 else 16
+            expected_reg = 2 if i in (37, 55, 61, 67) else 12
+            assert (bits >> shift) & 31 == expected_reg
+            if i == 37:
+                assert bits >> 26 == 0x31  # lwc1
+            else:
+                assert (bits & 0xFFE0003F) == 0x46000002  # mul.s
+            normalized[i] = ((bits ^ (14 << shift)).to_bytes(4, "big"), refs)
+        assert normalized == linked
+        elf = (GAME / "build/conker.us.elf").read_bytes()
+        slot = elf_slot_offset(elf, 0x80089B0C, 4)
+        assert struct.unpack_from(">I", elf, slot)[0] == entry
     assert Counter(normalized) == Counter(linked)
     with (GAME / "conker.us.bin").open("rb") as image:
         image.seek(0x2D4B0 + entry - 0x15000000)
@@ -152,6 +170,7 @@ def verify(entry, source, words, relocations, limit, recovered, owner=None):
 
 
 if __name__ == "__main__":
+    verify(0x151BC370, "src/game/generated_1E73B0.c", 132, 22, 8, set())
     verify(0x151BA518, "src/game/generated_1E73B0.c", 715, 99, 8, range(0, 0x2DC, 4))
     verify(0x150DECC0, "src/game/generated_10C170.c", 413, 57, 0, set())
     verify(0x150C01DC, "src/game/generated_EC420.c", 185, 24, 8, range(0, 0x28C, 4))
