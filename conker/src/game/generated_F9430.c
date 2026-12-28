@@ -178,7 +178,13 @@ void func_150CBF80(u8 *actor, u8 index, s32 group, u8 alpha) {
             func_1514C678(point.x, point.y, point.z, func_150ADA68() * 50.0f + 80.0f,
                           0, 255, duration, 17, 0, 0.0f, NULL, alpha);
 
+            /* IDO binds this literal to D_800A06C4 (0x415E6667).
+             * Native builds read the same slot directly after the particle call. */
+#if defined(__sgi) && !defined(__GNUC__)
+            ringSpan = 13.900001f;
+#else
             ringSpan = D_800A06C4;
+#endif
             {
                 u8 tint[3];
 

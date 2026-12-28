@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Joint surface effect direct match - 2026-12-28
+
+[Note 4652](WORKING_NOTES/4652-game-joint-surface-effect-20261228.md) removes all two guards from emitJointSurfaceEffects. The ledger contains 82,473 rows across 957 functions. All 5,919 linked functions and the complete US ROM match.
+
 ## Timed flight direct match - 2026-12-28
 
 [Note 4651](WORKING_NOTES/4651-game-timed-flight-20261228.md) removes all seven guards from emitTimedFlightBetweenEndpoints. The ledger contains 82,475 rows across 958 functions. All 5,919 linked functions and the complete US ROM match.

@@ -5,9 +5,10 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tools.pad_generated_object import ELF_HEADER, SECTION_HEADER, read_c_string
 
-# Big-endian float words from US offsets 0x244CD0, 0x245818, 0x246EB4, 0x24F000 and 0x24FF48.
+# Big-endian float words from US offsets 0x244CD0, 0x245184, 0x245818, 0x246EB4, 0x24F000 and 0x24FF48.
 POOLS = {
     "generated_EEE70": ("D_800A0210", "408147ae 3ecccccd bf666666 3dcccccd 3f666666"),
+    "generated_F9430": ("D_800A06C4", "415e6667"),
     "generated_10B7D0": ("D_800A0D58", "3e3851ec 44308000"),
     "generated_1E6260": ("D_800AA540", "418a872b 3db43958 40c90fdb 422d3333 41f1999a "
                                       "3e4ccccd 3f4ccccd 3f19999a 358637bd"),
