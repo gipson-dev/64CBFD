@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game actor texture request scheduling - 2026-12-28
+
+[Note 4690](WORKING_NOTES/4690-game-actor-texture-request-scheduling-20261228.md) removes 4 of 7 guards from consumeActorTextureRequest. Game retains 4,373 guard-free functions and the total is 4,990 of 5,919 (84.30%). The remaining 81,288 rows cover 929 functions (873 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game vertex UV initializer scheduling - 2026-12-28
 
 [Note 4689](WORKING_NOTES/4689-game-vertex-uv-initializer-scheduling-20261228.md) removes 39 of 57 guards from initializeAndRotateVertexUVs. Game retains 4,373 guard-free functions and the total is 4,990 of 5,919 (84.30%). The remaining 81,292 rows cover 929 functions (873 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

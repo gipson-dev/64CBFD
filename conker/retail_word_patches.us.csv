@@ -785,13 +785,9 @@ entrypoint,func_15007830,0x1D4,0x8FB6002C,0x8FB40024,-,-,Preserve retail registe
 entrypoint,func_15007830,0x1D8,0x8FB70030,0x8FB50028,-,-,Preserve retail register allocation in the recovered entrypoint loop,,,false
 entrypoint,func_15007830,0x1DC,0x03E00008,0x8FB6002C,-,-,Preserve retail register allocation in the recovered entrypoint loop,0x8FB70030,-,false
 entrypoint,func_15007830,0x1E0,0x27BD0038,0x03E00008,-,-,Preserve the retail epilogue and final delay slot,0x27BD0038,-,false
-generated_142560,func_15116110,0x028,0x0002C603,0x00024603,-,-,Extract byte three through retail's t0 lifetime,,,false
-generated_142560,func_15116110,0x02C,0x00024403,0x00026403,-,-,Extract byte two through retail's t4 lifetime,,,false
-generated_142560,func_15116110,0x030,0x310900FF,0x30AF7FFF,-,-,Schedule retail's selector mask before the byte masks,,,false
-generated_142560,func_15116110,0x034,0x331900FF,0x318D00FF,-,-,Mask byte two through retail's t5 lifetime,,,false
-generated_142560,func_15116110,0x038,0x30AF7FFF,0x310900FF,-,-,Mask byte three through retail's t1 lifetime,,,false
-generated_142560,func_15116110,0x040,0xAFB90014,0xAFA90014,-,-,Store byte three through retail's t1 lifetime,,,false
-generated_142560,func_15116110,0x044,0xAFA90018,0xAFAD0018,-,-,Store byte two through retail's t5 lifetime,,,false
+generated_142560,func_15116110,0x030,0x318D00FF,0x30AF7FFF,-,-,Schedule the asset mask before both independent texture byte masks,,,false
+generated_142560,func_15116110,0x034,0x310900FF,0x318D00FF,-,-,Schedule the asset mask before both independent texture byte masks,,,false
+generated_142560,func_15116110,0x038,0x30AF7FFF,0x310900FF,-,-,Schedule the asset mask before both independent texture byte masks,,,false
 game_A28B0,func_1507A4D4,0x004,0x3C180000,0x91CF0000,R_MIPS_HI16:D_800D1891,R_MIPS_LO16:D_800D1890,Load the first packed byte immediately through t7,,,false
 game_A28B0,func_1507A4D4,0x008,0x93180000,0x3C190000,R_MIPS_LO16:D_800D1891,R_MIPS_HI16:D_800D1891,Materialize the second packed byte address through t9,,,false
 game_A28B0,func_1507A4D4,0x00C,0x91CE0000,0x93280000,R_MIPS_LO16:D_800D1890,R_MIPS_LO16:D_800D1891,Load the second packed byte through t0,,,false

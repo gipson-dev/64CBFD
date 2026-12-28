@@ -822,6 +822,7 @@
 #define func_1506AD30 dispatchDueAnimationEvents
 #define func_1511D7BC applyVertexUVAnimation
 #define func_1511D9E4 initializeAndRotateVertexUVs
+#define func_15116110 consumeActorTextureRequest
 #define func_151DA6F8 createTableDrivenTrailEffect
 #define func_151EDF4C initializeMenuResources
 #define func_15179600 spawnCameraDisplaySprite

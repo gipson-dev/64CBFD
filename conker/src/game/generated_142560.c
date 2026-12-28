@@ -19,7 +19,7 @@ void func_151169B4(u8 *actor);
 u8 *func_151149AC(u32 arg0);
 u8 *func_15083E90(s32 arg0);
 f32 func_150484A0(f32 arg0, f32 arg1);
-s32 func_15195FB0();
+s32 func_15195FB0(u8 *, s32, s32, s32, s32, s32, s32);
 s32 func_15022B08(s32 recordIndex, s32 category);
 
 f32 func_151172D8(u8 *arg0, f32 arg1);
@@ -469,20 +469,22 @@ void func_15116058(TexcoordShiftRecord *record) {
     }
 }
 
-void func_15116110(u8 *arg0) {
+/* Consume the packed texture request once, even if the helper returns zero. */
+void func_15116110(u8 *actor) {
     s32 packed;
-    u16 selector;
-    u8 byte3;
-    u8 byte2;
+    u16 assetId;
+    s16 field12;
+    s16 field13;
 
-    if (*(s32 *) (arg0 + 0x7C) == 0) {
-        packed = *(s32 *) (arg0 + 0x3C);
-        selector = packed & 0x7FFF;
-        byte3 = packed >> 24;
-        byte2 = packed >> 16;
-        *(s32 *) (arg0 + 0x7C) = func_15195FB0(
-            arg0, selector, packed >> 15, -1, 0, byte3, byte2);
-        *(s32 *) (arg0 + 0x3C) = 0;
+    if (*(s32 *)(actor + 0x7C) == 0) {
+        packed = *(s32 *)(actor + 0x3C);
+        assetId = packed & 0x7FFF;
+        field12 = packed >> 24;
+        field13 = packed >> 16;
+        /* The size argument keeps the full signed shift, including both fields. */
+        *(s32 *)(actor + 0x7C) = func_15195FB0(
+            actor, assetId, packed >> 15, -1, 0, field12 & 0xFF, field13 & 0xFF);
+        *(s32 *)(actor + 0x3C) = 0;
     }
 }
 
