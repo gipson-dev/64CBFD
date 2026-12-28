@@ -35,7 +35,7 @@ and cross-project boundaries are maintained separately in the
 
 ## Status
 
-Snapshot verified on 2026-12-24. "Converted" counts functions with C source.
+Snapshot verified on 2026-12-28. "Converted" counts functions with C source.
 "Byte-exact" counts linked matches, including guarded matches. See
 [Current Decomp Status](DOCS/CURRENT_STATUS.md) for the detailed handoff.
 
@@ -52,6 +52,19 @@ Snapshot verified on 2026-12-24. "Converted" counts functions with C source.
 | Init | `[########################]` 492 / 492 (100.00%) | 0 | 0 |
 | Game | `[########################]` 5,246 / 5,246 (100.00%) | 0 | 0 |
 | Debugger | `[########################]` 181 / 181 (100.00%) | 0 | 0 |
+
+### Matching guards
+
+The bars show the share of converted functions that match without guards.
+Each guarded function counts once, even when it has multiple entries in the
+[US word patch table](conker/retail_word_patches.us.csv).
+
+| Section | Guard-free matches | Guarded functions | Guard rows |
+| --- | ---: | ---: | ---: |
+| Total | `[####################----]` 5,014 / 5,919 (84.71%) | 905 | 79,982 |
+| Init | `[#####################---]` 439 / 492 (89.23%) | 53 | 7,168 |
+| Game | `[####################----]` 4,395 / 5,246 (83.78%) | 851 | 72,810 |
+| Debugger | `[#######################-]` 180 / 181 (99.45%) | 1 | 4 |
 
 ### Assembly retained in the US build
 
