@@ -216,11 +216,13 @@ Vtx *func_150CD59C(void *inputOwner, s16 view) {
             matrix[3][2] += owner->velocityZ;
         }
         for (i = 0; i < 4; i++) {
-            func_150A7960(matrix, corners[i][0], corners[i][1], zero,
-                         &corners[i][0], &corners[i][1], &corners[i][2]);
-            cursor->v.ob[0] = (s32)corners[i][0];
-            cursor->v.ob[1] = (s32)corners[i][1];
-            cursor->v.ob[2] = (s32)corners[i][2];
+            /* Transform each corner in place before narrowing it to vertex coordinates. */
+            f32 *const point = &corners[i][0];
+            func_150A7960(matrix, point[0], point[1], zero,
+                         &point[0], &point[1], &point[2]);
+            cursor->v.ob[0] = (s32)point[0];
+            cursor->v.ob[1] = (s32)point[1];
+            cursor->v.ob[2] = (s32)point[2];
             cursor->v.flag = 0;
             cursor++;
         }

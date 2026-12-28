@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game transformed quad - 2026-12-28
+
+[Note 4755](WORKING_NOTES/4755-game-transformed-quad-direct-20261228.md) retires 48 guards from buildTransformedQuadVertices. Game now has 4,398 of 5,246 guard-free functions (83.84%) and the total is 5,017 of 5,919 (84.76%). The remaining 79,926 rows cover 902 functions (848 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game motion intensity - 2026-12-28
 
 [Note 4754](WORKING_NOTES/4754-game-motion-intensity-20261228.md) retires seven guards from setMotionTargetIntensity. Game now has 4,397 of 5,246 guard-free functions (83.82%) and the total is 5,016 of 5,919 (84.74%). The remaining 79,974 rows cover 903 functions (849 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

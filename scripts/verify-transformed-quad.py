@@ -1,4 +1,4 @@
-"""Verify the quad join, loop guards and original slot against fresh IDO output."""
+"""Verify the quad join, guard-free loop and original slot against fresh IDO output."""
 import argparse
 import csv
 from pathlib import Path
@@ -34,29 +34,18 @@ def verify(test, symbolic):
     test.assertEqual((len(code), len(fitted), len(refs)), (len(retail), len(retail), 5))
     with (game / "retail_word_patches.us.csv").open(newline="") as stream:
         rows = [row for row in csv.DictReader(stream) if row["function"] == name]
-    offsets = [int(row["offset"], 0) for row in rows]
-    test.assertEqual(len(offsets), 48)
-    test.assertEqual(min(offsets), 75 * 4)
-    test.assertEqual(max(offsets), 140 * 4)
-    changes = [i for i in range(0, len(code), 4)
-               if code[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
-    test.assertEqual(changes, offsets)
-    for row, i in zip(rows, offsets):
-        for key, data, table in (("expected", code, refs), ("replacement", fitted, bindings)):
-            test.assertEqual(int(row[key], 0), struct.unpack_from(">I", data, i)[0])
-            label = "|".join(f"{kind}:{symbol}" for kind, symbol in table.get(i, []))
-            test.assertEqual(row[key + "_relocations"], label or "-")
+    test.assertEqual(rows, [])
+    test.assertEqual((code, refs), (fitted, bindings))
     symbols = {n: r[1] for _, n, r, _ in symbol_rows(elf) if n}
     original = struct.unpack(">151I", retail)
     raw_words = tuple(bound_blob(code, refs, symbols))
     test.assertEqual(tuple(bound_blob(fitted, bindings, symbols)), original)
     # Both buffer paths must set the same FP zero before joining at the width load.
-    test.assertEqual(raw_words[:75], original[:75])
+    test.assertEqual(raw_words, original)
     test.assertEqual(raw_words[40], 0x4480A000)
     test.assertEqual(raw_words[43], raw_words[40])
     test.assertEqual(raw_words[45], 0xC604002C)
-    test.assertEqual(raw_words[141:], original[141:])
-    print("151 words, five bindings, 48 remaining guards and linked slot verified")
+    print("151 words, five bindings, zero guards and linked slot verified")
     if symbolic:
         # The historical proof imports the frozen n385 symbol table.
         from tools.tests.game_transformed_quad_150cd59c_match_symbolic import prove
