@@ -54,15 +54,14 @@ f32 sinf(f32);
 
 /* Deform both vertex banks from their phases, then advance each wave once. */
 void func_15179DB0(u8 index) {
-    Vtx *vertices[2];
-    f32 *phases[2];
-    f32 *steps[2];
     WaveState15179DB0 *state;
     s16 displacement;
-    s32 edge;
     s32 i;
     s32 j;
     f32 factor;
+    Vtx *vertices[2];
+    f32 *phases[2];
+    f32 *steps[2];
 
     state = &D_8008D0B0[index];
     vertices[1] = D_800DDE80[index].first;
@@ -76,12 +75,13 @@ void func_15179DB0(u8 index) {
         displacement = (s32)(sinf(*phases[i] * factor) * state->amplitude);
         vertices[i][2].v.ob[0] = displacement;
         vertices[i][3].v.ob[0] = displacement;
-        edge = -(displacement >> 1);
+        /* Negate after shifting so negative odd displacements round as on MIPS. */
+        displacement = -(displacement >> 1);
         for (j = 0; j < 7; j++) {
-            vertices[i][D_800A7210[j]].v.ob[0] = edge;
+            vertices[i][D_800A7210[j]].v.ob[0] = displacement;
         }
-        vertices[i][6].v.ob[0] = edge + 18;
-        vertices[i][8].v.ob[0] = edge - 18;
+        vertices[i][6].v.ob[0] = displacement + 18;
+        vertices[i][8].v.ob[0] = displacement - 18;
         *phases[i] += *steps[i];
         if (*phases[i] >= 360.0f) {
             *phases[i] -= 360.0f;

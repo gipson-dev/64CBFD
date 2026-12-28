@@ -1,0 +1,11 @@
+# Game wave vertex - 2026-12-28
+
+[deformWaveVertices](../../conker/src/game/generated_1A7260.c#L56) (func_15179DB0) now emits 137 of 140 words directly. The loop reuses the signed displacement after writing the center vertices. The arithmetic right shift precedes negation, so the edge value ranges from -16383 through 16384 and fits in s16. The seven indexed stores and the final two offsets retain their overwrite order. Both vertex banks and the degree factor are captured before the first sine call. The phase, step and amplitude remain live.
+
+The ordinary IDO profile now produces all 15 retail symbol bindings and the retail loop schedule. Declaring the three pointer arrays after the scalar locals places them at SP+0x5C, SP+0x64 and SP+0x6C. [Note 2439](2439-game-wave-vertex-deformation-guarded-match-20261114.md) used 72 guards. Only words 0, 1 and 139 remain guarded, changing the 0x88-byte frame to 0x80 and preserving the absolute incoming argument home. The compact and fitted objects enumerate relocations in different orders. Both resolve correctly in ELF order.
+
+[Verification](../../scripts/verify-wave-vertex.py) checked all 140 instructions, 2,672 valid guest cases, eight conversion boundaries, 216 retail versus fitted fault prefixes, 24 caller cases and 84 cases connected to the original sine routine. The native 32-bit harness passed 742 cases at each of -O0, -O2 and -O3 under UBSan with three alias layouts and six effective controls. Native cases cover valid conversions and indices 8 and 9. The native alias check passed for 788 names. The ten neighboring compact functions and normalized pools were unchanged. The effect piece renderer and viewport wrapper regressions passed again.
+
+The separate slot-byte updater experiment left the 74-word ledger intact. Of those checks 47 already compare identical words. The tested source alternatives did not recover the retail saved-register allocation.
+
+Compared with f8a3e28c3 all 1,475 production objects stayed byte-identical. Independent and production links preserved the entire ELF including 20,292 symbols, map, binary and progress CSV. The assembly audit retained 132 entries. The 67,108,864-byte US ROM verified against SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a.

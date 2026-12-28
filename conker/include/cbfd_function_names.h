@@ -119,6 +119,7 @@
 
 #define func_1515F008 readFixedMatrixElement
 #define func_15155CFC drawAttachedActorEffect
+#define func_15179DB0 deformWaveVertices
 #define func_1517A3A0 drawEffectPiece
 #define func_1517A9A8 setupCachedEffectVariant
 #define func_1517AB7C appendPieceViewportCommands
