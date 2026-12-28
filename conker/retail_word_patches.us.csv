@@ -21596,37 +21596,29 @@ game_1944C0,func_15167C58,0xE8,0x03081021,0x03191021,-,-,Normalize animation ren
 game_1944C0,func_15167C58,0xEC,0x8C590000,0x8C490004,-,-,Normalize animation renderer register allocation and table-read schedule,,,false
 game_1944C0,func_15167C58,0xF0,0x8C490004,0x8C480000,-,-,Normalize animation renderer register allocation and table-read schedule,,,false
 game_1944C0,func_15167C58,0xFC,0x03293025,0x01283025,-,-,Normalize animation renderer register allocation and table-read schedule,,,false
-game_3BA70,func_1500E5C0,0x24,0x3C030000,0x3C030000,R_MIPS_HI16:D_800E0950,R_MIPS_HI16:D_800E0964,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0x28,0x24630014,0x24630000,R_MIPS_LO16:D_800E0950,R_MIPS_LO16:D_800E0964,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0x70,0x3C040000,0x3C010000,R_MIPS_HI16:D_800D992A,R_MIPS_HI16:D_800D9939,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0x74,0x3C010000,0x3C030000,R_MIPS_HI16:D_800D9939,R_MIPS_HI16:D_800D992A,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0x78,0x24840000,0x3C020000,R_MIPS_LO16:D_800D992A,R_MIPS_HI16:D_800D993A,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0x7C,0xA0200000,0x3C040000,R_MIPS_LO16:D_800D9939,R_MIPS_HI16:D_800D9946,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0x80,0x3C030000,0x24840000,R_MIPS_HI16:D_800D993A,R_MIPS_LO16:D_800D9946,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0x84,0x24630000,0x24420000,R_MIPS_LO16:D_800D993A,R_MIPS_LO16:D_800D993A,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0x88,0x00801025,0x24630000,-,R_MIPS_LO16:D_800D992A,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0x8C,0xA0400001,0xA0200000,-,R_MIPS_LO16:D_800D9939,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0x90,0xA0600001,0x24420004,-,-,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0x94,0xA0400002,0xA0600001,-,-,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0x98,0xA0600002,0xA040FFFD,-,-,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0x9C,0xA0400003,0xA0600002,-,-,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0xA0,0xA0600003,0xA040FFFE,-,-,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0xA4,0xA0400000,0xA0600003,-,-,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0xA8,0x24420004,0xA040FFFF,-,-,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0xAC,0x248E000C,0x24630004,-,-,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0xB0,0xA0600000,0xA060FFFC,-,-,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0xB4,0x144EFFF5,0x1444FFF6,-,-,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0xB8,0x24630004,0xA040FFFC,-,-,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0xFC,0x3C020000,0x3C030000,R_MIPS_HI16:D_800D9950,R_MIPS_HI16:D_800D9950,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0x100,0x24420000,0x24630000,R_MIPS_LO16:D_800D9950,R_MIPS_LO16:D_800D9950,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0x104,0xA0400002,0xA0600002,-,-,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0x108,0xA0400001,0xA0600001,-,-,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0x10C,0xA0400000,0xA0600000,-,-,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0x114,0x3C030000,0x3C040000,R_MIPS_HI16:D_800D9AA0,R_MIPS_HI16:D_800D9AA0,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0x11C,0x24630000,0x24840000,R_MIPS_LO16:D_800D9AA0,R_MIPS_LO16:D_800D9AA0,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0x120,0xAC600000,0xAC800000,-,-,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0x124,0xAC600004,0xAC800004,-,-,Normalize session reset register allocation and store schedule,,,false
-game_3BA70,func_1500E5C0,0x128,0xAC600008,0xAC800008,-,-,Normalize session reset register allocation and store schedule,,,false
+game_3BA70,func_1500E5C0,0x24,0x3C030000,0x3C030000,R_MIPS_HI16:D_800E0950,R_MIPS_HI16:D_800E0964,Bind the counter array end,,,false
+game_3BA70,func_1500E5C0,0x28,0x24630014,0x24630000,R_MIPS_LO16:D_800E0950,R_MIPS_LO16:D_800E0964,Bind the counter array end,,,false
+game_3BA70,func_1500E5C0,0x7C,0x3C040000,0x3C040000,R_MIPS_HI16:D_800D993A,R_MIPS_HI16:D_800D9946,Schedule the paired clear and bind its end,,,false
+game_3BA70,func_1500E5C0,0x80,0xA0200000,0x24840000,R_MIPS_LO16:D_800D9939,R_MIPS_LO16:D_800D9946,Schedule the paired clear and bind its end,,,false
+game_3BA70,func_1500E5C0,0x84,0x2484000C,0x24420000,R_MIPS_LO16:D_800D993A,R_MIPS_LO16:D_800D993A,Schedule the paired clear and bind its end,,,false
+game_3BA70,func_1500E5C0,0x88,0x24420000,0x24630000,R_MIPS_LO16:D_800D993A,R_MIPS_LO16:D_800D992A,Schedule the paired clear and bind its end,,,false
+game_3BA70,func_1500E5C0,0x8C,0x24630000,0xA0200000,R_MIPS_LO16:D_800D992A,R_MIPS_LO16:D_800D9939,Schedule the paired clear and bind its end,,,false
+game_3BA70,func_1500E5C0,0xBC,0x3C010000,0x3C020000,R_MIPS_HI16:D_800D9890,R_MIPS_HI16:D_800D98D0,Schedule the pointer table base around the two scalar resets,,,false
+game_3BA70,func_1500E5C0,0xC0,0xA0200000,0x24420000,R_MIPS_LO16:D_800D9890,R_MIPS_LO16:D_800D98D0,Schedule the pointer table base around the two scalar resets,,,false
+game_3BA70,func_1500E5C0,0xC4,0x3C010000,0x3C010000,R_MIPS_HI16:D_800D9894,R_MIPS_HI16:D_800D9890,Schedule the pointer table base around the two scalar resets,,,false
+game_3BA70,func_1500E5C0,0xC8,0x3C020000,0xA0200000,R_MIPS_HI16:D_800D98D0,R_MIPS_LO16:D_800D9890,Schedule the pointer table base around the two scalar resets,,,false
+game_3BA70,func_1500E5C0,0xCC,0xAC200000,0x3C010000,R_MIPS_LO16:D_800D9894,R_MIPS_HI16:D_800D9894,Schedule the pointer table base around the two scalar resets,,,false
+game_3BA70,func_1500E5C0,0xD0,0x24420000,0xAC200000,R_MIPS_LO16:D_800D98D0,R_MIPS_LO16:D_800D9894,Schedule the pointer table base around the two scalar resets,,,false
+game_3BA70,func_1500E5C0,0xFC,0x3C020000,0x3C030000,R_MIPS_HI16:D_800D9950,R_MIPS_HI16:D_800D9950,Normalize the two post-call array base registers,,,false
+game_3BA70,func_1500E5C0,0x100,0x24420000,0x24630000,R_MIPS_LO16:D_800D9950,R_MIPS_LO16:D_800D9950,Normalize the two post-call array base registers,,,false
+game_3BA70,func_1500E5C0,0x104,0xA0400002,0xA0600002,-,-,Normalize the two post-call array base registers,,,false
+game_3BA70,func_1500E5C0,0x108,0xA0400001,0xA0600001,-,-,Normalize the two post-call array base registers,,,false
+game_3BA70,func_1500E5C0,0x10C,0xA0400000,0xA0600000,-,-,Normalize the two post-call array base registers,,,false
+game_3BA70,func_1500E5C0,0x114,0x3C030000,0x3C040000,R_MIPS_HI16:D_800D9AA0,R_MIPS_HI16:D_800D9AA0,Normalize the two post-call array base registers,,,false
+game_3BA70,func_1500E5C0,0x11C,0x24630000,0x24840000,R_MIPS_LO16:D_800D9AA0,R_MIPS_LO16:D_800D9AA0,Normalize the two post-call array base registers,,,false
+game_3BA70,func_1500E5C0,0x120,0xAC600000,0xAC800000,-,-,Normalize the two post-call array base registers,,,false
+game_3BA70,func_1500E5C0,0x124,0xAC600004,0xAC800004,-,-,Normalize the two post-call array base registers,,,false
+game_3BA70,func_1500E5C0,0x128,0xAC600008,0xAC800008,-,-,Normalize the two post-call array base registers,,,false
 generated_131620,func_151041E4,0x14,0x5040000B,0x5040000C,-,-,Normalize type-0x64 timer callback register and instruction schedule,,,false
 generated_131620,func_151041E4,0x18,0x8CC30010,0x8CCE0010,-,-,Normalize type-0x64 timer callback register and instruction schedule,,,false
 generated_131620,func_151041E4,0x1C,0x10410052,0x10410053,-,-,Normalize type-0x64 timer callback register and instruction schedule,,,false

@@ -494,6 +494,7 @@
 #define func_151A85D4 freeObjectWithCallback
 
 #define func_1500E470 initializeGameSystems
+#define func_1500E5C0 resetGameSessionState
 #define func_1500E8C0 startMotionPresetAndSound
 
 #define func_15131828 writeRecordOffsetsThenAdvancePhases

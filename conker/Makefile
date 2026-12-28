@@ -1403,13 +1403,11 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_197C20.c.o: $(SRC_DIR)/game/generated_197
 endif
 
 ifeq ($(VERSION),us)
-# Keep the session reset's retail loop profile local to that function.
 $(BUILD_DIR)/$(SRC_DIR)/game_3BA70.c.o: $(SRC_DIR)/game_3BA70.c $(RETAIL_LAYOUT) ../tools/pad_c_object.py ../tools/pad_generated_object.py retail_word_patches.us.csv include/variables.h include/structs.h include/functions.h Makefile
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<
-	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) -Wo,-loopunroll,0 $(MIPSBIT) -o $@.reset.compact $<
-	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) game_3BA70 $@.padded.s --function-object func_1500E5C0=$@.reset.compact --word-patches retail_word_patches.us.csv $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL))
+	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) game_3BA70 $@.padded.s --word-patches retail_word_patches.us.csv $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL))
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
-	rm -f $@.compact $@.reset.compact $@.padded.s
+	rm -f $@.compact $@.padded.s
 endif
 
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1B0740.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A72F0

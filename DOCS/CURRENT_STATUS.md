@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game session reset - 2026-12-28
+
+[Note 4705](WORKING_NOTES/4705-game-session-reset-scheduling-20261228.md) reduces resetGameSessionState from 31 guards to 23 and removes its second compile. Game retains 4,379 guard-free functions and the total is 4,997 of 5,919 (84.42%). The remaining 81,089 rows cover 922 functions (867 Game, 54 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game menu slot flags - 2026-12-28
 
 [Note 4704](WORKING_NOTES/4704-game-menu-slot-flags-scheduling-20261228.md) retires all nine guards from markMenuResourceSlots. Game now has 4,379 guard-free functions and the total is 4,997 of 5,919 (84.42%). The remaining 81,097 rows cover 922 functions (867 Game, 54 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
