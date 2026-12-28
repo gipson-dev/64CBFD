@@ -76,11 +76,12 @@ u16 *func_1509B570(s32 arg0) {
 struct248 *func_1509B5AC(s32 scriptId, s32 force) {
     struct248 *node;
     node = (struct248 *)func_1509B704((s16)scriptId);
-    if (force == 0 && (((u8 *)D_800D2E4C)[scriptId >> 3] & (1 << (scriptId & 7)))) return NULL;
+    /* Test the full script ID here. Insertion can change the bitmap and node flags. */
+    if (force == 0 && (*((scriptId >> 3) + (u8 *)D_800D2E4C) & (1 << (scriptId & 7)))) return NULL;
     if (node == NULL) {
         node = func_1509B8FC((s16)scriptId);
         func_1509B810((ScriptNodeC8950 *)node);
-        if ((((u8 *)D_800D2E4C)[(s32)(node->unk0 & 0xFFFF03FF) >> 3] &
+        if ((*(((s32)(node->unk0 & 0xFFFF03FF) >> 3) + (u8 *)D_800D2E4C) &
              (1 << ((node->unk0 & 0xFFFF03FF) & 7))) == 0) {
             D_8003C8E0 = 0x06000000;
             func_150ADAF0(node, 0);

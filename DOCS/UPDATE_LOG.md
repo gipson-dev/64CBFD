@@ -1,5 +1,9 @@
 # Update Log
 
+## Game script node acquisition - 2026-12-28
+
+[Note 4674](WORKING_NOTES/4674-game-script-node-acquire-20261228.md) removes all six guards from acquireScriptNode. Game reaches 4,364 guard-free functions and the total reaches 4,981 of 5,919 (84.15%). The remaining 81,813 rows cover 938 functions (882 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game record mode registry - 2026-12-28
 
 [Note 4673](WORKING_NOTES/4673-game-record-mode-registry-20261228.md) removes all 64 guards from registerAndPropagateRecordMode. Game reaches 4,363 guard-free functions and the total reaches 4,980 of 5,919 (84.14%). The remaining 81,819 rows cover 939 functions (883 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
