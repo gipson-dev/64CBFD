@@ -11,8 +11,8 @@ sys.path.insert(0, str(ROOT))
 from tools.experiments.game_actor_state_tick_integration import elf_slot_offset, symbol_rows
 from tools.experiments.game_paired_ground_constructor_match import payload
 from tools.experiments.game_path_heading_turn_roles import bound_blob
-from tools.experiments.game_remaining_donor_candidates import compile_owner
-from tools.tests import game_owner_packet_1514eecc_match_closed as proof
+from verify_ido_slots import compile_literal_slot
+from tools.tests import game_owner_packet_1514eecc_match_native as native
 from tools.tests import game_owner_packet_1514eecc_match_guest as guest
 
 GAME = ROOT / 'conker'
@@ -20,36 +20,13 @@ OWNER = Path('src/game/generated_179F30.c')
 NAME = 'func_1514EECC'
 
 
-def verify(tmp, source, manifest):
-    obj, _ = compile_owner(ROOT, tmp, source.read_text(), 'current')
-    raw, refs = payload(obj, NAME)
+def verify(tmp):
+    raw, refs = compile_literal_slot(tmp, 'build/src/game/generated_179F30.c.o',
+                                     'extended_owner_packet', 'D_800A5E48', 0.15, guest.ENTRY, 580)
     target, bindings = payload(GAME / 'build' / OWNER.with_suffix('.c.o'), NAME)
-    assert len(raw) == len(target) == 580 and len(refs) == len(bindings) == 17
-    words = struct.unpack('>145I', raw)
-    wanted = struct.unpack('>145I', target)
-    with manifest.open() as stream:
-        rows = [r for r in csv.DictReader(stream) if r['function'] == NAME]
-    offsets = {4*i for i in range(145) if words[i] != wanted[i] or refs.get(4*i) != bindings.get(4*i)}
-    assert len(rows) == len(offsets) == 66
-    assert offsets == {int(r['offset'], 16) for r in rows}
-    for row in rows:
-        i = int(row['offset'], 16) // 4
-        assert (words[i], wanted[i]) == (int(row['expected'], 16), int(row['replacement'], 16))
-
-    # Only five operations still need reordering after restoring frame and COP1 roles.
-    ops = [(proof.canonical(w, i), tuple(refs.get(i*4, []))) for i, w in enumerate(words)]
-    goal = [(w, tuple(bindings.get(i*4, []))) for i, w in enumerate(wanted)]
-    assert [i for i in range(145) if ops[i] != goal[i]] == list(range(40, 45))
-    effects = proof.annotate(ops[32:139])
-    order = list(range(145))
-    for i in range(40, 45):
-        j = next(j for j in range(i, 45) if ops[order[j]] == goal[i])
-        while j > i:
-            left, right = order[j-1:j+1]
-            assert proof.independent(effects[left-32], effects[right-32])
-            order[j-1:j+1] = [right, left]
-            j -= 1
-    assert [ops[i] for i in order] == goal
+    assert (raw, refs) == (target, bindings) and len(refs) == 17
+    with (GAME / 'retail_word_patches.us.csv').open() as stream:
+        assert not any(r['function'] == NAME for r in csv.DictReader(stream))
 
     elf = (GAME / 'build/conker.us.elf').read_bytes()
     rom = (GAME / 'conker.us.bin').read_bytes()
@@ -61,6 +38,12 @@ def verify(tmp, source, manifest):
         pos = elf_slot_offset(elf, address, size)
         assert elf[pos:pos+size] == rom[offset:offset+size]
         return struct.unpack_from(f'>{count}I', rom, offset)
+
+    # Check the literal and the indirect caller in the linked image and US ROM.
+    for address, value in [(0x800A5E48, 0x3E19999A), (0x8008AA70 + 28*4, guest.ENTRY)]:
+        pos = elf_slot_offset(elf, address, 4)
+        offset = address - 0x80082B20 + 0x2275E0
+        assert elf[pos:pos+4] == rom[offset:offset+4] == struct.pack('>I', value)
 
     original = retail(guest.ENTRY, 145)
     assert tuple(bound_blob(target, bindings, symbols)) == original
@@ -76,9 +59,22 @@ def verify(tmp, source, manifest):
                 machine.run().verify(guest.reference(machine.initial, case))
                 seen.update(machine.visits)
     assert count == 658 and set(range(guest.ENTRY, guest.ENTRY+580, 4)) <= seen
-    print(count, 'cases per stream, 145 words visited, 66 guards verified')
+    print(count, 'cases per stream, 145 words visited, 17 bindings, zero guards')
+
+    # Supply the live split sources in the layout expected by the Note 2932 harness.
+    owner = (GAME / OWNER).read_text()
+    common = owner[owner.index('typedef struct { f32 v[6];'):owner.index('extern f32 D_800A5E08')]
+    header = (GAME / 'include/game/owner_packet.h').read_text()
+    packet = header[header.index('typedef struct {\n'):header.index('#endif')]
+    pos = common.index('typedef struct { PacketRuntime1514 runtime;')
+    common = common[:pos] + packet + common[pos:]
+    unit = (GAME / OWNER.parent / 'extended_owner_packet.c').read_text()
+    (tmp / 'selected-source-v24.c').write_text(
+        common + 'extern f32 D_800A5E08;\n' + unit[unit.index('/* Extended descriptor fields'):])
+    with patch.object(native, 'O', tmp), patch.object(native, 'B', ROOT), patch.object(native, 'R', ROOT):
+        native.main()
 
 
 if __name__ == '__main__':
-    with tempfile.TemporaryDirectory(dir=GAME / 'build') as folder:
-        verify(Path(folder), GAME / OWNER, GAME / 'retail_word_patches.us.csv')
+    with tempfile.TemporaryDirectory(dir='/tmp') as folder:
+        verify(Path(folder))

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game extended owner packet - 2026-12-28
+
+[Note 4633](WORKING_NOTES/4633-game-extended-owner-packet-20261228.md) removes all 66 guards from attachExtendedOwnerPacket. The ledger has 83,046 rows across 972 functions. All 5,919 linked functions and the complete US ROM still match.
+
 ## Init channel state scheduling - 2026-12-28
 
 [Note 4632](WORKING_NOTES/4632-init-channel-state-scheduling-20261228.md) reduces initializeAudioChannelState from 27 guards to 24. The ledger has 83,112 rows across 973 functions. All 5,919 linked functions and the complete US ROM still match.
