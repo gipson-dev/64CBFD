@@ -1134,4 +1134,6 @@
 #define func_150BE9B0 queryActorPointHeight
 #define func_150BEC30 queryAlternateActorPointHeight
 
+#define func_150163D0 loadActorBoundaryGroups
+
 #endif

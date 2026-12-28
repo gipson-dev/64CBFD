@@ -100,17 +100,7 @@ void func_1505A770(struct127 *actor) {
     }
 }
 
-typedef struct {
-    s16 x, z, bottom, height;
-    u16 radiusFlags;
-} ActorBoundary;
-
-typedef struct {
-    ActorBoundary *entries;
-    u16 count, id;
-} ActorBoundaryGroup;
-
-extern ActorBoundaryGroup *D_800D18B0;
+#include "game/actor_boundary.h"
 extern f32 D_80099438;
 f32 sqrtf(f32);
 

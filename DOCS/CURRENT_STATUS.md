@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game actor boundary loader direct match - 2026-12-27
+
+[Note 4617](WORKING_NOTES/4617-game-actor-boundary-loader-20261227.md) removes all 52 guards from loadActorBoundaryGroups. Compiler-only matches now total 4,321 of 5,246 in Game and 4,938 of 5,919 overall. The remaining 83,470 rows cover 981 functions. The full US ROM still matches retail.
+
 ## Game actor point selectors direct match - 2026-12-27
 
 [Note 4616](WORKING_NOTES/4616-game-actor-point-selectors-20261227.md) removes all 34 guards from the two actor point height selectors. Compiler-only matches now total 4,320 of 5,246 in Game and 4,937 of 5,919 overall. The remaining 83,522 rows cover 982 functions. The full US ROM still matches retail.
