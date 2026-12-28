@@ -1106,4 +1106,7 @@
 
 #define func_15004CE0 relocateSceneDisplayListAddresses
 
+#define func_150497E0 evaluateRouteCubic
+#define func_150498A4 evaluateRouteCubicWithSlope
+
 #endif

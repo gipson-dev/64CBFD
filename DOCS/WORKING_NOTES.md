@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game route cubic scheduling - 2026-12-27
+
+[Note 4600](WORKING_NOTES/4600-game-route-cubic-scheduling-20261227.md) removes 48 guards across the two route cubic helpers, leaving 7 and 24 respectively. There are 990 guarded functions remaining. Game has 4,313 of 5,246 compiler-only matches (82.22%). The total is 4,929 of 5,919 (83.27%). All linked C functions and the complete US ROM match retail.
+
 ## Game scene display list cursor - 2026-12-27
 
 [Note 4599](WORKING_NOTES/4599-game-scene-display-list-cursor-20261227.md) retires one cursor addition guard in relocateSceneDisplayListAddresses. Nine guards remain in that routine. There are 990 guarded functions remaining. Game has 4,313 of 5,246 compiler-only matches (82.22%). The total is 4,929 of 5,919 (83.27%). All linked C functions and the complete US ROM match retail.
