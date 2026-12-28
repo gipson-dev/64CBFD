@@ -356,6 +356,7 @@
 
 #define func_1503F4B0 submitNodeTransform
 
+#define func_150AEDF8 handleInlineOwnerIdentity
 #define func_150AFBF4 updateAngularState
 
 #define func_15044B78 testOrientedPlayerOverlap

@@ -1,5 +1,9 @@
 # Update Log
 
+## Game inline owner identity - 2026-12-28
+
+[Note 4708](WORKING_NOTES/4708-game-inline-owner-identity-scheduling-20261228.md) reduces handleInlineOwnerIdentity from eleven guards to one. Game retains 4,380 guard-free functions and the total is 4,999 of 5,919 (84.46%). The remaining 81,057 rows cover 920 functions (866 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game route placement - 2026-12-28
 
 [Note 4707](WORKING_NOTES/4707-game-actor-route-snap-scheduling-20261228.md) retires the last three guards from snapActorToRoute. Game now has 4,380 guard-free functions and the total is 4,999 of 5,919 (84.46%). The remaining 81,067 rows cover 920 functions (866 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

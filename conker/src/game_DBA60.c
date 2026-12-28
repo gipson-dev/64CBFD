@@ -275,19 +275,21 @@ void func_150AEDF8(struct260 *record, s32 eventAddress, u8 command) {
     InlineOwnerIdentityDBA60 *state = (InlineOwnerIdentityDBA60 *)(owner + 0x28);
     u8 *event = (u8 *)eventAddress;
     s32 code = command;
+    s32 firstIdentity;
 
     if (command == 0x2D) {
-        s32 current = state->value;
-        s32 first = *(s32 *)event;
-        if (first == current) {
+        s32 currentIdentity = state->value;
+        firstIdentity = *(s32 *)event;
+        if (firstIdentity == currentIdentity) {
             state->value = *(s32 *)(event + 4);
             state->key = event[9];
-        } else if (*(s32 *)(event + 4) == current) {
-            state->value = first;
+        } else if (*(s32 *)(event + 4) == currentIdentity) {
+            state->value = firstIdentity;
             state->key = event[8];
         }
     } else if (code == 0) {
-        if (*(s32 *)event == state->value || state->key == event[4]) {
+        firstIdentity = *(s32 *)event;
+        if (firstIdentity == state->value || state->key == event[4]) {
             func_1516972C((struct102 *)owner);
         }
     }
