@@ -1,5 +1,9 @@
 # Update Log
 
+## Game route queries - 2026-12-28
+
+[Note 4715](WORKING_NOTES/4715-game-route-queries-direct-20261228.md) removes all 20 guards from script queries 11 and 12. Game now has 4,383 of 5,246 guard-free functions (83.55%) and the total is 5,002 of 5,919 (84.51%). The remaining 80,857 rows cover 917 functions (863 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game weighted emitter - 2026-12-28
 
 [Note 4714](WORKING_NOTES/4714-game-weighted-emitter-scheduling-20261228.md) reduces emitWeightedEventChildren from 54 guards to 14. Game retains 4,381 of 5,246 guard-free functions (83.51%) and the total remains 5,000 of 5,919 (84.47%). The remaining 80,877 rows cover 919 functions (865 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

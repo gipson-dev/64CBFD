@@ -1120,26 +1120,26 @@ s32 func_15088218(s32 index) {
                  (u32)((whole = *(s16 *)(record + 0x24)) * 16));
 }
 
-s32 func_15088270(s32 arg0) {
-    u8 *temp_v1 = D_800872A0;
-    s32 idx = arg0;
+/* Script query 11 truncates the projected rate toward zero. */
+s32 func_15088270(s32 index) {
+    u8 *record;
 
-    if (temp_v1 == 0) {
+    if (D_800872A0 == 0) {
         return 0;
     }
-    arg0 = idx * 0x84 + (s32) temp_v1;
-    return (s32) *(f32 *) (arg0 + 0x14);
+    record = D_800872A0 + index * 0x84;
+    return (s32)*(f32 *)(record + 0x14);
 }
 
-s32 func_150882B0(s32 arg0) {
-    u8 *temp_v1 = D_800872A0;
-    s32 idx = arg0;
+/* Script query 12 returns the signed lap counter, including negative values. */
+s32 func_150882B0(s32 index) {
+    u8 *record;
 
-    if (temp_v1 == 0) {
+    if (D_800872A0 == 0) {
         return 0;
     }
-    arg0 = idx * 0x84 + (s32) temp_v1;
-    return *(s8 *) (arg0 + 0x27);
+    record = D_800872A0 + index * 0x84;
+    return *(s8 *)(record + 0x27);
 }
 
 /* Pack the first matching non-self slot with its quantized separation. */

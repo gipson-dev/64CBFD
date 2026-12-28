@@ -331,6 +331,8 @@
 #define func_151B3F28 readLinkedOwnerPosition
 
 #define func_15088218 getRecordValueInSixteenths
+#define func_15088270 getRouteProjectedRate
+#define func_150882B0 getRouteLapCount
 #define func_150597FC requestActorInteraction
 
 #define func_15023DE0 findSequenceEventBracket
