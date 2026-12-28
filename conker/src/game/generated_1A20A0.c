@@ -720,8 +720,6 @@ void func_1517685C(Particle15175390 *record) {
 /* Fade and dispatch an active particle, selecting its state-dependent model. */
 void func_15176B84(Particle15175390 *record) {
     s32 opacity;
-    u32 remainder;
-    f32 height;
     if (((ModelRow15176B84 *)D_800DDE80)[record->variant][0] == NULL || D_800DDF78[record->variant] == 0) {
         func_1516972C(record);
         return;
@@ -750,11 +748,20 @@ void func_15176B84(Particle15175390 *record) {
             if (func_150AD960((s32)D_800CC2D0.x, (s32)D_800CC2D0.z,
                              (s32)record->position[0], (s32)record->position[2]) < 200) {
                 record->state91 = 2;
-                /* Keep retail rounding before restoring the unsigned magnitude. */
-                remainder = (u32)func_150ADA20() % (u32)record->verticalRange;
-                height = (s32)remainder;
-                if ((s32)remainder < 0) { height += 4294967296.0f; }
-                record->targetHeight = height + record->sourceY;
+                /* IDO rounds through signed float before adding 2^32 for high-bit values. */
+#if defined(__sgi) && !defined(__GNUC__)
+                record->targetHeight = (f32)((u32)func_150ADA20() % (u32)record->verticalRange)
+                                     + record->sourceY;
+#else
+                {
+                    u32 remainder;
+                    f32 height;
+                    remainder = (u32)func_150ADA20() % (u32)record->verticalRange;
+                    height = (s32)remainder;
+                    if ((s32)remainder < 0) { height += 4294967296.0f; }
+                    record->targetHeight = height + record->sourceY;
+                }
+#endif
                 record->model = D_800DDE88[record->variant].model;
             } else {
                 record->model = D_800DDE84[record->variant].model;
