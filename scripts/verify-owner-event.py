@@ -30,11 +30,7 @@ def compiler(folder):
     assert refs == expected and len(refs) == 2 and len(code) == len(target) == 140
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == SYMBOL]
-    diff = [(i, x, y) for i, (x, y) in enumerate(zip(struct.unpack(">35I", code),
-                                                   struct.unpack(">35I", target))) if x != y]
-    assert [i for i, _, _ in diff] == [6, 9, 12, 19, 20, 30]
-    assert diff == [(int(r["offset"], 0)//4, int(r["expected"], 0),
-                     int(r["replacement"], 0)) for r in rows]
+    assert not rows and code == target
     return code
 
 
@@ -104,12 +100,12 @@ def native(folder):
     body = src[start:src.index("\n}", start)+2]
     code = r"""
 #include <ultra64.h>
-typedef struct { s32 words[12]; } struct102;
-static struct102 object;
+#include "structs.h"
+static union { struct260 header; s32 words[12]; } object;
 static s32 owner[2];
 static int calls, eventCode;
 void func_1516972C(struct102 *ptr) {
-    calls += ptr == &object ? 1 : 100;
+    calls += ptr == (struct102 *)&object ? 1 : 100;
 }
 void func_15149514(s32 src, u8 e, s32 word, s32 identity, s32 obj) {
     calls += src == (s32)owner && e == eventCode && word == (s32)&object.words[10] &&
@@ -124,7 +120,7 @@ static int run(void) {
             owner[0] = i & 1 ? -1 : 42;
             ((u8 *)owner)[4] = i & 2 ? 255 : 0;
             calls = 0;
-            func_150F15F8((u8 *)&object, (u8 *)owner, eventCode);
+            func_150F15F8(&object.header, (s32)owner, eventCode);
             if (calls != (eventCode == 67 ? !!i : 2)) return 1;
         }
     }

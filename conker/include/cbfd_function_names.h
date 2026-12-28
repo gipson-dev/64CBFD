@@ -389,6 +389,7 @@
 
 #define func_1500FFCC initializeCallbackRecords
 
+#define func_151D7538 dispatchAttachmentOwnerEvent
 #define func_151D75C4 updateActorJointPosition
 
 #define func_150CFE98 advanceTextSegment

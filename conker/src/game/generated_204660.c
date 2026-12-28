@@ -1,4 +1,8 @@
 #include <ultra64.h>
+#include "structs.h"
+
+void func_15149514(s32 owner, u8 event, s32 target, s32 identity, s32 object);
+void func_1516972C(struct102 *object);
 
 typedef struct {
     f32 x, y, z;
@@ -189,25 +193,16 @@ void func_151D74B0(u8 *arg0, u8 arg1, s8 arg2, u8 arg3, s32 arg4) {
     }
 }
 
-void func_151D7538(volatile s32 arg0, s32 * volatile arg1, volatile u8 arg2) {
-    u8 selector = arg2;
-    s32 object = arg0;
-    u8 *record = (u8 *)(object + 0x40);
+void func_151D7538(u8 *object, s32 owner, volatile u8 event) {
+    u8 *target = object + 0x40;
 
-    if (selector == 0x3D) {
-        s32 true_object = arg0;
-        s32 *word_value = arg1;
-        u8 *byte_value = (u8 *)arg1;
-        u8 *true_record = (u8 *)true_object;
-        s32 stored_value = *(s32 *)(true_record + 0x40);
-
-        true_record += 0x40;
-
-        if (stored_value == *word_value || true_record[4] == byte_value[4]) {
-            func_1516972C(arg0);
+    if (event == 0x3D) {
+        /* Index the argument slot to reload the packet address. A word match skips the ID read. */
+        if (*(s32 *)target == *(s32 *)owner || target[4] == ((u8 *)(&owner)[0])[4]) {
+            func_1516972C((struct102 *)object);
         }
     } else {
-        func_15149514(arg1, arg2, record, record + 4, object);
+        func_15149514(owner, event, (s32)target, (s32)(target + 4), (s32)object);
     }
 }
 

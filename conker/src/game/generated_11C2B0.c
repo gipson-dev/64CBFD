@@ -27,6 +27,7 @@ typedef struct {
     EffectRayOwner *owner;
 } OwnerRayEffect;
 
+void func_15149514(s32 owner, u8 event, s32 target, s32 identity, s32 object);
 void func_1516972C(struct102 *);
 
 typedef struct { u8 *owner; u8 identity; u8 opaque5[3]; } EmbeddedOwnerLink;
@@ -1219,20 +1220,18 @@ void func_150F1170(struct260 *record) {
     }
 }
 
-void func_150F15F8(u8 *object, u8 *volatile owner, volatile u8 event) {
-    u8 *target = object + 0x28;
+void func_150F15F8(struct260 *object, s32 owner, volatile u8 event) {
+    u8 *target = (u8 *)object + 0x28;
 
     if (event == 0x43) {
-        /* Reload the owner for the identity check. Either match removes the object. */
         s32 ownerWord = *(s32 *)owner;
-        u8 *identityOwner = owner;
 
-        if (ownerWord == *(s32 *)target || target[4] == identityOwner[4]) {
+        /* Index the argument slot to reload the packet address. A word match skips the ID read. */
+        if (ownerWord == *(s32 *)target || target[4] == ((u8 *)(&owner)[0])[4]) {
             func_1516972C((struct102 *)object);
         }
     } else {
-        func_15149514((s32)owner, event, (s32)target,
-                      (s32)(target + 4), (s32)object);
+        func_15149514(owner, event, (s32)target, (s32)(target + 4), (s32)object);
     }
 }
 

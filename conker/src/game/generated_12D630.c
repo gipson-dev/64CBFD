@@ -39,12 +39,12 @@ void func_151001B4(u8 *arg0) {
     }
 }
 
-void func_15100230(struct260 *object, volatile s32 owner, volatile u8 event) {
+void func_15100230(struct260 *object, s32 owner, volatile u8 event) {
     u8 *target = (u8 *)object + 0x28;
 
     if (event == 0x48) {
-        /* Either owner match releases the object. Skip the ID read on a pointer match. */
-        if (*(s32 *)target == *(s32 *)owner || target[4] == *(u8 *)(owner + 4)) {
+        /* Index the argument slot to reload the packet address. A word match skips the ID read. */
+        if (*(s32 *)target == *(s32 *)owner || target[4] == ((u8 *)(&owner)[0])[4]) {
             func_1516972C((struct102 *)object);
         }
     } else {

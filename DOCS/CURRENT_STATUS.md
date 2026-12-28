@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game owner events direct - 2026-12-28
+
+[Note 4668](WORKING_NOTES/4668-game-owner-events-direct-20261228.md) removes all 32 guards across four Game owner event callbacks. Game reaches 4,359 guard-free functions and the total reaches 4,976 of 5,919 (84.07%). The remaining 82,014 rows cover 943 functions (887 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game linked owner events - 2026-12-28
 
 [Note 4667](WORKING_NOTES/4667-game-linked-owner-events-20261228.md) removes 28 guards across two Game callbacks and retires a separate -O1 compilation. Both retain six guards. The ledger now contains 82,046 rows across 947 functions. The guard-free count remains 4,972 of 5,919 (84.00%). All 5,919 linked functions and the full US ROM match.

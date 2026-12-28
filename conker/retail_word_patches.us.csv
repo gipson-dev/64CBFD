@@ -882,12 +882,6 @@ game_A28B0,func_15077404,0x088,0xA08A0246,0xA06B0246,-,-,Store the packed high b
 game_A28B0,func_15077404,0x08C,0x8CAB0000,0x8CAC0000,-,-,Reload the object through retail's t4 lifetime,,,false
 game_A28B0,func_15077404,0x090,0x03E00008,0xA1820249,-,-,Store the packed low byte before returning,0x03E00008,-,false
 game_A28B0,func_15077404,0x094,0xA1630249,0x00000000,-,-,Restore retail's empty active-path return delay slot,,,false
-generated_11C2B0,func_150F15F8,0x018,0x8FA90020,0x8FAA0020,-,-,Keep the object base in retail's identity register,,,false
-generated_11C2B0,func_150F15F8,0x024,0x25260028,0x25460028,-,-,Form the owner-record address from retail's object-base register,,,false
-generated_11C2B0,func_150F15F8,0x030,0x8FA30024,0x8FA80024,-,-,Load the byte-owner pointer through retail's identity register,,,false
-generated_11C2B0,func_150F15F8,0x04C,0x90680004,0x91090004,-,-,Load the owner identity byte through retail's pointer and value registers,,,false
-generated_11C2B0,func_150F15F8,0x050,0x5728000B,0x5729000B,-,-,Compare the owner identity byte through retail's value register,,,false
-generated_11C2B0,func_150F15F8,0x078,0xAFA90010,0xAFAA0010,-,-,Forward the object base through retail's overflow-argument register,,,false
 generated_11F780,func_150F2518,0x01C,0x8DCF0050,0x8DD80050,-,-,Load the entry offset through retail's address register,,,false
 generated_11F780,func_150F2518,0x020,0x01EE1021,0x01D81021,-,-,Add the entry offset through retail's address register,,,false
 generated_11F780,func_150F2518,0x03C,0x3C180000,0x3C080000,R_MIPS_HI16:D_800BE9C0,R_MIPS_HI16:D_800BE9C0,Materialize the matrix-index global through retail's register,,,false
@@ -895,12 +889,6 @@ generated_11F780,func_150F2518,0x040,0x93180000,0x91080000,R_MIPS_LO16:D_800BE9C
 generated_11F780,func_150F2518,0x048,0x8FA80060,0x8FB90060,-,-,Reload the object base through retail's register,,,false
 generated_11F780,func_150F2518,0x04C,0x0018C980,0x00084980,-,-,Shift the matrix index through retail's register,,,false
 generated_11F780,func_150F2518,0x058,0x03282821,0x03292821,-,-,Form the destination matrix address through retail's registers,,,false
-generated_124260,func_150F7310,0x030,0x8CCF0028,0x8FA90024,-,-,Schedule the owner reload before the pointer comparison and retain its branch target,,,false
-generated_124260,func_150F7310,0x034,0x8F190000,0x8CCF0028,-,-,Schedule the owner reload before the pointer comparison and retain its branch target,,,false
-generated_124260,func_150F7310,0x038,0x24C60028,0x8F190000,-,-,Schedule the owner reload before the pointer comparison and retain its branch target,,,false
-generated_124260,func_150F7310,0x03C,0x11F90006,0x24C60028,-,-,Schedule the owner reload before the pointer comparison and retain its branch target,,,false
-generated_124260,func_150F7310,0x040,0x00000000,0x11F90005,-,-,Schedule the owner reload before the pointer comparison and retain its branch target,,,false
-generated_124260,func_150F7310,0x044,0x8FA90024,0x00000000,-,-,Schedule the owner reload before the pointer comparison and retain its branch target,,,false
 generated_leodiskinit,osLeoDiskInit,0x034,0x24080006,0x27BDFFE0,-,-,Open retail's stack frame before materializing the adjacent field values,,,false
 generated_leodiskinit,osLeoDiskInit,0x038,0xA0280006,0x24080006,R_MIPS_LO16:D_80043AC0,-,Materialize page size before the paired field stores,,,false
 generated_leodiskinit,osLeoDiskInit,0x03C,0x27BDFFE0,0x24090002,-,-,Materialize relative duration beside page size,,,false
@@ -7833,26 +7821,6 @@ init_15550,_n_handleEvent,0x1354,0x8FB00030,0x00000000,-,-,Normalize Rare sound-
 init_15550,_n_handleEvent,0x1358,0x27BD00C8,0x00000000,-,-,Normalize Rare sound-player event dispatcher compiler layout,0x8FBF0034,-,false
 init_15550,_n_handleEvent,0x135C,0x03E00008,0x8FB0002C,-,-,Normalize Rare sound-player event dispatcher compiler layout,0x8FB10030,-,false
 init_15550,_n_handleEvent,0x1360,0x00000000,0x03E00008,-,-,Normalize Rare sound-player event dispatcher compiler layout,0x27BD00A8,-,false
-generated_12D630,func_15100230,0x030,0x8CCF0028,0x8FA90024,-,-,Schedule the owner reload before the pointer comparison and retain its branch target,,,false
-generated_12D630,func_15100230,0x034,0x8F190000,0x8CCF0028,-,-,Schedule the owner reload before the pointer comparison and retain its branch target,,,false
-generated_12D630,func_15100230,0x038,0x24C60028,0x8F190000,-,-,Schedule the owner reload before the pointer comparison and retain its branch target,,,false
-generated_12D630,func_15100230,0x03C,0x11F90006,0x24C60028,-,-,Schedule the owner reload before the pointer comparison and retain its branch target,,,false
-generated_12D630,func_15100230,0x040,0x00000000,0x11F90005,-,-,Schedule the owner reload before the pointer comparison and retain its branch target,,,false
-generated_12D630,func_15100230,0x044,0x8FA90024,0x00000000,-,-,Schedule the owner reload before the pointer comparison and retain its branch target,,,false
-generated_204660,func_151D7538,0x014,0x93A2002B,0x93AE002B,-,-,Normalize event-record matcher selector register allocation,,,false
-generated_204660,func_151D7538,0x018,0x8FA30020,0x8FAB0020,-,-,Normalize event-record matcher object register allocation,,,false
-generated_204660,func_151D7538,0x020,0x14410010,0x15C10011,-,-,Normalize event-record matcher selector branch and inserted-word distance,,,false
-generated_204660,func_151D7538,0x024,0x24660040,0x25660040,-,-,Normalize event-record matcher record-pointer allocation,,,false
-generated_204660,func_151D7538,0x028,0x8FA40020,0x8FA60020,-,-,Normalize event-record matcher true-branch object allocation,,,false
-generated_204660,func_151D7538,0x02C,0x8FA20024,0x8FB80024,-,-,Normalize event-record matcher first comparison-pointer allocation,,,false
-generated_204660,func_151D7538,0x030,0x8FA50024,0x8FA90024,-,-,Normalize event-record matcher second comparison-pointer allocation,,,false
-generated_204660,func_151D7538,0x034,0x8C830040,0x8CCF0040,-,-,Normalize event-record matcher stored-value allocation,,,false
-generated_204660,func_151D7538,0x038,0x8C4E0000,0x8F190000,-,-,Restore event-record matcher advanced record-pointer lifetime,0x24C60040,,false
-generated_204660,func_151D7538,0x03C,0x106E0005,0x11F90005,-,-,Normalize event-record matcher word comparison allocation,,,false
-generated_204660,func_151D7538,0x044,0x908F0044,0x90C80004,-,-,Normalize event-record matcher stored tag access,,,false
-generated_204660,func_151D7538,0x048,0x90B80004,0x912A0004,-,-,Normalize event-record matcher incoming tag access,,,false
-generated_204660,func_151D7538,0x04C,0x55F8000B,0x550A000B,-,-,Normalize event-record matcher tag comparison allocation,,,false
-generated_204660,func_151D7538,0x074,0xAFA30010,0xAFAB0010,-,-,Normalize event-record matcher trailing object argument allocation,,,false
 generated_6B320,func_1503EEC0,0x028,0x01CF1021,0x01CF1821,-,-,Normalize timer-expiry callback timer-base allocation,,,false
 generated_6B320,func_1503EEC0,0x02C,0x3C190000,0x3C180000,R_MIPS_HI16:D_800BE9E4,R_MIPS_HI16:D_800BE9E4,Normalize timer-expiry callback elapsed-tick allocation,,,false
 generated_6B320,func_1503EEC0,0x030,0x8F390000,0x8462000C,R_MIPS_LO16:D_800BE9E4,-,Normalize timer-expiry callback timer-load schedule,,,false

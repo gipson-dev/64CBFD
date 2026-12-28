@@ -14,12 +14,12 @@ from tools.tests.test_game_projected_packet_draw import native_command
 from tools.tests.test_game_row_destination_fill import START
 
 PARENT, TABLE = 0x15149434, 0x8008A8D8
+ATTACHMENT_PARENT, ATTACHMENT_TABLE = 0x151D73A8, 0x8008FCA4
 REMOVE, FORWARD = 0x1516972C, 0x15149514
 
 
-def compiler(tmp, unit, name, retail):
+def compiler(tmp, unit, name, retail, plan):
     obj = 'build/'+unit+'.o'
-    plan = subprocess.check_output(['make', '-Bn', obj], cwd=GAME, text=True)
     cmd, = [shlex.split(line) for line in plan.splitlines() if ' -o '+obj+'.compact ' in line]
     assert '-O2' in cmd and '--function-object '+name+'=' not in plan
     subprocess.run(cmd[:-2]+[tmp/'raw.o', cmd[-1]], cwd=GAME, check=True)
@@ -30,11 +30,7 @@ def compiler(tmp, unit, name, retail):
     assert len(code) == len(target) == 140
     with (GAME/'retail_word_patches.us.csv').open() as stream:
         rows = [r for r in csv.DictReader(stream) if r['function'] == name]
-    diff = [(i, x, y) for i, (x, y) in enumerate(zip(struct.unpack('>35I', code),
-                                                    struct.unpack('>35I', target))) if x != y]
-    assert [i for i, x, y in diff] == list(range(12, 18))
-    assert diff == [(int(r['offset'], 0)//4, int(r['expected'], 0),
-                     int(r['replacement'], 0)) for r in rows]
+    assert not rows and code == target
 
     def bind(body):
         result = bytearray(body)
@@ -52,10 +48,14 @@ def guest(parent, table, slot, entry, code, command):
     cpu = Uc(UC_ARCH_MIPS, UC_MODE_MIPS32 | UC_MODE_BIG_ENDIAN)
     cpu.mem_map(0, 0x200000)
     cpu.mem_map(0x15000000, 0x200000)
-    cpu.mem_write(PARENT, parent)
-    cpu.mem_write(TABLE & 0x1FFFFFFF, table)
+    attachment = entry == 0x151D7538
+    dispatcher, address, selector, offset = (
+        (ATTACHMENT_PARENT, ATTACHMENT_TABLE, 0x2C, 0x40) if attachment else
+        (PARENT, TABLE, 0x13, 0x28))
+    cpu.mem_write(dispatcher, parent)
+    cpu.mem_write(address & 0x1FFFFFFF, table)
     cpu.mem_write(entry, code)
-    cpu.mem_write(0x100013, bytes([slot]))
+    cpu.mem_write(0x100000+selector, bytes([slot]))
     calls = []
     write, read = cpu.reg_write, cpu.reg_read
 
@@ -72,7 +72,7 @@ def guest(parent, table, slot, entry, code, command):
     for event in range(256):
         for mode in range(4):
             calls.clear()
-            cpu.mem_write(0x100028, struct.pack('>IB', 0x80000001, 255))
+            cpu.mem_write(0x100000+offset, struct.pack('>IB', 0x80000001, 255))
             cpu.mem_write(0x120000, struct.pack('>IB', 0x80000000 | (mode & 1),
                                                255 if mode & 2 else 0))
             source = owner if event == command else 0x60000000
@@ -86,13 +86,13 @@ def guest(parent, table, slot, entry, code, command):
             write(reg.UC_MIPS_REG_A0, obj)
             write(reg.UC_MIPS_REG_A1, source)
             write(reg.UC_MIPS_REG_A2, event | 0xAB000000)
-            cpu.emu_start(PARENT, stop, count=100)
+            cpu.emu_start(dispatcher, stop, count=100)
             assert read(reg.UC_MIPS_REG_PC) == stop and read(reg.UC_MIPS_REG_SP) == sp
             assert cpu.mem_read(0x100000, 80) == before
             if event == command:
                 assert calls == ([[REMOVE, obj]] if mode else [])
             else:
-                assert calls == [[FORWARD, source, event, obj+40, obj+44, obj]]
+                assert calls == [[FORWARD, source, event, obj+offset, obj+offset+4, obj]]
 
 
 DRIVER = r"""
@@ -132,6 +132,11 @@ def native(tmp, unit, name, command):
     start = src.index('void '+name+'(')
     body = src[start:src.index('\n}', start)+2]
     code = DRIVER.replace('@name', name).replace('@command', str(command))+START
+    if name == 'func_151D7538':
+        # The attachment table passes a byte pointer and embeds its owner at 0x40.
+        code = code.replace('s32 pad, word;', 's32 pad[7], word;')
+        code = code.replace('(*handler)(struct260 *', '(*handler)(u8 *')
+        code = code.replace('handler(&object.header', 'handler((u8 *)&object')
     path, exe = tmp/'test.c', tmp/'test'
     for variant, status in [(body, 0), (body.replace(' || ', ' && '), 1),
                             (body.replace('target + 4', 'target + 3'), 1),
@@ -152,16 +157,23 @@ def verify(tmp):
         assert elf[at:at+size] == rom[offset:offset+size]
         return rom[offset:offset+size]
 
-    parent = image(PARENT, PARENT-0x14FD2B50, 92)
-    table = image(TABLE, 0x22F398, 74*4)
+    plan = subprocess.check_output(['make', '-Bn', 'build/conker.us.bin'], cwd=GAME, text=True)
     for owner, entry, slot, command in [('12D630', 0x15100230, 59, 0x48),
-                                         ('124260', 0x150F7310, 55, 0x3E)]:
+                                         ('124260', 0x150F7310, 55, 0x3E),
+                                         ('11C2B0', 0x150F15F8, 58, 0x43),
+                                         ('204660', 0x151D7538, 0, 0x3D)]:
+        if entry == 0x151D7538:
+            parent = image(ATTACHMENT_PARENT, ATTACHMENT_PARENT-0x14FD2B50, 92)
+            table = image(ATTACHMENT_TABLE, 0x234764, 4)
+        else:
+            parent = image(PARENT, PARENT-0x14FD2B50, 92)
+            table = image(TABLE, 0x22F398, 74*4)
         name = f'func_{entry:08X}'
         unit = f'src/game/generated_{owner}.c'
         assert struct.unpack_from('>I', table, slot*4)[0] == entry
         assert rom.count(struct.pack('>I', entry)) == 1
         retail = image(entry, entry-0x14FD2B50, 140)
-        for code in (retail, compiler(tmp, unit, name, retail)):
+        for code in (retail, compiler(tmp, unit, name, retail, plan)):
             guest(parent, table, slot, entry, code, command)
         native(tmp, unit, name, command)
         print(name, '1024 cases per MIPS stream and SDK32 profile, three controls')
