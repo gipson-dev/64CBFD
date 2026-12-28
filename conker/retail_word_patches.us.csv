@@ -7946,10 +7946,6 @@ game_16EE20,func_15145DB4,0x20,0xAFB30030,0xAFB40034,-,-,Normalize point-batch c
 game_16EE20,func_15145DB4,0x24,0xAFB2002C,0xAFB30030,-,-,Normalize point-batch closed register cycles and independent saved-register store schedule,,,false
 game_16EE20,func_15145DB4,0x54,0x26320004,0x26330004,-,-,Normalize point-batch closed register cycles and independent saved-register store schedule,,,false
 game_16EE20,func_15145DB4,0x58,0x26330008,0x26340008,-,-,Normalize point-batch closed register cycles and independent saved-register store schedule,,,false
-game_16EE20,func_15145DB4,0x64,0x86020012,0x860F0012,-,-,Normalize point-batch closed register cycles and independent saved-register store schedule,,,false
-game_16EE20,func_15145DB4,0x68,0x44824000,0x448F4000,-,-,Normalize point-batch closed register cycles and independent saved-register store schedule,,,false
-game_16EE20,func_15145DB4,0x78,0x86030014,0x86180014,-,-,Normalize point-batch closed register cycles and independent saved-register store schedule,,,false
-game_16EE20,func_15145DB4,0x7C,0x44838000,0x44988000,-,-,Normalize point-batch closed register cycles and independent saved-register store schedule,,,false
 game_16EE20,func_15145DB4,0x88,0x1A800010,0x1A400010,-,-,Normalize point-batch closed register cycles and independent saved-register store schedule,,,false
 game_16EE20,func_15145DB4,0xA0,0xAFB30018,0xAFB40018,-,-,Normalize point-batch closed register cycles and independent saved-register store schedule,,,false
 game_16EE20,func_15145DB4,0xA4,0xAFB20014,0xAFB30014,-,-,Normalize point-batch closed register cycles and independent saved-register store schedule,,,false

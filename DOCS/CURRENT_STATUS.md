@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game point batch - 2026-12-28
+
+[Note 4757](WORKING_NOTES/4757-game-point-batch-translation-20261228.md) retires four guards from transformPointBatch. Game now has 4,399 of 5,246 guard-free functions (83.85%) and the total is 5,018 of 5,919 (84.78%). The remaining 79,919 rows cover 901 functions (847 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game wave vertex - 2026-12-28
 
 [Note 4756](WORKING_NOTES/4756-game-wave-vertex-direct-20261228.md) retires three guards from deformWaveVertices. Game now has 4,399 of 5,246 guard-free functions (83.85%) and the total is 5,018 of 5,919 (84.78%). The remaining 79,923 rows cover 901 functions (847 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

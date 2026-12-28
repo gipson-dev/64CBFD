@@ -1785,21 +1785,22 @@ void func_15145CD0(u8 *cursor, struct17 **input, struct17 **destinations, s32 co
 
 void func_15145DB4(u8 *cursor, struct17 *input, struct17 *destination, s32 count) {
     f32 matrix[4][4];
-    s32 translationY;
-    s32 translationZ;
+    f32 *translation;
+    const s16 *offset;
     f32 *x;
     f32 *y;
     f32 *z;
 
     func_150A8050(matrix, *(f32 *)(cursor + 0), *(f32 *)(cursor + 4), *(f32 *)(cursor + 8));
+    /* Expand the three signed offsets into the matrix translation row. */
+    translation = matrix[3];
+    offset = (const s16 *)(cursor + 0x10);
     x = &destination->unk0;
     y = &destination->unk4;
     z = &destination->unk8;
-    matrix[3][0] = *(s16 *)(cursor + 0x10);
-    translationY = *(s16 *)(cursor + 0x12);
-    matrix[3][1] = translationY;
-    translationZ = *(s16 *)(cursor + 0x14);
-    matrix[3][2] = translationZ;
+    translation[0] = offset[0];
+    translation[1] = offset[1];
+    translation[2] = offset[2];
 
     /* Keep the source reload on the positive-count path. */
     if (count > 0) goto transform;
