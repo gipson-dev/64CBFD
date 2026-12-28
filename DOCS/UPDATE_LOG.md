@@ -1,5 +1,9 @@
 # Update Log
 
+## Game sequence event scan - 2026-12-28
+
+[Note 4764](WORKING_NOTES/4764-game-sequence-event-scan-direct-20261228.md) retires all 77 guards from scanSequenceEventsAndSubmitColors. Game now has 4,405 of 5,246 guard-free functions (83.97%) and the total is 5,024 of 5,919 (84.88%). The remaining 79,755 rows cover 895 functions (841 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game matrix attachment - 2026-12-28
 
 [Note 4763](WORKING_NOTES/4763-game-matrix-attachment-direct-20261228.md) retires all seven guards from spawnAttachmentMatrixEffect. Game now has 4,404 of 5,246 guard-free functions (83.95%) and the total is 5,023 of 5,919 (84.86%). The remaining 79,832 rows cover 896 functions (842 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

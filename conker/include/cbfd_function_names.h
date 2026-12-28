@@ -1263,5 +1263,6 @@
 #define func_15194810 emitTrailAndRegisterPlayerEffect
 #define func_15014B60 createSixPartEffect
 #define func_150C8730 spawnAttachmentMatrixEffect
+#define func_1501DAAC scanSequenceEventsAndSubmitColors
 
 #endif

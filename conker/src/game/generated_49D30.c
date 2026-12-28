@@ -515,26 +515,23 @@ void func_1501D348(s32 scene, s32 sequence, s32 slot, s32 hook, s32 parameter) {
 /* Collect live sequence flags and submit each improving color selection. */
 void func_1501DAAC(s32 slot) {
     s32 best;
-    s32 value;
-    SequenceEvent49D30 *event;
-    RecordMaximum49D30 **record;
-    u8 *commands;
-    u8 *count;
     s32 index;
+    SequenceEvent49D30 *event;
+    s32 value;
+    u8 *commands;
 
     D_800C3C99 = 0;
     D_800C35A9 = 0;
     D_800C3C9C = 0;
     D_800C35AA = 0;
-    count = &D_800C363A[slot];
     D_800C3C8E = 0;
     best = -1;
     index = 0;
-    if (*count > 0) {
-        record = D_800C3688[slot];
+    if (D_800C363A[slot] > 0) {
         do {
-            commands = (u8 *)*record + 0x18;
-            if (*record != NULL) {
+            if (D_800C3688[slot][index] != NULL) {
+                /* Keep this command stream across all six searches. */
+                commands = (u8 *)D_800C3688[slot][index] + 0x18;
                 event = NULL;
                 func_15023BB0(commands, 5, index, &event, 1, 0x1E, 0, 0, 0, 0, slot);
                 if (event != NULL) D_800C3C99 = 1;
@@ -562,8 +559,7 @@ void func_1501DAAC(s32 slot) {
                 }
             }
             index++;
-            record++;
-        } while (index < *count);
+        } while (index < D_800C363A[slot]);
     }
     D_800C35B0[slot] = (u16)D_800C3C8E;
 }
