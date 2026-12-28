@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game actor record launch - 2026-12-28
+
+[Note 4765](WORKING_NOTES/4765-game-actor-record-launch-20261228.md) retires 35 of 45 guards from launchActorRecordRequest. Game now has 4,405 of 5,246 guard-free functions (83.97%) and the total is 5,024 of 5,919 (84.88%). The remaining 79,720 rows cover 895 functions (841 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game sequence event scan - 2026-12-28
 
 [Note 4764](WORKING_NOTES/4764-game-sequence-event-scan-direct-20261228.md) retires all 77 guards from scanSequenceEventsAndSubmitColors. Game now has 4,405 of 5,246 guard-free functions (83.97%) and the total is 5,024 of 5,919 (84.88%). The remaining 79,755 rows cover 895 functions (841 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

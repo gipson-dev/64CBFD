@@ -2716,10 +2716,10 @@ void func_15071FDC(void) {
     actor_slot = &D_800D154C;
 
     if (D_800D1580 == 0) {
-        s32 player_id = D_800C3E78 + 1;
+        /* A missing tag selects marker zero. Keep tag + 1 wide for 0xFF. */
         selected_index = -1;
         for (index = 0, record = D_800CC2D0; index < 25; index++, record++) {
-            if (record->unk65 == player_id) {
+            if (record->unk65 == D_800C3E78 + 1) {
                 selected_index = index;
                 break;
             }

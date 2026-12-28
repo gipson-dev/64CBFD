@@ -1264,5 +1264,6 @@
 #define func_15014B60 createSixPartEffect
 #define func_150C8730 spawnAttachmentMatrixEffect
 #define func_1501DAAC scanSequenceEventsAndSubmitColors
+#define func_15071FDC launchActorRecordRequest
 
 #endif
