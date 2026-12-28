@@ -320,6 +320,10 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_126F60.c.o: ../scripts/verify-game-math-p
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_126F60.c.o: private RETAIL_LITERAL_resource_matrix := D_800A1DC0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_126F60.c.o: $(SRC_DIR)/game/resource_matrix.c
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_126F60.c.o: private RETAIL_LITERAL_UNITS := resource_matrix
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E34C0.c.o: RETAIL_RODATA_SYMBOL := D_800AA454
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E34C0.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E34C0.c.o: ../scripts/verify-game-math-pools.py
+
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E2180.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E2180.c.o: ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E2180.c.o: private RETAIL_LITERAL_reversed_direction := D_800AA3D4

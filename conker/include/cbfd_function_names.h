@@ -1144,5 +1144,6 @@
 #define func_15187D6C buildAlternateRotationMatrix
 #define func_1510ADD8 updateCosineMotionAndSound
 #define func_1519F4F0 updateSideEffectRing
+#define func_151B6254 updateOwnerSineScale
 
 #endif

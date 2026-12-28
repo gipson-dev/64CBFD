@@ -18466,11 +18466,8 @@ generated_EDE60,func_150C1198,0x080,0x14C70004,0x01034821,-,-,Normalize equal si
 generated_EDE60,func_150C1198,0x084,0x01202025,0x01202025,-,-,Normalize equal signed-index copy and closed released-entry pointer scheduling,,,true
 generated_EDE60,func_150C1198,0x0A8,0x03032021,0x03034821,-,-,Normalize equal signed-index copy and closed released-entry pointer scheduling,,,false
 generated_EDE60,func_150C1198,0x0B0,0xA4990004,0xA5390004,-,-,Normalize equal signed-index copy and closed released-entry pointer scheduling,,,false
-generated_1E34C0,func_151B6254,0x004,0xAFBF0014,0x3C010000,-,R_MIPS_HI16:D_800AA454,Preserve retail save and global-load schedule plus pre-call output store and nop,,,false
-generated_1E34C0,func_151B6254,0x008,0x3C010000,0xC4220000,R_MIPS_HI16:D_800AA454,R_MIPS_LO16:D_800AA454,Preserve retail save and global-load schedule plus pre-call output store and nop,,,false
-generated_1E34C0,func_151B6254,0x00C,0xC4220000,0xAFBF0014,R_MIPS_LO16:D_800AA454,-,Preserve retail save and global-load schedule plus pre-call output store and nop,,,false
-generated_1E34C0,func_151B6254,0x0A4,0x0C000000,0xE4820018,R_MIPS_26:func_15133894,-,Preserve retail save and global-load schedule plus pre-call output store and nop,,,false
-generated_1E34C0,func_151B6254,0x0A8,0xE4820018,0x0C000000,-,R_MIPS_26:func_15133894,Preserve retail save and global-load schedule plus pre-call output store and nop,0x00000000,-,false
+generated_1E34C0,func_151B6254,0x0A4,0x0C000000,0xE4820018,R_MIPS_26:func_15133894,-,Keep the final scale store before the call and retain its empty delay slot,,,false
+generated_1E34C0,func_151B6254,0x0A8,0xE4820018,0x0C000000,-,R_MIPS_26:func_15133894,Keep the final scale store before the call and retain its empty delay slot,0x00000000,-,false
 game_A28B0,func_1507B974,0x008,0x3C030000,0x3C020000,R_MIPS_HI16:D_800D154C,R_MIPS_HI16:D_800D154C,Normalize closed path-node gate register allocation and independent address scheduling,,,false
 game_A28B0,func_1507B974,0x00C,0x8C630000,0x8C430000,R_MIPS_LO16:D_800D154C,R_MIPS_LO16:D_800D154C,Normalize closed path-node gate register allocation and independent address scheduling,,,false
 game_A28B0,func_1507B974,0x018,0x90620065,0x90640065,-,-,Normalize closed path-node gate register allocation and independent address scheduling,,,false

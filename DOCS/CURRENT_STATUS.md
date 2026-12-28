@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game owner sine scale period - 2026-12-28
+
+[Note 4630](WORKING_NOTES/4630-game-owner-sine-scale-period-20261228.md) reduces updateOwnerSineScale from five guards to two. The ledger has 83,159 rows across 973 functions. All 5,919 linked functions and the complete US ROM still match.
+
 ## Game side-effect ring update direct match - 2026-12-28
 
 [Note 4629](WORKING_NOTES/4629-game-side-effect-ring-direct-20261228.md) removes all 18 guards from updateSideEffectRing. The ledger has 83,162 rows across 973 functions. All 5,919 linked functions and the complete US ROM still match.

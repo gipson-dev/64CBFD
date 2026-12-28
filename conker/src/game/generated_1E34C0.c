@@ -1,6 +1,6 @@
 #include <ultra64.h>
 
-extern f32 D_800AA454, D_800AA458, D_800AA45C, D_800BE9A4;
+extern f32 D_800AA458, D_800AA45C, D_800BE9A4;
 f32 sinf(f32);
 s32 func_15133894(u8 *);
 
@@ -108,7 +108,7 @@ void *func_151B6010(const PhaseModelVector3 *position,
 /* Advance the owner's phase and apply its sine-modulated scale. */
 s32 func_151B6254(u8 *owner) {
     f32 *state = (f32 *)(owner + 0x170);
-    f32 period = D_800AA454;
+    f32 period = 6.2831855f;
     f32 result;
 
     *(f32 *)(owner + 0x170) += D_800AA458 * D_800BE9A4;
