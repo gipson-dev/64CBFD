@@ -1,5 +1,9 @@
 # Update Log
 
+## Game matrix phase - 2026-12-28
+
+[Note 4713](WORKING_NOTES/4713-game-matrix-phase-scheduling-20261228.md) retires all 24 guards from scaleActorMatrixByPhase. Game now has 4,381 of 5,246 guard-free functions (83.51%) and the total is 5,000 of 5,919 (84.47%). The remaining 80,917 rows cover 919 functions (865 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game wave vertex - 2026-12-28
 
 [Note 4712](WORKING_NOTES/4712-game-wave-vertex-scheduling-20261228.md) reduces deformWaveVertices from 72 guards to three, all for the stack frame. Game retains 4,380 guard-free functions and the total is 4,999 of 5,919 (84.46%). The remaining 80,941 rows cover 920 functions (866 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
