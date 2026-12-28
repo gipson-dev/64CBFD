@@ -19629,9 +19629,6 @@ game_77AD0,func_1504BE2C,0x210,0x93180000,0x91080000,R_MIPS_LO16:D_800C35EA,R_MI
 game_77AD0,func_1504BE2C,0x214,0x57000009,0x55000009,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
 game_77AD0,func_1504BE2C,0x21C,0x8C99031C,0x8C89031C,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
 game_77AD0,func_1504BE2C,0x224,0x932A0016,0x912A0016,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_A28B0,func_15078544,0x0AC,0xC4B40014,0x00023183,-,-,Schedule mode extraction before the two independent target position loads,,,false
-game_A28B0,func_15078544,0x0B0,0xC4B6001C,0xC4B40014,-,-,Schedule mode extraction before the two independent target position loads,,,false
-game_A28B0,func_15078544,0x0B4,0x00023183,0xC4B6001C,-,-,Schedule mode extraction before the two independent target position loads,,,false
 game_A28B0,func_1507AA48,0x030,0x10200088,0x10200089,-,-,Close heading-selector unsigned conversion schedule and register roles,,,false
 game_A28B0,func_1507AA48,0x064,0x1000007B,0x1000007C,-,-,Close heading-selector unsigned conversion schedule and register roles,,,false
 game_A28B0,func_1507AA48,0x080,0x10000074,0x10000075,-,-,Close heading-selector unsigned conversion schedule and register roles,,,false

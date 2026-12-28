@@ -6,6 +6,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -41,14 +42,8 @@ def verify(folder):
     assert (expected, bindings) == source.payload(original)
     with (GAME / "retail_word_patches.us.csv").open() as f:
         rows = [row for row in csv.DictReader(f) if row["function"] == NAME]
-    offsets = [i for i in range(0, 600, 4)
-               if code[i:i+4] != expected[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert offsets == [172, 176, 180] == [int(row["offset"], 0) for row in rows]
-    for at, row in zip(offsets, rows):
-        assert row["omit"] == "false" and not row["insert_after"]
-        for key, data, relocs in (("expected", code, refs), ("replacement", expected, bindings)):
-            assert int(row[key], 0) == struct.unpack_from(">I", data, at)[0]
-            assert row[key + "_relocations"] == (":".join(relocs[at][0]) if at in relocs else "-")
+    assert not rows
+    assert (code, refs) == (expected, bindings)
 
     elf = GAME / "build/conker.us.elf"
     linked = elf.read_bytes()
@@ -76,7 +71,21 @@ def verify(folder):
 
     native.out = caller.out = folder
     (folder / "final-owner.c").symlink_to(GAME / UNIT)
-    native.main()
+    # Only the stale-path negative control needs the old target pointer.
+    controls = native.mutations
+
+    def mutations(body):
+        rows = controls(body)
+        stale = rows["stale-path-actor"]
+        assert "target->unk13F" in stale
+        rows["stale-path-actor"] = stale.replace(
+            "    target_x = D_800CC2D0",
+            "    struct127 *target = &D_800CC2D0[D_800D154C->unk222];\n"
+            "    target_x = D_800CC2D0", 1)
+        return rows
+
+    with patch.object(native, "mutations", mutations):
+        native.main()
     (folder / "selected.o").symlink_to(raw)
     (folder / "qualified-padded").mkdir()
     (folder / "qualified-padded" / fitted.name).symlink_to(fitted)

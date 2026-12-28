@@ -1154,22 +1154,20 @@ void func_15078544(void) {
     f32 angle;
     u8 angle_byte;
     s32 original_cmd;
-    struct127 *target;
 
     /* Keep the rotation mode locally and publish the six-bit node index. */
     original_cmd = D_800D1890;
     D_800D1890 = original_cmd & 0x3F;
-    target = &D_800CC2D0[D_800D154C->unk222];
 
-    target_x = target->x_position;
-    target_z = target->z_position;
-    target_y = target->y_position;
+    target_x = D_800CC2D0[D_800D154C->unk222].x_position;
+    target_z = D_800CC2D0[D_800D154C->unk222].z_position;
+    target_y = D_800CC2D0[D_800D154C->unk222].y_position;
     /* The last byte supplies the low nibbles of two signed 12-bit offsets. */
     offset_x = (((s32)(s8)D_800D1891 * 16) | (D_800D1893 >> 4)) * 8;
     offset_z = (((s32)(s8)D_800D1892 * 16) | (D_800D1893 & 0xF)) * 8;
 
     if ((original_cmd >> 6) == 0) {
-        angle_byte = (u8)(target->unk7A >> 8) - 0x40;
+        angle_byte = (u8)(D_800CC2D0[D_800D154C->unk222].unk7A >> 8) - 0x40;
         sin_angle = func_15048A40(angle_byte);
         cos_angle = func_150489B0(angle_byte);
     } else if ((original_cmd >> 6) == 1) {

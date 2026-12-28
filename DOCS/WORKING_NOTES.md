@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game path node - 2026-12-28
+
+[Note 4762](WORKING_NOTES/4762-game-path-node-direct-20261228.md) retires all three guards from writeRotatedPathOffset. Game now has 4,403 of 5,246 guard-free functions (83.93%) and the total is 5,022 of 5,919 (84.85%). The remaining 79,839 rows cover 897 functions (843 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game list sort - 2026-12-28
 
 [Note 4761](WORKING_NOTES/4761-game-list-sort-direct-20261228.md) retires all 18 guards from sortGridListByKey. Game now has 4,402 of 5,246 guard-free functions (83.91%) and the total is 5,021 of 5,919 (84.83%). The remaining 79,842 rows cover 898 functions (844 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
