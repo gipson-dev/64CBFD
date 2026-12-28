@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game bone and owner direct matches - 2026-12-28
+
+[Note 4665](WORKING_NOTES/4665-game-bone-and-owner-direct-20261228.md) removes 29 guards from the masked bone matrix and linked effect callbacks. Game reaches 4,355 guard-free functions and the total reaches 4,972 of 5,919 (84.00%). The ledger contains 82,120 rows across 947 functions. All 5,919 linked functions and the complete US ROM match.
+
 ## Game menu interpolation direct match - 2026-12-28
 
 [Note 4664](WORKING_NOTES/4664-game-menu-interpolation-direct-20261228.md) removes all 24 guards from interpolateMenuPosition. Game reaches 4,353 guard-free functions and the total reaches 4,970 of 5,919 (83.97%). The ledger contains 82,149 rows across 949 functions. All 5,919 linked functions and the complete US ROM match.

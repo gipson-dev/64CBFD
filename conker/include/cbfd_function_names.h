@@ -426,6 +426,8 @@
 #define func_1514A498 updateMotionDecay
 #define func_1518F108 updateShiftedMotionDecay
 
+#define func_15034728 clearMaskedBoneMatrixBases
+#define func_151918BC updateLinkedOwnerEffect
 #define func_15034EB4 adjustScaledRecordValues
 
 #define func_15159084 checkActorHeightClass

@@ -2474,8 +2474,9 @@ void func_151918BC(u8 *record) {
         payload = record + 0x28;
         release = 1;
         if (record[0xD] & 1) {
-            payload[8] |= 1;
+            /* Copy the lifetime before setting the payload flag. */
             *(s16 *)(payload + 6) = *(s16 *)(record + 0xE);
+            payload[8] |= 1;
         } else {
             *(s16 *)(payload + 6) = 300;
         }

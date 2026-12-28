@@ -235,11 +235,15 @@ void func_15034728(u8 *actor) {
     if (last < 31) {
         bone = last;
     }
+    /* Clear only the 3x3 basis. Recheck the live mask for each bone. */
     for (; bone >= 0; bone--) {
         if (*(u32 *)(actor + 0x9C) & (1U << bone)) {
-            u32 matrix = buffer + bone * 64;
-            for (row = 0; row < 3; row++) {
-                u32 vector = matrix + (row << 4);
+            u32 matrix;
+            row = 0;
+            matrix = buffer + bone * 64;
+            for (; row < 3; row++) {
+                u32 vector = row << 4;
+                vector = matrix + vector;
                 for (offset = 0; offset < 12; offset += 4) {
                     *(f32 *)(vector + offset) = 0.0f;
                 }

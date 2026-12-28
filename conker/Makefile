@@ -467,6 +467,8 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_siacs2.c.o: OPT_FLAGS := -O1
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_21C540.c.o: OPT_FLAGS := -O1
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_58F80.c.o: RETAIL_RODATA_SYMBOL := jtbl_80096DF8_game
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_5D2C0.c.o: RETAIL_RODATA_SYMBOL := jtbl_80096F40_game
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_61490.c.o: private RETAIL_PAIRED_FUNCTION := func_15034728
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_61490.c.o: private RETAIL_PAIR_FLAGS := -Wo,-nordstore
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_61490.c.o: RETAIL_RODATA_SYMBOL := jtbl_80097C80_game
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_61490.c.o: Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_90840.c.o: RETAIL_RODATA_SYMBOL := jtbl_800997A0
@@ -559,6 +561,8 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_FC5F0.c.o: $(SRC_DIR)/game/surface_emitte
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_19E040.c.o: RETAIL_RODATA_SYMBOL := D_800A6FA4
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1AC2F0.c.o: RETAIL_RODATA_SYMBOL := D_800A7280
 # The preset classifiers use four contiguous original jump tables.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1BA1D0.c.o: private RETAIL_PAIRED_FUNCTION := func_151918BC
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1BA1D0.c.o: private RETAIL_PAIR_FLAGS := -Wo,-nordstore
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1BA1D0.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A7B7C
 # Selector point transform uses its preserved six-way retail jump table.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_11F780.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A192C
