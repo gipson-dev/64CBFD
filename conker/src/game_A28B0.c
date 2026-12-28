@@ -2133,21 +2133,23 @@ s32 func_1507BB28(s32 unused, s32 id) {
     cursor = table;
     while (cursor->id != id) {
         if (cursor->script == NULL) {
-            table = D_80086A88;
-            cursor = table;
+            /* Test the ID before the null sentinel. ID zero may match it. */
+            cursor = D_80086A88;
+            table = cursor;
             index = 0;
-            while (cursor->id != id) {
+            while (D_80086A88[index].id != id) {
                 if (table->script == NULL) {
                     for (;;) {}
                 }
+                index++;
+                /* Keep the parallel cursor so IDO emits both fallback addresses. */
                 cursor++;
                 table++;
-                index++;
             }
             return (s32)D_80086A88[index].script;
         }
-        cursor++;
         index++;
+        cursor++;
     }
     return (s32)table[index].script;
 }

@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game actor script lookup - 2026-12-28
+
+[Note 4744](WORKING_NOTES/4744-game-actor-script-lookup-20261228.md) removes the inserted fallback instruction and reduces lookupActorScript from 14 guards to five. Game now has 4,390 of 5,246 guard-free functions (83.68%) and the total is 5,009 of 5,919 (84.63%). The remaining 80,474 rows cover 910 functions (856 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game path node command - 2026-12-28
 
 [Note 4743](WORKING_NOTES/4743-game-path-node-command-20261228.md) retires all 31 guards from dispatchPathNodeCommand. Game now has 4,390 of 5,246 guard-free functions (83.68%) and the total is 5,009 of 5,919 (84.63%). The remaining 80,483 rows cover 910 functions (856 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
