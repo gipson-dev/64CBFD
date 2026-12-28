@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game actor projection direct match - 2026-12-27
+
+[Note 4602](WORKING_NOTES/4602-game-actor-projection-direct-20261227.md) removes the final guard from testReflectedActorProjection. All 61 words now match directly. There are 989 guarded functions remaining. Game has 4,314 of 5,246 compiler-only matches (82.23%). The total is 4,930 of 5,919 (83.29%). All linked C functions and the complete US ROM match retail.
+
 ## Game actor projection frame - 2026-12-27
 
 [Note 4601](WORKING_NOTES/4601-game-actor-projection-frame-20261227.md) removes 16 guards from testReflectedActorProjection. Only the half-width multiply remains guarded. There are 990 guarded functions remaining. Game has 4,313 of 5,246 compiler-only matches (82.22%). The total is 4,929 of 5,919 (83.27%). All linked C functions and the complete US ROM match retail.

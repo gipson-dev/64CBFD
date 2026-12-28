@@ -445,7 +445,8 @@ s32 func_15035714(s32 mode, u8 *actor, u8 *projection, f32 reflectionY) {
     descriptor = D_800D1C90[identity];
     scale = (f32)*(u16 *)(descriptor + 0xE);
     heightScaleOrCenterY = *(f32 *)(actor + 0x150);
-    bounds.halfWidth = scale * *(f32 *)(actor + 0x14C);
+    bounds.halfWidth = scale;
+    bounds.halfWidth *= *(f32 *)(actor + 0x14C);
     bounds.halfHeight = scale * heightScaleOrCenterY;
     bounds.verticalRadius = heightScaleOrCenterY * (f32)*(s16 *)(descriptor + 0x10);
 

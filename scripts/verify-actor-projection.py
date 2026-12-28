@@ -11,7 +11,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.experiments.game_actor_state_tick_integration import elf_slot_offset
 from tools.experiments.game_paired_ground_constructor_match import payload
-
 from tools.experiments.game_path_heading_turn_roles import bound_blob
 from tools.tests import test_game_projection_probe_match as probe
 
@@ -48,22 +47,16 @@ def verify():
         subprocess.run(["../ido/ido5.3_recomp/cc", *flags, "-o", obj, SOURCE], cwd=GAME, check=True)
         raw, refs = payload(GAME / obj, NAME)
     assert len(raw) == 244 and len(refs) == 9
-    assert len(guards) == 1 and int(guards[0]["offset"], 0) == 0x64
-    assert int(guards[0]["expected"], 0) == 0x46004402
-    assert int(guards[0]["replacement"], 0) == 0x46080402
-    assert raw[100:104] == bytes.fromhex("46004402")
-    fitted, bindings = payload(GAME / "build" / (SOURCE + ".o"), NAME)
-    assert bindings == refs and fitted == raw[:100] + bytes.fromhex("46080402") + raw[104:]
-    for label, blob in (("raw", raw), ("fitted", fitted)):
-        words = list(bound_blob(blob, refs, elf_order=True))
-        if label == "fitted":
-            assert struct.pack(">61I", *words) == slot
-        # Run the existing argument and coverage oracle on the current words.
-        case = probe.ProjectionProbeMatchTests()
-        case.receipt = {}
-        case.words = words
-        case.test_02_guest_float_abi_modes_returns_and_reachable_words()
-        print(label, case.receipt["guest"])
+    assert not guards
+    assert raw[100:104] == bytes.fromhex("46080402")
+    assert payload(GAME / "build" / (SOURCE + ".o"), NAME) == (raw, refs)
+    words = list(bound_blob(raw, refs, elf_order=True))
+    assert struct.pack(">61I", *words) == slot
+    case = probe.ProjectionProbeMatchTests()
+    case.receipt = {}
+    case.words = words
+    case.test_02_guest_float_abi_modes_returns_and_reachable_words()
+    print("direct", case.receipt["guest"])
 
     text = (GAME / SOURCE).read_text()
     start = text.index("s32 func_15035714(s32 mode")

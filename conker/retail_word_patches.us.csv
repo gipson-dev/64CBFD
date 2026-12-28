@@ -19242,7 +19242,6 @@ game_18D770,func_151606A8,0x050,0x8C460004,0x8C660004,-,-,Normalize actor point 
 game_18D770,func_151606A8,0x054,0x8C470008,0x8C670008,-,-,Normalize actor point transform pointer/global register cycle,,,false
 game_18D770,func_151606A8,0x060,0x8E180018,0x8C580000,-,-,Normalize actor point transform pointer/global register cycle,,,false
 game_18D770,func_151606A8,0x078,0x8E080018,0x8C480000,-,-,Normalize actor point transform pointer/global register cycle,,,false
-generated_61D10,func_15035714,0x064,0x46004402,0x46080402,-,-,Commute half-width multiply operands for the reflected projection probe,,,false
 game_16EE20,func_1514654C,0x044,0x1000005D,0x1000005E,-,-,Retarget early failure branch across the inserted primary preload,,,false
 game_16EE20,func_1514654C,0x054,0x9605001E,0x9602001E,-,-,Keep lookup key in retail V0 during attachment fallthrough,,,false
 game_16EE20,func_1514654C,0x068,0x10000054,0x10000055,-,-,Retarget attachment failure branch across the inserted primary preload,,,false
