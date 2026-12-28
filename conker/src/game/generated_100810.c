@@ -700,7 +700,6 @@ s32 func_150D4CC4(u8 *record) {
     return 1;
 }
 
-extern f32 D_800A0A18, D_800A0A1C, D_800A0A20, D_800A0A24, D_800A0A28;
 f32 func_150ADA68(void);
 void func_15143794(s16, s16, f32, struct17 *);
 void *func_15130280(void *, u8, void *, s32, u8, s32);
@@ -750,16 +749,16 @@ void func_150D4D58(struct17 *position, f32 *motion, f32 heading, u8 slot, s32 co
     packet.value62 = -1;
     packet.renderFlags = 0x4C207;
     packet.value22 = 1;
+    packet.value60 = 0;
     packet.value63 = -1;
     packet.value64 = -1;
     packet.value65 = 0;
     packet.zero5C = 0;
     packet.value66 = 255;
-    packet.value60 = 0;
     /* Truncate to a signed 16-bit turn before taking its high byte. */
-    baseAngle = (s16)(((s16)(s32)(heading * D_800A0A18) >> 8) + 64);
-    spread = D_800A0A20;
-    factor = D_800A0A1C;
+    baseAngle = (s16)(((s16)(s32)(heading * 182.04445f) >> 8) + 64);
+    spread = 0.223f;
+    factor = 0.80500007f;
 
     do {
         /* Retail reuses the heading register for horizontal drag. */
@@ -774,7 +773,7 @@ void func_150D4D58(struct17 *position, f32 *motion, f32 heading, u8 slot, s32 co
                       func_150ADA68() * 10.0f + 5.0f, &packet.acceleration);
         packet.acceleration.unk0 -= motion[0] * heading;
         packet.acceleration.unk8 -= motion[2] * heading;
-        packet.parameter = func_150ADA68() * D_800A0A24 + D_800A0A28;
+        packet.parameter = func_150ADA68() * 0.646f + (-0.794f);
         packet.renderFlags &= ~0xC0;
         firstDraw = (func_150ADA20() & 1) ? 0x80 : 0;
         secondDraw = (func_150ADA20() & 1) ? 0x40 : 0;

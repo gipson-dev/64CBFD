@@ -208,13 +208,14 @@ $(BUILD_DIR)/$(SRC_DIR)/game_18D770.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A6A18_g
 $(BUILD_DIR)/$(SRC_DIR)/game_36680.c.o: RETAIL_RODATA_SYMBOL := jtbl_80095B78_game
 $(BUILD_DIR)/$(SRC_DIR)/game_3BA70.c.o: RETAIL_RODATA_SYMBOL := jtbl_800961D0_game
 $(BUILD_DIR)/$(SRC_DIR)/game_DBA60.c.o: RETAIL_RODATA_SYMBOL := D_8009F774
-EFFECT_POOL_OBJECTS := $(addprefix $(BUILD_DIR)/$(SRC_DIR)/,game/generated_EEE70.c.o game/generated_F9430.c.o game/generated_10B7D0.c.o game/generated_1104D0.c.o game/generated_1E6260.c.o game_2062D0.c.o)
+EFFECT_POOL_OBJECTS := $(addprefix $(BUILD_DIR)/$(SRC_DIR)/,game/generated_EEE70.c.o game/generated_F9430.c.o game/generated_10B7D0.c.o game/generated_100810.c.o game/generated_1104D0.c.o game/generated_1E6260.c.o game_2062D0.c.o)
 $(EFFECT_POOL_OBJECTS): ../scripts/verify-game-effect-pools.py
 $(EFFECT_POOL_OBJECTS): private RETAIL_EFFECT_POOL := 1
 # Keep compiler float offsets relative to each retail constant pool.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_EEE70.c.o: RETAIL_RODATA_SYMBOL := D_800A0210
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_F9430.c.o: RETAIL_RODATA_SYMBOL := D_800A06C4
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_10B7D0.c.o: RETAIL_RODATA_SYMBOL := D_800A0D58
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_100810.c.o: RETAIL_RODATA_SYMBOL := D_800A0A18
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1104D0.c.o: RETAIL_RODATA_SYMBOL := D_800A1048
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E6260.c.o: RETAIL_RODATA_SYMBOL := D_800AA540
 $(BUILD_DIR)/$(SRC_DIR)/game_2062D0.c.o: RETAIL_RODATA_SYMBOL := D_800AB488
