@@ -1091,4 +1091,6 @@
 
 #define func_15084D70 selectActorSpawnPoint
 
+#define func_1507C22C dispatchActorSteps
+
 #endif

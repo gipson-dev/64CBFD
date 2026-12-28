@@ -181,9 +181,11 @@ void func_1507BDB0(struct197 *input, f32 step, struct127 *actor, s32 mode) {
 
 void func_1507C22C(s32 mode) {
     struct127 *actor = D_800CC2D0;
-    struct127 *end = (struct127 *)&D_800D121C;
+    struct127 *end;
 
+    /* The sentinel excludes the last slot in the 26-actor array. */
     do {
+        end = (struct127 *)&D_800D121C;
         if ((actor->interaction_state != 0) && !(actor->unk25C & 0x200) &&
             ((mode == 0) || (actor->unk5 == 4))) {
             /* Retail tests the first byte, not the word-declared global's value. */

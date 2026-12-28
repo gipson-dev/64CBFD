@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game actor step scheduling - 2026-12-27
+
+[Note 4595](WORKING_NOTES/4595-game-actor-step-scheduling-20261227.md) records two fewer guards in dispatchActorSteps, with five remaining. There are 992 guarded functions remaining. Game now has 4,311 of 5,246 compiler-only matches (82.18%). The total is 4,927 of 5,919 (83.24%). All linked C functions and the complete US ROM match retail.
+
 ## Game spawn selection scheduling - 2026-12-27
 
 [Note 4594](WORKING_NOTES/4594-game-spawn-selection-scheduling-20261227.md) records two fewer guards in selectActorSpawnPoint, with 16 remaining. There are 992 guarded functions remaining. Game now has 4,311 of 5,246 compiler-only matches (82.18%). The total is 4,927 of 5,919 (83.24%). All linked C functions and the complete US ROM match retail.

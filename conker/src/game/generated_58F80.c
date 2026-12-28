@@ -234,7 +234,7 @@ void func_1503F964(void);
 void func_1502F3C8(void);
 void func_1502F948(ActorCopy58F80 *actor);
 void func_15030468(void);
-s32 func_1507C22C();
+void func_1507C22C(s32 mode);
 
 /* Update roots first, then dependency levels in stable actor-slot order. */
 void func_1502BEE4(void) {
