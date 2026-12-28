@@ -156,12 +156,12 @@ void func_1509B810(ScriptNodeC8950 *node) {
     }
     if (length > 0) {
         count = 0;
-        do {
+        /* Walk past equal keys so the new node precedes them. */
+        while (1) {
             count++;
             if ((cursor->kind & mask) >= key) {
                 goto next_node;
-            }
-            {
+            } else {
                 if (cursor == tail) {
                     node->prev = cursor;
                     node->next = NULL;
@@ -178,8 +178,13 @@ void func_1509B810(ScriptNodeC8950 *node) {
                 return;
             }
 next_node:
+            /* Retail reads the predecessor even on the last iteration. */
             cursor = cursor->prev;
-        } while ((count < length) != 0);
+            if (count < length) {
+                continue;
+            }
+            break;
+        }
     }
     cursor = SCRIPT_LIST_C8950.unk4;
     SCRIPT_LIST_C8950.unk4 = node;
