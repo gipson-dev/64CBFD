@@ -803,6 +803,8 @@
 
 #define func_1510448C drawScaledBlackOverlay
 
+#define func_15100230 dispatchLinkedOwnerEvent
+#define func_150F7310 dispatchEffectRayOwnerEvent
 #define func_150F15F8 dispatchOwnerEvent
 
 #define func_150721A4 submitPackedActorCommand

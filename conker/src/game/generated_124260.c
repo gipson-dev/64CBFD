@@ -1,4 +1,8 @@
 #include <ultra64.h>
+#include "structs.h"
+
+void func_1516972C(struct102 *object);
+void func_15149514(s32 owner, u8 event, s32 target, s32 identity, s32 object);
 
 /* Non-matching placeholders for the text-only asm slice asm/124260.s. */
 
@@ -197,20 +201,16 @@ void func_150F706C(u8 *effect) {
     }
 }
 
-void func_150F7310(u8 *arg0, u8 *volatile arg1, volatile u8 arg2) {
-    u8 *target = arg0 + 0x28;
+void func_150F7310(struct260 *object, volatile s32 owner, volatile u8 event) {
+    u8 *target = (u8 *)object + 0x28;
 
-    if (arg2 == 0x3E) {
-        u8 *word_owner = arg1;
-        u8 *byte_owner = arg1;
-
-        if ((*(s32 *)target == *(s32 *)word_owner) ||
-            (target[4] == byte_owner[4])) {
-            func_1516972C(arg0);
+    if (event == 0x3E) {
+        /* Either owner match releases the object. Skip the ID read on a pointer match. */
+        if (*(s32 *)target == *(s32 *)owner || target[4] == *(u8 *)(owner + 4)) {
+            func_1516972C((struct102 *)object);
         }
     } else {
-        func_15149514((s32)arg1, arg2, (s32)target,
-                      (s32)(target + 4), (s32)arg0);
+        func_15149514(owner, event, (s32)target, (s32)(target + 4), (s32)object);
     }
 }
 

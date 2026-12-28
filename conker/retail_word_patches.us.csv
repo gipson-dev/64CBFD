@@ -895,18 +895,12 @@ generated_11F780,func_150F2518,0x040,0x93180000,0x91080000,R_MIPS_LO16:D_800BE9C
 generated_11F780,func_150F2518,0x048,0x8FA80060,0x8FB90060,-,-,Reload the object base through retail's register,,,false
 generated_11F780,func_150F2518,0x04C,0x0018C980,0x00084980,-,-,Shift the matrix index through retail's register,,,false
 generated_11F780,func_150F2518,0x058,0x03282821,0x03292821,-,-,Form the destination matrix address through retail's registers,,,false
-generated_124260,func_150F7310,0x018,0x8FA90020,0x8FAB0020,-,-,Keep the object base in retail's identity register,,,false
-generated_124260,func_150F7310,0x024,0x25260028,0x25660028,-,-,Form the owner-record address from retail's object-base register,,,false
-generated_124260,func_150F7310,0x028,0x8FA20024,0x8FA60020,-,-,Reload the object base before the incoming owner pointers,,,false
-generated_124260,func_150F7310,0x02C,0x8FA60020,0x8FB80024,-,-,Load the word-owner pointer through retail's identity register,,,false
-generated_124260,func_150F7310,0x030,0x8FA30024,0x8FA90024,-,-,Load the byte-owner pointer through retail's identity register,,,false
-generated_124260,func_150F7310,0x034,0x8C580000,0x8CCF0028,-,-,Load the target word before the incoming owner word,,,false
-generated_124260,func_150F7310,0x038,0x8CCF0028,0x8F190000,-,-,Load the owner word through retail's pointer and value registers,,,false
-generated_124260,func_150F7310,0x040,0x11F80005,0x11F90005,-,-,Compare the owner words through retail's value registers,,,false
-generated_124260,func_150F7310,0x048,0x90D90004,0x90C80004,-,-,Load the target identity byte through retail's value register,,,false
-generated_124260,func_150F7310,0x04C,0x90680004,0x912A0004,-,-,Load the owner identity byte through retail's pointer and value registers,,,false
-generated_124260,func_150F7310,0x050,0x5728000B,0x550A000B,-,-,Compare the owner identity bytes through retail's value registers,,,false
-generated_124260,func_150F7310,0x078,0xAFA90010,0xAFAB0010,-,-,Forward the object base through retail's overflow-argument register,,,false
+generated_124260,func_150F7310,0x030,0x8CCF0028,0x8FA90024,-,-,Schedule the owner reload before the pointer comparison and retain its branch target,,,false
+generated_124260,func_150F7310,0x034,0x8F190000,0x8CCF0028,-,-,Schedule the owner reload before the pointer comparison and retain its branch target,,,false
+generated_124260,func_150F7310,0x038,0x24C60028,0x8F190000,-,-,Schedule the owner reload before the pointer comparison and retain its branch target,,,false
+generated_124260,func_150F7310,0x03C,0x11F90006,0x24C60028,-,-,Schedule the owner reload before the pointer comparison and retain its branch target,,,false
+generated_124260,func_150F7310,0x040,0x00000000,0x11F90005,-,-,Schedule the owner reload before the pointer comparison and retain its branch target,,,false
+generated_124260,func_150F7310,0x044,0x8FA90024,0x00000000,-,-,Schedule the owner reload before the pointer comparison and retain its branch target,,,false
 generated_leodiskinit,osLeoDiskInit,0x034,0x24080006,0x27BDFFE0,-,-,Open retail's stack frame before materializing the adjacent field values,,,false
 generated_leodiskinit,osLeoDiskInit,0x038,0xA0280006,0x24080006,R_MIPS_LO16:D_80043AC0,-,Materialize page size before the paired field stores,,,false
 generated_leodiskinit,osLeoDiskInit,0x03C,0x27BDFFE0,0x24090002,-,-,Materialize relative duration beside page size,,,false
@@ -7839,34 +7833,12 @@ init_15550,_n_handleEvent,0x1354,0x8FB00030,0x00000000,-,-,Normalize Rare sound-
 init_15550,_n_handleEvent,0x1358,0x27BD00C8,0x00000000,-,-,Normalize Rare sound-player event dispatcher compiler layout,0x8FBF0034,-,false
 init_15550,_n_handleEvent,0x135C,0x03E00008,0x8FB0002C,-,-,Normalize Rare sound-player event dispatcher compiler layout,0x8FB10030,-,false
 init_15550,_n_handleEvent,0x1360,0x00000000,0x03E00008,-,-,Normalize Rare sound-player event dispatcher compiler layout,0x27BD00A8,-,false
-generated_12D630,func_15100230,0x018,0x24010048,0x8FAB0020,-,-,Normalize owner-event callback compiler schedule,,,false
-generated_12D630,func_15100230,0x01C,0x15C1000F,0x24010048,-,-,Normalize owner-event callback compiler schedule,,,false
-generated_12D630,func_15100230,0x020,0x00000000,0x15C10011,-,-,Normalize owner-event callback compiler schedule,,,false
-generated_12D630,func_15100230,0x024,0x8FAF0024,0x25660028,-,-,Normalize owner-event callback compiler schedule,,,false
-generated_12D630,func_15100230,0x028,0x8FB90020,0x8FA60020,-,-,Normalize owner-event callback compiler schedule,,,false
-generated_12D630,func_15100230,0x02C,0x8DF80000,0x8FB80024,-,-,Normalize owner-event callback compiler schedule,,,false
-generated_12D630,func_15100230,0x030,0x8F280028,0x8FA90024,-,-,Normalize owner-event callback compiler schedule,,,false
-generated_12D630,func_15100230,0x034,0x13080005,0x8CCF0028,-,-,Normalize owner-event callback compiler schedule,,,false
-generated_12D630,func_15100230,0x038,0x00000000,0x8F190000,-,-,Normalize owner-event callback compiler schedule,,,false
-generated_12D630,func_15100230,0x03C,0x91E90004,0x24C60028,-,-,Normalize owner-event callback compiler schedule,,,false
-generated_12D630,func_15100230,0x040,0x932A002C,0x11F90005,-,-,Normalize owner-event callback compiler schedule,,,false
-generated_12D630,func_15100230,0x044,0x152A000C,0x00000000,-,-,Normalize owner-event callback compiler schedule,,,false
-generated_12D630,func_15100230,0x048,0x00000000,0x90C80004,-,-,Normalize owner-event callback compiler schedule,,,false
-generated_12D630,func_15100230,0x04C,0x0C000000,0x912A0004,R_MIPS_26:func_1516972C,-,Normalize owner-event callback compiler schedule,,,false
-generated_12D630,func_15100230,0x050,0x8FA40020,0x550A000B,-,-,Normalize owner-event callback compiler schedule,,,false
-generated_12D630,func_15100230,0x054,0x10000008,0x8FBF001C,-,-,Normalize owner-event callback compiler schedule,,,false
-generated_12D630,func_15100230,0x058,0x00000000,0x0C000000,-,R_MIPS_26:func_1516972C,Normalize owner-event callback compiler schedule,,,false
-generated_12D630,func_15100230,0x05C,0x8FAB0020,0x8FA40020,-,-,Normalize owner-event callback compiler schedule,,,false
-generated_12D630,func_15100230,0x060,0x8FA40024,0x10000007,-,-,Normalize owner-event callback compiler schedule,,,false
-generated_12D630,func_15100230,0x064,0x93A5002B,0x8FBF001C,-,-,Normalize owner-event callback compiler schedule,,,false
-generated_12D630,func_15100230,0x068,0x25660028,0x8FA40024,-,-,Normalize owner-event callback compiler schedule,,,false
-generated_12D630,func_15100230,0x06C,0x2567002C,0x93A5002B,-,-,Normalize owner-event callback compiler schedule,,,false
-generated_12D630,func_15100230,0x070,0x0C000000,0x24C70004,R_MIPS_26:func_15149514,-,Normalize owner-event callback compiler schedule,,,false
-generated_12D630,func_15100230,0x074,0xAFAB0010,0x0C000000,-,R_MIPS_26:func_15149514,Normalize owner-event callback compiler schedule,,,false
-generated_12D630,func_15100230,0x078,0x8FBF001C,0xAFAB0010,-,-,Normalize owner-event callback compiler schedule,,,false
-generated_12D630,func_15100230,0x07C,0x27BD0020,0x8FBF001C,-,-,Normalize owner-event callback compiler schedule,,,false
-generated_12D630,func_15100230,0x080,0x03E00008,0x27BD0020,-,-,Normalize owner-event callback compiler schedule,,,false
-generated_12D630,func_15100230,0x084,0x00000000,0x03E00008,-,-,Normalize owner-event callback compiler schedule,,,false
+generated_12D630,func_15100230,0x030,0x8CCF0028,0x8FA90024,-,-,Schedule the owner reload before the pointer comparison and retain its branch target,,,false
+generated_12D630,func_15100230,0x034,0x8F190000,0x8CCF0028,-,-,Schedule the owner reload before the pointer comparison and retain its branch target,,,false
+generated_12D630,func_15100230,0x038,0x24C60028,0x8F190000,-,-,Schedule the owner reload before the pointer comparison and retain its branch target,,,false
+generated_12D630,func_15100230,0x03C,0x11F90006,0x24C60028,-,-,Schedule the owner reload before the pointer comparison and retain its branch target,,,false
+generated_12D630,func_15100230,0x040,0x00000000,0x11F90005,-,-,Schedule the owner reload before the pointer comparison and retain its branch target,,,false
+generated_12D630,func_15100230,0x044,0x8FA90024,0x00000000,-,-,Schedule the owner reload before the pointer comparison and retain its branch target,,,false
 generated_204660,func_151D7538,0x014,0x93A2002B,0x93AE002B,-,-,Normalize event-record matcher selector register allocation,,,false
 generated_204660,func_151D7538,0x018,0x8FA30020,0x8FAB0020,-,-,Normalize event-record matcher object register allocation,,,false
 generated_204660,func_151D7538,0x020,0x14410010,0x15C10011,-,-,Normalize event-record matcher selector branch and inserted-word distance,,,false

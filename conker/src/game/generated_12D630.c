@@ -1,4 +1,8 @@
 #include <ultra64.h>
+#include "structs.h"
+
+void func_1516972C(struct102 *object);
+void func_15149514(s32 owner, u8 event, s32 target, s32 identity, s32 object);
 
 /* Linked record creation, event handling and validation. */
 
@@ -35,14 +39,16 @@ void func_151001B4(u8 *arg0) {
     }
 }
 
-void func_15100230(s32 arg0, s32 arg1, u8 arg2) {
-    if (arg2 == 0x48) {
-        if (((Generated12D630Owner *)(arg0 + 0x28))->owner == *(void **)arg1 ||
-            ((Generated12D630Owner *)(arg0 + 0x28))->owner_id == *(u8 *)(arg1 + 4)) {
-            func_1516972C((void *)arg0);
+void func_15100230(struct260 *object, volatile s32 owner, volatile u8 event) {
+    u8 *target = (u8 *)object + 0x28;
+
+    if (event == 0x48) {
+        /* Either owner match releases the object. Skip the ID read on a pointer match. */
+        if (*(s32 *)target == *(s32 *)owner || target[4] == *(u8 *)(owner + 4)) {
+            func_1516972C((struct102 *)object);
         }
     } else {
-        func_15149514(arg1, arg2, arg0 + 0x28, arg0 + 0x2C, arg0);
+        func_15149514(owner, event, (s32)target, (s32)(target + 4), (s32)object);
     }
 }
 

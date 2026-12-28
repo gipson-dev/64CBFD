@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game linked owner events - 2026-12-28
+
+[Note 4667](WORKING_NOTES/4667-game-linked-owner-events-20261228.md) removes 28 guards across two Game callbacks and retires a separate -O1 compilation. Both retain six guards. The ledger now contains 82,046 rows across 947 functions. The guard-free count remains 4,972 of 5,919 (84.00%). All 5,919 linked functions and the full US ROM match.
+
 ## Init nearest listener scheduling - 2026-12-28
 
 [Note 4666](WORKING_NOTES/4666-init-nearest-listener-scheduling-20261228.md) reduces queryNearestListenerSpatialAudio from 50 guards to four. The ledger now contains 82,074 rows across 947 functions. The guard-free count remains 4,972 of 5,919 (84.00%). All 5,919 linked functions and the full US ROM match.
