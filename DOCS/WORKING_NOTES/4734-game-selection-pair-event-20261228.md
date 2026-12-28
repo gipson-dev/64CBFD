@@ -1,0 +1,9 @@
+# Game selection pair event - 2026-12-28
+
+[handleSelectionPairEvent](../../conker/src/game/generated_185560.c#L543) (func_15158FA4) now emits 55 of 56 words directly, up from 41 in [Note 1863](1863-selection-pair-event-match-20261030.md). Reading the second identity in the comparison frees a temporary register. The explicit return label keeps the selector store before the branch to the epilogue. The remaining guard at +0x80 exchanges the BNEL operands (546B0014 to 55630014). The frame, two call relocations and the full Make plan are unchanged.
+
+[Verification](../../scripts/verify-selection-pair-event.py) compared the original assembly, raw IDO and fitted object. The US callback table contains the handler at ROM 0x2308DC. The guest harness passed 4,192 cases, 128 overlapping layouts, 46 access fault prefixes, 96 rebased cases and 192 checks across three caller windows. The 32-bit native harness passed 2,064 cases per profile at -O0, -O2 and -O3 with trapping UBSan and rejected nine controls. Helpers are modeled. Gameplay was not tested.
+
+[Tools d37599da](https://github.com/gipson-dev/64CBFD-Tools/commit/d37599da726ca7b6dfa15504c8fc44acf7bd161f) pins the new compact text and handler hashes. The literal check accepted the prior and current profiles and rejected three corrupted objects. All 35 other functions in the main compact object kept their code and bindings. Four pre-existing compiler warnings remain in the owner.
+
+Against 761ba5735 all 1,475 fitted objects, independent and production ELF with 20,292 symbols, map, binary and progress CSV matched the baseline. The name inventory verified 809 native symbols. All 5,919 linked functions match without drift and 132 assembly entries remain. The 67,108,864-byte US ROM verified against SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a.

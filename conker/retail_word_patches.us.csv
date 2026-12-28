@@ -17780,21 +17780,7 @@ generated_AEB40,func_150832AC,0x080,0x26310004,0x26100004,-,-,Normalize actor re
 generated_AEB40,func_150832AC,0x084,0x0310082A,0x0311082A,-,-,Normalize actor resource count CFG and closed register allocation,,,false
 generated_AEB40,func_150832AC,0x090,0x0010C880,0x0011C880,-,-,Normalize actor resource count CFG and closed register allocation,,,false
 generated_AEB40,func_150832AC,0x094,0x03344021,0x02994021,-,-,Normalize actor resource count CFG and closed register allocation,,,false
-generated_185560,func_15158FA4,0x058,0x8CA30000,0x8CA20000,-,-,Normalize closed selection-event compiler temporary register allocation,,,false
-generated_185560,func_15158FA4,0x05C,0x8C860018,0x8C830018,-,-,Normalize closed selection-event compiler temporary register allocation,,,false
-generated_185560,func_15158FA4,0x060,0x54660007,0x54430007,-,-,Normalize closed selection-event compiler temporary register allocation,,,false
-generated_185560,func_15158FA4,0x064,0x8CA20004,0x8CAB0004,-,-,Normalize closed selection-event compiler temporary register allocation,,,false
-generated_185560,func_15158FA4,0x07C,0x8CA20004,0x8CAB0004,-,-,Normalize closed selection-event compiler temporary register allocation,,,false
-generated_185560,func_15158FA4,0x080,0x54460014,0x55630014,-,-,Normalize closed selection-event compiler temporary register allocation,,,false
-generated_185560,func_15158FA4,0x088,0xAC830018,0xAC820018,-,-,Normalize closed selection-event compiler temporary register allocation,,,false
-generated_185560,func_15158FA4,0x08C,0x90AB0008,0x90AC0008,-,-,Normalize closed selection-event compiler temporary register allocation,,,false
-generated_185560,func_15158FA4,0x090,0xA08B001C,0xA08C001C,-,-,Normalize closed selection-event compiler temporary register allocation,,,false
-generated_185560,func_15158FA4,0x0A8,0x8C8C0018,0x8C8D0018,-,-,Normalize closed selection-event compiler temporary register allocation,,,false
-generated_185560,func_15158FA4,0x0AC,0x8CAD0000,0x8CAE0000,-,-,Normalize closed selection-event compiler temporary register allocation,,,false
-generated_185560,func_15158FA4,0x0B0,0x118D0005,0x11AE0005,-,-,Normalize closed selection-event compiler temporary register allocation,,,false
-generated_185560,func_15158FA4,0x0B8,0x908E001C,0x908F001C,-,-,Normalize closed selection-event compiler temporary register allocation,,,false
-generated_185560,func_15158FA4,0x0BC,0x90AF0004,0x90B80004,-,-,Normalize closed selection-event compiler temporary register allocation,,,false
-generated_185560,func_15158FA4,0x0C0,0x55CF0004,0x55F80004,-,-,Normalize closed selection-event compiler temporary register allocation,,,false
+generated_185560,func_15158FA4,0x080,0x546B0014,0x55630014,-,-,Exchange second selection identity comparison operands,,,false
 generated_1104D0,func_150E35DC,0x0B4,0x1654FFE2,0xA26F0000,-,-,Normalize closed iterator address setup and outer-loop depth preload rotation,0x5654FFE2,-,false
 generated_1104D0,func_150E35DC,0x0B8,0xA26F0000,0x826E0000,-,-,Normalize closed iterator address setup and outer-loop depth preload rotation,,,false
 generated_49D30,func_1502378C,0x04C,0x24120019,0x24140001,-,-,Normalize independent active-actor loop-limit and flag initialization schedule,,,false

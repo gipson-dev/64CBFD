@@ -1,5 +1,9 @@
 # Update Log
 
+## Game selection pair event - 2026-12-28
+
+[Note 4734](WORKING_NOTES/4734-game-selection-pair-event-20261228.md) reduces handleSelectionPairEvent from 15 guards to one. Game retains 4,386 of 5,246 guard-free functions (83.61%) and the total remains 5,005 of 5,919 (84.56%). The remaining 80,598 rows cover 914 functions (860 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game linked endpoint event - 2026-12-28
 
 [Note 4733](WORKING_NOTES/4733-game-linked-endpoint-event-20261228.md) reduces handleLinkedEndpointEvent from 19 guards to three and removes both instruction insertions. Game retains 4,386 of 5,246 guard-free functions (83.61%) and the total remains 5,005 of 5,919 (84.56%). The remaining 80,612 rows cover 914 functions (860 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

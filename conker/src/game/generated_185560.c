@@ -555,13 +555,13 @@ void func_15158FA4(u8 *selection, u8 *event, u8 opcode) {
         if (first == current) {
             *(s32 *)(selection + 0x18) = *(s32 *)(event + 4);
             selection[0x1C] = event[9];
-        } else {
-            s32 second = *(s32 *)(event + 4);
-            if (second != current) {
-                return;
-            }
+        } else if (*(s32 *)(event + 4) == current) {
             *(s32 *)(selection + 0x18) = first;
             selection[0x1C] = event[8];
+            /* Keep the selector store before the branch to the epilogue. */
+            goto finish;
+finish:
+            return;
         }
     } else if (opcode == 4) {
         if ((*(s32 *)(selection + 0x18) == *(s32 *)(event + 0)) ||
