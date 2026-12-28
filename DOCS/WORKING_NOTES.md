@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game record mode branch recovery - 2026-12-27
+
+[Note 4612](WORKING_NOTES/4612-game-record-mode-branches-20261227.md) removes three guards from registerAndPropagateRecordMode and reviews all three flagged branch inversions. The remaining 83,601 rows cover 986 functions. Compiler-only matches remain at 4,317 of 5,246 Game functions and 4,933 of 5,919 overall. The full US ROM still matches retail.
+
 ## Init packed audio state correction - 2026-12-27
 
 [Note 4611](WORKING_NOTES/4611-init-packed-audio-state-20261227.md) removes 34 of 36 guards from updatePackedAudioState and corrects the active state-2 refresh condition in C. The remaining 83,604 rows cover 986 functions. Compiler-only matches remain at 4,317 of 5,246 Game functions and 4,933 of 5,919 overall. The full US ROM still matches retail.

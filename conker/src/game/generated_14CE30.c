@@ -62,20 +62,21 @@ void func_1511F990(u8 *record, s32 action) {
                 } else if (action == 2) {
                     mode = 2;
                 } else if (action == 3) {
-                    if (mode == 0 || mode == 1) {
-                        if (shared == 0) {
-                            mode = 3;
+                    /* Action 3 promotes unshared low modes and demotes shared high modes. */
+                    if (mode != 0 && mode != 1) {
+                        if (shared != 0) {
+                            mode = 1;
                         }
-                    } else if (shared != 0) {
-                        mode = 1;
+                    } else if (shared == 0) {
+                        mode = 3;
                     }
                     *(f32 *)(record + 4) = (f32)((s32)((u32)*(s32 *)(record + 0x3C) << 22) >> 22);
                 }
             } else if (action == 0 || action == 2 || action == 3) {
-                if (action == 3 && shared == 0) {
-                    mode = 3;
-                } else {
+                if (action != 3 || shared != 0) {
                     mode = 0;
+                } else {
+                    mode = 3;
                 }
             }
         } else if (mode == 1 || mode == 2) {

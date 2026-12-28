@@ -1125,4 +1125,6 @@
 
 #define func_1000C530 updatePackedAudioState
 
+#define func_1511F990 registerAndPropagateRecordMode
+
 #endif
