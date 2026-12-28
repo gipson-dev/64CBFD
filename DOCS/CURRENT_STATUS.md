@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game column callback traversal - 2026-12-28
+
+[Note 4695](WORKING_NOTES/4695-game-column-callbacks-scheduling-20261228.md) retires all 14 guards from runColumnCallbacks. Game now has 4,375 guard-free functions. The total is 4,993 of 5,919 (84.36%). The remaining 81,229 rows cover 926 functions (871 Game, 54 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Debugger float scheduling - 2026-12-28
 
 [Note 4694](WORKING_NOTES/4694-debugger-float-scheduling-20261228.md) removes the signed-zero branch guard from drawDebuggerFloat. Four guards remain in that function. The compiler-only total stays at 4,992 of 5,919 (84.34%). The remaining 81,243 rows cover 927 functions (872 Game, 54 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

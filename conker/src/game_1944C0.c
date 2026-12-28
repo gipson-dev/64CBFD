@@ -122,19 +122,17 @@ typedef struct {
 
 
 void func_15167010(void) {
-    void (*func)(void);
-    struct115 *cur;
-    struct115 *end;
+    s32 index;
+    void (*callback)(void);
+    /* IDO derives the end pointer from this local count. Slot 102 is outside the scan. */
+    const s32 columnCount = 101;
 
-    cur = D_8008B4A8;
-    end = (struct115 *) ((u8 *) cur + 0x1484);
-
-    while (cur < end) {
-        func = (void (*)(void)) cur->unk18;
-        if (func != NULL) {
-            func();
+    for (index = 0; index < columnCount; index++) {
+        /* This slot calls without an actor argument. */
+        callback = (void (*)(void))D_8008B4A8[index].unk18;
+        if (callback != NULL) {
+            callback();
         }
-        cur++;
     }
 }
 

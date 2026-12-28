@@ -823,6 +823,7 @@
 #define func_1511D7BC applyVertexUVAnimation
 #define func_1511D9E4 initializeAndRotateVertexUVs
 #define func_15116110 consumeActorTextureRequest
+#define func_15167010 runColumnCallbacks
 #define func_15168B44 updateSpritePackedCounter
 #define func_151DA6F8 createTableDrivenTrailEffect
 #define func_151EDF4C initializeMenuResources
