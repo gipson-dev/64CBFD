@@ -39,7 +39,6 @@ typedef struct {
 } RadialSpritePacket1E6B40;
 
 extern u8 *D_8008CA4C[];
-extern f32 D_800AA580;
 s32 func_150ADA20(void);
 f32 sinf(f32);
 f32 cosf(f32);
@@ -70,7 +69,7 @@ void func_151B9690(s32 textureIndex, s32 orientation, s16 x, s16 y, s16 z,
     heading += 180.0f;
     heading += (s32)((u32)func_150ADA20() % (u32)(s32)((s16)headingRange) -
                      (u32)(((s16)headingRange) >> 1));
-    degreesToRadians = D_800AA580;
+    degreesToRadians = 0.01745329238f;
     sine = sinf(heading * degreesToRadians);
     cosine = cosf(heading * degreesToRadians);
     /* Snapshot the signed speed before the second random draw. */
@@ -78,16 +77,17 @@ void func_151B9690(s32 textureIndex, s32 orientation, s16 x, s16 y, s16 z,
     if (speedRange == 0) {
         speedRange = 1;
     }
-    speed = baseSpeed + (s32)((u32)func_150ADA20() % (u32)(s32)speedRange -
+    speed = baseSpeed;
+    speed += (s32)((u32)func_150ADA20() % (u32)(s32)speedRange -
                    (u32)(speedRange >> 1));
-    y++;
     offsetX = spawnDistance * sine;
     offsetZ = spawnDistance * cosine;
     x = (s32)(x + offsetX);
     z = (s32)(z + offsetZ);
-    velocityY = (s32)((u32)(s32)((s16)verticalBase) +
-        ((u32)func_150ADA20() % (u32)(s32)((s16)verticalRange) -
-        (u32)(((s16)verticalRange) >> 1)));
+    y++;
+    velocityY = (s32)((u32)func_150ADA20() % (u32)(s32)((s16)verticalRange) -
+        (u32)(((s16)verticalRange) >> 1));
+    velocityY = (s32)((u32)(s32)((s16)verticalBase) + (u32)velocityY);
     switch (orientation) {
     case 2:
         red = 104;

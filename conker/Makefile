@@ -324,6 +324,10 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E34C0.c.o: RETAIL_RODATA_SYMBOL := D_800
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E34C0.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E34C0.c.o: ../scripts/verify-game-math-pools.py
 
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E6B40.c.o: RETAIL_RODATA_SYMBOL := D_800AA580
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E6B40.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E6B40.c.o: ../scripts/verify-game-math-pools.py
+
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E2180.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E2180.c.o: ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E2180.c.o: private RETAIL_LITERAL_reversed_direction := D_800AA3D4

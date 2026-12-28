@@ -1,5 +1,9 @@
 # Update Log
 
+## Game radial sprite emitter - 2026-12-28
+
+[Note 4631](WORKING_NOTES/4631-game-radial-sprite-emitter-20261228.md) reduces emitRadialSprite from 46 guards to two. The ledger has 83,115 rows across 973 functions. All 5,919 linked functions and the complete US ROM still match.
+
 ## Game owner sine scale period - 2026-12-28
 
 [Note 4630](WORKING_NOTES/4630-game-owner-sine-scale-period-20261228.md) reduces updateOwnerSineScale from five guards to two. The ledger has 83,159 rows across 973 functions. All 5,919 linked functions and the complete US ROM still match.
