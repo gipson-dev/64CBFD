@@ -1144,30 +1144,32 @@ void func_15078520(void) {
 
 /* Write the next path-node coordinates from signed packed offsets and facing mode. */
 void func_15078544(void) {
-    u8 original_cmd;
-    f32 offset_x;
-    f32 offset_z;
     f32 target_x;
     f32 target_y;
     f32 target_z;
+    f32 offset_x;
+    f32 offset_z;
     f32 sin_angle;
     f32 cos_angle;
     f32 angle;
     u8 angle_byte;
+    s32 original_cmd;
     struct127 *target;
 
+    /* Keep the rotation mode locally and publish the six-bit node index. */
     original_cmd = D_800D1890;
     D_800D1890 = original_cmd & 0x3F;
     target = &D_800CC2D0[D_800D154C->unk222];
 
-    offset_x = (((s32)(s8)D_800D1891 * 16) | (D_800D1893 >> 4)) * 8;
-    offset_z = (((s32)(s8)D_800D1892 * 16) | (D_800D1893 & 0xF)) * 8;
-    target_y = target->y_position;
     target_x = target->x_position;
     target_z = target->z_position;
+    target_y = target->y_position;
+    /* The last byte supplies the low nibbles of two signed 12-bit offsets. */
+    offset_x = (((s32)(s8)D_800D1891 * 16) | (D_800D1893 >> 4)) * 8;
+    offset_z = (((s32)(s8)D_800D1892 * 16) | (D_800D1893 & 0xF)) * 8;
 
     if ((original_cmd >> 6) == 0) {
-        angle_byte = ((target->unk7A >> 8) - 0x40) & 0xFF;
+        angle_byte = (u8)(target->unk7A >> 8) - 0x40;
         sin_angle = func_15048A40(angle_byte);
         cos_angle = func_150489B0(angle_byte);
     } else if ((original_cmd >> 6) == 1) {
@@ -1180,9 +1182,9 @@ void func_15078544(void) {
     }
 
     target_x += ((offset_x * cos_angle) + (offset_z * sin_angle));
+    target_z += ((offset_z * cos_angle) - (offset_x * sin_angle));
     ((PathNode8 **)D_800D2104)[D_800D154C->unk13F][D_800D1890 + 1].x = (s16)(s32)target_x;
     ((PathNode8 **)D_800D2104)[D_800D154C->unk13F][D_800D1890 + 1].pad2 = (s16)(s32)target_y;
-    target_z += ((offset_z * cos_angle) - (offset_x * sin_angle));
     ((PathNode8 **)D_800D2104)[D_800D154C->unk13F][D_800D1890 + 1].z = (s16)(s32)target_z;
 }
 
