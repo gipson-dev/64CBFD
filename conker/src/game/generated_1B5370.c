@@ -30,22 +30,16 @@ extern s32 D_800DF7B4;
 /* Append a color-effect record to the five-entry pool; return its index or -1. */
 s32 func_15187EC0(s32 mode, f32 rate, u8 startRed, u8 startGreen,
                   u8 startBlue, u8 targetRed, u8 targetGreen, u8 targetBlue) {
-    ColorEffectRecord15187EC0 *record;
-
     if (D_800DF7B4 < 5) {
-        record = &D_800DF700[D_800DF7B4];
-        record->rate = rate;
-        record->currentRed = startRed;
-        record->startRed = startRed;
-        record->currentGreen = startGreen;
-        record->startGreen = startGreen;
-        record->currentBlue = startBlue;
-        record->startBlue = startBlue;
-        record->targetRed = targetRed;
-        record->targetGreen = targetGreen;
-        record->targetBlue = targetBlue;
-        record->mode = mode;
-        bzero(&record->state, sizeof(record->state));
+        D_800DF700[D_800DF7B4].rate = rate;
+        D_800DF700[D_800DF7B4].mode = mode;
+        D_800DF700[D_800DF7B4].startRed = D_800DF700[D_800DF7B4].currentRed = startRed;
+        D_800DF700[D_800DF7B4].startGreen = D_800DF700[D_800DF7B4].currentGreen = startGreen;
+        D_800DF700[D_800DF7B4].startBlue = D_800DF700[D_800DF7B4].currentBlue = startBlue;
+        D_800DF700[D_800DF7B4].targetRed = targetRed;
+        D_800DF700[D_800DF7B4].targetGreen = targetGreen;
+        D_800DF700[D_800DF7B4].targetBlue = targetBlue;
+        bzero(&D_800DF700[D_800DF7B4].state, sizeof(D_800DF700[D_800DF7B4].state));
         return ++D_800DF7B4 - 1;
     }
     return -1;
