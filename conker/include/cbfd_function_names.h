@@ -1266,5 +1266,6 @@
 #define func_1501DAAC scanSequenceEventsAndSubmitColors
 #define func_15071FDC launchActorRecordRequest
 #define func_151DF1BC updateTitleMenuTransition
+#define func_1515E278 shadePointColor
 
 #endif

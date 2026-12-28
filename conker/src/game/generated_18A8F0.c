@@ -162,8 +162,8 @@ extern u8 *D_800DBFF0;
 extern s8 D_800DCD30[];
 extern u8 D_800DCD40[];
 struct PacketLight1515EC78;
-void func_1515E278(volatile s32, volatile s32, volatile s32, volatile s32,
-                   u8 *volatile, s32, u32);
+void func_1515E278(volatile s32 x, volatile s32 y, s32 z, s32 mask,
+                   u8 *rgb, s32 shade, u32 options);
 void func_1515E43C(s32, s32, s32, s32, u8 *, u8 *, u8 *, u8 *);
 void func_1515EC78(struct PacketLight1515EC78 *, s32, u8 *, s32, s32, s32, u32);
 
@@ -377,8 +377,8 @@ extern LinkedNode *D_800DCD80;
 extern u8 D_800DCD23;
 
 /* Resolve a point's base RGB, then apply optional primary/secondary shading. */
-void func_1515E278(volatile s32 x, volatile s32 y, volatile s32 z, volatile s32 mask,
-                   u8 *volatile rgb, s32 shade, u32 options) {
+void func_1515E278(volatile s32 x, volatile s32 y, s32 z, s32 mask,
+                   u8 *rgb, s32 shade, u32 options) {
     s32 value;
     s32 scale;
     s32 i;
@@ -394,14 +394,14 @@ void func_1515E278(volatile s32 x, volatile s32 y, volatile s32 z, volatile s32 
     u8 *output;
 
     record = func_1515EB84(x, y, z, mask, D_800DCD80);
-    /* Both branch paths reload the homed output pointer. */
-    output = rgb;
+    /* Read the packed word again after each potentially aliasing byte store. */
     if (record != 0) {
         output = rgb;
         output[0] = (*(u32 *)(record + 0x18)) & 0xFF;
         output[1] = (*(u32 *)(record + 0x18) >> 8) & 0xFF;
         output[2] = (*(u32 *)(record + 0x18) >> 16) & 0xFF;
     } else {
+        output = rgb;
         scale = 256 - ((((u32)shade >> 5) & 3) << 6);
         source = D_800DCD20;
         end = &D_800DCD23;
@@ -409,7 +409,7 @@ void func_1515E278(volatile s32 x, volatile s32 y, volatile s32 z, volatile s32 
             *output++ = (*source++ * scale) >> 8;
         } while (source != end);
     }
-    /* Sample all three homed coordinates even when shading is disabled.
+    /* Sample all three coordinates even when shading is disabled.
      * Reuse the scalar scratch after the base-color phase. */
     i = x;
     scale = y;

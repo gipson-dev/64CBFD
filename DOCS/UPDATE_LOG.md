@@ -1,5 +1,9 @@
 # Update Log
 
+## Game point color shading - 2026-12-28
+
+[Note 4767](WORKING_NOTES/4767-game-point-color-shading-20261228.md) retires 16 of 18 guards from shadePointColor. Game now has 4,406 of 5,246 guard-free functions (83.99%) and the total is 5,025 of 5,919 (84.90%). The remaining 79,659 rows cover 894 functions (840 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game title menu transition - 2026-12-28
 
 [Note 4766](WORKING_NOTES/4766-game-title-menu-transition-direct-20261228.md) retires all 45 guards from updateTitleMenuTransition. Game now has 4,406 of 5,246 guard-free functions (83.99%) and the total is 5,025 of 5,919 (84.90%). The remaining 79,675 rows cover 894 functions (840 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
