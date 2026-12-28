@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game instruction scheduling screen - 2026-12-27
+
+[Note 4618](WORKING_NOTES/4618-game-scheduling-screen-20261227.md) identifies 34 candidates covering 364 guards from fresh IDO builds. Six more require separate object analysis. Matching totals are unchanged.
+
 ## Game actor boundary loader direct match - 2026-12-27
 
 [Note 4617](WORKING_NOTES/4617-game-actor-boundary-loader-20261227.md) removes all 52 guards from loadActorBoundaryGroups. Compiler-only matches now total 4,321 of 5,246 in Game and 4,938 of 5,919 overall. The remaining 83,470 rows cover 981 functions. The full US ROM still matches retail.
