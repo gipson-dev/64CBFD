@@ -1109,4 +1109,6 @@
 #define func_150497E0 evaluateRouteCubic
 #define func_150498A4 evaluateRouteCubicWithSlope
 
+#define func_15035714 testReflectedActorProjection
+
 #endif

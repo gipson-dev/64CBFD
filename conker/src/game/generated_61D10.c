@@ -430,33 +430,36 @@ u8 *func_150356C8(void) {
 
 /* Test an actor's reflected projection against the current view. */
 s32 func_15035714(s32 mode, u8 *actor, u8 *projection, f32 reflectionY) {
-    u8 *view;
+    f32 offsetY;
     u8 *descriptor;
+    struct {
+        u8 *view;
+        f32 halfWidth, halfHeight, verticalRadius;
+    } bounds;
     s32 identity;
     f32 scale;
-    f32 actorScale;
-    f32 halfWidth;
-    f32 halfHeight;
-    f32 verticalRadius;
+    f32 heightScaleOrCenterY;
 
-    view = D_800BE628;
+    bounds.view = D_800BE628;
     identity = actor[4];
     descriptor = D_800D1C90[identity];
     scale = (f32)*(u16 *)(descriptor + 0xE);
-    actorScale = *(f32 *)(actor + 0x150);
-    halfWidth = *(f32 *)(actor + 0x14C) * scale;
-    halfHeight = actorScale * scale;
-    verticalRadius = actorScale * (f32)*(s16 *)(descriptor + 0x10);
+    heightScaleOrCenterY = *(f32 *)(actor + 0x150);
+    bounds.halfWidth = scale * *(f32 *)(actor + 0x14C);
+    bounds.halfHeight = scale * heightScaleOrCenterY;
+    bounds.verticalRadius = heightScaleOrCenterY * (f32)*(s16 *)(descriptor + 0x10);
+
+    /* Modes 0 and 1 reflect the center across the horizontal plane. */
     if (mode == 1 || mode == 0) {
-        actorScale = reflectionY -
-            ((*(f32 *)(actor + 0x18) + verticalRadius) - reflectionY);
+        offsetY = (*(f32 *)(actor + 0x18) + bounds.verticalRadius) - reflectionY;
+        heightScaleOrCenterY = reflectionY - offsetY;
     } else {
-        actorScale = *(f32 *)(actor + 0x18) + verticalRadius;
+        heightScaleOrCenterY = *(f32 *)(actor + 0x18) + bounds.verticalRadius;
     }
-    if (func_150A6360(view, D_800D9C10,
-        *(f32 *)(projection + 0x30), actorScale,
+    if (func_150A6360(bounds.view, D_800D9C10,
+        *(f32 *)(projection + 0x30), heightScaleOrCenterY,
         *(f32 *)(projection + 0x38),
-        halfWidth, halfHeight, D_80097D70) == 0) {
+        bounds.halfWidth, bounds.halfHeight, D_80097D70) == 0) {
         return 1;
     }
     return 0;
