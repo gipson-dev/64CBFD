@@ -738,20 +738,21 @@ void func_15077364(void) {
     D_800D154C->unk248 = (u8) D_800D1892;
 }
 
-// Matched with guarded register-allocation and scheduling normalization.
+/* Script opcode 0x22 updates a packed value or replaces its high byte. */
 void func_15077404(void) {
-    s32 temp_a0;
-    s16 temp_v0;
+    s16 value;
+    s32 rate;
 
     if (D_800D1893 != 0) {
-        temp_a0 = (D_800D1891 << 8) + D_800D1892;
-        temp_v0 = (((D_800D154C->unk246 & 0x1F) << 8) + D_800D154C->unk249) +
-            ((s16)temp_a0 * D_800BE9E4);
-        if (temp_v0 < 0) {
-            temp_v0 = 0;
+        value = ((D_800D154C->unk246 & 0x1F) << 8) + D_800D154C->unk249;
+        rate = (D_800D1891 << 8) + D_800D1892;
+        /* Wrap to a signed halfword before clamping negative results. */
+        value += (u32)(s16)rate * (u32)D_800BE9E4;
+        if (value < 0) {
+            value = 0;
         }
-        D_800D154C->unk246 = (u8)((temp_v0 >> 8) | 0x80);
-        D_800D154C->unk249 = (u8)temp_v0;
+        D_800D154C->unk246 = (u8)((value >> 8) | 0x80);
+        D_800D154C->unk249 = (u8)value;
         return;
     }
     D_800D154C->unk246 = (u8)D_800D1890;
