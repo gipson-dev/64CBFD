@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game region ID event - 2026-12-28
+
+[Note 4719](WORKING_NOTES/4719-game-region-id-event-20261228.md) retires all seven guards from handleRegionIdEvent. Game now has 4,384 of 5,246 guard-free functions (83.57%) and the total is 5,003 of 5,919 (84.52%). The remaining 80,800 rows cover 916 functions (862 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Init framebuffer clear scheduling - 2026-12-28
 
 [Note 4718](WORKING_NOTES/4718-init-framebuffer-clear-scheduling-20261228.md) reduces clearBothFramebuffers from 57 guards to 43. Init remains at 439 of 492 guard-free functions and the total is 5,002 of 5,919 (84.51%). The remaining 80,807 rows cover 917 functions (863 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

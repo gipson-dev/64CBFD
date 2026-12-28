@@ -331,6 +331,7 @@
 #define func_151B3F28 readLinkedOwnerPosition
 
 #define func_15088218 getRecordValueInSixteenths
+#define func_151A5F70 handleRegionIdEvent
 #define func_10003ACC clearBothFramebuffers
 #define func_150DFCA8 updateVerticalTargetVelocity
 #define func_15086BD0 measureRouteNodeDistance

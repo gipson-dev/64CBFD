@@ -274,31 +274,28 @@ void func_151A6068(RegionSource151A5660 *, u32, u8, u8, u8, s32);
 
 /* Dispatch slot 44. Clear the source flag only after a matching region event. */
 void func_151A5F70(struct260 *record, s32 payload, u8 command) {
+    RegionLink151A5F70 *link;
     s32 index;
     RegionEvent151A5F70 *event = (RegionEvent151A5F70 *)payload;
     s32 found;
 
     if (command == 0x35) {
+        link = (RegionLink151A5F70 *)((u8 *)record + 0x28);
         index = 0;
         found = 0;
         while (index < event->count && !found) {
-            if (((u8 *)record)[0x2C] == event->ids[index]) {
+            if (link->id == event->ids[index]) {
                 found = 1;
             } else {
                 index++;
             }
         }
-        if (found) {
-            RegionLink151A5F70 *link = (RegionLink151A5F70 *)((u8 *)record + 0x28);
-            RegionSource151A5660 *source = link->source;
-
-            if (source->disabled == 1) {
-                /* Recover the header bytes relative to the link embedded at +0x28. */
-                func_151A6068(source, link->parameter, link->flags & 1, link->flags & 2,
-                              ((u8 *)link - 0x28)[0xC], ((u8 *)link - 0x28)[1]);
-                link->source->disabled = 0;
-                link->value = event->value;
-            }
+        if (found && link->source->disabled == 1) {
+            func_151A6068(link->source, link->parameter, link->flags & 1, link->flags & 2,
+                          ((u8 *)record)[0xC], ((u8 *)record)[1]);
+            /* The callback can replace the source and update the event value. */
+            link->source->disabled = 0;
+            link->value = event->value;
         }
     }
 }
