@@ -144,8 +144,7 @@ def native(tmp):
         i = source.index(begin)
         return source[i:source.index(end, i)]
     head = part('#include <ultra64.h>', 'extern u8 D_800A1C40')
-    head += part('#include "libc/string.h"', 'typedef struct {\n')
-    head += 'extern OwnerEffectVector150F802C D_800A5480;\n'
+    head += part('#include "libc/string.h"', 'extern u8 D_800A4AA0')
     head += part('extern u8 D_800A4AA0', '/* Emit trail samples')
     head += 'extern f32 D_800BE9A4;\nvoid func_150F7F8C(struct17 *, u8, s32);\n'
     body = part('typedef struct {\n    u8 pad[56];', 'extern f32 D_800A1BC0')

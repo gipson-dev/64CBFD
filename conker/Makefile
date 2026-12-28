@@ -64,7 +64,7 @@ RADIAL_LITERAL_UNITS := radial_spray effect_payload
 RADIAL_LITERAL_SOURCES := $(addprefix $(SRC_DIR)/game/,$(addsuffix .c,$(RADIAL_LITERAL_UNITS)))
 EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game/surface_emitter.c \
                           $(SRC_DIR)/game/motion_sampler.c $(SRC_DIR)/game/height_fade.c $(SRC_DIR)/game/ground_emitter.c $(SRC_DIR)/game/child_emission.c \
-                          $(SRC_DIR)/game/owner_mode.c $(SRC_DIR)/game/actor_trail_effect.c \
+                          $(SRC_DIR)/game/owner_mode.c $(SRC_DIR)/game/owner_position_effect.c $(SRC_DIR)/game/actor_trail_effect.c \
                           $(SRC_DIR)/game/viewport_renderer.c $(SRC_DIR)/game/six_point_trail.c $(SRC_DIR)/game/timed_oscillation.c \
                           $(SRC_DIR)/game/resource_matrix.c $(SRC_DIR)/game/resource_effect_pair.c \
                           $(SRC_DIR)/game/reversed_direction.c \
@@ -257,6 +257,9 @@ $(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: private RETAIL_LITERAL_path_steering := 
 $(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: private RETAIL_LITERAL_actor_visibility := D_80099694
 $(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: $(SRC_DIR)/game/actor_visibility.c $(SRC_DIR)/game/actor_defaults.c $(SRC_DIR)/game/path_steering.c ../scripts/verify-game-math-pools.py Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: RETAIL_RODATA_SYMBOL := D_800994E0
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_124920.c.o: private RETAIL_LITERAL_UNITS := owner_position_effect
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_124920.c.o: private RETAIL_LITERAL_owner_position_effect := D_800A1BDC
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_124920.c.o: $(SRC_DIR)/game/owner_position_effect.c include/game/owner_position_effect.h Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_124920.c.o: RETAIL_RODATA_SYMBOL := D_800A1B60
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_124920.c.o: private RETAIL_ORDERED_FUNCTIONS := func_150F78B4
 # Preserve IDO HI16/LO16 pairing for fields sharing a base symbol.

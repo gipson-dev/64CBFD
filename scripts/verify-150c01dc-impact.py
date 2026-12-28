@@ -26,7 +26,7 @@ def verify_guard(pair, row, field):
     assert ("+".join(f"{kind}:{symbol}" for kind, symbol in refs) or "-") == row[field + "_relocations"]
 
 
-def verify(entry, source, words, relocations, limit, recovered):
+def verify(entry, source, words, relocations, limit, recovered, owner=None):
     name = f"func_{entry:08X}"
     flags = """
         -c -32 -G 0 -Xfullwarn -Xcpluscomm -signed -nostdinc -non_shared
@@ -40,7 +40,18 @@ def verify(entry, source, words, relocations, limit, recovered):
         subprocess.run(["../ido/ido5.3_recomp/cc", *flags, "-o", obj,
                         source], cwd=GAME, check=True)
         raw = schedule(GAME / obj, name, words, relocations)
-    padded = GAME / "build" / (source + ".o")
+        if entry == 0x150F802C:
+            literal = Path(temp) / "extent.bin"
+            subprocess.run(["mips-linux-gnu-objcopy", "-O", "binary", "-j", ".rodata",
+                            GAME / obj, literal], check=True)
+            with (GAME / "conker.us.bin").open("rb") as image:
+                image.seek(0x24669C)
+                assert literal.read_bytes()[:4] == image.read(4) == bytes.fromhex("3CA3D70B")
+            assert [i for i, (_, refs) in enumerate(raw) if any(
+                symbol == ".rodata" for _, symbol in refs)] == [3, 7]
+            raw = [(word, tuple((kind, "D_800A1BDC" if symbol == ".rodata" else symbol)
+                                for kind, symbol in refs)) for word, refs in raw]
+    padded = GAME / "build" / ((owner or source) + ".o")
     linked = schedule(padded, name, words, relocations)
     if entry in (0x150B06B0, 0x150C0C38):
         assert [refs for _, refs in raw] == [refs for _, refs in linked]
@@ -101,7 +112,8 @@ def verify(entry, source, words, relocations, limit, recovered):
 
 if __name__ == "__main__":
     verify(0x150C01DC, "src/game/generated_EC420.c", 185, 24, 22, range(0x80, 0x28C, 4))
-    verify(0x150F802C, "src/game/generated_124920.c", 100, 6, 23, range(0x6C, 0xE4, 4))
+    verify(0x150F802C, "src/game/owner_position_effect.c", 100, 6, 0, set(),
+           owner="src/game/generated_124920.c")
     verify(0x151AABC4, "src/game/generated_1D6E80.c", 126, 18, 18, range(0x11C, 0x148, 4))
     verify(0x151A4590, "src/game/generated_1D0840.c", 42, 3, 9, {*range(0x3C, 0x6C, 4), 0x80, 0x84})
     verify(0x150AF738, "src/game/generated_DC6B0.c", 22, 1, 0, set())
