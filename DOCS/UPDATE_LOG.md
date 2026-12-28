@@ -1,5 +1,9 @@
 # Update Log
 
+## Timed flight direct match - 2026-12-28
+
+[Note 4651](WORKING_NOTES/4651-game-timed-flight-20261228.md) removes all seven guards from emitTimedFlightBetweenEndpoints. The ledger contains 82,475 rows across 958 functions. All 5,919 linked functions and the complete US ROM match.
+
 ## Map trail emitter direct match - 2026-12-28
 
 [Note 4650](WORKING_NOTES/4650-game-map-trail-emitter-20261228.md) removes all ten guards from emitMapTrailParticles. The ledger contains 82,482 rows across 959 functions. All 5,919 linked functions and the complete US ROM match.

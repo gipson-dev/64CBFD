@@ -204,7 +204,6 @@ typedef struct {
 extern FlightModes D_800A0D00;
 extern FlightVector D_800A5480;
 extern u8 D_800A4AA0[];
-extern f32 D_800A0D58, D_800A0D5C;
 s32 func_150ADA20(void);
 f32 func_150ADA68(void);
 void func_1514470C(void *, void *);
@@ -237,7 +236,7 @@ void func_150DE7C0(u8 *actor) {
         func_15145128(&delta, &payload.velocity, &length, &inverse);
         speed = func_150ADA68() * 30.0f + 25.0f;
         scale = speed;
-        if (request.kind == 0xBF) scale = speed * D_800A0D58;
+        if (request.kind == 0xBF) scale = speed * 0.18f;
         payload.velocity.x *= scale;
         payload.velocity.y *= scale;
         payload.velocity.z *= scale;
@@ -261,7 +260,7 @@ void func_150DE7C0(u8 *actor) {
         request.color[3] = 255;
         /* Retail consumes a draw before assigning the fixed dimensions. */
         func_150ADA68();
-        scale = D_800A0D5C;
+        scale = 706.0f;
         request.width = request.height = scale;
         request.velocity = D_800A5480;
         request.scale.x = request.scale.y = request.scale.z = 1.0f;

@@ -1,5 +1,6 @@
-"""Verify timed flight callback stack homes and the final FPR exchange."""
+"""Verify timed flight callback stack homes and direct literal loads."""
 import csv
+import runpy
 from pathlib import Path
 import struct
 import subprocess
@@ -30,33 +31,34 @@ def verify(tmp, source, manifest):
     rom = (GAME / 'conker.us.bin').read_bytes()
     elf = (GAME / 'build/conker.us.elf').read_bytes()
     obj, _ = compile_owner(ROOT, tmp, source.read_text(), 'flight')
+    pool = 'D_800A0D58'
+    named = tmp / 'generated_10B7D0.o'
+    named.write_bytes(obj.read_bytes())
+    runpy.run_path(str(ROOT / 'scripts/verify-game-effect-pools.py'))['check_pool'](named, pool)
     asm, padded = tmp / 'flight.s', tmp / 'padded.o'
     subprocess.run([sys.executable, '../tools/pad_generated_object.py', obj, 'asm/10B7D0.s',
-                    asm, '--word-patches', manifest, '--filename', 'generated_10B7D0'],
+                    asm, '--word-patches', manifest, '--rodata-symbol', pool, '--filename', 'generated_10B7D0'],
                    cwd=GAME, check=True)
     subprocess.run(['mips-linux-gnu-as', '-EB', '-mtune=vr4300', '-march=vr4300', '-mabi=32',
                     '-I', 'include', '-o', padded, asm], cwd=GAME, check=True)
     assert padded.read_bytes() == (GAME / 'build' / (SOURCE + '.o')).read_bytes()
     raw, refs = payload(obj)
     fitted, final_refs = payload(padded)
-    assert refs == final_refs and len(refs) == 24
+    assert raw == fitted and len(refs) == 24
+    assert {i for i, rows in refs.items() if any(n == '.rodata' for _, n in rows)} == {256, 260, 496, 500}
+    assert final_refs == {i: [(kind, pool if n == '.rodata' else n) for kind, n in rows]
+                          for i, rows in refs.items()}
     with manifest.open() as stream:
-        offsets = [int(row['offset'], 16)//4 for row in csv.DictReader(stream)
-                   if row['function'] == NAME]
-    assert offsets == [123, 125, 128, 129, 164, 165, 166]
-    # Only the f2/f12 field may change. MTC1 encodes it at bit 11.
-    words = struct.unpack('>195I', raw)
-    for i, (before, after) in enumerate(zip(words, struct.unpack('>195I', fitted))):
-        if i in offsets:
-            shift = 11 if i == 123 else 16
-            assert {before >> shift & 31, after >> shift & 31} == {2, 12}
-            assert before ^ after == (2 ^ 12) << shift
-        else:
-            assert before == after
+        assert not any(row['function'] == NAME for row in csv.DictReader(stream))
     symbols = {row[1]: row[2][1] for row in symbol_rows(elf)}
+    assert symbols[pool] == 0x800A0D58 and symbols['D_800A0D5C'] == 0x800A0D5C
+    pos = elf_slot_offset(elf, symbols[pool], 8)
+    assert elf[pos:pos+8] == rom[0x245818:0x245820] == bytes.fromhex('3e3851ec 44308000')
+    symbols['.rodata'] = symbols[pool]
     linked = struct.unpack_from('>195I', elf, elf_slot_offset(elf, flight.ENTRY, 780))
     truth = struct.unpack_from('>195I', rom, 0x10BC70)
-    assert tuple(bound_blob(fitted, refs, symbols)) == truth == linked
+    assert tuple(bound_blob(fitted, final_refs, symbols)) == truth == linked
+    assert tuple(bound_blob(raw, refs, symbols)) == truth
     flight.FlightTests.setUpClass()
     case = flight.FlightTests()
     case.test_guest()
