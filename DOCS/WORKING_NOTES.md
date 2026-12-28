@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game keyed resource record - 2026-12-28
+
+[Note 4740](WORKING_NOTES/4740-game-keyed-resource-record-20261228.md) reduces findOrClaimResourceRecord from 13 guards to two. Game retains 4,389 of 5,246 guard-free functions (83.66%) and the total is 5,008 of 5,919 (84.61%). The remaining 80,519 rows cover 911 functions (857 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game actor attachment positions - 2026-12-28
 
 [Note 4739](WORKING_NOTES/4739-game-actor-attachment-positions-20261228.md) reduces updateActorAttachmentPositions from 16 guards to seven. Game retains 4,389 of 5,246 guard-free functions (83.66%) and the total is 5,008 of 5,919 (84.61%). The remaining 80,530 rows cover 911 functions (857 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

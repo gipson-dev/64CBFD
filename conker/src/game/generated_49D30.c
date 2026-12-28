@@ -2232,17 +2232,22 @@ void func_15023440(struct163 *arg0, s32 arg1) {
 
 /* Find an existing key or reset and claim a reusable table entry. */
 struct163 *func_150234A4(u32 key, s32 reset) {
-    struct163 *end = &D_800C3D48;
-    struct163 *existing = NULL;
-    struct163 *selected = NULL;
+    struct163 *end;
+    struct163 *existing;
+    struct163 *selected;
     struct163 *entry;
 
     key++;
+    existing = NULL;
+    selected = NULL;
+    end = &D_800C3D48;
     entry = D_800C3CA0;
     do {
         if ((u32)(s32)entry->unk0 == key) {
             if (reset && entry->unkC != 0) {
-                selected = D_800C3CA0;
+                /* A flagged match resets the first record, even for a later key.
+                 * The O32 address cast keeps the reset argument in a0. */
+                selected = (struct163 *)(u32)D_800C3CA0;
                 func_15023440(selected, 1);
             } else {
                 existing = entry;
