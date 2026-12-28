@@ -1095,4 +1095,11 @@
 
 #define func_1503DDD0 markRecordAndTrimTail
 
+#define func_15076624 setActorScriptF8Bits
+#define func_15076678 clearActorScriptF8Bits
+#define func_1507A3E8 readActorScriptWord
+#define func_1507A428 writeInvertedActorScript94Mask
+#define func_1507A47C clearActorScript94Bits
+#define func_1507A4D4 setActorScript94Bits
+
 #endif

@@ -468,14 +468,18 @@ void func_15076608(void) {
     D_800D154C->unk24A = D_800D1890;
 }
 
+/* Script operands are big-endian. Shift unsigned bytes so bit 31 is defined. */
+#define SCRIPT_MASK_WORD() \
+    (((u32)D_800D1890 << 24) | ((u32)D_800D1891 << 16) | ((u32)D_800D1892 << 8) | D_800D1893)
+
 void func_15076624(void) {
-    s32 tmp = (D_800D1890 << 0x18) | (D_800D1891 << 0x10) | (D_800D1892 << 8) | D_800D1893;
-    D_800D154C->unkF8 |= tmp;
+    u32 mask = SCRIPT_MASK_WORD();
+    D_800D154C->unkF8 |= mask;
 }
 
-s32 func_15076678(void) {
-    s32 tmp = (D_800D1890 << 0x18) | (D_800D1891 << 0x10) | (D_800D1892 << 8) | D_800D1893;
-    D_800D154C->unkF8 &= ~tmp;
+void func_15076678(void) {
+    u32 mask = SCRIPT_MASK_WORD();
+    D_800D154C->unkF8 &= ~mask;
 }
 
 void func_150766D0(void) {
@@ -1577,39 +1581,27 @@ void func_1507A3CC(void) {
     D_800D154C->unk229 = D_800D1890;
 }
 
-//  what is up with these??
-// NON-MATCHING: ported from ects_proto (ECTS ROM build), not yet byte-verified for us
-// NON-MATCHING (logic verified): retail evaluates the four | terms strictly
-// left-to-right with or(A,B) operand order and per-load lui/lbu pairs kept
-// adjacent with fresh dest regs; our cfe evaluates the innermost pair
-// right-first (b1 before b0). Tried: term reordering (fixes loads, swaps or
-// operands), a |= statement chain (right or-order but accumulator becomes a
-// named var in v1 instead of temps), volatile declarations (changes address
-// computation shape entirely). All 16 words present, only temp registers and
-// scheduling differ. Also tried (2026-07-16): four u8 locals (fixes load
-// order but demotes the temps to named regs v1/a0/a1/a2), and swapping the
-// innermost pair (load order right, or-operands swapped; lui pairing still
-// differs - ours hoists two luis together where retail keeps each lui/lbu
-// adjacent). Reverted to the plain left-to-right form.
 s32 func_1507A3E8(void) {
-    return (D_800D1890 << 0x18) | (D_800D1891 << 0x10) | (D_800D1892 << 8) | D_800D1893;
+    return (s32)SCRIPT_MASK_WORD();
 }
 
 void func_1507A428(void) {
-    D_800D154C->unk94 = ~(((D_800D1890 << 0x18) | (D_800D1891 << 0x10) | (D_800D1892 << 8) | D_800D1893) | 1);
+    D_800D154C->unk94 = ~(SCRIPT_MASK_WORD() | 1U);
 }
 
 void func_1507A47C(void) {
-    u32 mask = (D_800D1890 << 0x18) | (D_800D1891 << 0x10) | (D_800D1892 << 8) | D_800D1893;
+    u32 mask = SCRIPT_MASK_WORD();
 
     D_800D154C->unk94 &= ~mask;
 }
 
 void func_1507A4D4(void) {
-    u32 mask = (D_800D1890 << 0x18) | (D_800D1891 << 0x10) | (D_800D1892 << 8) | D_800D1893;
+    u32 mask = SCRIPT_MASK_WORD();
 
     D_800D154C->unk94 |= mask;
 }
+
+#undef SCRIPT_MASK_WORD
 
 // Matches after recovering D_800D2108 as a pointer-owned path-count table.
 void func_1507A528(void) {
