@@ -130,7 +130,7 @@ s32 func_150C8730(MatrixContext150C8730 *context,Actor150C8730 *actor) {
     Mtx *selected;
     Attachment150C8730 *attachment;
     u32 kind;
-    f32 scaledAngle;
+    s32 matrixOffset;
     s32 effectType;
     f32 matrix[4][4];
     f32 x,y,z;
@@ -142,7 +142,10 @@ s32 func_150C8730(MatrixContext150C8730 *context,Actor150C8730 *actor) {
     if ((kind == 20 && attachment->height > 10.0f) || kind == 35) {
         buffer = D_800BE9C0;
         selected = context->matrices;
-        guMtxL2F(matrix,selected + (buffer == 0));
+        /* Read the opposite matrix page, with page one selected only for zero. */
+        matrixOffset = (buffer == 0) * sizeof(Mtx);
+        selected = (Mtx *)((u8 *)selected + matrixOffset);
+        guMtxL2F(matrix, selected);
         matrix[0][3] = 0.0f;
         matrix[1][3] = 0.0f;
         matrix[2][3] = 0.0f;
@@ -157,8 +160,8 @@ s32 func_150C8730(MatrixContext150C8730 *context,Actor150C8730 *actor) {
         effect->rotationX = rx;
         effect->rotationY = ry;
         effect->rotationZ = rz;
-        scaledAngle = (effect->rotationY - 90.0f) * D_800A04FC;
-        effect->angle7A = effect->angle76 = (s32)scaledAngle;
+
+        effect->angle7A = effect->angle76 = (s32)((effect->rotationY - 90.0f) * D_800A04FC);
         return 1;
     }
     return 0;

@@ -1,5 +1,9 @@
 # Update Log
 
+## Game matrix attachment - 2026-12-28
+
+[Note 4763](WORKING_NOTES/4763-game-matrix-attachment-direct-20261228.md) retires all seven guards from spawnAttachmentMatrixEffect. Game now has 4,404 of 5,246 guard-free functions (83.95%) and the total is 5,023 of 5,919 (84.86%). The remaining 79,832 rows cover 896 functions (842 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game path node - 2026-12-28
 
 [Note 4762](WORKING_NOTES/4762-game-path-node-direct-20261228.md) retires all three guards from writeRotatedPathOffset. Game now has 4,403 of 5,246 guard-free functions (83.93%) and the total is 5,022 of 5,919 (84.85%). The remaining 79,839 rows cover 897 functions (843 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

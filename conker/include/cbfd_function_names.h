@@ -1262,5 +1262,6 @@
 #define func_151452C4 intersectRaySphere
 #define func_15194810 emitTrailAndRegisterPlayerEffect
 #define func_15014B60 createSixPartEffect
+#define func_150C8730 spawnAttachmentMatrixEffect
 
 #endif
