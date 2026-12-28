@@ -1494,8 +1494,9 @@ s32 func_151451F0(struct17 *arg0, struct17 *arg1, struct17 *arg2,
     }
 }
 /* Note 1086: original private layout; checked FP/schedule guards only. */
-s32 func_151452C4(struct17 *arg0, struct17 *arg1, struct17 *arg2,
-    f32 arg3, struct17 *arg4, struct17 *arg5, f32 *arg6, f32 *arg7) {
+s32 func_151452C4(struct17 *originInput, struct17 *directionInput, struct17 *center,
+    f32 radius, struct17 *firstPoint, struct17 *secondPoint,
+    f32 *firstDistance, f32 *secondDistance) {
     f32 x;
     f32 y;
     f32 z;
@@ -1509,13 +1510,14 @@ s32 func_151452C4(struct17 *arg0, struct17 *arg1, struct17 *arg2,
     f32 second;
     struct17 relative;
 
-    x = arg2->unk0 - arg0->unk0;
-    y = arg2->unk4 - arg0->unk4;
-    z = arg2->unk8 - arg0->unk8;
-    direction.point = *arg1;
-    origin = *arg0;
-    projection = x * direction.values[0] + y * direction.values[1] + z * direction.values[2];
-    radiusSquared = arg3 * arg3;
+    x = center->unk0 - originInput->unk0;
+    y = center->unk4 - originInput->unk4;
+    z = center->unk8 - originInput->unk8;
+    /* The output points may overlap the input vectors. */
+    direction.point = *directionInput;
+    origin = *originInput;
+    projection = z * direction.values[2] + (y * direction.values[1] + x * direction.values[0]);
+    radiusSquared = radius * radius;
     perpendicularSquared = x * x + y * y + z * z - projection * projection;
     if (radiusSquared < perpendicularSquared) {
         return 0;
@@ -1526,18 +1528,18 @@ s32 func_151452C4(struct17 *arg0, struct17 *arg1, struct17 *arg2,
     }
     first = projection - root;
     second = projection + root;
-    arg4->unk0 = first * direction.values[0] + origin.unk0;
-    arg4->unk4 = first * direction.values[1] + origin.unk4;
-    arg4->unk8 = first * direction.values[2] + origin.unk8;
-    *arg6 = first;
-    arg5->unk0 = second * direction.values[0] + origin.unk0;
-    arg5->unk4 = second * direction.values[1] + origin.unk4;
-    arg5->unk8 = second * direction.values[2] + origin.unk8;
-    *arg7 = second;
-    relative.unk0 = arg4->unk0 - arg0->unk0;
-    relative.unk4 = arg4->unk4 - arg0->unk4;
-    relative.unk8 = arg4->unk8 - arg0->unk8;
-    if (func_15144A74((f32 *)&relative, (f32 *)arg1) < 0.0f) {
+    firstPoint->unk0 = first * direction.point.unk0 + origin.unk0;
+    firstPoint->unk4 = first * direction.point.unk4 + origin.unk4;
+    firstPoint->unk8 = first * direction.point.unk8 + origin.unk8;
+    *firstDistance = first;
+    secondPoint->unk0 = second * direction.point.unk0 + origin.unk0;
+    secondPoint->unk4 = second * direction.point.unk4 + origin.unk4;
+    secondPoint->unk8 = second * direction.point.unk8 + origin.unk8;
+    *secondDistance = second;
+    relative.unk0 = firstPoint->unk0 - originInput->unk0;
+    relative.unk4 = firstPoint->unk4 - originInput->unk4;
+    relative.unk8 = firstPoint->unk8 - originInput->unk8;
+    if (func_15144A74((f32 *)&relative, (f32 *)directionInput) < 0.0f) {
         return 0;
     }
     return 1;

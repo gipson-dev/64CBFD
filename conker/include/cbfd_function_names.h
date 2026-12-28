@@ -1159,5 +1159,6 @@
 #define func_151A5660 emitHeightSampledRegionParticles
 #define func_15006590 readEepromSavePage
 #define func_1510E388 solveTrianglePlaneSlopes
+#define func_151452C4 intersectRaySphere
 
 #endif

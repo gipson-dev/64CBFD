@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game sphere intersection - 2026-12-28
+
+[Note 4645](WORKING_NOTES/4645-game-sphere-intersection-20261228.md) reduces intersectRaySphere from 53 to 34 guards. The ledger has 82,560 rows across 963 functions. All 5,919 linked functions and the complete US ROM still match.
+
 ## Game plane slopes - 2026-12-28
 
 [Note 4644](WORKING_NOTES/4644-game-plane-slopes-20261228.md) removes all 45 guards from solveTrianglePlaneSlopes. The ledger has 82,579 rows across 963 functions. All 5,919 linked functions and the complete US ROM still match.
