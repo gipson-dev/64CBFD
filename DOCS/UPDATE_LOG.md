@@ -1,5 +1,9 @@
 # Update Log
 
+## Game preset particle emitter direct match - 2026-12-27
+
+[Note 4591](WORKING_NOTES/4591-game-preset-particle-direct-20261227.md) records the removal of all 35 guards from emitVisiblePresetParticles. There are 992 guarded functions remaining. Game now has 4,311 of 5,246 compiler-only matches (82.18%). The total is 4,927 of 5,919 (83.24%). All linked C functions and the complete US ROM match retail.
+
 ## Game ring segment spawner direct match - 2026-12-27
 
 [Note 4590](WORKING_NOTES/4590-game-ring-segments-direct-20261227.md) records the removal of all 25 guards from spawnRingSegments. There are 993 guarded functions remaining. Game now has 4,310 of 5,246 compiler-only matches (82.16%). The total is 4,926 of 5,919 (83.22%). All linked C functions and the complete US ROM match retail.

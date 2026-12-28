@@ -130,14 +130,6 @@ void func_150E114C(u8 *record) {
     PresetPayload *state;
     s32 view;
     s16 visible;
-    PresetParticle p;
-    f32 payload;
-    struct17 delta;
-    struct17 *inputs[2];
-    struct17 *outputs[2];
-    f32 scale;
-    u8 *created;
-    s32 flag;
 
     state = (PresetPayload *)(record + 0x28);
     /* The factory initializes the emission accumulator to zero. */
@@ -151,7 +143,12 @@ void func_150E114C(u8 *record) {
                 state->zero -= 1.0f;
             } while (state->zero > 1.0f);
         } else {
-            p.field54 = 0.0f;
+            PresetParticle p;
+            f32 payload;
+            struct17 delta;
+            struct17 *inputs[2];
+            struct17 *outputs[2];
+
             p.style = 41;
             p.mode = 0x4403;
             p.flags = 0x200005;
@@ -165,6 +162,7 @@ void func_150E114C(u8 *record) {
             p.field04 = 0;
             p.field0C = 0;
             p.field10 = 0;
+            p.field54 = 0.0f;
             p.callbacks[4] = -1;
             p.callbacks[5] = 0;
             p.field22 = 39;
@@ -187,24 +185,31 @@ void func_150E114C(u8 *record) {
             delta.unk0 -= p.position.unk0;
             delta.unk4 -= p.position.unk4;
             delta.unk8 -= p.position.unk8;
-            do {
-                p.renderFlags &= ~0xC0;
-                flag = (func_150ADA20() & 1) ? 0x80 : 0;
-                p.renderFlags |= ((func_150ADA20() & 1) ? 0x40 : 0) | flag;
-                p.velocity.unk0 = 0.0f;
-                p.velocity.unk4 = 0.0f;
-                p.velocity.unk8 = 0.0f;
-                p.color[7] = 255;
-                p.lifetime = func_150ADA20() % 17U + 50;
-                p.width = p.height = func_150ADA68() * 165.0f + 357.0f;
-                scale = (func_150ADA68() * 195.0f + 356.0f) * 0.001f;
-                p.acceleration.unk0 = delta.unk0 * scale;
-                p.acceleration.unk4 = delta.unk4 * scale;
-                p.acceleration.unk8 = delta.unk8 * scale;
-                created = func_15130374(&p, 1, 4, record[12], record[1]);
-                if (created != NULL) memcpy(created + 0xA8, &payload, sizeof(payload));
-                state->zero -= 1.0f;
-            } while (state->zero > 1.0f);
+
+            {
+                f32 scale;
+                u8 *created;
+                s32 flag;
+
+                do {
+                    p.renderFlags &= ~0xC0;
+                    flag = (func_150ADA20() & 1) ? 0x80 : 0;
+                    p.renderFlags |= ((func_150ADA20() & 1) ? 0x40 : 0) | flag;
+                    p.velocity.unk0 = 0.0f;
+                    p.velocity.unk4 = 0.0f;
+                    p.velocity.unk8 = 0.0f;
+                    p.color[7] = 255;
+                    p.lifetime = func_150ADA20() % 17U + 50;
+                    p.width = p.height = func_150ADA68() * 165.0f + 357.0f;
+                    scale = (func_150ADA68() * 195.0f + 356.0f) * 0.001f;
+                    p.acceleration.unk0 = delta.unk0 * scale;
+                    p.acceleration.unk4 = delta.unk4 * scale;
+                    p.acceleration.unk8 = delta.unk8 * scale;
+                    created = func_15130374(&p, 1, 4, record[12], record[1]);
+                    if (created != NULL) memcpy(created + 0xA8, &payload, sizeof(payload));
+                    state->zero -= 1.0f;
+                } while (state->zero > 1.0f);
+            }
         }
     }
 }

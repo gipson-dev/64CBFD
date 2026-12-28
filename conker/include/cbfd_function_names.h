@@ -1083,4 +1083,6 @@
 
 #define func_15198110 spawnRingSegments
 
+#define func_150E114C emitVisiblePresetParticles
+
 #endif
