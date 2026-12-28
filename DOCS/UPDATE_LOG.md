@@ -1,5 +1,9 @@
 # Update Log
 
+## Game opening spray bindings - 2026-12-28
+
+[Note 4742](WORKING_NOTES/4742-game-opening-spray-bindings-20261228.md) reduces emitOpeningSpray from 38 guards to 36 and restores all 23 compiler relocations. Game retains 4,389 of 5,246 guard-free functions (83.66%) and the total is 5,008 of 5,919 (84.61%). The remaining 80,514 rows cover 911 functions (857 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game actor type query - 2026-12-28
 
 [Note 4741](WORKING_NOTES/4741-game-actor-type-query-20261228.md) reduces queryActorsByType from 11 guards to eight. Game retains 4,389 of 5,246 guard-free functions (83.66%) and the total is 5,008 of 5,919 (84.61%). The remaining 80,516 rows cover 911 functions (857 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

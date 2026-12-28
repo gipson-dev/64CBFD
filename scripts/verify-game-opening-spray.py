@@ -15,6 +15,50 @@ from tools.experiments.game_path_heading_turn_roles import bound_blob
 UNIT = 'src/game_EF410.c'
 
 
+def band_order(trace, sp):
+    # Raw IDO initializes the private flag immediately after the second
+    # provider. Permit exactly this move across 18 disjoint accesses.
+    items = list(trace)
+    flag = ('W', sp + 88, 1)
+    keys = [tuple(event[:3]) for event in items]
+    assert keys.count(flag) == 1
+    index = keys.index(flag)
+    assert keys[index + 1] == ('R', sp + 104, 4)
+    assert keys[index + 19] == ('W', sp + 89, 1)
+    for kind, address, size in keys[index + 1:index + 19]:
+        assert kind in ('R', 'W') and not address <= sp + 88 < address + size
+    items.insert(index + 18, items.pop(index))
+    return items
+
+
+def checked_state(g, model, label):
+    if label == 'raw':
+        sp = g.STACK + model.case.phase - 240
+        model.trace = band_order(model.trace, sp)
+        model.events = band_order(model.events, sp)
+    return g.state(model)
+
+
+def check_packets(g, programs, size):
+    visited = set()
+    count = 0
+    for case in g.cases():
+        initial = g.fixture(case)
+        states = []
+        for label, words in programs.items():
+            model = g.Oracle(words, initial, case)
+            model.run()
+            g.check(model, initial, case)
+            assert model.r[31] == model.before[31]
+            states.append(checked_state(g, model, label))
+            if label == 'raw':
+                visited.update(model.visits)
+        assert all(state == states[0] for state in states)
+        count += 1
+    assert count == 1024 and set(range(g.ENTRY, g.ENTRY + size * 4, 4)) <= visited
+    print(dict(cases_per_stream=count, streams=len(programs), visited_words=size))
+
+
 def check_channel(g, programs, rom):
     # Stop before the next builder. The old fixture also assumes a stubbed helper.
     begin, end = 0x150295D4, 0x150295E0
@@ -25,7 +69,7 @@ def check_channel(g, programs, rom):
         initial = g.fixture(case)
         g.put(initial, sp + 0x773, case.channel, 1)
         states = []
-        for target in programs.values():
+        for label, target in programs.items():
             code = dict(zip(range(g.ENTRY, g.ENTRY + 816, 4), target))
             code[end] = 0
             m = g.Oracle(words, initial, case, entry=begin, connected=code)
@@ -40,7 +84,7 @@ def check_channel(g, programs, rom):
             g.check(m, initial, case)
             assert g.read(m.memory, sp + 0xE0) == case.channel & 255
             assert m.r[31] == end and m.r[29] == sp
-            states.append(g.state(m))
+            states.append(checked_state(g, m, label))
         assert all(row == states[0] for row in states)
     return {'channel_cases': 3}
 
@@ -66,7 +110,7 @@ def verify(tmp):
     (baseline / 'conker.us.elf').write_bytes(elf)
     packet = importlib.import_module('tools.experiments.game_' + tag + '_match')
     name = packet.FUNCTION
-    assert len(guarded) == 38 and min(guarded) == 0x22C
+    assert len(guarded) == 36 and min(guarded) == 0x22C
     code, refs = payload(tmp / 'raw.o', name)
     assert len(code) == size * 4 and len(refs) == sites
     fitted = payload(GAME / obj, name)
@@ -82,14 +126,14 @@ def verify(tmp):
     changed = {i for i in range(0, len(code), 4)
                if code[i:i+4] != fitted[0][i:i+4] or refs.get(i) != fitted[1].get(i)}
     assert changed == guarded
-    # Identical LUI words at +0x278 refer to different constants.
-    assert code[0x278:0x27C] == fitted[0][0x278:0x27C] and refs[0x278] != fitted[1][0x278]
+    assert refs == fitted[1] and guarded.isdisjoint(refs)
+    assert refs[0x278] == [('R_MIPS_HI16', 'D_800A0250')]
+    assert refs[0x280] == [('R_MIPS_HI16', 'D_800A0254')]
     with patch.object(packet, 'OUT', work), patch.dict(packet.MANIFEST, selected_source=owner):
         guest = importlib.import_module('tools.tests.game_' + tag + '_guest')
         native = importlib.import_module('tools.tests.game_' + tag + '_native')
         with patch.object(guest, 'streams', return_value=programs):
-            report = guest.main()
-            assert report['visited_words'] == size
+            check_packets(guest, programs, size)
             print(guest.faults())
             print(check_channel(guest, programs, rom))
             native.main()

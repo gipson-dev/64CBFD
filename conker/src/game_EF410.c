@@ -265,6 +265,7 @@ void func_150C1F60(u8 channel) {
     locals.spray.field18 = 1.0f;
     func_15151A38(&locals.spray, channel, 1);
 
+    locals.band.field30 = 1;
     locals.band.position = locals.spray.position;
     locals.band.countBase = 25;
     locals.band.countRange = 18;
@@ -282,7 +283,6 @@ void func_150C1F60(u8 channel) {
     locals.band.opacityRange = 100;
     locals.band.extentBase = 1152.0f;
     locals.band.extentRange = 848.0f;
-    locals.band.field30 = 1;
     locals.band.kind = 6;
     locals.band.chance0 = 0.0f;
     locals.band.field38 = 1;

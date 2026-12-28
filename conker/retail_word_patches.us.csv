@@ -30997,44 +30997,42 @@ generated_185560,func_1515A78C,0x178,0x8fb00028,0x8fb00028,-,-,"Proved payload-p
 generated_185560,func_1515A78C,0x17c,0x27bd0050,0x27bd0050,-,-,"Proved payload-pointer save, point/result homes and closed register schedule",,,false
 generated_185560,func_1515A78C,0x180,0x3e00008,0x3e00008,-,-,"Proved payload-pointer save, point/result homes and closed register schedule",,,false
 generated_185560,func_1515A78C,0x184,0x0,0x0,-,-,"Proved payload-pointer save, point/result homes and closed register schedule",,,false
-game_EF410,func_150C1F60,0x22c,0x27ab0068,0x44800000,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x230,0x8d610000,0x27a50028,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x234,0x27a50028,0x27ab0068,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x238,0x44800000,0x8d610000,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x23c,0xaca10000,0x240f0019,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x240,0x8d6e0004,0x24180012,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x244,0x240f0019,0xaca10000,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x248,0x24180012,0x8d6e0004,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x24c,0xacae0004,0x2419ff61,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x250,0x8d610008,0x24080044,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x254,0x2419ff61,0xacae0004,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x258,0x24080044,0x8d610008,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x25c,0xaca10008,0x2409ffcc,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x260,0x3c014220,0x240a0026,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x264,0x44815000,0xaca10008,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x268,0x3c01420c,0x3c014220,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x26c,0x44818000,0x44815000,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x270,0x3c010000,0x3c01420c,R_MIPS_HI16:D_800A0250,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x274,0xc4320000,0x44818000,R_MIPS_LO16:D_800A0250,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x278,0x3c010000,0x3c010000,R_MIPS_HI16:D_800A0254,R_MIPS_HI16:D_800A0250,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x27c,0xc4240000,0xc4320000,R_MIPS_LO16:D_800A0254,R_MIPS_LO16:D_800A0250,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x280,0x3c014490,0x3c010000,-,R_MIPS_HI16:D_800A0254,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x284,0x44813000,0xc4240000,-,R_MIPS_LO16:D_800A0254,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x288,0x3c014454,0x3c014490,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x28c,0x44814000,0x44813000,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x290,0xa7af0034,0x3c014454,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x294,0xa7b80036,0x44814000,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x298,0xa7b90020,0xa7af0034,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x29c,0xa7a80022,0xa7b80036,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x2a0,0x2409ffcc,0xa7b90020,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x2a4,0x240a0026,0xa7a80022,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x2e8,0xa3b90060,0xe7a0005c,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x2ec,0xafa80010,0xa3b90060,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x2f0,0x93a700f3,0xe7a00064,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x2f4,0x27a40020,0xafa80010,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x2f8,0x3025,0x93a700f3,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x2fc,0xe7a0005c,0x27a40020,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0x300,0xe7a00064,0x3025,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
+game_EF410,func_150C1F60,0x22C,0x240B0001,0x44800000,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x230,0xA3AB0058,0x27A50028,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x234,0x27AC0068,0x27AB0068,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x238,0x8D810000,0x8D610000,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x23C,0x27A50028,0x240F0019,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x240,0x44800000,0x24180012,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x248,0x8D8F0004,0x8D6E0004,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x24C,0x24180019,0x2419FF61,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x250,0x24190012,0x24080044,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x254,0xACAF0004,0xACAE0004,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x258,0x8D810008,0x8D610008,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x25C,0x2408FF61,0x2409FFCC,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x260,0x24090044,0x240A0026,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x298,0xA7B80034,0xA7AF0034,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x29C,0xA7B90036,0xA7B80036,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x2A0,0xA7A80020,0xA7B90020,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x2A4,0x240AFFCC,0xA7A80022,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x2A8,0x240B0026,0x240D0019,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x2AC,0x240E0019,0x240C0019,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x2B0,0x240D0019,0x240B009B,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x2B4,0x240C009B,0x240E0064,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x2B8,0x240F0064,0x240F0001,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x2C8,0xA7A90022,0xA7A90024,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x2CC,0xA7AA0024,0xA7AA0026,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x2D0,0xA7AB0026,0xA7AD0040,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x2D4,0xA7AE0040,0xA7AC0042,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x2D8,0xA7AD0042,0xA3AB004C,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x2DC,0xA3AC004C,0xA3AE004D,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x2E0,0xA3AF004D,0xA3AF0058,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x2E8,0xA3B90060,0xE7A0005C,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x2EC,0xAFA80010,0xA3B90060,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x2F0,0x93A700F3,0xE7A00064,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x2F4,0x27A40020,0xAFA80010,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x2F8,0x00003025,0x93A700F3,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x2FC,0xE7A0005C,0x27A40020,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
+game_EF410,func_150C1F60,0x300,0xE7A00064,0x00003025,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
 generated_F5800,func_150C88D0,0x040,0x01D27821,0x024E7821,-,-,Normalize ring header setup scheduling and one commutative allocation add,,,false
 generated_F5800,func_150C88D0,0x128,0x18800013,0xE64A0048,-,-,Normalize ring header setup scheduling and one commutative allocation add,,,false
 generated_F5800,func_150C88D0,0x12C,0xE64A0048,0x18800012,-,-,Normalize ring header setup scheduling and one commutative allocation add,,,false
