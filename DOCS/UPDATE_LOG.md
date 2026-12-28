@@ -1,5 +1,9 @@
 # Update Log
 
+## Game sprite packed counter scheduling - 2026-12-28
+
+[Note 4691](WORKING_NOTES/4691-game-sprite-packed-counter-scheduling-20261228.md) removes 5 of 20 guards from updateSpritePackedCounter. Game retains 4,373 guard-free functions and the total is 4,990 of 5,919 (84.30%). The remaining 81,283 rows cover 929 functions (873 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game actor texture request scheduling - 2026-12-28
 
 [Note 4690](WORKING_NOTES/4690-game-actor-texture-request-scheduling-20261228.md) removes 4 of 7 guards from consumeActorTextureRequest. Game retains 4,373 guard-free functions and the total is 4,990 of 5,919 (84.30%). The remaining 81,288 rows cover 929 functions (873 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

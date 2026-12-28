@@ -850,27 +850,29 @@ void func_15168B10(s32 address, s32 column) {
     func_15168A4C(object, column);
 }
 
-/* Note 388: guards preserve one closed IDO register-allocation cycle. */
-void func_15168B44(PackedCountState *arg0) {
-    s32 value = arg0->packed_count;
-    u16 count = value;
+/* Sprite callback 2 spends the upper count only when the low count expires. */
+void func_15168B44(SpriteFrameState *sprite) {
+    PackedCountState *state = (PackedCountState *)(void *)sprite;
+    s32 packed = state->packed_count;
+    u16 count = packed;
     s32 upper;
 
     if (count != 0) {
-        count--;
-        upper = value & 0xFFFF0000;
-        arg0->packed_count = upper;
-        arg0->timer = 0x1E;
-        arg0->packed_count = upper | count;
+        count = (packed & 0xFFFF) - 1;
+        upper = packed & 0xFFFF0000;
+        /* Publish the cleared low half before restarting the timer. */
+        state->packed_count = upper;
+        state->timer = 30;
+        state->packed_count = count | upper;
         return;
     }
 
-    count = value >> 16;
-    if (count < arg0->available) {
-        arg0->available -= count;
-        arg0->timer = 0x1E;
+    count = packed >> 16;
+    if (count < state->available) {
+        state->available -= count;
+        state->timer = 30;
     } else {
-        arg0->timer = 0;
+        state->timer = 0;
     }
 }
 
