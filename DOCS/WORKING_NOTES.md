@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game transformed edge pair guard reduction - 2026-12-27
+
+[Note 4608](WORKING_NOTES/4608-game-transformed-edge-pair-20261227.md) removes 38 of 44 guards from emitTransformedEdgePair. The remaining 83,687 rows cover 986 functions. Compiler-only matches remain at 4,317 of 5,246 Game functions and 4,933 of 5,919 overall. The full US ROM still matches retail.
+
 ## Game elevated burst guard reduction - 2026-12-27
 
 [Note 4607](WORKING_NOTES/4607-game-elevated-burst-20261227.md) removes 45 of 72 guards from emitElevatedBurst. The remaining 83,725 rows cover 986 functions. Compiler-only matches remain at 4,317 of 5,246 Game functions and 4,933 of 5,919 overall. The full US ROM still matches retail.

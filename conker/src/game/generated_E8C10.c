@@ -727,6 +727,7 @@ void func_150BD740(u8 *actor, u8 flags, s32 unusedMode) {
     EdgeEffectPoint150BD740 first[4];
     EdgeEffectPoint150BD740 second[4];
     EdgeEffectPoint150BD740 third[4];
+    f32 sampleCount;
     EdgeEffectPoint150BD740 secondDirection;
     EdgeEffectPoint150BD740 firstDirection;
     const EdgeEffectPoint150BD740 *firstInput;
@@ -736,7 +737,9 @@ void func_150BD740(u8 *actor, u8 flags, s32 unusedMode) {
     const EdgeEffectPoint150BD740 *thirdInput;
     EdgeEffectPoint150BD740 *thirdOutput;
     EdgeEffectPoint150BD740 *limit;
-    f32 sampleCount;
+    const EdgeEffectPoint150BD740 *corner;
+    const EdgeEffectPoint150BD740 *baseA, *tipA;
+    const EdgeEffectPoint150BD740 *baseB, *tipB;
 
     if (actor != NULL && *(u8 **)(actor + 0x1D4) != NULL) {
         firstInput = D_8009FF40;
@@ -760,18 +763,26 @@ void func_150BD740(u8 *actor, u8 flags, s32 unusedMode) {
             secondOutput++;
             thirdInput++;
         } while (thirdOutput != limit);
-        firstDirection.axis[0] = third[2].axis[0] - second[2].axis[0];
-        firstDirection.axis[1] = third[2].axis[1] - second[2].axis[1];
-        firstDirection.axis[2] = third[2].axis[2] - second[2].axis[2];
+
+        /* Both edges share the corner. Read the second direction after the first
+         * line effect, which can change the transformed points. */
+        corner = &first[3];
+        baseA = &second[2];
+        tipA = &third[2];
+        baseB = &second[3];
+        tipB = &third[3];
+        firstDirection.axis[0] = tipA->axis[0] - baseA->axis[0];
+        firstDirection.axis[1] = tipA->axis[1] - baseA->axis[1];
+        firstDirection.axis[2] = tipA->axis[2] - baseA->axis[2];
         sampleCount = func_150ADA68() * 6.0f + 14.0f;
         func_1514C470(first[2].axis[0], first[2].axis[1], first[2].axis[2],
-                      first[3].axis[0], first[3].axis[1], first[3].axis[2],
+                      corner->axis[0], corner->axis[1], corner->axis[2],
                       sampleCount, 13, 0, 0.0f, &firstDirection, flags);
-        secondDirection.axis[0] = third[3].axis[0] - second[3].axis[0];
-        secondDirection.axis[1] = third[3].axis[1] - second[3].axis[1];
-        secondDirection.axis[2] = third[3].axis[2] - second[3].axis[2];
+        secondDirection.axis[0] = tipB->axis[0] - baseB->axis[0];
+        secondDirection.axis[1] = tipB->axis[1] - baseB->axis[1];
+        secondDirection.axis[2] = tipB->axis[2] - baseB->axis[2];
         sampleCount = func_150ADA68() * 6.0f + 14.0f;
-        func_1514C470(first[3].axis[0], first[3].axis[1], first[3].axis[2],
+        func_1514C470(corner->axis[0], corner->axis[1], corner->axis[2],
                       first[0].axis[0], first[0].axis[1], first[0].axis[2],
                       sampleCount, 13, 0, 0.0f, &secondDirection, flags);
     }

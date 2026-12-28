@@ -1117,4 +1117,6 @@
 
 #define func_151C9740 emitElevatedBurst
 
+#define func_150BD740 emitTransformedEdgePair
+
 #endif
