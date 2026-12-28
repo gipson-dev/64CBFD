@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game actor point selectors direct match - 2026-12-27
+
+[Note 4616](WORKING_NOTES/4616-game-actor-point-selectors-20261227.md) removes all 34 guards from the two actor point height selectors. Compiler-only matches now total 4,320 of 5,246 in Game and 4,937 of 5,919 overall. The remaining 83,522 rows cover 982 functions. The full US ROM still matches retail.
+
 ## Game actor callback row direct match - 2026-12-27
 
 [Note 4615](WORKING_NOTES/4615-game-actor-callback-row-20261227.md) removes all four guards from selectActorCallbackRow. Compiler-only matches now total 4,318 of 5,246 in Game and 4,935 of 5,919 overall. The remaining 83,556 rows cover 984 functions. The full US ROM still matches retail.

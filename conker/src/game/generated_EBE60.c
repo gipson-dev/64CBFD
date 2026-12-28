@@ -12,13 +12,11 @@ s32 func_15046C80(f32 *, u16, f32, HeightResult71820 *);
 
 s32 func_1509BE40(s32, ...);
 
-/* Non-matching placeholders for the text-only asm slice asm/EBE60.s. */
-
 /* Resolve the mode-selected actor point and optionally query its vertical interval. */
-s32 func_150BE9B0(f32 *position, u8 * volatile actor,
+s32 func_150BE9B0(f32 *position, u8 *actor,
         HeightResult71820 *result, u8 mode) {
     f32 start[3];
-    register s32 index = 0x10;
+    s32 index;
 
     switch (mode) {
         case 4:
@@ -31,6 +29,9 @@ s32 func_150BE9B0(f32 *position, u8 * volatile actor,
             index = 0xC;
             break;
         case 7:
+        default:
+            /* Mode 7 uses the same point as unrecognized modes. */
+            index = 0x10;
             break;
     }
     func_15142314(*(u8 **)(actor + 0x1D4), index, position);
@@ -67,10 +68,10 @@ void func_150BEACC(u8 *actor, s32 mode, s32 amount) {
 }
 
 /* Resolve the mode-selected actor point and optionally query its vertical interval. */
-s32 func_150BEC30(f32 *position, u8 * volatile actor,
+s32 func_150BEC30(f32 *position, u8 *actor,
         HeightResult71820 *result, u8 mode) {
     f32 start[3];
-    register s32 index = 0x10;
+    s32 index;
 
     switch (mode) {
         case 4:
@@ -83,6 +84,9 @@ s32 func_150BEC30(f32 *position, u8 * volatile actor,
             index = 0xC;
             break;
         case 7:
+        default:
+            /* Mode 7 uses the same point as unrecognized modes. */
+            index = 0x10;
             break;
     }
     func_15142314(*(u8 **)(actor + 0x1D4), index, position);

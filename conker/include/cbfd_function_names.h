@@ -1131,4 +1131,7 @@
 
 #define func_151928B0 selectActorCallbackRow
 
+#define func_150BE9B0 queryActorPointHeight
+#define func_150BEC30 queryAlternateActorPointHeight
+
 #endif
