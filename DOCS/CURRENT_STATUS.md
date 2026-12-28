@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game zone neighbor visitor - 2026-12-28
+
+[Note 4709](WORKING_NOTES/4709-game-zone-neighbor-visitor-20261228.md) simplifies the byte mask in visitZoneNeighbors and verifies identical IDO output with the same six guards. Game retains 4,380 guard-free functions and the total is 4,999 of 5,919 (84.46%). The remaining 81,057 rows cover 920 functions (866 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game inline owner identity - 2026-12-28
 
 [Note 4708](WORKING_NOTES/4708-game-inline-owner-identity-scheduling-20261228.md) reduces handleInlineOwnerIdentity from eleven guards to one. Game retains 4,380 guard-free functions and the total is 4,999 of 5,919 (84.46%). The remaining 81,057 rows cover 920 functions (866 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

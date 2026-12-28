@@ -2579,6 +2579,9 @@ typedef struct NeighborVisitQueryB3020 {
     u8 visited[32];
 } NeighborVisitQueryB3020;
 
+/* Follow five neighbors depth first and collect up to eight outside the radius.
+ * Retail groups eight IDs per byte but uses only the low two bits for the mask.
+ * Keep count reads separate because a signed index can overlap the count itself. */
 void func_1508B2A8(u8 id, NeighborVisitQueryB3020 *query) {
     u8 *node;
     u8 *walk;
@@ -2601,7 +2604,8 @@ void func_1508B2A8(u8 id, NeighborVisitQueryB3020 *query) {
         for (i = 0, walk = node; i < 5; i++) {
             id = walk[9];
             if (id != 0xFF) {
-                if (!(query->visited[(u8)(id / 1) >> 3] & (1 << ((u8)(id / 1) & 3)))) {
+                s32 neighbor = id & 0xFF;
+                if (!(query->visited[neighbor >> 3] & (1 << (neighbor & 3)))) {
                     func_1508B2A8(id, query);
                 }
             }
