@@ -236,7 +236,7 @@ typedef struct {
 } SlotEmission;
 
 extern f32 D_800A1034, D_800A1038, D_800A103C, D_800A1040;
-extern f32 D_800A1044, D_800A1048, D_800A104C;
+extern f32 D_800A1044;
 extern s32 D_800BE9E4;
 f32 sqrtf(f32);
 #pragma intrinsic (sqrtf)
@@ -252,15 +252,16 @@ void func_15103254(s16, u8, f32, vertex *, u8, u8, s32);
 
 /* Move the slot effect and distribute emissions along this frame's path. */
 void func_150E3738(struct102 *actor) {
-    u32 choice;
+    u32 shadeDraw;
     vertex old, next, delta, travel;
     f32 distance, step, scale;
     s32 emitted = 0;
     vertex probe, hit;
     f32 fraction;
     vertex start, direction;
-    f32 remaining, inverse, dz, dx;
+    f32 remaining;
     u8 *target;
+    f32 dz, dx, inverse;
     f32 *point;
     s32 angleOrMode;
     SlotEmission packet;
@@ -379,9 +380,10 @@ void func_150E3738(struct102 *actor) {
     if (effect->field78) return;
     effect->field50 += (56.0f + func_150ADA68() * 235.0f) * D_800A1044 * D_800BE9A4;
     while (effect->field50 > 1.0f) {
-        choice = func_150ADA20();
+        /* Draw the effect ID, shade and scale in that order. */
         sample = func_150ADA20();
-        func_15103254((choice & 3) + 6, sample % 156 + 100, func_150ADA68() * D_800A104C + D_800A1048,
+        shadeDraw = func_150ADA20();
+        func_15103254((sample & 3) + 6, shadeDraw % 156 + 100, func_150ADA68() * 1548.0f + 1093.0f,
                       (vertex *)effect->soundPosition, 255, ((u8 *)effect)[12], ((u8 *)effect)[1]);
         effect->field50 -= 1.0f;
     }

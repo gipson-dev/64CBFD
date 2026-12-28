@@ -663,6 +663,7 @@
 #define func_151CE634 findType11NodeByContext
 
 #define func_150E35DC releaseEffectSlotsByHandle
+#define func_150E3738 updateSlotEffect27
 
 #define func_1518BBF4 releaseRecordsForOwner
 

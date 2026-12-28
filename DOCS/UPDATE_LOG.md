@@ -1,5 +1,9 @@
 # Update Log
 
+## Game slot effect scheduling - 2026-12-28
+
+[Note 4656](WORKING_NOTES/4656-game-slot-effect-scheduling-20261228.md) removes 31 guards from updateSlotEffect27, leaving 58. The ledger contains 82,392 rows across 955 functions. All 5,919 linked functions and the complete US ROM match.
+
 ## Timed attachment trail scheduling - 2026-12-28
 
 [Note 4655](WORKING_NOTES/4655-game-timed-attachment-trails-20261228.md) removes all eight guards from updateTimedAttachmentTrails, leaving five. The ledger contains 82,423 rows across 955 functions. All 5,919 linked functions and the complete US ROM match.
