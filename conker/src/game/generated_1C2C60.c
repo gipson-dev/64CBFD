@@ -7,18 +7,14 @@ typedef struct {
     s16 key;
     s16 width;
     s16 height;
-    s16 scaledX;
-    s16 scaledY;
+    u16 scaledX;
+    u16 scaledY;
     u8 retained12[0x02];
     u8 active;
     u8 retained15[0x03];
     s32 link;
     s16 primary[5];
-    s16 secondary0;
-    s16 secondary1;
-    s16 secondary2;
-    s16 secondary3;
-    s16 secondary4;
+    s16 secondary[5];
     u8 retained30[0x0C];
 } PackedLayoutRecord15195984;
 
@@ -168,11 +164,9 @@ PackedLayoutRecord15195984 *func_15195984(s32 key, s32 packedSize,
         for (index = 0; index < 5; index++) {
             record->primary[index] = -1;
         }
-        record->secondary0 = -1;
-        record->secondary2 = -1;
-        record->secondary3 = -1;
-        record->secondary4 = -1;
-        record->secondary1 = -1;
+        for (index = 0; index < 5; index++) {
+            record->secondary[index] = -1;
+        }
         record->key = key;
         width = ((packedSize >> 12) & 0xFFF) + 2;
         height = (packedSize & 0xFFF) + 2;
