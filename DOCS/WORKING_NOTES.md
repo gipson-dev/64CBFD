@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game actor callback row direct match - 2026-12-27
+
+[Note 4615](WORKING_NOTES/4615-game-actor-callback-row-20261227.md) removes all four guards from selectActorCallbackRow. Compiler-only matches now total 4,318 of 5,246 in Game and 4,935 of 5,919 overall. The remaining 83,556 rows cover 984 functions. The full US ROM still matches retail.
+
 ## Init arena free list direct match - 2026-12-27
 
 [Note 4614](WORKING_NOTES/4614-init-arena-free-list-20261227.md) removes all 20 guards from initializeArenaFreeList. Compiler-only matches now total 437 of 492 in Init and 4,934 of 5,919 overall. The remaining 83,560 rows cover 985 functions. The full US ROM still matches retail.

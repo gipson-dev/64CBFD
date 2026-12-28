@@ -1129,4 +1129,6 @@
 
 #define func_10003BD0 initializeArenaFreeList
 
+#define func_151928B0 selectActorCallbackRow
+
 #endif
