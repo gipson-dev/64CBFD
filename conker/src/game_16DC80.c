@@ -364,19 +364,20 @@ s32 func_15141564(u8 *actor) {
 s32 func_151415D4(u8 *actor) {
     u8 *runtime;
     f32 period;
+    /* Rise, hold and fall use strict boundaries. Wrap only after advancing time. */
     runtime = actor + 0x170;
     if (*(f32 *)(actor + 0x17C) < *(f32 *)(actor + 0x180)) {
         *(f32 *)(actor + 0x158) = *(f32 *)(runtime + 4);
     } else if (*(f32 *)(runtime + 0xC) < *(f32 *)(runtime + 0x14)) {
         f32 factor;
-        factor = (*(f32 *)(runtime + 0xC) - *(f32 *)(runtime + 0x10)) * *(f32 *)(runtime + 0x20);
+        factor = *(f32 *)(runtime + 0x20) * (*(f32 *)(runtime + 0xC) - *(f32 *)(runtime + 0x10));
         *(f32 *)(actor + 0x158) = *(f32 *)(runtime + 8) * factor + *(f32 *)(runtime + 4);
     } else if (*(f32 *)(runtime + 0xC) < *(f32 *)(runtime + 0x18)) {
         *(f32 *)(actor + 0x158) = *(f32 *)(runtime + 0);
     } else {
         f32 factor;
-        factor = 1.0f - (*(f32 *)(runtime + 0xC) - *(f32 *)(runtime + 0x18)) * *(f32 *)(runtime + 0x20);
-        *(f32 *)(actor + 0x158) = *(f32 *)(runtime + 4) + *(f32 *)(runtime + 8) * factor;
+        factor = 1.0f - *(f32 *)(runtime + 0x20) * (*(f32 *)(runtime + 0xC) - *(f32 *)(runtime + 0x18));
+        *(f32 *)(actor + 0x158) = *(f32 *)(runtime + 8) * factor + *(f32 *)(runtime + 4);
     }
     period = *(f32 *)(runtime + 0x1C);
     *(f32 *)(runtime + 0xC) += D_800BE9A4;

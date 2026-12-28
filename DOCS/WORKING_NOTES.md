@@ -1,5 +1,9 @@
 # Working Notes
 
+## Piecewise envelope direct match - 2026-12-28
+
+[Note 4660](WORKING_NOTES/4660-game-piecewise-envelope-direct-20261228.md) removes all 13 guards from updatePiecewiseEnvelope. Game reaches 4,350 guard-free functions and the total reaches 4,967 of 5,919 (83.92%). The ledger contains 82,332 rows across 952 functions. All 5,919 linked functions and the complete US ROM match.
+
 ## Particle clock registers - 2026-12-28
 
 [Note 4659](WORKING_NOTES/4659-game-particle-clock-registers-20261228.md) removes all 16 guards from emitDirectionalParticle and emitRadialMotionParticle. Game reaches 4,349 guard-free functions and the total reaches 4,966 of 5,919 (83.90%). The ledger contains 82,345 rows across 953 functions. All 5,919 linked functions and the complete US ROM match.

@@ -8183,19 +8183,6 @@ game_16DC80,func_151412BC,0x158,0x03001825,0x03001025,-,-,Normalize grid updater
 game_16DC80,func_151412BC,0x15C,0x244201A0,0x248401A0,-,-,Normalize grid updater closed register cycles and independent address setup,,,false
 game_16DC80,func_151412BC,0x160,0x5452FFBC,0x5492FFBC,-,-,Normalize grid updater closed register cycles and independent address setup,,,false
 game_16DC80,func_151412BC,0x164,0x00001825,0x00001025,-,-,Normalize grid updater closed register cycles and independent address setup,,,false
-game_16DC80,func_151415D4,0x44,0xC4520010,0xC4500010,-,-,Normalize envelope closed FPR lifetimes and commutative operands,,,false
-game_16DC80,func_151415D4,0x48,0xC4500020,0xC4440020,-,-,Normalize envelope closed FPR lifetimes and commutative operands,,,false
-game_16DC80,func_151415D4,0x50,0x46121101,0x46101481,-,-,Normalize envelope closed FPR lifetimes and commutative operands,,,false
-game_16DC80,func_151415D4,0x58,0x46048002,0x46049002,-,-,Normalize envelope closed FPR lifetimes and commutative operands,,,false
-game_16DC80,func_151415D4,0x64,0x460A3480,0x460A3400,-,-,Normalize envelope closed FPR lifetimes and commutative operands,,,false
-game_16DC80,func_151415D4,0x68,0xE4920158,0xE4900158,-,-,Normalize envelope closed FPR lifetimes and commutative operands,,,false
-game_16DC80,func_151415D4,0x84,0x460C1201,0x460C1101,-,-,Normalize envelope closed FPR lifetimes and commutative operands,,,false
-game_16DC80,func_151415D4,0x88,0xC4500000,0xC4520000,-,-,Normalize envelope closed FPR lifetimes and commutative operands,,,false
-game_16DC80,func_151415D4,0x90,0xE4900158,0xE4920158,-,-,Normalize envelope closed FPR lifetimes and commutative operands,,,false
-game_16DC80,func_151415D4,0x94,0x460C1201,0x460C1101,-,-,Normalize envelope closed FPR lifetimes and commutative operands,,,false
-game_16DC80,func_151415D4,0x98,0xC4440020,0xC4480020,-,-,Normalize envelope closed FPR lifetimes and commutative operands,,,false
-game_16DC80,func_151415D4,0xAC,0xC4440004,0xC4500004,-,-,Normalize envelope closed FPR lifetimes and commutative operands,,,false
-game_16DC80,func_151415D4,0xB4,0x46009402,0x46009102,-,-,Normalize envelope closed FPR lifetimes and commutative operands,,,false
 game_16EE20,func_15141A7C,0x50,0x53200025,0x13200024,-,-,Normalize effect dispatch closed register schedule and private cursor operations,,,false
 game_16EE20,func_15141A7C,0x54,0x8E4402F4,0x00000000,-,-,Normalize effect dispatch closed register schedule and private cursor operations,,,false
 game_16EE20,func_15141A7C,0x84,0x00403825,0x2401FFFF,-,-,Normalize effect dispatch closed register schedule and private cursor operations,,,false

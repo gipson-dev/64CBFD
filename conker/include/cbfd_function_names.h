@@ -900,6 +900,7 @@
 #define func_150C0C38 updateTrailEmitter
 
 #define func_15141478 updateTimedInterpolation
+#define func_151415D4 updatePiecewiseEnvelope
 
 #define func_151C2F48 emitProjectileExpiryEffects
 
