@@ -22823,24 +22823,6 @@ game_DBA60,func_150AEB9C,0xf8,0x8E790000,0x8C680000,-,-,Normalize checksum recor
 game_DBA60,func_150AEB9C,0xfc,0x0219082A,0x26310001,-,-,Normalize checksum record constructor compiler scheduling,,,false
 game_DBA60,func_150AEB9C,0x100,0x5420FFE4,0x26100004,-,-,Normalize checksum record constructor compiler scheduling,0x0228082A,-,false
 game_DBA60,func_150AEB9C,0x104,0x8E280000,0x1420FFDF,-,-,Normalize checksum record constructor compiler scheduling,0x00000000,-,false
-generated_76A60,func_15049688,0xa0,0x51C0001F,0x51C0001E,-,-,Normalize angular smoother branch scheduling and register allocation,,,false
-generated_76A60,func_15049688,0xa4,0xC4C80000,0xC4CA0000,-,-,Normalize angular smoother branch scheduling and register allocation,,,false
-generated_76A60,func_15049688,0xcc,0x44806000,0x44803000,-,-,Normalize angular smoother branch scheduling and register allocation,,,false
-generated_76A60,func_15049688,0xd8,0x460C003C,0x4606003C,-,-,Normalize angular smoother branch scheduling and register allocation,,,false
-generated_76A60,func_15049688,0xe8,0x45020006,0x45000005,-,-,Normalize angular smoother branch scheduling and register allocation,,,false
-generated_76A60,func_15049688,0xec,0x44810000,0xC7AA002C,-,-,Normalize angular smoother branch scheduling and register allocation,,,false
-generated_76A60,func_15049688,0x10c,0x27AF002C,0x00000000,-,-,Normalize angular smoother branch scheduling and register allocation,,,false
-generated_76A60,func_15049688,0x110,0xC5E20000,0x45020008,-,-,Normalize angular smoother branch scheduling and register allocation,,,false
-generated_76A60,func_15049688,0x114,0x45020008,0x44804000,-,-,Normalize angular smoother branch scheduling and register allocation,,,false
-generated_76A60,func_15049688,0x118,0xE4820000,0xC4CA0000,-,-,Normalize angular smoother branch scheduling and register allocation,,,false
-generated_76A60,func_15049688,0x11c,0xC4C80000,0xC4880000,-,-,Normalize angular smoother branch scheduling and register allocation,,,false
-generated_76A60,func_15049688,0x120,0xC4860000,0x46125102,-,-,Normalize angular smoother branch scheduling and register allocation,,,false
-generated_76A60,func_15049688,0x124,0x46124282,0x46044180,-,-,Normalize angular smoother branch scheduling and register allocation,,,false
-generated_76A60,func_15049688,0x128,0x460A3100,0x10000004,-,-,Normalize angular smoother branch scheduling and register allocation,,,false
-generated_76A60,func_15049688,0x12c,0x10000003,0xE4860000,-,-,Normalize angular smoother branch scheduling and register allocation,,,false
-generated_76A60,func_15049688,0x130,0xE4840000,0x44804000,-,-,Normalize angular smoother branch scheduling and register allocation,,,false
-generated_76A60,func_15049688,0x134,0xE4820000,0xE48A0000,-,-,Normalize angular smoother branch scheduling and register allocation,,,false
-generated_76A60,func_15049688,0x138,0xE4CC0000,0xE4C80000,-,-,Normalize angular smoother branch scheduling and register allocation,,,false
 game_981E0,func_15072F10,0x28,0x27AD0048,0x3C0544FA,-,-,Normalize projected actor callback compiler scheduling,,,false
 game_981E0,func_15072F10,0x4c,0x27AE0044,0x27AF0044,-,-,Normalize projected actor callback compiler scheduling,,,false
 game_981E0,func_15072F10,0x60,0x3C0544FA,0x27AE0048,-,-,Normalize projected actor callback compiler scheduling,,,false

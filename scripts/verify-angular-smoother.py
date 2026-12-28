@@ -57,20 +57,13 @@ def verify():
         obj = Path(temp).relative_to(GAME) / "scan.o"
         subprocess.run(["../ido/ido5.3_recomp/cc", *flags, "-o", obj, SOURCE], cwd=GAME, check=True)
         raw, refs = payload(GAME / obj, NAME)
-    assert len(raw) == 340 and len(refs) == 3 and len(guards) == 18
+    assert len(raw) == 340 and len(refs) == 3 and not guards
     fitted, bindings = payload(GAME / "build" / (SOURCE + ".o"), NAME)
-    assert refs == bindings
-    checked = bytearray(raw)
-    for row in guards:
-        offset = int(row["offset"], 0)
-        assert not row["insert_after"] and row["omit"] == "false" and offset not in refs
-        assert struct.unpack_from(">I", raw, offset)[0] == int(row["expected"], 0)
-        struct.pack_into(">I", checked, offset, int(row["replacement"], 0))
-    assert checked == fitted
+    assert (raw, refs) == (fitted, bindings)
     programs = [struct.unpack_from(">85I", rom, 0x76B38),
                 bound_blob(raw, refs, guest.SYMS), bound_blob(fitted, refs, guest.SYMS),
                 struct.unpack(">85I", slot)]
-    assert tuple(programs[2]) == programs[0] == programs[3]
+    assert tuple(programs[1]) == tuple(programs[2]) == programs[0] == programs[3]
     with patch.object(guest, "programs", return_value=programs):
         reference.run()
         caller.run()
@@ -129,17 +122,18 @@ static int run(void) {
     return 0;
 }
 """ + START.replace("void _start(void)", "__attribute__((force_align_arg_pointer)) void _start(void)")
-    mutant = source.replace("*angle = snapTarget;\n    *velocity = 0.0f;",
-                            "*velocity = 0.0f;\n    *angle = snapTarget;")
-    assert source != mutant
+    mutant = source.replace("*angle = target;\n        *velocity = 0.0;",
+                            "*velocity = 0.0;\n        *angle = target;")
+    inclusive = source.replace("magnitude < 10.0f", "magnitude <= 10.0f")
+    assert source != mutant and source != inclusive
     with tempfile.TemporaryDirectory() as temp:
         exe = Path(temp) / "check"
         for opt in ("-O0", "-O2", "-O3"):
-            for body, result in ((source, 0), (mutant, 1)):
+            for body, result in ((source, 0), (mutant, 1), (inclusive, 2)):
                 subprocess.run(native_command(opt) + ["-fno-builtin-fabsf", "-x", "c", "-", "-o", exe],
                                cwd=ROOT, input=body.encode(), check=True)
                 assert subprocess.run([exe], timeout=10).returncode == result
-            print(opt, len(rows), "cases passed and reversed snap stores rejected")
+            print(opt, len(rows), "cases passed and reversed stores and inclusive threshold rejected")
 
 
 if __name__ == "__main__":
