@@ -1127,4 +1127,6 @@
 
 #define func_1511F990 registerAndPropagateRecordMode
 
+#define func_10003BD0 initializeArenaFreeList
+
 #endif

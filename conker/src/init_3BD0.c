@@ -12,7 +12,8 @@ void func_10003BD0(void) {
     D_800380B4->unkC = 0;
     D_800380B4->unk10 = 0;
 
+    /* The initial free block spans the arena after its 0x14-byte header. */
     D_800380BC = (s32 *)D_800380B4;
-    D_800380B8 = D_800380B4;
+    D_800380B8 = (struct54 *)D_800380BC;
     D_800380B0 = D_800380B4;
 }

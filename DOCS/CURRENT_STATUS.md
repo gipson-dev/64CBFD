@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Init arena free list direct match - 2026-12-27
+
+[Note 4614](WORKING_NOTES/4614-init-arena-free-list-20261227.md) removes all 20 guards from initializeArenaFreeList. Compiler-only matches now total 437 of 492 in Init and 4,934 of 5,919 overall. The remaining 83,560 rows cover 985 functions. The full US ROM still matches retail.
+
 ## Game record mode registry loop - 2026-12-27
 
 [Note 4613](WORKING_NOTES/4613-game-record-mode-loop-20261227.md) removes 21 guards from registerAndPropagateRecordMode. All 2,873 guest access traces now agree with retail. The remaining 83,580 rows cover 986 functions. Compiler-only matches remain at 4,317 of 5,246 Game functions and 4,933 of 5,919 overall. The full US ROM still matches retail.
