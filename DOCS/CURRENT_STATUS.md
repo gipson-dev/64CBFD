@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game pointer-list validator - 2026-12-28
+
+[Note 4769](WORKING_NOTES/4769-game-pointer-list-direct-20261228.md) removes the seven remaining guards from validatePointerListsAndPublishValues. Game reaches 4,408 / 5,246 (84.03%) guard-free. Overall 5,028 / 5,919 (84.95%) are guard-free, leaving 79,648 rows across 891 functions. All 5,919 linked functions and the complete US ROM match.
+
 ## Game point shading and Init audio state - 2026-12-28
 
 [Note 4768](WORKING_NOTES/4768-game-init-shading-audio-20261228.md) removes the final two guards each from shadePointColor and updatePackedAudioState. Game reaches 4,407 / 5,246 (84.01%) and Init reaches 440 / 492 (89.43%) guard-free. Overall 5,027 / 5,919 (84.93%) are guard-free. The remaining 79,655 rows cover 892 functions (839 Game, 52 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

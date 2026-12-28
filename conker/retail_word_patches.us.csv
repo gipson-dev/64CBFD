@@ -21196,13 +21196,6 @@ generated_113480,func_150E6230,0x11C,0xC4C80034,0x46002302,-,-,Restore motion cr
 generated_113480,func_150E6230,0x120,0x46003382,0xC4C40038,-,-,Restore motion crossing stack roles and closed branch schedule,,,false
 generated_113480,func_150E6230,0x124,0xC4C40038,0x00E01025,-,-,Restore motion crossing stack roles and closed branch schedule,,,false
 generated_113480,func_150E6230,0x128,0x00E01025,0x46003382,-,-,Restore motion crossing stack roles and closed branch schedule,0x00000000,-,false
-generated_13D350,func_15114F44,0x70,0x26940000,0x26B50000,R_MIPS_LO16:D_800DBE18,R_MIPS_LO16:D_8003C8E0,Restore pointer list validation setup and empty-list schedule,,,false
-generated_13D350,func_15114F44,0x74,0x26B50000,0x36D6005A,R_MIPS_LO16:D_8003C8E0,-,Restore pointer list validation setup and empty-list schedule,,,false
-generated_13D350,func_15114F44,0x78,0x36D6005A,0x27DE0000,-,R_MIPS_LO16:D_800DBE20,Restore pointer list validation setup and empty-list schedule,,,false
-generated_13D350,func_15114F44,0x7C,0x27DE0000,0x26940000,R_MIPS_LO16:D_800DBE20,R_MIPS_LO16:D_800DBE18,Restore pointer list validation setup and empty-list schedule,,,false
-generated_13D350,func_15114F44,0x8C,0x8EF00000,0x8EE20000,-,-,Restore pointer list validation setup and empty-list schedule,,,false
-generated_13D350,func_15114F44,0x94,0x58A0001C,0x18A0001B,-,-,Restore pointer list validation setup and empty-list schedule,,,false
-generated_13D350,func_15114F44,0x98,0x26940004,0x00408025,-,-,Restore pointer list validation setup and empty-list schedule,,,false
 generated_1D4E00,func_151A7D6C,0x60,0x27A700C4,0x27A700C0,-,-,"Preserve strip renderer private homes, closed register roles and independent retail schedule",,,false
 generated_1D4E00,func_151A7D6C,0x64,0x8FAC00C4,0x8FAC00C0,-,-,"Preserve strip renderer private homes, closed register roles and independent retail schedule",,,false
 generated_1D4E00,func_151A7D6C,0x7C,0xAFA2009C,0xAFA2008C,-,-,"Preserve strip renderer private homes, closed register roles and independent retail schedule",,,false

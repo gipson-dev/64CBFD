@@ -1694,18 +1694,18 @@ void func_15114F44(s32 a, s32 b, s32 c) {
     s32 *counts;
     u32 **lists;
     s32 count, index;
-    u32 *entry, x, y, z;
+    u32 *entries, x, y, z;
     if (D_800BE9F0 == 0x12 || D_800BE9F0 == 0x36 || D_800BE9F0 == 0x13) {
         lists = D_800DBDD8;
-        counts = D_800DBE18;
-        do {
+        /* IDO schedules the count base last when paired with the loop header. */
+        counts = D_800DBE18; do {
             count = *counts;
-            entry = *lists;
-            for (index = 0; index < count; index++, entry += 3) {
-                x = entry[0];
+            entries = *lists;
+            for (index = 0; index < count; index++) {
+                x = entries[index * 3U];
                 if ((x & 0xF0000000) != 0x80000000 ||
-                    ((y = entry[1]) & 0xF0000000) != 0x80000000 ||
-                    ((z = entry[2]) & 0xF0000000) != 0x80000000 ||
+                    ((y = entries[index * 3U + 1]) & 0xF0000000) != 0x80000000 ||
+                    ((z = entries[index * 3U + 2]) & 0xF0000000) != 0x80000000 ||
                     (x & 3) || (y & 3) || (z & 3)) {
                     D_8003C8E0 = 0x0C00005A;
                     func_150AD770();
