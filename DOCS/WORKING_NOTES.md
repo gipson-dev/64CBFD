@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game vertex texture shift - 2026-12-28
+
+[Note 4670](WORKING_NOTES/4670-game-vertex-texture-shift-20261228.md) reduces shiftVertexTextureCoordinates from 40 guards to seven. The ledger contains 81,956 rows across 942 functions (886 Game, 55 Init and one Debugger). The guard-free count remains 4,977 of 5,919 (84.09%). All 5,919 linked functions and the complete US ROM match.
+
 ## Game record value restore direct - 2026-12-28
 
 [Note 4669](WORKING_NOTES/4669-game-record-value-restore-direct-20261228.md) removes all 25 guards from restoreRecordValue. Game reaches 4,360 guard-free functions and the total reaches 4,977 of 5,919 (84.09%). The remaining 81,989 rows cover 942 functions (886 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

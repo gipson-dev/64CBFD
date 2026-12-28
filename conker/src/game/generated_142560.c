@@ -456,21 +456,16 @@ extern u8 D_800BE9C0;
 
 /* Add packed signed offsets to texture coordinates in the selected buffer. */
 void func_15116058(TexcoordShiftRecord *record) {
-    s16 offsetS = record->packedOffset >> 16;
-    s16 offsetT = record->packedOffset & 0xFFFF;
-    s32 index = 0;
-    s32 offset;
+    s32 offsetS = (record->packedOffset & (s32)0xFFFF0000) >> 16;
+    /* The halfword store keeps only the low 16 bits of the T sum. */
+    s32 offsetT = record->packedOffset & 0xFFFF;
+    s32 index;
 
-    if (record->vertexCount > 0) {
-        offset = 0;
-        do {
-            *(s16 *)(record->buffers[D_800BE9C0] + offset + 8) =
-                *(s16 *)(record->buffers[!D_800BE9C0] + offset + 8) + offsetS;
-            *(s16 *)(record->buffers[D_800BE9C0] + offset + 10) =
-                *(s16 *)(record->buffers[!D_800BE9C0] + offset + 10) + offsetT;
-            index++;
-            offset += 16;
-        } while (index < record->vertexCount);
+    for (index = 0; index < record->vertexCount; index++) {
+        *(s16 *)(record->buffers[D_800BE9C0] + index * 16 + 8) =
+            *(s16 *)(record->buffers[!D_800BE9C0] + index * 16 + 8) + offsetS;
+        *(s16 *)(record->buffers[D_800BE9C0] + index * 16 + 10) =
+            *(s16 *)(record->buffers[!D_800BE9C0] + index * 16 + 10) + offsetT;
     }
 }
 
