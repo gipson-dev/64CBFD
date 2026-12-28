@@ -1226,33 +1226,33 @@ u8 *func_150883B0(s32 recordIndex, s32 direction, f32 *outValue, s32 *outTag) {
     return selected;
 }
 
-s32 func_1508855C(s32 arg0) {
-    u8 *temp_v1 = D_800872A0;
-    s32 idx;
+s32 func_1508855C(s32 actorAddress) {
+    u8 *table = D_800872A0;
+    s32 slot;
     s32 count;
-    u8 *rec;
-    s32 i;
+    u8 *record;
+    s32 index;
 
-    if (temp_v1 == 0) {
+    if (table == NULL) {
         return -1;
     }
-    idx = (arg0 - (s32) D_800CC2D0) / 0x32C;
-    if (idx == 0) {
+    slot = (s32)((u32)actorAddress - (u32)D_800CC2D0) / 0x32C;
+    if (slot == 0) {
         return 0;
     }
+    /* Record zero belongs to the base actor. Search the remaining routes in order. */
+    index = 1;
     count = D_800D2398 + D_800D2399;
-    if (count < 2) {
-        return -1;
+    if (count >= 2) {
+        record = D_800872A0 + 0x84;
+        do {
+            if (*(s8 *)(record + 0x31) == slot) {
+                return index;
+            }
+            index++;
+            record += 0x84;
+        } while (index <= count - 1);
     }
-    rec = temp_v1 + 0x84;
-    i = 1;
-    do {
-        if (*(s8 *) (rec + 0x31) == idx) {
-            return i;
-        }
-        i += 1;
-        rec += 0x84;
-    } while (i < count);
     return -1;
 }
 

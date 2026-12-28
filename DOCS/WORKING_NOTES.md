@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game actor route index - 2026-12-28
+
+[Note 4677](WORKING_NOTES/4677-game-actor-route-index-20261228.md) removes all 22 guards from findActorRouteIndex. Game reaches 4,367 guard-free functions and the total reaches 4,984 of 5,919 (84.20%). The remaining 81,762 rows cover 935 functions (879 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game cached asset lookup - 2026-12-28
 
 [Note 4676](WORKING_NOTES/4676-game-cached-asset-lookup-20261228.md) removes all 12 guards from lookupCachedAssetOffset. Game reaches 4,366 guard-free functions and the total reaches 4,983 of 5,919 (84.19%). The remaining 81,784 rows cover 936 functions (880 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
