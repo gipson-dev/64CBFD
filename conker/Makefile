@@ -1155,6 +1155,9 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_12D630.c.o: \
 # The array end and base use different low addends for the same symbol.
 $(BUILD_DIR)/src/game_305D0.c.o: private RETAIL_ORDERED_FUNCTION := func_150031EC
 
+# Bind the local shutdown timer without rewriting its instruction addends.
+$(BUILD_DIR)/src/init_50A0.c.o: private RETAIL_BSS_SYMBOL := D_8003BC20
+
 RETAIL_LITERAL_DIR ?= $(SRC_DIR)/game/translation_units
 $(RETAIL_PAD_PLAIN_O_FILES): $(BUILD_DIR)/%.c.o: %.c $(RETAIL_LAYOUT) ../tools/pad_c_object.py ../tools/pad_generated_object.py retail_word_patches.us.csv
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<
@@ -1165,7 +1168,7 @@ $(RETAIL_PAD_PLAIN_O_FILES): $(BUILD_DIR)/%.c.o: %.c $(RETAIL_LAYOUT) ../tools/p
 	$(if $(HUD_UPDATE),$(PYTHON) ../scripts/verify-game-effect-pools.py D_8009DD20 $@.sprites.compact)
 	$(if $(RETAIL_EFFECT_POOL),$(PYTHON) ../scripts/verify-game-effect-pools.py $(RETAIL_RODATA_SYMBOL) $@.compact)
 	$(if $(RETAIL_POOL_CHECK),$(PYTHON) ../tools/$(RETAIL_POOL_CHECK) $@.compact $(literal_objects))
-	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) $(basename $(notdir $<)) $@.padded.s --word-patches retail_word_patches.us.csv $(if $(QUAD_BASIS),--function-object func_1513D6FC=$@.basis.compact) $(if $(HUD_UPDATE),--function-object func_1508F9F4=$@.hud.compact --function-object func_15090630=$@.sprites.compact --function-rodata func_15090630=D_8009DD20) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL)) $(foreach fn,$(RETAIL_ORDERED_FUNCTION) $(RETAIL_ORDERED_FUNCTIONS),--preserve-relocation-order $(fn)) $(foreach pair,$(RETAIL_SLOT_TAILS),--slot-tail $(pair)) $(if $(RETAIL_FINAL_ALIGNMENT),--retain-final-alignment) $(literal_objects)
+	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) $(basename $(notdir $<)) $@.padded.s --word-patches retail_word_patches.us.csv $(if $(QUAD_BASIS),--function-object func_1513D6FC=$@.basis.compact) $(if $(HUD_UPDATE),--function-object func_1508F9F4=$@.hud.compact --function-object func_15090630=$@.sprites.compact --function-rodata func_15090630=D_8009DD20) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL)) $(foreach fn,$(RETAIL_ORDERED_FUNCTION) $(RETAIL_ORDERED_FUNCTIONS),--preserve-relocation-order $(fn)) $(foreach pair,$(RETAIL_SLOT_TAILS),--slot-tail $(pair)) $(if $(RETAIL_FINAL_ALIGNMENT),--retain-final-alignment) $(literal_objects) $(if $(RETAIL_BSS_SYMBOL),--bss-symbol $(RETAIL_BSS_SYMBOL))
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $(if $(QUAD_BASIS),$@.basis.compact) $(if $(HUD_UPDATE),$@.hud.compact $@.sprites.compact) $@.padded.s $(foreach unit,$(RETAIL_LITERAL_UNITS),$@.$(unit).compact)
 

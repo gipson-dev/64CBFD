@@ -9,8 +9,11 @@
 
 extern s32 _MakeMotorData(OSMesgQueue *, OSPfs *, s32);
 extern s32 osMotorStop(OSPfs *);
+extern void __osViInit(void);
 
-u64 D_8003B260; // bss
+/* Keep the private pre-NMI timer at offset zero in IDO's compact BSS.
+ * The retail linker supplies both globals at their original addresses. */
+u64 D_8003B260 = 0;
 
 void func_100050A0(OSMesgQueue *queue) {
     D_8003B260 = 0x00000000FEFEFEFE;
@@ -51,8 +54,8 @@ void func_10005298(void) {
 }
 
 void func_100052A0(s32 arg0) {
-    static u64 D_8003BC20;
-    s32 mesg;
+    static u64 D_8003BC20; /* Shutdown start time for both VI wait intervals. */
+    OSMesg mesg;
     s32 i;
 
     mesg = 0;
@@ -60,7 +63,7 @@ void func_100052A0(s32 arg0) {
         osRecvMesg(&D_8003B9D0, &mesg, 1);
     }
     D_8002AC5C = 1;
-    osStopThread(&D_80035910);
+    osStopThread((OSThread *)&D_80035910);
     osStopThread(&D_80031AE0);
     func_100093CC(); // stop thread D_8003E3A0 if D_8002AE40 not null
     D_8003BC20 = osGetTime();
@@ -72,9 +75,8 @@ void func_100052A0(s32 arg0) {
         if (D_80084064 == 0) {
             osRecvMesg(&D_800BE900, &D_800BE990, 1);
         }
-        for (i = 0; i < 4; i++) { // 4 controllers?
-            if (D_800BE944[i])
-            {
+        for (i = 0; i < 4; i++) {
+            if (D_800BE944[i]) {
                 _MakeMotorData(&D_800BE900, (OSPfs *)&D_800BE760[i], i);
                 osMotorStop((OSPfs *)&D_800BE760[i]);
                 D_800BE948[i] = 0;
