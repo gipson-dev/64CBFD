@@ -1,0 +1,9 @@
+# Game attached point effect - 2026-12-28
+
+[spawnAttachedPointEffect](../../conker/src/game/generated_1C0B10.c#L32) (func_15193660) now emits 92 of 101 words directly, up from 83 in [Note 1985](1985-point-effect-payload-match-20261102.md). The stack frame remains 152 bytes. The two paired assignments share a coefficient or a positive zero after point 10 is resolved. The resolver can change the coefficients.
+
+Only this function uses IDO -Wo,-noprecolor. This recovers the attached pointer register and the paired assignments recover two floating register choices. Nine existing offsets still need guards. Six exchange f0 and f14 and three reorder the high half of D_800A81E0 with two independent constants. The high relocation moves from +0xB0 to +0xA8. All 19 other relocations stay in place.
+
+Run python3 -B scripts/verify-attached-point-effect.py from the repository root. Symbolic comparison matched all 63 ordered observations. Across three layouts 3,561 guest cases covered all 101 words and 125 access prefixes. The 648 caller cases exercise two call windows and one complete wrapper. Both the point resolver and particle factory now match retail. Their 112 connected cases covered all 258 non-trap instructions with downstream providers modeled. Native tests with trapping UBSan passed 336 cases per profile and rejected nine controls each at -O0, -O2 and -O3.
+
+Against ec51567d6 all three neighboring routines retained raw code and bindings. The name inventory verified 804 symbols. The existing IDO warning about sqrtf already being intrinsic also occurs on the prior source. Only this owner's Make commands changed. Independent and production links preserved all 1,475 fitted objects, ELF with 20,292 symbols, map, binary and progress CSV. All 5,919 linked functions match without drift and 132 assembly entries remain. The complete 67,108,864-byte US ROM matches SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a.

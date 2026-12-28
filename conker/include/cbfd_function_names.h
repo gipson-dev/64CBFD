@@ -339,6 +339,7 @@
 #define func_150380C0 selectFallbackActor
 #define func_151904BC releaseRecordResources
 #define func_15083568 dispatchActorAnimationRecords
+#define func_15193660 spawnAttachedPointEffect
 #define func_10003ACC clearBothFramebuffers
 #define func_150DFCA8 updateVerticalTargetVelocity
 #define func_15086BD0 measureRouteNodeDistance

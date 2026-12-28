@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game attached point effect - 2026-12-28
+
+[Note 4728](WORKING_NOTES/4728-game-attached-point-effect-20261228.md) reduces spawnAttachedPointEffect from 18 guards to nine. Game retains 4,386 of 5,246 guard-free functions (83.61%) and the total remains 5,005 of 5,919 (84.56%). The remaining 80,662 rows cover 914 functions (860 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game animation record dispatch - 2026-12-28
 
 [Note 4727](WORKING_NOTES/4727-game-animation-record-dispatch-20261228.md) reduces dispatchActorAnimationRecords from 17 guards to six. Game retains 4,386 of 5,246 guard-free functions (83.61%) and the total remains 5,005 of 5,919 (84.56%). The remaining 80,671 rows cover 914 functions (860 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

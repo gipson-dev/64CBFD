@@ -38,8 +38,7 @@ void func_15193660(u8 *owner, s32 mode, s32 extra) {
             func_15142314(attached, 10, payload.position);
             payload.baseCount = 8;
             payload.countRange = 7;
-            payload.values[6] = D_800A81C0;
-            payload.values[4] = D_800A81C0;
+            payload.values[6] = payload.values[4] = D_800A81C0;
             payload.values[9] = D_800A81C4;
             payload.values[7] = D_800A81C4;
             payload.parameters[0] = D_800A81C8;
@@ -71,8 +70,7 @@ void func_15193660(u8 *owner, s32 mode, s32 extra) {
             payload.values[1] = D_800A81DC;
             payload.values[0] = 0;
             payload.values[3] = 0;
-            payload.values[5] = 0.0f;
-            payload.values[8] = 0.0f;
+            payload.values[5] = payload.values[8] = 0.0f;
             payload.values[2] = D_800A81E0;
             func_15152520(&payload, (u8)mode, extra);
         }

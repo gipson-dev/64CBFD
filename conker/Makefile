@@ -574,6 +574,8 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1BA1D0.c.o: private RETAIL_PAIR_FLAGS := 
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1BA1D0.c.o: private RETAIL_BRANCH_FUNCTION := func_151904BC
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1BA1D0.c.o: private RETAIL_BRANCH_FLAGS := -Wab,-no_branch_target
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1BA1D0.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A7B7C
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1C0B10.c.o: private RETAIL_PAIRED_FUNCTION := func_15193660
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1C0B10.c.o: private RETAIL_PAIR_FLAGS := -Wo,-noprecolor
 # Selector point transform uses its preserved six-way retail jump table.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_11F780.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A192C
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_11FF10.c.o: RETAIL_RODATA_SYMBOL := D_800A196C
