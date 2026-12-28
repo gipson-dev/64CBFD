@@ -299,14 +299,9 @@ void func_151BA518(struct127 *actor, u8 slot, s32 context) {
     MidpointBurst burst;
     ImpactGround ground;
     ImpactVector rotation;
-    s32 pad;
-    /* The factory copies 0x7C bytes, leaving a word before rotation. */
-    DebrisPiece151BA518 piece;
-    ImpactVector translation, scales;
     u8 *matrix;
-    f32 speed;
-    s32 i, j, k;
-    f32 step, spin, low;
+    /* The factory copies 0x7C bytes from each piece. */
+    DebrisPiece151BA518 piece;
 
     burst.yaw = 0;
     burst.yawRange = 255;
@@ -342,151 +337,163 @@ void func_151BA518(struct127 *actor, u8 slot, s32 context) {
     if (actor->unk1D4 && (actor->unk74 & 15) != 15) {
         func_1504715C(&ground, (s32)actor);
         matrix = (u8 *)actor->unk1D4 + 0x40;
-        func_1503F404(matrix, &translation.x, &translation.y, &translation.z,
-                      &rotation.x, &rotation.y, &rotation.z, &scales.x, &scales.y, &scales.z);
-        piece.factor = 1.0f;
-        piece.parameter04 = D_800AA7CC;
-        piece.base.x = 1.0f;
-        piece.base.y = 1.0f;
-        piece.base.z = 1.0f;
-        piece.rateY = 0.0f;
-        piece.flags = 0x39E9;
-        piece.mode = 0;
-        piece.value5C = 0;
-        piece.alpha = 255;
-        piece.kind = 13;
-        piece.layer = 0;
-        piece.selector = 12;
-        piece.fields64[0] = 0;
-        piece.fields64[1] = 0;
-        piece.fields64[2] = 0;
-        piece.fields64[3] = 0;
-        piece.field68 = 2;
-        piece.field6A = 0;
-        piece.owner = actor;
-        piece.ownerId = actor->unique_id;
-        piece.field72 = 12;
-        piece.field74 = 21;
+        {
+            ImpactVector translation, scales;
 
-        /* Each piece consumes a draw before gravity, even though the
-         * acceleration itself is constant. Keep the shared random stream in sync. */
-        speed = func_150ADA68();
-        step = D_800AA7D0;
-        speed = (speed * 200.0f + 83.0f) * step;
-        piece.lifetime = (u32)func_150ADA20() % 36U + 30;
-        piece.resource = 39;
-        piece.scaleX = piece.scaleY = 0.75f;
-        (void)func_150ADA68();
-        piece.gravity = -488.0f * step;
-        func_15143134(&D_800AA590, &piece.position, matrix);
-        func_15143134(&D_800AA59C, &piece.velocity, matrix);
-        piece.velocity.x -= piece.position.x;
-        piece.velocity.y -= piece.position.y;
-        piece.velocity.z -= piece.position.z;
-        piece.velocity.x *= speed;
-        piece.velocity.y *= speed;
-        piece.velocity.z *= speed;
-        piece.rotation = rotation;
-        piece.rotation.x += 109.0f;
-        speed = func_150ADA68();
-        spin = D_800AA7D4;
-        low = D_800AA7D8;
-        piece.rateX = (speed * spin + low) * step;
-        piece.rateZ = (func_150ADA68() * spin + low) * step;
-        func_1513264C(&piece, 3, 255, &ground, 0, slot, context);
-
-        speed = (func_150ADA68() * 200.0f + 83.0f) * step;
-        piece.lifetime = (u32)func_150ADA20() % 36U + 30;
-        piece.resource = 40;
-        piece.scaleX = piece.scaleY = 0.5f;
-        (void)func_150ADA68();
-        piece.gravity = -488.0f * step;
-        func_15143134(&D_800AA5A8, &piece.position, matrix);
-        func_15143134(&D_800AA5B4[func_150ADA20() & 1], &piece.velocity, matrix);
-        piece.velocity.x -= piece.position.x;
-        piece.velocity.y -= piece.position.y;
-        piece.velocity.z -= piece.position.z;
-        piece.velocity.x *= speed;
-        piece.velocity.y *= speed;
-        piece.velocity.z *= speed;
-        piece.rotation = rotation;
-        piece.rateX = (func_150ADA68() * spin + low) * step;
-        piece.rateZ = (func_150ADA68() * spin + low) * step;
-        func_1513264C(&piece, 3, 255, &ground, 0, slot, context);
-
-        piece.resource = 41;
-        for (i = 0; i != 4; i++) {
-            if (func_150ADA20() & 1) {
-                speed = (func_150ADA68() * 200.0f + 83.0f) * step;
-                piece.lifetime = (u32)func_150ADA20() % 36U + 30;
-                piece.scaleX = piece.scaleY = D_800AA62C[i];
-                (void)func_150ADA68();
-                piece.gravity = -488.0f * step;
-                func_15143134(&D_800AA5CC[i], &piece.position, matrix);
-                func_15143134(&D_800AA5FC[i], &piece.velocity, matrix);
-                piece.velocity.x -= piece.position.x;
-                piece.velocity.y -= piece.position.y;
-                piece.velocity.z -= piece.position.z;
-                piece.velocity.x *= speed;
-                piece.velocity.y *= speed;
-                piece.velocity.z *= speed;
-                piece.rotation = rotation;
-                piece.rateX = (func_150ADA68() * spin + low) * step;
-                piece.rateZ = (func_150ADA68() * spin + low) * step;
-                func_1513264C(&piece, 3, 255, &ground, 0, slot, context);
-            }
+            func_1503F404(matrix, &translation.x, &translation.y, &translation.z,
+                          &rotation.x, &rotation.y, &rotation.z, &scales.x, &scales.y, &scales.z);
         }
 
-        /* Both pieces use one transformed origin but different rotations. */
-        piece.resource = 43;
-        func_15143134(&D_800AA63C, &piece.position, matrix);
-        piece.scaleX = piece.scaleY = D_800AA7DC;
-        for (j = 0; j != 2; j++) {
-            if (func_150ADA20() & 1) {
-                speed = (func_150ADA68() * 200.0f + 83.0f) * step;
-                piece.lifetime = (u32)func_150ADA20() % 36U + 30;
-                (void)func_150ADA68();
-                piece.gravity = -488.0f * step;
-                func_15143134(&D_800AA648[j], &piece.velocity, matrix);
-                piece.velocity.x -= piece.position.x;
-                piece.velocity.y -= piece.position.y;
-                piece.velocity.z -= piece.position.z;
-                piece.velocity.x *= speed;
-                piece.velocity.y *= speed;
-                piece.velocity.z *= speed;
-                piece.rotation = rotation;
-                piece.rotation.x += D_800AA660[j].x;
-                piece.rotation.y += D_800AA660[j].y;
-                piece.rotation.z += D_800AA660[j].z;
-                piece.rateX = (func_150ADA68() * spin + low) * step;
-                piece.rateZ = (func_150ADA68() * spin + low) * step;
-                func_1513264C(&piece, 3, 255, &ground, 0, slot, context);
-            }
-        }
+        {
+            f32 speed;
+            s32 i, j, k;
+            f32 step, spin, low;
+            f32 sample;
 
-        piece.resource = 44;
-        for (k = 0; k != 4; k++) {
-            if (func_150ADA20() & 1) {
-                speed = (func_150ADA68() * 200.0f + 83.0f) * step;
-                piece.lifetime = (u32)func_150ADA20() % 36U + 30;
-                piece.scaleX = piece.scaleY = D_800AA708[k];
-                (void)func_150ADA68();
-                piece.gravity = -488.0f * step;
-                func_15143134(&D_800AA678[k], &piece.position, matrix);
-                func_15143134(&D_800AA6A8[k], &piece.velocity, matrix);
-                piece.velocity.x -= piece.position.x;
-                piece.velocity.y -= piece.position.y;
-                piece.velocity.z -= piece.position.z;
-                piece.velocity.x *= speed;
-                piece.velocity.y *= speed;
-                piece.velocity.z *= speed;
-                piece.rotation = rotation;
-                piece.rotation.x += D_800AA6D8[k].x;
-                piece.rotation.y += D_800AA6D8[k].y;
-                piece.rotation.z += D_800AA6D8[k].z;
-                piece.rateX = (func_150ADA68() * spin + low) * step;
-                piece.rateZ = (func_150ADA68() * spin + low) * step;
-                func_1513264C(&piece, 3, 255, &ground, 0, slot, context);
+            piece.factor = 1.0f;
+            piece.parameter04 = D_800AA7CC;
+            piece.base.x = 1.0f;
+            piece.base.y = 1.0f;
+            piece.base.z = 1.0f;
+            piece.rateY = 0.0f;
+            piece.flags = 0x39E9;
+            piece.mode = 0;
+            piece.value5C = 0;
+            piece.alpha = 255;
+            piece.kind = 13;
+            piece.layer = 0;
+            piece.selector = 12;
+            piece.fields64[0] = 0;
+            piece.fields64[1] = 0;
+            piece.fields64[2] = 0;
+            piece.fields64[3] = 0;
+            piece.field68 = 2;
+            piece.field6A = 0;
+            piece.owner = actor;
+            piece.ownerId = actor->unique_id;
+            piece.field72 = 12;
+            piece.field74 = 21;
+
+            /* Each piece consumes a draw before gravity, even though the
+             * acceleration itself is constant. Keep the shared random stream in sync. */
+            sample = func_150ADA68();
+            step = D_800AA7D0;
+            speed = (sample * 200.0f + 83.0f) * step;
+            piece.lifetime = (u32)func_150ADA20() % 36U + 30;
+            piece.resource = 39;
+            piece.scaleX = piece.scaleY = 0.75f;
+            (void)func_150ADA68();
+            piece.gravity = -488.0f * step;
+            func_15143134(&D_800AA590, &piece.position, matrix);
+            func_15143134(&D_800AA59C, &piece.velocity, matrix);
+            piece.velocity.x -= piece.position.x;
+            piece.velocity.y -= piece.position.y;
+            piece.velocity.z -= piece.position.z;
+            piece.velocity.x *= speed;
+            piece.velocity.y *= speed;
+            piece.velocity.z *= speed;
+            piece.rotation = rotation;
+            piece.rotation.x += 109.0f;
+            speed = func_150ADA68();
+            spin = D_800AA7D4;
+            low = D_800AA7D8;
+            piece.rateX = (speed * spin + low) * step;
+            piece.rateZ = (func_150ADA68() * spin + low) * step;
+            func_1513264C(&piece, 3, 255, &ground, 0, slot, context);
+
+            speed = (func_150ADA68() * 200.0f + 83.0f) * step;
+            piece.lifetime = (u32)func_150ADA20() % 36U + 30;
+            piece.resource = 40;
+            piece.scaleX = piece.scaleY = 0.5f;
+            (void)func_150ADA68();
+            piece.gravity = -488.0f * step;
+            func_15143134(&D_800AA5A8, &piece.position, matrix);
+            func_15143134(&D_800AA5B4[func_150ADA20() & 1], &piece.velocity, matrix);
+            piece.velocity.x -= piece.position.x;
+            piece.velocity.y -= piece.position.y;
+            piece.velocity.z -= piece.position.z;
+            piece.velocity.x *= speed;
+            piece.velocity.y *= speed;
+            piece.velocity.z *= speed;
+            piece.rotation = rotation;
+            piece.rateX = (func_150ADA68() * spin + low) * step;
+            piece.rateZ = (func_150ADA68() * spin + low) * step;
+            func_1513264C(&piece, 3, 255, &ground, 0, slot, context);
+
+            piece.resource = 41;
+            for (i = 0; i != 4; i++) {
+                if (func_150ADA20() & 1) {
+                    speed = (func_150ADA68() * 200.0f + 83.0f) * step;
+                    piece.lifetime = (u32)func_150ADA20() % 36U + 30;
+                    piece.scaleX = piece.scaleY = D_800AA62C[i];
+                    (void)func_150ADA68();
+                    piece.gravity = -488.0f * step;
+                    func_15143134(&D_800AA5CC[i], &piece.position, matrix);
+                    func_15143134(&D_800AA5FC[i], &piece.velocity, matrix);
+                    piece.velocity.x -= piece.position.x;
+                    piece.velocity.y -= piece.position.y;
+                    piece.velocity.z -= piece.position.z;
+                    piece.velocity.x *= speed;
+                    piece.velocity.y *= speed;
+                    piece.velocity.z *= speed;
+                    piece.rotation = rotation;
+                    piece.rateX = (func_150ADA68() * spin + low) * step;
+                    piece.rateZ = (func_150ADA68() * spin + low) * step;
+                    func_1513264C(&piece, 3, 255, &ground, 0, slot, context);
+                }
+            }
+
+            /* Both pieces use one transformed origin but different rotations. */
+            piece.resource = 43;
+            func_15143134(&D_800AA63C, &piece.position, matrix);
+            piece.scaleX = piece.scaleY = D_800AA7DC;
+            for (j = 0; j != 2; j++) {
+                if (func_150ADA20() & 1) {
+                    speed = (func_150ADA68() * 200.0f + 83.0f) * step;
+                    piece.lifetime = (u32)func_150ADA20() % 36U + 30;
+                    (void)func_150ADA68();
+                    piece.gravity = -488.0f * step;
+                    func_15143134(&D_800AA648[j], &piece.velocity, matrix);
+                    piece.velocity.x -= piece.position.x;
+                    piece.velocity.y -= piece.position.y;
+                    piece.velocity.z -= piece.position.z;
+                    piece.velocity.x *= speed;
+                    piece.velocity.y *= speed;
+                    piece.velocity.z *= speed;
+                    piece.rotation = rotation;
+                    piece.rotation.x += D_800AA660[j].x;
+                    piece.rotation.y += D_800AA660[j].y;
+                    piece.rotation.z += D_800AA660[j].z;
+                    piece.rateX = (func_150ADA68() * spin + low) * step;
+                    piece.rateZ = (func_150ADA68() * spin + low) * step;
+                    func_1513264C(&piece, 3, 255, &ground, 0, slot, context);
+                }
+            }
+
+            piece.resource = 44;
+            for (k = 0; k != 4; k++) {
+                if (func_150ADA20() & 1) {
+                    speed = (func_150ADA68() * 200.0f + 83.0f) * step;
+                    piece.lifetime = (u32)func_150ADA20() % 36U + 30;
+                    piece.scaleX = piece.scaleY = D_800AA708[k];
+                    (void)func_150ADA68();
+                    piece.gravity = -488.0f * step;
+                    func_15143134(&D_800AA678[k], &piece.position, matrix);
+                    func_15143134(&D_800AA6A8[k], &piece.velocity, matrix);
+                    piece.velocity.x -= piece.position.x;
+                    piece.velocity.y -= piece.position.y;
+                    piece.velocity.z -= piece.position.z;
+                    piece.velocity.x *= speed;
+                    piece.velocity.y *= speed;
+                    piece.velocity.z *= speed;
+                    piece.rotation = rotation;
+                    piece.rotation.x += D_800AA6D8[k].x;
+                    piece.rotation.y += D_800AA6D8[k].y;
+                    piece.rotation.z += D_800AA6D8[k].z;
+                    piece.rateX = (func_150ADA68() * spin + low) * step;
+                    piece.rateZ = (func_150ADA68() * spin + low) * step;
+                    func_1513264C(&piece, 3, 255, &ground, 0, slot, context);
+                }
             }
         }
     }

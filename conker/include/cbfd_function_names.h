@@ -1085,4 +1085,6 @@
 
 #define func_150E114C emitVisiblePresetParticles
 
+#define func_151BA518 emitActorBurstAndDebris
+
 #endif

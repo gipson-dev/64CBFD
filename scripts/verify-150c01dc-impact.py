@@ -100,6 +100,17 @@ def verify(entry, source, words, relocations, limit, recovered, owner=None):
     offsets = {int(row["offset"], 16) for row in guards}
     assert len(offsets) == len(guards) <= limit
     assert offsets.isdisjoint(recovered)
+    if entry == 0x151BA518:
+        # Only the owner ID store, first speed draw and scale setup may move.
+        assert offsets == {4*i for i in (*range(183, 190), 192)}
+        elf = (GAME / "build/conker.us.elf").read_bytes()
+        start = elf_slot_offset(elf, entry, words * 4)
+        assert struct.unpack_from(f">{words}I", elf, start) == expected
+        caller = elf_slot_offset(elf, 0x1507D930, 20)
+        with (GAME / "conker.us.bin").open("rb") as image:
+            image.seek(0x2D4B0 + 0x7D930)
+            assert elf[caller:caller+20] == image.read(20)
+        assert struct.unpack_from(">I", elf, caller+12)[0] == 0x0C000000 | ((entry >> 2) & 0x03FFFFFF)
     if entry == 0x150B06B0:
         # Check the linked body and the two actor-kind branches into the call.
         elf = (GAME / "build/conker.us.elf").read_bytes()
@@ -141,6 +152,7 @@ def verify(entry, source, words, relocations, limit, recovered, owner=None):
 
 
 if __name__ == "__main__":
+    verify(0x151BA518, "src/game/generated_1E73B0.c", 715, 99, 8, range(0, 0x2DC, 4))
     verify(0x150DECC0, "src/game/generated_10C170.c", 413, 57, 0, set())
     verify(0x150C01DC, "src/game/generated_EC420.c", 185, 24, 8, range(0, 0x28C, 4))
     verify(0x150F802C, "src/game/owner_position_effect.c", 100, 6, 0, set(),
