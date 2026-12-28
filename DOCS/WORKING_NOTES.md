@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game actor slot bytes - 2026-12-28
+
+[Note 4723](WORKING_NOTES/4723-game-actor-slot-bytes-20261228.md) removes all 74 guard rows from updateActorSlotBytes. Game now has 4,385 of 5,246 guard-free functions (83.59%) and the total is 5,004 of 5,919 (84.54%). The remaining 80,694 rows cover 915 functions (861 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game parallel array reset - 2026-12-28
 
 [Note 4722](WORKING_NOTES/4722-game-parallel-array-reset-20261228.md) reduces resetParallelContextArrays from 19 guards to five. Game retains 4,384 of 5,246 guard-free functions (83.57%) and the total remains 5,003 of 5,919 (84.52%). The remaining 80,768 rows cover 916 functions (862 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

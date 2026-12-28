@@ -1515,15 +1515,17 @@ s32 func_1502EE8C(s32 slot, s32 channel) {
     return result;
 }
 
-void func_1502EEF4(s32 slot) {
+void func_1502EEF4(s32 actorSlot) {
+    u32 slot = (u32)actorSlot;
     u8 *actor;
     s32 index;
     u8 state;
 
-    actor = (u8 *)D_800CC2D0 + (u32)slot * 0x32C;
+    actor = (u8 *)D_800CC2D0 + slot * 0x32C;
+    /* Bytes at or above ten are locked. The classifier may change either byte. */
     for (index = 0; index != 2; index++, actor++) {
         if (actor[0x6C] < 10) {
-            state = func_1502EE8C(slot, index);
+            state = func_1502EE8C(actorSlot, index);
             if (state == 0) {
                 if (actor[0x6C] > 0) {
                     actor[0x6C]--;
@@ -1538,7 +1540,7 @@ void func_1502EEF4(s32 slot) {
         }
     }
     /* Keep the final slot lookup separate from the advanced byte cursor. */
-    func_1507E3C0((u8 *)D_800CC2D0 + ((u32)slot * 0xCB << 2));
+    func_1507E3C0((u8 *)D_800CC2D0 + slot * 0x32C);
 }
 
 Gfx *func_1502F01C(Gfx *commands, s32 slot) {
