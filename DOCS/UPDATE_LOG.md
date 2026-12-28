@@ -1,5 +1,9 @@
 # Update Log
 
+## Game ring constructor - 2026-12-28
+
+[Note 4635](WORKING_NOTES/4635-game-ring-constructor-20261228.md) reduces createRingEffect from 22 guards to three. The ledger has 83,015 rows across 971 functions. All 5,919 linked functions and the complete US ROM still match.
+
 ## Game surface effect - 2026-12-28
 
 [Note 4634](WORKING_NOTES/4634-game-surface-effect-20261228.md) removes all 12 guards from emitSurfaceSample. The ledger has 83,034 rows across 971 functions. All 5,919 linked functions and the complete US ROM still match.

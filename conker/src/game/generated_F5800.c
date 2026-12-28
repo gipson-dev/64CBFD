@@ -202,9 +202,10 @@ void *func_150C88D0(RingDescriptor150C88D0 *descriptor,s32 extraBytes,u8 priorit
     effect->lookup = (f32 (*)[2])((u8 *)effect + 0x368);
     effect->field54 = (u8 *)effect + (descriptor->count << 3) + 0x368;
     effect->field58 = (u8 *)effect + (descriptor->count << 3) + (descriptor->count * bands << 4) + 0x3B8;
+    /* Read the last band count before clearing fields 0x40 and 0x44. */
+    effect->field364 = (u8 *)effect + (descriptor->count << 3) + (descriptor->count * bands << 5) + 0x408;
     effect->field40 = 0.0f;
     effect->field44 = 0.0f;
-    effect->field364 = (u8 *)effect + (descriptor->count << 3) + (descriptor->count * bands << 5) + 0x408;
     effect->angleStep = D_800A0528 / effect->descriptor.count;
     effect->field50 = 0.0f;
     effect->lifetime = effect->descriptor.lifetime;
