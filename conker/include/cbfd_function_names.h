@@ -336,6 +336,7 @@
 #define func_151D10E4 queryActorTransformPoint
 #define func_1508DA1C resetParallelContextArrays
 #define func_1502EEF4 updateActorSlotBytes
+#define func_150380C0 selectFallbackActor
 #define func_10003ACC clearBothFramebuffers
 #define func_150DFCA8 updateVerticalTargetVelocity
 #define func_15086BD0 measureRouteNodeDistance

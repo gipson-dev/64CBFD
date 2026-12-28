@@ -1,5 +1,9 @@
 # Update Log
 
+## Game actor selection spills - 2026-12-28
+
+[Note 4724](WORKING_NOTES/4724-game-actor-selection-spills-20261228.md) reduces selectFallbackActor from four guard rows to two. Game retains 4,385 of 5,246 guard-free functions (83.59%) and the total remains 5,004 of 5,919 (84.54%). The remaining 80,692 rows cover 915 functions (861 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game actor slot bytes - 2026-12-28
 
 [Note 4723](WORKING_NOTES/4723-game-actor-slot-bytes-20261228.md) removes all 74 guard rows from updateActorSlotBytes. Game now has 4,385 of 5,246 guard-free functions (83.59%) and the total is 5,004 of 5,919 (84.54%). The remaining 80,694 rows cover 915 functions (861 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

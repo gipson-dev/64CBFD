@@ -768,6 +768,7 @@ s32 func_150380C0(f32 *output, s32 source, s32 basis, s32 slot, f32 limit,
     s32 slotNumber;
     s32 allowSame = 1;
     s32 excluded = -1;
+    s32 candidateNumber;
     f32 sentinel;
 
     if (D_800C35EA[0] == 1 || D_800C35EA[1] == 1) {
@@ -792,11 +793,13 @@ s32 func_150380C0(f32 *output, s32 source, s32 basis, s32 slot, f32 limit,
         range = D_80098640;
     }
     for (index = 0; index < 25; index++) {
+        /* Actor links are one-based in both directions. */
+        candidateNumber = index + 1;
         if (!*(s32 *)QUERY_ACTOR(index)) continue;
         if (QUERY_ACTOR(index)[4] == 0xFF) continue;
         if (index == slot) continue;
         if (QUERY_ACTOR(index)[0x65] == slotNumber) continue;
-        if (QUERY_ACTOR(slot)[0x65] == index + 1) continue;
+        if (QUERY_ACTOR(slot)[0x65] == candidateNumber) continue;
         if (!allowSame && type == QUERY_ACTOR(index)[4]) continue;
         if (QUERY_ACTOR(index)[4] == excluded) continue;
         if ((filter || (*(u16 *)(QUERY_ACTOR(slot) + 0x2F8) & 7) == 4) && QUERY_ACTOR(index)[0x127] == 0xFF) continue;

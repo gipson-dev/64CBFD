@@ -41210,10 +41210,8 @@ generated_63A20,func_15036570,0x29C,0x460C4001,0x460E4001,-,-,Rotate prior verte
 generated_63A20,func_15036570,0x2A8,0x46066480,0x46067480,-,-,Rotate prior vertex coordinate register f12 to f14,,,false
 generated_63A20,func_15036570,0x2C0,0x460E4001,0x46024001,-,-,Rotate prior vertex coordinate register f14 to f2,,,false
 generated_63A20,func_15036570,0x2CC,0x46067480,0x46061480,-,-,Rotate prior vertex coordinate register f14 to f2,,,false
-generated_64120,func_150380C0,0x2C4,0xAFA80040,0xAFA80044,-,-,Preserve the paired next-index and actor pointer spills across the matrix query,,,false
-generated_64120,func_150380C0,0x2C8,0xAFA9004C,0xAFA90050,-,-,Preserve the paired next-index and actor pointer spills across the matrix query,,,false
-generated_64120,func_150380C0,0x2F0,0x8FA80040,0x8FA80044,-,-,Preserve the paired next-index and actor pointer spills across the matrix query,,,false
-generated_64120,func_150380C0,0x2F4,0x8FA9004C,0x8FA90050,-,-,Preserve the paired next-index and actor pointer spills across the matrix query,,,false
+generated_64120,func_150380C0,0x2C8,0xAFA90048,0xAFA90050,-,-,Preserve the actor pointer spill across the matrix query,,,false
+generated_64120,func_150380C0,0x2F4,0x8FA90048,0x8FA90050,-,-,Preserve the actor pointer spill across the matrix query,,,false
 generated_64120,func_150379DC,0x010,0x24630000,0x3C010000,R_MIPS_LO16:D_800C35EA,R_MIPS_HI16:D_80098630,Hoist the immutable sentinel before the saved-register stores,,,false
 generated_64120,func_150379DC,0x014,0x24420000,0xC4200000,R_MIPS_LO16:D_800C3FD0,R_MIPS_LO16:D_80098630,Hoist the immutable sentinel before the saved-register stores,,,false
 generated_64120,func_150379DC,0x018,0x00808025,0x24630000,-,R_MIPS_LO16:D_800C35EA,Hoist the immutable sentinel before the saved-register stores,,,false
