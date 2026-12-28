@@ -432,17 +432,17 @@ s32 func_1514A498(u8 *effect) {
 
 /* Snapshot position, damp horizontal velocity and integrate the live timestep. */
 s32 func_1514A4EC(u8 *actor) {
+    struct17 *position = (struct17 *)(actor + 0x34);
+    struct17 *velocity = (struct17 *)(actor + 0x130);
     f32 damping = *(f32 *)(actor + 0x140);
 
-    *(u32 *)(actor + 0x40) = *(u32 *)(actor + 0x34);
-    *(u32 *)(actor + 0x44) = *(u32 *)(actor + 0x38);
-    *(u32 *)(actor + 0x48) = *(u32 *)(actor + 0x3C);
-    *(f32 *)(actor + 0x130) *= damping;
-    *(f32 *)(actor + 0x134) += *(f32 *)(actor + 0x13C) * D_800BE9A4;
-    *(f32 *)(actor + 0x138) *= damping;
-    *(f32 *)(actor + 0x34) += *(f32 *)(actor + 0x130) * D_800BE9A4;
-    *(f32 *)(actor + 0x38) += *(f32 *)(actor + 0x134) * D_800BE9A4;
-    *(f32 *)(actor + 0x3C) += *(f32 *)(actor + 0x138) * D_800BE9A4;
+    *(struct17 *)(actor + 0x40) = *position;
+    velocity->unk0 *= damping;
+    velocity->unk4 += *(f32 *)(actor + 0x13C) * D_800BE9A4;
+    velocity->unk8 *= damping;
+    position->unk0 += velocity->unk0 * D_800BE9A4;
+    position->unk4 += velocity->unk4 * D_800BE9A4;
+    position->unk8 += velocity->unk8 * D_800BE9A4;
     return 1;
 }
 

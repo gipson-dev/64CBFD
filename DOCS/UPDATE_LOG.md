@@ -1,5 +1,9 @@
 # Update Log
 
+## Game damped motion and attached effect - 2026-12-28
+
+[Note 4679](WORKING_NOTES/4679-game-motion-and-effect-20261228.md) removes all 14 guards from integrateDampedActorMotion and advanceAttachedEffect. Game reaches 4,370 guard-free functions and the total reaches 4,987 of 5,919 (84.25%). The remaining 81,733 rows cover 932 functions (876 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game route record separation - 2026-12-28
 
 [Note 4678](WORKING_NOTES/4678-game-route-record-separation-20261228.md) removes all 15 guards from packRouteRecordSeparation. Game reaches 4,368 guard-free functions and the total reaches 4,985 of 5,919 (84.22%). The remaining 81,747 rows cover 934 functions (878 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

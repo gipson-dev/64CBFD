@@ -80,18 +80,18 @@ void func_150DB9E0(struct127 *actor, s32 transition, u8 channel) {
     if (actor != NULL) {
         switch (transition) {
         case 0:
-            func_15196438(actor, 1, channel, 0);
+            func_15196438(actor, 1, channel & 0xFF, 0);
             oriented.position.x = D_800A0C00;
             oriented.position.y = D_800A0C04;
             oriented.position.z = D_800A0C08;
             oriented.speedBase = 9.0f;
             oriented.speedRange = 8.0f;
-            oriented.field14Base = D_800A0C0C;
-            oriented.field18Range = 0.0f;
             oriented.countBase = 8;
             oriented.countRange = 8;
             oriented.firstAngleBase = -75;
             oriented.secondAngleBase = -38;
+            oriented.field14Base = D_800A0C0C;
+            oriented.field18Range = 0.0f;
             oriented.firstAngleRange = 22;
             oriented.secondAngleRange = 35;
             oriented.byteBase = 3;
@@ -142,7 +142,7 @@ void func_150DB9E0(struct127 *actor, s32 transition, u8 channel) {
             func_15153298(&shortInput, channel, 1);
             break;
         case 1:
-            func_15196438(actor, 2, channel, 0);
+            func_15196438(actor, 2, channel & 0xFF, 0);
             break;
         }
     }

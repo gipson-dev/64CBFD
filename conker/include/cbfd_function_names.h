@@ -815,6 +815,8 @@
 #define func_1502AC88 lookupCachedAssetOffset
 #define func_1508855C findActorRouteIndex
 #define func_150882E4 packRouteRecordSeparation
+#define func_1514A4EC integrateDampedActorMotion
+#define func_150DB9E0 advanceAttachedEffect
 #define func_150F15F8 dispatchOwnerEvent
 
 #define func_150721A4 submitPackedActorCommand
