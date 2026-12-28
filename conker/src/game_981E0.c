@@ -107,15 +107,13 @@ extern u8 D_800C365E;
 
 /* Execute due commands, restarting at a changed sequence's current frame. */
 f32 func_1506AD30(struct127 *actor, f32 frame, u8 mode) {
-    AnimationEvent1506AD30 *events;
     AnimationEvent1506AD30 *event;
     struct197 *state;
 
     u32 sequence;
     u8 command;
     u8 allowed;
-    u8 *filter;
-
+    s32 filterIndex;
 
     if (actor->unk5 == 4) {
         return 0.0f;
@@ -125,22 +123,30 @@ f32 func_1506AD30(struct127 *actor, f32 frame, u8 mode) {
         actor->unk138 = 0;
     }
     D_800D1880 = 1;
-    while ((events = (AnimationEvent1506AD30 *)actor->pad1C4) != 0 && (event = &events[actor->unk138])->frame <= frame &&
+    while (actor->pad1C4 != 0 &&
+           (event = &((AnimationEvent1506AD30 *)actor->pad1C4)[actor->unk138])->frame <= frame &&
            D_800D1880 != 0) {
         if (event->frame < 900.0f) {
             D_800D1580 = event->payload.word;
+            /* IDO reloads the published word. Native builds read the same bits
+             * through the event union to preserve strict aliasing. */
+#if defined(__sgi) && !defined(__GNUC__)
+            D_800D1874 = *(f32 *)&D_800D1580;
+#else
             D_800D1874 = event->payload.floating;
+#endif
             state = actor->unk2D0;
             sequence = state->animation.sequence;
             if (D_800C35EA == 0 || D_800C365E != 0) {
                 command = ((AnimationEvent1506AD30 *)actor->pad1C4)[actor->unk138].command;
                 if (mode) {
-                    for (filter = D_80099A30; mode; filter++) {
-                        allowed = *filter;
-                        if (allowed == 0) {
+                    /* The zero terminator also suppresses an unlisted command. */
+                    for (filterIndex = 0; mode; filterIndex++) {
+                        allowed = D_80099A30[filterIndex];
+                        if (!allowed) {
                             command = 0;
                         }
-                        if (command == allowed) {
+                        if (allowed == command) {
                             break;
                         }
                     }

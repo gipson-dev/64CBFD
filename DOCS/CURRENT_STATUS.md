@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game animation event walker scheduling - 2026-12-28
+
+[Note 4687](WORKING_NOTES/4687-game-animation-event-walker-scheduling-20261228.md) removes 54 of 62 guards from dispatchDueAnimationEvents. Game retains 4,373 guard-free functions and the total is 4,990 of 5,919 (84.30%). The remaining 81,388 rows cover 929 functions (873 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game trail constructor scheduling - 2026-12-28
 
 [Note 4686](WORKING_NOTES/4686-game-trail-constructor-scheduling-20261228.md) removes 32 of 61 guards from createTableDrivenTrailEffect. Game retains 4,373 guard-free functions and the total is 4,990 of 5,919 (84.30%). The remaining 81,442 rows cover 929 functions (873 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

@@ -819,6 +819,7 @@
 #define func_150DB9E0 advanceAttachedEffect
 #define func_1519D240 integrateAttachmentParticleRing
 #define func_15176B84 updateParticleFadeAndHeight
+#define func_1506AD30 dispatchDueAnimationEvents
 #define func_151DA6F8 createTableDrivenTrailEffect
 #define func_151EDF4C initializeMenuResources
 #define func_15179600 spawnCameraDisplaySprite
