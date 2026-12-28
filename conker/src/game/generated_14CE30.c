@@ -25,9 +25,8 @@ void func_1511F990(u8 *record, s32 action) {
     s32 index;
     s32 other;
     s32 otherMode;
-    u8 *peer;
 
-    category = (s8)(*(s32 *)(record + 0x3C) >> 16);
+    category = (s8)((*(s32 *)(record + 0x3C) >> 16) & 0xFF);
     inserted = 0;
     /* IDO combines the two flag tests into a single byte load. */
     mode = record[0x73] & 3;
@@ -80,15 +79,14 @@ void func_1511F990(u8 *record, s32 action) {
             for (other = 0; other < D_800DBFC0; other++) {
                 if (other != index && D_800DBFC8[other].category == category) {
                     if (shared != 0 || (D_800DBFC8[other].record[0x73] & 4) == 0) {
-                        peer = D_800DBFC8[other].record;
-                        otherMode = peer[0x73] & 3;
+                        otherMode = D_800DBFC8[other].record[0x73] & 3;
                         if (otherMode == 3 && mode == 2) {
                             continue;
                         }
                         if (otherMode == 0 && mode == 1) {
                             continue;
                         }
-                        peer[0x73] &= 0xFC;
+                        D_800DBFC8[other].record[0x73] &= ~3;
                         /* Reload the entry and loop bound after a possible aliasing write. */
                         D_800DBFC8[other].record[0x73] |= mode;
                     }
@@ -96,6 +94,6 @@ void func_1511F990(u8 *record, s32 action) {
             }
         }
     }
-    record[0x73] &= 0xFC;
+    record[0x73] &= ~3;
     record[0x73] |= mode;
 }
