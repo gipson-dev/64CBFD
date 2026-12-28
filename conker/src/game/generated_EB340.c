@@ -53,7 +53,9 @@ typedef struct {
 
 /* Emit the configured effect when the owner's signed timer expires. */
 void func_150BDF0C(u8 *record) {
+    u32 shade;
     TimedEffectConfig88 config;
+    u32 delaySample;
     TimedEffectPayload88 payload;
     GeneratedEB340Owner *context;
     void *created;
@@ -73,7 +75,8 @@ void func_150BDF0C(u8 *record) {
         config.bytes1B[0] = 255;
         config.bytes1B[1] = 255;
         config.bytes1B[2] = 255;
-        config.bytes1B[3] = (u32)func_150ADA20() % 156 + 100;
+        shade = (u32)func_150ADA20();
+        config.bytes1B[3] = shade % 156 + 100;
         config.bytes1B[4] = 255;
         config.bytes1B[5] = 255;
         config.bytes1B[6] = 255;
@@ -102,7 +105,8 @@ void func_150BDF0C(u8 *record) {
         if (created != NULL) {
             memcpy((u8 *)created + 0x70, &payload, sizeof(payload));
         }
-        context->state = (s16)((u32)func_150ADA20() % 151 + 25);
+        delaySample = (u32)func_150ADA20();
+        context->state = (s16)(delaySample % 151 + 25);
     }
 }
 

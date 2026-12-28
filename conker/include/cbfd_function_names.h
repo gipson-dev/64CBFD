@@ -1119,4 +1119,6 @@
 
 #define func_150BD740 emitTransformedEdgePair
 
+#define func_150BDF0C updateTimedOwnerEffect
+
 #endif
