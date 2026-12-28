@@ -1148,5 +1148,7 @@
 #define func_151B9690 emitRadialSprite
 #define func_150F695C emitSurfaceSample
 #define func_150C88D0 createRingEffect
+#define func_150B5A3C emitCompositeBurst
+#define func_150B5C38 emitLargeCompositeBurst
 
 #endif
