@@ -817,6 +817,7 @@
 #define func_150882E4 packRouteRecordSeparation
 #define func_1514A4EC integrateDampedActorMotion
 #define func_150DB9E0 advanceAttachedEffect
+#define func_1519D240 updateAttachmentParticleRing
 #define func_150F15F8 dispatchOwnerEvent
 
 #define func_150721A4 submitPackedActorCommand

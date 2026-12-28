@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "effect_point_1519d030.h"
 extern void (*D_8008A340[])(u8 *);
 extern void (*D_8008A2F0[])(u8 *);
 extern void (*D_8008A390[])();
@@ -19,7 +20,7 @@ typedef struct {
     u8 state, padding39[3];
     u8 *entries[4], *trailing;
     s32 value;
-    f32 position[3];
+    OwnerEffectPoint1519D030 position;
     EffectOptional15147A80 optional;
     u8 cleared[0x10];
     u8 *end, *payload;
@@ -197,9 +198,9 @@ u8 *func_15147A80(void *request, s32 payloadBytes, s32 entryBytes,
         }
         created->trailing = func_1515D440();
     }
-    created->position[0] = 0.0f;
-    created->position[1] = 0.0f;
-    created->position[2] = 0.0f;
+    created->position.v[0] = 0.0f;
+    created->position.v[1] = 0.0f;
+    created->position.v[2] = 0.0f;
     bzero(created->cleared, 0x10);
     return (u8 *)created;
 }

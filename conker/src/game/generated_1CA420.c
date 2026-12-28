@@ -1,6 +1,6 @@
 #include <ultra64.h>
 
-typedef struct { f32 v[3]; } OwnerEffectPoint1519D030;
+#include "effect_point_1519d030.h"
 
 typedef struct {
     struct struct127 *owner;
@@ -234,7 +234,7 @@ s32 func_1519D240(u8 *effect) {
                 while (cursor != front) {
                     *(s8 *)(effect + 0x2D) = front + 1;
                     front = *(s8 *)(effect + 0x2D);
-                    if (effect[0x25] == front) {
+                    if (effect[0x25] == *(s8 *)(effect + 0x2D)) {
                         *(s8 *)(effect + 0x2D) = 0;
                         front = *(s8 *)(effect + 0x2D);
                     }
@@ -247,9 +247,7 @@ s32 func_1519D240(u8 *effect) {
         count = *(s8 *)(effect + 0x2C);
     }
     if (count > 0) {
-        *(f32 *)(effect + 0x54) = entries[front].position.v[0];
-        *(f32 *)(effect + 0x58) = entries[front].position.v[1];
-        *(f32 *)(effect + 0x5C) = entries[front].position.v[2];
+        *(OwnerEffectPoint1519D030 *)(effect + 0x54) = entries[front].position;
     } else {
         *(f32 *)(effect + 0x54) = 0.0f;
         *(f32 *)(effect + 0x58) = 0.0f;

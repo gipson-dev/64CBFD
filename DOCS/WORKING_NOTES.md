@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game attachment particle ring - 2026-12-28
+
+[Note 4680](WORKING_NOTES/4680-game-attachment-particle-ring-20261228.md) removes all eight guards from updateAttachmentParticleRing. Game reaches 4,371 guard-free functions and the total reaches 4,988 of 5,919 (84.27%). The remaining 81,725 rows cover 931 functions (875 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game damped motion and attached effect - 2026-12-28
 
 [Note 4679](WORKING_NOTES/4679-game-motion-and-effect-20261228.md) removes all 14 guards from integrateDampedActorMotion and advanceAttachedEffect. Game reaches 4,370 guard-free functions and the total reaches 4,987 of 5,919 (84.25%). The remaining 81,733 rows cover 932 functions (876 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
