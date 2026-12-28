@@ -111,8 +111,7 @@ s32 func_150AD960(s32, s32, s32, s32);
 /* Create jittered particles with one initial sound and optional ground classification. */
 void func_15174BF0(s32 count, s32 slot, s32 x, s32 y, s32 z, s32 view,
                    f32 baseScale, f32 scaleRange, s32 flags) {
-    struct17 relative;
-    u8 *surface; /* An early query failure leaves the retail stack word untouched. */
+    typedef u8 ParticleViewRow[0x9A0];
     f32 rateScale;
     s32 heading;
     s32 spawnX;
@@ -123,11 +122,13 @@ void func_15174BF0(s32 count, s32 slot, s32 x, s32 y, s32 z, s32 view,
     s32 grounded;
     u32 material;
     s32 variant;
+    struct17 relative;
     Particle15174BF0 *particle;
+    u8 *surface; /* An early query failure leaves the retail stack word untouched. */
 
-    relative.unk0 = (f32)x - *(f32 *)(D_800DBFF0 + (u32)view * 0x9A0 + 0x2F8);
-    relative.unk4 = (f32)y - *(f32 *)(D_800DBFF0 + (u32)view * 0x9A0 + 0x2FC);
-    relative.unk8 = (f32)z - *(f32 *)(D_800DBFF0 + (u32)view * 0x9A0 + 0x300);
+    relative.unk0 = (f32)x - *(f32 *)(((ParticleViewRow *)D_800DBFF0)[(u32)view] + 0x2F8);
+    relative.unk4 = (f32)y - *(f32 *)(((ParticleViewRow *)D_800DBFF0)[(u32)view] + 0x2FC);
+    relative.unk8 = (f32)z - *(f32 *)(((ParticleViewRow *)D_800DBFF0)[(u32)view] + 0x300);
     heading = (s32)func_15048FC8(&relative);
     i = 0;
     if (count > 0) {
@@ -138,10 +139,10 @@ again:
             grounded = flags & 1;
             spawnX = (u32)x + (func_150ADA20() & 0x7F) - 0x3F;
             spawnZ = (u32)z + (func_150ADA20() & 0x7F) - 0x3F;
+            particle->slot = slot;
             particle->flags = 3;
             particle->position[1] = (f32)y;
             particle->position[0] = (f32)spawnX;
-            particle->slot = slot;
             particle->position[2] = (f32)spawnZ;
             particle->lifetime = (func_150ADA20() % 15U) + 10;
             particle->mode = 1;
@@ -160,8 +161,8 @@ again:
             particle->fieldBC = 0.0f;
             particle->scale = ((f32)(s32)(func_150ADA20() & 0xFFFF) * 0.000030517578125f * scaleRange) + baseScale;
             variant = func_150ADA20() & 1;
-            particle->variant = variant;
             particle->model = D_800DDE88[variant].model;
+            particle->variant = variant;
             if (i == 0) {
                 particle->sound = func_10010E78(0, 0xA2, 0x7D00, 0, 0, 0, spawnX, y, spawnZ, 1000, 4000);
             } else {

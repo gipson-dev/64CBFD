@@ -1,5 +1,9 @@
 # Update Log
 
+## Game jittered particles - 2026-12-28
+
+[Note 4641](WORKING_NOTES/4641-game-jittered-particles-20261228.md) reduces spawnJitteredGroundParticles from 79 to 38 guards. The ledger has 82,643 rows across 964 functions. All 5,919 linked functions and the complete US ROM still match.
+
 ## Game actor envelope - 2026-12-28
 
 [Note 4640](WORKING_NOTES/4640-game-actor-envelope-20261228.md) removes all 25 guards from startActorOscillationEnvelope. The ledger has 82,684 rows across 964 functions. All 5,919 linked functions and the complete US ROM still match.
