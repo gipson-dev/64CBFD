@@ -176,12 +176,14 @@ done:
 s32 func_15081574(struct127 *origin, f32 forwardOffset, f32 radius,
     s32 *foundActorAddress, s32 queryMode, s32 actorType) {
     u8 *actor;
+    s32 slot = 0;
     s32 part;
     s32 value;
 
     *foundActorAddress = 0;
-    actor = D_800CC2D0;
+    /* Scan the 25 actor slots up to the end marker. */
     do {
+        actor = D_800CC2D0 + slot * 0x32C;
         if (*(s32 *)actor != 0 && *(void **)(actor + 0x1D4) != NULL &&
             actor[4] == actorType) {
             part = func_1508108C(actor);
@@ -194,7 +196,7 @@ s32 func_15081574(struct127 *origin, f32 forwardOffset, f32 radius,
                 }
             }
         }
-        actor += 0x32C;
-    } while (actor != D_800D121C);
+        slot++;
+    } while (D_800D121C != D_800CC2D0 + slot * 0x32C);
     return 0;
 }

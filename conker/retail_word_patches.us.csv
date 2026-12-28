@@ -18670,17 +18670,14 @@ generated_1FA770,func_151CE51C,0x0F4,0x4612003E,0x34A50019,-,-,Schedule the orig
 generated_1FA770,func_151CE51C,0x0FC,0x00003025,0x45000003,-,-,Use the ordinary false branch into the shared saved-RA epilogue,,,false
 generated_1FA770,func_151CE51C,0x100,0x45020004,0x00003025,-,-,Fill the ordinary false-branch delay with the original argument-zero move,,,false
 generated_1FA770,func_151CE51C,0x104,0x8FBF0014,0x8FBF0014,-,-,Fold the duplicate false-path saved-RA delay load into the existing shared epilogue,,,true
-generated_AE1D0,func_15081574,0x044,0x3C160000,0x3C160000,R_MIPS_HI16:D_800D121C,R_MIPS_HI16:D_8009BD30,Schedule the same independent address or argument load in the retail order,,,false
-generated_AE1D0,func_15081574,0x04C,0x3C150000,0x3C140000,R_MIPS_HI16:D_8009BD30,R_MIPS_HI16:D_800D121C,Schedule the same independent address or argument load in the retail order,,,false
-generated_AE1D0,func_15081574,0x050,0x26100000,0x26940000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800D121C,Schedule the same independent address or argument load in the retail order,,,false
-generated_AE1D0,func_15081574,0x054,0x26B50000,0x8FB10064,R_MIPS_LO16:D_8009BD30,-,Schedule the same independent address or argument load in the retail order,,,false
-generated_AE1D0,func_15081574,0x058,0x8FB10064,0x8FB30060,-,-,Schedule the same independent address or argument load in the retail order,,,false
-generated_AE1D0,func_15081574,0x05C,0x8FB30060,0x26D60000,-,R_MIPS_LO16:D_8009BD30,Schedule the same independent address or argument load in the retail order,,,false
-generated_AE1D0,func_15081574,0x060,0x26D60000,0x26100000,R_MIPS_LO16:D_800D121C,R_MIPS_LO16:D_800CC2D0,Schedule the same independent address or argument load in the retail order,,,false
-generated_AE1D0,func_15081574,0x064,0x2414FFFF,0x2415FFFF,-,-,Retain the semantic role through the closed s4/s5/s6 allocation cycle,,,false
-generated_AE1D0,func_15081574,0x094,0x1054000E,0x1055000E,-,-,Retain the semantic role through the closed s4/s5/s6 allocation cycle,,,false
-generated_AE1D0,func_15081574,0x0A0,0x02A84821,0x02C84821,-,-,Retain the semantic role through the closed s4/s5/s6 allocation cycle,,,false
-generated_AE1D0,func_15081574,0x0D4,0x5616FFE5,0x5614FFE5,-,-,Retain the semantic role through the closed s4/s5/s6 allocation cycle,,,false
+generated_AE1D0,func_15081574,0x044,0x3C160000,0x3C160000,R_MIPS_HI16:D_800D121C,R_MIPS_HI16:D_8009BD30,Keep actor endpoint in s4 and part sentinel in s5 with metadata in s6,,,false
+generated_AE1D0,func_15081574,0x04C,0x3C150000,0x3C140000,R_MIPS_HI16:D_8009BD30,R_MIPS_HI16:D_800D121C,Keep actor endpoint in s4 and part sentinel in s5 with metadata in s6,,,false
+generated_AE1D0,func_15081574,0x050,0x26B50000,0x26940000,R_MIPS_LO16:D_8009BD30,R_MIPS_LO16:D_800D121C,Keep actor endpoint in s4 and part sentinel in s5 with metadata in s6,,,false
+generated_AE1D0,func_15081574,0x05C,0x26D60000,0x26D60000,R_MIPS_LO16:D_800D121C,R_MIPS_LO16:D_8009BD30,Keep actor endpoint in s4 and part sentinel in s5 with metadata in s6,,,false
+generated_AE1D0,func_15081574,0x064,0x2414FFFF,0x2415FFFF,-,-,Keep actor endpoint in s4 and part sentinel in s5 with metadata in s6,,,false
+generated_AE1D0,func_15081574,0x094,0x1054000E,0x1055000E,-,-,Keep actor endpoint in s4 and part sentinel in s5 with metadata in s6,,,false
+generated_AE1D0,func_15081574,0x0A0,0x02A84821,0x02C84821,-,-,Keep actor endpoint in s4 and part sentinel in s5 with metadata in s6,,,false
+generated_AE1D0,func_15081574,0x0D4,0x5616FFE5,0x5614FFE5,-,-,Keep actor endpoint in s4 and part sentinel in s5 with metadata in s6,,,false
 generated_FC5F0,func_150D0534,0xb8,0x8fa20030,0x240400ff,-,-,Normalize closed white text crossfade descriptor and color-argument schedule,,,false
 generated_FC5F0,func_150D0534,0xbc,0x24420028,0x8fa20030,-,-,Normalize closed white text crossfade descriptor and color-argument schedule,,,false
 generated_FC5F0,func_150D0534,0xc0,0xafa20020,0x240500ff,-,-,Normalize closed white text crossfade descriptor and color-argument schedule,,,false

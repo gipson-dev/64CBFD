@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game actor type query - 2026-12-28
+
+[Note 4741](WORKING_NOTES/4741-game-actor-type-query-20261228.md) reduces queryActorsByType from 11 guards to eight. Game retains 4,389 of 5,246 guard-free functions (83.66%) and the total is 5,008 of 5,919 (84.61%). The remaining 80,516 rows cover 911 functions (857 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game keyed resource record - 2026-12-28
 
 [Note 4740](WORKING_NOTES/4740-game-keyed-resource-record-20261228.md) reduces findOrClaimResourceRecord from 13 guards to two. Game retains 4,389 of 5,246 guard-free functions (83.66%) and the total is 5,008 of 5,919 (84.61%). The remaining 80,519 rows cover 911 functions (857 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
