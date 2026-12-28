@@ -364,6 +364,7 @@
 #define func_150CDB6C setMotionTargetIntensity
 #define func_15145DB4 transformPointBatch
 #define func_15147EB8 updateActorPayloadCallbacks
+#define func_150ECC70 updateScriptedViewLight
 #define func_10003ACC clearBothFramebuffers
 #define func_150DFCA8 updateVerticalTargetVelocity
 #define func_15086BD0 measureRouteNodeDistance

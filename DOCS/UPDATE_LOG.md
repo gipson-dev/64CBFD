@@ -1,5 +1,9 @@
 # Update Log
 
+## Game view light - 2026-12-28
+
+[Note 4759](WORKING_NOTES/4759-game-view-light-clamps-20261228.md) reduces updateScriptedViewLight from 28 guards to five, including two inserted words. Game now has 4,400 of 5,246 guard-free functions (83.87%) and the total is 5,019 of 5,919 (84.79%). The remaining 79,871 rows cover 900 functions (846 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game payload callback - 2026-12-28
 
 [Note 4758](WORKING_NOTES/4758-game-payload-callback-direct-20261228.md) retires all 25 guards from updateActorPayloadCallbacks. Game now has 4,400 of 5,246 guard-free functions (83.87%) and the total is 5,019 of 5,919 (84.79%). The remaining 79,894 rows cover 900 functions (846 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
