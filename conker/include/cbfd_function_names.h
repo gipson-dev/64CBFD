@@ -331,6 +331,7 @@
 #define func_151B3F28 readLinkedOwnerPosition
 
 #define func_15088218 getRecordValueInSixteenths
+#define func_150DFCA8 updateVerticalTargetVelocity
 #define func_15086BD0 measureRouteNodeDistance
 #define func_15088270 getRouteProjectedRate
 #define func_150882B0 getRouteLapCount

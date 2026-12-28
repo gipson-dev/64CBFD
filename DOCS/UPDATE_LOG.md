@@ -1,5 +1,9 @@
 # Update Log
 
+## Game motion target scheduling - 2026-12-28
+
+[Note 4717](WORKING_NOTES/4717-game-motion-target-scheduling-20261228.md) reduces updateVerticalTargetVelocity from 24 guards to two. Game retains 4,383 of 5,246 guard-free functions (83.55%) and the total remains 5,002 of 5,919 (84.51%). The remaining 80,821 rows cover 917 functions (863 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game route node distance - 2026-12-28
 
 [Note 4716](WORKING_NOTES/4716-game-route-node-distance-20261228.md) reduces measureRouteNodeDistance from 15 guards to one for an unreachable duplicate return. Game retains 4,383 of 5,246 guard-free functions (83.55%) and the total remains 5,002 of 5,919 (84.51%). The remaining 80,843 rows cover 917 functions (863 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

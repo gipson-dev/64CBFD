@@ -156,9 +156,11 @@ typedef struct MotionTargetState150DFCA8 {
 
 /* Integrate vertical motion and approach the region-selected velocity. */
 void func_150DFCA8(MotionTargetState150DFCA8 *state) {
+    f32 displacement;
     f32 target;
 
-    state->position += state->velocity * (f32)D_800BE9E4;
+    displacement = state->velocity * (f32)D_800BE9E4;
+    state->position += displacement;
     if (state->position < 11.0f) {
         target = D_800A0FA0;
         state->targetVelocity = target;
