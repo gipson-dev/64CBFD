@@ -10,6 +10,7 @@ import tempfile
 
 GAME = Path(__file__).resolve().parents[1] / "conker"
 sys.path.insert(0, str(GAME.parent))
+from tools.experiments.game_actor_state_tick_integration import elf_slot_offset
 from tools.experiments.game_paired_ground_constructor_match import payload
 from tools.experiments.game_path_heading_turn_roles import bound_blob
 
@@ -86,6 +87,17 @@ def verify(entry, source, words, relocations, limit, recovered, owner=None):
     offsets = {int(row["offset"], 16) for row in guards}
     assert len(offsets) == len(guards) <= limit
     assert offsets.isdisjoint(recovered)
+    if entry == 0x150B06B0:
+        # Check the linked body and the two actor-kind branches into the call.
+        elf = (GAME / "build/conker.us.elf").read_bytes()
+        start = elf_slot_offset(elf, entry, 4 * words)
+        assert struct.unpack_from(f">{words}I", elf, start) == expected
+        caller = elf_slot_offset(elf, 0x15194E80, 32)
+        with (GAME / "conker.us.bin").open("rb") as image:
+            image.seek(0x2D4B0 + 0x194E80)
+            assert elf[caller:caller+32] == image.read(32)
+        assert struct.unpack_from(">II", elf, caller+16) == (
+            0x0C000000 | ((entry >> 2) & 0x03FFFFFF), 0x24070001)
     if entry == 0x150C01DC:
         # IDO writes the flags and five bytes before the two shared scales.
         # Retail writes the scales first. No other movement is needed.
@@ -122,7 +134,7 @@ if __name__ == "__main__":
     verify(0x151AABC4, "src/game/generated_1D6E80.c", 126, 18, 18, range(0x11C, 0x148, 4))
     verify(0x151A4590, "src/game/generated_1D0840.c", 42, 3, 9, {*range(0x3C, 0x6C, 4), 0x80, 0x84})
     verify(0x150AF738, "src/game/generated_DC6B0.c", 22, 1, 0, set())
-    verify(0x150B06B0, "src/game/generated_DDB60.c", 236, 47, 27, range(0x2A4, 0x2FC, 4))
+    verify(0x150B06B0, "src/game/generated_DDB60.c", 236, 47, 0, set())
     verify(0x150C0C38, "src/game/generated_EDE60.c", 344, 19, 17, {0x454, 0x458})
     verify(0x151C2F48, "src/game/generated_1EF500.c", 213, 16, 6, {0x1C, 0x5C})
     verify(0x151AE984, "src/game/generated_1D92F0.c", 76, 11, 7, range(0x20, 0x130, 4))

@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game impact burst and trails direct match - 2026-12-27
+
+[Note 4588](WORKING_NOTES/4588-game-impact-trails-direct-20261227.md) records the removal of all 27 guards from emitImpactBurstAndTrails. There are 995 guarded functions remaining. Game now has 4,308 of 5,246 compiler-only matches (82.12%). The total is 4,924 of 5,919 (83.19%). All linked C functions and the complete US ROM match retail.
+
 ## Game dual impact position snapshot - 2026-12-27
 
 [Note 4587](WORKING_NOTES/4587-game-dual-impact-position-20261227.md) records 14 fewer guards in submitDualImpactEffects, with eight remaining. There are 996 guarded functions remaining. Game now has 4,307 of 5,246 compiler-only matches (82.10%). The total is 4,923 of 5,919 (83.17%). All linked C functions and the complete US ROM match retail.

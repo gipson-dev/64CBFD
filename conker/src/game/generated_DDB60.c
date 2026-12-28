@@ -79,8 +79,6 @@ void func_150B06B0(u8 *actor, struct127 *direction, u8 channel, s32 context) {
     struct17 point;
     BurstConfiguration15152190 raised;
     BurstConfiguration15152190 normal;
-    ImpactTrail trail;
-    s16 angles[4];
 
     origin.unk0 = *(f32 *)(actor + 0x14);
     origin.unk4 = *(f32 *)(actor + 0x18);
@@ -129,33 +127,38 @@ void func_150B06B0(u8 *actor, struct127 *direction, u8 channel, s32 context) {
         func_15152190(&normal, D_8009F818, D_8009F81C, 1, 0.0f, 0, channel, context);
 
         /* Reuse the surface and position for both trail selectors. */
-        trail.selector = 0;
-        trail.point = origin;
-        trail.timeBase = D_8009F848;
-        trail.timeRange = D_8009F84C;
-        trail.scaleBase = D_8009F850;
-        trail.scaleRange = D_8009F854;
-        trail.radiusBase = D_8009F858;
-        trail.radiusRange = D_8009F85C;
-        trail.countBase = 7;
-        trail.countRange = 3;
-        angles[0] = angle - 60;
-        angles[1] = 120;
-        angles[2] = -30;
-        angles[3] = 16;
-        trail.requestSelectorBase = 3;
-        trail.requestSelectorRange = 2;
-        trail.durationBase = 20;
-        trail.durationRange = 20;
-        trail.modeBase = 155;
-        trail.modeRange = 100;
-        trail.first = 16;
-        trail.request = 0;
-        trail.second = 15;
-        trail.chance = 0.5f;
-        func_15153F18(angles, &trail, TRAIL_SURFACE_150B06B0(&surface), channel, context);
-        trail.selector = 1;
-        func_15153F18(angles, &trail, TRAIL_SURFACE_150B06B0(&surface), channel, context);
+        {
+            ImpactTrail trail;
+            s16 angles[4];
+
+            trail.point = origin;
+            trail.timeBase = D_8009F848;
+            trail.timeRange = D_8009F84C;
+            trail.scaleBase = D_8009F850;
+            trail.scaleRange = D_8009F854;
+            trail.radiusBase = D_8009F858;
+            trail.radiusRange = D_8009F85C;
+            trail.countBase = 7;
+            trail.countRange = 3;
+            angles[0] = angle - 60;
+            angles[1] = 120;
+            angles[2] = -30;
+            angles[3] = 16;
+            trail.requestSelectorBase = 3;
+            trail.requestSelectorRange = 2;
+            trail.durationBase = 20;
+            trail.durationRange = 20;
+            trail.modeBase = 155;
+            trail.modeRange = 100;
+            trail.first = 16;
+            trail.second = 15;
+            trail.request = 0;
+            trail.chance = 0.5f;
+            trail.selector = 0;
+            func_15153F18(angles, &trail, TRAIL_SURFACE_150B06B0(&surface), channel, context);
+            trail.selector = 1;
+            func_15153F18(angles, &trail, TRAIL_SURFACE_150B06B0(&surface), channel, context);
+        }
     }
 }
 
