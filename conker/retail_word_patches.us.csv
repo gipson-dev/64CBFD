@@ -19514,23 +19514,19 @@ generated_137ED0,func_1510ADD8,0x0B8,0xC4800080,0xC4220000,-,R_MIPS_LO16:D_800A2
 generated_137ED0,func_1510ADD8,0x0BC,0xC4220000,0xC4800080,R_MIPS_LO16:D_800A26B8,-,Derive closed cosine-motion FPR roles and adjacent phase/period reads,,,false
 generated_137ED0,func_1510ADD8,0x0D8,0x46020301,0x46020101,-,-,Derive closed cosine-motion FPR roles and adjacent phase/period reads,,,false
 generated_137ED0,func_1510ADD8,0x0E8,0xE48C0080,0xE4840080,-,-,Derive closed cosine-motion FPR roles and adjacent phase/period reads,,,false
-generated_49D30,func_1501E2F8,0x004,0xAFB1001C,0xAFB60030,-,-,Derive the closed sequence catch-up prologue scheduling permutation,,,false
-generated_49D30,func_1501E2F8,0x008,0x00808825,0xAFB5002C,-,-,Derive the closed sequence catch-up prologue scheduling permutation,,,false
-generated_49D30,func_1501E2F8,0x00C,0xAFBF0034,0xAFB40028,-,-,Derive the closed sequence catch-up prologue scheduling permutation,,,false
-generated_49D30,func_1501E2F8,0x010,0xAFB60030,0xAFB30024,-,-,Derive the closed sequence catch-up prologue scheduling permutation,,,false
-generated_49D30,func_1501E2F8,0x014,0xAFB5002C,0x3C130000,-,R_MIPS_HI16:D_800C3C8C,Derive the closed sequence catch-up prologue scheduling permutation,,,false
-generated_49D30,func_1501E2F8,0x018,0xAFB40028,0x3C140000,-,R_MIPS_HI16:D_800C35EA,Derive the closed sequence catch-up prologue scheduling permutation,,,false
-generated_49D30,func_1501E2F8,0x01C,0xAFB30024,0x3C150000,-,R_MIPS_HI16:D_800C35B0,Derive the closed sequence catch-up prologue scheduling permutation,,,false
-generated_49D30,func_1501E2F8,0x020,0xAFB20020,0x3C160000,-,R_MIPS_HI16:D_800C3640,Derive the closed sequence catch-up prologue scheduling permutation,,,false
-generated_49D30,func_1501E2F8,0x024,0xAFB00018,0xAFB20020,-,-,Derive the closed sequence catch-up prologue scheduling permutation,,,false
-generated_49D30,func_1501E2F8,0x028,0x3C160000,0xAFB1001C,R_MIPS_HI16:D_800C3640,-,Derive the closed sequence catch-up prologue scheduling permutation,,,false
-generated_49D30,func_1501E2F8,0x02C,0x3C150000,0x00808825,R_MIPS_HI16:D_800C35B0,-,Derive the closed sequence catch-up prologue scheduling permutation,,,false
-generated_49D30,func_1501E2F8,0x030,0x3C140000,0x24120001,R_MIPS_HI16:D_800C35EA,-,Derive the closed sequence catch-up prologue scheduling permutation,,,false
-generated_49D30,func_1501E2F8,0x034,0x3C130000,0x26D60000,R_MIPS_HI16:D_800C3C8C,R_MIPS_LO16:D_800C3640,Derive the closed sequence catch-up prologue scheduling permutation,,,false
-generated_49D30,func_1501E2F8,0x038,0x26730000,0x26B50000,R_MIPS_LO16:D_800C3C8C,R_MIPS_LO16:D_800C35B0,Derive the closed sequence catch-up prologue scheduling permutation,,,false
-generated_49D30,func_1501E2F8,0x040,0x26B50000,0x26730000,R_MIPS_LO16:D_800C35B0,R_MIPS_LO16:D_800C3C8C,Derive the closed sequence catch-up prologue scheduling permutation,,,false
-generated_49D30,func_1501E2F8,0x044,0x26D60000,0xAFBF0034,R_MIPS_LO16:D_800C3640,-,Derive the closed sequence catch-up prologue scheduling permutation,,,false
-generated_49D30,func_1501E2F8,0x048,0x24120001,0xAFB00018,-,-,Derive the closed sequence catch-up prologue scheduling permutation,,,false
+generated_49D30,func_1501E2F8,0x014,0xAFB20020,0x3C130000,-,R_MIPS_HI16:D_800C3C8C,Schedule sequence table addresses and callee saves in the retail prologue,,,false
+generated_49D30,func_1501E2F8,0x018,0xAFB1001C,0x3C140000,-,R_MIPS_HI16:D_800C35EA,Schedule sequence table addresses and callee saves in the retail prologue,,,false
+generated_49D30,func_1501E2F8,0x01C,0x3C130000,0x3C150000,R_MIPS_HI16:D_800C3C8C,R_MIPS_HI16:D_800C35B0,Schedule sequence table addresses and callee saves in the retail prologue,,,false
+generated_49D30,func_1501E2F8,0x020,0x3C140000,0x3C160000,R_MIPS_HI16:D_800C35EA,R_MIPS_HI16:D_800C3640,Schedule sequence table addresses and callee saves in the retail prologue,,,false
+generated_49D30,func_1501E2F8,0x024,0x3C150000,0xAFB20020,R_MIPS_HI16:D_800C35B0,-,Schedule sequence table addresses and callee saves in the retail prologue,,,false
+generated_49D30,func_1501E2F8,0x028,0x3C160000,0xAFB1001C,R_MIPS_HI16:D_800C3640,-,Schedule sequence table addresses and callee saves in the retail prologue,,,false
+generated_49D30,func_1501E2F8,0x030,0xAFBF0034,0x24120001,-,-,Schedule sequence table addresses and callee saves in the retail prologue,,,false
+generated_49D30,func_1501E2F8,0x034,0xAFB00018,0x26D60000,-,R_MIPS_LO16:D_800C3640,Schedule sequence table addresses and callee saves in the retail prologue,,,false
+generated_49D30,func_1501E2F8,0x038,0x26D60000,0x26B50000,R_MIPS_LO16:D_800C3640,R_MIPS_LO16:D_800C35B0,Schedule sequence table addresses and callee saves in the retail prologue,,,false
+generated_49D30,func_1501E2F8,0x03C,0x26B50000,0x26940000,R_MIPS_LO16:D_800C35B0,R_MIPS_LO16:D_800C35EA,Schedule sequence table addresses and callee saves in the retail prologue,,,false
+generated_49D30,func_1501E2F8,0x040,0x26940000,0x26730000,R_MIPS_LO16:D_800C35EA,R_MIPS_LO16:D_800C3C8C,Schedule sequence table addresses and callee saves in the retail prologue,,,false
+generated_49D30,func_1501E2F8,0x044,0x26730000,0xAFBF0034,R_MIPS_LO16:D_800C3C8C,-,Schedule sequence table addresses and callee saves in the retail prologue,,,false
+generated_49D30,func_1501E2F8,0x048,0x24120001,0xAFB00018,-,-,Schedule sequence table addresses and callee saves in the retail prologue,,,false
 generated_105760,func_150D82BC,0xcc,0x6c1821,0x6c2021,-,-,Normalize closed material tile callback register allocation,,,false
 generated_105760,func_150D82BC,0xd0,0x8c620000,0x8c820000,-,-,Normalize closed material tile callback register allocation,,,false
 generated_105760,func_150D82BC,0xd8,0x26b03,0x27303,-,-,Normalize closed material tile callback register allocation,,,false

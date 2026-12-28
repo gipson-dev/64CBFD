@@ -1136,5 +1136,6 @@
 
 #define func_150163D0 loadActorBoundaryGroups
 #define func_150A7CB0 buildScaleMatrix
+#define func_1501E2F8 catchUpActiveSequence
 
 #endif

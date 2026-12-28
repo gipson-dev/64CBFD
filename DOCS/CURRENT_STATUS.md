@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game sequence catch-up prologue - 2026-12-27
+
+[Note 4620](WORKING_NOTES/4620-game-sequence-catchup-20261227.md) recovers four opening register saves in catchUpActiveSequence. Its guards fall from 17 to 13, leaving 83,465 rows across 981 functions. The fitted object and complete US ROM remain byte-identical.
+
 ## Scale matrix calling convention and return slot - 2026-12-27
 
 [Note 4619](WORKING_NOTES/4619-game-scale-matrix-20261227.md) corrects the native scale arguments and recovers the retail return position in buildScaleMatrix. Two store guards remain. The ledger drops to 83,469 rows across 981 functions. All 5,919 linked C functions and the full US ROM still match.
