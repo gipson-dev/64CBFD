@@ -154,17 +154,16 @@ extern OSContPad D_800BE748;
 void func_151DD8C0(void) {
     s32 index;
     RecordedInput20A990 *record;
-    u16 held;
-    u16 buttons;
+    u16 buttons, ticks;
 
+    buttons = D_800BE748.button & 0x1000;
     index = D_800E0A74;
-    record = &D_800E0A70[index];
-    held = D_800BE748.button;
+    record = (RecordedInput20A990 *)((u8 *)D_800E0A70 + (s32)((u32)index * sizeof(*record)));
     D_800BE748.stick_x = record->x;
     D_800BE748.stick_y = record->y;
-    buttons = record->buttons;
+    buttons = record->buttons | buttons;
     D_800E0BD2 = 0;
-    D_800BE748.button = buttons | (held & 0x1000);
+    D_800BE748.button = buttons;
     if (index < 499) {
         s32 next = record[1].ticks;
         s32 previous = D_800BE9E4;
@@ -172,7 +171,8 @@ void func_151DD8C0(void) {
             D_800E0BD2 = (u8)((u32)next - (u32)previous);
         }
     }
-    D_800BE9E4 = record->ticks;
+    ticks = record->ticks;
+    D_800BE9E4 = ticks;
     D_800E0A74 = (s32)((u32)index + 1U);
     if (D_800E0A74 >= 499) {
         D_800E0A74 = 499;

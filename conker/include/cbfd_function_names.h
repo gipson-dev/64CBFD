@@ -1138,5 +1138,6 @@
 #define func_150A7CB0 buildScaleMatrix
 #define func_1501E2F8 catchUpActiveSequence
 #define func_1509E730 dispatchAudioScriptCommand
+#define func_151DD8C0 applyRecordedInputSample
 
 #endif

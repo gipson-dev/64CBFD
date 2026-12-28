@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game recorded input playback - 2026-12-27
+
+[Note 4622](WORKING_NOTES/4622-game-recorded-input-step-20261227.md) removes all 40 guards from applyRecordedInputSample. IDO now emits all 43 words directly. The ledger has 83,345 rows across 979 functions. All 5,919 linked functions and the complete US ROM still match.
+
 ## Game audio script command dispatcher - 2026-12-27
 
 [Note 4621](WORKING_NOTES/4621-game-audio-script-command-20261227.md) removes all 80 guards from dispatchAudioScriptCommand. IDO now emits all 92 words directly. The ledger has 83,385 rows across 980 functions. All 5,919 linked functions and the complete US ROM still match.
