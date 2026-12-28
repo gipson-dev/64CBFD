@@ -1125,14 +1125,15 @@ s32 func_151D10C4(u8 *owner, PositionVector151D0F60 *output) {
     return func_151D10E4(owner, output, 1);
 }
 
+/* The two position callbacks select rows 0 and 1 of the local point table. */
 s32 func_151D10E4(u8 *owner, void *output, u8 mode) {
-    void *target;
+    struct255 *matrix;
 
-    target = *(void **)(owner + 0x1D4);
-    if (target == NULL) {
+    if (((struct127 *)owner)->unk1D4 == NULL) {
         return 0;
     }
-    func_15143134(D_800AAF9C[mode], output, target);
+    matrix = ((struct127 *)owner)->unk1D4;
+    func_15143134(D_800AAF9C[mode], output, (u8 *)matrix);
     return 1;
 }
 

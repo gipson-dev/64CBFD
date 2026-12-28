@@ -461,18 +461,9 @@ game_A28B0,func_1507A47C,0x040,0x016C1025,0x01D91025,-,-,Combine the fourth pack
 game_A28B0,func_1507A47C,0x044,0x00407027,0x0040C027,-,-,Complement the packed mask through t8,,
 game_A28B0,func_1507A47C,0x048,0x01AEC024,0x01184824,-,-,Clear the packed bits through t1,,
 game_A28B0,func_1507A47C,0x04C,0xAC780094,0xAC690094,-,-,Store the cleared actor mask from t1,,
-generated_1FA770,func_151D10E4,0x0C,0x8C8701D4,0x30C700FF,-,-,Normalize the byte index directly from the incoming argument register,,,false
-generated_1FA770,func_151D10E4,0x10,0x93AE0023,0x8C8201D4,-,-,Load the optional target into the retail return-value lifetime,,,false
-generated_1FA770,func_151D10E4,0x14,0x3C180000,0x00077080,R_MIPS_HI16:D_800AAF9C,-,Begin the twelve-byte table stride before the null branch,,,false
-generated_1FA770,func_151D10E4,0x18,0x14E00003,0x01C77023,-,-,Complete the multiply-by-three stage before testing the target,,,false
-generated_1FA770,func_151D10E4,0x1C,0x000E7880,0x14400003,-,-,Branch on the target held in v0,,,false
-generated_1FA770,func_151D10E4,0x20,0x10000008,0x000E7080,-,-,Finish the twelve-byte stride in the branch delay slot,,,false
-generated_1FA770,func_151D10E4,0x24,0x00001025,0x10000007,-,-,Use the retail null-return branch distance,,,false
-generated_1FA770,func_151D10E4,0x28,0x01EE7823,0x00001025,-,-,Return zero in the null-path delay slot,,,false
-generated_1FA770,func_151D10E4,0x2C,0x000F7880,0x3C0F0000,-,R_MIPS_HI16:D_800AAF9C,Materialize the table base only on the non-null path,,,false
-generated_1FA770,func_151D10E4,0x30,0x27180000,0x25EF0000,R_MIPS_LO16:D_800AAF9C,R_MIPS_LO16:D_800AAF9C,Complete the table base in t7,,,false
-generated_1FA770,func_151D10E4,0x34,0x01F82021,0x01CF2021,-,-,Add the retail stride and table-base lifetimes,,,false
-generated_1FA770,func_151D10E4,0x3C,0x00E03025,0x00403025,-,-,Forward the target from v0 in the call delay slot,,,false
+generated_1FA770,func_151D10E4,0x20,0x00403025,0x000E7080,-,-,Schedule the point stride and matrix argument around the null branch and transform call,,,false
+generated_1FA770,func_151D10E4,0x34,0x000E7080,0x01CF2021,-,-,Schedule the point stride and matrix argument around the null branch and transform call,,,false
+generated_1FA770,func_151D10E4,0x3C,0x01CF2021,0x00403025,-,-,Schedule the point stride and matrix argument around the null branch and transform call,,,false
 game_14FF90,func_15125490,0x00,0x8C8303D0,0x8C8203D0,-,-,Keep the actor in v0 and the truncated distance in v1,,,false
 game_14FF90,func_15125490,0x08,0x906E00AD,0x904E00AD,-,-,Keep the actor in v0 and the truncated distance in v1,,,false
 game_14FF90,func_15125490,0x10,0x00001825,0x00001025,-,-,Keep the actor in v0 and the truncated distance in v1,,,false
