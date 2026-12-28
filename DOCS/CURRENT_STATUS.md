@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game capture request direct match - 2026-12-28
+
+[Note 4738](WORKING_NOTES/4738-game-capture-request-direct-20261228.md) removes all ten guards and the special compiler profile from queueCaptureRequest. Game now has 4,389 of 5,246 guard-free functions (83.66%) and the total is 5,008 of 5,919 (84.61%). The remaining 80,539 rows cover 911 functions (857 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game actor child state - 2026-12-28
 
 [Note 4737](WORKING_NOTES/4737-game-actor-child-state-20261228.md) reduces finishActorChildState from 15 guards to 13. Game retains 4,388 of 5,246 guard-free functions (83.64%) and the total is 5,007 of 5,919 (84.59%). The remaining 80,549 rows cover 912 functions (858 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

@@ -124,23 +124,23 @@ Gfx *func_151742EC(Gfx *dl, volatile s32 view) {
 /* Queue a position and optional payload in the first unused capture record. */
 s32 func_151745F0(f32 x, f32 y, f32 z, const CapturePayload1A11B0 *payload,
                  s8 callback, s32 value) {
-    CaptureRequest1A11B0 *end = D_800DD3FC;
-    CaptureRequest1A11B0 *request = D_800DD348;
+    s32 slot = 0;
 
+    /* D_800DD3FC marks the end of the three 0x3C-byte requests. */
     do {
-        if (request->state == 0) {
-            request->x = x;
-            request->y = y;
-            request->z = z;
-            request->state = 3;
-            request->callback = callback;
-            request->value = value;
+        if (D_800DD348[slot].state == 0) {
+            D_800DD348[slot].x = x;
+            D_800DD348[slot].y = y;
+            D_800DD348[slot].z = z;
+            D_800DD348[slot].state = 3;
+            D_800DD348[slot].callback = callback;
+            D_800DD348[slot].value = value;
             if (payload != NULL) {
-                request->payload = *payload;
+                D_800DD348[slot].payload = *payload;
             }
             return 0;
         }
-        request++;
-    } while (request != end);
+        slot++;
+    } while (D_800DD3FC != &D_800DD348[slot]);
     return 1;
 }

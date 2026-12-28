@@ -2,7 +2,6 @@
 """Check the capture request queue against the retail slot, guest model and native harness."""
 import csv
 import itertools
-import json
 from pathlib import Path
 import struct
 import subprocess
@@ -41,7 +40,7 @@ def verify():
         -Wab,-r4300_mul -D_LANGUAGE_C -D_FINALROM -DF3DEX_GBI_2 -D_MIPS_SZLONG=32
         -woff 649,838 -I . -I include -I include/2.0L -I include/2.0L/PR
         -I include/libc -I src/libultra/os -I src/libultra/audio -I src/libultra/io
-        -O2 -g3 -Wab,-noxbb -Wo,-loopunroll,0 -mips2 -o32
+        -O2 -g3 -mips2 -o32
     """.split()
     with tempfile.TemporaryDirectory(dir=GAME / "build") as temp:
         obj = Path(temp).relative_to(GAME) / "scan.o"
@@ -52,36 +51,55 @@ def verify():
     truth = list(struct.unpack(">40I", slot))
     assert len(raw) == len(fitted) == 156 and truth[-1] == 0
     assert list(bound_blob(fitted, bindings, elf_order=True)) == truth[:39]
-    assert set(refs) == set(bindings) == {4, 8, 12, 16}
-    assert refs == {4: bindings[8], 8: bindings[4], 12: bindings[12], 16: bindings[16]}
-    changes = [i for i in range(0, 156, 4)
-               if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert changes == [4*i for i in (1, 2, 8, 9, 10, 12, 13, 14, 15, 16)]
-    assert changes == [int(row["offset"], 0) for row in guards]
-    for row, offset in zip(guards, changes):
-        for key, data, symbols in (("expected", raw, refs), ("replacement", fitted, bindings)):
-            assert int(row[key], 0) == struct.unpack_from(">I", data, offset)[0]
-            relocation = ":".join(symbols[offset][0]) if offset in symbols else "-"
-            assert row[key + "_relocations"] == relocation
+    assert not guards
+    assert raw == fitted
+    assert refs == bindings == {
+        4: [("R_MIPS_HI16", "D_800DD348")],
+        8: [("R_MIPS_HI16", "D_800DD3FC")],
+        12: [("R_MIPS_LO16", "D_800DD3FC")],
+        16: [("R_MIPS_LO16", "D_800DD348")],
+    }
+    # The raw and fitted objects enumerate their HI/LO pairs differently.
+    # Cross the signed low-half boundary to catch swapped pairings.
+    for base in (0x80207F80, 0x80308004, 0x8040FFF0):
+        symbols = {"D_800DD348": base, "D_800DD3FC": base + 3 * 0x3C}
+        for code, relocations in ((raw, refs), (fitted, bindings)):
+            moved = bound_blob(code, relocations, symbols, elf_order=True)
+            for hi, lo, address in ((1, 4, base), (2, 3, symbols["D_800DD3FC"])):
+                low = (moved[lo] & 0xFFFF) - (0x10000 if moved[lo] & 0x8000 else 0)
+                assert ((moved[hi] & 0xFFFF) << 16) + low == address
 
+    words = list(bound_blob(raw, refs, elf_order=True)) + [0]
+    assert words == truth
+
+    # The direct match has no private register differences. Run the shared
+    # memory and ABI oracle once for each input and stack alignment.
+    coverage = set()
+    cases = 0
+    for states, callback, vector, mode, phase in itertools.product(
+            capture.STATES, capture.CALLBACKS, capture.VECTORS, range(4), (0, 8)):
+        memory, ptr, value = capture.fixture(states, callback, vector, mode, phase)
+        expected, result = capture.reference(memory, states, callback, vector, ptr, value, phase)
+        machine = capture.RequestOracle(words, memory, vector, ptr, phase).run()
+        assert (machine.memory, machine.r[2], machine.calls) == (expected, result, [])
+        coverage.update(machine.visits)
+        cases += 1
+    assert cases == 14336
+    assert set(range(ENTRY, ENTRY + 160, 4)) - coverage == {0x15174674, 0x1517468C}
     checks = capture.CaptureRequestSlotTests()
-    checks.retail = truth
-    checks.words = list(bound_blob(raw, refs, elf_order=True)) + [0]
     text = (GAME / SOURCE).read_text()
     start = text.index("s32 " + NAME + "(")
     body = text[start:text.index("\n}", start) + 2]
     with tempfile.TemporaryDirectory() as temp:
         checks.out = Path(temp)
-        checks.test_02_guest_complete_public_memory_and_FP_abi()
-        cases = json.loads((checks.out / "guest.json").read_text())["paired_SP_cases"]
         rows = list(itertools.product(capture.STATES, (-128, -1, 0, 127),
                                       (capture.VECTORS[0], capture.VECTORS[3]), range(4)))
         assert checks.native("queue", body, rows) == [0, 0]
         for label, old, new in (
             ("state", "state = 3", "state = 2"),
-            ("z", "request->z = z", "(void)z; request->z = y"),
-            ("payload", "request->payload = *payload",
-             "request->payload.words[0] = payload->words[0]"),
+            ("z", "D_800DD348[slot].z = z", "(void)z; D_800DD348[slot].z = y"),
+            ("payload", "D_800DD348[slot].payload = *payload",
+             "D_800DD348[slot].payload.words[0] = payload->words[0]"),
             ("full", "return 1;", "return 0;"),
         ):
             assert body.count(old) == 1
