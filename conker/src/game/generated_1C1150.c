@@ -1,3 +1,4 @@
+#include "game/actor_trail.h"
 #include "game/angular_trail.h"
 #include <ultra64.h>
 
@@ -26,16 +27,11 @@ extern u8 D_800A8244[];
 void func_15194FF4(struct127 *, struct127 *, u8);
 s32 func_1518D1C0(void *, s16, s16, u8, u8, u8, void *);
 
-typedef struct {
-    f32 height; s16 vertices[9]; s16 pad16; u32 metadata;
-    u8 flags, state; u16 pad1E; s32 value;
-} Surface15194408;
 
 extern f32 D_800CC2C0, D_800CC2C4, D_800CC2C8;
 extern u32 D_80043B40[];
 void func_150A11C4(struct127 *);
 s32 func_150A1DA0(struct127 *, s32, s32);
-void func_1504715C(void *, void *);
 void func_151C329C(struct17 *, s32, s32);
 void func_151DC484(struct17 *, void *, u8, u8, s32);
 void func_151DC260(struct17 *, void *, u8, u8, s32);
@@ -157,7 +153,6 @@ void func_15194394(s32 arg0, u8 *arg1, s32 arg2) {
     }
 }
 
-typedef struct { s16 firstAngleBase, firstAngleRange, secondAngleBase, secondAngleRange; } Angles15194408;
 typedef struct {
     f32 position[3], timeBase, timeRange, scaleBase, scaleRange, radiusBase, radiusRange;
     s16 countBase, countRange, requestSelectorBase, requestSelectorRange;
@@ -217,14 +212,6 @@ void func_15194588(u8 *arg0, u8 *arg1, s32 arg2) {
     func_15194408(arg0, arg1);
 }
 
-typedef struct { f32 x,y,z; } TrailPoint151945CC;
-typedef struct {
-    TrailPoint151945CC position;
-    f32 timeBase,timeRange,scaleBase,scaleRange,radiusBase,radiusRange;
-    s16 countBase,countRange,requestSelectorBase,requestSelectorRange;
-    s16 durationBase,durationRange,modeBase,modeRange;
-    u8 selector,private35[3];f32 opaqueChance;s16 firstValue,secondValue;s32 requestValue;
-} Trail151945CC;
 extern f64 D_800A82A0;
 extern f32 D_800A82A8,D_800A82AC,D_800A82B0,D_800A82B4,D_800A82B8;
 extern u8 D_800A3FE6[];
@@ -279,68 +266,6 @@ void func_151945CC(u8 *source,u8 *actor,u8 *unusedContext) {
                 func_151B4CD0(actor,255,1);
             }
         }
-    }
-}
-
-typedef struct {
-    u8 flags, private1;
-    s16 duration;
-    u8 level, playerMask;
-    s8 callback;
-} PlayerEffect15194810;
-extern f32 D_800A82E4, D_800A82E8, D_800A82EC;
-
-/* Capture an actor trail, then register a timed player effect. */
-void func_15194810(u8 *unusedSource, u8 *actor, u8 *unusedContext) {
-    TrailPoint151945CC position;
-    Trail151945CC trail;
-    Angles15194408 angles;
-    Surface15194408 surface;
-    PlayerEffect15194810 effect;
-
-    switch (actor[4]) {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 0x53:
-        position.x = *(f32 *)(actor + 0x14);
-        position.y = *(f32 *)(actor + 0x18) + 95.0f;
-        position.z = *(f32 *)(actor + 0x1C);
-        func_1504715C(&surface, actor);
-        trail.position = position;
-        trail.countBase = 15;
-        trail.countRange = 10;
-        trail.timeBase = 10.0f;
-        trail.timeRange = 5.0f;
-        trail.scaleBase = D_800A82E4;
-        trail.scaleRange = D_800A82E8;
-        trail.radiusBase = 5.0f;
-        trail.radiusRange = D_800A82EC;
-        angles.firstAngleBase = 0;
-        angles.firstAngleRange = 255;
-        angles.secondAngleBase = -63;
-        angles.secondAngleRange = 57;
-        trail.requestSelectorBase = 3;
-        trail.requestSelectorRange = 2;
-        trail.durationBase = 70;
-        trail.durationRange = 22;
-        trail.modeBase = 155;
-        trail.modeRange = 100;
-        trail.firstValue = 16;
-        trail.secondValue = 15;
-        trail.requestValue = 0;
-        trail.selector = 0;
-        trail.opaqueChance = 0.5f;
-        func_15153F18(&angles, &trail, (s32)&surface, 255, 1);
-        effect.flags = 1;
-        effect.duration = (func_150ADA20() % 0xBU) + 0x14;
-        effect.level = 8;
-        effect.callback = -1;
-        effect.playerMask = 1;
-        func_151D8868(&effect, 0, 255, 0);
-        break;
     }
 }
 

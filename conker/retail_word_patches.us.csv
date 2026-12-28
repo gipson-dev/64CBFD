@@ -30304,13 +30304,6 @@ generated_64120,func_1503A678,0xdc,0xE602000C,0xE600000C,-,-,Normalize closed pl
 generated_64120,func_1503A678,0xe0,0xE602001C,0xE600001C,-,-,Normalize closed planar-scale register lifetimes,,,false
 generated_64120,func_1503A678,0xe4,0xE602002C,0xE600002C,-,-,Normalize closed planar-scale register lifetimes,,,false
 generated_64120,func_1503A678,0xe8,0xE7A00030,0xE7AA0030,-,-,Normalize closed planar-scale register lifetimes,,,false
-generated_1C1150,func_15194810,0x03C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A82D0,Retarget the compact actor-kind table to its retained retail GameData owner,,,false
-generated_1C1150,func_15194810,0x044,0x8C2E003C,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A82D0,Retarget the compact actor-kind table to its retained retail GameData owner,,,false
-generated_1C1150,func_15194810,0x064,0x27A4002C,0x46083280,-,-,Normalize the independent surface pointer setup to the retail call delay slot,,,false
-generated_1C1150,func_15194810,0x068,0x46083280,0xE7AA00A0,-,-,Normalize the independent surface pointer setup to the retail call delay slot,,,false
-generated_1C1150,func_15194810,0x06C,0xE7AA00A0,0xC4B0001C,-,-,Normalize the independent surface pointer setup to the retail call delay slot,,,false
-generated_1C1150,func_15194810,0x070,0xC4B0001C,0xE7B000A4,-,-,Normalize the independent surface pointer setup to the retail call delay slot,,,false
-generated_1C1150,func_15194810,0x078,0xE7B000A4,0x27A4002C,-,-,Normalize the independent surface pointer setup to the retail call delay slot,,,false
 generated_1199D0,func_150EC6B0,0x0C8,0x27B7009C,0x46044280,-,-,Normalize independent emitter packet-address and floating-zero setup schedule,,,false
 generated_1199D0,func_150EC6B0,0x0CC,0x46044280,0xE62A000C,-,-,Normalize independent emitter packet-address and floating-zero setup schedule,,,false
 generated_1199D0,func_150EC6B0,0x0D0,0xE62A000C,0xC630000C,-,-,Normalize independent emitter packet-address and floating-zero setup schedule,,,false
@@ -77960,12 +77953,12 @@ game_18D770,func_15160B74,0x134,0x00057880,0x10410007,-,-,Use v0 for the signed 
 game_18D770,func_15160B74,0x138,0x3C190000,0x00027880,R_MIPS_HI16:D_8008B1F8,-,Use v0 for the signed selector and hoist table HI16 across the sentinel branch,,,false
 generated_1C1150,func_15194BF0,0x02C,0x10200053,0x10200054,-,-,Adjust reaction branch over the retail return delay slot,,,false
 generated_1C1150,func_15194BF0,0x034,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A82F0_game,Bind actor reaction switch to the retained GameData table,,,false
-generated_1C1150,func_15194BF0,0x03C,0x8C2F0050,0x8C2F0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A82F0_game,Bind actor reaction switch to the retained GameData table,,,false
+generated_1C1150,func_15194BF0,0x03C,0x8C2F003C,0x8C2F0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A82F0_game,Bind actor reaction switch to the retained GameData table,,,false
 generated_1C1150,func_15194BF0,0x054,0x50410030,0x50410031,-,-,Adjust reaction branch over the retail return delay slot,,,false
 generated_1C1150,func_15194BF0,0x05C,0x10000048,0x10000049,-,-,Adjust reaction branch over the retail return delay slot,,,false
 generated_1C1150,func_15194BF0,0x068,0x10200044,0x10200045,-,-,Adjust reaction branch over the retail return delay slot,,,false
 generated_1C1150,func_15194BF0,0x070,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A8464_game,Bind actor reaction switch to the retained GameData table,,,false
-generated_1C1150,func_15194BF0,0x078,0x8C3801C4,0x8C380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A8464_game,Bind actor reaction switch to the retained GameData table,,,false
+generated_1C1150,func_15194BF0,0x078,0x8C3801B0,0x8C380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A8464_game,Bind actor reaction switch to the retained GameData table,,,false
 generated_1C1150,func_15194BF0,0x0D0,0x1080002A,0x1080002B,-,-,Adjust reaction branch over the retail return delay slot,,,false
 generated_1C1150,func_15194BF0,0x0FC,0x016C1021,0x8FAE002C,-,-,Schedule independent actor reload and linked slot address,,,false
 generated_1C1150,func_15194BF0,0x100,0x8FAE002C,0x016C1021,-,-,Schedule independent actor reload and linked slot address,,,false
@@ -77973,10 +77966,10 @@ generated_1C1150,func_15194BF0,0x10C,0x1000001B,0xA1C00065,-,-,Restore actor unl
 generated_1C1150,func_15194BF0,0x110,0xA1C00065,0x1000001C,-,-,Restore actor unlink before branch and saved return address load in delay slot,0x8FBF0024,-,false
 generated_1C1150,func_15194FF4,0x040,0x10200065,0x10200066,-,-,Adjust preset branch over retail return delay slot,,,false
 generated_1C1150,func_15194FF4,0x048,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A84C0_game,Bind preset selection to retained GameData table,,,false
-generated_1C1150,func_15194FF4,0x050,0x8C2E0220,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A84C0_game,Bind preset selection to retained GameData table,,,false
+generated_1C1150,func_15194FF4,0x050,0x8C2E020C,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A84C0_game,Bind preset selection to retained GameData table,,,false
 generated_1C1150,func_15194FF4,0x060,0x1020005D,0x1020005E,-,-,Adjust preset branch over retail return delay slot,,,false
 generated_1C1150,func_15194FF4,0x068,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A86A8_game,Bind preset selection to retained GameData table,,,false
-generated_1C1150,func_15194FF4,0x070,0x8C2F0408,0x8C2F0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A86A8_game,Bind preset selection to retained GameData table,,,false
+generated_1C1150,func_15194FF4,0x070,0x8C2F03F4,0x8C2F0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A86A8_game,Bind preset selection to retained GameData table,,,false
 generated_1C1150,func_15194FF4,0x08C,0x13000047,0x13000048,-,-,Adjust preset branch over retail return delay slot,,,false
 generated_1C1150,func_15194FF4,0x174,0x10400018,0x10400019,-,-,Adjust preset branch over retail return delay slot,,,false
 generated_1C1150,func_15194FF4,0x17C,0x11400016,0x11400017,-,-,Adjust preset branch over retail return delay slot,,,false
