@@ -1,4 +1,4 @@
-"""Verify the segment child's literal, register cycle and complete guest buffers."""
+"""Verify the segment child's direct compiler output, literal and complete guest buffers."""
 import csv
 import itertools
 import re
@@ -7,7 +7,6 @@ import struct
 import subprocess
 import tempfile
 from pathlib import Path
-from unittest.mock import patch
 
 from verify_ido_slots import GAME, payload
 from tools.experiments.game_actor_state_tick_integration import elf_slot_offset
@@ -23,8 +22,7 @@ def native_checks(tmp):
     source = (GAME / "src/game/segment_child.c").read_text()
     declarations, body = source.split("/* Construct a segment child", 1)
     body = body[body.index("u8 *func_151C8FCC"):]
-    with patch.object(native.r, "DECLARATIONS", declarations[declarations.index("extern f32"):]):
-        header = native.fixture()
+    header = native.fixture(declarations[declarations.index("extern f32"):])
     mutations = [("source.width0 = 30.1f", "source.width0 = 0.0f"),
                  ("0x01000000", "0x02000000"), ("descriptor.leaf = leaf", "descriptor.leaf = 0"),
                  ("memcpy(result + 0x170, &ownerValue, 4);", "(void)ownerValue;"),
@@ -88,21 +86,11 @@ def verify(tmp):
     assert pool[:4] == rom[0x24f730:0x24f734]
     with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
         rows = [row for row in csv.DictReader(stream) if row["function"] == NAME]
-    # Only rt changes in the immediate, two incoming loads and three color stores.
-    rotation = {24: 8, 15: 24, 8: 15}
-    positions = (22, 37, 38, 53, 60, 62)
-    assert [int(row["offset"], 0) for row in rows] == [4*i for i in positions]
-    words = list(struct.unpack(">115I", code))
-    for i, row in zip(positions, rows):
-        word = words[i]
-        assert word == int(row["expected"], 0) and i*4 not in refs
-        words[i] = (word & ~0x1f0000) | (rotation[(word >> 16) & 31] << 16)
-        assert words[i] == int(row["replacement"], 0)
-    assert struct.pack(">115I", *words) == fitted
+    assert not rows and code == fitted
     symbols = {name: row[1] for _, name, row, _ in g.symbol_rows(elf) if name}
     raw = tuple(g.bound_blob(code, bindings, symbols))
     retail = struct.unpack_from(">115I", rom, 0x1f647c)
-    assert tuple(g.bound_blob(fitted, bindings, symbols)) == retail
+    assert raw == tuple(g.bound_blob(fitted, bindings, symbols)) == retail
     jal = struct.pack(">I", 0x0c000000 | (g.ENTRY >> 2 & 0x03ffffff))
     calls = [m.start() for m in re.finditer(re.escape(jal), rom) if m.start() % 4 == 0]
     assert calls == [0x1f525c, 0x1f52a8]

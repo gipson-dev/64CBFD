@@ -43,6 +43,7 @@ u8 *func_151C8FCC(u8 *owner, struct17 *point0, struct17 *point1,
     ownerValue = owner;
     source.width0 = 30.1f;
     source.width1 = 30.1f;
+    source.weight1 = D_800AAC74;
     source.height0 = 40.0f;
     source.height1 = 40.0f;
     source.weight0 = 1.0f;
@@ -54,15 +55,14 @@ u8 *func_151C8FCC(u8 *owner, struct17 *point0, struct17 *point1,
     descriptor.zero08 = 0;
     descriptor.zero0C = 0;
     descriptor.color[0] = red;
+    descriptor.color[1] = green;
+    descriptor.color[2] = blue;
     descriptor.color[3] = 255;
     descriptor.zero14 = 0.0f;
     descriptor.zero18 = 0.0f;
     descriptor.scale[0] = 1.0f;
     descriptor.scale[1] = 1.0f;
     descriptor.scale[2] = 1.0f;
-    source.weight1 = D_800AAC74;
-    descriptor.color[1] = green;
-    descriptor.color[2] = blue;
     descriptor.flags = (flag ? 0x01000000 : 0) | 0x024D2006 | 0x40000000;
     descriptor.channel1 = 255;
     descriptor.channel0 = 255;

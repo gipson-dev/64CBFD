@@ -33881,12 +33881,6 @@ generated_F5800,func_150C8730,0x174,0x4600040D,0x4600848D,-,-,Normalize attached
 generated_F5800,func_150C8730,0x178,0x44038000,0x440F9000,-,-,Normalize attached matrix-effect temporary allocation,,,false
 generated_F5800,func_150C8730,0x180,0xA4430076,0xA44F0076,-,-,Normalize attached matrix-effect temporary allocation,,,false
 generated_F5800,func_150C8730,0x184,0xA443007A,0xA44F007A,-,-,Normalize attached matrix-effect temporary allocation,,,false
-generated_1F4650,func_151C8FCC,0x58,0x241800FF,0x240800FF,-,-,Rotate green blue and alpha temporary registers,,,false
-generated_1F4650,func_151C8FCC,0x94,0x93AF0103,0x93B80103,-,-,Rotate green blue and alpha temporary registers,,,false
-generated_1F4650,func_151C8FCC,0x98,0x93A80107,0x93AF0107,-,-,Rotate green blue and alpha temporary registers,,,false
-generated_1F4650,func_151C8FCC,0xD4,0xA3B8004B,0xA3A8004B,-,-,Rotate green blue and alpha temporary registers,,,false
-generated_1F4650,func_151C8FCC,0xF0,0xA3AF0049,0xA3B80049,-,-,Rotate green blue and alpha temporary registers,,,false
-generated_1F4650,func_151C8FCC,0xF8,0xA3A8004A,0xA3AF004A,-,-,Rotate green blue and alpha temporary registers,,,false
 generated_1FA770,func_151CD4C0,0x0,0x27BDFF40,0x27BDFF48,-,-,"Normalize closed call-frame size, register allocation and instruction schedule",,,false
 generated_1FA770,func_151CD4C0,0x1c,0xAFA500C4,0xAFA500BC,-,-,"Normalize closed call-frame size, register allocation and instruction schedule",,,false
 generated_1FA770,func_151CD4C0,0x20,0xAFA600C8,0xAFA600C0,-,-,"Normalize closed call-frame size, register allocation and instruction schedule",,,false

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game segment child direct match - 2026-12-28
+
+[Note 4625](WORKING_NOTES/4625-game-segment-child-direct-20261228.md) removes the final six guards from createSegmentChild. All 115 words now match directly. The ledger has 83,206 rows across 977 functions. All 5,919 linked functions and the complete US ROM still match.
+
 ## Game segment child constructor - 2026-12-28
 
 [Note 4624](WORKING_NOTES/4624-game-segment-child-20261228.md) restores the retail 240-byte frame in createSegmentChild and reduces its guards from 93 to six. The ledger has 83,212 rows across 978 functions. All 5,919 linked functions and the complete US ROM still match.
