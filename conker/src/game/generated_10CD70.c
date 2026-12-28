@@ -404,7 +404,7 @@ void func_150E03F8(f32 x, f32 y, f32 z, f32 dx, f32 dy, f32 dz, u8 *owner) {
     u32 integer1;
     u32 integer0;
     f32 first;
-    f32 multiplier;
+    f32 speedDraw;
 
     position.x = x;
     position.y = y;
@@ -414,15 +414,16 @@ void func_150E03F8(f32 x, f32 y, f32 z, f32 dx, f32 dy, f32 dz, u8 *owner) {
     first = func_150ADA68();
     func_15143794(integer0 & 0xFF, integer1 % 65 - 32,
                   first * D_800A0FBC, &velocity);
-    first = func_150ADA68();
-    multiplier = D_800BE9A8;
-    speed = first * D_800A0FC0 + D_800A0FC4;
+    speedDraw = func_150ADA68();
+    /* Position already owns x. Reuse its argument register for the motion multiplier. */
+    x = D_800BE9A8;
+    speed = speedDraw * D_800A0FC0 + D_800A0FC4;
     zero.x = 0.0f;
     zero.y = 0.0f;
     zero.z = 0.0f;
-    velocity.x += -dx * multiplier * speed;
-    velocity.y += -dy * multiplier * speed;
-    velocity.z += -dz * multiplier * speed;
+    velocity.x += -dx * x * speed;
+    velocity.y += -dy * x * speed;
+    velocity.z += -dz * x * speed;
     first = func_150ADA68();
     second = func_150ADA68();
     integer0 = (u32)func_150ADA20();

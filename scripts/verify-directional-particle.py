@@ -22,24 +22,6 @@ OWNER = Path('src/game/generated_10CD70.c')
 NAME = 'func_150E03F8'
 
 
-def restore_roles(index, word):
-    # In this straight-line interval only the multiplier and speed change registers.
-    if not 34 <= index <= 63:
-        return word
-    op = word >> 26
-    if op == 49:  # lwc1
-        shifts = (16,)
-    elif op == 17 and (word >> 21) & 31 == 16:  # single precision arithmetic
-        shifts = (16, 11, 6)
-    else:
-        return word
-    for shift in shifts:
-        reg = (word >> shift) & 31
-        if reg in (2, 12):
-            word ^= (2 ^ 12) << shift
-    return word
-
-
 def native_checks(text):
     # Keep the historical provider's argument checks with today's narrow ABI.
     start = text.rindex('#include "structs.h"', 0, text.index('void ' + NAME + '('))
@@ -60,16 +42,9 @@ def verify(tmp, source, manifest):
     code, refs = payload(obj, NAME)
     target, bindings = payload(GAME / 'build' / OWNER.with_suffix('.c.o'), NAME)
     assert len(code) == len(target) == 512 and refs == bindings and len(refs) == 22
-    raw = struct.unpack('>128I', code)
-    expected = struct.unpack('>128I', target)
-    assert tuple(restore_roles(i, w) for i, w in enumerate(raw)) == expected
-    diffs = {i: (a, b) for i, (a, b) in enumerate(zip(raw, expected)) if a != b}
-    assert set(diffs) == {34, 42, 47, 50, 55, 58, 61, 63}
+    assert code == target
     with manifest.open() as stream:
-        rows = [r for r in csv.DictReader(stream) if r['function'] == NAME]
-    assert len(rows) == 8
-    assert {int(r['offset'], 16): (int(r['expected'], 16), int(r['replacement'], 16))
-            for r in rows} == {i*4: pair for i, pair in diffs.items()}
+        assert not any(r['function'] == NAME for r in csv.DictReader(stream))
 
     elf = (GAME / 'build/conker.us.elf').read_bytes()
     rom = (GAME / 'conker.us.bin').read_bytes()

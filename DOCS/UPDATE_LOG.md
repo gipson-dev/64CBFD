@@ -1,5 +1,9 @@
 # Update Log
 
+## Particle clock registers - 2026-12-28
+
+[Note 4659](WORKING_NOTES/4659-game-particle-clock-registers-20261228.md) removes all 16 guards from emitDirectionalParticle and emitRadialMotionParticle. Game reaches 4,349 guard-free functions and the total reaches 4,966 of 5,919 (83.90%). The ledger contains 82,345 rows across 953 functions. All 5,919 linked functions and the complete US ROM match.
+
 ## Endpoint impact burst draw scheduling - 2026-12-28
 
 [Note 4658](WORKING_NOTES/4658-game-endpoint-burst-draws-20261228.md) removes 14 guards from emitEndpointImpactBurst, leaving 17. The ledger contains 82,361 rows across 955 functions. All 5,919 linked functions and the complete US ROM match.

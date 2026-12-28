@@ -36222,14 +36222,6 @@ generated_1E37D0,func_151B7998,0x268,0x46066301,0x546EFFD6,-,-,"Normalize proved
 generated_1E37D0,func_151B7998,0x26c,0x1000FFD5,0x1000FFD5,-,-,Fold proved BEQ plus unconditional backedge into one BNEL,,,true
 generated_1E37D0,func_151B7998,0x270,0x24A5FFFF,0x2463FFFF,-,-,"Normalize proved trail distance roles, private phi stores, frame and schedule",,,false
 generated_1E37D0,func_151B7998,0x294,0x27BD0050,0x27BD0048,-,-,"Normalize proved trail distance roles, private phi stores, frame and schedule",,,false
-generated_10CD70,func_150E03F8,0x88,0xC4220000,0xC42C0000,R_MIPS_LO16:D_800BE9A8,R_MIPS_LO16:D_800BE9A8,Normalize proved directional-particle private cells and closed FP temporary roles,,,false
-generated_10CD70,func_150E03F8,0xa8,0x46024282,0x460C4282,-,-,Normalize proved directional-particle private cells and closed FP temporary roles,,,false
-generated_10CD70,func_150E03F8,0xbc,0x46128300,0x46128080,-,-,Normalize proved directional-particle private cells and closed FP temporary roles,,,false
-generated_10CD70,func_150E03F8,0xc8,0x460C5402,0x46025402,-,-,Normalize proved directional-particle private cells and closed FP temporary roles,,,false
-generated_10CD70,func_150E03F8,0xdc,0x46025102,0x460C5102,-,-,Normalize proved directional-particle private cells and closed FP temporary roles,,,false
-generated_10CD70,func_150E03F8,0xe8,0x460C2402,0x46022402,-,-,Normalize proved directional-particle private cells and closed FP temporary roles,,,false
-generated_10CD70,func_150E03F8,0xf4,0x46022182,0x460C2182,-,-,Normalize proved directional-particle private cells and closed FP temporary roles,,,false
-generated_10CD70,func_150E03F8,0xfc,0x460C3402,0x46023402,-,-,Normalize proved directional-particle private cells and closed FP temporary roles,,,false
 generated_10CD70,func_150DF920,0x0,0x27BDFFB8,0x27BDFF90,-,-,"Normalize proved tile-origin private frame, closed FP and integer temporary roles",,,false
 generated_10CD70,func_150DF920,0x70,0xC6020014,0xC6000014,-,-,"Normalize proved tile-origin private frame, closed FP and integer temporary roles",,,false
 generated_10CD70,func_150DF920,0x78,0x46062000,0x46062080,-,-,"Normalize proved tile-origin private frame, closed FP and integer temporary roles",,,false
@@ -37438,14 +37430,6 @@ game_981E0,func_1506AD30,0x1e0,0x1831021,0x4b1821,-,-,Normalize animation-event 
 game_981E0,func_1506AD30,0x1e4,0xc4400000,0xc4600000,-,-,Normalize animation-event walker register allocation and equivalent payload transfer; cutpoint and caller proofs,,,false
 game_981E0,func_1506AD30,0x1f8,0x8d0e0000,0x8ced0000,-,-,Normalize animation-event walker register allocation and equivalent payload transfer; cutpoint and caller proofs,,,false
 game_981E0,func_1506AD30,0x1fc,0x55c0ffbf,0x55a0ffbf,-,-,Normalize animation-event walker register allocation and equivalent payload transfer; cutpoint and caller proofs,,,false
-generated_1E73B0,func_151BC370,0x094,0xC4220000,0xC42C0000,R_MIPS_LO16:D_800BE9A8,R_MIPS_LO16:D_800BE9A8,Swap radial clock and velocity scale registers,,,false
-generated_1E73B0,func_151BC370,0x0D0,0x460A4302,0x460A4082,-,-,Swap radial clock and velocity scale registers,,,false
-generated_1E73B0,func_151BC370,0x0DC,0x46022182,0x460C2182,-,-,Swap radial clock and velocity scale registers,,,false
-generated_1E73B0,func_151BC370,0x0E4,0x460C3202,0x46023202,-,-,Swap radial clock and velocity scale registers,,,false
-generated_1E73B0,func_151BC370,0x0F4,0x46023402,0x460C3402,-,-,Swap radial clock and velocity scale registers,,,false
-generated_1E73B0,func_151BC370,0x100,0x460C8202,0x46028202,-,-,Swap radial clock and velocity scale registers,,,false
-generated_1E73B0,func_151BC370,0x10C,0x46028482,0x460C8482,-,-,Swap radial clock and velocity scale registers,,,false
-generated_1E73B0,func_151BC370,0x114,0x460C9202,0x46029202,-,-,Swap radial clock and velocity scale registers,,,false
 generated_AEB40,func_15084A18,0x3c,0x24130008,0x24120008,-,-,"Normalize resource-expiration register lifetimes, private slots and equivalent loop scheduling",,,false
 generated_AEB40,func_15084A18,0x4c,0x50610062,0x50610061,-,-,"Normalize resource-expiration register lifetimes, private slots and equivalent loop scheduling",,,false
 generated_AEB40,func_15084A18,0x50,0x8fab005c,0x8fa9005c,-,-,"Normalize resource-expiration register lifetimes, private slots and equivalent loop scheduling",,,false

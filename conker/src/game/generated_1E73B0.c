@@ -869,7 +869,7 @@ s32 func_151BC370(f32 x, f32 y, f32 z, f32 dx, f32 dy, f32 dz, u8 *state) {
     u32 second;
     u32 first;
     f32 firstNoise;
-    f32 clockScale;
+    f32 speedDraw;
 
     position.x = x;
     position.y = y;
@@ -878,16 +878,16 @@ s32 func_151BC370(f32 x, f32 y, f32 z, f32 dx, f32 dy, f32 dz, u8 *state) {
     second = (u32)func_150ADA20();
     func_15143794((s16)(first & 255U), (s16)((s32)(second % 65U) - 32),
         (func_150ADA68() * 1680.0f) * D_800AA834, &direction);
-    /* Read the clock after the draw, before adjusting all three axes. */
-    firstNoise = func_150ADA68();
-    clockScale = D_800BE9A8;
-    velocityScale = (firstNoise * 202.0f + 208.0f) * D_800AA838;
+    speedDraw = func_150ADA68();
+    /* The position already holds x. Reuse its register for the clock scale. */
+    x = D_800BE9A8;
+    velocityScale = (speedDraw * 202.0f + 208.0f) * D_800AA838;
     zeroVelocity.x = 0.0f;
     zeroVelocity.y = 0.0f;
     zeroVelocity.z = 0.0f;
-    direction.x += (-dx * clockScale) * velocityScale;
-    direction.y += (-dy * clockScale) * velocityScale;
-    direction.z += (-dz * clockScale) * velocityScale;
+    direction.x += (-dx * x) * velocityScale;
+    direction.y += (-dy * x) * velocityScale;
+    direction.z += (-dz * x) * velocityScale;
     firstNoise = func_150ADA68();
     secondNoise = func_150ADA68();
     first = (u32)func_150ADA20();
