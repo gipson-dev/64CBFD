@@ -1,5 +1,9 @@
 # Update Log
 
+## Game channel fade - 2026-12-28
+
+[Note 4760](WORKING_NOTES/4760-game-channel-fade-direct-20261228.md) retires all 11 guards from updateActorChannelFades. Game now has 4,401 of 5,246 guard-free functions (83.89%) and the total is 5,020 of 5,919 (84.81%). The remaining 79,860 rows cover 899 functions (845 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game view light - 2026-12-28
 
 [Note 4759](WORKING_NOTES/4759-game-view-light-clamps-20261228.md) reduces updateScriptedViewLight from 28 guards to five, including two inserted words. Game now has 4,400 of 5,246 guard-free functions (83.87%) and the total is 5,019 of 5,919 (84.79%). The remaining 79,871 rows cover 900 functions (846 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

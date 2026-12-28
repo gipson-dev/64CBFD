@@ -4090,25 +4090,32 @@ void func_1506160C(struct127 *actor, u8 command, u8 first, u8 second, u8 slot) {
 /* Update channel fades and complete the actor's transition state. */
 void func_150617BC(struct127 *actor) {
     s32 slot;
-    s32 level;
     s32 value;
     u32 mask;
     u8 *cursor;
+
     if (actor->interaction_state != 0) {
+        /* Masked channels fade out. A nonzero gate skips the 50-unit step. */
         mask = 1;
         for (slot = 0, cursor = (u8 *)actor; slot <= D_80082FA0; slot++, cursor++) {
             if (actor->unkE.ub[1] & mask) {
-                level = cursor[0xB];
-                if (level > 0) {
-                    value = D_800DBFF4.bytes[slot] == 0 ? level - 50 : 0;
-                    if (value < 0) value = 0;
+                if (cursor[0xB] > 0) {
+                    if (D_800DBFF4.bytes[slot] == 0) {
+                        value = cursor[0xB] - 50;
+                        if (value < 0) value = 0;
+                    } else {
+                        value = 0;
+                    }
                     cursor[0xB] = value;
                 }
             } else {
-                level = cursor[0xB];
-                if (level < 255) {
-                    value = D_800DBFF4.bytes[slot] == 0 ? level + 50 : 255;
-                    if (value > 255) value = 255;
+                if (cursor[0xB] < 255) {
+                    if (D_800DBFF4.bytes[slot] == 0) {
+                        value = cursor[0xB] + 50;
+                        if (value > 255) value = 255;
+                    } else {
+                        value = 255;
+                    }
                     cursor[0xB] = value;
                 }
             }
