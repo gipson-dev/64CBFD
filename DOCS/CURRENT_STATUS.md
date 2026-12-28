@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game map chain search - 2026-12-28
+
+[Note 4696](WORKING_NOTES/4696-game-map-chain-search-scheduling-20261228.md) retires all 40 guards from findMapNodeByKey. Game now has 4,376 guard-free functions. The total is 4,994 of 5,919 (84.37%). The remaining 81,189 rows cover 925 functions (870 Game, 54 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game column callback traversal - 2026-12-28
 
 [Note 4695](WORKING_NOTES/4695-game-column-callbacks-scheduling-20261228.md) retires all 14 guards from runColumnCallbacks. Game now has 4,375 guard-free functions. The total is 4,993 of 5,919 (84.36%). The remaining 81,229 rows cover 926 functions (871 Game, 54 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

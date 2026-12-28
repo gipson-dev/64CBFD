@@ -549,27 +549,33 @@ typedef struct MapChainNode131F30 {
 
 /* Find the first matching type-0x2E node in both selected list columns. */
 void *func_15105C24(s32 key) {
-    s32 group, row;
-    s32 nextGroup, nextRow;
-    s32 column;
+    typedef struct {
+        MapChainNode131F30 *cells[104];
+    } MapRow;
     MapChainNode131F30 *node;
-    group = 0;
-next_group:
-    column = D_800A5770[group] * 4;
-    row = 0;
-next_row:
-    node = *(MapChainNode131F30 **)(D_800DCE50 + (((row * 4 - row) * 4 + row) << 5) + column);
-    if (node != NULL) {
+    u8 group, row;
+
+    /* Visit both rows of column 35 before searching column 95. */
+    for (group = 0; group < 2; group++) {
+        for (row = 0; row < 2; row++) {
+#if defined(__GNUC__)
+            /* The shared table is byte storage. Copy the pointer without type punning. */
+            __builtin_memcpy(&node, D_800DCE50 + row * sizeof(MapRow) +
+                             D_800A5770[group] * sizeof(node), sizeof(node));
+#else
+            node = ((MapRow *)D_800DCE50)[row].cells[D_800A5770[group]];
+#endif
+            if (node != NULL) {
 next_node:
-        if (node->type == 0x2E && node->key == key) { return node; }
-        node = node->next;
-        if (node != NULL) { goto next_node; }
+                if (node->type == 0x2E && node->key == key) {
+                    return node;
+                }
+                node = node->next;
+                if (node != NULL) {
+                    goto next_node;
+                }
+            }
+        }
     }
-    nextRow = (u8)(row + 1);
-    row = nextRow;
-    if (nextRow < 2) { goto next_row; }
-    nextGroup = (u8)(group + 1);
-    group = nextGroup;
-    if (nextGroup < 2) { goto next_group; }
     return NULL;
 }

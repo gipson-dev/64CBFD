@@ -1151,6 +1151,7 @@
 
 #define func_15049688 smoothWrappedAngleVelocity
 
+#define func_15105C24 findMapNodeByKey
 #define func_151058B4 emitMapTrailParticles
 
 #define func_151C9740 emitElevatedBurst
