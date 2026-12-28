@@ -189,6 +189,7 @@
 
 #define func_1516706C runRegisteredCallbacks
 #define func_150B6C90 resetMenuColorTable
+#define func_150B6D34 markMenuResourceSlots
 #define func_150B6D78 releaseResourceSlots
 #define func_150B6E3C updateSlidingMenuFrameAndOpacity
 #define func_150B73F0 interpolateMenuPosition

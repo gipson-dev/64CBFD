@@ -95,17 +95,17 @@ void func_150B6C90(void) {
     } while (current != (void **)D_800D98C0);
 }
 
+/* Menu command 2 marks occupied slots 5 through 7, then returns to idle. */
 void func_150B6D34(void) {
-    u8 *p;
-    u8 *ptr = D_800D9898;
+    u8 *resource;
+    s32 slot;
 
-    do {
-        p = *(u8 **) (ptr + 0x14);
-        ptr += 4;
-        if (p != 0) {
-            *(s32 *) (p + 0x20) = 1;
+    for (slot = 0; slot < 3; slot++) {
+        resource = ((u8 **)D_800D9898)[slot + 5];
+        if (resource != NULL) {
+            *(s32 *)(resource + 0x20) = 1;
         }
-    } while (ptr != D_800D98A4);
+    }
     D_800D9890 = 3;
 }
 
