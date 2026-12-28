@@ -64,23 +64,23 @@ void func_1512D748(struct108 *actor, s32 presetIndex, s32 mode) {
         record->sustain = (f32)(u32)preset[9];
         attack = record->duration[0];
         decay = record->duration[1];
-        peak = record->peak;
         decayEnd = decay + attack;
-        release = record->duration[3];
         holdEnd = record->duration[2] + decayEnd;
-        record->elapsed = 0.0f;
-        record->amplitude = 0.0f;
+        release = record->duration[3];
+        peak = record->peak;
+        record->phaseEnd[0] = attack;
         record->phaseEnd[1] = decayEnd;
         record->phaseEnd[2] = holdEnd;
-        record->phaseEnd[0] = attack;
         record->phaseEnd[3] = release + holdEnd;
+        record->elapsed = 0.0f;
+        record->amplitude = 0.0f;
         record->riseRate = peak / attack;
         sustain[0] = record->sustain;
-        record->current = 0.0f;
         record->decayRate = (peak - sustain[0]) / decay;
+        record->current = 0.0f;
+        record->releaseRate = sustain[0] / release;
         record->phase = 0;
         record->mode = mode;
-        record->releaseRate = sustain[0] / release;
     }
 }
 

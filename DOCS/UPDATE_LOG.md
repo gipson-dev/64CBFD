@@ -1,5 +1,9 @@
 # Update Log
 
+## Game actor envelope - 2026-12-28
+
+[Note 4640](WORKING_NOTES/4640-game-actor-envelope-20261228.md) removes all 25 guards from startActorOscillationEnvelope. The ledger has 82,684 rows across 964 functions. All 5,919 linked functions and the complete US ROM still match.
+
 ## Game tagged dynamics - 2026-12-28
 
 [Note 4639](WORKING_NOTES/4639-game-tagged-dynamics-20261228.md) removes all 33 guards from createTaggedDynamicsEffect. The ledger has 82,709 rows across 965 functions. All 5,919 linked functions and the complete US ROM still match.
