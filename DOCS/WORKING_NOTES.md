@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game list sort - 2026-12-28
+
+[Note 4761](WORKING_NOTES/4761-game-list-sort-direct-20261228.md) retires all 18 guards from sortGridListByKey. Game now has 4,402 of 5,246 guard-free functions (83.91%) and the total is 5,021 of 5,919 (84.83%). The remaining 79,842 rows cover 898 functions (844 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game channel fade - 2026-12-28
 
 [Note 4760](WORKING_NOTES/4760-game-channel-fade-direct-20261228.md) retires all 11 guards from updateActorChannelFades. Game now has 4,401 of 5,246 guard-free functions (83.89%) and the total is 5,020 of 5,919 (84.81%). The remaining 79,860 rows cover 899 functions (845 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

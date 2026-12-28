@@ -366,6 +366,7 @@
 #define func_15147EB8 updateActorPayloadCallbacks
 #define func_150ECC70 updateScriptedViewLight
 #define func_150617BC updateActorChannelFades
+#define func_151406AC sortGridListByKey
 #define func_10003ACC clearBothFramebuffers
 #define func_150DFCA8 updateVerticalTargetVelocity
 #define func_15086BD0 measureRouteNodeDistance

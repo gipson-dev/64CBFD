@@ -1454,13 +1454,14 @@ s32 func_151406AC(s32 token, u32 column, u32 row, s16 bypass) {
     SortNode169510 *current;
     SortNode169510 *previous;
     SortNode169510 *next;
-    SortNode169510 *temporary;
     s32 key;
     s32 otherKey;
+
     if (bypass != 0) {
         return token;
     }
     slot = (SortNode169510 **)(D_800DCE50 + row * 0x1A0 + column * 4);
+    /* The active path requires a nonempty list. Retail links the dummy first. */
     head = *slot;
     dummy.kind = 0;
     dummy.value = 0;
@@ -1470,23 +1471,21 @@ s32 func_151406AC(s32 token, u32 column, u32 row, s16 bypass) {
         current = head->next;
         while (current != NULL) {
             previous = current->prev;
-            temporary = current->next;
-            next = temporary;
+            /* Save the traversal link before moving this node after an equal or lower key. */
+            next = current->next;
             key = (current->kind << 8) + (current->value >> 16);
             head = previous;
             while (head != NULL) {
                 otherKey = (head->kind << 8) + (head->value >> 16);
                 if (key >= otherKey) {
                     if (head != previous) {
-                        previous->next = temporary;
-                        temporary = current->next;
-                        if (temporary != NULL) {
-                            temporary->prev = current->prev;
+                        previous->next = current->next;
+                        if (current->next != NULL) {
+                            current->next->prev = current->prev;
                         }
-                        temporary = head->next;
-                        current->next = temporary;
-                        if (temporary != NULL) {
-                            temporary->prev = current;
+                        current->next = head->next;
+                        if (current->next != NULL) {
+                            current->next->prev = current;
                         }
                         current->prev = head;
                         head->next = current;
