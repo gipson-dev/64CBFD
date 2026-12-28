@@ -1754,15 +1754,15 @@ void func_1000E934(void) {
 
     value8000 = 0x8000;
     value100 = 0x100;
-    bound = 16;
+    channel = 0;
     table8000 = D_800418B0;
     table100 = D_800417C0;
     roots = D_800417B0;
     stateA0 = D_800418A0;
     state90 = D_80041890;
     state80 = D_80041880;
+    bound = 16;
 
-    channel = 0;
     do {
         slot = 0;
         cursor8000 = table8000;
@@ -1775,8 +1775,8 @@ void func_1000E934(void) {
             cursor100[2] = value100;
             cursor8000[3] = value8000;
             cursor100[3] = value100;
-            cursor8000 += 4;
             cursor100 += 4;
+            cursor8000 += 4;
             cursor8000[-4] = value8000;
             cursor100[-4] = value100;
         } while (slot != bound);
@@ -1784,12 +1784,12 @@ void func_1000E934(void) {
         /* Stop the player before clearing its root and three state words. */
         func_10008F24(channel);
         channel++;
+        roots++;
+        state90++;
+        stateA0++;
+        state80++;
         table8000 += 16;
         table100 += 16;
-        roots++;
-        stateA0++;
-        state90++;
-        state80++;
         roots[-1] = NULL;
         stateA0[-1] = 0;
         state90[-1] = 0;

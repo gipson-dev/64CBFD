@@ -1,5 +1,9 @@
 # Working Notes
 
+## Init channel state scheduling - 2026-12-28
+
+[Note 4632](WORKING_NOTES/4632-init-channel-state-scheduling-20261228.md) reduces initializeAudioChannelState from 27 guards to 24. The ledger has 83,112 rows across 973 functions. All 5,919 linked functions and the complete US ROM still match.
+
 ## Game radial sprite emitter - 2026-12-28
 
 [Note 4631](WORKING_NOTES/4631-game-radial-sprite-emitter-20261228.md) reduces emitRadialSprite from 46 guards to two. The ledger has 83,115 rows across 973 functions. All 5,919 linked functions and the complete US ROM still match.

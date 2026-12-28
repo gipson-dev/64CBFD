@@ -35,13 +35,21 @@ def images(tmp):
     assert code[176:184] == fitted[176:184] == bytes.fromhex('afa500448fa50044')
     with (GAME / 'retail_word_patches.us.csv').open(newline='') as stream:
         guards = {int(r['offset'], 16) for r in csv.DictReader(stream) if r['function'] == NAME}
-    assert len(guards) <= 27
+    assert len(guards) <= 24
+    # The bound and two cursor increments must come directly from IDO.
+    for offset, word in [(0x60, 0x24120010), (0x98, 0x24630010), (0xD0, 0x27DE0004)]:
+        assert code[offset:offset+4] == fitted[offset:offset+4] == struct.pack('>I', word)
     assert guards == {i for i in range(0, 352, 4)
                       if code[i:i+4] != fitted[i:i+4] or refs.get(i) != sites.get(i)}
     elf = (GAME / 'build/conker.us.elf').read_bytes()
     symbols = {n: row[1] for _, n, row, _ in symbol_rows(elf) if n}
     offset = elf_slot_offset(elf, ENTRY, 352)
-    retail = (GAME / 'conker.us.bin').read_bytes()[0xE934:0xEA94]
+    rom = (GAME / 'conker.us.bin').read_bytes()
+    retail = rom[0xE934:0xEA94]
+    call = struct.pack('>I', 0x0C000000 | ((ENTRY >> 2) & 0x03FFFFFF))
+    for pc, pos in [(0x1500006C, 0x2D51C), (0x151DDBF4, 0x20B0A4)]:
+        at = elf_slot_offset(elf, pc, 4)
+        assert elf[at:at+4] == rom[pos:pos+4] == call
     assert struct.pack('>88I', *bound_blob(fitted, sites, symbols)) == retail == elf[offset:offset+352]
     return (struct.pack('>88I', *bound_blob(code, refs, symbols)), retail), symbols
 
