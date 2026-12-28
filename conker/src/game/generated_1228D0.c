@@ -561,7 +561,10 @@ void func_150F64DC(struct260 *record) {
     u8 color[4];
     u32 pitch;
     struct182 *state;
+#if !defined(__sgi) || defined(__GNUC__)
     u32 duration;
+    f32 spread;
+#endif
 
     state = (struct182 *)((u8 *)record + 0x28);
     owner = state->unk0;
@@ -594,9 +597,17 @@ void func_150F64DC(struct260 *record) {
             color[3] = func_150ADA20() % 101U + 155;
             heading = func_150ADA20();
             pitch = func_150ADA20();
-            duration = func_150ADA20();
+            /* IDO draws duration before spread. Keep the same order on hosts
+             * where evaluation of function arguments can be reversed. */
+#if defined(__sgi) && !defined(__GNUC__)
             func_15107C1C(owner, 0, &D_800A1B30, heading & 255, pitch % 43U - 50,
-                          duration % 18U + 5, 4, 27.0f, func_150ADA68() * 16.0f + 20.0f, 0, 2,
+                          func_150ADA20() % 18U + 5, 4, 27.0f, func_150ADA68() * 16.0f + 20.0f, 0, 2,
+#else
+            duration = func_150ADA20();
+            spread = func_150ADA68();
+            func_15107C1C(owner, 0, &D_800A1B30, heading & 255, pitch % 43U - 50,
+                          duration % 18U + 5, 4, 27.0f, spread * 16.0f + 20.0f, 0, 2,
+#endif
                           color, record->pad0[12], record->pad0[1]);
             count--;
         } while (count > 0);

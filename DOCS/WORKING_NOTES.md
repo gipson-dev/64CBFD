@@ -1,5 +1,9 @@
 # Working Notes
 
+## Timed attachment trail scheduling - 2026-12-28
+
+[Note 4655](WORKING_NOTES/4655-game-timed-attachment-trails-20261228.md) removes all eight guards from updateTimedAttachmentTrails, leaving five. The ledger contains 82,423 rows across 955 functions. All 5,919 linked functions and the complete US ROM match.
+
 ## Ground contact effect direct match - 2026-12-28
 
 [Note 4654](WORKING_NOTES/4654-game-ground-contact-effect-20261228.md) removes all 28 guards from updateGroundContactEffect. The ledger contains 82,431 rows across 955 functions. All 5,919 linked functions and the complete US ROM match.
