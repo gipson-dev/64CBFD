@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game path node command - 2026-12-28
+
+[Note 4743](WORKING_NOTES/4743-game-path-node-command-20261228.md) retires all 31 guards from dispatchPathNodeCommand. Game now has 4,390 of 5,246 guard-free functions (83.68%) and the total is 5,009 of 5,919 (84.63%). The remaining 80,483 rows cover 910 functions (856 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game opening spray bindings - 2026-12-28
 
 [Note 4742](WORKING_NOTES/4742-game-opening-spray-bindings-20261228.md) reduces emitOpeningSpray from 38 guards to 36 and restores all 23 compiler relocations. Game retains 4,389 of 5,246 guard-free functions (83.66%) and the total is 5,008 of 5,919 (84.61%). The remaining 80,514 rows cover 911 functions (857 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

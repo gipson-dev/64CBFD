@@ -2072,15 +2072,15 @@ void func_1507B958(void) {
 /* Toggle the selected path-record key gate before the optional script step. */
 void func_1507B974(void) {
     struct127 *actor = D_800D154C;
-    u8 *node;
+    u8 selector = D_800D154C->unk65;
 
-    if (actor->unk65 != 0) {
-        actor = &D_800CC2D0[actor->unk65 - 1];
+    /* A zero selector keeps the current actor. Other slots are one-based. */
+    if (selector != 0) {
+        actor = &D_800CC2D0[selector - 1];
     }
-    node = ((u8 **)D_800D2104)[actor->unk13F];
-    node += actor->unk21E * 8;
-    node += D_800D1893 * 8;
-    if (D_800D1891 == *(u16 *)(node + 6)) {
+    /* Compare the key at byte six of the selected eight-byte path node. */
+    if (D_800D1891 == *(u16 *)(((u8 **)D_800D2104)[actor->unk13F] +
+            actor->unk21E * 8 + D_800D1893 * 8 + 6)) {
         D_800D1892 ^= 1;
     }
     if (D_800D1892 != 0) {
