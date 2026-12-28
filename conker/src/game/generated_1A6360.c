@@ -254,6 +254,8 @@ void func_15179600(s32 randomizeHeight, u32 value) {
         y = randomValue % 500 + originY;
     }
     variation = (u32)func_150ADA20() % 10;
+    sprite.x = x;
+    sprite.z = z;
     sprite.cleared9C = 0;
     sprite.cleared9E = 0;
     sprite.lifetime = 4;
@@ -261,8 +263,6 @@ void func_15179600(s32 randomizeHeight, u32 value) {
     sprite.flags = 0x8C00;
     sprite.mode = variation + 10;
     sprite.y = y;
-    sprite.x = x;
-    sprite.z = z;
     sprite.value80 = value;
     sprite.slotIndex = D_800DD436;
     object = func_15168800(&sprite, 255, 0);

@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game display sprite slot direct match - 2026-12-28
+
+[Note 4684](WORKING_NOTES/4684-game-display-sprite-slot-direct-20261228.md) removes all 12 guards from spawnCameraDisplaySprite. Game now has 4,373 guard-free functions and the total is 4,990 of 5,919 (84.30%). The remaining 81,534 rows cover 929 functions (873 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game particle height rounding - 2026-12-28
 
 [Note 4683](WORKING_NOTES/4683-game-particle-height-rounding-20261228.md) removes all 32 guards from updateParticleFadeAndHeight. Game now has 4,372 guard-free functions and the total is 4,989 of 5,919 (84.29%). The remaining 81,546 rows cover 930 functions (874 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
