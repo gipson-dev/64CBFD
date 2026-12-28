@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game angular smoother scheduling - 2026-12-27
+
+[Note 4604](WORKING_NOTES/4604-game-angular-smoother-20261227.md) reduces smoothWrappedAngleVelocity from 39 guards to 18. All 85 words now come from C before guard application. There are 987 guarded functions remaining. Game has 4,316 of 5,246 compiler-only matches (82.27%). The total is 4,932 of 5,919 (83.32%). All linked C functions and the complete US ROM match retail.
+
 ## Game route cubic direct matches - 2026-12-27
 
 [Note 4603](WORKING_NOTES/4603-game-route-cubic-direct-20261227.md) removes the last 31 guards from the two route cubic helpers. All 111 instructions now match directly. There are 987 guarded functions remaining. Game has 4,316 of 5,246 compiler-only matches (82.27%). The total is 4,932 of 5,919 (83.32%). All linked C functions and the complete US ROM match retail.

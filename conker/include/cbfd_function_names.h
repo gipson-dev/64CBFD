@@ -1111,4 +1111,6 @@
 
 #define func_15035714 testReflectedActorProjection
 
+#define func_15049688 smoothWrappedAngleVelocity
+
 #endif
