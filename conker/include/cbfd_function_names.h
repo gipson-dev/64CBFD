@@ -103,7 +103,7 @@
 #define func_151B1AB0 spawnOwnerEffect15
 #define func_1518AB60 createOwnerCommand1E
 #define func_1518AADC createOwnerCommand1D
-#define func_15192358 updateGroundContactEffect
+#define func_15192358 updateGroundImpactBurstAndTrail
 #define func_15192920 spawnOwnerEffect14
 #define func_15192D48 createTimedOwnerEffect18
 
@@ -817,7 +817,7 @@
 #define func_150882E4 packRouteRecordSeparation
 #define func_1514A4EC integrateDampedActorMotion
 #define func_150DB9E0 advanceAttachedEffect
-#define func_1519D240 updateAttachmentParticleRing
+#define func_1519D240 integrateAttachmentParticleRing
 #define func_150F15F8 dispatchOwnerEvent
 
 #define func_150721A4 submitPackedActorCommand

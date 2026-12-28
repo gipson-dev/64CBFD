@@ -1,6 +1,6 @@
 # Game attachment particle ring - 2026-12-28
 
-[updateAttachmentParticleRing](../../conker/src/game/generated_1CA420.c#L196) (func_1519D240) emits all 133 words and four relocations directly from C. This retires the eight guards described in [Note 2972](2972-game-attachment-ring-updater-match-20261210.md).
+[integrateAttachmentParticleRing](../../conker/src/game/generated_1CA420.c#L196) (func_1519D240) emits all 133 words and four relocations directly from C. This retires the eight guards described in [Note 2972](2972-game-attachment-ring-updater-match-20261210.md).
 
 The front index comparison reads the signed controller byte after the increment. The position copy uses the same [three-float point](../../conker/include/effect_point_1519d030.h) in the controller and the attachment particle. The [factory](../../conker/src/game/generated_174BF0.c#L151) now initializes position.v so the updater can copy a compatible object. The point still occupies 12 bytes at controller offset 0x54 and the first optional field still starts at 0x60. The 160-byte controller and 36-byte particle remain separate in the allocation.
 

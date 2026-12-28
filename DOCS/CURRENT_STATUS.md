@@ -1,8 +1,12 @@
 # Current Decomp Status
 
+## Native effect names - 2026-12-28
+
+[Note 4681](WORKING_NOTES/4681-native-effect-names-20261228.md) separates two pairs of colliding native names. All 758 aliases now emit distinct symbols. The compiler-only count remains 4,988 of 5,919 (84.27%). All linked functions and the complete US ROM match.
+
 ## Game attachment particle ring - 2026-12-28
 
-[Note 4680](WORKING_NOTES/4680-game-attachment-particle-ring-20261228.md) removes all eight guards from updateAttachmentParticleRing. Game reaches 4,371 guard-free functions and the total reaches 4,988 of 5,919 (84.27%). The remaining 81,725 rows cover 931 functions (875 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+[Note 4680](WORKING_NOTES/4680-game-attachment-particle-ring-20261228.md) removes all eight guards from integrateAttachmentParticleRing. Game reaches 4,371 guard-free functions and the total reaches 4,988 of 5,919 (84.27%). The remaining 81,725 rows cover 931 functions (875 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
 
 ## Game damped motion and attached effect - 2026-12-28
 
@@ -106,7 +110,7 @@
 
 ## Ground contact effect direct match - 2026-12-28
 
-[Note 4654](WORKING_NOTES/4654-game-ground-contact-effect-20261228.md) removes all 28 guards from updateGroundContactEffect. The ledger contains 82,431 rows across 955 functions. All 5,919 linked functions and the complete US ROM match.
+[Note 4654](WORKING_NOTES/4654-game-ground-contact-effect-20261228.md) removes all 28 guards from updateGroundImpactBurstAndTrail. The ledger contains 82,431 rows across 955 functions. All 5,919 linked functions and the complete US ROM match.
 
 ## Paired owner effects direct match - 2026-12-28
 

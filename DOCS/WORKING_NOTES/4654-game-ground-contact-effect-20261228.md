@@ -1,6 +1,6 @@
 # Ground contact effect direct match - 2026-12-28
 
-[updateGroundContactEffect](../../conker/src/game/ground_contact_effect.c#L19) (func_15192358) emits all 137 words after relocation with 25 binding sites and the original 144-byte frame. All 28 guards from the [earlier recovery](2947-game-ground-contact-effect-match-20261208.md) are retired.
+[updateGroundImpactBurstAndTrail](../../conker/src/game/ground_contact_effect.c#L19) (func_15192358) emits all 137 words after relocation with 25 binding sites and the original 144-byte frame. All 28 guards from the [earlier recovery](2947-game-ground-contact-effect-match-20261208.md) are retired.
 
 ## Compiler recovery
 
