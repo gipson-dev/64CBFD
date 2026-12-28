@@ -1,5 +1,9 @@
 # Update Log
 
+## Game payload callback - 2026-12-28
+
+[Note 4758](WORKING_NOTES/4758-game-payload-callback-direct-20261228.md) retires all 25 guards from updateActorPayloadCallbacks. Game now has 4,400 of 5,246 guard-free functions (83.87%) and the total is 5,019 of 5,919 (84.79%). The remaining 79,894 rows cover 900 functions (846 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game point batch - 2026-12-28
 
 [Note 4757](WORKING_NOTES/4757-game-point-batch-translation-20261228.md) retires four guards from transformPointBatch. Game now has 4,399 of 5,246 guard-free functions (83.85%) and the total is 5,018 of 5,919 (84.78%). The remaining 79,919 rows cover 901 functions (847 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

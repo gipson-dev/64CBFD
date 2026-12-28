@@ -83,43 +83,39 @@ s32 func_15147EB8(u8 *actor) {
     u8 *payload = *(u8 **)(actor + 0x98);
     s8 failed = 0;
     s32 success;
-    s32 selector;
-    s32 value;
-    u8 *records;
+    u8 (*records)[20];
 
-    selector = payload[0x20];
-    if (selector != 0) {
-        if (D_8008A3E0[selector](actor) == 0) {
+    /* Callbacks can change later selectors in the original payload. */
+    if (payload[0x20] != 0) {
+        if (D_8008A3E0[payload[0x20]](actor) == 0) {
             failed = 1;
         }
     }
-    selector = payload[0x21];
-    if (selector != 0 && !failed) {
-        if (D_8008A3F8[selector](actor) == 0) {
+    if (payload[0x21] != 0 && !failed) {
+        if (D_8008A3F8[payload[0x21]](actor) == 0) {
             failed = 1;
         }
     }
     if ((payload[0x18] & 0x40) && !failed) {
-        value = *(s16 *)(actor + 0x1C);
-        if (value < *(s16 *)(payload + 0x1C)) {
+        if (*(s16 *)(actor + 0x1C) < *(s16 *)(payload + 0x1C)) {
             s32 product;
-            product = (u32)value * (u32)*(s16 *)(payload + 0x1E);
+            product = (u32)*(s16 *)(payload + 0x1E) * (u32)*(s16 *)(actor + 0x1C);
             if (product < payload[0x1B]) {
                 payload[0x1B] = product;
             }
         }
     }
-    success = !failed;
+    success = failed == 0;
     if (failed) {
-        selector = payload[0x22];
-        if (selector != 0) {
-            D_8008A42C[selector](actor);
+        if (payload[0x22] != 0) {
+            D_8008A42C[payload[0x22]](actor);
         }
     }
-    records = *(u8 **)(actor + 0x94);
+    /* Read the live record table after the failure callback. */
+    records = *(u8 (**)[20])(actor + 0x94);
     if (*(s8 *)(actor + 0x2C) > 0) {
-        *(ActorPosition15147EB8 *)(actor + 0x54) = *(ActorPosition15147EB8 *)(
-            records + *(s8 *)(actor + 0x2D) * 20);
+        *(ActorPosition15147EB8 *)(actor + 0x54) =
+            *(ActorPosition15147EB8 *)records[*(s8 *)(actor + 0x2D)];
     } else {
         *(f32 *)(actor + 0x54) = 0.0f;
         *(f32 *)(actor + 0x58) = 0.0f;

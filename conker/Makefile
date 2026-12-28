@@ -569,6 +569,8 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_FC5F0.c.o: $(SRC_DIR)/game/surface_emitte
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_19E040.c.o: RETAIL_RODATA_SYMBOL := D_800A6FA4
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1AC2F0.c.o: RETAIL_RODATA_SYMBOL := D_800A7280
 # The preset classifiers use four contiguous original jump tables.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_175250.c.o: private RETAIL_PAIRED_FUNCTION := func_15147EB8
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_175250.c.o: private RETAIL_PAIR_FLAGS := -Wo,-nordstore
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1BA1D0.c.o: private RETAIL_PAIRED_FUNCTION := func_151918BC
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1BA1D0.c.o: private RETAIL_PAIR_FLAGS := -Wo,-nordstore
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1BA1D0.c.o: private RETAIL_BRANCH_FUNCTION := func_151904BC
