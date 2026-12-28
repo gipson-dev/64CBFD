@@ -331,6 +331,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_6B320.c.o: private RETAIL_LITERAL_UNITS :
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_6B320.c.o: private RETAIL_LITERAL_ground_collision := D_80098928
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_6B320.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_6B320.c.o: $(SRC_DIR)/game/ground_collision.c ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1D92F0.c.o: RETAIL_RODATA_SYMBOL := D_800A9D8C
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1D92F0.c.o: private RETAIL_LITERAL_UNITS := reverse_effect_a
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1D92F0.c.o: private RETAIL_LITERAL_reverse_effect_a := D_800A9DD4
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1D92F0.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py

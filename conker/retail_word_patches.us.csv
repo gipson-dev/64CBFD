@@ -22106,13 +22106,6 @@ generated_EEE70,func_150C1E34,0xEC,0x25F8000C,0x252A000C,-,-,Normalize effect de
 generated_EEE70,func_150C1E34,0xF0,0x24190001,0x240B0001,-,-,Normalize effect descriptor register allocation and control flow,,,false
 generated_EEE70,func_150C1E34,0xF4,0xA3B8004C,0xA3AA004C,-,-,Normalize effect descriptor register allocation and control flow,,,false
 generated_EEE70,func_150C1E34,0xF8,0xA3B9004D,0xA3AB004D,-,-,Normalize effect descriptor register allocation and control flow,,,false
-generated_1D92F0,func_151AE984,0x4,0x44856000,0x3C010000,-,R_MIPS_HI16:D_800A9D8C,Schedule the velocity scale load among the argument and return address saves,,,false
-generated_1D92F0,func_151AE984,0x8,0x44867000,0x44856000,-,-,Schedule the velocity scale load among the argument and return address saves,,,false
-generated_1D92F0,func_151AE984,0xC,0xAFBF0044,0x44867000,-,-,Schedule the velocity scale load among the argument and return address saves,,,false
-generated_1D92F0,func_151AE984,0x10,0xAFA40068,0xC4200000,-,R_MIPS_LO16:D_800A9D8C,Schedule the velocity scale load among the argument and return address saves,,,false
-generated_1D92F0,func_151AE984,0x14,0xAFA70074,0xAFBF0044,-,-,Schedule the velocity scale load among the argument and return address saves,,,false
-generated_1D92F0,func_151AE984,0x18,0x3C010000,0xAFA40068,R_MIPS_HI16:D_800A9D8C,-,Schedule the velocity scale load among the argument and return address saves,,,false
-generated_1D92F0,func_151AE984,0x1C,0xC4200000,0xAFA70074,R_MIPS_LO16:D_800A9D8C,-,Schedule the velocity scale load among the argument and return address saves,,,false
 generated_111670,func_150E4CBC,0x4,0x2407005A,0x2406005A,-,-,Normalize timed effect callback register allocation and control flow,,,false
 generated_111670,func_150E4CBC,0x14,0x2407005A,0x2406005A,-,-,Normalize timed effect callback register allocation and control flow,,,false
 generated_111670,func_150E4CBC,0x18,0x00470019,0x00460019,-,-,Normalize timed effect callback register allocation and control flow,,,false

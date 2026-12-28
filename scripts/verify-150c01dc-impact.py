@@ -41,6 +41,17 @@ def verify(entry, source, words, relocations, limit, recovered, owner=None):
         subprocess.run(["../ido/ido5.3_recomp/cc", *flags, "-o", obj,
                         source], cwd=GAME, check=True)
         raw = schedule(GAME / obj, name, words, relocations)
+        if entry == 0x151AE984:
+            from tools.tests.game_owner_pool import normalized_pools
+            pool, refs = normalized_pools(GAME / obj)[".rodata"]
+            assert not refs and pool == bytes.fromhex("3DD2F1AB") + bytes(12)
+            with (GAME / "conker.us.bin").open("rb") as image:
+                image.seek(0x24E84C)
+                assert image.read(4) == pool[:4]
+            assert [i for i, (_, refs) in enumerate(raw) if any(
+                symbol == ".rodata" for _, symbol in refs)] == [1, 4]
+            raw = [(word, tuple((kind, "D_800A9D8C" if symbol == ".rodata" else symbol)
+                                for kind, symbol in refs)) for word, refs in raw]
         if entry == 0x150DECC0:
             # Nine consecutive floats share the scatter command's literal base.
             pool = Path(temp) / "scatter.bin"
@@ -182,4 +193,4 @@ if __name__ == "__main__":
     verify(0x150B06B0, "src/game/generated_DDB60.c", 236, 47, 0, set())
     verify(0x150C0C38, "src/game/generated_EDE60.c", 344, 19, 17, {0x454, 0x458})
     verify(0x151C2F48, "src/game/generated_1EF500.c", 213, 16, 6, {0x1C, 0x5C})
-    verify(0x151AE984, "src/game/generated_1D92F0.c", 76, 11, 7, range(0x20, 0x130, 4))
+    verify(0x151AE984, "src/game/generated_1D92F0.c", 76, 11, 0, range(0, 0x130, 4))

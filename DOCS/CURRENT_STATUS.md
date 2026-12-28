@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game randomized velocity direct match - 2026-12-28
+
+[Note 4626](WORKING_NOTES/4626-game-randomized-velocity-direct-20261228.md) removes the final seven guards from createRandomizedVelocityEffect. All 76 words now match directly. The ledger has 83,199 rows across 976 functions. All 5,919 linked functions and the complete US ROM still match.
+
 ## Game segment child direct match - 2026-12-28
 
 [Note 4625](WORKING_NOTES/4625-game-segment-child-direct-20261228.md) removes the final six guards from createSegmentChild. All 115 words now match directly. The ledger has 83,206 rows across 977 functions. All 5,919 linked functions and the complete US ROM still match.

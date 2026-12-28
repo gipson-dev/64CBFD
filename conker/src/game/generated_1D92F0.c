@@ -1187,7 +1187,11 @@ s32 func_150ADA20(void);
 /* Construct a randomized effect from three incoming floating-point values. */
 void *func_151AE984(void *position, f32 x, f32 y, f32 z,
                     u8 mode, u8 selector) {
+#ifdef __sgi
+    f32 scale = 0.1030000076f;
+#else
     f32 scale = D_800A9D8C;
+#endif
     f32 velocity[3];
     f32 second;
     u32 secondValue, firstValue;
