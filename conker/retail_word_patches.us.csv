@@ -273,8 +273,6 @@ generated_D3040,func_150A6500,0x24,0x8FBF0024,0x00000000,-,-,Keep the retail cal
 generated_D3040,func_150A6500,0x28,0x27BD0028,0x8FBF0020,-,-,Restore the return address from retail's frame slot,,,false
 generated_D3040,func_150A6500,0x2C,0x03E00008,0x27BD0028,-,-,Restore the stack before the return,,,false
 generated_D3040,func_150A6500,0x30,0x00000000,0x03E00008,-,-,Return at the retail instruction slot,,,false
-generated_1BA1D0,func_151904BC,0x10,0x51C00006,0x11C00005,-,-,Keep the null-release branch non-likely at the retail target,,,false
-generated_1BA1D0,func_151904BC,0x14,0x8CA60010,0x00000000,-,-,Keep the null-release branch delay slot empty,,,false
 generated_1BA1D0,func_151904BC,0x28,0x8CA60010,0x3C040000,-,R_MIPS_HI16:func_1518E298,Begin callback address setup before independent owner and resource loads,,,false
 generated_1BA1D0,func_151904BC,0x2C,0x24AF0030,0x8CA60010,-,-,Load the unregister owner before deriving the resource pointer,,,false
 generated_1BA1D0,func_151904BC,0x30,0x3C040000,0x24AF0030,R_MIPS_HI16:func_1518E298,-,Derive the resource pointer after loading the unregister owner,,,false

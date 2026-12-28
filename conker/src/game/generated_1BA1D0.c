@@ -1817,17 +1817,17 @@ void func_15190490(struct225 *record) {
     func_151617E4(record);
 }
 
-// Matched with guarded branch and call-setup scheduling normalization.
-void func_151904BC(u8 *arg0) {
-    s32 owner;
+void func_151904BC(u8 *record) {
+    s32 soundKey;
     u8 *volatile resource;
 
-    if (*(u8 *volatile *)(arg0 + 0x84) != NULL) {
-        func_1516972C((struct102 *)*(u8 *volatile *)(arg0 + 0x84));
+    /* Re-read the link for release. Read the sound key after the callback. */
+    if (*(u8 *volatile *)(record + 0x84) != NULL) {
+        func_1516972C((struct102 *)*(u8 *volatile *)(record + 0x84));
     }
-    owner = *(s32 *)(arg0 + 0x10);
-    resource = arg0 + 0x30;
-    func_1000FD38(func_1518E298, arg0, owner);
+    soundKey = *(s32 *)(record + 0x10);
+    resource = record + 0x30;
+    func_1000FD38(func_1518E298, record, soundKey);
     func_151D2B4C(*(s32 *)(resource + 0x48));
 }
 

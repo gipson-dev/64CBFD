@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game record resource cleanup - 2026-12-28
+
+[Note 4725](WORKING_NOTES/4725-game-record-resource-cleanup-20261228.md) reduces releaseRecordResources from five guards to three. Game retains 4,385 of 5,246 guard-free functions (83.59%) and the total remains 5,004 of 5,919 (84.54%). The remaining 80,690 rows cover 915 functions (861 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game actor selection spills - 2026-12-28
 
 [Note 4724](WORKING_NOTES/4724-game-actor-selection-spills-20261228.md) reduces selectFallbackActor from four guard rows to two. Game retains 4,385 of 5,246 guard-free functions (83.59%) and the total remains 5,004 of 5,919 (84.54%). The remaining 80,692 rows cover 915 functions (861 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
