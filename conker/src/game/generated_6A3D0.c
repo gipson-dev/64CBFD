@@ -66,8 +66,9 @@ s32 func_1503CF20(s32 identity, s32 failed, u8 *config, s32 extras, s32 flags) {
     }
     block = func_1502B6BC(&output, 7, 0, 2, 1, identity);
     if (block == NULL) {
-        failed = 1;
-        goto done;
+        /* No block was published, so there is nothing to release. */
+        failed |= 1;
+        return failed;
     }
     /* Publish the data just past the 14-word resource header. */
     D_800D19A0[identity] = (u8 *)block + 0x38;
@@ -156,7 +157,6 @@ s32 func_1503CF20(s32 identity, s32 failed, u8 *config, s32 extras, s32 flags) {
             D_800D19A0[identity] = NULL;
         }
     }
-done:
     return failed;
 }
 

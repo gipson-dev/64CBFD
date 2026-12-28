@@ -54,9 +54,10 @@ def verify():
     assert len(raw) == len(fitted) == 1096 and refs == bindings and len(refs) == 47
     assert raw[:4] == fitted[:4] == bytes.fromhex("27bdff88")
     changes = {i for i in range(0, len(raw), 4) if raw[i:i+4] != fitted[i:i+4]}
-    assert len(guards) == 8
+    assert len(guards) == 6
+    assert struct.unpack_from(">2I", raw, 44 * 4) == (0x100000DB, 0x24020001)
     assert changes == {int(row["offset"], 0) for row in guards}
-    assert changes == {4*i for i in (44, 45, 239, 240, 243, 249, 250, 253)}
+    assert changes == {4*i for i in (239, 240, 243, 249, 250, 253)}
     truth = list(struct.unpack(">274I", slot))
     assert list(bound_blob(fitted, bindings)) == truth
     checks = loader.GameMainResourceLoaderTests()
@@ -84,7 +85,11 @@ def verify():
         assert broken != body
         code, _ = checks.run_native("missing-free", harness + broken + suffix)
         assert code != 0
-        print("Native loader checks passed, missing-free control rejected")
+        assert body.count("failed |= 1;") == 1
+        wrong_failure = body.replace("failed |= 1;", "failed |= 2;")
+        code, _ = checks.run_native("wrong-failure", harness + wrong_failure + suffix)
+        assert code != 0
+        print("Native loader checks passed, missing-free and wrong-failure controls rejected")
 
 
 if __name__ == "__main__":
