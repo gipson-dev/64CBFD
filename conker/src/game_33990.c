@@ -89,9 +89,11 @@ void func_15006590(s32 page) {
     func_151DD3A0(&D_800BE900, block, D_800BE358, 128);
     in = D_800BE358;
     checksum = 204;
-    for (i = 2; i < 128; i++) {
+    i = 2;
+    do {
         checksum += in[i] << (i & 3);
-    }
+        i++;
+    } while (i < 128);
     in += 2;
     i = 0;
     if (checksum != *(u16 *)D_800BE358) {
@@ -148,8 +150,10 @@ void func_15006590(s32 page) {
             mask >>= 1;
         }
     }
-    if (D_80082BC0 && slot < 3) {
-        ((u8 *)&D_800BE3D8)[page] = slot;
+    /* Validate the decoded slot before recording the page-to-slot mapping. */
+    i = slot;
+    if (D_80082BC0 && i < 3) {
+        ((u8 *)&D_800BE3D8)[page] = i;
 
         if (SAVE_SUMMARY(slot).generation < generation) {
             progress = 0;
@@ -168,8 +172,8 @@ void func_15006590(s32 page) {
             SAVE_SUMMARY(slot).progress = progress;
             SAVE_SUMMARY(slot).level = *(s8 *)&D_800BE3DF;
             SAVE_SUMMARY(slot).value = D_800BE3E4;
-            SAVE_SUMMARY(slot).page = page;
             SAVE_SUMMARY(slot).generation = generation;
+            SAVE_SUMMARY(slot).page = page;
             if ((u8)progress >= D_800BE3DC) {
                 D_800BE3DC = (u8)progress;
                 if (D_800D2E60[8] & 32) {

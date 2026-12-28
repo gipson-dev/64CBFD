@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game EEPROM reader - 2026-12-28
+
+[Note 4643](WORKING_NOTES/4643-game-eeprom-reader-20261228.md) reduces readEepromSavePage from 13 to 6 guards. The ledger has 82,624 rows across 964 functions. All 5,919 linked functions and the complete US ROM still match.
+
 ## Game region particles - 2026-12-28
 
 [Note 4642](WORKING_NOTES/4642-game-region-particles-20261228.md) reduces emitHeightSampledRegionParticles from 47 to 35 guards. The ledger has 82,631 rows across 964 functions. All 5,919 linked functions and the complete US ROM still match.
