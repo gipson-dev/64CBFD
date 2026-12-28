@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game route placement - 2026-12-28
+
+[Note 4707](WORKING_NOTES/4707-game-actor-route-snap-scheduling-20261228.md) retires the last three guards from snapActorToRoute. Game now has 4,380 guard-free functions and the total is 4,999 of 5,919 (84.46%). The remaining 81,067 rows cover 920 functions (866 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Init pre-NMI timer binding - 2026-12-28
 
 [Note 4706](WORKING_NOTES/4706-init-prenmi-timer-binding-20261228.md) retires all 19 guards from runPreNmiShutdownThread. Init now has 439 guard-free functions and the total is 4,998 of 5,919 (84.44%). The remaining 81,070 rows cover 921 functions (867 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

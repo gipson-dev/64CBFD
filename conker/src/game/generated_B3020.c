@@ -1575,7 +1575,6 @@ void func_15088D58(u8 *actor) {
     u8 *neighbors;
     s32 kind;
     s32 i;
-    s32 neighbor;
 
     index = func_1508855C((s32)actor);
     if (index >= 0) {
@@ -1588,10 +1587,9 @@ void func_15088D58(u8 *actor) {
             kind = 0;
             neighbors = routes + record[0x2C] * 0x10;
             for (i = 0; i < 5; i++) {
-                neighbor = neighbors[i + 9];
-                if (neighbor != 0xFF) {
-                    if (routes[neighbor * 0x10 + 0xE] == 4) {
-                        kind = routes[neighbor * 0x10 + 0xF];
+                if (neighbors[i + 9] != 0xFF) {
+                    if (routes[neighbors[i + 9] * 0x10 + 0xE] == 4) {
+                        kind = routes[neighbors[i + 9] * 0x10 + 0xF];
                     }
                 }
             }
@@ -1607,7 +1605,8 @@ void func_15088D58(u8 *actor) {
         heading = func_15144BC8((func_1505A630(*(f32 *)(record + 0x10),
             *(f32 *)(record + 0xC), 0) + 0x8000) * 0.0054931640625f);
         *(f32 *)(actor + 0x40) = heading;
-        rotation = (s32)(heading * D_8009DA04) - 0x4000;
+        /* Interpret the truncated heading as a signed 16-bit turn before the quarter-turn offset. */
+        rotation = (s16)(s32)(heading * D_8009DA04) - 0x4000;
         *(s16 *)(actor + 0x7A) = rotation;
         *(s16 *)(actor + 0x78) = rotation;
         *(s16 *)(actor + 0x76) = rotation;

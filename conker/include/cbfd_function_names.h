@@ -821,6 +821,7 @@
 #define func_1509B5AC acquireScriptNode
 #define func_1502B4A8 relocateResourceOffsets
 #define func_1502AC88 lookupCachedAssetOffset
+#define func_15088D58 snapActorToRoute
 #define func_1508855C findActorRouteIndex
 #define func_150882E4 packRouteRecordSeparation
 #define func_1514A4EC integrateDampedActorMotion
