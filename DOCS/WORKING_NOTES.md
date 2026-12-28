@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game effect piece renderer - 2026-12-28
+
+[Note 4711](WORKING_NOTES/4711-game-effect-piece-renderer-scheduling-20261228.md) reduces drawEffectPiece from 38 guards to seven and types its neighboring viewport wrapper. Game retains 4,380 guard-free functions and the total is 4,999 of 5,919 (84.46%). The remaining 81,010 rows cover 920 functions (866 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game texture tile scan - 2026-12-28
 
 [Note 4710](WORKING_NOTES/4710-game-texture-tile-scan-scheduling-20261228.md) reduces findTextureTileRun from 21 guards to five. Game retains 4,380 guard-free functions and the total is 4,999 of 5,919 (84.46%). The remaining 81,041 rows cover 920 functions (866 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

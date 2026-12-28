@@ -40,7 +40,8 @@ def verify(tmp):
         return {line.split()[-1] for line in result.splitlines() if ' T ' in line}
 
     assert compile_symbols(probe) == set(names.values())
-    owners = {'generated_1CA420': ('1519D240', '1519D454'),
+    owners = {'generated_1A7260': ('1517A3A0', '1517AB7C'),
+              'generated_1CA420': ('1519D240', '1519D454'),
               'generated_197120': ('1516A3F4',), 'ground_contact_effect': ('15192358',)}
     for unit, keys in owners.items():
         # Unrelated legacy callbacks in 1CA420 lack declarations or explicit returns.
@@ -48,7 +49,7 @@ def verify(tmp):
         symbols = compile_symbols(GAME/'src/game'/(unit+'.c'), extra)
         for key in keys:
             assert names['func_'+key] in symbols and 'func_'+key not in symbols
-    print(len(names), 'distinct native symbols and all four effect definitions verified')
+    print(len(names), 'distinct native symbols and', sum(map(len, owners.values())), 'effect definitions verified')
 
 
 if __name__ == '__main__':

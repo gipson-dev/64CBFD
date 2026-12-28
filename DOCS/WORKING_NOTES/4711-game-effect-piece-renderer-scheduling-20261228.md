@@ -1,0 +1,11 @@
+# Game effect piece renderer - 2026-12-28
+
+[drawEffectPiece](../../conker/src/game/generated_1A7260.c#L177) (func_1517A3A0) now emits 162 of 169 words directly. Only the renderer uses the second IDO compilation with -Wo,-no_const_in_reg. Comparing the cache against opacity restores the retail load order and both D_800DD450 address pairs. Scoping the material, mode and sync byte together restores the original SP+0x43 byte within the 0x58 frame. All 26 relocation sites and symbols agree. The compact and fitted relocation tables enumerate entries in different orders but resolve correctly in ELF order.
+
+[Note 2438](2438-game-piece-renderer-guarded-match-20261114.md) used 38 guards. Seven remain at words 155, 157 and 158 through 162 for the mode temporary before the material helper and the list address and opcode after it. The first 155 words now match directly.
+
+The neighboring [appendPieceViewportCommands](../../conker/src/game/generated_1A7260.c#L335) (func_1517AB7C) now uses a Gfx pointer and the actual declaration of func_1510B7B4. Its 12 instructions and helper binding still emit directly. The native symbol check covers both definitions among 787 distinct aliases. Existing warnings in the separate generated_1CA420 file remain.
+
+[Verification](../../scripts/verify-effect-piece-renderer.py) checked the linked words, guard inputs and outputs, and the original dispatcher. The guest suite passed 3,082 cases with 168 instructions observed, 32 caller cases and 134 retail versus fitted fault prefixes. Word 150 was not executed. The 32-bit native harness passed 1,536 cases per profile with UBSan at -O0, -O2 and -O3 and rejected five controls. The wrapper forwarded all 65,536 signed view values per profile to a stub. Actual renderer views are limited to 0 through 3 in the native fixture. Helpers are modeled and these tests do not establish visual acceptance.
+
+Compared with 258b5889a all 1,475 production objects stayed byte-identical. Independent and production links preserved the entire ELF including 20,292 symbols, map, binary and progress CSV. The assembly audit retained 132 entries. The 67,108,864-byte US ROM verified against SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a.

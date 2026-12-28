@@ -1006,6 +1006,10 @@ RETAIL_PAIR_FLAGS := -Wo,-loopunroll,2
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_156160.c.o: RETAIL_PAIRED_FUNCTION := func_15128CB0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_156160.c.o: RETAIL_PAIR_FLAGS := -Wo,-rege,5
 
+# Keep separate alpha-cache address pairs in the piece renderer.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1A7260.c.o: RETAIL_PAIRED_FUNCTION := func_1517A3A0
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1A7260.c.o: RETAIL_PAIR_FLAGS := -Wo,-no_const_in_reg
+
 literal_objects = $(foreach unit,$(RETAIL_LITERAL_UNITS),--literal-object $(RETAIL_LITERAL_$(unit))=$@.$(unit).compact)
 
 # viMgrMain's function-local retrace counter starts the discarded BSS section.

@@ -175,8 +175,6 @@ s32 func_1517A394(register s32 arg0) {
 
 /* Cull each view, mark retirement visibility, and draw the transformed piece. */
 Gfx *func_1517A3A0(Gfx *commands, SettleFade1517A84C *record, s16 view) {
-    u8 sync;
-
     if (record->retained00[0] != 12 && record->retained00[0] != 89 &&
         func_1510AEE0(D_800D9C10 + view * 64, record->x, record->y, record->z,
                       D_800D9B20, D_800D9B1C, D_800D35E0, D_800D35E4, 0, 0)) {
@@ -195,14 +193,23 @@ Gfx *func_1517A3A0(Gfx *commands, SettleFade1517A84C *record, s16 view) {
                   record->x, record->y, record->z);
     gSPMatrix(commands++, (u8 *)record + D_800BE9C0 * 64 + 16,
               G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
-    if (record->opacity != D_800DD450) {
+    if (D_800DD450 != record->opacity) {
         gDPPipeSync(commands++);
         gDPSetPrimColor(commands++, 0, 0, 0, 0, 0, record->opacity);
         D_800DD450 = record->opacity;
     }
-    sync = 0;
-    commands = func_15142FBC(commands, D_800D2C9C | 0x80000 | 0x2CA0,
-                            record->retained00[0] == 8 || record->retained00[0] == 9 ? 0x5049D8 : 0x504240, &sync);
+
+    {
+        u32 material;
+        u32 mode;
+        u8 sync;
+
+        sync = 0;
+        material = record->retained00[0] == 8 || record->retained00[0] == 9 ? 0x5049D8 : 0x504240;
+        mode = D_800D2C9C | 0x80000 | 0x2CA0;
+        commands = func_15142FBC(commands, mode, material, &sync);
+    }
+
     gSPDisplayList(commands++, D_8008CDF0);
     return commands;
 }
@@ -323,10 +330,8 @@ void func_1517AA20(f32 size, s32 x, s32 yArgument, s32 z, s32 count) {
     }
 }
 
-void func_1517AB7C(arg0, arg1, arg2)
-s32 arg0;
-s16 arg1;
-s16 arg2;
-{
-    func_1510B7B4(arg0, arg2);
+Gfx *func_1510B7B4(Gfx *commands, s32 view);
+
+void func_1517AB7C(Gfx *commands, s16 unused, s16 view) {
+    func_1510B7B4(commands, view);
 }
