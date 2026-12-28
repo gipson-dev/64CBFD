@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game vertex UV initializer scheduling - 2026-12-28
+
+[Note 4689](WORKING_NOTES/4689-game-vertex-uv-initializer-scheduling-20261228.md) removes 39 of 57 guards from initializeAndRotateVertexUVs. Game retains 4,373 guard-free functions and the total is 4,990 of 5,919 (84.30%). The remaining 81,292 rows cover 929 functions (873 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game vertex UV oscillator scheduling - 2026-12-28
 
 [Note 4688](WORKING_NOTES/4688-game-vertex-uv-oscillator-scheduling-20261228.md) removes 57 of 60 guards from applyVertexUVAnimation. Game retains 4,373 guard-free functions and the total is 4,990 of 5,919 (84.30%). The remaining 81,331 rows cover 929 functions (873 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

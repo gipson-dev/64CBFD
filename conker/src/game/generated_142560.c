@@ -3422,8 +3422,7 @@ void func_15094AB8(Vtx *, s16 *, s32, f32, s32, s32);
 void func_1511D9E4(u8 *record) {
     s16 *coordinates;
     f32 angularSpeed;
-    s32 packed;
-    s32 textureSpanT;
+    u8 textureSpanT;
     s32 textureSpanS;
     s32 index;
     s32 uvOffset;
@@ -3455,24 +3454,24 @@ void func_1511D9E4(u8 *record) {
             do {
                 index++;
                 *(s16 *)((u8 *)*(Vtx **)(record + 0x20) + positionOffset) =
-                    *(s16 *)((u8 *)*(Vtx **)(record + 0x24) + positionOffset) = *(s16 *)((u8 *)*(Vtx **)(record + 0x28) + positionOffset) + *(s16 *)(record + 0x10);
+                    *(s16 *)((u8 *)*(Vtx **)(record + 0x24) + positionOffset) = *(s16 *)(record + 0x10) + *(s16 *)((u8 *)*(Vtx **)(record + 0x28) + positionOffset);
                 *(s16 *)((u8 *)*(Vtx **)(record + 0x20) + positionOffset + 2) =
-                    *(s16 *)((u8 *)*(Vtx **)(record + 0x24) + positionOffset + 2) = *(s16 *)((u8 *)*(Vtx **)(record + 0x28) + positionOffset + 2) + *(s16 *)(record + 0x12);
+                    *(s16 *)((u8 *)*(Vtx **)(record + 0x24) + positionOffset + 2) = *(s16 *)(record + 0x12) + *(s16 *)((u8 *)*(Vtx **)(record + 0x28) + positionOffset + 2);
                 *(s16 *)((u8 *)*(Vtx **)(record + 0x20) + positionOffset + 4) =
-                    *(s16 *)((u8 *)*(Vtx **)(record + 0x24) + positionOffset + 4) = *(s16 *)((u8 *)*(Vtx **)(record + 0x28) + positionOffset + 4) + *(s16 *)(record + 0x14);
+                    *(s16 *)((u8 *)*(Vtx **)(record + 0x24) + positionOffset + 4) = *(s16 *)(record + 0x14) + *(s16 *)((u8 *)*(Vtx **)(record + 0x28) + positionOffset + 4);
                 positionOffset += 16;
             } while (index < *(u16 *)(record + 0x16));
         }
     } else {
         coordinates = (s16 *)existing;
     }
-    packed = *(s32 *)(record + 0x3C);
-    textureSpanT = packed >> 16;
-    textureSpanS = packed >> 24;
-    angularSpeed = (f32)((f64)(f32)(s16)packed * D_800A3208);
+    /* The S span is signed, the T span is unsigned, and the low half is the rate. */
+    textureSpanS = *(s32 *)(record + 0x3C) >> 24;
+    textureSpanT = (*(s32 *)(record + 0x3C) >> 16) & 0xFF;
+    angularSpeed = (f32)((f64)(f32)(s16)*(s32 *)(record + 0x3C) * D_800A3208);
     *(f32 *)(record + 0x80) = *(f32 *)(record + 0x80) + angularSpeed * (f32)D_800BE9E4;
     func_15094AB8(*(Vtx **)(record + 0x20 + D_800BE9C0 * 4), coordinates,
-                  *(u16 *)(record + 0x16), *(f32 *)(record + 0x80), textureSpanS, textureSpanT & 0xFF);
+                  *(u16 *)(record + 0x16), *(f32 *)(record + 0x80), textureSpanS, textureSpanT);
 }
 
 extern f32 D_800A3210, D_800A3214;
