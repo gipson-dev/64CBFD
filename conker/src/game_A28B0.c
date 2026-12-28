@@ -1015,25 +1015,26 @@ void func_15077F64(void) {
     extern void func_15056A00(void *, u8, u8);
     f32 x;
     f32 z;
-    u8 threshold;
+    u8 magnitude;
     u8 row;
     PathNode8 *node;
     s32 distance;
-    s32 magnitude;
     u16 heading;
 
+    /* Save the byte row across the heading query. Mode zero selects row 255. */
+    row = D_800D1890;
+    row--;
     node = &((PathNode8 **)D_800D2104)[D_800D154C->unk13F][D_800D154C->unk21E];
     x = node[1].x - D_800D154C->x_position;
     z = D_800D154C->z_position - node[1].z;
-    row = D_800D1890 - 1;
     heading = func_1505A630(x, z, 0);
     D_800D154C->unk78 = heading;
-    distance = magnitude = ((s32)(D_800D154C->unk78 - D_800D154C->unk76) >> 8) & 0xFF;
+    /* Fold the high byte of the angle difference into the range 0 through 128. */
+    distance = magnitude = ((s32)(D_800D154C->unk78 - D_800D154C->unk76) >> 8);
     if ((distance & 0x80) != 0) {
-        magnitude = distance = -distance & 0xFF;
+        distance = magnitude = (u8)-magnitude;
     }
-    threshold = ((u8 *)D_80099A3C)[row * 10];
-    if (threshold < distance) {
+    if (((u8 *)D_80099A3C)[row * 10] < distance) {
         D_800D154C->unk250 = D_800D1891;
         func_15056A00(D_800D154C, magnitude, row);
     }

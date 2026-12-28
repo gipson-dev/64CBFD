@@ -354,6 +354,7 @@
 #define func_1507B974 dispatchPathNodeCommand
 #define func_1507BB28 lookupActorScript
 #define func_15077404 updateActorPackedRate
+#define func_15077F64 turnActorTowardNextPathNode
 #define func_10003ACC clearBothFramebuffers
 #define func_150DFCA8 updateVerticalTargetVelocity
 #define func_15086BD0 measureRouteNodeDistance

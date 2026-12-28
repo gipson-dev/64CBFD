@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game path heading turn - 2026-12-28
+
+[Note 4746](WORKING_NOTES/4746-game-path-heading-turn-20261228.md) removes all 42 guards and the inserted copy from turnActorTowardNextPathNode. Game now has 4,391 of 5,246 guard-free functions (83.70%) and the total is 5,010 of 5,919 (84.64%). The remaining 80,402 rows cover 909 functions (855 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game actor packed rate - 2026-12-28
 
 [Note 4745](WORKING_NOTES/4745-game-actor-packed-rate-20261228.md) reduces updateActorPackedRate from 33 guards to three. Game now has 4,390 of 5,246 guard-free functions (83.68%) and the total is 5,009 of 5,919 (84.63%). The remaining 80,444 rows cover 910 functions (856 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
