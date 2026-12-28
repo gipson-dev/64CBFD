@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Init framebuffer clear scheduling - 2026-12-28
+
+[Note 4718](WORKING_NOTES/4718-init-framebuffer-clear-scheduling-20261228.md) reduces clearBothFramebuffers from 57 guards to 43. Init remains at 439 of 492 guard-free functions and the total is 5,002 of 5,919 (84.51%). The remaining 80,807 rows cover 917 functions (863 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game motion target scheduling - 2026-12-28
 
 [Note 4717](WORKING_NOTES/4717-game-motion-target-scheduling-20261228.md) reduces updateVerticalTargetVelocity from 24 guards to two. Game retains 4,383 of 5,246 guard-free functions (83.55%) and the total remains 5,002 of 5,919 (84.51%). The remaining 80,821 rows cover 917 functions (863 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

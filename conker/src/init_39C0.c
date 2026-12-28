@@ -3,9 +3,7 @@
 #include "functions.h"
 #include "variables.h"
 
-/* Generated placeholder declarations. */
-void func_10003ACC(s32 arg0, s32 arg1, s32 arg2);
-/* End generated placeholder declarations. */
+void func_10003ACC(s32 red, s32 green, s32 blue);
 
 void func_100039C0(void) {
     OSViMode *mode;
@@ -26,52 +24,28 @@ void func_100039C0(void) {
     osViSwapBuffer((void *)D_8002AAE8[D_800BE9C0 ^ 1]);
 }
 
-void func_10003ACC(s32 arg0, s32 arg1, s32 arg2) {
+/* Clear both video buffers to an opaque RGBA5551 color. */
+void func_10003ACC(s32 red, s32 green, s32 blue) {
     s16 *framebuffer;
-    s16 *remainderCursor;
-    s16 *bulkCursor;
-    s32 count;
-    s32 index;
-    s32 remainder;
+    s32 pixelCount, byteCount, i;
 
+    byteCount = (s32)((u32)D_800BE620 * (u32)D_800BE624 * 2u);
+    pixelCount = byteCount >> 1;
     framebuffer = (s16 *)D_8002AAE8[0];
-    index = 0;
-    count = (D_800BE620 * D_800BE624 * 2) >> 1;
+    i = 0;
     if (framebuffer != NULL) {
-        if (count > 0) {
-            do {
-                index++;
-                framebuffer++;
-                framebuffer[-1] = ((arg0 << 8) & 0xF800) |
-                                  ((arg1 << 3) & 0x07C0) |
-                                  ((arg2 >> 2) & 0x003E) | 1;
-            } while (index < count);
-            index = 0;
+        for (; i < pixelCount; i++) {
+            *framebuffer++ = (((u32)red << 8) & 0xF800) |
+                             (((u32)green << 3) & 0x07C0) |
+                             ((blue >> 2) & 0x003E) | 1;
         }
 
-        if (count > 0) {
-            arg0 = ((arg0 << 8) & 0xF800) |
-                   ((arg1 << 3) & 0x07C0) |
-                   ((arg2 >> 2) & 0x003E) | 1;
-            remainder = count & 3;
-            if (remainder != 0) {
-                remainderCursor = (s16 *)D_8002AAE8[1] + index;
-                do {
-                    index++;
-                    *remainderCursor++ = arg0;
-                } while (remainder != index);
-            }
-            if (index != count) {
-                bulkCursor = (s16 *)D_8002AAE8[1] + index;
-                do {
-                    index += 4;
-                    bulkCursor[1] = arg0;
-                    bulkCursor[2] = arg0;
-                    bulkCursor[3] = arg0;
-                    bulkCursor += 4;
-                    bulkCursor[-4] = arg0;
-                } while (index != count);
-            }
+        /* Snapshot the second buffer after filling the first. */
+        framebuffer = (s16 *)D_8002AAE8[1];
+        for (i = 0; i < (byteCount >> 1); i++) {
+            framebuffer[i] = (((u32)red << 8) & 0xF800) |
+                             (((u32)green << 3) & 0x07C0) |
+                             ((blue >> 2) & 0x003E) | 1;
         }
     }
 }
