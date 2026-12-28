@@ -348,6 +348,7 @@
 #define func_1507488C applyMaskedActorCounterEvent
 #define func_15187EC0 appendColorEffect
 #define func_1507FEA0 finishActorChildState
+#define func_1502F3C8 updateActorAttachmentPositions
 #define func_10003ACC clearBothFramebuffers
 #define func_150DFCA8 updateVerticalTargetVelocity
 #define func_15086BD0 measureRouteNodeDistance

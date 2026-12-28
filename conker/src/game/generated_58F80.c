@@ -1698,20 +1698,29 @@ void func_150A7960(f32 *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_1502F490(ActorCopy58F80 *, f32 *, f32 *, f32 *, s32);
 
 void func_1502F3C8(void) {
+    f32 y, boundY;
+    s32 slot = 0;
+    ActorAttachment58F80 *end = (ActorAttachment58F80 *)D_800D121C;
     ActorAttachment58F80 *actor;
 
-    for (actor = ((ActorAttachment58F80 *)D_800CC2D0); actor != ((ActorAttachment58F80 *)D_800D121C); actor++) {
+    /* Scan slots 0 through 24. The reserved last slot can still be a reference. */
+    do {
+        actor = &((ActorAttachment58F80 *)D_800CC2D0)[slot];
         if (actor->active != 0 && actor->reference != 0) {
             actor->y = actor->boundY;
             func_1502F490((ActorCopy58F80 *)(((ActorAttachment58F80 *)D_800CC2D0) + actor->reference - 1),
                          &actor->x, &actor->y, &actor->z, actor->joint);
-            if (actor->y < actor->boundY) {
+            /* The transform may update the bound as well as the coordinates. */
+            y = actor->y;
+            boundY = actor->boundY;
+            if (y < boundY) {
                 actor->y = actor->boundY;
             } else {
-                actor->boundY = actor->y;
+                actor->boundY = y;
             }
         }
-    }
+        slot++;
+    } while (end != &((ActorAttachment58F80 *)D_800CC2D0)[slot]);
 }
 
 /* Carry a point between two poses using the joint triangle in the XZ plane. */

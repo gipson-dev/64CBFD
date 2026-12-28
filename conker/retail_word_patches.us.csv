@@ -7708,22 +7708,13 @@ generated_58F80,func_1502BAD0,0x160,0x5054000E,0x5282000E,-,-,Normalize actor-sc
 generated_58F80,func_1502BAD0,0x168,0x50570020,0x52C20020,-,-,Normalize actor-scan closed constant allocation and equality operand order,,,false
 generated_58F80,func_1502BAD0,0x178,0x5456001C,0x56E2001C,-,-,Normalize actor-scan closed constant allocation and equality operand order,,,false
 generated_58F80,func_1502BAD0,0x204,0x16760007,0x16770007,-,-,Normalize actor-scan closed constant allocation and equality operand order,,,false
-generated_58F80,func_1502F3C8,0x004,0xAFB20024,0xAFBF002C,-,-,Normalize actor coordinate phase fixed-address prelude and closed register schedule,,,false
-generated_58F80,func_1502F3C8,0x008,0xAFB10020,0xAFB30028,-,-,Normalize actor coordinate phase fixed-address prelude and closed register schedule,,,false
-generated_58F80,func_1502F3C8,0x00C,0x3C110000,0xAFB20024,R_MIPS_HI16:D_800CC2D0,-,Normalize actor coordinate phase fixed-address prelude and closed register schedule,,,false
-generated_58F80,func_1502F3C8,0x010,0x3C120000,0xAFB10020,R_MIPS_HI16:D_800D121C,-,Normalize actor coordinate phase fixed-address prelude and closed register schedule,,,false
-generated_58F80,func_1502F3C8,0x014,0x26520000,0xAFB0001C,R_MIPS_LO16:D_800D121C,-,Normalize actor coordinate phase fixed-address prelude and closed register schedule,,,false
-generated_58F80,func_1502F3C8,0x018,0x26310000,0x3C100000,R_MIPS_LO16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Normalize actor coordinate phase fixed-address prelude and closed register schedule,,,false
-generated_58F80,func_1502F3C8,0x01C,0xAFBF002C,0x3C120000,-,R_MIPS_HI16:D_800CC2D0,Normalize actor coordinate phase fixed-address prelude and closed register schedule,,,false
-generated_58F80,func_1502F3C8,0x020,0xAFB30028,0x3C110000,-,R_MIPS_HI16:D_800D121C,Normalize actor coordinate phase fixed-address prelude and closed register schedule,,,false
-generated_58F80,func_1502F3C8,0x024,0xAFB0001C,0x26310000,-,R_MIPS_LO16:D_800D121C,Normalize actor coordinate phase fixed-address prelude and closed register schedule,,,false
-generated_58F80,func_1502F3C8,0x028,0x12320020,0x26520000,-,R_MIPS_LO16:D_800CC2D0,Normalize actor coordinate phase fixed-address prelude and closed register schedule,,,false
-generated_58F80,func_1502F3C8,0x02C,0x02208025,0x26100000,-,R_MIPS_LO16:D_800CC2D0,Normalize actor coordinate phase fixed-address prelude and closed register schedule,,,false
-generated_58F80,func_1502F3C8,0x05C,0xE6040018,0x26060018,-,-,Normalize actor coordinate phase fixed-address prelude and closed register schedule,,,false
-generated_58F80,func_1502F3C8,0x060,0x26060018,0x2607001C,-,-,Normalize actor coordinate phase fixed-address prelude and closed register schedule,,,false
-generated_58F80,func_1502F3C8,0x064,0x2607001C,0xE6040018,-,-,Normalize actor coordinate phase fixed-address prelude and closed register schedule,,,false
-generated_58F80,func_1502F3C8,0x070,0x022F2021,0x024F2021,-,-,Normalize actor coordinate phase fixed-address prelude and closed register schedule,,,false
-generated_58F80,func_1502F3C8,0x0A4,0x5612FFE4,0x5611FFE4,-,-,Normalize actor coordinate phase fixed-address prelude and closed register schedule,,,false
+generated_58F80,func_1502F3C8,0x018,0x3C110000,0x3C100000,R_MIPS_HI16:D_800D121C,R_MIPS_HI16:D_800CC2D0,Order actor cursor and transform base before the sentinel,,,false
+generated_58F80,func_1502F3C8,0x01C,0x3C100000,0x3C120000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Order actor cursor and transform base before the sentinel,,,false
+generated_58F80,func_1502F3C8,0x020,0x3C120000,0x3C110000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800D121C,Order actor cursor and transform base before the sentinel,,,false
+generated_58F80,func_1502F3C8,0x080,0xC60C0180,0xC6000180,-,-,Use f0 for the refreshed height bound,,,false
+generated_58F80,func_1502F3C8,0x084,0x460C103C,0x4600103C,-,-,Use f0 for the refreshed height bound,,,false
+generated_58F80,func_1502F3C8,0x098,0xE60C0018,0xE6000018,-,-,Use f0 for the refreshed height bound,,,false
+generated_58F80,func_1502F3C8,0x0A4,0x5630FFE4,0x5611FFE4,-,-,Compare the next actor against the sentinel in retail operand order,,,false
 generated_B3020,func_1508B2A8,0x030,0x024F1021,0x024F1821,-,-,Normalize complete visitor bitmap pointer temporary from v0 to v1,,,false
 generated_B3020,func_1508B2A8,0x034,0x90580036,0x90780036,-,-,Normalize complete visitor bitmap pointer temporary from v0 to v1,,,false
 generated_B3020,func_1508B2A8,0x048,0xA04A0036,0xA06A0036,-,-,Normalize complete visitor bitmap pointer temporary from v0 to v1,,,false
