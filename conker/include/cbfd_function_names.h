@@ -1121,4 +1121,6 @@
 
 #define func_150BDF0C updateTimedOwnerEffect
 
+#define func_1503CF20 loadMainResource
+
 #endif

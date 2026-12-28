@@ -1,5 +1,9 @@
 # Update Log
 
+## Game main resource loader guard reduction - 2026-12-27
+
+[Note 4610](WORKING_NOTES/4610-game-main-resource-loader-20261227.md) removes 14 of 22 guards from loadMainResource. The remaining 83,638 rows cover 986 functions. Compiler-only matches remain at 4,317 of 5,246 Game functions and 4,933 of 5,919 overall. The full US ROM still matches retail.
+
 ## Game timed owner effect guard reduction - 2026-12-27
 
 [Note 4609](WORKING_NOTES/4609-game-timed-owner-effect-20261227.md) removes 35 of 42 guards from updateTimedOwnerEffect. The remaining 83,652 rows cover 986 functions. Compiler-only matches remain at 4,317 of 5,246 Game functions and 4,933 of 5,919 overall. The full US ROM still matches retail.
