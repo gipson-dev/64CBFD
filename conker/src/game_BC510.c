@@ -25,7 +25,7 @@ extern s16 D_8009DCB4[6], D_8009DC90[][3], D_8008FDCC;
 extern f32 D_800D2410[6], D_800D2428[3], D_800D2438[3], D_8009DD1C;
 extern s32 D_800D2448, D_800D244C, D_800D24C0;
 extern Gfx *D_800D2588;
-extern u8 D_800D2456, D_800D2458, D_800D246D, D_800D247D, D_800CC49A;
+extern u8 D_800D2456, D_800D2458, D_800CC49A;
 extern Mtx D_800D2590[][2];
 extern struct256 *D_800D245C;
 extern u8 D_800D2460[6][16];
@@ -45,17 +45,12 @@ Gfx *func_15093B58(Gfx *, s32, s16 *, u32, u8);
 /* End generated placeholder declarations. */
 
 void func_1508F060(void) {
-    s32 index;
-    u8 (*rows)[16];
+    s32 i;
 
-    D_800D246D = 0;
-    index = 2;
-    D_800D247D = 0;
-    rows = &D_800D2460[index];
-    rows[1][13] = 0;
-    rows[2][13] = 0;
-    rows[3][13] = 0;
-    rows[0][13] = 0;
+    /* Clear only HudSprite.kind. IDO peels the first two rows. */
+    for (i = 0; i < 6; i++) {
+        D_800D2460[i][13] = 0;
+    }
     D_800D24C0 = 0;
 }
 

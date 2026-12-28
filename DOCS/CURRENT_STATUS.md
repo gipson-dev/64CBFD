@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game HUD sprite reset direct match - 2026-12-27
+
+[Note 4598](WORKING_NOTES/4598-game-hud-sprite-reset-direct-20261227.md) records a direct C match for resetHudSpriteKindsAndCooldown, retiring all nine guards. There are 990 guarded functions remaining. Game now has 4,313 of 5,246 compiler-only matches (82.22%). The total is 4,929 of 5,919 (83.27%). All linked C functions and the complete US ROM match retail.
+
 ## Game script mask packing - 2026-12-27
 
 [Note 4597](WORKING_NOTES/4597-game-script-mask-packing-20261227.md) covers unsigned operand packing in six Game routines and a corrected callback type. There are 991 guarded functions remaining. Game now has 4,312 of 5,246 compiler-only matches (82.20%). The total is 4,928 of 5,919 (83.26%). All linked C functions and the complete US ROM match retail.

@@ -1102,4 +1102,6 @@
 #define func_1507A47C clearActorScript94Bits
 #define func_1507A4D4 setActorScript94Bits
 
+#define func_1508F060 resetHudSpriteKindsAndCooldown
+
 #endif
