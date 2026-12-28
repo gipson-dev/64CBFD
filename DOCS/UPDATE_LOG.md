@@ -1,5 +1,9 @@
 # Update Log
 
+## Game elevated burst guard reduction - 2026-12-27
+
+[Note 4607](WORKING_NOTES/4607-game-elevated-burst-20261227.md) removes 45 of 72 guards from emitElevatedBurst. The remaining 83,725 rows cover 986 functions. Compiler-only matches remain at 4,317 of 5,246 Game functions and 4,933 of 5,919 overall. The full US ROM still matches retail.
+
 ## Game map trail emitter guard reduction - 2026-12-27
 
 [Note 4606](WORKING_NOTES/4606-game-map-trail-emitter-20261227.md) removes 37 of 47 guards from emitMapTrailParticles. The remaining 83,770 rows cover 986 functions. Compiler-only matches remain at 4,317 of 5,246 Game functions and 4,933 of 5,919 overall. The full US ROM still matches retail.

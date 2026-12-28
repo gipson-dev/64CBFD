@@ -1021,32 +1021,29 @@ void func_151C9740(u32 actor, u8 slot, s32 context) {
         position[1] = *(f32 *)(actor + 0x18) + 135.0f;
         position[2] = *(f32 *)(actor + 0x1C);
         hit = 0;
-        {
-            u8 *probeActor = (u8 *)actor;
-            alternate = *(f32 *)(probeActor + 0x2D8) != 0.0f;
-            if (!alternate) {
-                probe[0] = position[0];
-                probe[1] = position[1];
-                probe[2] = position[2];
-                func_1504715C(&result, probeActor);
-                if (func_15046C80(probe, 0, position[1] - 200.0f, &result) && (result.flags & 1)) {
-                    contact[0] = probe[0];
-                    contact[1] = result.height;
-                    contact[2] = probe[2];
-                    hit = 1;
-                    /* Preserve IDO draw order on hosts with different argument evaluation order. */
+        alternate = *(f32 *)(actor + 0x2D8) != 0.0f;
+        if ((s8)alternate == 0) {
+            probe[0] = position[0];
+            probe[1] = position[1];
+            probe[2] = position[2];
+            func_1504715C(&result, (u8 *)actor);
+            if (func_15046C80(probe, 0, position[1] - 200.0f, &result) && (result.flags & 1)) {
+                contact[0] = probe[0];
+                contact[1] = result.height;
+                contact[2] = probe[2];
+                hit = 1;
+                /* Preserve IDO draw order on hosts with different argument evaluation order. */
 #if defined(__sgi) && !defined(__GNUC__)
-                    func_150E7FEC(func_150ADA68() * 125.0f + 204.0f, func_150ADA20() % 101 + 155,
-                                  result.vertices, contact, func_150ADA20() % 302 + 500, 0, 1, 0, 0, 0, slot, 0);
+                func_150E7FEC(func_150ADA68() * 125.0f + 204.0f, func_150ADA20() % 101 + 155,
+                              result.vertices, contact, func_150ADA20() % 302 + 500, 0, 1, 0, 0, 0, slot, 0);
 #else
-                    {
-                        f32 sample = func_150ADA68();
-                        u32 shade = func_150ADA20();
-                        func_150E7FEC(sample * 125.0f + 204.0f, shade % 101 + 155,
-                                      result.vertices, contact, func_150ADA20() % 302 + 500, 0, 1, 0, 0, 0, slot, 0);
-                    }
-#endif
+                {
+                    f32 sample = func_150ADA68();
+                    u32 shade = func_150ADA20();
+                    func_150E7FEC(sample * 125.0f + 204.0f, shade % 101 + 155,
+                                  result.vertices, contact, func_150ADA20() % 302 + 500, 0, 1, 0, 0, 0, slot, 0);
                 }
+#endif
             }
         }
         func_151D5404(position, 506.0f, 1013.0f, 0.0009871669f, 15, 20, slot, context);

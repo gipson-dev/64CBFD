@@ -1115,4 +1115,6 @@
 
 #define func_151058B4 emitMapTrailParticles
 
+#define func_151C9740 emitElevatedBurst
+
 #endif
