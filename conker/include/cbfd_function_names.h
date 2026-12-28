@@ -343,6 +343,7 @@
 #define func_151745F0 queueCaptureRequest
 #define func_150A2E4C isOnNonpositivePlaneSide
 #define func_151BA468 handleTailReferenceEvent
+#define func_151B70B4 handleLinkedEndpointEvent
 #define func_10003ACC clearBothFramebuffers
 #define func_150DFCA8 updateVerticalTargetVelocity
 #define func_15086BD0 measureRouteNodeDistance

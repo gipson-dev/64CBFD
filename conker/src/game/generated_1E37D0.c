@@ -410,36 +410,38 @@ u8 *func_151B6928(u8 *actor, u8 *commands, s16 index) {
 }
 #undef NEXT_TRAIL_PACKET
 
-// Matched with guarded event/current register and return scheduling.
-void func_151B70B4(u8 *arg0, u8 *arg1, u8 arg2) {
+/* Disconnect a matching endpoint or follow its replacement in the event pair. */
+void func_151B70B4(u8 *owner, u8 *pair, u8 command) {
     u8 *link;
-    u8 *current;
-    u8 *first;
-    u8 event;
+    s32 current;
+    u32 first;
 
-    link = *(u8 **)(arg0 + 0x98);
-    event = arg2;
-    current = *(u8 **)link;
+    link = *(u8 **)(owner + 0x98);
+    first = *(u32 *)link;
+    current = (s32)first;
 
-    if (arg2 == 0) {
-        if (*(u8 **)arg1 != current) {
+    if (command == 0) {
+        if (*(u32 *)pair != first) {
             return;
         }
-        arg0[0x30] = 0;
-        *(u16 *)(arg0 + 0x1E) |= 8;
+        owner[0x30] = 0;
+        *(u16 *)(owner + 0x1E) |= 8;
+        /* Keep the flag store before the return, outside its delay slot. */
+        goto cleared;
+cleared:
         return;
     }
 
-    if (event == 0x2D) {
-        first = *(u8 **)arg1;
-        if (first == current) {
-            *(u8 **)link = *(u8 **)(arg1 + 4);
-            link[4] = arg1[9];
+    if (command == 0x2D) {
+        first = *(u32 *)pair;
+        if ((s32)first == current) {
+            *(s32 *)link = *(s32 *)(pair + 4);
+            link[4] = pair[9];
             return;
         }
-        if (*(u8 **)(arg1 + 4) == current) {
-            *(u8 **)link = first;
-            link[4] = arg1[8];
+        if (*(s32 *)(pair + 4) == current) {
+            *(u32 *)link = first;
+            link[4] = pair[8];
         }
     }
 }

@@ -1,0 +1,9 @@
+# Game linked endpoint event - 2026-12-28
+
+[handleLinkedEndpointEvent](../../conker/src/game/generated_1E37D0.c#L414) (func_151B70B4) now emits the complete 36-word routine from C. IDO matches 33 words directly. The 19 guards and two insertions from [Note 537](537-game-linked-endpoint-event-handler-match-20260929.md) become three guards without insertions. Two change the initial load and register copy at +0x18 and +0x20. The last exchanges the second endpoint comparison operands at +0x74.
+
+The owner points to a link at +0x98. The endpoint identities are 32-bit words. Command zero clears byte +0x30 and sets flag 8 when the first identity matches. The explicit jump to the return label keeps the flag store outside the return delay slot. Command 0x2D checks the first endpoint before the second. Read the selector after writing the replacement identity, since the records can overlap.
+
+[Verification](../../scripts/verify-linked-endpoint-event.py) compared the linked slot and surrounding function-pointer table bytes at ROM 0x22EE84. No direct J or JAL was found. Indirect dispatch and gameplay remain unverified. Retail and raw IDO code each passed 12,288 Unicorn cases across 512 command words, four match patterns and six layouts. The 32-bit native harness passed 12,288 cases per profile at -O0, -O2 and -O3 with trapping UBSan and strict aliasing disabled. Each profile rejected the wrong flag, selector and command.
+
+Against 068d2be47 all 16 other raw functions retained code and bindings. The existing pointer warning in the call to func_1516972C remains. All 808 native names verified. The full Make plan, 1,475 fitted objects, independent and production ELF with 20,292 symbols, map, binary and progress CSV matched the baseline. All 5,919 linked functions match without drift and 132 assembly entries remain. The 67,108,864-byte US ROM verified against SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a.
