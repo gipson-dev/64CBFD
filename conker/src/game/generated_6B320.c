@@ -38,7 +38,18 @@ void func_1503EA54(s32);
 void func_1503E82C(s32);
 void func_150A7DA0(f32 [4][4], u32, u32, u32);
 void func_150A8050(f32 [4][4], f32, f32, f32);
-void func_150A7CB0(u32 *, u32, u32, u32);
+#if defined(__sgi) && !defined(__GNUC__)
+void func_150A7CB0(u32 [4][4], u32, u32, u32);
+#else
+void func_150A7CB0(f32 [4][4], f32, f32, f32);
+
+/* The three packed scale fields hold IEEE float bits, including signed zero. */
+static f32 unpackElementScale(s32 word) {
+    f32 value;
+    memcpy(&value, &word, sizeof(value));
+    return value;
+}
+#endif
 void func_15043EC8(f32 [4][4], f32, f32, f32, f32, f32, f32);
 extern u8 *D_80084460[];
 void func_10004074(void *);
@@ -292,7 +303,12 @@ void func_1503E82C(s32 slot) {
                         func_150A8050(destination, ((f32 *)element)[12], ((f32 *)element)[13], ((f32 *)element)[14]);
                         func_150A7A48(destination, matrix, destination);
                         element = (struct04 *)D_800C6660[slot].unk0 + index;
-                        func_150A7CB0((u32 *)matrix, element->unk3C, element->unk40, element->unk44);
+#if defined(__sgi) && !defined(__GNUC__)
+                        func_150A7CB0((u32 (*)[4])matrix, element->unk3C, element->unk40, element->unk44);
+#else
+                        func_150A7CB0(matrix, unpackElementScale(element->unk3C),
+                                      unpackElementScale(element->unk40), unpackElementScale(element->unk44));
+#endif
                         func_150A7A48(matrix, destination, destination);
                     } else {
                         func_150A8050(destination, ((f32 *)element)[12], ((f32 *)element)[13], ((f32 *)element)[14]);

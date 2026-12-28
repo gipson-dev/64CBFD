@@ -1,5 +1,9 @@
 # Working Notes
 
+## Scale matrix calling convention and return slot - 2026-12-27
+
+[Note 4619](WORKING_NOTES/4619-game-scale-matrix-20261227.md) corrects the native scale arguments and recovers the retail return position in buildScaleMatrix. Two store guards remain. The ledger drops to 83,469 rows across 981 functions. All 5,919 linked C functions and the full US ROM still match.
+
 ## Game instruction scheduling screen - 2026-12-27
 
 [Note 4618](WORKING_NOTES/4618-game-scheduling-screen-20261227.md) identifies 34 candidates covering 364 guards from fresh IDO builds. Six more require separate object analysis. Matching totals are unchanged.

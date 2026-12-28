@@ -1,5 +1,9 @@
 # Update Log
 
+## Scale matrix calling convention and return slot - 2026-12-27
+
+[Note 4619](WORKING_NOTES/4619-game-scale-matrix-20261227.md) corrects the native scale arguments and recovers the retail return position in buildScaleMatrix. Two store guards remain. The ledger drops to 83,469 rows across 981 functions. All 5,919 linked C functions and the full US ROM still match.
+
 ## Game actor boundary loader direct match - 2026-12-27
 
 [Note 4617](WORKING_NOTES/4617-game-actor-boundary-loader-20261227.md) removes all 52 guards from loadActorBoundaryGroups. Compiler-only matches now total 4,321 of 5,246 in Game and 4,938 of 5,919 overall. The remaining 83,470 rows cover 981 functions. The full US ROM still matches retail.

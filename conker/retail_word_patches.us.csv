@@ -464,9 +464,8 @@ game_D5030,func_150A7B80,0x024,0xA4820000,0xA4880000,-,-,Use retail diagonal con
 game_D5030,func_150A7B80,0x028,0xA482000A,0xA488000A,-,-,Use retail diagonal constant register t0,,,false
 game_D5030,func_150A7B80,0x02C,0xA4820014,0xA4880014,-,-,Use retail diagonal constant register t0,,,false
 game_D5030,func_150A7B80,0x034,0xA482001E,0xA488001E,-,-,Use retail diagonal constant register t0,,,false
-game_D5160,func_150A7CB0,0x040,0xAC800038,0xE484003C,-,-,Store the floating identity element before returning,
-game_D5160,func_150A7CB0,0x044,0xE484003C,0x03E00008,-,-,Restore the retail return position,
-game_D5160,func_150A7CB0,0x048,0x03E00008,0xAC800038,-,-,Clear the final matrix word in the return delay slot,
+game_D5160,func_150A7CB0,0x040,0xAC800038,0xE484003C,-,-,Store the homogeneous scale identity before the return,,,false
+game_D5160,func_150A7CB0,0x048,0xE484003C,0xAC800038,-,-,Clear the last off-diagonal element in the return delay slot,,,false
 game_D5250,func_150A7DA0,0x004,0x44810000,0x44812000,-,-,Use retail diagonal constant register f4,,,false
 game_D5250,func_150A7DA0,0x00C,0xE4800000,0xE4840000,-,-,Use retail diagonal constant register f4,,,false
 game_D5250,func_150A7DA0,0x01C,0xE4800014,0xE4840014,-,-,Use retail diagonal constant register f4,,,false

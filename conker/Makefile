@@ -185,6 +185,8 @@ LDFLAGS = -T $(BUILD_DIR)/$(LD_SCRIPT) -Map $(TARGET).map -T undefined_syms.$(VE
 
 # Generated game slices whose retail objects were built without -g3
 # (delay slots filled; -O2 scheduling order).
+# Keep the scale matrix return at +0x44 with a filled delay slot.
+$(BUILD_DIR)/$(SRC_DIR)/game_D5160.c.o: OPT_FLAGS := -O2
 # Schedule the random state store in the return delay slot.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_21CAC0.c.o: OPT_FLAGS := -O2
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_21CAC0.c.o: RETAIL_PRIMARY_FLAGS := -Wo,-no_const_in_reg,-nordstore

@@ -1,9 +1,6 @@
 #include <ultra64.h>
 
-/* The o32 matrix helpers take float bit patterns in a1 through a3. */
-#define func_150A7CB0 func_150A7CB0_legacy_integer_scale
 #include "functions.h"
-#undef func_150A7CB0
 /* The loader writes a pointer to this slot. The shared header still declares an array. */
 #define D_800D3098 D_800D3098_legacy_array
 #include "variables.h"
@@ -195,7 +192,6 @@ void func_15017B20(ResourceRecord44C40 *records, s32 count) {
 }
 #undef OVERLAP_44C40
 
-void func_150A7CB0(f32 [4][4], f32, f32, f32);
 void func_150A7DA0(f32 [4][4], f32, f32, f32);
 void func_150A7A48(f32 [4][4], f32 [4][4], f32 [4][4]);
 void func_150A8050(f32 [4][4], f32, f32, f32);
