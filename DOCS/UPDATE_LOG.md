@@ -1,5 +1,9 @@
 # Update Log
 
+## Map trail emitter direct match - 2026-12-28
+
+[Note 4650](WORKING_NOTES/4650-game-map-trail-emitter-20261228.md) removes all ten guards from emitMapTrailParticles. The ledger contains 82,482 rows across 959 functions. All 5,919 linked functions and the complete US ROM match.
+
 ## Six-part effect direct match - 2026-12-28
 
 [Note 4649](WORKING_NOTES/4649-game-six-part-effect-20261228.md) removes all 22 scheduling guards from createSixPartEffect. The ledger contains 82,492 rows across 960 functions. All 5,919 linked functions and the complete US ROM match.

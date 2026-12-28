@@ -1,15 +1,16 @@
-"""Check the three IDO effect constant pools before rebinding .rodata."""
+"""Check the IDO effect constant pools before rebinding .rodata."""
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tools.pad_generated_object import ELF_HEADER, SECTION_HEADER, read_c_string
 
-# Big-endian float words from US offsets 0x244CD0, 0x24F000 and 0x24FF48.
+# Big-endian float words from US offsets 0x244CD0, 0x246EB4, 0x24F000 and 0x24FF48.
 POOLS = {
     "generated_EEE70": ("D_800A0210", "408147ae 3ecccccd bf666666 3dcccccd 3f666666"),
     "generated_1E6260": ("D_800AA540", "418a872b 3db43958 40c90fdb 422d3333 41f1999a "
                                       "3e4ccccd 3f4ccccd 3f19999a 358637bd"),
+    "game_131F30": ("D_800A23F4", "40eccccc 4122147b"),
     "game_2062D0": ("D_800AB488", "43eb8000 461de800 38d1b717 3a83126f"),
 }
 

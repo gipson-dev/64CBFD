@@ -526,6 +526,9 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_138520.c.o: $(SRC_DIR)/game/viewport_rend
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_138520.c.o: RETAIL_RODATA_SYMBOL := D_800A2CC0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_13D350.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A2E00_game
 # The map emitter and constructor share the same packet ABI.
+$(BUILD_DIR)/$(SRC_DIR)/game_131F30.c.o: RETAIL_RODATA_SYMBOL := D_800A23F4
+$(BUILD_DIR)/$(SRC_DIR)/game_131F30.c.o: RETAIL_EFFECT_POOL := 1
+$(BUILD_DIR)/$(SRC_DIR)/game_131F30.c.o: ../scripts/verify-game-effect-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game_131F30.c.o $(BUILD_DIR)/$(SRC_DIR)/game/generated_133190.c.o: include/game/map_trail.h
 $(BUILD_DIR)/$(SRC_DIR)/game_981E0.c.o \
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1048D0.c.o \

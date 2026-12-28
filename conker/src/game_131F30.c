@@ -454,7 +454,7 @@ typedef struct {
     u8 reserved16[2];
 } MapTrailHeader131F30;
 
-extern f32 D_800A23EC, D_800A23F0, D_800A23F4, D_800A23F8, D_800A23FC, D_800A2400;
+extern f32 D_800A23EC, D_800A23F0, D_800A23FC, D_800A2400;
 void func_151432BC(MapTrailSource131F30 *, f32 *, f32 *, f32 *, f32 *);
 void func_15143794(s16, s16, f32, vertex *);
 void *func_1515C2F0(MapTrailHeader131F30 *, s32, MapTrailPacket131F30 *, s32, u8, s32);
@@ -479,7 +479,6 @@ typedef struct { f32 bottom, top; MapTrailPacket131F30 packet; MapTrailHeader131
 /* Emit randomized trail particles while the local floating count exceeds one. */
 void func_151058B4(MapTrailRecord131F30 *record) {
     MapTrailEmitter131F30 *emitter;
-    f32 rangeScale, rangeBase;
     u32 first, second;
     MapTrailScratch131F30 scratch;
     f32 remaining;
@@ -514,14 +513,13 @@ void func_151058B4(MapTrailRecord131F30 *record) {
             scratch.packet.field38 = -1;
             scratch.packet.field39 = 0;
             scratch.header.position.y = (f32)emitter->source->y;
-            rangeScale = D_800A23F8;
-            rangeBase = D_800A23F4;
             do {
                 scratch.packet.byte1A = (u8)((u32)func_150ADA20() % 101U + 155);
                 scratch.header.count = (s8)(((u32)func_150ADA20() & 3) + 3);
                 func_151432BC(emitter->source, &scratch.header.position.x, &scratch.header.position.z, &scratch.top, &scratch.bottom);
                 scratch.header.duration = (s16)((u32)func_150ADA20() % 31U + 30);
-                scratch.packet.value = func_150ADA68() * rangeScale + rangeBase;
+                /* Retail base is 0x40ECCCCC, one binary32 step below 7.4f. */
+                scratch.packet.value = func_150ADA68() * 10.13f + 7.3999996f;
                 first = (u32)func_150ADA20();
                 second = (u32)func_150ADA20();
                 func_15143794((s16)(first & 255), (s16)(second % 22U - 54),
