@@ -875,24 +875,25 @@ s32 func_150A2D84(s32 viewIndex, s32 selector) {
     return func_150A1DA0(&query, (s32)&D_800D3098[selector], 0);
 }
 
-// Matched with guarded floating-point allocation and scheduling normalization.
+/* Return one on the plane or on its nonpositive side. */
 s32 func_150A2E4C(GeneratedCDE80Plane *plane, f32 value0, f32 value1,
                    f32 value2) {
-    volatile s16 *origin;
+    const volatile GeneratedCDE80Plane *origin;
     f32 factor0;
     f32 factor2;
     f32 result;
 
-    origin = &plane->origin0;
-    value0 = value0 - origin[0];
-    value1 = value1 - origin[1];
-    value2 = value1 - origin[2];
+    origin = plane;
+    value0 = value0 - origin->origin0;
+    value1 = value1 - origin->origin1;
+    /* Retail reuses the adjusted second coordinate and discards the fourth argument. */
+    value2 = value1 - origin->origin2;
 
-    factor2 = plane->coefficient2;
     factor0 = plane->coefficient1;
+    factor2 = plane->coefficient2;
     result = value2 * factor2 + value0 * factor0;
-    factor2 = plane->scale;
     factor0 = plane->coefficient0;
+    factor2 = plane->scale;
     result = result * factor2 - value1 * factor0;
     if (result <= 0.0f) {
         return 1;
