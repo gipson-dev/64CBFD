@@ -1123,4 +1123,6 @@
 
 #define func_1503CF20 loadMainResource
 
+#define func_1000C530 updatePackedAudioState
+
 #endif

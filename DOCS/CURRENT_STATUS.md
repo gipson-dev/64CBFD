@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Init packed audio state correction - 2026-12-27
+
+[Note 4611](WORKING_NOTES/4611-init-packed-audio-state-20261227.md) removes 34 of 36 guards from updatePackedAudioState and corrects the active state-2 refresh condition in C. The remaining 83,604 rows cover 986 functions. Compiler-only matches remain at 4,317 of 5,246 Game functions and 4,933 of 5,919 overall. The full US ROM still matches retail.
+
 ## Game main resource loader guard reduction - 2026-12-27
 
 [Note 4610](WORKING_NOTES/4610-game-main-resource-loader-20261227.md) removes 14 of 22 guards from loadMainResource. The remaining 83,638 rows cover 986 functions. Compiler-only matches remain at 4,317 of 5,246 Game functions and 4,933 of 5,919 overall. The full US ROM still matches retail.
