@@ -18149,12 +18149,10 @@ generated_20AE20,func_151E2404,0x0B8,0x80680007,0x80880007,-,-,Normalize complet
 generated_20AE20,func_151E2404,0x0C0,0x80690013,0x80890013,-,-,Normalize complete menu source/index a0-v1 allocation cycle,,,false
 generated_20AE20,func_151E2404,0x0C8,0x806A0016,0x808A0016,-,-,Normalize complete menu source/index a0-v1 allocation cycle,,,false
 generated_20AE20,func_151E2404,0x0D0,0x806B0006,0x808B0006,-,-,Normalize complete menu source/index a0-v1 allocation cycle,,,false
-generated_AC030,func_1507FEA0,0x028,0x90C2013A,0x90C3013A,-,-,Normalize actor child-state finisher compiler allocation and schedule,,,false
-generated_AC030,func_1507FEA0,0x02C,0x3C190000,0x24A20058,R_MIPS_HI16:D_800C35EA,-,Normalize actor child-state finisher compiler allocation and schedule,,,false
-generated_AC030,func_1507FEA0,0x030,0x10400002,0x3C190000,-,R_MIPS_HI16:D_800C35EA,Normalize actor child-state finisher compiler allocation and schedule,,,false
-generated_AC030,func_1507FEA0,0x034,0x244FFFFF,0x10600002,-,-,Normalize actor child-state finisher compiler allocation and schedule,,,false
-generated_AC030,func_1507FEA0,0x038,0xA0CF013A,0x246FFFFF,-,-,Normalize actor child-state finisher compiler allocation and schedule,,,false
-generated_AC030,func_1507FEA0,0x03C,0x24A20058,0xA0CF013A,-,-,Normalize actor child-state finisher compiler allocation and schedule,,,false
+generated_AC030,func_1507FEA0,0x020,0x24A20058,0x51C10031,-,-,Schedule state address after the marker branch and countdown load,,,false
+generated_AC030,func_1507FEA0,0x024,0x51C10030,0x8FBF0014,-,-,Schedule state address after the marker branch and countdown load,,,false
+generated_AC030,func_1507FEA0,0x028,0x8FBF0014,0x90C3013A,-,-,Schedule state address after the marker branch and countdown load,,,false
+generated_AC030,func_1507FEA0,0x02C,0x90C3013A,0x24A20058,-,-,Schedule state address after the marker branch and countdown load,,,false
 generated_AC030,func_1507FEA0,0x060,0x94440002,0x94450002,-,-,Normalize actor child-state finisher compiler allocation and schedule,,,false
 generated_AC030,func_1507FEA0,0x068,0x01034823,0x01032023,-,-,Normalize actor child-state finisher compiler allocation and schedule,,,false
 generated_AC030,func_1507FEA0,0x06C,0x0089082A,0x00A4082A,-,-,Normalize actor child-state finisher compiler allocation and schedule,,,false

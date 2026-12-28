@@ -1,5 +1,9 @@
 # Update Log
 
+## Game actor child state - 2026-12-28
+
+[Note 4737](WORKING_NOTES/4737-game-actor-child-state-20261228.md) reduces finishActorChildState from 15 guards to 13. Game retains 4,388 of 5,246 guard-free functions (83.64%) and the total is 5,007 of 5,919 (84.59%). The remaining 80,549 rows cover 912 functions (858 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game color effect initializer - 2026-12-28
 
 [Note 4736](WORKING_NOTES/4736-game-color-effect-initializer-20261228.md) records the removal of all 25 guards from appendColorEffect. Game now has 4,388 of 5,246 guard-free functions (83.64%) and the total is 5,007 of 5,919 (84.59%). The remaining 80,551 rows cover 912 functions (858 Game, 53 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

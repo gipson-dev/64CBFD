@@ -645,24 +645,26 @@ void func_1507FC2C(u8 *actor) {
 /* Advance or reset an actor's child state, then finish its update. */
 void func_1507FEA0(u8 *actor) {
     u8 *child = *(u8 **)(actor + 0x31C);
-    u8 *state = child + 0x58;
-    u8 countdown;
-    s32 timer;
+    u8 *state;
+    s16 timer;
     s32 tick;
     u16 count;
 
     if (child == NULL || actor[0x127] == 0xFF) {
         return;
     }
-    countdown = actor[0x13A];
-    if (countdown != 0) {
-        actor[0x13A] = countdown - 1;
+    /* The child may be absent. Form the state address only after the guard. */
+    state = child + 0x58;
+    tick = actor[0x13A];
+    if (tick != 0) {
+        actor[0x13A] = tick - 1;
     }
     if (state[0] == 1 && D_800C35EA != 1) {
         tick = D_800BE9E4;
         count = *(u16 *)(state + 2);
-        if (count < 0xFFFF - tick) {
-            *(u16 *)(state + 2) = count + tick;
+        /* The machine wraps subtraction before the signed comparison. */
+        if (count < (s32)(0xFFFFU - tick)) {
+            *(u16 *)(state + 2) = count + (u32)tick;
         }
     } else {
         *(u16 *)(state + 2) = 0;
@@ -676,9 +678,10 @@ void func_1507FEA0(u8 *actor) {
     if (timer != 0) {
         tick = D_800BE9E4;
         if (tick < timer) {
-            *(s16 *)(child + 0x66) = timer - tick;
+            *(s16 *)(child + 0x66) = (s16)((u32)timer - tick);
         } else {
             func_1507FF94(actor);
+            /* Reset can replace the child. Clear the replacement timer. */
             child = *(u8 **)(actor + 0x31C);
             *(s16 *)(child + 0x66) = 0;
         }
