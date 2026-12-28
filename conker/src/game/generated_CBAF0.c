@@ -50,6 +50,8 @@ void func_1000DE1C(s32, s32);
 s32 func_1509E730(s32 handle, s32 command, s32 *packet) {
     s32 enabled;
     switch (command) {
+        default:
+            goto unknownCommand;
         case 0:
             func_1000D96C(handle & 0xFFF, packet[2], packet[3]);
             return 1;
@@ -78,6 +80,7 @@ s32 func_1509E730(s32 handle, s32 command, s32 *packet) {
             func_1000E054(handle & 0xFFF, enabled);
             return 1;
     }
+unknownCommand:
     return 0;
 }
 

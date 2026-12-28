@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game audio script command dispatcher - 2026-12-27
+
+[Note 4621](WORKING_NOTES/4621-game-audio-script-command-20261227.md) removes all 80 guards from dispatchAudioScriptCommand. IDO now emits all 92 words directly. The ledger has 83,385 rows across 980 functions. All 5,919 linked functions and the complete US ROM still match.
+
 ## Game sequence catch-up prologue - 2026-12-27
 
 [Note 4620](WORKING_NOTES/4620-game-sequence-catchup-20261227.md) recovers four opening register saves in catchUpActiveSequence. Its guards fall from 17 to 13, leaving 83,465 rows across 981 functions. The fitted object and complete US ROM remain byte-identical.
