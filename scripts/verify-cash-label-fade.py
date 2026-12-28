@@ -1,4 +1,4 @@
-"""Check the signed cash fade, the remaining MULTU exchange and the retail caller."""
+"""Check the signed cash fade, direct MULTU code generation and the retail caller."""
 import csv
 from pathlib import Path
 import runpy
@@ -23,14 +23,10 @@ def compile_owner(tmp):
     raw, refs = payload(obj, NAME)
     fitted, bindings = payload(GAME / OBJ, NAME)
     assert len(raw) == len(fitted) == 204 and refs == bindings and len(refs) == 6
-    assert raw[:88] == fitted[:88] and raw[92:] == fitted[92:] and 88 not in refs
-    assert raw[88:92].hex() == '01040019' and fitted[88:92].hex() == '00880019'
+    assert raw == fitted and raw[88:92].hex() == '00880019'
     with (GAME / 'retail_word_patches.us.csv').open() as stream:
-        row, = [r for r in csv.DictReader(stream) if r['function'] == NAME]
-    assert row['filename'] == 'generated_203E20' and int(row['offset'], 0) == 88
-    assert int(row['expected'], 0) == 0x01040019 and int(row['replacement'], 0) == 0x00880019
-    assert row['omit'] == 'false' and not row['insert_after']
-    return obj, row
+        assert not any(r['function'] == NAME for r in csv.DictReader(stream))
+    return obj
 
 
 def controls(body):
@@ -54,14 +50,14 @@ def controls(body):
 
 
 def verify(tmp):
-    obj, row = compile_owner(tmp)
+    obj = compile_owner(tmp)
     guest.configure(GAME.parent, tmp, obj)
     sections, _ = runpy.run_path(str(Path(__file__).with_name('verify-assembly-inventory.py')))['read_elf'](
         (GAME / 'build/conker.us.elf').read_bytes())
     assert sections['.game'][1] == guest.rom[0x2d4b0:0x2275e0]
     words = guest.raw_words()
-    assert [i for i, (a, b) in enumerate(zip(words, guest.truth)) if a != b] == [22]
-    # Replay the original helper chain with the current manifest and fresh owner.
+    assert words == guest.truth
+    # Replay the original helper chain without the historical guards.
     seen = set()
 
     class Coverage(guest.Oracle):
@@ -70,7 +66,7 @@ def verify(tmp):
             seen.update(self.visits)
             return result
 
-    with patch.object(guest.source, 'NEW_GUARDS', [row]), patch.object(guest, 'Oracle', Coverage):
+    with patch.object(guest.source, 'NEW_GUARDS', []), patch.object(guest, 'Oracle', Coverage):
         report = guest.run_connected()
     # Word 14 duplicates the delay-slot load at 11. The taken branch lands at
     # 15 and the early return at 12 skips it on both rejection paths.

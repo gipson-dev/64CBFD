@@ -297,8 +297,8 @@ s32 func_151D7000(u8 *owner) {
     if (*(s32 *)actor == 0 || label[4] != actor[0x3B]) return 0;
     remaining = *(s16 *)(owner + 0xE);
     if (remaining < *(s16 *)(label + 0xC)) {
-        /* Clamp the signed low halfword before passing the alpha byte. */
-        opacity = remaining * *(s16 *)(label + 0xE);
+        /* Multiply as unsigned words, then clamp the signed low halfword. */
+        opacity = (u32)*(s16 *)(label + 0xE) * *(s16 *)(owner + 0xE);
         if (opacity < 0) opacity = 0;
     } else {
         opacity = 255;
