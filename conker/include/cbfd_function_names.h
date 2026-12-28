@@ -1089,4 +1089,6 @@
 
 #define func_151BC370 emitRadialMotionParticle
 
+#define func_15084D70 selectActorSpawnPoint
+
 #endif

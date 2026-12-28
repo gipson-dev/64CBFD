@@ -100,8 +100,9 @@ s32 func_15084D70(s32 slot, s32 selection, s32 useAlternate, s16 *pos, f32 *view
         if (D_800BE616 && D_800D18A8) {
 
             team = PLACEMENT_TEAM(&D_800CC2D0[slot]);
-            count = best = 0;
             mask = team == 0 ? D_800D2120 : D_800D2124;
+            /* Start the candidate scan after selecting the team mask. */
+            best = count = 0;
             for (index = 0; index < D_800D2128; index++) {
                 if ((1U << index) & mask) {
                     candidates[count++] = index;
