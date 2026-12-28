@@ -3,6 +3,9 @@
 #include "functions.h"
 #include "variables.h"
 
+/* The fourth argument passes the float heading in a3 as its original bits. */
+s32 func_1000A420(s32, s32, s32, f32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *);
+
 /* Generated placeholder declarations. */
 s32 func_1000ECCC();
 s32 func_1000EFB4(struct57 *arg0, s32 arg1, s32 *arg2, struct11 *arg3,
@@ -445,7 +448,7 @@ s32 func_1000F6B8(s32 arg0, s16 arg1, s16 arg2, s16 arg3, void *arg4, s16 arg5, 
         selectedDx,
         selectedDy,
         selectedDz,
-        selected->unk18,
+        *(f32 *)&selected->unk18,
         arg1 - selected->unk0,
         arg2 - selected->unk4,
         arg3 - selected->unk8,
@@ -1195,30 +1198,33 @@ s32 func_1001147C(u16 arg0) {
     return -1;
 }
 
-void func_100114D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 *arg6, s32 *arg7, s32 *arg8) {
+void func_100114D0(s32 x, s32 y, s32 z, s32 scale, s32 nearRangeFlags, s32 farRange,
+                   s32 *panOut, s32 *volumeOut, s32 *distanceOut) {
     struct00 *entry;
     struct00 *selected;
     u32 count;
     u32 limit;
     u32 index;
     u32 distance;
-    u32 nearest;
-    s32 dx;
-    s32 dy;
-    s32 dz;
     s32 result;
+    u32 nearest;
+    u32 dx;
+    u32 dy;
+    u32 dz;
 
+    /* The count is the last valid index. Zero selects listener zero directly. */
     count = D_80082FA0;
     selected = D_80041F68;
     if (count != 0) {
         limit = count;
+        nearest = 0xFFFFFFFFU;
         entry = D_80041F68;
-        nearest = -1;
         index = 0;
         do {
-            dx = arg0 - entry->unkC;
-            dy = arg1 - entry->unk10;
-            dz = arg2 - entry->unk14;
+            /* Retail compares the low 32 bits of the squared distance. */
+            dx = (u32)x - entry->unkC;
+            dy = (u32)y - entry->unk10;
+            dz = (u32)z - entry->unk14;
             distance = (dx * dx) + (dy * dy) + (dz * dz);
             if (distance < nearest) {
                 nearest = distance;
@@ -1230,19 +1236,19 @@ void func_100114D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     }
 
     func_1000A420(
-        arg0 - selected->unkC,
-        arg1 - selected->unk10,
-        arg2 - selected->unk14,
-        selected->unk18,
-        arg0 - selected->unk0,
-        arg1 - selected->unk4,
-        arg2 - selected->unk8,
-        arg4,
-        arg5,
-        arg6,
+        (s32)((u32)x - selected->unkC),
+        (s32)((u32)y - selected->unk10),
+        (s32)((u32)z - selected->unk14),
+        *(f32 *)&selected->unk18,
+        (s32)((u32)x - selected->unk0),
+        (s32)((u32)y - selected->unk4),
+        (s32)((u32)z - selected->unk8),
+        nearRangeFlags,
+        farRange,
+        panOut,
         &result,
-        arg8);
-    *arg7 = ((u32)result * arg3) >> 15;
+        distanceOut);
+    *volumeOut = ((u32)result * scale) >> 15;
 }
 extern f32 D_8002C400;
 extern f32 D_8002C404;

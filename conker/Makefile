@@ -1223,10 +1223,12 @@ $(BUILD_DIR)/$(SRC_DIR)/init_EB00.c.o: \
 		$(SRC_DIR)/init_EB00.c $(RETAIL_LAYOUT) ../tools/pad_c_object.py ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) -Wo,-loopunroll,0 $(MIPSBIT) -o $@.nounroll.compact $<
+	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -Wo,-no_const_in_reg -o $@.listener.compact $<
 	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) init_EB00 $@.padded.s \
-		--function-object func_1000FEF0=$@.nounroll.compact --word-patches retail_word_patches.us.csv
+		--function-object func_1000FEF0=$@.nounroll.compact \
+		--function-object func_100114D0=$@.listener.compact --word-patches retail_word_patches.us.csv
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
-	rm -f $@.compact $@.nounroll.compact $@.padded.s
+	rm -f $@.compact $@.nounroll.compact $@.listener.compact $@.padded.s
 
 $(BUILD_DIR)/$(SRC_DIR)/debugger/debugger.c.o: retail_word_patches.us.csv
 $(BUILD_DIR)/$(SRC_DIR)/debugger_257350.c.o: retail_word_patches.us.csv

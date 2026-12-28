@@ -639,6 +639,7 @@
 
 #define func_151137D4 drawActorPass
 
+#define func_100114D0 queryNearestListenerSpatialAudio
 #define func_1000FEF0 findSoundHandleSlot
 
 #define func_1501E73C normalizeGroupActorChannels
