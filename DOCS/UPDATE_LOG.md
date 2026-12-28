@@ -1,5 +1,9 @@
 # Update Log
 
+## Init planar audio pan scheduling - 2026-12-28
+
+[Note 4692](WORKING_NOTES/4692-init-planar-audio-pan-scheduling-20261228.md) retires all 26 guards from encodePlanarAudioPan. Init now has 438 guard-free functions. The total is 4,991 of 5,919 (84.32%). The remaining 81,257 rows cover 928 functions (873 Game, 54 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game sprite packed counter scheduling - 2026-12-28
 
 [Note 4691](WORKING_NOTES/4691-game-sprite-packed-counter-scheduling-20261228.md) removes 5 of 20 guards from updateSpritePackedCounter. Game retains 4,373 guard-free functions and the total is 4,990 of 5,919 (84.30%). The remaining 81,283 rows cover 929 functions (873 Game, 55 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.

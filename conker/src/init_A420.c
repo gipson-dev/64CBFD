@@ -10,7 +10,7 @@ s32 func_1000A420(s32 arg0, s32 arg1, s32 arg2, f32 arg3, s32 arg4,
 s32 func_1000A750(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4,
                   s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9,
                   s32 *argA, s32 *argB, s32 *argC);
-s32 func_1000B060(f32 arg0, f32 arg1, s32 arg2);
+s32 func_1000B060(f32 x, f32 z, s32 cameraAngle);
 /* End generated placeholder declarations. */
 
 void func_1000E40C(s32, s32);
@@ -208,40 +208,43 @@ s32 func_1000A750(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4,
                          pathX - arg5, pathY - arg6, pathZ - arg7, arg8,
                          arg9, argA, argB, argC);
 }
-s32 func_1000B060(f32 arg0, f32 arg1, s32 arg2) {
-    s16 phi_a1;
-    f32 sp18;
-    s16 temp_t8;
-    f64 temp_f6;
-    s8 temp_t9;
-    s16 phi_v1_2;
+s32 func_1000B060(f32 x, f32 z, s32 cameraAngle) {
+    s16 angle;
+    s16 rearFlag;
+    f32 direction;
+    s16 heading;
+    s32 scaledAngle;
+    s16 relative;
 
-    sp18 = sqrtf((arg0 * arg0) + (arg1 * arg1));
-    if (D_8002C214 < sp18) {
-        sp18 = arg0 / sp18;
+    direction = sqrtf(x * x + z * z);
+    if (D_8002C214 < direction) {
+        direction = x / direction;
     }
-    phi_a1 = 128;
-    temp_f6 = func_150487E0(sp18) * D_8002C218;
-    phi_v1_2 = temp_f6;
-    if (0.0f < arg1) {
-        temp_t8 = temp_f6;
-        if ((s32)temp_t8 < 0) {
-            phi_v1_2 = (s16)(-128 - temp_t8);
+    rearFlag = 0x80;
+    scaledAngle = func_150487E0(direction) * D_8002C218;
+    angle = scaledAngle;
+    if (z > 0.0f) {
+        heading = scaledAngle;
+        if (heading < 0) {
+            angle = -128 - heading;
         } else {
-            phi_v1_2 = (s16)(128 - temp_t8);
+            angle = 128 - heading;
         }
     }
-    temp_t9 = phi_v1_2 + arg2;
-    phi_v1_2 = temp_t9;
-    if ((phi_v1_2 >= 96) || (phi_v1_2 < -96)) {
-        phi_v1_2 = 0;
-    } else if ((s32)phi_v1_2 >= 32) {
-        phi_v1_2 = (s16)(0x5F - phi_v1_2);
-    } else if ((s32)phi_v1_2 < -32) {
-        phi_v1_2 = (s16)(-0x5F - phi_v1_2);
+
+    /* Wrap the camera-relative heading to a signed 256-step turn.
+     * Keep both narrowing steps for IDO's signed-byte register schedule. */
+    relative = (s8)(s16)(angle + (u32)cameraAngle);
+    angle = (s8)relative;
+    if (angle >= 96 || angle < -96) {
+        angle = 0;
+    } else if (angle >= 32) {
+        angle = 95 - angle;
+    } else if (angle < -32) {
+        angle = -95 - angle;
     } else {
-        phi_v1_2 += phi_v1_2;
-        phi_a1 = 0;
+        rearFlag = 0;
+        angle += angle;
     }
-    return (phi_v1_2 + 64) | phi_a1;
+    return (angle + 64) | rearFlag;
 }

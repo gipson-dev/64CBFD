@@ -1027,32 +1027,6 @@ init_B1B0,func_1000C7E8,0x13C,0x27BD0018,0x8FBF0014,-,-,Normalize the recovered 
 init_B1B0,func_1000C7E8,0x140,0x03E00008,0x27BD0018,-,-,Normalize the recovered spatial-volume callback to retail register allocation and instruction schedule,,,false
 init_B1B0,func_1000C7E8,0x144,0x00000000,0x03E00008,-,-,Normalize the recovered spatial-volume callback to retail register allocation and instruction schedule,,,false
 init_EB00,func_1000F568,0x0B8,0x008C6824,0x004C6824,-,-,Use the identical availability copy in v0 instead of a0 for the initial bit test,,,false
-init_A420,func_1000B060,0x044,0xA7A5001E,0xA7A5001C,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false
-init_A420,func_1000B060,0x060,0x46328082,0x46328102,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false
-init_A420,func_1000B060,0x064,0x44803000,0x44804000,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false
-init_A420,func_1000B060,0x068,0x87A5001E,0x87A5001C,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false
-init_A420,func_1000B060,0x070,0x460E303C,0x460E403C,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false
-init_A420,func_1000B060,0x078,0x4620110D,0x4620218D,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false
-init_A420,func_1000B060,0x07C,0x44042000,0x44043000,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false
-init_A420,func_1000B060,0x0C8,0x006D1821,0x006D7821,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false
-init_A420,func_1000B060,0x0CC,0x00037600,0x000FC600,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false
-init_A420,func_1000B060,0x0D0,0x000E7E03,0x0018CE03,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false
-init_A420,func_1000B060,0x0D4,0x29E10060,0x2B210060,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false
-init_A420,func_1000B060,0x0DC,0x01E01825,0x03201825,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false
-init_A420,func_1000B060,0x0E0,0x29E1FFA0,0x2B21FFA0,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false
-init_A420,func_1000B060,0x0FC,0x2418005F,0x2408005F,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false
-init_A420,func_1000B060,0x100,0x03031823,0x01031823,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false
-init_A420,func_1000B060,0x104,0x0003CC00,0x00034C00,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false
-init_A420,func_1000B060,0x10C,0x00191C03,0x00091C03,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false
-init_A420,func_1000B060,0x118,0x2409FFA1,0x240BFFA1,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false
-init_A420,func_1000B060,0x11C,0x01231823,0x01631823,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false
-init_A420,func_1000B060,0x120,0x00035400,0x00036400,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false
-init_A420,func_1000B060,0x128,0x000A1C03,0x000C1C03,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false
-init_A420,func_1000B060,0x130,0x00036400,0x00037400,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false
-init_A420,func_1000B060,0x134,0x000C1C03,0x00002825,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false
-init_A420,func_1000B060,0x138,0x00002825,0x000E1C03,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false
-init_A420,func_1000B060,0x13C,0x246E0040,0x24780040,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false
-init_A420,func_1000B060,0x140,0x01C51025,0x03051025,-,-,Normalize the recovered directional encoder to retail local and register allocation,,,false
 init_EB00,func_100114D0,0x024,0x3C030000,0x3C020000,R_MIPS_HI16:D_80082FA0,R_MIPS_HI16:D_80082FA0,Keep the listener index in v0 until the loop limit copy,,,false
 init_EB00,func_100114D0,0x028,0x8C630000,0x8C420000,R_MIPS_LO16:D_80082FA0,R_MIPS_LO16:D_80082FA0,Keep the listener index in v0 until the loop limit copy,,,false
 init_EB00,func_100114D0,0x034,0x1060001F,0x1040001F,-,-,Keep the listener index in v0 until the loop limit copy,,,false
