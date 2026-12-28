@@ -70,7 +70,7 @@ def guest(code, entry, table, layout):
 
 
 def check_renderer(obj, symbols):
-    assert verify_pool(obj)['complete_owner_functions'] == 37
+    assert verify_pool(obj)['complete_owner_functions'] == 36
     original = obj.read_bytes()
     sections, _ = _sections(original)
     offsets = {name: header[4] for _, name, header in sections}

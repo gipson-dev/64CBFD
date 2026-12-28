@@ -13,13 +13,14 @@ from tools.experiments.game_actor_state_tick_integration import elf_slot_offset,
 from tools.experiments.game_path_heading_turn_roles import bound_blob
 from tools.tests import game_paired_oscillation_emitter_1515ab88_guest as guest
 from tools.tests import game_paired_oscillation_emitter_1515ab88_native as native
-from tools.check_record_display_list_renderer_151582c8_pool import verify as verify_pool
+from tools.check_record_display_list_renderer_151582c8_pool import _sections, verify as verify_pool
 
 from tools.tests import game_paired_oscillation_emitter_1515ab88_connected as connected
 from tools.experiments.game_actor_classifier_candidates import sections
-from tools.experiments.game_paired_oscillation_emitter_1515ab88_block import bind_literals
+
 
 UNIT = 'src/game/generated_185560.c'
+EMITTER = 'src/game/paired_oscillations.c'
 TARGET = 'build/' + UNIT + '.o'
 ELF = (GAME / 'build/conker.us.elf').read_bytes()
 ROM = (GAME / 'conker.us.bin').read_bytes()
@@ -56,17 +57,9 @@ def sdk32(tmp):
     asm = tmp / 'rows.S'
     asm.write_text(f'.section .rodata\n.balign 4\n.global rows\nrows:\n.incbin "{fixture}"\n'
                    '.section .note.GNU-stack,"",@progbits\n')
-    source = (GAME / UNIT).read_text()
-    body = '#include <ultra64.h>\n#include "structs.h"\nextern f32 D_800BE9A4;\n'
-    body += 'f32 func_150ADA68(void);s32 func_150ADA20(void);void*memcpy(void*,const void*,u32);\n'
-    for name in ('OscillationVector15159890', 'OscillationPayload151596BC',
-                 'PairedEmitter1515AB88', 'PairedEmitterRequest1515AB88'):
-        end = source.index('} ' + name + ';') + len(name) + 3
-        body += source[source.rfind('typedef struct', 0, end):end] + '\n'
-    body += 'void *func_15130280(void *, u8, void *, s32, u8, s32);\n'
-    start = source.index('void func_1515AB88(')
-    body += source[start:source.index('\n}', start)+2]
-    runtime = native.RUNTIME + native.START.replace(
+    body = (GAME / EMITTER).read_text()
+    runtime = native.RUNTIME.replace('void*memcpy(void*d,const void*s,u32 n)',
+                                     'void*memcpy(void*d,const void*s,size_t n)') + native.START.replace(
         'void _start(void)', '__attribute__((force_align_arg_pointer)) void _start(void)')
     variants = [(body, opt) for opt in ('-O0', '-O2', '-O3')]
     for old, new in [('0x4000 | 0x8000', '0x8000'), ('? 0x40 : 0', '? 0x80 : 0'),
@@ -91,31 +84,47 @@ def verify(tmp):
                if '/cc -c ' in line and ' -o ' + TARGET + '.compact ' in line)
     obj = tmp / 'owner.o'
     subprocess.run(cmd[:-2] + [obj, UNIT], cwd=GAME, check=True)
-    verify_pool(obj)
+    command, = [shlex.split(step) for line in plan.splitlines() for step in line.split(' && ')
+                if step.startswith('../ido/') and step.endswith(' ' + EMITTER)]
+    base = 'D_800A6414'
+    assert f'--literal-object {base}={command[-2]}' in plan
+    emitter = tmp / 'emitter.o'
+    subprocess.run(command[:-2] + [emitter, EMITTER], cwd=GAME, check=True)
+    report = verify_pool(obj, emitter=emitter)
+    assert report['emitter_verified'] and report['complete_owner_functions'] == 37
     name = 'func_1515AB88'
-    raw, refs = payload(obj, name)
+    raw, refs = payload(emitter, name)
     assert len(raw) == 1028 and len(refs) == 24
-    pool = sections(obj)['.rodata'][1]
-    fitted, bindings, literals = bind_literals(raw, refs, pool)
-    assert (fitted, bindings) == payload(GAME / TARGET, name)
-    for literal in literals:
-        pos = elf_slot_offset(ELF, SYMS[literal['retail_symbol']], 4)
-        off = literal['pool_offset']
-        assert ELF[pos:pos+4] == pool[off:off+4]
+    pool = sections(emitter)['.rodata'][1]
+    assert SYMS[base] == 0x800A6414
+    pos = elf_slot_offset(ELF, SYMS[base], 12)
+    assert ELF[pos:pos+12] == pool[:12] == ROM[0x2275E0+0x238F4:0x2275E0+0x23900]
+    fitted, bindings = payload(GAME / TARGET, name)
+    translated = {i: [(kind, base if sym == '.rodata' else sym) for kind, sym in rows]
+                  for i, rows in refs.items()}
+    assert fitted == raw and list(translated.items()) == list(bindings.items())
     with (GAME / 'retail_word_patches.us.csv').open() as stream:
-        guards = [r for r in csv.DictReader(stream) if r['function'] == name]
-    assert [int(r['offset'], 0) for r in guards] == list(range(372, 396, 4))
-    for row in guards:
-        at = int(row['offset'], 0)
-        assert refs[at][0][1] == '.rodata'
-        assert raw[at:at+4] == struct.pack('>I', int(row['expected'], 0))
-        assert fitted[at:at+4] == struct.pack('>I', int(row['replacement'], 0))
+        assert not any(r['function'] == name for r in csv.DictReader(stream))
+    from tools.check_record_display_list_renderer_151582c8_pool import _sections
+    data = emitter.read_bytes()
+    offsets = {label: hdr[4] for _, label, hdr in _sections(data)[0]}
+    bad = tmp / 'mutated.o'
+    for section, delta in [('.text', 372), ('.rodata', 0), ('.rodata', 4), ('.rodata', 8),
+                           ('.rodata', 12), ('.rel.text', 3)]:
+        at = offsets[section] + delta
+        bad.write_bytes(data[:at] + bytes([data[at] ^ 1]) + data[at+1:])
+        try:
+            verify_pool(obj, emitter=bad)
+        except ValueError:
+            continue
+        raise AssertionError((section, delta, 'corrupt emitter accepted'))
     for fn, size in [(name, 1028), ('func_150ADA20', 72), ('func_150ADA68', 100),
                      ('func_15130280', 244), ('memcpy', 44), ('func_15149264', 180)]:
         (tmp / f'original-{fn}.bin').write_bytes(linked(SYMS[fn], size))
     with patch.object(guest.r, 'O', tmp):
         assert tuple(bound_blob(fitted, bindings, SYMS)) == guest.truth()
-        direct = tuple(bound_blob(raw, refs, {**SYMS, '.rodata': guest.POOLBASE}))
+        direct = tuple(bound_blob(raw, refs, {**SYMS, '.rodata': SYMS[base]}))
+        assert direct == guest.truth()
         images = [('retail', guest.truth()), ('raw', direct)]
         for case in guest.corpus():
             guest.compare(case, images)

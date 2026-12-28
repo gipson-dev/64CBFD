@@ -62,7 +62,8 @@ S_FILES   := $(filter-out $(GENERATED_SLICE_ASM_FILES),$(S_FILES))
 # Literal units contribute to existing slices and have no standalone link slots.
 RADIAL_LITERAL_UNITS := radial_spray effect_payload
 RADIAL_LITERAL_SOURCES := $(addprefix $(SRC_DIR)/game/,$(addsuffix .c,$(RADIAL_LITERAL_UNITS)))
-EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game/surface_emitter.c \
+EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/paired_oscillations.c \
+                          $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game/surface_emitter.c \
                           $(SRC_DIR)/game/motion_sampler.c $(SRC_DIR)/game/height_fade.c $(SRC_DIR)/game/ground_emitter.c $(SRC_DIR)/game/child_emission.c \
                           $(SRC_DIR)/game/owner_mode.c $(SRC_DIR)/game/surface_effect.c $(SRC_DIR)/game/extended_owner_packet.c $(SRC_DIR)/game/owner_position_effect.c $(SRC_DIR)/game/actor_trail_effect.c $(SRC_DIR)/game/actor_trail_player_effect.c \
                           $(SRC_DIR)/game/viewport_renderer.c $(SRC_DIR)/game/six_point_trail.c $(SRC_DIR)/game/timed_oscillation.c \
@@ -850,6 +851,9 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_18A8F0.c.o: RETAIL_PRIMARY_FLAGS := -Wo,-
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_18A8F0.c.o: RETAIL_UNROLLED_FUNCTIONS := func_1515D914 func_1515E544
 
 # Verify the retained 48-byte literal pool and complete record-renderer owner before padding.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_185560.c.o: private RETAIL_LITERAL_UNITS := paired_oscillations
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_185560.c.o: private RETAIL_LITERAL_paired_oscillations := D_800A6414
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_185560.c.o: $(SRC_DIR)/game/paired_oscillations.c include/game/oscillation.h include/structs.h
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_185560.c.o: RETAIL_POOL_CHECK := check_record_display_list_renderer_151582c8_pool.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_185560.c.o: ../tools/check_record_display_list_renderer_151582c8_pool.py ../tools/experiments/game_record_display_list_renderer_151582c8_manifest.json
 

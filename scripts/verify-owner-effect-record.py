@@ -35,7 +35,7 @@ def native(tmp, selected):
 
 
 def check_pool(raw, tmp):
-    assert gate.verify(raw)["complete_owner_functions"] == 37
+    assert gate.verify(raw)["complete_owner_functions"] == 36
     data = raw.read_bytes()
     sections, _ = gate._sections(data)
     offsets = {name: section[4] for _, name, section in sections}
