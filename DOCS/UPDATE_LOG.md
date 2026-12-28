@@ -1,5 +1,9 @@
 # Update Log
 
+## Game surface effect - 2026-12-28
+
+[Note 4634](WORKING_NOTES/4634-game-surface-effect-20261228.md) removes all 12 guards from emitSurfaceSample. The ledger has 83,034 rows across 971 functions. All 5,919 linked functions and the complete US ROM still match.
+
 ## Game extended owner packet - 2026-12-28
 
 [Note 4633](WORKING_NOTES/4633-game-extended-owner-packet-20261228.md) removes all 66 guards from attachExtendedOwnerPacket. The ledger has 83,046 rows across 972 functions. All 5,919 linked functions and the complete US ROM still match.

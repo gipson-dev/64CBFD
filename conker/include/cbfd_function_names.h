@@ -1146,5 +1146,6 @@
 #define func_1519F4F0 updateSideEffectRing
 #define func_151B6254 updateOwnerSineScale
 #define func_151B9690 emitRadialSprite
+#define func_150F695C emitSurfaceSample
 
 #endif
