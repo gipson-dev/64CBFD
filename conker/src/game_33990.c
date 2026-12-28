@@ -529,6 +529,7 @@ void func_15007750(s32 arg0) {
 void func_15007778(void) {
     s32 i;
     u8 *cursor;
+    u8 *end;
 
     D_800BE3F8.unk8 = -1;
     D_800BE3F8.unk18 = -1;
@@ -540,18 +541,21 @@ void func_15007778(void) {
     D_800BE3DE = 0;
     D_80082BC0 = 1;
 
+    /* Reload the menu buffer for each byte, including when the write aliases its pointer. */
     i = 0;
     for (;;) {
         ((u8 *)D_800D2E4C)[i++] = 0;
-        if (i >= 27) {
-            break;
+        if (i < 27) {
+            continue;
         }
+        break;
     }
 
+    end = D_800D2E60 + 9;
     cursor = D_800D2E60;
     do {
         *cursor++ = 0;
-    } while (cursor < D_800D2E60 + 9);
+    } while (cursor < end);
 
     D_800BE3D8.byte0 = D_800BE3D8.byte1 = D_800BE3D8.byte2 = D_800BE3D8.byte3 = -1;
 }

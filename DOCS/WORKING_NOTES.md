@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game menu selection reset - 2026-12-28
+
+[Note 4699](WORKING_NOTES/4699-game-menu-selection-reset-scheduling-20261228.md) removes nine of 23 guards from resetMenuSelections. The compiler-only count remains 4,994 of 5,919 (84.37%). The remaining 81,167 rows cover 925 functions (870 Game, 54 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
+
 ## Game texture tile scan - 2026-12-28
 
 [Note 4698](WORKING_NOTES/4698-game-texture-tile-scan-scheduling-20261228.md) removes seven of 28 guards from findTextureTileRun. The compiler-only count remains 4,994 of 5,919 (84.37%). The remaining 81,176 rows cover 925 functions (870 Game, 54 Init and one Debugger). All 5,919 linked functions and the complete US ROM match.
