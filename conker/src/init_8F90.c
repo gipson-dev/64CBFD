@@ -1013,12 +1013,13 @@ s32 func_1000A03C(void) {
         D_8003E384 = 0;
     }
 }
+
+/* Recycle only nodes with both state bytes clear. */
 void func_1000A348(void) {
     struct54 *current;
     struct54 *next;
-    struct54 *free;
-    struct54 *free_head;
-    struct54 *free_next;
+    struct54 *freeHead;
+    struct54 *successor;
     u32 *release;
 
     current = (struct54 *)D_800406A0.unk4;
@@ -1039,17 +1040,17 @@ void func_1000A348(void) {
                 current->unk4->unk0 = current->unk0;
             }
 
-            free = D_800406A0.unk10;
-            if (free != NULL) {
-                current->unk4 = free;
-                free_head = free;
-                current->unk0 = free->unk0;
-                free_next = free->unk0;
-                if (free_next == NULL) {
-                    free_head->unk0 = current;
+            freeHead = D_800406A0.unk10;
+            if (freeHead != NULL) {
+                /* Insert immediately after the free head, preserving its successor. */
+                current->unk0 = freeHead->unk0;
+                current->unk4 = freeHead;
+                successor = freeHead->unk0;
+                if (successor == NULL) {
+                    freeHead->unk0 = current;
                 } else {
-                    free_next->unk4 = current;
-                    free_head->unk0 = current;
+                    successor->unk4 = current;
+                    freeHead->unk0 = current;
                 }
             } else {
                 D_800406A0.unk10 = current;

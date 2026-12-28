@@ -542,6 +542,7 @@
 #define func_1600078C drawDebuggerMemoryView
 
 #define func_10009400 runAudioThread
+#define func_1000A348 recycleReleasedResourceNodes
 
 #define func_151B9214 updateTimedOscillation
 
