@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game plane slopes - 2026-12-28
+
+[Note 4644](WORKING_NOTES/4644-game-plane-slopes-20261228.md) removes all 45 guards from solveTrianglePlaneSlopes. The ledger has 82,579 rows across 963 functions. All 5,919 linked functions and the complete US ROM still match.
+
 ## Game EEPROM reader - 2026-12-28
 
 [Note 4643](WORKING_NOTES/4643-game-eeprom-reader-20261228.md) reduces readEepromSavePage from 13 to 6 guards. The ledger has 82,624 rows across 964 functions. All 5,919 linked functions and the complete US ROM still match.

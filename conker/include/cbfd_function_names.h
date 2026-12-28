@@ -1158,5 +1158,6 @@
 #define func_15174BF0 spawnJitteredGroundParticles
 #define func_151A5660 emitHeightSampledRegionParticles
 #define func_15006590 readEepromSavePage
+#define func_1510E388 solveTrianglePlaneSlopes
 
 #endif

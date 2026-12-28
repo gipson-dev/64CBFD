@@ -240,7 +240,7 @@ s32 func_1510E388(void *indirectVertices, void *packedVertices,
     s32 last;
     s32 accepted;
     f32 x1, y1, z1, x2, y2, z2;
-    f32 right, left;
+    f32 left, right;
     f32 result;
 
     if (indirectVertices == NULL && packedVertices == NULL) {
@@ -256,32 +256,30 @@ s32 func_1510E388(void *indirectVertices, void *packedVertices,
         if (packedVertices != NULL) {
             b = (s16 *)((u8 *)packedVertices + next * 6);
             a = (s16 *)((u8 *)packedVertices + j * 6);
-            c = (s16 *)((u8 *)packedVertices + last * 6);
             x1 = (s32)b[0] - a[0];
             y1 = (s32)b[1] - a[1];
             z1 = (s32)b[2] - a[2];
+            c = (s16 *)((u8 *)packedVertices + last * 6);
             x2 = (s32)c[0] - a[0];
             y2 = (s32)c[1] - a[1];
             z2 = (s32)c[2] - a[2];
         } else {
-            b = ((s16 **)indirectVertices)[next];
-            a = ((s16 **)indirectVertices)[j];
-            c = ((s16 **)indirectVertices)[last];
-            x1 = (s32)b[0] - a[0];
-            y1 = (s32)b[1] - a[1];
-            z1 = (s32)b[2] - a[2];
-            x2 = (s32)c[0] - a[0];
-            y2 = (s32)c[1] - a[1];
-            z2 = (s32)c[2] - a[2];
+            s16 **vertices = indirectVertices;
+            x1 = (s32)vertices[next][0] - vertices[j][0];
+            y1 = (s32)vertices[next][1] - vertices[j][1];
+            z1 = (s32)vertices[next][2] - vertices[j][2];
+            x2 = (s32)vertices[last][0] - vertices[j][0];
+            y2 = (s32)vertices[last][1] - vertices[j][1];
+            z2 = (s32)vertices[last][2] - vertices[j][2];
         }
         if (i >= 3) {
             right = x1; x1 = x2; x2 = right;
             right = y1; y1 = y2; y2 = right;
             right = z1; z1 = z2; z2 = right;
         }
-        left = x1 * z2;
         right = x2 * z1;
-        if (left == right) accepted = 0;
+        left = x1 * z2;
+        if (right == left) accepted = 0;
         if (x2 == 0.0f) accepted = 0;
         i++;
         if (i == 6) accepted = 2;
