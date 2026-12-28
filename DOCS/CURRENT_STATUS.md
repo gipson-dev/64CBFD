@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game record tail direct match - 2026-12-27
+
+[Note 4596](WORKING_NOTES/4596-game-record-tail-direct-20261227.md) records a direct C match for markRecordAndTrimTail, retiring all 16 guards. There are 991 guarded functions remaining. Game now has 4,312 of 5,246 compiler-only matches (82.20%). The total is 4,928 of 5,919 (83.26%). All linked C functions and the complete US ROM match retail.
+
 ## Game actor step scheduling - 2026-12-27
 
 [Note 4595](WORKING_NOTES/4595-game-actor-step-scheduling-20261227.md) records two fewer guards in dispatchActorSteps, with five remaining. There are 992 guarded functions remaining. Game now has 4,311 of 5,246 compiler-only matches (82.18%). The total is 4,927 of 5,919 (83.24%). All linked C functions and the complete US ROM match retail.

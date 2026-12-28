@@ -1093,4 +1093,6 @@
 
 #define func_1507C22C dispatchActorSteps
 
+#define func_1503DDD0 markRecordAndTrimTail
+
 #endif
