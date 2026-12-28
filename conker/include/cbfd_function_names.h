@@ -811,6 +811,7 @@
 #define func_1503EEC0 updateActorExpiryTimer
 #define func_1517B500 updatePositionRecordJitter
 #define func_1509B5AC acquireScriptNode
+#define func_1502B4A8 relocateResourceOffsets
 #define func_150F15F8 dispatchOwnerEvent
 
 #define func_150721A4 submitPackedActorCommand

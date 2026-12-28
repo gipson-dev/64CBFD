@@ -7858,23 +7858,6 @@ generated_B3020,func_15086BD0,0x040,0x84490002,0x84CA0002,-,-,Normalize sentinel
 generated_B3020,func_15086BD0,0x058,0x84CD0004,0x846C0004,-,-,Normalize sentinel-gated coordinate distance schedule,,,false
 generated_B3020,func_15086BD0,0x05C,0x844C0004,0x84CD0004,-,-,Normalize sentinel-gated coordinate distance schedule,,,false
 generated_B3020,func_15086BD0,0x090,0x00000000,0x00000000,-,-,Retain duplicate coordinate distance return,0x03E00008,-,false
-game_57FA0,func_1502B4A8,0xA0,0x000278C0,0x000270C0,-,-,Normalize closed resource-relocation bulk temporary register allocation,,,false
-game_57FA0,func_1502B4A8,0xA4,0x0005C0C0,0x000578C0,-,-,Normalize closed resource-relocation bulk temporary register allocation,,,false
-game_57FA0,func_1502B4A8,0xA8,0x03043021,0x01E43021,-,-,Normalize closed resource-relocation bulk temporary register allocation,,,false
-game_57FA0,func_1502B4A8,0xAC,0x008F1821,0x008E1821,-,-,Normalize closed resource-relocation bulk temporary register allocation,,,false
-game_57FA0,func_1502B4A8,0xB8,0x8C790004,0x8C780004,-,-,Normalize closed resource-relocation bulk temporary register allocation,,,false
-game_57FA0,func_1502B4A8,0xC0,0x03274824,0x0307C824,-,-,Normalize closed resource-relocation bulk temporary register allocation,,,false
-game_57FA0,func_1502B4A8,0xC8,0xAC690004,0xAC790004,-,-,Normalize closed resource-relocation bulk temporary register allocation,,,false
-game_57FA0,func_1502B4A8,0xCC,0x15200003,0x17200003,-,-,Normalize closed resource-relocation bulk temporary register allocation,,,false
-game_57FA0,func_1502B4A8,0xD0,0x00445821,0x00445021,-,-,Normalize closed resource-relocation bulk temporary register allocation,,,false
-game_57FA0,func_1502B4A8,0xDC,0xAC6B0000,0xAC6A0000,-,-,Normalize closed resource-relocation bulk temporary register allocation,,,false
-game_57FA0,func_1502B4A8,0xE0,0x8C6C000C,0x8C6B000C,-,-,Normalize closed resource-relocation bulk temporary register allocation,,,false
-game_57FA0,func_1502B4A8,0xE8,0x01876824,0x01676024,-,-,Normalize closed resource-relocation bulk temporary register allocation,,,false
-game_57FA0,func_1502B4A8,0xF0,0xAC6D000C,0xAC6C000C,-,-,Normalize closed resource-relocation bulk temporary register allocation,,,false
-game_57FA0,func_1502B4A8,0xF4,0x15A00003,0x15800003,-,-,Normalize closed resource-relocation bulk temporary register allocation,,,false
-game_57FA0,func_1502B4A8,0xF8,0x00447821,0x00447021,-,-,Normalize closed resource-relocation bulk temporary register allocation,,,false
-game_57FA0,func_1502B4A8,0x104,0xAC6F0008,0xAC6E0008,-,-,Normalize closed resource-relocation bulk temporary register allocation,,,false
-game_57FA0,func_1502B4A8,0x110,0x8C790004,0x8C780004,-,-,Normalize closed resource-relocation bulk temporary register allocation,,,false
 game_57FA0,func_1502AB04,0x94,0x8E0DFFFC,0x8E0CFFFC,-,-,Normalize cache installer peel descriptor temporary and independent store schedule,,,false
 game_57FA0,func_1502AB04,0x98,0xAC470000,0x24420010,-,-,Normalize cache installer peel descriptor temporary and independent store schedule,,,false
 game_57FA0,func_1502AB04,0x9C,0x24E70008,0x24630010,-,-,Normalize cache installer peel descriptor temporary and independent store schedule,,,false

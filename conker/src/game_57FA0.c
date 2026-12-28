@@ -227,17 +227,18 @@ s32 func_1502B4A8(u32 *entries, s32 count) {
     u32 base;
     s32 i;
 
+    /* A zero count selects the high-bit terminator. Include that entry. */
     if (count == 0) {
         while ((((Entry *)entries)[count++].length & 0x80000000) == 0) {
         }
     }
     base = (u32)entries;
     for (i = 0; i < count; i++) {
-        entries[i * 2 + 1] &= 0x0FFFFFFF;
-        if (entries[i * 2] == 0xFFFFFFFF || entries[i * 2 + 1] == 0) {
-            entries[i * 2] = 0;
+        ((Entry *)entries)[i].length &= 0x0FFFFFFF;
+        if (((Entry *)entries)[i].offset == 0xFFFFFFFF || ((Entry *)entries)[i].length == 0) {
+            ((Entry *)entries)[i].offset = 0;
         } else {
-            entries[i * 2] += base;
+            ((Entry *)entries)[i].offset += base;
         }
     }
     return count;
