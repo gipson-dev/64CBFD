@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game hit response stack offsets - 2026-12-28
+
+[Note 4789](WORKING_NOTES/4789-game-hit-response-stack-20261228.md) reduces applyActorHitResponse from 30 guards to 16. Game now uses 71,974 guard rows. The project uses 79,138 across 883 functions. All 5,919 linked functions and the full US ROM match.
+
 ## Init nearest listener direct match - 2026-12-28
 
 [Note 4788](WORKING_NOTES/4788-init-nearest-listener-direct-20261228.md) removes all four guards from queryNearestListenerSpatialAudio. The remaining 79,152 rows cover 883 functions. All 5,919 linked functions and the complete US ROM match.

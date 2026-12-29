@@ -30,8 +30,7 @@ def verify(tmp):
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == name]
     assert [int(r["offset"], 0)//4 for r in rows] == [
-        10, 27, 30, 32, 36, 63, 65, 76, 81, 85, 88, 92, 203, 209, 229,
-        254, 256, 280, 287, 298, 300, 301, 303, 323, 325, 390, 392, 405, 408, 458,
+        254, 256, 275, 277, 284, 285, 292, 300, 301, 303, 323, 325, 390, 392, 405, 408,
     ]
     before = struct.unpack(">479I", code)
     after = struct.unpack(">479I", padded)
@@ -54,8 +53,13 @@ def verify(tmp):
             assert new == before[schedule[i]]
         else:
             assert old >> 16 == new >> 16 and (old >> 21) & 31 == 29
-            assert old >> 26 in (35, 43)  # lw or sw
-            assert (old & 65535, new & 65535) in {(52, 56), (56, 60), (124, 96)}
+            # Both calls receive the same participant record (pointer and byte ID).
+            stack = {
+                275: (9, 68, 64), 277: (43, 68, 64), 284: (40, 72, 68),
+                285: (43, 68, 64), 292: (40, 72, 68),
+                405: (43, 124, 96), 408: (35, 124, 96),
+            }
+            assert (old >> 26, old & 65535, new & 65535) == stack[i]
         struct.pack_into(">I", patched, pos, new)
     assert patched == padded
     assert all(refs.get(p) == b for p, b in bindings.items() if p not in (1560, 1568))
@@ -64,7 +68,7 @@ def verify(tmp):
     pos = elf_slot_offset(elf, 0x1505B9C4, len(code))
     data = struct.pack(">479I", *bound_blob(padded, bindings))
     assert data == rom[0x88E74:0x895F0] == elf[pos:pos+len(data)]
-    print("All 479 words, 54 relocation sites and 30 hit response guards verified.")
+    print("All 479 words, 54 relocation sites and 16 hit response guards verified.")
 
 
 if __name__ == "__main__":

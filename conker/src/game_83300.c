@@ -2206,22 +2206,22 @@ void func_1505B9C4(struct127 *source, struct127 *target, HitResponse *base, HitR
     struct127 *other;
     s32 savedSlot;
     HitResponse *hit;
-    HitResponse *rule;
 
+    /* Keep the indexed base rule separate from the override selected below. */
+#define HIT_RULE ((HitResponse *)((u8 *)base + index * (s32)sizeof(HitResponse)))
     hit = (HitResponse *)((u8 *)overrides + index * (s32)sizeof(HitResponse));
-    rule = (HitResponse *)((u8 *)base + index * (s32)sizeof(HitResponse));
     if (hit->key & 0x80) key = hit->key & 0x7F;
-    else key = rule->key & 0x7F;
+    else key = HIT_RULE->key & 0x7F;
     target->unk10B = 0;
-    if ((rule->flags & 1) && target->stunned) damageMask = 0;
+    if ((HIT_RULE->flags & 1) && target->stunned) damageMask = 0;
     if (!(hit->damage & 0x40)) {
         target->unk76 = (hit->heading << 8) + source->unk76;
-        if (rule->flags & 0x10)
+        if (HIT_RULE->flags & 0x10)
             target->unk76 = func_1505A630(target->x_position - source->x_position,
                                          source->z_position - target->z_position, 0);
         if (source->id == 0x44) target->unk76 = 0;
     }
-    if ((hit->damage | rule->damage) & 0x20) target->unk10B |= 2;
+    if ((hit->damage | HIT_RULE->damage) & 0x20) target->unk10B |= 2;
     target->unk3A = 0;
     target->unk109 = hit->reaction;
     target->y_velocity = hit->lift;
@@ -2272,7 +2272,7 @@ void func_1505B9C4(struct127 *source, struct127 *target, HitResponse *base, HitR
     }
     /* The callback can replace the key before multiplayer and reaction dispatch. */
     callback = hit->callback;
-    if (!callback) callback = rule->callback;
+    if (!callback) callback = HIT_RULE->callback;
     if (key != 0x27) D_80086694[callback](source, target, &key);
     if (D_800BE616)
         func_151E5FF4(source->unk124 ? &D_800CC2D0[source->unk124 - 1] : source, target, key);
@@ -2288,8 +2288,8 @@ void func_1505B9C4(struct127 *source, struct127 *target, HitResponse *base, HitR
         func_15169070(0, 0x68, hitValue, 2);
     }
     hitValue = (s32)&D_800D1580;
-    if (rule->sound) {
-        *(s32 *)hitValue = rule->sound;
+    if (HIT_RULE->sound) {
+        *(s32 *)hitValue = HIT_RULE->sound;
         if (func_1506E46C((s32)target, hitValue, 0))
             func_10010630(D_800D1582, target, 28000, 300, 1800);
     } else if (hit->sound) {
@@ -2300,7 +2300,7 @@ void func_1505B9C4(struct127 *source, struct127 *target, HitResponse *base, HitR
     source->unk107 = 60;
     if (!D_800BE616 || target->interaction_state != 1) {
         target->unk21C = 0;
-        if (rule->flags & 0x100) target->unk218 = 0;
+        if (HIT_RULE->flags & 0x100) target->unk218 = 0;
     }
     targetSlot--;
     target->unkD0 = 0;
@@ -2308,7 +2308,7 @@ void func_1505B9C4(struct127 *source, struct127 *target, HitResponse *base, HitR
     else target->pad10A = D_800C3E78 | 0x80;
     source->pad108 = targetSlot | 0x80;
     if (key != 0x27) {
-        if ((rule->flags & 0x40) && target->interaction_state == 1) {
+        if ((HIT_RULE->flags & 0x40) && target->interaction_state == 1) {
             *(u16 *)&D_800CC2D0[targetSlot].unk31C->pad45[1] = 8000;
         } else {
             if (target->unk23B) key = target->unk23B;
@@ -2317,19 +2317,20 @@ void func_1505B9C4(struct127 *source, struct127 *target, HitResponse *base, HitR
             target->unk106 = func_1505E7CC(key, target);
             target->unk84.uh = 0xFFFF;
             func_1505E874(targetSlot, target);
-            if (rule->flags & 0x200) target->unk10B |= 0x20;
+            if (HIT_RULE->flags & 0x200) target->unk10B |= 0x20;
             if (target->y_velocity > 0.0f) target->unk28 += D_80099518;
-            if (rule->flags & 8) {
+            if (HIT_RULE->flags & 8) {
                 target->unk10B |= 0x40;
                 D_800CC270 = source->x_position;
                 D_800CC274 = source->z_position;
                 D_800CC278 = source->y_position;
             }
         }
-        if (rule->flags & 2) target->unk10B |= 0x80;
+        if (HIT_RULE->flags & 2) target->unk10B |= 0x80;
     }
-    if ((rule->flags & 0x400) || (hit->flags & 0x400)) target->unk10B |= 4;
-    if (rule->immunity & 0x80) target->immune = rule->immunity & 0x3F;
+    if ((HIT_RULE->flags & 0x400) || (hit->flags & 0x400)) target->unk10B |= 4;
+    if (HIT_RULE->immunity & 0x80) target->immune = HIT_RULE->immunity & 0x3F;
+#undef HIT_RULE
 }
 s16 func_1505C140(struct127 *arg0, struct127 *arg1) {
     s16 ret = func_1505A630(arg0->x_position - arg1->x_position, arg1->z_position - arg0->z_position, 0);
