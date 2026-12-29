@@ -44071,13 +44071,10 @@ game_DBA60,func_150AE790,0x394,0xA7A900C4,0xAFB800B4,-,-,Normalize final particl
 game_DBA60,func_150AE790,0x398,0xA7AB00C6,0xA7A800C4,-,-,Normalize final particle packet register allocation and independent stores,,,false
 game_DBA60,func_150AE790,0x39C,0xAFB800B8,0xA7AA00C6,-,-,Normalize final particle packet register allocation and independent stores,,,false
 game_DBA60,func_150AE790,0x3A0,0xA7AD00C8,0xA7AC00C8,-,-,Normalize final particle packet register allocation and independent stores,,,false
-generated_48FD0,func_1501BBB8,0x24C,0x3C0B0000,0x3C050000,R_MIPS_HI16:D_800BE918,R_MIPS_HI16:D_800BE918,Normalize controller polling register allocation,,,false
-generated_48FD0,func_1501BBB8,0x250,0x256B0018,0x24A50018,R_MIPS_LO16:D_800BE918,R_MIPS_LO16:D_800BE918,Normalize controller polling register allocation,,,false
-generated_48FD0,func_1501BBB8,0x26C,0x94C50000,0x94C30000,-,-,Normalize controller polling register allocation,,,false
-generated_48FD0,func_1501BBB8,0x278,0x01E5C024,0x01E3C024,-,-,Normalize controller polling register allocation,,,false
-generated_48FD0,func_1501BBB8,0x280,0xA4E50000,0xA4E30000,-,-,Normalize controller polling register allocation,,,false
-generated_48FD0,func_1501BBB8,0x288,0xA5050000,0xA5030000,-,-,Normalize controller polling register allocation,,,false
-generated_48FD0,func_1501BBB8,0x31C,0x00EB082B,0x00E5082B,-,-,Normalize controller polling register allocation,,,false
+generated_48FD0,func_1501BBB8,0x26C,0x94C20000,0x94C30000,-,-,Normalize controller polling register allocation,,,false
+generated_48FD0,func_1501BBB8,0x278,0x01E2C024,0x01E3C024,-,-,Normalize controller polling register allocation,,,false
+generated_48FD0,func_1501BBB8,0x280,0xA4E20000,0xA4E30000,-,-,Normalize controller polling register allocation,,,false
+generated_48FD0,func_1501BBB8,0x288,0xA5020000,0xA5030000,-,-,Normalize controller polling register allocation,,,false
 generated_1B81D0,func_1518AD20,0x058,0x450000FD,0x450200FE,-,-,Normalize fragment callback boolean return and delay slots,,,false
 generated_1B81D0,func_1518AD20,0x05C,0x24030001,0x24020001,-,-,Normalize fragment callback boolean return and delay slots,,,false
 generated_1B81D0,func_1518AD20,0x060,0x966E0066,0x44810000,-,-,Preserve fragment descriptor initialization order,,,false

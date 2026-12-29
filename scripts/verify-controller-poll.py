@@ -39,25 +39,22 @@ def main():
         raise ValueError("Unexpected compiler extent or relocation count")
     delta = {i for i in range(0, SIZE, 4)
              if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)}
-    bounds = {147, 148, 199}
     snapshots = {155, 158, 160, 162}
-    allowed = bounds | snapshots
     if delta != {int(row["offset"], 0) for row in rows} or len(rows) != len(delta):
         raise ValueError("Controller guards must cover each compiler difference exactly once")
     for row in rows:
         i = int(row["offset"], 0)
-        if i // 4 not in allowed:
+        if i // 4 not in snapshots:
             raise ValueError(f"New compiler difference at {i:#x}")
         for code, table, field in ((raw, refs, "expected"), (fitted, bindings, "replacement")):
             reloc = "|".join(f"{kind}:{symbol}" for kind, symbol in table.get(i, [])) or "-"
             if int(row[field], 0) != struct.unpack_from(">I", code, i)[0] or row[field + "_relocations"] != reloc:
                 raise ValueError(f"Stale {field} guard at {i:#x}")
-        # The physical history end pointer uses t3 instead of a1. The button mask uses a1 instead of v1.
-        old, new = (11, 5) if i // 4 in bounds else (5, 3)
+        # Only rt changes, from v0 to v1, in the load, mask and two stores.
         word = struct.unpack_from(">I", raw, i)[0]
-        for shift in (21, 16):
-            if (word >> shift) & 31 == old:
-                word ^= (old ^ new) << shift
+        if (word >> 16) & 31 != 2:
+            raise ValueError(f"Unexpected physical mask register at {i:#x}")
+        word ^= (2 ^ 3) << 16
         if word != struct.unpack_from(">I", fitted, i)[0] or refs.get(i) != bindings.get(i):
             raise ValueError(f"Unexpected register change at {i:#x}")
     elf = GAME / "build/conker.us.elf"

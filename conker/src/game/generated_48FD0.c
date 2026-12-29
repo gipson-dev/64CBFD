@@ -79,8 +79,8 @@ s32 func_1501BBB8(void) {
     }
     /* Save filtered physical input before recorded playback replaces slot zero. */
     for (i = 0; i < 4; i++) {
-        u16 physicalButtons = D_800BE748[i].button;
-        D_800BE930[i] = ~D_800BE708[i] & physicalButtons;
+        u16 physicalButtons;
+        D_800BE930[i] = (physicalButtons = D_800BE748[i].button) & ~D_800BE708[i];
         D_800BE708[i] = D_800BE918[i].button = (s32)physicalButtons;
         D_800BE918[i].stick_x = FILTER_AXIS(D_800BE748[i].stick_x);
         D_800BE918[i].stick_y = FILTER_AXIS(D_800BE748[i].stick_y);

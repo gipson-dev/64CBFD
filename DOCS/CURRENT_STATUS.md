@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game controller loop bound - 2026-12-29
+
+[Note 4955](WORKING_NOTES/4955-game-controller-loop-bound-20261229.md) reduces pollControllerInputs from seven guard rows to four. Game uses 68,511 rows and the project uses 75,556. All 5,919 converted functions match retail at link time.
+
 ## Game controller button snapshots - 2026-12-29
 
 [Note 4954](WORKING_NOTES/4954-game-controller-physical-buttons-20261229.md) reduces pollControllerInputs from 13 guard rows to seven. Game uses 68,514 rows and the project uses 75,559. All 5,919 converted functions match retail at link time.
