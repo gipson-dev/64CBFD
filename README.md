@@ -36,7 +36,8 @@ and cross-project boundaries are maintained separately in the
 ## Status
 
 Snapshot verified on 2026-12-29. "Converted" counts functions with C source.
-"Byte-exact" counts linked matches, including guarded matches. See
+"Byte-exact" counts linked matches, including guarded matches.
+The guard bar shows the share of converted functions that use at least one guard. See
 [Current Decomp Status](DOCS/CURRENT_STATUS.md) for the detailed handoff.
 
 | Section | Converted functions | Converted bytes |
@@ -46,17 +47,17 @@ Snapshot verified on 2026-12-29. "Converted" counts functions with C source.
 | Game | 5,246 / 5,330 (98.42%) | 97.24% |
 | Debugger | 181 / 182 (99.45%) | 99.19% |
 
-| Section | Byte-exact | Address drift | Still different |
-| --- | ---: | ---: | ---: |
-| Total | `[########################]` 5,919 / 5,919 (100.00%) | 0 | 0 |
-| Init | `[########################]` 492 / 492 (100.00%) | 0 | 0 |
-| Game | `[########################]` 5,246 / 5,246 (100.00%) | 0 | 0 |
-| Debugger | `[########################]` 181 / 181 (100.00%) | 0 | 0 |
+| Section | Byte-exact | Guarded / converted | Address drift | Still different |
+| --- | ---: | ---: | ---: | ---: |
+| Total | `[########################]` 5,919 / 5,919 (100.00%) | `[##+-------------]` 852 / 5,919 (14.39%) | 0 | 0 |
+| Init | `[########################]` 492 / 492 (100.00%) | `[#+--------------]` 50 / 492 (10.16%) | 0 | 0 |
+| Game | `[########################]` 5,246 / 5,246 (100.00%) | `[##+-------------]` 802 / 5,246 (15.29%) | 0 | 0 |
+| Debugger | `[########################]` 181 / 181 (100.00%) | `[----------------]` 0 / 181 (0.00%) | 0 | 0 |
 
 ### Matching guards
 
-The first two bars show the share of converted functions in each section that match
-with and without guards. The third bar shows each section's share of all guard rows.
+The bars below show the share of converted functions without guards in each
+section and the share of all guard rows that belong to that section.
 Each `#` represents 6.25 percentage points and
 `+` marks a partial segment.
 Each guarded function counts once, even when it has multiple entries in the
@@ -65,12 +66,12 @@ Modifying rows replace a word or relocation, insert a word, or omit one.
 Check-only rows validate the existing output. [Verify the counts](scripts/verify-guard-counts.py)
 with `python scripts/verify-guard-counts.py` after generating US progress.
 
-| Section | Guard-free matches | Guarded functions | Guard rows (% of all rows) | Modifying | Check only |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Total | `[#############+--]` 5,067 (85.61%) | `[##+-------------]` 852 (14.39%) | `[################]` 76,097 (100.00%) | 73,246 | 2,851 |
-| Init | `[##############+-]` 442 (89.84%) | `[#+--------------]` 50 (10.16%) | `[#+--------------]` 7,073 (9.29%) | 7,042 | 31 |
-| Game | `[#############+--]` 4,444 (84.71%) | `[##+-------------]` 802 (15.29%) | `[##############+-]` 69,024 (90.71%) | 66,204 | 2,820 |
-| Debugger | `[################]` 181 (100.00%) | `[----------------]` 0 (0.00%) | `[----------------]` 0 (0.00%) | 0 | 0 |
+| Section | Guard-free matches | Guard rows (% of all rows) | Modifying | Check only |
+| --- | ---: | ---: | ---: | ---: |
+| Total | `[#############+--]` 5,067 (85.61%) | `[################]` 76,097 (100.00%) | 73,246 | 2,851 |
+| Init | `[##############+-]` 442 (89.84%) | `[#+--------------]` 7,073 (9.29%) | 7,042 | 31 |
+| Game | `[#############+--]` 4,444 (84.71%) | `[##############+-]` 69,024 (90.71%) | 66,204 | 2,820 |
+| Debugger | `[################]` 181 (100.00%) | `[----------------]` 0 (0.00%) | 0 | 0 |
 
 ### Assembly retained in the US build
 

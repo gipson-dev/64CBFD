@@ -1,4 +1,4 @@
-"""Check the README guard table against US progress and the word patch list."""
+"""Check the README guard counts against US progress and the word patch list."""
 import argparse
 import csv
 import sys
@@ -18,15 +18,17 @@ def modifies(row):
             != parse_relocation_spec(row["replacement_relocations"]))
 
 
-def share(value, count):
+def share(value, count, *, show_count=False):
     if not count:
-        return "`[----------------]` 0 (0.00%)"
+        count_label = " / 0" if show_count else ""
+        return f"`[----------------]` 0{count_label} (0.00%)"
     filled, remainder = divmod(16 * value, count)
     bar = "#" * filled + ("+" if remainder else "")
-    return f"`[{bar:-<16}]` {value:,} ({value/count:.2%})"
+    count_label = f" / {count:,}" if show_count else ""
+    return f"`[{bar:-<16}]` {value:,}{count_label} ({value/count:.2%})"
 
 
-def table():
+def counts():
     with (ROOT / "conker/progress.csv").open(newline="") as stream:
         owners = {(r["filename"], r["function"]): r["section"]
                   for r in csv.DictReader(stream)
@@ -41,30 +43,62 @@ def table():
             rows[section] += 1
             edits[section] += modifies(row)
 
-    yield "| Section | Guard-free matches | Guarded functions | Guard rows (% of all rows) | Modifying | Check only |"
-    yield "| --- | ---: | ---: | ---: | ---: | ---: |"
     for section in ("total", "init", "game", "debugger"):
         keys = {k for k in owners if section == "total" or owners[k] == section}
         count = len(keys)
         free = len(keys - guarded)
         total = sum(rows.values()) if section == "total" else rows[section]
         changed = sum(edits.values()) if section == "total" else edits[section]
-        yield (f"| {section.title()} | {share(free, count)} | {share(count-free, count)} "
-               f"| {share(total, sum(rows.values()))} | {changed:,} | {total-changed:,} |")
+        yield section.title(), count, count - free, total, changed
+
+
+def summary(lines, stats):
+    # Preserve the linked-match measurements from the separate ELF audit.
+    heading = "| Section | Byte-exact |"
+    column = "Guarded / converted"
+    if not lines[0].startswith(heading) or len(lines) != len(stats) + 2:
+        raise ValueError("Unexpected byte-exact table")
+    existing = lines[0].split("|")[3].strip() == column
+    cells = [("Section", column), ("---", "---:")]
+    cells.extend((name, share(guarded, count, show_count=True))
+                 for name, count, guarded, _, _ in stats)
+    for line, (name, cell) in zip(lines, cells):
+        parts = line.split("|")
+        if len(parts) != (7 if existing else 6) or parts[1].strip() != name:
+            raise ValueError(f"Unexpected byte-exact row for {name}")
+        if existing:
+            parts[3] = f" {cell} "
+        else:
+            parts.insert(3, f" {cell} ")
+        yield "|".join(parts)
+
+
+def details(stats):
+    yield "| Section | Guard-free matches | Guard rows (% of all rows) | Modifying | Check only |"
+    yield "| --- | ---: | ---: | ---: | ---: |"
+    all_rows = stats[0][3]
+    for name, count, guarded, total, changed in stats:
+        yield (f"| {name} | {share(count-guarded, count)} "
+               f"| {share(total, all_rows)} | {changed:,} | {total-changed:,} |")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write", action="store_true", help="replace only the guard table")
+    parser.add_argument("--write", action="store_true", help="update the guard column and guard table")
     args = parser.parse_args()
     path = ROOT / "README.md"
     data = path.read_bytes()
     start = data.index(b"| Section | Guard-free matches", data.index(b"### Matching guards"))
     newline = b"\r\n" if b"\r\n" in data else b"\n"
     end = data.index(newline * 2, start)
-    output = newline.join(line.encode() for line in table())
-    print(output.decode())
-    if output != data[start:end]:
+    first = data.index(b"| Section | Byte-exact |", data.index(b"## Status"))
+    last = data.index(newline * 2, first)
+    stats = list(counts())
+    top = newline.join(line.encode() for line in summary(data[first:last].decode().splitlines(), stats))
+    bottom = newline.join(line.encode() for line in details(stats))
+    print(top.decode())
+    print(bottom.decode())
+    if top != data[first:last] or bottom != data[start:end]:
         if not args.write:
-            sys.exit("README guard counts differ. Review the table and rerun with --write.")
-        path.write_bytes(data[:start] + output + data[end:])
+            sys.exit("README guard counts differ. Review the tables and rerun with --write.")
+        path.write_bytes(data[:first] + top + data[last:start] + bottom + data[end:])
