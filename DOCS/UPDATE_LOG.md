@@ -1,5 +1,9 @@
 # Update Log
 
+## Game fixed-point cursor - 2026-12-29
+
+[Note 4816](WORKING_NOTES/4816-game-fixed-point-cursor-direct-20261229.md) removes the remaining 23 guards from advanceFixedPointCursor. Game now has 4,424 of 5,246 direct matches (84.33%) and 71,431 guard rows. Overall, 5,045 of 5,919 match directly (85.23%) and 874 use guards. Of 78,586 rows, 75,084 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game material tile animation - 2026-12-29
 
 [Note 4815](WORKING_NOTES/4815-game-material-tile-animation-direct-20261229.md) removes all nine guards from animateMaterialTile. Game now has 4,423 of 5,246 direct matches (84.31%). Overall, 5,044 of 5,919 match directly (85.22%) and 875 use guards. Of 78,609 rows, 75,107 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.

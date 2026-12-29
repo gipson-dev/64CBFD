@@ -1104,6 +1104,7 @@ s32 func_1514401C(u8 index, s32 *velocity, s32 *position, u8 flags) {
     limit = (count << 16) - 1;
     *position = (u32)*velocity * (u32)D_800BE9E4 + (u32)*position;
     value = *position;
+    /* Wrap in unsigned arithmetic and test each stored position as signed. */
     if (value > limit) {
         if (flags & 1) {
             result = 1;
@@ -1115,7 +1116,7 @@ s32 func_1514401C(u8 index, s32 *velocity, s32 *position, u8 flags) {
             *velocity = 0U - (u32)*velocity;
         } else {
             do {
-                *position = (u32)value - (u32)limit;
+                *(u32 *)position = (u32)value - (u32)limit;
                 value = *position;
             } while (value > limit);
         }
@@ -1129,7 +1130,7 @@ s32 func_1514401C(u8 index, s32 *velocity, s32 *position, u8 flags) {
                 *velocity = 0U - (u32)*velocity;
             } else {
                 do {
-                    *position = (u32)value + (u32)limit;
+                    *(u32 *)position = (u32)value + (u32)limit;
                     value = *position;
                 } while (value < 0);
             }

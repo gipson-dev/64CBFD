@@ -7785,29 +7785,6 @@ game_16EE20,func_15143134,0x150,0x02602025,0x02402025,-,-,Normalize point transf
 game_16EE20,func_15143134,0x15C,0x02403025,0x02203025,-,-,Normalize point transform closed saved-register cycle and independent save schedule,,,false
 game_16EE20,func_15143134,0x164,0xAE380000,0xAE780000,-,-,Normalize point transform closed saved-register cycle and independent save schedule,,,false
 game_16EE20,func_15143134,0x168,0xAE200000,0xAE600000,-,-,Normalize point transform closed saved-register cycle and independent save schedule,,,false
-game_16EE20,func_1514401C,0x98,0x01281023,0x01286823,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
-game_16EE20,func_1514401C,0xE0,0x01281023,0x01286823,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
-game_16EE20,func_1514401C,0xE4,0x0102082A,0x010D082A,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
-game_16EE20,func_1514401C,0xE8,0xACC20000,0xACCD0000,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
-game_16EE20,func_1514401C,0xF0,0x00404825,0x01A04825,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
-game_16EE20,func_1514401C,0x100,0x30ED0008,0x30EE0008,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
-game_16EE20,func_1514401C,0x104,0x15A0001D,0x15C0001D,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
-game_16EE20,func_1514401C,0x10C,0x30EE0010,0x30EF0010,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
-game_16EE20,func_1514401C,0x110,0x11C00004,0x11E00004,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
-game_16EE20,func_1514401C,0x114,0x304F0004,0x30580004,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
-game_16EE20,func_1514401C,0x124,0x11E00011,0x13000011,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
-game_16EE20,func_1514401C,0x128,0x0009C023,0x0009C823,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
-game_16EE20,func_1514401C,0x12C,0x0308001A,0x0328001A,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
-game_16EE20,func_1514401C,0x130,0x0000C810,0x00005010,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
-game_16EE20,func_1514401C,0x134,0xACD90000,0xACCA0000,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
-game_16EE20,func_1514401C,0x138,0x8CAA0000,0x8CAC0000,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
-game_16EE20,func_1514401C,0x154,0x17010002,0x17210002,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
-game_16EE20,func_1514401C,0x160,0x000A6023,0x000C5823,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
-game_16EE20,func_1514401C,0x168,0xACAC0000,0xACAB0000,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
-game_16EE20,func_1514401C,0x16C,0x01281021,0x01286821,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
-game_16EE20,func_1514401C,0x170,0xACC20000,0xACCD0000,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
-game_16EE20,func_1514401C,0x174,0x0440FFFD,0x05A0FFFD,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
-game_16EE20,func_1514401C,0x178,0x00404825,0x01A04825,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
 game_16EE20,func_15144CEC,0x44,0x8FA90058,0x8FA80058,-,-,Normalize projection wrapper closed temporary allocation and independent four-word capture schedule,,,false
 game_16EE20,func_15144CEC,0x4C,0x8FA90058,0x8FA80058,-,-,Normalize projection wrapper closed temporary allocation and independent four-word capture schedule,,,false
 game_16EE20,func_15144CEC,0x50,0x93A8005F,0x93A9005F,-,-,Normalize projection wrapper closed temporary allocation and independent four-word capture schedule,,,false

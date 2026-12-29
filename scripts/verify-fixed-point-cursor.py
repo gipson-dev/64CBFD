@@ -26,10 +26,8 @@ def main():
     with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
         guards = {int(row["offset"], 0) for row in csv.DictReader(stream)
                   if row["function"] == NAME}
-    direct = (8, 11, 18, 19, 22, 23, 26, 28, 31, 33, 36, 39, 41, 42, 43, 44,
-              48, 50, 53, 63, 66, 79, 83)
-    if guards.intersection(4 * i for i in direct):
-        raise ValueError("The recovered cursor instructions must compile directly")
+    if guards:
+        raise ValueError("The entire cursor updater must compile directly")
     plan = subprocess.check_output(["make", "-Bn", OBJECT], cwd=GAME, text=True)
     command, = [shlex.split(line) for line in plan.splitlines()
                 if "/cc -c " in line and line.endswith(" -o " + OBJECT + ".compact " + SOURCE)]
@@ -42,10 +40,8 @@ def main():
     fitted, bindings = payload(GAME / OBJECT, NAME)
     if len(raw) != SIZE or len(refs) != 4:
         raise ValueError("Unexpected compiler extent or relocation count")
-    delta = {i for i in range(0, SIZE, 4)
-             if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)}
-    if delta != guards:
-        raise ValueError(f"Guard offsets disagree with the compiler at {sorted(delta ^ guards)}")
+    if (raw, refs) != (fitted, bindings):
+        raise ValueError("Raw cursor code or bindings differ from the fitted object")
     elf = GAME / "build/conker.us.elf"
     symbols = {name: row[1] for _, name, row, _ in symbol_rows(elf.read_bytes()) if name}
     base, game = sections(elf)[".game"]
@@ -55,7 +51,7 @@ def main():
         retail = stream.read(SIZE)
     if symbols[NAME] != ENTRY or struct.pack(">98I", *bound_blob(fitted, bindings, symbols)) != linked or linked != retail:
         raise ValueError("Bound fitted code, linked slot or retail image differ")
-    print(f"{NAME} matches all 98 fitted words with {len(delta)} guards")
+    print(f"{NAME} matches all 98 words and four relocations directly")
     if "--behavior" in sys.argv:
         behavior(list(bound_blob(raw, refs, symbols)))
 
