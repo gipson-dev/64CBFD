@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.experiments.game_actor_state_tick_integration import symbol_rows
 from tools.experiments.game_actor_classifier_candidates import sections
-from tools.experiments.game_paired_ground_constructor_match import payload
+from verify_ido_slots import bind_literal_base, payload
 from tools.experiments.game_path_heading_turn_roles import bound_blob
 
 GAME = ROOT / "conker"
@@ -60,6 +60,8 @@ def check_owner(source, cases, rows, symbols, base, game):
 def verify(target, obj, name, entry, words, sites, guards, symbols, linked):
     size = words * 4
     raw, refs = payload(target, name)
+    if entry == 0x150D3360:
+        refs = bind_literal_base(refs, "D_800A09EC")
     if entry == 0x151BF340:
         for offset, kind in ((576, "R_MIPS_HI16"), (584, "R_MIPS_LO16")):
             if refs[offset] != [(kind, ".rodata")]:
@@ -70,7 +72,7 @@ def verify(target, obj, name, entry, words, sites, guards, symbols, linked):
         raise ValueError("Unexpected compiler extent or relocation count")
     delta = {i for i in range(0, size, 4)
              if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)}
-    if len(delta) > {0x151BD828: 98, 0x150F9BB0: 107, 0x150D3360: 83}.get(entry, words):
+    if len(delta) > {0x151BD828: 98, 0x150F9BB0: 107, 0x150D3360: 74}.get(entry, words):
         raise ValueError("Paired attachment guard count increased")
     if delta != guards:
         raise ValueError(f"Guard offsets disagree with the compiler at {sorted(delta ^ guards)}")

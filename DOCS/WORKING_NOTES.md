@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game billboard pair pool - 2026-12-29
+
+[Note 4934](WORKING_NOTES/4934-game-billboard-pair-pool-20261229.md) removes nine modifying rows from attachActorBillboardPair. Game uses 68,754 guard rows across 798 functions. All 5,919 converted functions and the complete US ROM still match.
+
 ## Game six-piece debris pool - 2026-12-29
 
 [Note 4933](WORKING_NOTES/4933-game-six-piece-debris-pool-20261229.md) removes eight modifying rows from emitSixPieceDebris. Game uses 68,763 guard rows across 798 functions. All 5,919 converted functions and the complete US ROM still match.

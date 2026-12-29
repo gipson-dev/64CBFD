@@ -23,7 +23,7 @@ def verify(tmp):
     raw = tmp / 'generated_100810.c.o.compact'
     subprocess.run([*command[:-2], raw, command[-1]], cwd=GAME, check=True)
     subprocess.run([sys.executable, GAME.parent / 'scripts/verify-game-effect-pools.py',
-                    'D_800A0A18', raw], check=True)
+                    'D_800A09EC', raw], check=True)
     code, refs = payload(raw, NAME)
     fitted, sites = payload(GAME / OBJ, NAME)
     assert len(code) == len(fitted) == 972 and len(refs) == len(sites) == 28
@@ -32,13 +32,13 @@ def verify(tmp):
     elf = (GAME / 'build/conker.us.elf').read_bytes()
     symbols = {n: row[1] for _, n, row, _ in symbol_rows(elf) if n}
     # Bind the compact literal pool before comparing it with fitted references.
-    assert symbols['D_800A0A18'] == 0x800A0A18
-    symbols['.rodata'] = symbols['D_800A0A18']
+    assert symbols['D_800A09EC'] == 0x800A09EC
+    symbols['.rodata'] = symbols['D_800A09EC']
     direct = bound_blob(code, refs, symbols, elf_order=True)
     linked = bound_blob(fitted, sites, symbols, elf_order=True)
     changed = {4 * i for i, (x, y) in enumerate(zip(direct, linked)) if x != y}
     # Padding may rename the pool base but must retain all unguarded addends.
-    mapped = {i: [(kind, 'D_800A0A18' if name == '.rodata' else name)
+    mapped = {i: [(kind, 'D_800A09EC' if name == '.rodata' else name)
                   for kind, name in entries] for i, entries in refs.items()}
     assert changed == {i for i in range(0, len(code), 4)
                        if code[i:i+4] != fitted[i:i+4] or mapped.get(i) != sites.get(i)}

@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.experiments.game_actor_state_tick_integration import symbol_rows
 from tools.experiments.game_actor_classifier_candidates import sections
-from tools.experiments.game_paired_ground_constructor_match import payload
+from verify_ido_slots import bind_literal_base, payload
 from tools.experiments.game_path_heading_turn_roles import bound_blob
 
 GAME = ROOT / "conker"
@@ -33,6 +33,7 @@ def main():
         command[-2] = str(target)
         subprocess.run(command, cwd=GAME, check=True)
         raw, refs = payload(target, NAME)
+        refs = bind_literal_base(refs, "D_800A09EC")
 
     fitted, bindings = payload(GAME / OBJECT, NAME)
     if len(raw) != SIZE or len(fitted) != SIZE or len(refs) != 8 or refs != bindings:

@@ -27,7 +27,13 @@ def compile_literal_slot(tmp, obj, unit, symbol, value, entry, size):
                   for i, row in refs.items()}
 
 
-def check_compiler(targets, *, suffix=".compact"):
+def bind_literal_base(refs, base):
+    """Apply the production padder's .rodata binding without changing addends."""
+    return {i: [(kind, base if symbol == ".rodata" else symbol) for kind, symbol in entries]
+            for i, entries in refs.items()}
+
+
+def check_compiler(targets, *, suffix=".compact", literal_bases=None):
     with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
         guards = {r["function"] for r in csv.DictReader(stream)}
     plan = subprocess.check_output(["make", "-Bn", *targets], cwd=GAME, text=True).splitlines()
@@ -47,4 +53,6 @@ def check_compiler(targets, *, suffix=".compact"):
                 assert name not in guards
                 code, refs = payload(raw, name)
                 assert len(code) == size and len(refs) == count
+                if literal_bases and obj in literal_bases:
+                    refs = bind_literal_base(refs, literal_bases[obj])
                 assert (code, refs) == payload(GAME / obj, name)

@@ -95,7 +95,7 @@ def exercise(text, data, init):
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable Python assertions")
-    check_compiler(TARGETS)
+    check_compiler(TARGETS, literal_bases={"build/src/game/generated_100810.c.o": "D_800A09EC"})
     read_elf = runpy.run_path(str(HERE / "verify-assembly-inventory.py"))["read_elf"]
     sections, _ = read_elf((GAME / "build/conker.us.elf").read_bytes())
     retail = (GAME / "conker.us.bin").read_bytes()

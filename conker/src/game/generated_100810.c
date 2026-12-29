@@ -112,9 +112,15 @@ void func_150D3360(u8 *actor, u8 slot, s32 context) {
     data.first.params.height = 40.0f;
     data.first.params.farWidth = 40.0f;
     data.first.params.farHeight = 40.0f;
+#if defined(__sgi) && !defined(__GNUC__)
+    data.first.params.alpha = 0.45f;
+    data.first.params.farAlpha = 0.3f;
+    data.first.params.falloff = 0.000001f;
+#else
     data.first.params.alpha = D_800A09EC;
     data.first.params.farAlpha = D_800A09F0;
     data.first.params.falloff = D_800A09F4;
+#endif
     data.first.params.screenX[0] = -1;
     data.first.params.screenY[0] = -1;
     data.first.params.screenX[1] = -1;
@@ -169,11 +175,19 @@ void func_150D3360(u8 *actor, u8 slot, s32 context) {
     data.second.width = 45.0f;
     data.second.farHeight = 25.5f;
     data.second.farWidth = 25.5f;
+#if defined(__sgi) && !defined(__GNUC__)
+    data.second.offset = 0.1f;
+    data.second.farOffset = 0.1f;
+    data.second.alpha = 1.0f;
+    data.second.farAlpha = 0.8f;
+    data.second.falloff = 0.000001f;
+#else
     data.second.offset = D_800A09F8;
     data.second.farOffset = D_800A09F8;
     data.second.alpha = 1.0f;
     data.second.farAlpha = D_800A09FC;
     data.second.falloff = D_800A0A00;
+#endif
     data.second.screenX[0] = -1;
     data.second.screenY[0] = -1;
     data.second.screenX[1] = -1;
@@ -331,7 +345,11 @@ s32 func_150D3A68(u8 *raw) {
             }
 
             if (links->active == 0) {
+#if defined(__sgi) && !defined(__GNUC__)
+                if (extra) extra[1] = 2.1f;
+#else
                 if (extra) extra[1] = D_800A0A04;
+#endif
                 {
                     f32 *motion;
                     links->targetWidth = 50.0f;
@@ -341,7 +359,11 @@ s32 func_150D3A68(u8 *raw) {
                     }
                 }
             } else if (links->active == 2) {
+#if defined(__sgi) && !defined(__GNUC__)
+                if (extra) extra[1] = 0.2f;
+#else
                 if (extra) extra[1] = D_800A0A08;
+#endif
                 links->targetWidth = 10.0f;
                 if (previousState != links->active) {
                     /* Retail checks this transition without spawning an effect. */
@@ -352,7 +374,11 @@ s32 func_150D3A68(u8 *raw) {
             }
         }
     }
+#if defined(__sgi) && !defined(__GNUC__)
+    links->width += (links->targetWidth - links->width) * 0.35000002f;
+#else
     links->width += (links->targetWidth - links->width) * D_800A0A0C;
+#endif
     return 1;
 }
 #undef TRAIL
@@ -392,7 +418,11 @@ s32 func_150D3FD4(u8 *raw) {
     } else if (speed > 70.0f) {
         limit = 600.0f;
     } else {
+#if defined(__sgi) && !defined(__GNUC__)
+        limit = (speed - 10.0f) * 0.016666668f * 600.0f;
+#else
         limit = (speed - 10.0f) * D_800A0A10 * 600.0f;
+#endif
     }
 
     if (TRAIL->count >= 2) {
@@ -700,7 +730,11 @@ s32 func_150D4CC4(u8 *record) {
         actor->entry = D_800A09C0[func_150ADA20() & 3];
         actor->state.timer = (func_150ADA20() & 7) + 3;
     }
+#if defined(__sgi) && !defined(__GNUC__)
+    state->value += (actor->state.target - state->value) * 0.65000004f;
+#else
     state->value += (actor->state.target - state->value) * D_800A0A14;
+#endif
     return 1;
 }
 
