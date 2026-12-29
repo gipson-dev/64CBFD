@@ -859,12 +859,6 @@ init_B1B0,func_1000C7E8,0x13C,0x27BD0018,0x8FBF0014,-,-,Normalize the recovered 
 init_B1B0,func_1000C7E8,0x140,0x03E00008,0x27BD0018,-,-,Normalize the recovered spatial-volume callback to retail register allocation and instruction schedule,,,false
 init_B1B0,func_1000C7E8,0x144,0x00000000,0x03E00008,-,-,Normalize the recovered spatial-volume callback to retail register allocation and instruction schedule,,,false
 init_EB00,func_1000F568,0x0B8,0x008C6824,0x004C6824,-,-,Use the identical availability copy in v0 instead of a0 for the initial bit test,,,false
-init_B1B0,func_1000E934,0x044,0x00009825,0x24A50000,-,R_MIPS_LO16:D_80041880,Normalize recovered initializer to retail scheduler order,,,false
-init_B1B0,func_1000E934,0x048,0x26940000,0x27DE0000,R_MIPS_LO16:D_800418B0,R_MIPS_LO16:D_80041890,Normalize recovered initializer to retail scheduler order,,,false
-init_B1B0,func_1000E934,0x04C,0x26B50000,0x26F70000,R_MIPS_LO16:D_800417C0,R_MIPS_LO16:D_800418A0,Normalize recovered initializer to retail scheduler order,,,false
-init_B1B0,func_1000E934,0x054,0x26F70000,0x26B50000,R_MIPS_LO16:D_800418A0,R_MIPS_LO16:D_800417C0,Normalize recovered initializer to retail scheduler order,,,false
-init_B1B0,func_1000E934,0x058,0x27DE0000,0x26940000,R_MIPS_LO16:D_80041890,R_MIPS_LO16:D_800418B0,Normalize recovered initializer to retail scheduler order,,,false
-init_B1B0,func_1000E934,0x05C,0x24A50000,0x00009825,R_MIPS_LO16:D_80041880,-,Normalize recovered initializer to retail scheduler order,,,false
 init_B1B0,func_1000E934,0x078,0xAC500004,0x24840004,-,-,Normalize recovered initializer to retail scheduler order,,,false
 init_B1B0,func_1000E934,0x07C,0xAC710004,0xAC500004,-,-,Normalize recovered initializer to retail scheduler order,,,false
 init_B1B0,func_1000E934,0x080,0xAC500008,0xAC710004,-,-,Normalize recovered initializer to retail scheduler order,,,false

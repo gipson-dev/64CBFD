@@ -35,7 +35,11 @@ def images(tmp):
     assert code[176:184] == fitted[176:184] == bytes.fromhex('afa500448fa50044')
     with (GAME / 'retail_word_patches.us.csv').open(newline='') as stream:
         guards = {int(r['offset'], 16) for r in csv.DictReader(stream) if r['function'] == NAME}
-    assert len(guards) <= 24
+    assert len(guards) <= 18
+    # All six table addresses and the channel reset must now match before fitting.
+    assert refs == sites
+    assert code[:0x60] == fitted[:0x60]
+    assert not guards.intersection(refs)
     # The bound and two cursor increments must come directly from IDO.
     for offset, word in [(0x60, 0x24120010), (0x98, 0x24630010), (0xD0, 0x27DE0004)]:
         assert code[offset:offset+4] == fitted[offset:offset+4] == struct.pack('>I', word)

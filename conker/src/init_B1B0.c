@@ -1754,12 +1754,13 @@ void func_1000E934(void) {
 
     value8000 = 0x8000;
     value100 = 0x100;
-    channel = 0;
-    table8000 = D_800418B0;
-    table100 = D_800417C0;
-    roots = D_800417B0;
-    stateA0 = D_800418A0;
-    state90 = D_80041890;
+    /* One expression keeps the initial channel and table addresses together in IDO. */
+    channel = 0,
+    table8000 = D_800418B0,
+    table100 = D_800417C0,
+    roots = D_800417B0,
+    stateA0 = D_800418A0,
+    state90 = D_80041890,
     state80 = D_80041880;
     bound = 16;
 
