@@ -8811,23 +8811,20 @@ generated_1E0560,func_151B48DC,0xA8,0x31CFFFFD,0x31CFFFFD,-,-,Normalize certifie
 generated_1E0560,func_151B48DC,0xAC,0xA08F0010,0xA08F0010,-,-,Normalize certified X-axis line producer schedule and folded point pointer,,,false
 generated_1E0560,func_151B48DC,0xB0,0x03E00008,0x03E00008,-,-,Normalize certified X-axis line producer schedule and folded point pointer,,,false
 generated_1E0560,func_151B48DC,0xB4,0x00000000,0x00000000,-,-,Normalize certified X-axis line producer schedule and folded point pointer,,,false
-generated_1E0560,func_151B4B78,0x44,0x460E0000,0xE46C004C,-,-,Schedule point zero stores before the cursor advance and finish X addition in the branch delay slot,,,false
-generated_1E0560,func_151B4B78,0x48,0x24420004,0xE46C0050,-,-,Schedule point zero stores before the cursor advance and finish X addition in the branch delay slot,,,false
-generated_1E0560,func_151B4B78,0x4C,0xE46C0064,0x460E0000,-,-,Schedule point zero stores before the cursor advance and finish X addition in the branch delay slot,,,false
-generated_1E0560,func_151B4B78,0x50,0xE46C0068,0x24420004,-,-,Schedule point zero stores before the cursor advance and finish X addition in the branch delay slot,,,false
-generated_1E0560,func_151B4B78,0x54,0xE4600060,0xE46C0064,-,-,Schedule point zero stores before the cursor advance and finish X addition in the branch delay slot,,,false
-generated_1E0560,func_151B4B78,0x58,0x460E0000,0xE46C0068,-,-,Schedule point zero stores before the cursor advance and finish X addition in the branch delay slot,,,false
-generated_1E0560,func_151B4B78,0x5C,0xE46C007C,0xE4600060,-,-,Schedule point zero stores before the cursor advance and finish X addition in the branch delay slot,,,false
-generated_1E0560,func_151B4B78,0x60,0xE46C0080,0x460E0000,-,-,Schedule point zero stores before the cursor advance and finish X addition in the branch delay slot,,,false
-generated_1E0560,func_151B4B78,0x64,0xE46C0094,0xE46C007C,-,-,Schedule point zero stores before the cursor advance and finish X addition in the branch delay slot,,,false
-generated_1E0560,func_151B4B78,0x68,0xE4600078,0xE46C0080,-,-,Schedule point zero stores before the cursor advance and finish X addition in the branch delay slot,,,false
-generated_1E0560,func_151B4B78,0x6C,0x460E0000,0xE46C0094,-,-,Schedule point zero stores before the cursor advance and finish X addition in the branch delay slot,,,false
-generated_1E0560,func_151B4B78,0x70,0xE46C0098,0xE4600078,-,-,Schedule point zero stores before the cursor advance and finish X addition in the branch delay slot,,,false
-generated_1E0560,func_151B4B78,0x74,0x24630060,0x460E0000,-,-,Schedule point zero stores before the cursor advance and finish X addition in the branch delay slot,,,false
-generated_1E0560,func_151B4B78,0x78,0xE46CFFEC,0xE46C0098,-,-,Schedule point zero stores before the cursor advance and finish X addition in the branch delay slot,,,false
-generated_1E0560,func_151B4B78,0x7C,0xE4600030,0x24630060,-,-,Schedule point zero stores before the cursor advance and finish X addition in the branch delay slot,,,false
-generated_1E0560,func_151B4B78,0x80,0x460E0000,0xE4600030,-,-,Schedule point zero stores before the cursor advance and finish X addition in the branch delay slot,,,false
-generated_1E0560,func_151B4B78,0x88,0xE46CFFF0,0x460E0000,-,-,Schedule point zero stores before the cursor advance and finish X addition in the branch delay slot,,,false
+generated_1E0560,func_151B4B78,0x50,0xE4600060,0x24420004,-,-,Schedule independent point stores and place the final X addition in the loop delay slot,,,false
+generated_1E0560,func_151B4B78,0x54,0x460E0000,0xE46C0064,-,-,Schedule independent point stores and place the final X addition in the loop delay slot,,,false
+generated_1E0560,func_151B4B78,0x58,0x24420004,0xE46C0068,-,-,Schedule independent point stores and place the final X addition in the loop delay slot,,,false
+generated_1E0560,func_151B4B78,0x5C,0xE46C0064,0xE4600060,-,-,Schedule independent point stores and place the final X addition in the loop delay slot,,,false
+generated_1E0560,func_151B4B78,0x60,0xE46C0068,0x460E0000,-,-,Schedule independent point stores and place the final X addition in the loop delay slot,,,false
+generated_1E0560,func_151B4B78,0x64,0xE4600078,0xE46C007C,-,-,Schedule independent point stores and place the final X addition in the loop delay slot,,,false
+generated_1E0560,func_151B4B78,0x68,0x460E0000,0xE46C0080,-,-,Schedule independent point stores and place the final X addition in the loop delay slot,,,false
+generated_1E0560,func_151B4B78,0x6C,0xE46C007C,0xE46C0094,-,-,Schedule independent point stores and place the final X addition in the loop delay slot,,,false
+generated_1E0560,func_151B4B78,0x70,0xE46C0080,0xE4600078,-,-,Schedule independent point stores and place the final X addition in the loop delay slot,,,false
+generated_1E0560,func_151B4B78,0x74,0xE46C0094,0x460E0000,-,-,Schedule independent point stores and place the final X addition in the loop delay slot,,,false
+generated_1E0560,func_151B4B78,0x78,0xE4600090,0xE46C0098,-,-,Schedule independent point stores and place the final X addition in the loop delay slot,,,false
+generated_1E0560,func_151B4B78,0x7C,0x460E0000,0x24630060,-,-,Schedule independent point stores and place the final X addition in the loop delay slot,,,false
+generated_1E0560,func_151B4B78,0x80,0xE46C0098,0xE4600030,-,-,Schedule independent point stores and place the final X addition in the loop delay slot,,,false
+generated_1E0560,func_151B4B78,0x88,0x24630060,0x460E0000,-,-,Schedule independent point stores and place the final X addition in the loop delay slot,,,false
 generated_58F80,func_1502EC34,0x0,0x27BDFFD8,0x27BDFFD8,-,-,Normalize certified object-mode lifetimes and protected table relocation,,,false
 generated_58F80,func_1502EC34,0x4,0xAFBF0014,0xAFBF0014,-,-,Normalize certified object-mode lifetimes and protected table relocation,,,false
 generated_58F80,func_1502EC34,0x8,0x908E00A4,0x908E00A4,-,-,Normalize certified object-mode lifetimes and protected table relocation,,,false

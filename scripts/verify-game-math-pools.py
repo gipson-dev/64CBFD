@@ -80,7 +80,7 @@ def check_pool(obj, value, entry, size):
         # dependency span before allowing the padder to reorder those stores.
         from hashlib import sha256
         digest = sha256(text[start:start+size]).hexdigest()
-        if digest != "17e1983f6c5945ae16d878f380fdec73cf251c13bca2d9caafa62e8e29b65e4f" or refs != expected:
+        if digest != "8b3d37792437e6574b54514e323da43e83ad922b4d37fdd01a8857256aa6a7d9" or refs != expected:
             raise ValueError("Unexpected fixed-span point loop or relocations")
     actual = {i-start: v for i, v in refs.items() if any(n == ".rodata" for _, n in v)}
     if (fn["size"] != size or actual != expected
