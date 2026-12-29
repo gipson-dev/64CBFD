@@ -1,5 +1,9 @@
 # Update Log
 
+## Game resource query - 2026-12-28
+
+[Note 4784](WORKING_NOTES/4784-game-resource-query-20261228.md) removes all 23 guards from queryResourceRecordsAlongSegment. The remaining 79,355 rows cover 885 functions. All 5,919 linked functions and the complete US ROM match.
+
 ## Game grid channel - 2026-12-28
 
 [Note 4783](WORKING_NOTES/4783-game-grid-channel-20261228.md) reduces updateObjectGridChannels from 43 guards to 37. The remaining 79,378 rows cover 886 functions. All 5,919 linked functions and the complete US ROM match.

@@ -615,6 +615,7 @@
 #define func_151B4EA4 spawnReversedDirectionEffect
 
 #define func_150E5AE0 updateTimedQuadEmitter
+#define func_150EB484 queryResourceRecordsAlongSegment
 #define func_150EBC80 emitPairedResourceEffects
 
 #define func_16001044 drawDebuggerNumber

@@ -27,16 +27,15 @@ s32 func_150EB430(f32 *arg0, f32 *arg1, f32 *output) {
 /* Test the priority group first, retaining its selected index across callbacks.
  * The null-context fallback marks record 76 but still returns zero. */
 s32 func_150EB484(f32 *start, f32 *end, f32 *output) {
-    u8 *context;
     s32 *cursor;
     s32 i;
-    s32 index;
+    u8 *context;
 
     context = func_15083E90(9);
     if (context != NULL) {
-        cursor = D_80088AA0;
-        for (i = 0; i < 4; i++, cursor++) {
-            index = *cursor;
+        /* IDO folds / 1 but keeps the signed comparison instead of testing i != 4. */
+        for (i = 0; i / 1 < 4; i++) {
+            s32 index = D_80088AA0[i];
             if (func_150A34B0((u8 *)&D_800D3098[index], start, end, output)) {
                 func_150A2864(index, 1);
                 *(s32 *)(context + 0x2E8) = i + 1;
@@ -44,8 +43,8 @@ s32 func_150EB484(f32 *start, f32 *end, f32 *output) {
                 return 1;
             }
         }
-        cursor = D_80088AB0;
-        do {
+        /* Keep these on one line for IDO to schedule the table addresses in order. */
+        cursor = D_80088AB0; do {
             if (func_150A34B0((u8 *)&D_800D3098[*cursor], start, end, output)) {
                 return 1;
             }
