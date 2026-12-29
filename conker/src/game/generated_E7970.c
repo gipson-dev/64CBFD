@@ -52,7 +52,7 @@ void func_150BA55C(u8 *effect) {
     AttachedEmitterPointE7970 position;
     AttachedEmitterPointE7970 rotation;
     AttachedEmitterPointE7970 velocity;
-    f32 sample, spread, sizeSample, speedSample;
+    f32 sample, spread, sizeSample, rotationOrSpeed;
     s32 heading;
 
     if (*(u32 *)source == 0 || payload->sourceByte != source[0x3B]) {
@@ -64,7 +64,7 @@ void func_150BA55C(u8 *effect) {
     sample = func_150ADA68();
     payload->value += (D_8009FE30 + sample * D_8009FE34) * D_800BE9A4;
     if (1.0f < payload->value) {
-        sizeFactor = (*(f32 *)(source + 0x14C) + *(f32 *)(source + 0x150)) * 0.5f;
+        sizeFactor = (*(f32 *)(source + 0x150) + *(f32 *)(source + 0x14C)) * 0.5f;
         heading = (*(u16 *)(source + 0x76) >> 8) - 0x40;
         func_1515C244(source, &origin, &radius, &unusedHeight);
         accelerationBase = D_8009FE38;
@@ -79,7 +79,8 @@ void func_150BA55C(u8 *effect) {
             position.x += origin.x;
             position.y += origin.y;
             position.z += origin.z;
-            rotation.x = func_150ADA68() * 360.0f;
+            rotationOrSpeed = func_150ADA68() * 360.0f;
+            rotation.x = rotationOrSpeed;
             rotation.y = func_150ADA68() * 360.0f;
             rotation.z = func_150ADA68() * 360.0f;
             sample = func_150ADA68();
@@ -90,11 +91,11 @@ void func_150BA55C(u8 *effect) {
             acceleration.x = func_150ADA68() * accelerationRange + accelerationBase;
             acceleration.z = func_150ADA68() * accelerationRange + accelerationBase;
             sizeSample = func_150ADA68();
-            speedSample = func_150ADA68();
+            rotationOrSpeed = func_150ADA68();
             durationRandom = (u32)func_150ADA20();
             func_1518A3C0(&position, &rotation,
                 (sizeSample * D_8009FE48 + D_8009FE4C) * sizeFactor, &velocity,
-                &acceleration, speedSample * D_8009FE50 + D_8009FE54,
+                &acceleration, rotationOrSpeed * D_8009FE50 + D_8009FE54,
                 D_8009FE58, 7, durationRandom % 41U + 60, 0, 0,
                 effect[0xC], effect[1]);
             payload->value -= 1.0f;

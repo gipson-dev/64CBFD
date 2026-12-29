@@ -25113,8 +25113,6 @@ generated_E5E90,func_150B963C,0x6BC,0x27BD0188,0x27BD0180,-,-,"Normalize proved 
 generated_E7970,func_150BA55C,0x0,0x27BDFEE8,0x27BDFEF8,-,-,"Normalize attached-actor accumulator proved frame, finite operand roles and cached-address schedule",,,false
 generated_E7970,func_150BA55C,0x90,0x4481F000,0x4481D000,-,-,"Normalize attached-actor accumulator proved frame, finite operand roles and cached-address schedule",,,false
 generated_E7970,func_150BA55C,0xc8,0x4608F03C,0x4608D03C,-,-,"Normalize attached-actor accumulator proved frame, finite operand roles and cached-address schedule",,,false
-generated_E7970,func_150BA55C,0xd8,0xC68A0150,0xC68A014C,-,-,"Normalize attached-actor accumulator proved frame, finite operand roles and cached-address schedule",,,false
-generated_E7970,func_150BA55C,0xdc,0xC690014C,0xC6900150,-,-,"Normalize attached-actor accumulator proved frame, finite operand roles and cached-address schedule",,,false
 generated_E7970,func_150BA55C,0x118,0xC43A0000,0xC43E0000,R_MIPS_LO16:D_8009FE38,R_MIPS_LO16:D_8009FE38,"Normalize attached-actor accumulator proved frame, finite operand roles and cached-address schedule",,,false
 generated_E7970,func_150BA55C,0x12c,0x3C1E0000,0x4481C000,R_MIPS_HI16:D_8009FE40,-,"Normalize attached-actor accumulator proved frame, finite operand roles and cached-address schedule",,,false
 generated_E7970,func_150BA55C,0x130,0x4481C000,0x27BE00C0,-,-,"Normalize attached-actor accumulator proved frame, finite operand roles and cached-address schedule",,,false
@@ -25176,10 +25174,6 @@ generated_E7970,func_150BA55C,0x20c,0xE7B000C8,0x3C010000,-,R_MIPS_HI16:D_8009FE
 generated_E7970,func_150BA55C,0x210,0xC7D20000,0xC4320000,-,R_MIPS_LO16:D_8009FE40,"Normalize attached-actor accumulator proved frame, finite operand roles and cached-address schedule",,,false
 generated_E7970,func_150BA55C,0x268,0x461A3280,0x461E3280,-,-,"Normalize attached-actor accumulator proved frame, finite operand roles and cached-address schedule",,,false
 generated_E7970,func_150BA55C,0x278,0x461A8480,0x461E8480,-,-,"Normalize attached-actor accumulator proved frame, finite operand roles and cached-address schedule",,,false
-generated_E7970,func_150BA55C,0x288,0x46000506,0x46000586,-,-,"Normalize attached-actor accumulator proved frame, finite operand roles and cached-address schedule",,,false
-generated_E7970,func_150BA55C,0x290,0x46000586,0x46000506,-,-,"Normalize attached-actor accumulator proved frame, finite operand roles and cached-address schedule",,,false
-generated_E7970,func_150BA55C,0x2a4,0x4604A202,0x4604B202,-,-,"Normalize attached-actor accumulator proved frame, finite operand roles and cached-address schedule",,,false
-generated_E7970,func_150BA55C,0x2e0,0x4604B202,0x4604A202,-,-,"Normalize attached-actor accumulator proved frame, finite operand roles and cached-address schedule",,,false
 generated_E7970,func_150BA55C,0x314,0x27A500C0,0x03C02825,-,-,"Normalize attached-actor accumulator proved frame, finite operand roles and cached-address schedule",,,false
 generated_E7970,func_150BA55C,0x330,0x461E9101,0x461A9101,-,-,"Normalize attached-actor accumulator proved frame, finite operand roles and cached-address schedule",,,false
 generated_E7970,func_150BA55C,0x33c,0x4608F03C,0x4608D03C,-,-,"Normalize attached-actor accumulator proved frame, finite operand roles and cached-address schedule",,,false

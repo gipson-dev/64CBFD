@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game attached emitter samples - 2026-12-29
+
+[Note 4920](WORKING_NOTES/4920-game-attached-emitter-samples-20261229.md) removes six of the 75 guards from updateAttachedActorEmitter. Game now has 68,989 of 76,034 guard rows. Overall, 73,183 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Game camera orbit - 2026-12-29
 
 [Note 4919](WORKING_NOTES/4919-game-camera-orbit-20261229.md) removes seven of the 24 guards from resolveCameraOrbit. Game now has 68,995 of 76,040 guard rows. Overall, 73,189 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.

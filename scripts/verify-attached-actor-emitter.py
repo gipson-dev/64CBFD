@@ -12,7 +12,7 @@ from tools.experiments import game_attached_accumulator_150ba55c_recovery as acc
 
 GAME = ROOT / "conker"
 SOURCE = "src/game/generated_E7970.c"
-DIRECT = (60, 61, 63, 64, 136, 137, 140, 141, 144, 146, 147, 149, 152, 156, 160, 172, 174, 198)
+DIRECT = (54, 55, 60, 61, 63, 64, 136, 137, 140, 141, 144, 146, 147, 149, 152, 156, 160, 162, 164, 169, 172, 174, 184, 198)
 
 
 def verify():
@@ -49,7 +49,7 @@ def verify():
     assert changes.isdisjoint(4 * word for word in DIRECT)
     with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
         rows = [row for row in csv.DictReader(stream) if row["function"] == acc.NAME]
-    assert len(rows) == len(changes) == 75
+    assert len(rows) == len(changes) == 69
     assert changes == {int(row["offset"], 0) for row in rows}
     for row in rows:
         i = int(row["offset"], 0)
@@ -58,7 +58,7 @@ def verify():
             relocation = row[field + "_relocations"]
             assert relocations.get(i, []) == ([] if relocation == "-" else [tuple(relocation.split(":"))])
     assert b"".join(w.to_bytes(4, "big") for w in acc.bound_blob(fitted, bindings, symbols)) == slot
-    print("Attached emitter passed callback 82, 18 direct words, 75 guards and linked US checks.")
+    print("Attached emitter passed callback 82, 24 direct words, 69 guards and linked US checks.")
 
 
 if __name__ == "__main__":
