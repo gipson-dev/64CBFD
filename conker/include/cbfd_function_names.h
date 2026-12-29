@@ -1374,5 +1374,6 @@
 #define func_1513264C createExtendedResourceActor
 #define func_151720C4 drawAnimatedEffectQuad
 #define func_15122440 updateOrbitCamera
+#define func_15077508 selectActorRouteDestination
 
 #endif

@@ -857,8 +857,8 @@ void func_15077508(void) {
             radius = (u32)(D_800D2350 + next * 16)[8];
             dx = x - D_800D154C->x_position;
             dz = z - D_800D154C->z_position;
-            width = radius + radius;
             distance = sqrtf(dx * dx + dz * dz);
+            width = radius + radius;
             if (distance > 1.0f) {
                 radius = (func_150ADA68() * width) / distance;
                 x -= dz * radius;
