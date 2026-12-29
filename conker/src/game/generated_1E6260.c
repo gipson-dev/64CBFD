@@ -170,6 +170,8 @@ void func_151B8DB0(struct226 *owner, u8 index, u8 slot, s32 context) {
     settings.controls[5] = -1;
     segment.kind = 105;
     segment.mode = 3;
+    segment.scale[1] = 100.0f;
+    segment.scale[0] = 100.0f;
     segment.parameter = 0x3403;
     segment.lifetime = 300;
     segment.zero08 = 0;
@@ -178,8 +180,6 @@ void func_151B8DB0(struct226 *owner, u8 index, u8 slot, s32 context) {
     segment.color[1] = 255;
     segment.color[2] = 255;
     segment.color[3] = 255;
-    segment.scale[0] = 100.0f;
-    segment.scale[1] = 100.0f;
     segment.start = desc.position;
     segment.end.x = desc.position.x;
     segment.end.y = desc.position.y - 500.0f;
