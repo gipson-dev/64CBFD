@@ -1,5 +1,9 @@
 # Update Log
 
+## Game attached actor emitter - 2026-12-29
+
+[Note 4907](WORKING_NOTES/4907-game-attached-actor-emitter-20261229.md) removes 18 of the 93 guards from updateAttachedActorEmitter. Game now has 69,077 of 76,150 guard rows. Overall, 73,299 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Game radial actor burst - 2026-12-29
 
 [Note 4906](WORKING_NOTES/4906-game-radial-actor-burst-20261229.md) removes nine of the 72 guards from emitRadialActorBurst. Game now has 69,095 of 76,168 guard rows. Overall, 73,317 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.

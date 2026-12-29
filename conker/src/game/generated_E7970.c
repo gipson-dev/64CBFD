@@ -43,6 +43,8 @@ void *func_1518A3C0(AttachedEmitterPointE7970 *, AttachedEmitterPointE7970 *, f3
 void func_150BA55C(u8 *effect) {
     EffectPayload *payload = (EffectPayload *)(effect + 0x28);
     u8 *source = payload->source;
+    f32 accelerationBase, accelerationRange;
+    u32 firstRandom, secondRandom, durationRandom;
     AttachedEmitterPointE7970 origin;
     f32 radius, unusedHeight;
     AttachedEmitterPointE7970 acceleration;
@@ -50,9 +52,7 @@ void func_150BA55C(u8 *effect) {
     AttachedEmitterPointE7970 position;
     AttachedEmitterPointE7970 rotation;
     AttachedEmitterPointE7970 velocity;
-    f32 accelerationBase, accelerationRange;
     f32 sample, spread, sizeSample, speedSample;
-    u32 firstRandom, secondRandom, durationRandom;
     s32 heading;
 
     if (*(u32 *)source == 0 || payload->sourceByte != source[0x3B]) {

@@ -1369,5 +1369,6 @@
 #define func_150B2740 emitTransitionEffects
 #define func_150EFEC8 createOwnerRay
 #define func_150AEEB0 emitRadialActorBurst
+#define func_150BA55C updateAttachedActorEmitter
 
 #endif
