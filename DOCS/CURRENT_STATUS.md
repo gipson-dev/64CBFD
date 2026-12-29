@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game orbit camera range - 2026-12-29
+
+[Note 4911](WORKING_NOTES/4911-game-orbit-camera-range-20261229.md) removes 12 of the 63 guards from updateOrbitCamera. Game now has 69,037 of 76,110 guard rows. Overall, 73,259 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Game animated effect quad - 2026-12-29
 
 [Note 4910](WORKING_NOTES/4910-game-animated-effect-quad-20261229.md) removes 15 of the 127 guards from drawAnimatedEffectQuad. Game now has 69,049 of 76,122 guard rows. Overall, 73,271 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.

@@ -1373,5 +1373,6 @@
 #define func_150E4928 emitScriptGroundEffect
 #define func_1513264C createExtendedResourceActor
 #define func_151720C4 drawAnimatedEffectQuad
+#define func_15122440 updateOrbitCamera
 
 #endif

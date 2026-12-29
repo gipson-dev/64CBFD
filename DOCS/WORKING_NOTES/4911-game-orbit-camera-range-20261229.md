@@ -1,0 +1,11 @@
+# Game orbit camera range
+
+[updateOrbitCamera](../../conker/src/game/generated_14F8F0.c#L21) (func_15122440) emits 285 of 336 words directly, up from 273 in [Note 3201](3201-game-camera-orbit-match-20261217.md).
+
+Compute horizontal range immediately after calculating the horizontal deltas, before reporting height relative to the reference plane. The generated instructions at words 318 through 329 now match retail. The whole tail through the return is direct. The two height stores still precede the final range store in the generated MIPS. The camera fields are disjoint. The 120-byte frame, 28 relocations, ten helper calls and neighboring function are unchanged. The earlier spring branch and register differences still require guards.
+
+The [camera regression](../../tools/tests/test_game_camera_orbit.py) at b57787a7 compiles the owner, checks all 51 guarded word pairs and compares the last 18 raw words against the US image. Private Note 3201 tests replayed the dispatcher call at 0x1512842C and compared writes and helper arguments over 4,096 cases in each of the retail, compiler and fitted streams. The runs reached 331 retail and fitted words and 330 raw words. The likely delay slot replaces the load at raw word 204. Helper calls were simulated. Native 32-bit tests replayed the fixtures at -O0, -O2 and -O3, including recorded trigonometric results. Six mutations were detected.
+
+The four production orbit tests passed. The current viewport and camera heading regression passed 22 guest cases per image and compared the entire linked Game, Game data and Init sections against retail. The linked dispatcher call and delay at 0x1512842C are exact. Two historical test suites failed during setup. The heading audit requires a missing before-conker_include_structs.h snapshot and the dispatcher audit rejects the existing game_14FF90.c body. The same setup conditions were reproduced with the source files at 3b0ed5bb1. Neither historical check was relaxed.
+
+The private object and linked ELF matched the baseline. Production Make preserved all 1,475 object hashes, the ELF, map, linked binary and progress CSV. The US ROM matched all 67,108,864 bytes with SHA-1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`. Assembly retention, alias and Debugger float checks passed. The host port uses the same retail entry and needs no ABI change. Gameplay was not tested.

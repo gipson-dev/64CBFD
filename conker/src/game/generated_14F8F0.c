@@ -102,10 +102,10 @@ void func_15122440(struct108 *camera) {
     /* Report height relative to the reference plane and horizontal range. */
     x = ORBIT(0x2F8) - ORBIT(0x2BC);
     y = ORBIT(0x300) - ORBIT(0x2C4);
+    ORBIT(0x370) = sqrtf(x*x + y*y);
     damping = ORBIT(0x2FC) - ORBIT(0x354);
     ORBIT(0x344) = damping;
     ORBIT(0x348) = damping;
-    ORBIT(0x370) = sqrtf(x*x + y*y);
 }
 #undef ORBIT
 #undef ACTOR

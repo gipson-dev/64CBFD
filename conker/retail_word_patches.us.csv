@@ -39059,18 +39059,6 @@ generated_14F8F0,func_15122440,0x314,0xE60802F8,0xE60C02F8,-,-,Orbit vector stor
 generated_14F8F0,func_15122440,0x318,0xE60602FC,0xE60E02FC,-,-,Orbit vector store forwarding and spring branch delay,,,false
 generated_14F8F0,func_15122440,0x33C,0xC4220000,0xC4280000,R_MIPS_LO16:D_800A3490,R_MIPS_LO16:D_800A3490,Orbit damping register,,,false
 generated_14F8F0,func_15122440,0x354,0x46041080,0x46044080,-,-,Orbit damping register,,,false
-generated_14F8F0,func_15122440,0x4F8,0xC60A0354,0x46068100,-,-,Orbit height and range scheduling,,,false
-generated_14F8F0,func_15122440,0x4FC,0x46068100,0xC6060300,-,-,Orbit height and range scheduling,,,false
-generated_14F8F0,func_15122440,0x500,0xC6060300,0x460C6282,-,-,Orbit height and range scheduling,,,false
-generated_14F8F0,func_15122440,0x504,0x460C6202,0xE60405E8,-,-,Orbit height and range scheduling,,,false
-generated_14F8F0,func_15122440,0x508,0x460A9081,0xC60402C4,-,-,Orbit height and range scheduling,,,false
-generated_14F8F0,func_15122440,0x50C,0xE60405E8,0x46043381,-,-,Orbit height and range scheduling,,,false
-generated_14F8F0,func_15122440,0x510,0xC60402C4,0xC6060354,-,-,Orbit height and range scheduling,,,false
-generated_14F8F0,func_15122440,0x514,0xE6020344,0x460E7202,-,-,Orbit height and range scheduling,,,false
-generated_14F8F0,func_15122440,0x518,0x46043381,0x46069081,-,-,Orbit height and range scheduling,,,false
-generated_14F8F0,func_15122440,0x51C,0xE6020348,0xE6020344,-,-,Orbit height and range scheduling,,,false
-generated_14F8F0,func_15122440,0x520,0x460E7182,0xE6020348,-,-,Orbit height and range scheduling,,,false
-generated_14F8F0,func_15122440,0x524,0x46064000,0x46085000,-,-,Orbit height and range scheduling,,,false
 generated_770F0,func_15049CB8,0x4C,0x45000019,0x4500001A,-,-,Move the final quaternion store before the exit branch and restore RA in its delay slot,,,false
 generated_770F0,func_15049CB8,0xAC,0x10000057,0xE604000C,-,-,Move the final quaternion store before the exit branch and restore RA in its delay slot,,,false
 generated_770F0,func_15049CB8,0xB0,0xE604000C,0x10000058,-,-,Move the final quaternion store before the exit branch and restore RA in its delay slot,0x8FBF001C,,false
