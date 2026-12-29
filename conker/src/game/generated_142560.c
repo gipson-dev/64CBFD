@@ -2806,10 +2806,12 @@ void func_1511B7D4(u8 *record) {
     s32 delta0, delta1;
     f32 sine, cosine, component0, component1;
     f32 factor;
-    s32 output2;
+    /* Reuse the setup flag for vertex Z to keep the inherited stack slots fixed. */
+    s32 setupOrZ;
     u8 *parents[2];
 
-    if (*(s32 *)(record + 0x3C) == 0) {
+    setupOrZ = *(s32 *)(record + 0x3C);
+    if (setupOrZ == 0) {
         count = D_800A2F70;
         parents[0] = record - 0xA0;
         parents[1] = record - 0x140;
@@ -2846,10 +2848,10 @@ void func_1511B7D4(u8 *record) {
                 component1 = MESH_VERTICES(0x28)[cursor[0]].v.ob[1] - delta1;
                 delta1 = (s32)(component1 * cosine - component0 * sine) + delta1 + *(s16 *)(record + 0x12);
                 delta0 = (s32)(component1 * sine + component0 * cosine) + delta0 + *(s16 *)(record + 0x10);
-                output2 = MESH_VERTICES(0x28)[cursor[0]].v.ob[2] + *(s16 *)(record + 0x14);
+                setupOrZ = MESH_VERTICES(0x28)[cursor[0]].v.ob[2] + *(s16 *)(record + 0x14);
                 MESH_VERTICES(0x20 + D_800BE9C0 * 4)[cursor[0]].v.ob[0] = delta0;
                 MESH_VERTICES(0x20 + D_800BE9C0 * 4)[cursor[0]].v.ob[1] = delta1;
-                MESH_VERTICES(0x20 + D_800BE9C0 * 4)[cursor[0]].v.ob[2] = output2;
+                MESH_VERTICES(0x20 + D_800BE9C0 * 4)[cursor[0]].v.ob[2] = setupOrZ;
                 cursor += 2;
             } while (count--);
         }
