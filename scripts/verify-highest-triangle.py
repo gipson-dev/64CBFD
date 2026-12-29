@@ -85,6 +85,12 @@ def verify_entity_pair(raw, oracle, size, counts):
         assert len(offsets) == counts[kind]
         if oracle is entity:
             assert (code, refs) == (fitted, bindings) and not rows
+        else:
+            # IDO prepares the independent 0x80 mask four instructions early.
+            assert refs == bindings and offsets == [4 * i for i in range(114, 119)]
+            early = struct.unpack_from(">5I", code, 114 * 4)
+            assert early[0] == 0x24010080
+            assert early[1:] + early[:1] == struct.unpack_from(">5I", fitted, 114 * 4)
         assert [int(r["offset"], 0) for r in rows] == offsets
         for offset, row in zip(offsets, rows):
             for data, table, field in ((code, refs, "expected"), (fitted, bindings, "replacement")):
@@ -114,5 +120,5 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory(dir="/tmp") as directory:
         raw = compile_owner(Path(directory))
         verify(raw)
-        verify_entity_pair(raw, context2, 612, (39, 41))
+        verify_entity_pair(raw, context2, 612, (5, 5))
         verify_entity_pair(raw, entity, 580, (0, 0))

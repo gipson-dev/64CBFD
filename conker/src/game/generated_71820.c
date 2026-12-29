@@ -667,10 +667,8 @@ s32 func_15045800(f32 *position, u16 selector, f32 threshold, HeightResult71820 
 
 /* Select the lowest context-2 entity triangle, reloading its flag owner. */
 s32 func_15045880(f32 *position, f32 threshold, s32 *input, HeightResult71820 *result) {
-    u8 flags;
-    u8 state;
-    s32 selected;
     s32 count;
+    s32 selected;
     s32 candidateIndex;
     s32 vertexSlot;
     f32 height;
@@ -679,7 +677,6 @@ s32 func_15045880(f32 *position, f32 threshold, s32 *input, HeightResult71820 *r
     s32 vertexOffset;
     HeightEntity71820 *entity;
     u32 *metadataTable;
-    s32 metadataIndex;
     s32 entityIndex;
 
     result->height = D_80098D50;
@@ -704,25 +701,23 @@ s32 func_15045880(f32 *position, f32 threshold, s32 *input, HeightResult71820 *r
             result->vertices[vertexSlot * 3 + 2] = vertex->z;
         }
         entityIndex = candidate->padC;
-        entity = &D_800DBEF4[entityIndex];
-        result->value = (s32)entity;
+        result->value = (s32)&D_800DBEF4[entityIndex];
+        entity = (HeightEntity71820 *)result->value;
         metadataTable = entity->metadataTable;
         if (metadataTable != NULL) {
-            metadataIndex = (s32)((u32)(triangle - D_800DBE3C) - entity->firstTriangle);
+            s32 metadataIndex = (s32)((u32)(triangle - D_800DBE3C) - entity->firstTriangle);
             result->metadata = metadataTable[metadataIndex];
         } else {
             result->metadata = entity->metadata;
         }
-        flags = result->flags;
-        result->flags = flags | 6;
+        result->flags |= 6;
         /* Retail reloads both entity operands after the result publications. */
-        state = 2;
-        if ((D_800DBEF4[candidate->padC].flags & 0x80) == 0x80) {
-            result->flags |= 1;
-            result->state = state;
-        } else {
-            result->state = state;
+        entityIndex = candidate->padC;
+        if ((D_800DBEF4[entityIndex].flags & 0x80) == 0x80) {
+            u8 *entityFlags = &result->flags;
+            *entityFlags |= 1;
         }
+        result->state = 2;
         if (result->height <= threshold) {
             result->flags |= 2;
             return 1;
@@ -735,10 +730,8 @@ s32 func_15045880(f32 *position, f32 threshold, s32 *input, HeightResult71820 *r
 
 /* Select the highest context-2 entity triangle, reloading its flag owner. */
 s32 func_15045AE4(f32 *position, f32 threshold, s32 *input, HeightResult71820 *result) {
-    u8 flags;
-    u8 state;
-    s32 selected;
     s32 count;
+    s32 selected;
     s32 candidateIndex;
     s32 vertexSlot;
     f32 height;
@@ -747,7 +740,6 @@ s32 func_15045AE4(f32 *position, f32 threshold, s32 *input, HeightResult71820 *r
     s32 vertexOffset;
     HeightEntity71820 *entity;
     u32 *metadataTable;
-    s32 metadataIndex;
     s32 entityIndex;
 
     result->height = D_80098D54;
@@ -772,25 +764,23 @@ s32 func_15045AE4(f32 *position, f32 threshold, s32 *input, HeightResult71820 *r
             result->vertices[vertexSlot * 3 + 2] = vertex->z;
         }
         entityIndex = candidate->padC;
-        entity = &D_800DBEF4[entityIndex];
-        result->value = (s32)entity;
+        result->value = (s32)&D_800DBEF4[entityIndex];
+        entity = (HeightEntity71820 *)result->value;
         metadataTable = entity->metadataTable;
         if (metadataTable != NULL) {
-            metadataIndex = (s32)((u32)(triangle - D_800DBE3C) - entity->firstTriangle);
+            s32 metadataIndex = (s32)((u32)(triangle - D_800DBE3C) - entity->firstTriangle);
             result->metadata = metadataTable[metadataIndex];
         } else {
             result->metadata = entity->metadata;
         }
-        flags = result->flags;
-        result->flags = flags | 6;
+        result->flags |= 6;
         /* This context also reloads both entity operands after publication. */
-        state = 2;
-        if ((D_800DBEF4[candidate->padC].flags & 0x80) == 0x80) {
-            result->flags |= 1;
-            result->state = state;
-        } else {
-            result->state = state;
+        entityIndex = candidate->padC;
+        if ((D_800DBEF4[entityIndex].flags & 0x80) == 0x80) {
+            u8 *entityFlags = &result->flags;
+            *entityFlags |= 1;
         }
+        result->state = 2;
         if (threshold <= result->height) {
             result->flags |= 2;
             return 1;

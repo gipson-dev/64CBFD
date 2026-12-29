@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game context-2 entity flag scheduling - 2026-12-29
+
+[Note 4886](WORKING_NOTES/4886-game-context2-entity-mask-20261229.md) removes 70 guards across both context-2 entity triangle queries. Game now has 69,245 of 76,318 guard rows. Overall, 73,467 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,060 direct matches and 859 guarded functions.
+
 ## Game entity height direct matches - 2026-12-29
 
 [Note 4885](WORKING_NOTES/4885-game-entity-height-direct-20261229.md) removes the final 14 guards from both state-3 entity triangle queries. Game now has 69,315 of 76,388 guard rows. Overall, 73,537 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,060 direct matches and 859 guarded functions.
