@@ -1,5 +1,9 @@
 # Update Log
 
+## Game palette state rows - 2026-12-29
+
+[Note 4915](WORKING_NOTES/4915-game-palette-state-rows-20261229.md) removes eight of the 73 guards from initializePaletteStateRows. Game now has 69,016 of 76,089 guard rows. Overall, 73,238 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Game interaction movement - 2026-12-29
 
 [Note 4914](WORKING_NOTES/4914-game-interaction-movement-20261229.md) removes three of the 52 guards from selectInteractionMovementClip. Game now has 69,024 of 76,097 guard rows. Overall, 73,246 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.

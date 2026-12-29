@@ -37,24 +37,25 @@ void func_15000940(s32 unused) {
     u8 secondValue;
 
     selectors = D_800A2CD0[D_800B0DF0->unk29];
-    first = &D_800A2CE8[selectors[0] * 3];
-    second = &D_800A2CEC[selectors[1] * 3];
-    third = &D_800A2D04[selectors[2] * 3];
+    /* Set up independent palette pointers in IDO allocation order. */
     zeroHalf = D_800D9E70;
     firstOut = D_800D9E88;
-    secondOut = D_800D9E98;
+    first = &D_800A2CE8[selectors[0] * 3];
     thirdOut = D_800D9EA8;
+    second = &D_800A2CEC[selectors[1] * 3];
+    third = &D_800A2D04[selectors[2] * 3];
+    secondOut = D_800D9E98;
     zeroByte = D_800D9EB8;
 
     do {
         common = D_800D9EB4;
         halfCursor = zeroHalf;
         firstCursor = firstOut;
-        firstSource = first;
         secondCursor = secondOut;
-        secondSource = second;
         thirdSource = third;
+        firstSource = first;
         thirdCursor = thirdOut;
+        secondSource = second;
         zeroCursor = zeroByte;
 
         do {
