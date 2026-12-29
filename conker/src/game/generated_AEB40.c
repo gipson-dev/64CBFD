@@ -877,7 +877,7 @@ u32 func_1502B020(u32 *, u32, ...);
 
 void func_150837D4(s32 slot, s32 identity, s32 unused) {
     u8 *actor;
-    u8 **resource;
+    u8 *definition;
 
     actor = D_800CC2D0 + (u32)slot * 0x32C;
     actor[4] = identity;
@@ -891,16 +891,16 @@ void func_150837D4(s32 slot, s32 identity, s32 unused) {
         *(s16 *)(actor + 0x160) = 0;
         *(f32 *)(actor + 0xC8) = 0.0f;
     } else {
-        resource = &D_800D1C90[identity];
-        *(f32 *)(actor + 0xC8) = (f32)*(s16 *)(*resource + 6);
+        *(f32 *)(actor + 0xC8) = (f32)*(s16 *)(D_800D1C90[identity] + 6);
         func_15062BDC(actor, *(f32 *)(actor + 0x14C), *(f32 *)(actor + 0x150));
-        actor[5] = (*resource)[0x12];
+        /* Reload the definition after setup, as the original routine does. */
+        definition = D_800D1C90[identity];
+        actor[5] = definition[0x12];
     }
-    identity = func_15084D00(actor);
-    actor[6] = identity;
-    identity &= 255;
-    if (D_800C5A90[identity] != 0) {
-        *(u32 *)(actor + 0x58) = func_1502B020(NULL, 2, 2, identity);
+
+    actor[6] = func_15084D00(actor);
+    if (D_800C5A90[actor[6]] != 0) {
+        *(u32 *)(actor + 0x58) = func_1502B020(NULL, 2, 2, actor[6]);
     }
 }
 

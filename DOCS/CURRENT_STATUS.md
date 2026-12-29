@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game actor resource transition - 2026-12-29
+
+[Note 4824](WORKING_NOTES/4824-game-actor-resource-registers-20261229.md) removes all 15 guards from applyActorResource. Game has 71,170 guard rows and 4,425 of 5,246 direct matches (84.35%). Overall, 5,046 of 5,919 match directly (85.25%) and 873 use guards. Of 78,325 rows, 74,823 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game proximity-cone actor search - 2026-12-29
 
 [Note 4823](WORKING_NOTES/4823-game-proximity-cone-registers-20261229.md) reduces selectNearestActorInCone from 30 guards to 10. Game has 71,185 guard rows and 4,424 of 5,246 direct matches (84.33%). Overall, 5,045 of 5,919 match directly (85.23%) and 874 use guards. Of 78,340 rows, 74,838 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.

@@ -107,6 +107,7 @@
 #define func_1515D6D0 emitViewCoefficients
 #define func_150D3FD4 clipAndTaperLinkTrail
 #define func_150768DC selectNearestActorInCone
+#define func_150837D4 applyActorResource
 #define func_15041508 drawCommandGlyph
 #define func_15178EFC setSlotDisplayState
 #define func_15158D2C dispatchOwnerClassTransitions
