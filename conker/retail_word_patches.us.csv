@@ -75187,7 +75187,6 @@ generated_100810,func_150D4D58,0x354,0x01EEC825,0x032B5025,-,-,Preserve trail sp
 generated_100810,func_150D4D58,0x358,0xAFB900F0,0xAFAA00F0,-,-,Preserve trail spray initialization schedule and temporary register allocation,,,false
 generated_100810,func_150D4D58,0x374,0xAFAB0010,0xAFA80010,-,-,Preserve trail spray initialization schedule and temporary register allocation,,,false
 generated_100810,func_150D3FD4,0x12C,0x5420005F,0x5420005E,-,-,Normalize trail interpolation registers and reciprocal and taper loop scheduling,,,false
-generated_100810,func_150D3FD4,0x17C,0x010B1821,0x01681821,-,-,Normalize trail interpolation registers and reciprocal and taper loop scheduling,,,false
 generated_100810,func_150D3FD4,0x180,0xC46C000C,0xC470000C,-,-,Normalize trail interpolation registers and reciprocal and taper loop scheduling,,,false
 generated_100810,func_150D3FD4,0x184,0x460CC600,0x4610C600,-,-,Normalize trail interpolation registers and reciprocal and taper loop scheduling,,,false
 generated_100810,func_150D3FD4,0x1A0,0x460C3032,0x46103032,-,-,Normalize trail interpolation registers and reciprocal and taper loop scheduling,,,false
@@ -75231,7 +75230,7 @@ generated_100810,func_150D3FD4,0x2E4,0x24A5FFFF,0x00470019,-,-,Normalize trail i
 generated_100810,func_150D3FD4,0x2E8,0x00A70019,0x46020282,-,-,Normalize trail interpolation registers and reciprocal and taper loop scheduling,,,false
 generated_100810,func_150D3FD4,0x2EC,0x46020202,0x00004812,-,-,Normalize trail interpolation registers and reciprocal and taper loop scheduling,,,false
 generated_100810,func_150D3FD4,0x2F0,0x00004812,0x01281821,-,-,Normalize trail interpolation registers and reciprocal and taper loop scheduling,,,false
-generated_100810,func_150D3FD4,0x2F4,0x01091821,0xC466000C,-,-,Normalize trail interpolation registers and reciprocal and taper loop scheduling,,,false
+generated_100810,func_150D3FD4,0x2F4,0x01281821,0xC466000C,-,-,Normalize trail interpolation registers and reciprocal and taper loop scheduling,,,false
 generated_100810,func_150D3FD4,0x2F8,0xE4680010,0xE46A0010,-,-,Normalize trail interpolation registers and reciprocal and taper loop scheduling,,,false
 generated_100810,func_150D3FD4,0x2FC,0x80CA002D,0x46060001,-,-,Normalize trail interpolation registers and reciprocal and taper loop scheduling,,,false
 generated_100810,func_150D3FD4,0x300,0xC46A000C,0x80CA002D,-,-,Normalize trail interpolation registers and reciprocal and taper loop scheduling,,,false

@@ -365,6 +365,8 @@ extern f32 D_800A0A10;
  * length limit, then taper the remaining samples toward the head. */
 s32 func_150D3FD4(u8 *raw) {
 #define TRAIL ((LinkTrail150D3A68 *)raw)
+    /* Keep the scaled index first in both ring walks. */
+#define NEWER_SAMPLE (newer + samples)
     LinkedPair150D3360 *links = TRAIL->links;
     LinkSample150D3A68 *samples = TRAIL->samples;
     f32 length, inverse;
@@ -400,18 +402,18 @@ s32 func_150D3FD4(u8 *raw) {
         while (index != TRAIL->head) {
             newer = index;
             if (--index < 0) index = TRAIL->capacity - 1;
-            length += samples[newer].distance;
+            length += NEWER_SAMPLE->distance;
             if (length > limit) {
-                if (samples[newer].distance) {
-                    f32 fraction = (length - limit) / samples[newer].distance;
+                if (NEWER_SAMPLE->distance) {
+                    f32 fraction = (length - limit) / NEWER_SAMPLE->distance;
                     struct17 delta;
-                    delta.unk0 = samples[index].position.unk0 - samples[newer].position.unk0;
-                    delta.unk4 = samples[index].position.unk4 - samples[newer].position.unk4;
-                    delta.unk8 = samples[index].position.unk8 - samples[newer].position.unk8;
+                    delta.unk0 = samples[index].position.unk0 - NEWER_SAMPLE->position.unk0;
+                    delta.unk4 = samples[index].position.unk4 - NEWER_SAMPLE->position.unk4;
+                    delta.unk8 = samples[index].position.unk8 - NEWER_SAMPLE->position.unk8;
                     samples[index].position.unk0 -= delta.unk0 * fraction;
                     samples[index].position.unk4 -= delta.unk4 * fraction;
                     samples[index].position.unk8 -= delta.unk8 * fraction;
-                    samples[newer].distance *= 1.0f - fraction;
+                    NEWER_SAMPLE->distance *= 1.0f - fraction;
                 }
                 length = limit;
                 while (TRAIL->head != index) {
@@ -430,10 +432,11 @@ s32 func_150D3FD4(u8 *raw) {
         newer = TRAIL->tail;
         do {
             if (--newer < 0) newer = TRAIL->capacity - 1;
-            samples[newer].scale = remaining * scale;
-            remaining -= samples[newer].distance;
+            NEWER_SAMPLE->scale = remaining * scale;
+            remaining -= NEWER_SAMPLE->distance;
         } while (newer != TRAIL->head);
     }
+#undef NEWER_SAMPLE
     return 1;
 }
 #undef TRAIL

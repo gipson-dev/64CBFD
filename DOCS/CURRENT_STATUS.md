@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game link trail clipping and taper - 2026-12-29
+
+[Note 4822](WORKING_NOTES/4822-game-link-trail-registers-20261229.md) reduces clipAndTaperLinkTrail from 51 guards to 50. Game has 71,205 guard rows and 4,424 of 5,246 direct matches (84.33%). Overall, 5,045 of 5,919 match directly (85.23%) and 874 use guards. Of 78,360 rows, 74,858 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game view coefficient commands - 2026-12-29
 
 [Note 4821](WORKING_NOTES/4821-game-view-coefficients-registers-20261229.md) reduces emitViewCoefficients from 45 guards to 41. Game has 71,206 guard rows and 4,424 of 5,246 direct matches (84.33%). Overall, 5,045 of 5,919 match directly (85.23%) and 874 use guards. Of 78,361 rows, 74,859 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
