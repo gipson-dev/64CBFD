@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game animation launch slots - 2026-12-29
+
+[Note 4950](WORKING_NOTES/4950-game-animation-launch-slots-20261229.md) removes five guards from launchAnimationEffect. Game now has 68,589 guard rows. All 5,919 converted functions and the complete US ROM remain byte-exact.
+
 ## Game path length registers - 2026-12-29
 
 [Note 4949](WORKING_NOTES/4949-game-path-length-registers-20261229.md) removes six guards from initializeCumulativePathLengths. Game now has 68,594 guard rows. The linked recount remains 5,919/5,919 and the complete US ROM matches retail.

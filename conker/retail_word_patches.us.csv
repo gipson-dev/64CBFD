@@ -72911,13 +72911,10 @@ game_981E0,func_15070300,0x34C,0xAFAE002C,0xAFAC0034,-,-,Preserve command 61 eff
 game_981E0,func_15070300,0x350,0xAFAC0018,0xAFB90014,-,-,Preserve command 61 effect register allocation and scheduling,,,false
 game_981E0,func_15070300,0x354,0xAFAA0034,0xAFAB0030,-,-,Preserve command 61 effect register allocation and scheduling,,,false
 game_981E0,func_15070300,0x358,0xAFB90014,0xAFA80018,-,-,Preserve command 61 effect register allocation and scheduling,,,false
-game_981E0,func_1506CE6C,0x02C,0xE7A00088,0xAFA00054,-,-,Preserve launch angle register allocation and local stack offsets,,,false
-game_981E0,func_1506CE6C,0x030,0xAFA00058,0xE7A00088,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x054,0x3C090000,0x3C0A0000,R_MIPS_HI16:D_800D1580,R_MIPS_HI16:D_800D1580,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x058,0x8D290000,0x8D4A0000,R_MIPS_LO16:D_800D1580,R_MIPS_LO16:D_800D1580,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x064,0x2403FFFF,0x2408FFFF,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x068,0x00004025,0x00004825,-,-,Preserve launch angle register allocation and local stack offsets,,,false
-game_981E0,func_1506CE6C,0x06C,0xAFA00054,0xAFA00050,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x074,0x11210006,0x11410006,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x080,0x11210003,0x11410003,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x088,0x55210003,0x55410003,-,-,Preserve launch angle register allocation and local stack offsets,,,false
@@ -72929,10 +72926,10 @@ game_981E0,func_1506CE6C,0x0AC,0x10400040,0x10600040,-,-,Preserve launch angle r
 game_981E0,func_1506CE6C,0x0B0,0x00592021,0x00782021,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x0BC,0x27AA0070,0x27B90070,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x0D0,0xAFAA0010,0xAFB90010,-,-,Preserve launch angle register allocation and local stack offsets,,,false
-game_981E0,func_1506CE6C,0x0D4,0xAFA40044,0xAFA4003C,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x0D4,0xAFA40058,0xAFA4003C,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x0D8,0xAFA8005C,0xAFA90058,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x0E0,0xAFA90098,0xAFAA0098,-,-,Preserve launch angle register allocation and local stack offsets,,,false
-game_981E0,func_1506CE6C,0x0E4,0x8FA40044,0x8FA4003C,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x0E4,0x8FA40058,0x8FA4003C,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x11C,0xC7A20070,0xC7B00070,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x124,0x46000406,0x46000086,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x128,0x46021202,0x46108202,-,-,Preserve launch angle register allocation and local stack offsets,,,false
@@ -72978,24 +72975,22 @@ game_981E0,func_1506CE6C,0x2F8,0x44813000,0x44814000,-,-,Preserve launch angle r
 game_981E0,func_1506CE6C,0x308,0xAFA90098,0xAFAA0098,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x30C,0xE7A6008C,0xE7A8008C,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x320,0xC7A60094,0xC7A80094,-,-,Preserve launch angle register allocation and local stack offsets,,,false
-game_981E0,func_1506CE6C,0x324,0x27B90048,0x27B90044,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x328,0xC44400DC,0xC44600DC,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x330,0x8FA90098,0x8FAA0098,-,-,Preserve launch angle register allocation and local stack offsets,,,false
-game_981E0,func_1506CE6C,0x334,0xE7A40048,0xE7A60044,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x334,0xE7A40044,0xE7A60044,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x338,0xC44A00E0,0xC44400E0,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x33C,0x46003107,0x46004187,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x340,0x24080001,0x24090001,-,-,Preserve launch angle register allocation and local stack offsets,,,false
-game_981E0,func_1506CE6C,0x344,0xE7AA004C,0xE7A40048,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x344,0xE7AA0048,0xE7A40048,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x348,0xC44800E4,0xC44A00E4,-,-,Preserve launch angle register allocation and local stack offsets,,,false
-game_981E0,func_1506CE6C,0x34C,0xAFB90054,0xAFB90050,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x350,0xE7A40094,0xE7A60094,-,-,Preserve launch angle register allocation and local stack offsets,,,false
-game_981E0,func_1506CE6C,0x358,0xE7A80050,0xE7AA004C,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x358,0xE7A8004C,0xE7AA004C,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x360,0x44815000,0x44812000,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x364,0x24080001,0x24090001,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x370,0xE7AA008C,0xE7A4008C,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x378,0x44814000,0x44815000,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x37C,0x240A0030,0x240B0030,-,-,Preserve launch angle register allocation and local stack offsets,,,false
-game_981E0,func_1506CE6C,0x380,0xAFAA0058,0xAFAB0054,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x380,0xAFAA0054,0xAFAB0054,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x38C,0xE7A8008C,0xE7AA008C,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x394,0x44813000,0x44814000,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x3A0,0xE7A6008C,0xE7A8008C,-,-,Preserve launch angle register allocation and local stack offsets,,,false
@@ -73022,8 +73017,8 @@ game_981E0,func_1506CE6C,0x418,0x8FA8005C,0x8FA90058,-,-,Preserve launch angle r
 game_981E0,func_1506CE6C,0x41C,0x8FA90098,0x8FAA0098,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x424,0x44804000,0x44805000,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x428,0xC7A6007C,0xC7A8007C,-,-,Preserve launch angle register allocation and local stack offsets,,,false
-game_981E0,func_1506CE6C,0x42C,0x8FAF0054,0x8FAC0050,-,-,Preserve launch angle register allocation and local stack offsets,,,false
-game_981E0,func_1506CE6C,0x430,0x8FB80058,0x8FAD0054,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x42C,0x8FAF0050,0x8FAC0050,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x430,0x8FB80054,0x8FAD0054,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x438,0x240E0064,0x240B0064,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x43C,0xAFAE0010,0xAFAB0010,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x450,0xAFA80028,0xAFA90028,-,-,Preserve launch angle register allocation and local stack offsets,,,false

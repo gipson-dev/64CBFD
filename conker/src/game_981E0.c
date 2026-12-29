@@ -978,7 +978,7 @@ void func_1506CE6C(void) {
     f32 pitch = 45.0f;
     f32 yaw;
     f32 speed = D_80099CD8;
-    f32 offset = 0.0f;
+    f32 offset;
     f32 horizontal;
     f32 vertical;
     f32 scale = 0.5f;
@@ -990,11 +990,12 @@ void func_1506CE6C(void) {
     f32 heading;
     f32 elevation;
     s32 flag;
+    f32 *matrix;
     s32 variant = 0;
     struct17 *origin;
     struct17 position;
-    f32 *matrix;
 
+    offset = 0.0f;
     yaw = (D_800D154C->unk7A + 0x4000) * (360.0f / 65536.0f);
     command = D_800D1580;
     joint = -1;
