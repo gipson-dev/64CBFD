@@ -322,8 +322,8 @@ s32 func_1519F7F0(SideEmitter1519F7F0 *effect) {
     if (1.0f < packet->phase) {
         fraction = 1.0f / packet->phase;
         remaining = packet->elapsed + D_800BE9A4;
-        timeStep = remaining * fraction;
         position = packet->position;
+        timeStep = remaining * fraction;
         weight = packet->speed + packet->limit * remaining;
         weightDifference = packet->speed - weight;
         if (effect->mode == 7) {
