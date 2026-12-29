@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game animated effect quad - 2026-12-29
+
+[Note 4910](WORKING_NOTES/4910-game-animated-effect-quad-20261229.md) removes 15 of the 127 guards from drawAnimatedEffectQuad. Game now has 69,049 of 76,122 guard rows. Overall, 73,271 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Game extended resource actor - 2026-12-29
 
 [Note 4909](WORKING_NOTES/4909-game-extended-resource-actor-20261229.md) removes two of the 54 guards from createExtendedResourceActor. Game now has 69,064 of 76,137 guard rows. Overall, 73,286 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.

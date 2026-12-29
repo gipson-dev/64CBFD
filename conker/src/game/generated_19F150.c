@@ -162,8 +162,8 @@ Gfx *func_151720C4(Gfx *dl, QuadEffect19F150 *record, s32 context) {
     sync = 1;
     if (record->lifetime >= 2) {
         descriptor = D_8008CA4C[record->imageIndex];
-        image = *(u32 *)descriptor;
         frame = record->frame >> 8;
+        image = *(u32 *)descriptor;
         if (*(u32 *)descriptor >= 0x10000000) {
             image = ((u32 *)*(u32 *)descriptor)[frame];
             frame = 0;
