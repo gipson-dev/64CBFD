@@ -3403,9 +3403,8 @@ void func_1511D7BC(u8 *record) {
     if (*(u16 *)(record + 0x16) > 0) {
         offsetS = (s16)(s32)((f32)amplitudeS * cosine);
         offsetT = (s16)(s32)((f32)amplitudeT * sine);
-        uv = coordinates;
-        byteOffset = 0;
-        do {
+        /* Keep both initializers on the loop header line so IDO sets up the bank address first. */
+        uv = coordinates; byteOffset = 0; do {
             *(s16 *)((u8 *)*(Vtx **)(record + 0x20 + D_800BE9C0 * 4) + byteOffset + 8) = uv[0] + offsetS;
             *(s16 *)((u8 *)*(Vtx **)(record + 0x20 + D_800BE9C0 * 4) + byteOffset + 10) = uv[1] + offsetT;
             byteOffset += sizeof(Vtx);

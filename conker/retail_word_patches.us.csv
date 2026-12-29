@@ -34366,9 +34366,6 @@ generated_142560,func_1511D9E4,0x180,0x0002CC03,0x00094403,-,-,Restore vertex po
 generated_142560,func_1511D9E4,0x184,0x332900FF,0x311900FF,-,-,Restore vertex position offset and packed rotation register assignments,,,false
 generated_142560,func_1511D9E4,0x194,0x00021E03,0x00091E03,-,-,Restore vertex position offset and packed rotation register assignments,,,false
 generated_142560,func_1511D9E4,0x1c0,0xAFA90014,0xAFB90014,-,-,Restore vertex position offset and packed rotation register assignments,,,false
-generated_142560,func_1511D7BC,0x164,0x01201025,0x24840000,-,R_MIPS_LO16:D_800BE9C0,Schedule the active bank address before the UV cursor and vertex byte offset,,,false
-generated_142560,func_1511D7BC,0x170,0x00001825,0x01201025,-,-,Schedule the active bank address before the UV cursor and vertex byte offset,,,false
-generated_142560,func_1511D7BC,0x174,0x24840000,0x00001825,R_MIPS_LO16:D_800BE9C0,-,Schedule the active bank address before the UV cursor and vertex byte offset,,,false
 generated_142560,func_1511F4D0,0x0,0x27BDFFE0,0x27BDFFD8,-,-,"Normalize certified coordinate-transition schedule, initialized private homes, frame and closed GPR lifetimes",,,false
 generated_142560,func_1511F4D0,0xc,0x306E0004,0x30650004,-,-,"Normalize certified coordinate-transition schedule, initialized private homes, frame and closed GPR lifetimes",,,false
 generated_142560,func_1511F4D0,0x10,0x15C1000A,0x14A1000A,-,-,"Normalize certified coordinate-transition schedule, initialized private homes, frame and closed GPR lifetimes",,,false

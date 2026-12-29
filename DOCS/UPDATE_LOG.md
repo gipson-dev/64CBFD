@@ -1,5 +1,9 @@
 # Update Log
 
+## Game vertex UV animation - 2026-12-28
+
+[Note 4770](WORKING_NOTES/4770-game-vertex-uv-direct-20261228.md) removes the three remaining guards from applyVertexUVAnimation. Game reaches 4,409 / 5,246 (84.04%) guard-free. Overall 5,029 / 5,919 (84.96%) are guard-free, leaving 79,645 rows across 890 functions. All 5,919 linked functions and the complete US ROM match.
+
 ## Game pointer-list validator - 2026-12-28
 
 [Note 4769](WORKING_NOTES/4769-game-pointer-list-direct-20261228.md) removes the seven remaining guards from validatePointerListsAndPublishValues. Game reaches 4,408 / 5,246 (84.03%) guard-free. Overall 5,028 / 5,919 (84.95%) are guard-free, leaving 79,648 rows across 891 functions. All 5,919 linked functions and the complete US ROM match.

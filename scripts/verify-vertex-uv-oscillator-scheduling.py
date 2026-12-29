@@ -49,16 +49,9 @@ def programs(out):
         (out / file).write_bytes(data)
     with (C / "retail_word_patches.us.csv").open() as ledger:
         offsets = [int(r["offset"], 0) for r in csv.DictReader(ledger) if r["function"] == p.FN]
-    assert offsets == [356, 368, 372]
-    # Independent writes to v0 (UV pointer), v1 (byte offset) and a0 (page address).
-    words = list(struct.unpack(">138I", raw))
-    assert (words[89], words[92], words[93]) == (0x01201025, 0x00001825, 0x24840000)
-    words[89], words[92], words[93] = words[93], words[89], words[92]
-    assert struct.pack(">138I", *words) == fitted
-    moved = dict(refs)
-    assert len(moved) == 9 and 356 not in moved
-    moved[356] = moved.pop(372)
-    assert moved == bindings
+    assert not offsets
+    assert len(raw) == 138 * 4 and raw == fitted
+    assert len(refs) == 9 and refs == bindings
     pos = p.elf_slot_offset(elf, p.ENTRY, 552)
     retail = struct.unpack_from(">138I", rom, 0x14AC6C)
     linked = tuple(p.bound_blob(fitted, bindings, syms))
