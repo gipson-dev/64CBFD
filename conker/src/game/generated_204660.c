@@ -369,17 +369,16 @@ s32 func_151D7A38(u8 *owner) {
     f32 yStep;
     SamplingPosition151D7A38 point;
     f32 zStep;
-    u8 *record;
-    SamplingPosition151D7A38 *output;
+    u8 *actor;
     SamplingPosition151D7A38 *previous;
 
     payload = *(SamplingPayload151D7A38 **)(owner + 0x98);
     records = *(u8 **)(owner + 0x94);
-    if ((payload->actor[0x2D] & 1) == 0) {
+    actor = payload->actor;
+    if ((actor[0x2D] & 1) == 0) {
         return 0;
     }
-    output = &point;
-    current = *(SamplingPosition151D7A38 *)(payload->actor + 0x30);
+    current = *(SamplingPosition151D7A38 *)(actor + 0x30);
     *(SamplingPosition151D7A38 *)(owner + 0x10) = current;
     payload->progress += 0.25f * D_800BE9A4;
     if (payload->progress > 1.0f) {
@@ -395,8 +394,9 @@ s32 func_151D7A38(u8 *owner) {
         yStep = yDelta * fraction;
         zStep = zDelta * fraction;
         do {
-            record = records + *(s8 *)(owner + 0x2E) * 0x1C;
-            *(SamplingPosition151D7A38 *)record = *output;
+            /* The update helper may move the tail before the next sample. */
+            u8 *record = records + *(s8 *)(owner + 0x2E) * 0x1C;
+            *(SamplingPosition151D7A38 *)record = point;
             *(f32 *)(record + 0xC) = 0.0f;
             *(f32 *)(record + 0x10) = 0.0f;
             record[0x14] = 0;

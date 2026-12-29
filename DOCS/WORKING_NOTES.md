@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game actor trail sampling - 2026-12-29
+
+[Note 4829](WORKING_NOTES/4829-game-actor-trail-registers-20261229.md) reduces sampleActorTrail from 37 to 34 guards. Game has 71,090 guard rows and 4,428 of 5,246 direct matches (84.41%). Overall, 5,049 of 5,919 match directly (85.30%) and 870 use guards. Of 78,245 rows, 74,743 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game record tail release - 2026-12-29
 
 [Note 4828](WORKING_NOTES/4828-game-record-tail-release-registers-20261229.md) removes the final 38 guards from releaseRecordAndTrimTail. Game has 71,093 guard rows and 4,428 of 5,246 direct matches (84.41%). Overall, 5,049 of 5,919 match directly (85.30%) and 870 use guards. Of 78,248 rows, 74,746 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.

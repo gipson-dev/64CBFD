@@ -110,6 +110,7 @@
 #define func_150837D4 applyActorResource
 #define func_1502FBE8 applyActorAnimationRequest
 #define func_151B9408 updateScaledSegmentEndpoints
+#define func_151D7A38 sampleActorTrail
 #define func_15041508 drawCommandGlyph
 #define func_15178EFC setSlotDisplayState
 #define func_15158D2C dispatchOwnerClassTransitions
