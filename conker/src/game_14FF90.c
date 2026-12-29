@@ -667,7 +667,7 @@ void func_15123A54(struct108 *camera) {
     f32 hitX;
     f32 distance;
     s16 reverseTriangle[12];
-    f32 offsetZ, dx, offsetX;
+    f32 offsetZ, dx, probeXOrFinalZ;
     struct17 ab;
     struct17 ac;
     struct17 normal;
@@ -775,7 +775,7 @@ void func_15123A54(struct108 *camera) {
                                    ray.unk4, ray.unk8, 0, triangle, &hitX, &hitY, &hitZ, &distance, 0, 0,
                                    camera->unk374 + 30.0f) != 0) &&
                     (distance < camera->unk374)) {
-                    offsetX = sinf(camera->unk39C + D_800A34F0) * camera->unk374;
+                    probeXOrFinalZ = sinf(camera->unk39C + D_800A34F0) * camera->unk374;
                     offsetZ = cosf(camera->unk39C + D_800A34F4) * camera->unk374;
                     a.unk0 = (f32)triangle[0];
                     a.unk4 = (f32)triangle[1];
@@ -792,8 +792,8 @@ void func_15123A54(struct108 *camera) {
                     func_1504917C(&normal, &normal);
                     /* Check the triangle facing and confirm the hit from the opposite side. */
                     if ((D_800A34F8 < func_150AD900(&ray.unk0, &normal.unk0)) &&
-                        (func_150AC9C0(camera->unk2A4 - offsetX, camera->unk2A8 + 140.0f,
-                                       (ORBIT_FIELD(f32, 0x2AC) - offsetZ), offsetX, 0.0f, offsetZ, 0,
+                        (func_150AC9C0(camera->unk2A4 - probeXOrFinalZ, camera->unk2A8 + 140.0f,
+                                       (ORBIT_FIELD(f32, 0x2AC) - offsetZ), probeXOrFinalZ, 0.0f, offsetZ, 0,
                                        reverseTriangle, &reverseX, &reverseY, &reverseZ, &reverseDistance, 0,
                                        0, camera->unk374 + 30.0f) != 0)) {
                         dx = reverseX - hitX;
@@ -901,8 +901,8 @@ void func_15123A54(struct108 *camera) {
             camera->unk2F8 = (ORBIT_FIELD(f32, 0x370) * sinf(angle)) + camera->unk2BC;
             camera->unk300 = (ORBIT_FIELD(f32, 0x370) * cosf(angle)) + camera->unk2C4;
             dx = camera->unk2F8 - camera->unk2BC;
-            dz = camera->unk300 - camera->unk2C4;
-            ORBIT_FIELD(f32, 0x370) = sqrtf((dx * dx) + (dz * dz));
+            probeXOrFinalZ = camera->unk300 - camera->unk2C4;
+            ORBIT_FIELD(f32, 0x370) = sqrtf((dx * dx) + (probeXOrFinalZ * probeXOrFinalZ));
             if ((2.0f * camera->unk374) < ORBIT_FIELD(f32, 0x370)) {
                 if (((*(camera->unk36C)) & 3) && (D_800BE616 == 0)) {
                     *camera->unk36C &= 0xFFFC;

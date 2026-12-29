@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game camera orbit - 2026-12-29
+
+[Note 4919](WORKING_NOTES/4919-game-camera-orbit-20261229.md) removes seven of the 24 guards from resolveCameraOrbit. Game now has 68,995 of 76,040 guard rows. Overall, 73,189 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Init spatial volume - 2026-12-29
 
 [Note 4918](WORKING_NOTES/4918-init-spatial-volume-20261229.md) removes 28 of the 50 guards from updateChannel62DistanceVolume. Init now has 7,045 of 76,047 guard rows. Overall, 73,196 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
