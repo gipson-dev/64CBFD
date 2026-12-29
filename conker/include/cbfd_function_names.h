@@ -1376,5 +1376,6 @@
 #define func_15122440 updateOrbitCamera
 #define func_15077508 selectActorRouteDestination
 #define func_1503A08C updateActorJointBounds
+#define func_15064B94 selectInteractionMovementClip
 
 #endif

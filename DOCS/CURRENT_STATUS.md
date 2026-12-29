@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game interaction movement - 2026-12-29
+
+[Note 4914](WORKING_NOTES/4914-game-interaction-movement-20261229.md) removes three of the 52 guards from selectInteractionMovementClip. Game now has 69,024 of 76,097 guard rows. Overall, 73,246 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Game actor joint bounds - 2026-12-29
 
 [Note 4913](WORKING_NOTES/4913-game-actor-joint-bounds-20261229.md) removes six of the 70 guards from updateActorJointBounds. Game now has 69,027 of 76,100 guard rows. Overall, 73,249 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.

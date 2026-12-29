@@ -71595,9 +71595,6 @@ generated_90840,func_15064B94,0xD08,0xC4240000,0xC4300000,R_MIPS_LO16:D_80099874
 generated_90840,func_15064B94,0xD0C,0xC5D2003C,0xC5CA003C,-,-,Normalize controller transition float registers,,,false
 generated_90840,func_15064B94,0xD18,0x46049182,0x46105482,-,-,Normalize controller transition float registers,,,false
 generated_90840,func_15064B94,0xD20,0xE5C6003C,0xE5D2003C,-,-,Normalize controller transition float registers,,,false
-generated_90840,func_15064B94,0xD98,0x2403004E,0x2418002D,-,-,Schedule running clip selection in branch delay,,,false
-generated_90840,func_15064B94,0xD9C,0x2418002D,0x3C014110,-,-,Schedule running clip selection in branch delay,,,false
-generated_90840,func_15064B94,0xDA4,0x3C014110,0x2403004E,-,-,Schedule running clip selection in branch delay,,,false
 generated_90840,func_15064B94,0xDA8,0xC588003C,0xC584003C,-,-,Schedule running clip selection in branch delay,,,false
 generated_90840,func_15064B94,0xDAC,0x44815000,0x44813000,-,-,Schedule running clip selection in branch delay,,,false
 generated_90840,func_15064B94,0xDB8,0x460A4383,0x46062383,-,-,Schedule running clip selection in branch delay,,,false

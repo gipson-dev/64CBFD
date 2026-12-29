@@ -881,9 +881,9 @@ s32 func_15064B94(struct127 *actor, f32 speed, f32 movement, s32 special, f32 in
                         func_1506E5FC();
                     }
                     if (actor->unk44 >= 1.0f && !actor->disable_run) {
-                        clip = 0x4E;
                         actor->unkAA = 0x2D;
                         rate = actor->xz_velocity / 9.0f;
+                        clip = 0x4E;
                     } else {
                         clip = func_1504C078();
                     }
