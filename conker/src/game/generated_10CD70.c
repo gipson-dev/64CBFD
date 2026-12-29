@@ -37,11 +37,12 @@ void func_150DF920(s32 view) {
     struct127 *actor;
     Gfx *commands;
     u8 *fade;
-    s32 i, selector, effectSlot, enabled, cursor;
+    s32 i, selector, effectSlot, cursor;
+    u32 activeOrLower;
     s32 opcode;
     f32 x, y, z;
     s32 ix, iy, iz;
-    u32 upper, lower, word;
+    u32 upper, word;
 
     if (view != 0) return;
     func_151749A0(5, 4);
@@ -69,8 +70,8 @@ void func_150DF920(s32 view) {
     commands = (Gfx *)D_800B0E00[0];
     fade = D_800D9950;
     for (i = 0; i < 3; i++, fade++) {
-        enabled = func_150DF8C0(i);
-        if (enabled) {
+        activeOrLower = func_150DF8C0(i);
+        if (activeOrLower) {
             if (*fade < 96) {
                 /* The retail fade narrows to a byte before its upper clamp. */
                 *fade = (u32)*fade + (u32)D_800BE9E4;
@@ -95,18 +96,19 @@ void func_150DF920(s32 view) {
         } while (commands[cursor].words.w1 !=
                  0x02000000U + ((u32)i << 24));
         if (cursor != -1) {
-            while ((commands + cursor)->dma.cmd != -14) cursor++;
+            while ((opcode = (commands + cursor)->dma.cmd) != -14) cursor++;
             if (cursor != -1) {
-                if (enabled) {
+                /* Once activity is tested, reuse its word for the lower tile coordinate. */
+                if (activeOrLower) {
                     word = commands[cursor].words.w0;
                     upper = (word >> 12) & 0xFFF;
-                    lower = word & 0xFFF;
-                    lower += (*fade / 16) * (u32)D_800BE9E4;
+                    activeOrLower = word & 0xFFF;
+                    activeOrLower += (*fade / 16) * (u32)D_800BE9E4;
                 } else {
-                    lower = upper = 2;
+                    upper = activeOrLower = 2;
                 }
                 commands[cursor].words.w0 = 0xF2000000U |
-                    ((upper & 0xFFF) << 12) | (lower & 0xFFF);
+                    ((upper & 0xFFF) << 12) | (activeOrLower & 0xFFF);
             }
         }
     }

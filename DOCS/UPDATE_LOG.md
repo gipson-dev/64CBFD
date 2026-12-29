@@ -1,5 +1,9 @@
 # Update Log
 
+## Game tile coordinate registers - 2026-12-29
+
+[Note 4937](WORKING_NOTES/4937-game-tile-coordinate-registers-20261229.md) removes 21 more modifying rows from updateActivityTileOrigins. Game uses 68,719 guard rows across 798 functions. All 5,919 converted functions and the complete US ROM still match.
+
 ## Game activity tile origins - 2026-12-29
 
 [Note 4936](WORKING_NOTES/4936-game-activity-tile-origins-20261229.md) removes eight modifying rows from updateActivityTileOrigins. Game uses 68,740 guard rows across 798 functions. All 5,919 converted functions and the complete US ROM still match.
