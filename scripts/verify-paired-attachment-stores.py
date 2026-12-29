@@ -60,6 +60,11 @@ def check_owner(source, cases, rows, symbols, base, game):
 def verify(target, obj, name, entry, words, sites, guards, symbols, linked):
     size = words * 4
     raw, refs = payload(target, name)
+    if entry == 0x151BF340:
+        for offset, kind in ((576, "R_MIPS_HI16"), (584, "R_MIPS_LO16")):
+            if refs[offset] != [(kind, ".rodata")]:
+                raise ValueError("Unexpected number popup scale binding")
+            refs[offset] = [(kind, "D_800AA914")]
     fitted, bindings = payload(GAME / obj, name)
     if len(raw) != size or len(refs) != sites:
         raise ValueError("Unexpected compiler extent or relocation count")

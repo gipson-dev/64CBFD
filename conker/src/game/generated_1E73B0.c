@@ -3,6 +3,7 @@
 #include <string.h>
 #include "game/impact.h"
 #include "game/trail.h"
+#include "game/bound_quad.h"
 
 void func_151494E0(s32, u8);
 
@@ -1488,19 +1489,6 @@ typedef struct {
 } AttachmentDescriptorD828;
 
 typedef struct {
-    u8 *owner;
-    u8 identity, index, pad06[2];
-    f32 baseX, baseY, rangeX, rangeY;
-    f32 targetX, targetY, alternateRangeY;
-    f32 timerX, timerY;
-    f32 alphaBase, alphaRange, alphaTarget, alphaTimer, alpha;
-    f32 width, height, targetWidth, targetHeight;
-    u8 *record;
-    f32 scale;
-    u8 flags;
-} BoundQuad1E73B0;
-
-typedef struct {
     s16 timer, pad;
     f32 scale;
     u8 *record;
@@ -1835,41 +1823,6 @@ s32 func_151BE1B8(s32 arg0) {
 s32 func_151BE1E4(s32 arg0) {
     func_151BE138((u8 *)arg0);
     func_15149368(arg0);
-}
-
-extern f32 D_800AA89C, D_800AA8A0, D_800AA8A8;
-
-/* Refresh the two axes and opacity independently, then ease toward the
- * dimensions supplied by the paired effect. */
-s32 func_151BE210(u8 *effect) {
-    BoundQuad1E73B0 *quad = (BoundQuad1E73B0 *)(effect + 0x110);
-
-    quad->timerX -= D_800BE9A4;
-    if (quad->timerX < 0.0f) {
-        quad->timerX = func_150ADA68() * 4.0f;
-        quad->targetX = func_150ADA68() * quad->rangeX + quad->baseX;
-    }
-    *(f32 *)(effect + 0x2C) += (quad->targetX - *(f32 *)(effect + 0x2C)) * D_800AA89C;
-    quad->timerY -= D_800BE9A4;
-    if (quad->timerY < 0.0f) {
-        quad->timerY = func_150ADA68() * 9.0f;
-        if (func_150ADA20() & 1) {
-            quad->targetY = func_150ADA68() * quad->rangeY + quad->baseY;
-        } else {
-            quad->targetY = func_150ADA68() * quad->alternateRangeY + quad->baseY;
-        }
-    }
-    *(f32 *)(effect + 0x30) += (quad->targetY - *(f32 *)(effect + 0x30)) * D_800AA8A0;
-    quad->alphaTimer -= D_800BE9A4;
-    if (quad->alphaTimer < 0.0f) {
-        quad->alphaTimer = func_150ADA68() * 10.0f;
-        quad->alphaTarget = func_150ADA68() * quad->alphaRange + quad->alphaBase;
-    }
-    quad->alpha += (quad->alphaTarget - quad->alpha) * D_800AA8A8;
-    effect[0x5C] = (u32)quad->alpha;
-    quad->width += (quad->targetWidth - quad->width) * 0.650000036f;
-    quad->height += (quad->targetHeight - quad->height) * 0.650000036f;
-    return 1;
 }
 
 Vtx *func_1513FAB4(u8 *, u8, f32 *, s16);
@@ -2515,8 +2468,14 @@ void func_151BF340(u8 selector, s32 owner) {
         model.position.unk8 = 0.0f;
         /* Snapshot the shared position and scale before model creation. */
         transform.position = D_800A5480;
+#if defined(__sgi) && !defined(__GNUC__)
+        /* IDO emits one shared scale at D_800AA914. */
+        transform.first = 0.30100003f;
+        transform.second = 0.30100003f;
+#else
         transform.first = D_800AA914;
         transform.second = D_800AA914;
+#endif
         child = (u8 *)func_15157010((s32)&model, 0, 1.0f, 0, 0, 20, selector, owner);
         state->model = child;
         if (child != NULL) memcpy(child + 0x120, &transform, 20);
@@ -2543,12 +2502,12 @@ void func_151BF340(u8 selector, s32 owner) {
         glyph.field24 = 0;
         glyph.flags28 = 0x200004;
         glyph.flags2C = 0x9F0601;
+        glyph.field40 = 0;
+        glyph.field41 = 0;
         glyph.field30 = 0x19;
         glyph.field34 = 0x13;
         glyph.field38 = 0x80;
         glyph.field3C = 0x20;
-        glyph.field40 = 0;
-        glyph.field41 = 0;
         glyph.field44 = 0;
         glyph.scaleX = glyph.scaleY = 1.0f;
         glyph.velocityX = glyph.velocityY = 0.0f;

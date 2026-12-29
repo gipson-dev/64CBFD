@@ -72,7 +72,7 @@ EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/paired_oscillations.c \
                           $(SRC_DIR)/game/update_source_actor.c \
                           $(SRC_DIR)/game/fixed_debug_packet.c $(SRC_DIR)/game/alternate_debug_packet.c \
                           $(SRC_DIR)/game/matrix_fixed.c $(SRC_DIR)/game/matrix_integer.c \
-                          $(SRC_DIR)/game/ring_motion.c $(SRC_DIR)/game/attachment_burst.c $(SRC_DIR)/game/impact_spread.c $(SRC_DIR)/game/marker_tint.c $(SRC_DIR)/game/segment_child.c $(SRC_DIR)/game/alternate_rotation.c $(SRC_DIR)/game/side_effect_ring.c \
+                          $(SRC_DIR)/game/ring_motion.c $(SRC_DIR)/game/attachment_burst.c $(SRC_DIR)/game/impact_spread.c $(SRC_DIR)/game/bound_quad.c $(SRC_DIR)/game/marker_tint.c $(SRC_DIR)/game/segment_child.c $(SRC_DIR)/game/alternate_rotation.c $(SRC_DIR)/game/side_effect_ring.c \
                           $(SRC_DIR)/game/script_effect_matrix13.c $(SRC_DIR)/game/script_effect_matrix9.c $(SRC_DIR)/game/actor_distance_scale.c
 SCRIPT_RECORD_UNITS := script_record_query script_record_update
 SCRIPT_RECORD_SOURCES := $(addprefix $(SRC_DIR)/game/,$(addsuffix .c,$(SCRIPT_RECORD_UNITS)))
@@ -1577,10 +1577,12 @@ endif
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1D2B10.c.o: RETAIL_RODATA_SYMBOL := D_800A8DA8
 # The bound quad reads pool offset +4 at D_800AA8A4. The impact scale
 # at offset zero has its own relocation to D_800AA7F4 in the patch table.
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E73B0.c.o: private RETAIL_LITERAL_UNITS := impact_spread
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E73B0.c.o: private RETAIL_LITERAL_UNITS := impact_spread bound_quad
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E73B0.c.o: private RETAIL_LITERAL_bound_quad := D_800AA8A4
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E73B0.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E73B0.c.o: private RETAIL_LITERAL_impact_spread := D_800AA7F4
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E73B0.c.o: $(SRC_DIR)/game/impact_spread.c include/game/impact.h include/game/trail.h
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E73B0.c.o: RETAIL_RODATA_SYMBOL := D_800AA8A4
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E73B0.c.o: $(SRC_DIR)/game/bound_quad.c include/game/bound_quad.h ../scripts/verify-game-math-pools.py $(SRC_DIR)/game/impact_spread.c include/game/impact.h include/game/trail.h
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E73B0.c.o: RETAIL_RODATA_SYMBOL := D_800AA914
 # The surface trace advances 0.1f beyond each crossing.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1ED0F0.c.o: RETAIL_RODATA_SYMBOL := D_800AA9C4
 # The attachment trail uses a single 1.1f scale constant.

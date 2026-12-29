@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Verify the number popup against both US calls, compiler output and fitted code."""
 import csv
+import runpy
 from pathlib import Path
 import subprocess
 import sys
@@ -44,7 +45,11 @@ def verify():
         obj = base / "scan.o"
         subprocess.run(["../ido/ido5.3_recomp/cc", *flags, "-o", obj, source],
                        cwd=GAME, check=True)
+        check_pool = runpy.run_path(str(ROOT / "scripts/verify-game-math-pools.py"))["check_pool"]
+        check_pool(GAME / obj, 0.30100003, 0x151BF340, 1244)
         raw, refs = payload(GAME / obj, NAME)
+        for i in (576, 584):
+            refs[i] = [(refs[i][0][0], "D_800AA914")]
     fitted, bindings = payload(GAME / "build" / (source + ".o"), NAME)
     assert len(raw) == len(fitted) == 1244
     assert len(refs) == len(bindings) == 20 and sorted(refs.values()) == sorted(bindings.values())
@@ -53,8 +58,9 @@ def verify():
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
     changes = {i for i in range(0, 1244, 4)
                if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)}
-    assert len(changes) == len(rows) == 73
+    assert len(changes) == len(rows) == 50
     assert changes == {int(row["offset"], 0) for row in rows}
+    assert changes.isdisjoint(4 * i for i in (*range(144, 161), *range(245, 251)))
     for row in rows:
         i = int(row["offset"], 0)
         assert raw[i:i+4] == bytes.fromhex(row["expected"][2:])
@@ -62,7 +68,7 @@ def verify():
         for mapping, field in ((refs, "expected_relocations"), (bindings, "replacement_relocations")):
             assert mapping.get(i, []) == ([] if row[field] == "-" else [tuple(row[field].split(":"))])
     assert b"".join(w.to_bytes(4, "big") for w in bound_blob(fitted, bindings, symbols)) == slot
-    print("Number popup passed both caller checks, 73 guards, relocations and linked US bytes.")
+    print("Number popup passed both caller checks, 50 guards, relocations and linked US bytes.")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game number popup scale - 2026-12-29
+
+[Note 4923](WORKING_NOTES/4923-game-number-popup-scale-20261229.md) removes 23 modifying guards from createNumberPopup. Game now has 68,899 of 75,944 guard rows. Overall, 73,093 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Game billboard threshold - 2026-12-29
 
 [Note 4922](WORKING_NOTES/4922-game-billboard-threshold-20261229.md) removes seven modifying guards from the per-view billboard callback. Game now has 68,922 of 75,967 guard rows. Overall, 73,116 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
