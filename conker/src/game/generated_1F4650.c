@@ -937,12 +937,12 @@ void func_151C9740(u32 actor, u8 slot, s32 context) {
     BurstHeight result;
 
     if (actor != 0) {
+        hit = 0;
         position[0] = *(f32 *)(actor + 0x14);
         position[1] = *(f32 *)(actor + 0x18) + 135.0f;
         position[2] = *(f32 *)(actor + 0x1C);
-        hit = 0;
         alternate = *(f32 *)(actor + 0x2D8) != 0.0f;
-        if ((s8)alternate == 0) {
+        if (alternate == 0) {
             probe[0] = position[0];
             probe[1] = position[1];
             probe[2] = position[2];

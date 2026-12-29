@@ -66,7 +66,7 @@ def verify():
     assert len(raw) == len(fitted) == 896 and refs == bindings and len(refs) == 18
     assert raw[:4] == fitted[:4] == bytes.fromhex("27bdff68")
     changes = {i for i in range(0, len(raw), 4) if raw[i:i+4] != fitted[i:i+4]}
-    assert len(guards) == len(changes) == 27
+    assert len(guards) == len(changes) == 23
     assert changes == {int(row["offset"], 0) for row in guards}
     for row in guards:
         i = int(row["offset"], 0)

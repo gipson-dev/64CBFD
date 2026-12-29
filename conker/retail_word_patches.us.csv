@@ -39731,21 +39731,17 @@ generated_10DD20,func_150E0870,0x0B0,0xC7AA0094,0x46062200,-,-,Schedule actor bu
 generated_10DD20,func_150E0870,0x0B4,0xE7B20070,0x02002825,-,-,Schedule actor burst ground probe and call delay store,,,false
 generated_10DD20,func_150E0870,0x0B8,0xE7A80074,0xE7AA0078,-,-,Schedule actor burst ground probe and call delay store,,,false
 generated_10DD20,func_150E0870,0x0C0,0xE7AA0078,0xE7A80074,-,-,Schedule actor burst ground probe and call delay store,,,false
-generated_1F4650,func_151C9740,0x40,0x0000C025,0x01C07825,-,-,Normalize elevated burst flag scheduling and register allocation,,,false
-generated_1F4650,func_151C9740,0x48,0xE7AA0090,0x0000C025,-,-,Normalize elevated burst flag scheduling and register allocation,,,false
-generated_1F4650,func_151C9740,0x4c,0xC5D0001C,0xE7AA0090,-,-,Normalize elevated burst flag scheduling and register allocation,,,false
-generated_1F4650,func_151C9740,0x50,0xA3A0007F,0xC5D0001C,-,-,Normalize elevated burst flag scheduling and register allocation,,,false
-generated_1F4650,func_151C9740,0x54,0xE7B00094,0xA3A0007F,-,-,Normalize elevated burst flag scheduling and register allocation,,,false
-generated_1F4650,func_151C9740,0x58,0xC5C602D8,0xE7B00094,-,-,Normalize elevated burst flag scheduling and register allocation,,,false
-generated_1F4650,func_151C9740,0x5c,0x46069032,0xC5C602D8,-,-,Normalize elevated burst flag scheduling and register allocation,,,false
-generated_1F4650,func_151C9740,0x60,0x00000000,0x46069032,-,-,Normalize elevated burst flag scheduling and register allocation,,,false
-generated_1F4650,func_151C9740,0x64,0x45030003,0x00000000,-,-,Normalize elevated burst flag scheduling and register allocation,,,false
-generated_1F4650,func_151C9740,0x68,0xA3B8007E,0x45030003,-,-,Normalize elevated burst flag scheduling and register allocation,,,false
-generated_1F4650,func_151C9740,0x6c,0x24180001,0x331900FF,-,-,Normalize elevated burst flag scheduling and register allocation,,,false
-generated_1F4650,func_151C9740,0x70,0xA3B8007E,0x24180001,-,-,Normalize elevated burst flag scheduling and register allocation,,,false
-generated_1F4650,func_151C9740,0x74,0x83B9007E,0x331900FF,-,-,Normalize elevated burst flag scheduling and register allocation,,,false
-generated_1F4650,func_151C9740,0x78,0x57200041,0x17200040,-,-,Normalize elevated burst flag scheduling and register allocation,,,false
-generated_1F4650,func_151C9740,0x7c,0x8FAE00A0,0xA3B8007E,-,-,Normalize elevated burst flag scheduling and register allocation,,,false
+generated_1F4650,func_151C9740,0x28,0x8FAF0098,0xC5C40014,-,-,Normalize elevated burst flag scheduling and register allocation,,,false
+generated_1F4650,func_151C9740,0x2c,0xA3A0007F,0x3C014307,-,-,Normalize elevated burst flag scheduling and register allocation,,,false
+generated_1F4650,func_151C9740,0x30,0x3C014307,0x44814000,-,-,Normalize elevated burst flag scheduling and register allocation,,,false
+generated_1F4650,func_151C9740,0x34,0xC5E40014,0xE7A4008C,-,-,Normalize elevated burst flag scheduling and register allocation,,,false
+generated_1F4650,func_151C9740,0x38,0x44814000,0xC5C60018,-,-,Normalize elevated burst flag scheduling and register allocation,,,false
+generated_1F4650,func_151C9740,0x40,0xE7A4008C,0x01C07825,-,-,Normalize elevated burst flag scheduling and register allocation,,,false
+generated_1F4650,func_151C9740,0x44,0xC5E60018,0x46083280,-,-,Normalize elevated burst flag scheduling and register allocation,,,false
+generated_1F4650,func_151C9740,0x4c,0x46083280,0xE7AA0090,-,-,Normalize elevated burst flag scheduling and register allocation,,,false
+generated_1F4650,func_151C9740,0x50,0xE7AA0090,0xC5D0001C,-,-,Normalize elevated burst flag scheduling and register allocation,,,false
+generated_1F4650,func_151C9740,0x54,0xC5F0001C,0xA3A0007F,-,-,Normalize elevated burst flag scheduling and register allocation,,,false
+generated_1F4650,func_151C9740,0x5c,0xC5E602D8,0xC5C602D8,-,-,Normalize elevated burst flag scheduling and register allocation,,,false
 generated_1F4650,func_151C9740,0x94,0x01C02825,0x01E02825,-,-,Normalize elevated burst flag scheduling and register allocation,,,false
 generated_1F4650,func_151C9740,0x144,0x240F0001,0x240E0001,-,-,Normalize elevated burst flag scheduling and register allocation,,,false
 generated_1F4650,func_151C9740,0x148,0xAFAF0018,0xAFAE0018,-,-,Normalize elevated burst flag scheduling and register allocation,,,false

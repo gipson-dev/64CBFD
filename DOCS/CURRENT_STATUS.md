@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game elevated burst flags - 2026-12-29
+
+[Note 4897](WORKING_NOTES/4897-game-elevated-burst-flags-20261229.md) removes four of the 27 guards from emitElevatedBurst. Game now has 69,135 of 76,208 guard rows. Overall, 73,357 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Game scene pickup cosine schedule - 2026-12-29
 
 [Note 4896](WORKING_NOTES/4896-game-scene-pickup-cosine-20261229.md) removes two of the 74 guards from updateScenePickup. Game now has 69,139 of 76,212 guard rows. Overall, 73,361 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
