@@ -112,6 +112,7 @@
 #define func_151B9408 updateScaledSegmentEndpoints
 #define func_151D7A38 sampleActorTrail
 #define func_1518EF54 advanceBlendedEndpoints
+#define func_15191980 dispatchOwnerTimerEvent
 #define func_15191A84 dispatchOwnerReleaseEvent
 #define func_15140190 buildCachedActorQuad
 #define func_15041508 drawCommandGlyph

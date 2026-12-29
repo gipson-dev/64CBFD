@@ -2499,6 +2499,8 @@ void func_151918BC(u8 *record) {
  * final command-byte reload; the owner tests and state changes remain C. */
 void func_15191980(OwnerEventRecord15191980 *record,
                    OwnerEvent15191980 *volatile event, s32 rawCommand) {
+    OwnerEvent15191980 *forwarded;
+
     if (((u8 *)&rawCommand)[3] == 0x0D) {
         if (event->owner != record->owner && event->ownerId != record->ownerId) {
             return;
@@ -2507,6 +2509,9 @@ void func_15191980(OwnerEventRecord15191980 *record,
         record->flags |= 1;
         return;
     }
+
+    /* Keep the forwarding argument separate from the live owner checks. */
+    forwarded = event;
     if (((u8 *)&rawCommand)[3] == 0x0C ||
         ((u8 *)&rawCommand)[3] == 0x50 ||
         ((u8 *)&rawCommand)[3] == 0x0E) {
@@ -2520,7 +2525,7 @@ void func_15191980(OwnerEventRecord15191980 *record,
         func_1516972C((struct102 *)record);
         return;
     }
-    func_15169850((s32)event, ((volatile u8 *)&rawCommand)[3],
+    func_15169850((s32)forwarded, ((volatile u8 *)&rawCommand)[3],
                   (s32)&record->owner, (s32)&record->ownerId, (s32)record);
 }
 
