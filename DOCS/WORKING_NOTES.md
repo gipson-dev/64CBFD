@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game actor request branch - 2026-12-28
+
+[Note 4774](WORKING_NOTES/4774-game-actor-request-branch-20261228.md) reduces launchActorRecordRequest from ten guards to six. Only camera register differences remain. The 79,636 remaining guard rows cover 890 functions. All 5,919 linked functions and the US ROM still match.
+
 ## Game settings writer - 2026-12-28
 
 [Note 4773](WORKING_NOTES/4773-game-settings-writer-20261228.md) reduces writeEepromSettingsPacket from three guards to two. The 79,640 remaining guard rows cover 890 functions. All 5,919 linked functions and the US ROM still match.

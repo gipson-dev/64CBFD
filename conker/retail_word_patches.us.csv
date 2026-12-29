@@ -33059,16 +33059,12 @@ generated_1A89B0,func_1517DE5C,0x1cc,0x11800006,0x11200006,-,-,"Normalize proved
 generated_1A89B0,func_1517DE5C,0x1d4,0x904E003C,0x904B003C,-,-,"Normalize proved register roles, pure address schedule and fixed record-field aliases",,,false
 generated_1A89B0,func_1517DE5C,0x1d8,0x15C00003,0x15600003,-,-,"Normalize proved register roles, pure address schedule and fixed record-field aliases",,,false
 generated_1A89B0,func_1517DE5C,0x1e8,0x1485FFD8,0x1486FFD8,-,-,"Normalize proved register roles, pure address schedule and fixed record-field aliases",,,false
-game_981E0,func_15071FDC,0xe8,0x00004825,0x3C010000,-,R_MIPS_HI16:D_800CC2E8,"Normalize proved dead address setup, equivalent counter tail and caller-dead camera scratch registers",,,false
-game_981E0,func_15071FDC,0xec,0x3C010000,0x00004825,R_MIPS_HI16:D_800CC2E8,-,"Normalize proved dead address setup, equivalent counter tail and caller-dead camera scratch registers",,,false
-game_981E0,func_15071FDC,0xf4,0x51E00009,0x11E00008,-,-,"Normalize proved dead address setup, equivalent counter tail and caller-dead camera scratch registers",,,false
-game_981E0,func_15071FDC,0xf8,0xAC5802E4,0x00000000,-,-,"Normalize proved dead address setup, equivalent counter tail and caller-dead camera scratch registers",,,false
-game_981E0,func_15071FDC,0x198,0x3C020000,0x3C0E0000,R_MIPS_HI16:D_800CC5E8,R_MIPS_HI16:D_800CC5E8,"Normalize proved dead address setup, equivalent counter tail and caller-dead camera scratch registers",,,false
-game_981E0,func_15071FDC,0x1a0,0x8C420000,0x8DCE0000,R_MIPS_LO16:D_800CC5E8,R_MIPS_LO16:D_800CC5E8,"Normalize proved dead address setup, equivalent counter tail and caller-dead camera scratch registers",,,false
-game_981E0,func_15071FDC,0x1a4,0x50400005,0x51C00005,-,-,"Normalize proved dead address setup, equivalent counter tail and caller-dead camera scratch registers",,,false
-game_981E0,func_15071FDC,0x1ac,0x8C4E05F0,0x8DCF05F0,-,-,"Normalize proved dead address setup, equivalent counter tail and caller-dead camera scratch registers",,,false
-game_981E0,func_15071FDC,0x1b0,0x35CF0400,0x35F80400,-,-,"Normalize proved dead address setup, equivalent counter tail and caller-dead camera scratch registers",,,false
-game_981E0,func_15071FDC,0x1b4,0xAC4F05F0,0xADD805F0,-,-,"Normalize proved dead address setup, equivalent counter tail and caller-dead camera scratch registers",,,false
+game_981E0,func_15071FDC,0x198,0x3C020000,0x3C0E0000,R_MIPS_HI16:D_800CC5E8,R_MIPS_HI16:D_800CC5E8,Use retail camera pointer and flag registers after the request,,,false
+game_981E0,func_15071FDC,0x1a0,0x8C420000,0x8DCE0000,R_MIPS_LO16:D_800CC5E8,R_MIPS_LO16:D_800CC5E8,Use retail camera pointer and flag registers after the request,,,false
+game_981E0,func_15071FDC,0x1a4,0x50400005,0x51C00005,-,-,Use retail camera pointer and flag registers after the request,,,false
+game_981E0,func_15071FDC,0x1ac,0x8C4E05F0,0x8DCF05F0,-,-,Use retail camera pointer and flag registers after the request,,,false
+game_981E0,func_15071FDC,0x1b0,0x35CF0400,0x35F80400,-,-,Use retail camera pointer and flag registers after the request,,,false
+game_981E0,func_15071FDC,0x1b4,0xAC4F05F0,0xADD805F0,-,-,Use retail camera pointer and flag registers after the request,,,false
 game_18D770,func_1516295C,0x40,0xc42e0000,0xc4220000,R_MIPS_LO16:D_800A6880,R_MIPS_LO16:D_800A6880,Normalize closed initial threshold FPR allocation,,,false
 game_18D770,func_1516295C,0x4c,0xc4300000,0xc42c0000,R_MIPS_LO16:D_800A6894,R_MIPS_LO16:D_800A6894,Normalize closed initial threshold FPR allocation,,,false
 game_18D770,func_1516295C,0x64,0xc4220000,0xc4200000,R_MIPS_LO16:D_800A68BC,R_MIPS_LO16:D_800A68BC,Normalize closed initial threshold FPR allocation,,,false

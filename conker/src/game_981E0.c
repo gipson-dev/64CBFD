@@ -2740,11 +2740,11 @@ void func_15071FDC(void) {
             D_800CC346 = actor->unk76;
             actor = *actor_slot;
             request_id = 0x32;
-            request_flag = 0;
             if (actor->unk251 != 0) {
                 D_800CC49C = D_800CC2E8[0] + 800.0f;
                 actor = *actor_slot;
             }
+            request_flag = 0;
         }
         actor->unk2E4 = actor_counter;
     }

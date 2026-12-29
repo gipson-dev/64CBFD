@@ -36,12 +36,12 @@ def verify(folder):
     fitted = GAME / obj
     data, refs = payload(raw, NAME)
     code, bindings = payload(fitted, NAME)
-    assert len(data) == len(code) == 456 and len(bindings) == 39
+    assert len(data) == len(code) == 456 and len(bindings) == 39 and refs == bindings
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [row for row in csv.DictReader(stream) if row["function"] == NAME]
     offsets = [i for i in range(0, 456, 4)
                if data[i:i+4] != code[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert [i // 4 for i in offsets] == [58, 59, 61, 62, 102, 104, 105, 107, 108, 109]
+    assert [i // 4 for i in offsets] == [102, 104, 105, 107, 108, 109]
     assert offsets == [int(row["offset"], 0) for row in rows]
     for i, row in zip(offsets, rows):
         for key, blob, relocs in (("expected", data, refs), ("replacement", code, bindings)):
