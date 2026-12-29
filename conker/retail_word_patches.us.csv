@@ -16349,14 +16349,10 @@ generated_1BA1D0,func_15191980,0x020,0x54410012,0x8FAF002C,-,-,Restore timer and
 generated_1BA1D0,func_15191980,0x024,0x2401000C,0x54410012,-,-,Restore timer and release branch scheduling and argument registers,,,false
 generated_1BA1D0,func_15191980,0x028,0x8FAF002C,0x2401000C,-,-,Restore timer and release branch scheduling and argument registers,,,false
 generated_1BA1D0,func_15191980,0x034,0x51D80007,0x8FA8002C,-,-,Restore timer and release branch scheduling and argument registers,,,false
-generated_1BA1D0,func_15191980,0x038,0x920B0018,0x51D80006,-,-,Restore timer and release branch scheduling and argument registers,,,false
+generated_1BA1D0,func_15191980,0x038,0x920A0018,0x51D80006,-,-,Restore timer and release branch scheduling and argument registers,,,false
 generated_1BA1D0,func_15191980,0x03C,0x8FA8002C,0x920A0018,-,-,Restore timer and release branch scheduling and argument registers,,,false
-generated_1BA1D0,func_15191980,0x050,0x920B0018,0x920A0018,-,-,Restore timer and release branch scheduling and argument registers,,,false
-generated_1BA1D0,func_15191980,0x054,0x240A0064,0x240C0064,-,-,Restore timer and release branch scheduling and argument registers,,,false
-generated_1BA1D0,func_15191980,0x058,0xA60A0016,0xA60C0016,-,-,Restore timer and release branch scheduling and argument registers,,,false
-generated_1BA1D0,func_15191980,0x05C,0x356C0001,0x354B0001,-,-,Restore timer and release branch scheduling and argument registers,,,false
 generated_1BA1D0,func_15191980,0x060,0x10000023,0xA20B0018,-,-,Restore timer and release branch scheduling and argument registers,,,false
-generated_1BA1D0,func_15191980,0x064,0xA20C0018,0x10000023,-,-,Restore timer and release branch scheduling and argument registers,,,false
+generated_1BA1D0,func_15191980,0x064,0xA20B0018,0x10000023,-,-,Restore timer and release branch scheduling and argument registers,,,false
 generated_1BA1D0,func_15191980,0x068,0x2401000C,0x8FBF0024,-,-,Restore timer and release branch scheduling and argument registers,,,false
 generated_1BA1D0,func_15191980,0x06C,0x10410006,0x2401000C,-,-,Restore timer and release branch scheduling and argument registers,,,false
 generated_1BA1D0,func_15191980,0x070,0x8FA4002C,0x10410006,-,-,Restore timer and release branch scheduling and argument registers,,,false

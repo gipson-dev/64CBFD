@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game owner timer schedule - 2026-12-29
+
+[Note 4895](WORKING_NOTES/4895-game-owner-timer-schedule-20261229.md) removes four of the 29 guards from dispatchOwnerTimerEvent. Game now has 69,141 of 76,214 guard rows. Overall, 73,363 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Game projectile release schedule - 2026-12-29
 
 [Note 4894](WORKING_NOTES/4894-game-projectile-release-schedule-20261229.md) removes seven of the 21 guards from releaseAnimationProjectile. Game now has 69,145 of 76,218 guard rows. Overall, 73,367 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.

@@ -2505,8 +2505,8 @@ void func_15191980(OwnerEventRecord15191980 *record,
         if (event->owner != record->owner && event->ownerId != record->ownerId) {
             return;
         }
-        record->timer = 100;
         record->flags |= 1;
+        record->timer = 100;
         return;
     }
 

@@ -90,10 +90,10 @@ def main():
         raise ValueError("Unexpected compiler extent or relocation count")
     if refs != match.RETAIL_BINDINGS:
         raise ValueError("Unexpected release or forward bindings")
-    if hashlib.sha256(raw).hexdigest() != "78db4f36baf7150c4db559f0e01d0d747c93cb3d14c3ad96084b9e5b28d2c81e":
+    if hashlib.sha256(raw).hexdigest() != "8e9744cfb716f44a45c4232e43ad655f2be0e0b74d38a0da4664ce820b38a44b":
         raise ValueError("Requalify the changed compiler schedule")
     delta = {i for i in range(0, SIZE, 4) if raw[i:i+4] != fitted[i:i+4]}
-    if (len(delta) != 29 or len(delta) != len(rows)
+    if (len(delta) != 25 or len(delta) != len(rows)
             or delta != {int(row["offset"], 0) for row in rows}):
         raise ValueError("Unexpected owner event guard coverage")
     for row in rows:
