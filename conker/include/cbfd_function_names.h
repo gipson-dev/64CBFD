@@ -8,6 +8,7 @@
 #define func_1500727C loadAndValidateSaveBlock
 #define func_16000F8C drawDebuggerFloat
 #define func_15045714 queryContextTwoHeights
+#define func_1503A830 updateActorYawAndPitch
 #define func_1503D804 copyVertexTextureCoordinates
 #define func_1507F454 advancePlayerSequence
 #define func_1509BA04 dispatchScriptNodes

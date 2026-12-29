@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game actor orientation - 2026-12-29
+
+[Note 4861](WORKING_NOTES/4861-game-actor-orientation-20261229.md) removes eight modifying guard rows from updateActorYawAndPitch. Game has 69,778 guard rows and 4,434 of 5,246 direct matches (84.52%). Overall, 5,055 of 5,919 match directly (85.40%) and 864 use guards. Of 76,927 rows, 74,076 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game text queue - 2026-12-29
 
 [Note 4860](WORKING_NOTES/4860-game-text-queue-20261229.md) removes six modifying guard rows from drawQueuedTextAndIcons. Game has 69,786 guard rows and 4,434 of 5,246 direct matches (84.52%). Overall, 5,055 of 5,919 match directly (85.40%) and 864 use guards. Of 76,935 rows, 74,084 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM match.

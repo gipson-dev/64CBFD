@@ -1683,8 +1683,8 @@ void func_1503A830(u8 *raw) {
             A830_PITCH1 -= A830_OFFSETS3;
             high = (A830_PHASE >> 8) - D_800BE9E4 * 4;
             low = (A830_PHASE & 255) + D_800BE9E4 * 3;
-            A830_PHASE = (u32)high * 256 | low;
             scale = A830_TIMER < 30 ? (f32)A830_TIMER / 30.0f : 1.0f;
+            A830_PHASE = (u32)high * 256 | low;
             low &= 255;
             sine = func_15048A40(low);
             cosine = func_150489B0(low);
