@@ -1,5 +1,9 @@
 # Update Log
 
+## Game sequence record maximum scan - 2026-12-29
+
+[Note 4957](WORKING_NOTES/4957-game-sequence-record-maximum-20261229.md) reduces updateSequenceRecordMaximum from 39 guard rows to 35. Game uses 68,505 rows and the project uses 75,550. All 5,919 converted functions match retail at link time.
+
 ## Game actor trail length stack slot - 2026-12-29
 
 [Note 4956](WORKING_NOTES/4956-game-actor-trail-stack-20261229.md) reduces shapeActorTrail from 70 guard rows to 68. Game uses 68,509 rows and the project uses 75,554. All 5,919 converted functions match retail at link time.

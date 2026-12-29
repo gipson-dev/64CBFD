@@ -311,8 +311,7 @@ void func_1501CE54(s32 slot) {
         value = 0;
         i = 0;
         if (count > 0) {
-            offset = 0;
-            enabled = D_800C35C8[slot];
+            offset = 0; enabled = D_800C35C8[slot];
             do {
                 active = *enabled++;
                 if (active != 0 && *(u16 *)((u8 *)primary + offset) != 0) {
@@ -330,11 +329,10 @@ void func_1501CE54(s32 slot) {
             i = 0;
             if (count > 0) {
                 enabled = D_800C35C8[slot];
-                offset = 0;
                 do {
-                    active = *enabled++;
-                    if (active != 0) {
-                        entries = *(u16 *)((u8 *)D_800C35D0[slot] + offset);
+                    entries = *enabled++;
+                    if (entries != 0) {
+                        entries = D_800C35D0[slot][i];
                         if (entries != 0) {
                             value = *(s16 *)(D_800C3778[slot][i] + entries * 8 - 2);
                             if (*maximum < value) {
@@ -343,7 +341,6 @@ void func_1501CE54(s32 slot) {
                         }
                     }
                     i++;
-                    offset += 2;
                 } while ((s32)(i < count) != 0);
             }
         }
