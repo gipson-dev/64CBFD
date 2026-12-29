@@ -35,7 +35,9 @@ void func_151DD8C0(void);
 s32 func_1501BBB8(void) {
     s32 i, j;
     s32 playback;
-    s32 count;
+    s8 count;
+    /* Keep the button mask unsigned across both history updates. */
+    u16 buttons;
     OSContPad pads[4];
 
     for (i = 0; i < 4; i++) {
@@ -77,9 +79,9 @@ s32 func_1501BBB8(void) {
     }
     /* Save filtered physical input before recorded playback replaces slot zero. */
     for (i = 0; i < 4; i++) {
-        j = D_800BE748[i].button;
-        D_800BE930[i] = ~D_800BE708[i] & j;
-        D_800BE708[i] = D_800BE918[i].button = j;
+        buttons = D_800BE748[i].button;
+        D_800BE930[i] = ~D_800BE708[i] & buttons;
+        D_800BE708[i] = D_800BE918[i].button = (s32)buttons;
         D_800BE918[i].stick_x = FILTER_AXIS(D_800BE748[i].stick_x);
         D_800BE918[i].stick_y = FILTER_AXIS(D_800BE748[i].stick_y);
     }
@@ -91,9 +93,9 @@ s32 func_1501BBB8(void) {
         playback = 0;
     }
     for (i = 0; i < 4; i++) {
-        j = D_800BE748[i].button;
-        D_800BE710[i] = ~D_800BE700[i] & j;
-        D_800BE700[i] = j;
+        buttons = D_800BE748[i].button;
+        D_800BE710[i] = ~D_800BE700[i] & buttons;
+        D_800BE700[i] = (s32)buttons;
         if (!playback) {
             D_800BE748[i].stick_x = FILTER_AXIS(D_800BE748[i].stick_x);
             D_800BE748[i].stick_y = FILTER_AXIS(D_800BE748[i].stick_y);

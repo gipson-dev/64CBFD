@@ -1,5 +1,9 @@
 # Update Log
 
+## Game controller polling - 2026-12-29
+
+[Note 4818](WORKING_NOTES/4818-game-controller-poll-registers-20261229.md) reduces pollControllerInputs from 63 guards to 13. Game has 71,261 guard rows and 4,424 of 5,246 direct matches (84.33%). Overall, 5,045 of 5,919 match directly (85.23%) and 874 use guards. Of 78,416 rows, 74,914 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game actor input movement - 2026-12-29
 
 [Note 4817](WORKING_NOTES/4817-game-actor-input-movement-registers-20261229.md) reduces updateActorInputMovement from 134 guards to 14. Game has 71,311 guard rows and 4,424 of 5,246 direct matches (84.33%). Overall, 5,045 of 5,919 match directly (85.23%) and 874 use guards. Of 78,466 rows, 74,964 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
