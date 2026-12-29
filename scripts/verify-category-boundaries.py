@@ -1,5 +1,6 @@
 """Check category height boundaries, exact guards and caller behavior."""
 import csv
+import runpy
 import shlex
 import struct
 import subprocess
@@ -14,29 +15,53 @@ from tools.tests.test_game_category_boundaries_match import (
     CategoryBoundaryMatchTests, elf_slot_offset, layout, oracle, source,
 )
 
+from verify_ido_slots import payload
+
 GAME = ROOT / "conker"
-UNIT = "src/game/generated_B3020.c"
+
+UNIT = "src/game/translation_units/category_boundaries.c"
+BASE = "D_8009D9C0"
+
+
+def literal_sites(obj, symbol):
+    # The retail oracle treats the three contiguous floats as independent
+    # symbols. Validate every addend before splitting them for its linker.
+    data, refs = payload(obj, source.FUNCTION)
+    code = bytearray(data)
+    for hi, lo, offset in [(4, 8, 0), (12, 20, 4), (412, 416, 8)]:
+        for at, kind, addend in [(hi, "R_MIPS_HI16", 0), (lo, "R_MIPS_LO16", offset)]:
+            if refs.get(at) != [(kind, symbol)] or struct.unpack_from(">H", code, at+2)[0] != addend:
+                raise ValueError("Unexpected category boundary literal binding")
+            refs[at] = [(kind, f"D_{0x8009D9C0 + offset:08X}")]
+            struct.pack_into(">H", code, at+2, 0)
+    return bytes(code), refs
+
+
+def check_pool(obj):
+    read_pool = runpy.run_path(str(ROOT / "scripts/verify-game-math-pools.py"))["read_pool"]
+    if read_pool(obj) != struct.pack(">3f4x", -10000., 10000., 100000.):
+        raise ValueError("Unexpected category boundary constants")
+    literal_sites(obj, ".rodata")
 
 
 def verify(out):
-    obj = "build/" + UNIT + ".o"
-    plan = subprocess.check_output(["make", "-Bn", obj], cwd=GAME, text=True).splitlines()
-    pre = next(line for line in plan if line.endswith(" > build/" + UNIT))
-    unit = out / "owner.c"
-    with unit.open("wb") as stream:
-        subprocess.run(shlex.split(pre.split(" > ")[0]), cwd=GAME, stdout=stream, check=True)
-    fitted = source.payload(GAME / obj)
-    cmd = next(shlex.split(line) for line in plan
-               if "/cc -c " in line and obj + ".compact " in line)
-    raw = out / "owner.o"
-    subprocess.run(cmd[:-2] + [raw, unit], cwd=GAME, check=True)
-    code, refs = source.payload(raw)
+    obj = "build/src/game/generated_B3020.c.o"
+    plan = subprocess.check_output(["make", "-Bn", obj], cwd=GAME, text=True)
+    target = obj + ".category_boundaries.compact"
+    assert f"--literal-object {BASE}={target}" in plan
+    cmd, = [shlex.split(part) for line in plan.splitlines() for part in line.split(" && ")
+            if f" -o {target} {UNIT}" in part]
+    raw = out / "category.o"
+    subprocess.run(cmd[:-2] + [raw, cmd[-1]], cwd=GAME, check=True)
+    check_pool(raw)
+    code, refs = literal_sites(raw, ".rodata")
+    fitted = literal_sites(GAME / obj, BASE)
     expected, bindings = fitted
     assert len(code) == len(expected) == 448 and refs == bindings and len(refs) == 20
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [row for row in csv.DictReader(stream) if row["function"] == source.FUNCTION]
     offsets = [i for i in range(0, 448, 4) if code[i:i+4] != expected[i:i+4]]
-    assert offsets == [4*i for i in (2, 5, 12, 14, 87, 88, 89, 90, 91, 92, 95, 96)]
+    assert offsets == [4*i for i in (87, 88, 89, 90, 91, 92)]
     assert offsets == [int(row["offset"], 0) for row in rows]
     for at, row in zip(offsets, rows):
         assert row["omit"] == "false" and not row["insert_after"]
@@ -76,5 +101,8 @@ def verify(out):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--check-pool":
+        check_pool(Path(sys.argv[2]))
+        sys.exit(0)
     with tempfile.TemporaryDirectory() as folder:
         verify(Path(folder))

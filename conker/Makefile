@@ -1110,12 +1110,13 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_90840.c.o: \
 
 # Preserve no-unroll neighbors; select only the route projection, cyclic weights,
 # and mode-context initializer from the qualified normal-profile object.
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_B3020.c.o: private RETAIL_LITERAL_UNITS := mode_context_init route_limit route_mode_code
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_B3020.c.o: private RETAIL_LITERAL_UNITS := mode_context_init route_limit route_mode_code category_boundaries
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_B3020.c.o: private RETAIL_LITERAL_category_boundaries := D_8009D9C0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_B3020.c.o: private RETAIL_LITERAL_mode_context_init := jtbl_8009DA24_game
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_B3020.c.o: private RETAIL_LITERAL_route_limit := jtbl_8009DA94_game
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_B3020.c.o: private RETAIL_LITERAL_route_mode_code := jtbl_8009DB90_game
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_B3020.c.o: \
-		$(SRC_DIR)/game/generated_B3020.c $(SRC_DIR)/game/translation_units/mode_context_init.c $(SRC_DIR)/game/translation_units/route_limit.c $(SRC_DIR)/game/translation_units/route_mode_code.c $$(call generated_slice_asm,B3020) $$(wildcard asm/nonmatchings/generated_B3020/*.s) ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
+		$(SRC_DIR)/game/generated_B3020.c $(SRC_DIR)/game/translation_units/category_boundaries.c ../scripts/verify-category-boundaries.py ../scripts/verify-game-math-pools.py $(SRC_DIR)/game/translation_units/mode_context_init.c $(SRC_DIR)/game/translation_units/route_limit.c $(SRC_DIR)/game/translation_units/route_mode_code.c $$(call generated_slice_asm,B3020) $$(wildcard asm/nonmatchings/generated_B3020/*.s) ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
 	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< > $(BUILD_DIR)/$<
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $(BUILD_DIR)/$<
 	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< --post-process $@.compact \
@@ -1124,6 +1125,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_B3020.c.o: \
 	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< --post-process $@.normal.compact \
 		--assembler "$(AS) $(ASFLAGS)" --asm-prelude include/asm_processor_prelude.inc
 	$(foreach unit,$(RETAIL_LITERAL_UNITS),$(CC) -c -32 $(if $(filter mode_context_init,$(unit)),$(filter-out $(B3020_NO_UNROLL_FLAG),$(CFLAGS)),$(CFLAGS)) $(OPT_FLAGS) $(MIPSBIT) -o $@.$(unit).compact $(SRC_DIR)/game/translation_units/$(unit).c &&) :
+	$(PYTHON) ../scripts/verify-category-boundaries.py --check-pool $@.category_boundaries.compact
 	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,B3020) $@.padded.s \
 		--function-object func_150891E8=$@.normal.compact --function-object func_1508BC20=$@.normal.compact --function-object func_15086364=$@.normal.compact --word-patches retail_word_patches.us.csv --filename generated_B3020 $(literal_objects)
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s

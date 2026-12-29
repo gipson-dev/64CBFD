@@ -12329,18 +12329,12 @@ generated_B3020,func_1508DA1C,0x78,0x00E05025,0x00801025,-,-,Schedule independen
 generated_B3020,func_1508DA1C,0x7C,0x00C05825,0x24040001,-,-,Schedule independent array cursors and the enabled value before the second reset loop,,,false
 generated_B3020,func_1508DA1C,0x80,0x01006025,0x00C05825,-,-,Schedule independent array cursors and the enabled value before the second reset loop,,,false
 generated_B3020,func_1508DA1C,0x84,0x24040001,0x01006025,-,-,Schedule independent array cursors and the enabled value before the second reset loop,,,false
-generated_B3020,func_15085BE8,0x008,0xC4200000,0xC4220000,R_MIPS_LO16:D_8009D9C0,R_MIPS_LO16:D_8009D9C0,Align category initializer and adjacent extrema registers with retail,,,false
-generated_B3020,func_15085BE8,0x014,0xC4220000,0xC4200000,R_MIPS_LO16:D_8009D9C4,R_MIPS_LO16:D_8009D9C4,Align category initializer and adjacent extrema registers with retail,,,false
-generated_B3020,func_15085BE8,0x030,0xE442FFFC,0xE440FFFC,-,-,Align category initializer and adjacent extrema registers with retail,,,false
-generated_B3020,func_15085BE8,0x038,0xE4A0FFFC,0xE4A2FFFC,-,-,Align category initializer and adjacent extrema registers with retail,,,false
-generated_B3020,func_15085BE8,0x15C,0x0005C880,0x00056080,-,-,Align category initializer and adjacent extrema registers with retail,,,false
-generated_B3020,func_15085BE8,0x160,0x00076080,0x0007C880,-,-,Align category initializer and adjacent extrema registers with retail,,,false
-generated_B3020,func_15085BE8,0x164,0x01595821,0x01395821,-,-,Align category initializer and adjacent extrema registers with retail,,,false
-generated_B3020,func_15085BE8,0x168,0x012C6821,0x014C6821,-,-,Align category initializer and adjacent extrema registers with retail,,,false
-generated_B3020,func_15085BE8,0x16C,0xC5600000,0xC5A20000,-,-,Align category initializer and adjacent extrema registers with retail,,,false
-generated_B3020,func_15085BE8,0x170,0xC5A20000,0xC5600000,-,-,Align category initializer and adjacent extrema registers with retail,,,false
-generated_B3020,func_15085BE8,0x17C,0x46001480,0x46020480,-,-,Align category initializer and adjacent extrema registers with retail,,,false
-generated_B3020,func_15085BE8,0x180,0x4600103C,0x4602003C,-,-,Align category initializer and adjacent extrema registers with retail,,,false
+generated_B3020,func_15085BE8,0x15C,0x0005C880,0x00056080,-,-,Align adjacent height index and load registers with retail,,,false
+generated_B3020,func_15085BE8,0x160,0x00076080,0x0007C880,-,-,Align adjacent height index and load registers with retail,,,false
+generated_B3020,func_15085BE8,0x164,0x01595821,0x01395821,-,-,Align adjacent height index and load registers with retail,,,false
+generated_B3020,func_15085BE8,0x168,0x012C6821,0x014C6821,-,-,Align adjacent height index and load registers with retail,,,false
+generated_B3020,func_15085BE8,0x16C,0xC5620000,0xC5A20000,-,-,Align adjacent height index and load registers with retail,,,false
+generated_B3020,func_15085BE8,0x170,0xC5A00000,0xC5600000,-,-,Align adjacent height index and load registers with retail,,,false
 generated_B3020,func_15089F9C,0x000,0x27BDFF80,0x27BDFF90,-,-,Preserve selector frame and mask lifetime,,,false
 generated_B3020,func_15089F9C,0x05C,0x24510E64,0x24430E64,-,-,Preserve selector frame and mask lifetime,,,false
 generated_B3020,func_15089F9C,0x060,0x8C450014,0x8C5E0014,-,-,Preserve selector frame and mask lifetime,,,false
