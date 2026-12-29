@@ -1548,11 +1548,11 @@ void func_151BD828(u8 *owner, u8 channel, s32 context) {
     if (creation.record != NULL) {
         payload = (PairedCreation *)((u8 *)creation.record + 0x28);
         memcpy(payload, &creation.init, 24);
+        primary.owner = owner;
         settings.first.width = 0.0f;
         settings.first.height = 0.0f;
         primary.flags = 0;
         primary.scale = (((struct127 *)owner)->xz_scale + ((struct127 *)owner)->y_scale) * 0.5f;
-        primary.owner = owner;
         primary.identity = ((struct127 *)owner)->unique_id;
         primary.baseX = D_800AA868;
         primary.rangeX = D_800AA86C;
@@ -1589,10 +1589,10 @@ void func_151BD828(u8 *owner, u8 channel, s32 context) {
         settings.first.axes[1] = 1.0f;
         settings.first.axes[2] = 1.0f;
         settings.first.optionsMask = 0x40EC0000;
-        settings.first.parameters[0] = 0;
         settings.first.parameters[1] = 255;
         settings.first.parameters[2] = 0;
         settings.first.parameters[3] = 7;
+        settings.first.parameters[0] = 0;
         settings.first.options = 0;
         for (primary.index = 0; primary.index < 2; primary.index++) {
             payload->first[primary.index] = func_1513D2F0(&settings.first, (s32)D_800A4AA0, 0, 37, 0, 29,

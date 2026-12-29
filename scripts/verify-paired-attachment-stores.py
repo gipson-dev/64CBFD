@@ -19,7 +19,7 @@ SOURCE = "src/game/generated_1E73B0.c"
 OBJECT = "build/" + SOURCE + ".o"
 # Retail entry, words, raw relocation sites and stores that must compile directly.
 CASES = (
-    (0x151BD828, 345, 41, range(0x3C0, 0x3D8, 4)),
+    (0x151BD828, 345, 41, (*range(0x3C0, 0x3D8, 4), 0xD4, 0xD8, 0xF0, 0xF4, 0xF8, 0x230)),
     (0x151BEEE0, 122, 8, (0x74,)),
     (0x151BF340, 311, 20, (0x1D8,)),
 )
@@ -42,7 +42,7 @@ def main():
             name = f"func_{entry:08X}"
             guards = {int(row["offset"], 0) for row in rows if row["function"] == name}
             if guards.intersection(stores):
-                raise ValueError(f"{name} lost a direct store")
+                raise ValueError(f"{name} lost a direct instruction")
             start = entry - base
             verify(target, name, entry, words, sites, guards, symbols, game[start:start + words * 4])
 
@@ -55,6 +55,8 @@ def verify(target, name, entry, words, sites, guards, symbols, linked):
         raise ValueError("Unexpected compiler extent or relocation count")
     delta = {i for i in range(0, size, 4)
              if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)}
+    if entry == 0x151BD828 and len(delta) > 98:
+        raise ValueError("Paired attachment guard count increased")
     if delta != guards:
         raise ValueError(f"Guard offsets disagree with the compiler at {sorted(delta ^ guards)}")
     with (GAME / "conker.us.bin").open("rb") as stream:

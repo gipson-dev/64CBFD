@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game paired attachment owner - 2026-12-29
+
+[Note 4901](WORKING_NOTES/4901-game-paired-attachment-owner-20261229.md) removes four of the 102 guards from createPairedActorAttachments. Game now has 69,114 of 76,187 guard rows. Overall, 73,336 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Game trail emitter stores - 2026-12-29
 
 [Note 4900](WORKING_NOTES/4900-game-trail-emitter-stores-20261229.md) removes five of the 17 guards from updateTrailEmitter. Game now has 69,118 of 76,191 guard rows. Overall, 73,340 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
