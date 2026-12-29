@@ -1213,7 +1213,9 @@ Gfx *func_151EB96C(Gfx *commands) {
             opacity = 255;
         }
     } else {
-        opacity = (s16)((425U - (u32)D_800E0A90) << 2);
+        /* Keep the remaining fade ticks in the signed halfword before scaling. */
+        opacity = (s16)(425U - (u32)D_800E0A90);
+        opacity = (s16)(opacity * 4);
         if (opacity < 0) {
             opacity = 0;
         }

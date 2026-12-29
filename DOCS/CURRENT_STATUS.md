@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game fading HUD list - 2026-12-28
+
+[Note 4807](WORKING_NOTES/4807-game-fading-hud-list-direct-20261228.md) makes drawFadingHudTextList a direct match and retires all 34 guards. Game now has 4,417 of 5,246 direct matches (84.20%). Overall, 5,038 of 5,919 match directly (85.12%) and 881 use guards. Of 78,780 rows, 75,278 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game fixed-point cursor - 2026-12-28
 
 [Note 4806](WORKING_NOTES/4806-game-fixed-point-cursor-20261228.md) halves the guards in advanceFixedPointCursor from 46 to 23. Game uses 71,659 guard rows. Overall, 75,312 of 78,814 rows modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
