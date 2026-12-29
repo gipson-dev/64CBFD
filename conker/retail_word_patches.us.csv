@@ -26092,8 +26092,6 @@ game_1944C0,func_15167310,0x1A4,0x8FAF004C,0x8FAE004C,-,-,"Preserve trig-cache s
 game_1944C0,func_15167310,0x1B0,0x25F80004,0x25CF0004,-,-,"Preserve trig-cache store address, descriptor/head roles and linked two-row end",,,false
 game_1944C0,func_15167310,0x1B4,0x16E1FFCF,0x16E1FFD1,-,-,"Preserve trig-cache store address, descriptor/head roles and linked two-row end",,,false
 game_1944C0,func_15167310,0x1B8,0xAFB8004C,0xAFAF004C,-,-,"Preserve trig-cache store address, descriptor/head roles and linked two-row end",,,false
-game_1944C0,func_15167E0C,0x0A0,0xA3A7001F,0xA3A7001B,-,-,Normalize compact sprite fixed-point schedule and closed register roles; completion byte home 1F to 1B,,,false
-game_1944C0,func_15167E0C,0x0B0,0x93A7001F,0x93A7001B,-,-,Normalize compact sprite fixed-point schedule and closed register roles; completion byte home 1F to 1B,,,false
 game_1944C0,func_15167E0C,0x0C8,0x848E0022,0x84820022,-,-,Normalize compact sprite fixed-point schedule and closed register roles; completion byte home 1F to 1B,,,false
 game_1944C0,func_15167E0C,0x0CC,0x9098002E,0x908F002E,-,-,Normalize compact sprite fixed-point schedule and closed register roles; completion byte home 1F to 1B,,,false
 game_1944C0,func_15167E0C,0x0D8,0x8D090000,0x8D190000,-,-,Normalize compact sprite fixed-point schedule and closed register roles; completion byte home 1F to 1B,,,false

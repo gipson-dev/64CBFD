@@ -1,5 +1,9 @@
 # Update Log
 
+## Game compact sprite completion - 2026-12-29
+
+[Note 4945](WORKING_NOTES/4945-game-compact-sprite-completion-20261229.md) restores the completion byte in updateCompactSprite. IDO emits 159 of 195 words directly. Game has 68,643 guard rows. All 5,919 converted functions and the complete US ROM remain byte-exact.
+
 ## Game actor pass sprite state - 2026-12-29
 
 [Note 4944](WORKING_NOTES/4944-game-actor-pass-sprite-state-20261229.md) recovers two sprite-state comparisons in renderActorDisplayListPass. The actor pass now emits 164 of 173 words directly. Game has 68,645 guard rows. The full US ROM remains byte-identical.

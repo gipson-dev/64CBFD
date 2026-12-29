@@ -485,8 +485,8 @@ u8 *func_15167D84(void *packet, s32 alternate, s32 extraBytes, s8 marker, u8 mod
 }
 /* Advance lifetime, fade, fixed-point motion and animation before completion. */
 void func_15167E0C(CompactSpriteState *state) {
-    u8 finished;
     s32 packed;
+    u8 finished;
     s32 delta;
     s32 speed;
     s32 upper;
