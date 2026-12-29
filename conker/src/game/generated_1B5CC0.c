@@ -467,19 +467,18 @@ Gfx *func_1502C974(Gfx *, s32, s32, s32, s32);
 Gfx *func_151895F4(Gfx *cursor, ListNode15188A58 *draw, s16 view) {
     s32 index;
     s32 opacity;
-    u32 current;
     s32 count;
     s32 increment;
     Gfx *next;
     u8 step;
-    u8 stride;
+    u32 stride;
     s32 matrices;
     s32 actorIndex;
     s32 savedFlags;
     s32 resolved;
     s32 result;
     s32 initialCount;
-    u32 page;
+    u32 matrixIndex;
     u32 start;
 
     initialCount = draw->cleared;
@@ -491,8 +490,8 @@ Gfx *func_151895F4(Gfx *cursor, ListNode15188A58 *draw, s16 view) {
     stride = draw->kind;
     step = draw->opacity;
     matrices = func_1502DB20(((u8 *)draw->key)[4]);
-    page = D_800BE9C0;
-    start = page * (u32)matrices * stride;
+    matrixIndex = D_800BE9C0 * (u32)matrices;
+    start = matrixIndex * stride;
     actorIndex = (s32)((u32)((u8 *)draw->key) - (u32)D_800CC2D0) / 0x32C;
     count = draw->cleared;
     if (actorIndex >= 0 && actorIndex < 25) {
@@ -502,14 +501,14 @@ Gfx *func_151895F4(Gfx *cursor, ListNode15188A58 *draw, s16 view) {
         index = 0;
         increment = step << 5;
         if (count > 0) {
-            current = start;
+            matrixIndex = start;
             do {
-                D_800DF7C0 = (Mtx *)((u8 *)draw->buffer + (current << 6));
+                D_800DF7C0 = (Mtx *)((u8 *)draw->buffer + (matrixIndex << 6));
                 D_800DF7C4 = opacity >> 8;
                 next = func_1502C974(cursor, actorIndex, view, 4, 1);
                 index++;
                 opacity += increment;
-                current += matrices;
+                matrixIndex += matrices;
                 cursor = next;
             } while (index != count);
         }

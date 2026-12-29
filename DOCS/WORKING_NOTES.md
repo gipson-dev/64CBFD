@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game matrix history index - 2026-12-29
+
+[Note 4948](WORKING_NOTES/4948-game-matrix-history-index-20261229.md) removes twelve guards from drawActorMatrixHistory. Game now has 68,600 guard rows. All 5,919 linked matches and the complete US ROM remain byte-exact.
+
 ## Game mesh vertex registers - 2026-12-29
 
 [Note 4947](WORKING_NOTES/4947-game-mesh-vertex-registers-20261229.md) removes five guards from updateMeshVertices while retaining the inherited parent and cursor slots. Game now has 68,612 guard rows. All 5,919 linked matches and the complete US ROM remain byte-exact.
