@@ -36,14 +36,9 @@ def verify(raw):
     code, refs = payload(raw, FUNCTION)
     fitted, bindings = payload(GAME / OBJ, FUNCTION)
     assert len(code) == len(fitted) == 576 and refs == bindings
-    differences = [i for i in range(0, 576, 4) if code[i:i+4] != fitted[i:i+4]]
-    assert differences == [4 * i for i in (92, 93, 94, 95, 96, 98)]
+    assert code == fitted
     with (GAME / "retail_word_patches.us.csv").open() as stream:
-        rows = [r for r in csv.DictReader(stream) if r["function"] == FUNCTION]
-    assert [int(r["offset"], 0) for r in rows] == differences
-    for i, row in zip(differences, rows):
-        assert int(row["expected"], 0) == int.from_bytes(code[i:i+4], "big")
-        assert int(row["replacement"], 0) == int.from_bytes(fitted[i:i+4], "big")
+        assert not any(row["function"] == FUNCTION for row in csv.DictReader(stream))
 
     elf = (GAME / "build/conker.us.elf").read_bytes()
     symbols = {n: row[1] for _, n, row, _ in symbol_rows(elf) if n}
@@ -61,7 +56,7 @@ def verify(raw):
         machine = guest.Oracle(words, guest.fixture(case), case, connected=context)
         machine.run()
         guest.check(machine, case)
-    print(len(cases), "guest cases, 138 direct words and six cursor guards")
+    print(len(cases), "guest cases, 144 direct words and no guards")
 
 
 

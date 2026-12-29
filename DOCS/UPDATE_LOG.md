@@ -1,5 +1,9 @@
 # Update Log
 
+## Game highest triangle direct match - 2026-12-29
+
+[Note 4888](WORKING_NOTES/4888-game-highest-triangle-direct-20261229.md) removes all six remaining guards from findHighestTriangleAtOrBelowPoint. Game now has 69,217 of 76,290 guard rows. Overall, 73,439 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,062 direct matches and 857 guarded functions.
+
 ## Game packed point slots direct match - 2026-12-29
 
 [Note 4887](WORKING_NOTES/4887-game-packed-point-slots-direct-20261229.md) removes all 22 remaining guards from buildPackedPointSlots. Game now has 69,223 of 76,296 guard rows. Overall, 73,445 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,061 direct matches and 858 guarded functions.

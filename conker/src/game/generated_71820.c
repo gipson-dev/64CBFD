@@ -474,7 +474,6 @@ s32 func_150450CC(f32 *position, f32 threshold, HeightResult71820 *result) {
     s32 vertexSlot;
     f32 height;
     HeightCandidate71820 *candidate;
-    QueryVertex71820 *vertex;
     QueryVertex71820 **vertexPointers;
     s32 vertexIndex;
 
@@ -502,7 +501,7 @@ s32 func_150450CC(f32 *position, f32 threshold, HeightResult71820 *result) {
         vertexPointers = candidate->triangle->vertices;
         vertexIndex = candidate->vertexIndex;
         for (vertexSlot = 0; vertexSlot != 3; vertexSlot++) {
-            vertex = &vertexPointers[vertexSlot][vertexIndex];
+            QueryVertex71820 *vertex = &vertexPointers[vertexSlot][vertexIndex];
             result->vertices[vertexSlot * 3] = vertex->x;
             result->vertices[vertexSlot * 3 + 1] = vertex->y;
             result->vertices[vertexSlot * 3 + 2] = vertex->z;
