@@ -26,7 +26,8 @@ def main():
     with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
         guards = {int(row["offset"], 0) for row in csv.DictReader(stream)
                   if row["function"] == NAME}
-    if guards.intersection(4 * i for i in (10, 30, 31, 47, 50, 54, 66, 67)):
+    direct = (10, 30, 31, 37, 39, 43, 44, 46, 47, 49, 50, 52, 54, 66, 67, 72, 82)
+    if guards.intersection(4 * i for i in direct):
         raise ValueError("The recovered selector instructions must compile directly")
     plan = subprocess.check_output(["make", "-Bn", OBJECT], cwd=GAME, text=True)
     command, = [shlex.split(line) for line in plan.splitlines()
@@ -48,6 +49,13 @@ def main():
         raise ValueError("Unexpected compiler extent or relocation count")
     delta = {i for i in range(0, SIZE, 4)
              if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)}
+    # Only the three copies of an already masked ID may differ in opcode.
+    for offset in delta:
+        before = struct.unpack_from(">I", raw, offset)[0]
+        after = struct.unpack_from(">I", fitted, offset)[0]
+        if before >> 26 != after >> 26:
+            if offset // 4 not in (38, 58, 78) or (before, after) != (0x30EC00FF, 0x00606025):
+                raise ValueError(f"Unexpected selector opcode change at {offset:#x}")
     if delta != guards:
         raise ValueError(f"Guard offsets disagree with the compiler at {sorted(delta ^ guards)}")
     elf = GAME / "build/conker.us.elf"

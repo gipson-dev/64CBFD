@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game route neighbor registers - 2026-12-29
+
+[Note 4813](WORKING_NOTES/4813-game-route-neighbor-registers-20261229.md) removes nine more guards from selectRouteNeighbor. Game uses 71,479 guard rows. Overall, 75,132 of 78,634 rows modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game record-state dispatch - 2026-12-29
 
 [Note 4812](WORKING_NOTES/4812-game-record-state-dispatch-20261229.md) removes three Game guards. Game now uses 71,488 guard rows. Of 78,643 rows overall, 75,141 modify output and 3,502 only check it. The direct count stays at 5,042 of 5,919 (85.18%). All 5,919 linked functions and the US ROM match.

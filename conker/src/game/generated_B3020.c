@@ -1369,13 +1369,11 @@ s32 func_150888A8(u8 excludedId, u8 recordIndex, s8 alternate) {
     s32 fallback;
     s32 i;
     s32 selected;
-    s32 current;
+    u8 current; /* A neighbor ID or the 0xFF sentinel. */
     s32 candidate;
     s32 firstCandidate;
     s32 second;
     s32 kind;
-    s32 secondKind;
-    u8 *record;
     u8 *cursor;
     u8 *entry;
     u8 *firstEntry;
@@ -1388,8 +1386,7 @@ s32 func_150888A8(u8 excludedId, u8 recordIndex, s8 alternate) {
     } else {
         requested = 2;
     }
-    record = D_800D2350 + recordIndex * 0x10;
-    firstCandidate = record[9];
+    firstCandidate = (D_800D2350 + recordIndex * 0x10)[9];
     if (0xFF != firstCandidate && excluded != firstCandidate) {
         firstEntry = D_800D2350 + firstCandidate * 0x10;
         if (firstEntry[0xE] == 0) {
@@ -1402,7 +1399,7 @@ s32 func_150888A8(u8 excludedId, u8 recordIndex, s8 alternate) {
         }
     }
     i = 1;
-    cursor = record + 1;
+    cursor = D_800D2350 + recordIndex * 0x10 + 1;
     current = selected;
     /* The retail loop handles the remaining four neighbors in pairs. */
     do {
@@ -1426,9 +1423,8 @@ s32 func_150888A8(u8 excludedId, u8 recordIndex, s8 alternate) {
         if (second != 0xFF && excluded != second) {
             secondEntry = D_800D2350 + second * 0x10;
             if (secondEntry[0xE] == 0) {
-                secondKind = secondEntry[0xF];
-                if (requested != secondKind) {
-                    if (current == 0xFF || secondKind != 0) {
+                if (requested != secondEntry[0xF]) {
+                    if (current == 0xFF || secondEntry[0xF] != 0) {
                         selected = second & 0xFF;
                         current = selected;
                     }
