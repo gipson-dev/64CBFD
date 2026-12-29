@@ -1594,32 +1594,31 @@ u8 func_1508907C(u8 id, u8 type, u8 excluded, u8 preferred) {
     u8 result;
     u8 *node;
     u8 *selectedFirst;
-    u8 *selected;
     u8 *selectedNext;
     u8 *cursor;
 
-    result = 0xFF;
     if (id >= D_80087290) {
         return 0xFF;
     }
+    result = 0xFF;
     node = D_800D2350 + id * 0x10;
+    i = 1;
     first = node[9];
     if (first != 0xFF && first != excluded &&
         ((selectedFirst = D_800D2350 + first * 0x10, selectedFirst[0xE] == type) || type == 0xFF)) {
         result = first;
         if (selectedFirst[0xF] == preferred) {
-            return first;
+            return result;
         }
     }
-    i = 1;
     cursor = node + 1;
     do {
         candidate = cursor[9];
         if (candidate != 0xFF && candidate != excluded &&
-            ((selected = D_800D2350 + candidate * 0x10, selected[0xE] == type) || type == 0xFF)) {
+            ((node = D_800D2350 + candidate * 0x10, node[0xE] == type) || type == 0xFF)) {
             result = candidate;
-            if (selected[0xF] == preferred) {
-                return candidate;
+            if (node[0xF] == preferred) {
+                return result;
             }
         }
         next = cursor[10];
@@ -1628,7 +1627,7 @@ u8 func_1508907C(u8 id, u8 type, u8 excluded, u8 preferred) {
             ((selectedNext = D_800D2350 + next * 0x10, selectedNext[0xE] == type) || type == 0xFF)) {
             result = next;
             if (selectedNext[0xF] == preferred) {
-                return next;
+                return result;
             }
         }
         cursor += 2;

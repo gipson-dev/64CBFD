@@ -907,6 +907,7 @@
 
 #define func_1509F354 playRandomMaskedSound
 
+#define func_1508907C selectPreferredRouteNeighbor
 #define func_150F5A54 updateStateTileSize
 #define func_1506CE6C launchAnimationEffect
 #define func_15020388 initializeCumulativePathLengths

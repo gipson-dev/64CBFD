@@ -10996,58 +10996,48 @@ generated_B3020,func_150888A8,0x13C,0x30C800FF,0x316700FF,-,-,Normalize neighbor
 generated_B3020,func_150888A8,0x140,0x14ADFFD6,0x150DFFD6,-,-,Normalize neighbor selector live register roles and symmetric equality operands,,,false
 generated_B3020,func_150888A8,0x150,0x310700FF,0x30E300FF,-,-,Normalize neighbor selector live register roles and symmetric equality operands,,,false
 generated_B3020,func_150888A8,0x154,0x00E01025,0x00601025,-,-,Normalize neighbor selector live register roles and symmetric equality operands,,,false
-generated_B3020,func_1508907C,0x44,0x00801025,0x3C080000,-,R_MIPS_HI16:D_800D2350,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x50,0x3C080000,0x00000000,R_MIPS_HI16:D_800D2350,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x60,0x00027900,0x00047900,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x68,0x01E82021,0x01E81021,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x6C,0x90890009,0x90440009,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x74,0x51A90011,0x51A40011,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x78,0x24020001,0x24040001,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x7C,0x10C9000E,0x10C4000E,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x80,0x0009C100,0x0004C100,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x84,0x03081021,0x03084821,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x88,0x9059000E,0x9139000E,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x8C,0x00A05825,0x00A06025,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x94,0x904E000F,0x912E000F,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x98,0x55AB0008,0x55AC0008,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x9C,0x24020001,0x24040001,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0xA0,0x904E000F,0x912E000F,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0xA4,0x312300FF,0x308300FF,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0xA8,0x54EE0004,0x14EE0003,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0xAC,0x24020001,0x00000000,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0xB4,0x01201025,0x00801025,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0xB8,0x24020001,0x24040001,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0xBC,0x24890001,0x24490001,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0xC0,0x91240009,0x912A0009,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0xC4,0x51A40011,0x51AA0011,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0xC8,0x9124000A,0x912A000A,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0xCC,0x10C4000E,0x10CA000E,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0xD0,0x00047900,0x000A7900,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0xD4,0x01E86021,0x01E81021,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0xD8,0x9198000E,0x9058000E,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0xDC,0x00A05825,0x00A06025,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0xE4,0x9199000F,0x9059000F,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0xE8,0x55AB0008,0x55AC0008,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0xEC,0x9124000A,0x912A000A,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0xF0,0x9199000F,0x9059000F,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0xF4,0x308300FF,0x314300FF,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0xF8,0x54F90004,0x14F90003,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0xFC,0x9124000A,0x00000000,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x104,0x00801025,0x01401025,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x108,0x9124000A,0x912A000A,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x10C,0x24420002,0x24840002,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x110,0x11A40010,0x11AA0010,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x118,0x10C4000E,0x10CA000E,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x11C,0x00047100,0x000A7100,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x120,0x01C86021,0x01C85821,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x124,0x918F000E,0x916F000E,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x128,0x00A05825,0x00A06025,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x130,0x9198000F,0x9178000F,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x134,0x15AB0007,0x15AC0007,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x13C,0x9198000F,0x9178000F,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x140,0x308300FF,0x314300FF,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x150,0x00801025,0x01401025,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
-generated_B3020,func_1508907C,0x154,0x1450FFDA,0x1490FFDA,-,-,"Normalize proven neighbor scalar routing, opening identity and closed branch-delay lifetimes",,,false
+generated_B3020,func_1508907C,0x040,0x00801025,0x240300FF,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x060,0x00027900,0x00047900,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x068,0x01E82021,0x01E81021,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x06C,0x908A0009,0x90440009,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x070,0x240300FF,0x24100005,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x074,0x24090001,0x51A40011,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x078,0x11AA0010,0x24040001,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x07C,0x24100005,0x10C4000E,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x080,0x10CA000E,0x0004C100,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x084,0x000AC100,0x03084821,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x088,0x03081021,0x9139000E,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x08C,0x9059000E,0x00A06025,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x090,0x00A06025,0x50B90004,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x094,0x50B90004,0x912E000F,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x098,0x904E000F,0x55AC0008,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x09C,0x55AC0008,0x24040001,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x0A0,0x24820001,0x912E000F,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x0A4,0x904E000F,0x308300FF,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x0A8,0x314300FF,0x14EE0003,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x0AC,0x54EE0004,0x00000000,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x0B0,0x24820001,0x1000002B,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x0B4,0x1000002A,0x00801025,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x0B8,0x01401025,0x24040001,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x0BC,0x24820001,0x24490001,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x0C0,0x904A0009,0x912A0009,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x0C8,0x9044000A,0x912A000A,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x0D4,0x01E82021,0x01E81021,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x0D8,0x9098000E,0x9058000E,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x0E4,0x9099000F,0x9059000F,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x0EC,0x9044000A,0x912A000A,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x0F0,0x9099000F,0x9059000F,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x0F8,0x54F90004,0x14F90003,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x0FC,0x9044000A,0x00000000,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x108,0x9044000A,0x912A000A,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x10C,0x25290002,0x24840002,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x110,0x11A40010,0x11AA0010,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x118,0x10C4000E,0x10CA000E,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x11C,0x00047100,0x000A7100,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x140,0x308300FF,0x314300FF,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x150,0x00801025,0x01401025,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x154,0x1530FFDA,0x1490FFDA,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
+generated_B3020,func_1508907C,0x158,0x24420002,0x25290002,-,-,Normalize proven route neighbor register allocation and branch delays,,,false
 generated_B3020,func_150891E8,0x0,0x27BDFF88,0x27BDFF88,-,-,Schedule semantic source word 0; normalize proven route projection layout,,,false
 generated_B3020,func_150891E8,0x4,0xAFB50028,0xAFB50028,-,-,Schedule semantic source word 1; normalize proven route projection layout,,,false
 generated_B3020,func_150891E8,0x8,0xAFB2001C,0xAFB2001C,-,-,Schedule semantic source word 2; normalize proven route projection layout,,,false
