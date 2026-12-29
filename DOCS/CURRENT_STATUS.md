@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game owner ray stack layout - 2026-12-29
+
+[Note 4905](WORKING_NOTES/4905-game-owner-ray-stack-20261229.md) removes one of the 64 guards from createOwnerRay. Game now has 69,104 of 76,177 guard rows. Overall, 73,326 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Game billboard descriptor stores - 2026-12-29
 
 [Note 4904](WORKING_NOTES/4904-game-billboard-descriptor-stores-20261229.md) removes two of the 88 guards from attachActorBillboardPair. Game now has 69,105 of 76,178 guard rows. Overall, 73,327 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.

@@ -594,9 +594,10 @@ void *memcpy(void *, const void *, u32);
  * snapshot until its final copy to the created effect. */
 u8 *func_150EFEC8(u8 *owner, u8 selector, u8 component10, u8 component11, u8 component12,
                   s32 value, u8 channel, s32 context) {
+    /* Keep the result above both packets so its spill survives the final copy. */
+    u8 *created;
     OwnerRayParameters11C2B0 parameters;
     OwnerRayDescriptor11C2B0 descriptor;
-    u8 *created;
 
     parameters.ownerLink.owner = owner;
     parameters.ownerLink.identity = owner[0x3B];
@@ -612,8 +613,8 @@ u8 *func_150EFEC8(u8 *owner, u8 selector, u8 component10, u8 component11, u8 com
     descriptor.component11 = component11;
     descriptor.component12 = component12;
     descriptor.alpha = 255;
-    descriptor.sizeX = 100.0f;
     descriptor.sizeY = 100.0f;
+    descriptor.sizeX = 100.0f;
     descriptor.zero1C = 0.0f;
     descriptor.zero20 = 0.0f;
     descriptor.zero24 = 0.0f;
@@ -629,22 +630,23 @@ u8 *func_150EFEC8(u8 *owner, u8 selector, u8 component10, u8 component11, u8 com
     descriptor.byte46 = 0;
     descriptor.byte47 = 6;
     descriptor.zero48 = 0;
-    parameters.first = 160.0f;
     parameters.second = 160.0f;
-    parameters.third = 80.0f;
+    parameters.first = 160.0f;
     parameters.fourth = 80.0f;
+    parameters.third = 80.0f;
     parameters.half10 = 0.5f;
     parameters.half14 = 0.5f;
     parameters.one18 = 1.0f;
     parameters.factor1C = D_800A1830;
     parameters.factor20 = D_800A1834;
+    /* Initialize the two four-word groups in parallel. */
     parameters.absent24 = -1;
-    parameters.absent28 = -1;
-    parameters.absent2C = -1;
-    parameters.absent30 = -1;
     parameters.absent34 = -1;
+    parameters.absent28 = -1;
     parameters.absent38 = -1;
+    parameters.absent2C = -1;
     parameters.absent3C = -1;
+    parameters.absent30 = -1;
     parameters.absent40 = -1;
     parameters.zero44 = 0;
     parameters.one48 = 1.0f;
