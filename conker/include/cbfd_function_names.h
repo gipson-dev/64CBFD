@@ -753,6 +753,7 @@
 #define func_1505E874 advanceActorReaction
 
 #define func_1505B9C4 applyActorHitResponse
+#define func_1505C1E4 resolveActorHitRules
 
 #define func_1505DADC selectVisibleActorTarget
 

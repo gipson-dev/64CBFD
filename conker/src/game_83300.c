@@ -2375,12 +2375,11 @@ s32 func_1505C1E4(struct127 *source, struct127 *target, HitResponse *responses, 
     u8 count;
     HitResponse *overrides;
     HitRule *table;
-    u16 side;
-    u8 action;
-    u8 callbackKey; /* Retail passes scratch storage and ignores the returned key. */
-    s32 sound;
     HitResponse *hit;
+    u8 action;
+    u16 side;
     s32 op; /* Reused for the command address and the final slot bit. */
+    u8 callbackKey; /* Retail passes scratch storage and ignores the returned key. */
 
     /* The high bit of an action reverses the rule's key comparison. */
     hit = (HitResponse *)((u8 *)responses + index * (s32)sizeof(HitResponse));
@@ -2494,6 +2493,8 @@ s32 func_1505C1E4(struct127 *source, struct127 *target, HitResponse *responses, 
                     break;
                 }
                 if (op == 13) {
+                    s32 sound;
+
                     callback = hit->callback;
                     op = (s32)&D_800D1580;
                     *(s32 *)op = hit->sound;

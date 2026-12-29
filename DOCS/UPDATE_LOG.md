@@ -1,5 +1,9 @@
 # Update Log
 
+## Game hit rule locals - 2026-12-28
+
+[Note 4790](WORKING_NOTES/4790-game-hit-rule-locals-20261228.md) reduces resolveActorHitRules from 111 guards to 104. Game now uses 71,967 guard rows. The project uses 79,131 across 883 functions. All 5,919 linked functions and the full US ROM match.
+
 ## Game hit response stack offsets - 2026-12-28
 
 [Note 4789](WORKING_NOTES/4789-game-hit-response-stack-20261228.md) reduces applyActorHitResponse from 30 guards to 16. Game now uses 71,974 guard rows. The project uses 79,138 across 883 functions. All 5,919 linked functions and the full US ROM match.

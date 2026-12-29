@@ -11,6 +11,43 @@ from tools.experiments.game_path_heading_turn_roles import bound_blob
 from tools.experiments.game_actor_state_tick_integration import elf_slot_offset
 
 
+def verify_rules(raw, obj):
+    name = "func_1505C1E4"
+    code, refs = payload(raw, name)
+    padded, bindings = payload(obj, name)
+    assert len(code) == len(padded) == 381 * 4 and len(refs) == len(bindings) == 27
+    assert code[:4] == padded[:4] == bytes.fromhex("27bdff90")
+    # The action byte lives at sp+0x5B. Action 13 passes the sound at sp+0x4C.
+    direct = {
+        54: 0xA3AB005B, 60: 0x93A6005B, 71: 0xA3A6005B, 77: 0x93A6005B,
+        328: 0x27A5004C, 332: 0xAFA2004C, 334: 0x8FA4004C,
+    }
+    with (GAME / "retail_word_patches.us.csv").open() as stream:
+        rows = [r for r in csv.DictReader(stream) if r["function"] == name]
+    guards = {int(row["offset"], 0): row for row in rows}
+    assert len(guards) == len(rows) == 104
+    for i, word in direct.items():
+        assert i * 4 not in guards and struct.unpack_from(">I", code, i * 4)[0] == word
+    for pos in range(0, len(code), 4):
+        before, after = code[pos:pos+4], padded[pos:pos+4]
+        if pos not in guards:
+            assert before == after and refs.get(pos) == bindings.get(pos)
+            continue
+        row = guards.pop(pos)
+        assert before == struct.pack(">I", int(row["expected"], 0))
+        assert after == struct.pack(">I", int(row["replacement"], 0))
+        for table, field in ((refs, "expected_relocations"), (bindings, "replacement_relocations")):
+            actual = [kind + ":" + symbol for kind, symbol in table.get(pos, [])]
+            assert (actual or ["-"]) == [row[field]]
+    assert not guards
+    rom = (GAME / "conker.us.bin").read_bytes()
+    elf = (GAME / "build/conker.us.elf").read_bytes()
+    pos = elf_slot_offset(elf, 0x1505C1E4, len(code))
+    data = struct.pack(">381I", *bound_blob(padded, bindings))
+    assert data == rom[0x89694:0x89694+len(data)] == elf[pos:pos+len(data)]
+    print("All 381 words, 27 relocation sites and 104 hit rule guards verified.")
+
+
 def verify(tmp):
     obj = "build/src/game_83300.c.o"
     name = "func_1505B9C4"
@@ -23,6 +60,7 @@ def verify(tmp):
         subprocess.run(shlex.split(recipe.split(" > ")[0]), cwd=GAME, stdout=stream, check=True)
     raw = tmp / "raw.o"
     subprocess.run([*args[:-2], raw, processed], cwd=GAME, check=True)
+    verify_rules(raw, GAME / obj)
     code, refs = payload(raw, name)
     padded, bindings = payload(GAME / obj, name)
     assert len(code) == len(padded) == 1916 and len(refs) == len(bindings) == 54
