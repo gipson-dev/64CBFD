@@ -1032,8 +1032,8 @@ s32 func_151BC794(u8 *actor) {
     if ((pending = state->pending) > 1.0f) {
         reciprocal = 1.0f / pending;
         age = state->age + D_800BE9A4;
-        position = state->previous;
         distance = state->phase;
+        position = state->previous;
         phase = distance;
         distance = state->distance - distance;
         ageStep = -(age * reciprocal);

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game trail sampler - 2026-12-29
+
+[Note 4857](WORKING_NOTES/4857-game-trail-sampler-20261229.md) removes four modifying guard rows from sampleOwnerMotionTrail. Game has 69,804 guard rows and 4,434 of 5,246 direct matches (84.52%). Overall, 5,055 of 5,919 match directly (85.40%) and 864 use guards. Of 76,953 rows, 74,102 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game side ring emitter - 2026-12-29
 
 [Note 4856](WORKING_NOTES/4856-game-side-ring-emitter-20261229.md) removes 35 modifying guard rows from emitSideRingSamples. Game has 69,808 guard rows and 4,434 of 5,246 direct matches (84.52%). Overall, 5,055 of 5,919 match directly (85.40%) and 864 use guards. Of 76,957 rows, 74,106 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM match.
