@@ -1592,7 +1592,7 @@ void func_15114B94(u32 index) {
         u8 pad98[8];
     } ReleaseRecord;
 
-    u32 count, boundary;
+    u32 boundary;
 
     if (index < (u32)D_800DBEF0) {
         if (((ReleaseRecord *)D_800DBEF4)[index].child != NULL) {
@@ -1604,13 +1604,14 @@ void func_15114B94(u32 index) {
         ((ReleaseRecord *)D_800DBEF4)[index].marker = 1;
     }
 
-    count = (u32)D_800DBEF0;
-    boundary = count - D_800DBF98;
-    while (count != 0 && (((ReleaseRecord *)D_800DBEF4)[count - 1].flags & 8)) {
-        if (count - 1 >= boundary && D_800DBF98 != 0) D_800DBF98--;
+    /* Reuse index for the last slot. Test the count before indexing an empty table. */
+    boundary = (u32)D_800DBEF0 - D_800DBF98;
+    index = (u32)D_800DBEF0 - 1;
+    while ((u32)D_800DBEF0 != 0 && (((ReleaseRecord *)D_800DBEF4)[index].flags & 8)) {
+        if (index >= boundary && D_800DBF98 != 0) D_800DBF98--;
         else boundary--;
-        D_800DBEF0 = count - 1;
-        count--;
+        D_800DBEF0 = (s32)((u32)D_800DBEF0 - 1);
+        index--;
     }
 }
 

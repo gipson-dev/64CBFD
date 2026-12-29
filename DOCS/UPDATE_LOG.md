@@ -1,5 +1,9 @@
 # Update Log
 
+## Game record tail release - 2026-12-29
+
+[Note 4828](WORKING_NOTES/4828-game-record-tail-release-registers-20261229.md) removes the final 38 guards from releaseRecordAndTrimTail. Game has 71,093 guard rows and 4,428 of 5,246 direct matches (84.41%). Overall, 5,049 of 5,919 match directly (85.30%) and 870 use guards. Of 78,248 rows, 74,746 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game scaled segment endpoints - 2026-12-29
 
 [Note 4827](WORKING_NOTES/4827-game-scaled-segment-registers-20261229.md) removes all 17 guards from updateScaledSegmentEndpoints. Game has 71,131 guard rows and 4,427 of 5,246 direct matches (84.39%). Overall, 5,048 of 5,919 match directly (85.28%) and 871 use guards. Of 78,286 rows, 74,784 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.

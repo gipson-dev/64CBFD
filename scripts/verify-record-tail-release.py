@@ -37,22 +37,10 @@ def main():
     fitted, bindings = payload(GAME / OBJECT, NAME)
     if len(raw) != SIZE or len(fitted) != SIZE or len(refs) != 13 or refs != bindings:
         raise ValueError("Unexpected compiler extent or relocation count")
-    delta = {i for i in range(0, SIZE, 4)
-             if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)}
-    allowed = {5, 8, 10, 12, 13, 14, 15, 17, 19, 22, 26, 29, 30, 33, 35, 37,
-               43, 44, 45, 47, 48, *range(51, 64), 65, 67, 70, 71}
+    if rows or raw != fitted:
+        raise ValueError("Record release must match directly without guards")
     if struct.unpack_from(">I", raw)[0] != 0x27BDFFD8:
         raise ValueError("Expected a 40-byte frame")
-    if delta != {int(row["offset"], 0) for row in rows} or len(rows) != len(delta):
-        raise ValueError("Release guards must cover each compiler difference exactly once")
-    for row in rows:
-        i = int(row["offset"], 0)
-        if i // 4 not in allowed:
-            raise ValueError(f"New compiler difference at {i:#x}")
-        for code, table, field in ((raw, refs, "expected"), (fitted, bindings, "replacement")):
-            reloc = "|".join(f"{kind}:{symbol}" for kind, symbol in table.get(i, [])) or "-"
-            if int(row[field], 0) != struct.unpack_from(">I", code, i)[0] or row[field + "_relocations"] != reloc:
-                raise ValueError(f"Stale {field} guard at {i:#x}")
     elf = GAME / "build/conker.us.elf"
     symbols = {name: row[1] for _, name, row, _ in symbol_rows(elf.read_bytes()) if name}
     image = sections(elf)
