@@ -810,7 +810,7 @@ void func_1501E81C(s32 mode, s32 group) {
     u8 event[4];
     s32 command;
     s32 savedScene;
-    s32 requestedScene;
+    u8 requestedScene;
 
     if (D_800C35EA[group] != 0) {
         event[0] = D_800C35E8[group];

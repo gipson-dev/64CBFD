@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game sequence scene byte - 2026-12-29
+
+[Note 4939](WORKING_NOTES/4939-game-sequence-scene-byte-20261229.md) removes 15 guards from func_1501E81C. The sequence completion routine now emits 89 of 127 words directly. The total is 75,747 guard rows across 847 functions. All 5,919 linked matches and the complete US ROM are unchanged.
+
 ## Game script list direct - 2026-12-29
 
 [Note 4938](WORKING_NOTES/4938-game-script-list-direct-20261229.md) removes the final two guards from insertOrderedScriptNode. Game now has 4,449 direct matches and 797 guarded functions. Across all sections 5,072 match directly and 847 use guards. All 5,919 converted functions and the complete US ROM still match.
