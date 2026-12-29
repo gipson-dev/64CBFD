@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game packed-point slot registers - 2026-12-29
+
+[Note 4808](WORKING_NOTES/4808-game-packed-point-slot-registers-20261229.md) reduces buildPackedPointSlots from 33 guards to 22. Game uses 71,614 guard rows. Overall, 75,267 of 78,769 rows modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game fading HUD list - 2026-12-28
 
 [Note 4807](WORKING_NOTES/4807-game-fading-hud-list-direct-20261228.md) makes drawFadingHudTextList a direct match and retires all 34 guards. Game now has 4,417 of 5,246 direct matches (84.20%). Overall, 5,038 of 5,919 match directly (85.12%) and 881 use guards. Of 78,780 rows, 75,278 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.

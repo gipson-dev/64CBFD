@@ -110,7 +110,8 @@ void func_1509499C(PackedPointSource948C0 *source, s16 **slots) {
     s16 *point = (s16 *)source->points;
     s16 first = source->slotRange & 0xF;
     s32 index = 0;
-    s16 end = (source->slotRange >> 4) + 1;
+    /* Convert the high nibble from an inclusive slot to an exclusive bound. */
+    s16 end = (u16)(source->slotRange >> 4) + 1;
 
     for (; index < first; index++) {
         slots[index] = NULL;
