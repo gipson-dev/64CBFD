@@ -25088,15 +25088,6 @@ generated_E5E90,func_150B963C,0x6A8,0x46002182,0x460A7182,-,-,"Normalize proved 
 generated_E5E90,func_150B963C,0x6AC,0x460E3480,0x46066100,-,-,"Normalize proved cached-target callback private layout, FP allocation, spill histories and delay-slot setup",,,false
 generated_E5E90,func_150B963C,0x6B0,0xE6120028,0xE6040028,-,-,"Normalize proved cached-target callback private layout, FP allocation, spill histories and delay-slot setup",,,false
 generated_E5E90,func_150B963C,0x6BC,0x27BD0188,0x27BD0180,-,-,"Normalize proved cached-target callback private layout, FP allocation, spill histories and delay-slot setup",,,false
-generated_E7970,func_150BA55C,0x0,0x27BDFEE8,0x27BDFEF8,-,-,"Normalize attached-actor accumulator proved frame, finite operand roles and cached-address schedule",,,false
-generated_E7970,func_150BA55C,0x90,0x4481F000,0x4481D000,-,-,"Normalize attached-actor accumulator proved frame, finite operand roles and cached-address schedule",,,false
-generated_E7970,func_150BA55C,0xc8,0x4608F03C,0x4608D03C,-,-,"Normalize attached-actor accumulator proved frame, finite operand roles and cached-address schedule",,,false
-generated_E7970,func_150BA55C,0x118,0xC43A0000,0xC43E0000,R_MIPS_LO16:D_8009FE38,R_MIPS_LO16:D_8009FE38,"Normalize attached-actor accumulator proved frame, finite operand roles and cached-address schedule",,,false
-generated_E7970,func_150BA55C,0x268,0x461A3280,0x461E3280,-,-,"Normalize attached-actor accumulator proved frame, finite operand roles and cached-address schedule",,,false
-generated_E7970,func_150BA55C,0x278,0x461A8480,0x461E8480,-,-,"Normalize attached-actor accumulator proved frame, finite operand roles and cached-address schedule",,,false
-generated_E7970,func_150BA55C,0x330,0x461E9101,0x461A9101,-,-,"Normalize attached-actor accumulator proved frame, finite operand roles and cached-address schedule",,,false
-generated_E7970,func_150BA55C,0x33c,0x4608F03C,0x4608D03C,-,-,"Normalize attached-actor accumulator proved frame, finite operand roles and cached-address schedule",,,false
-generated_E7970,func_150BA55C,0x390,0x27BD0118,0x27BD0108,-,-,"Normalize attached-actor accumulator proved frame, finite operand roles and cached-address schedule",,,false
 generated_E8C10,func_150BB760,0x20,0x100000F0,0x100000F1,-,-,Retarget forward branch across independent call-delay expansion,,,false
 generated_E8C10,func_150BB760,0x28,0x520000EF,0x520000F0,-,-,Retarget forward branch across independent call-delay expansion,,,false
 generated_E8C10,func_150BB760,0x34,0x51E000EC,0x51E000ED,-,-,Retarget forward branch across independent call-delay expansion,,,false

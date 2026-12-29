@@ -43,8 +43,15 @@ void *func_1518A3C0(AttachedEmitterPointE7970 *, AttachedEmitterPointE7970 *, f3
 void func_150BA55C(u8 *effect) {
     EffectPayload *payload = (EffectPayload *)(effect + 0x28);
     u8 *source = payload->source;
+#if defined(__sgi) && !defined(__GNUC__)
+    /* These eleven constants form one contiguous retail pool at D_8009FE30. */
+#define EMITTER_FACTOR(symbol, value) (value)
+#else
+#define EMITTER_FACTOR(symbol, value) (symbol)
     f32 accelerationBase, accelerationRange;
-    u32 firstRandom, secondRandom, durationRandom;
+    u32 secondRandom;
+#endif
+    u32 randomWord;
     AttachedEmitterPointE7970 origin;
     f32 radius, unusedHeight;
     AttachedEmitterPointE7970 acceleration;
@@ -52,7 +59,7 @@ void func_150BA55C(u8 *effect) {
     AttachedEmitterPointE7970 position;
     AttachedEmitterPointE7970 rotation;
     AttachedEmitterPointE7970 velocity;
-    f32 sample, spread, sizeSample, rotationOrSpeed;
+    f32 spread, sample;
     s32 heading;
 
     if (*(u32 *)source == 0 || payload->sourceByte != source[0x3B]) {
@@ -62,51 +69,59 @@ void func_150BA55C(u8 *effect) {
     if (*(u32 *)(source + 0x1D4) == 0) return;
 
     sample = func_150ADA68();
-    payload->value += (D_8009FE30 + sample * D_8009FE34) * D_800BE9A4;
+    payload->value += (EMITTER_FACTOR(D_8009FE30, 0.3143f) + sample * EMITTER_FACTOR(D_8009FE34, 0.58100003f)) * D_800BE9A4;
     if (1.0f < payload->value) {
         sizeFactor = (*(f32 *)(source + 0x150) + *(f32 *)(source + 0x14C)) * 0.5f;
         heading = (*(u16 *)(source + 0x76) >> 8) - 0x40;
         func_1515C244(source, &origin, &radius, &unusedHeight);
+#if !defined(__sgi) || defined(__GNUC__)
+        /* Native providers can change the globals during the emission loop. */
         accelerationBase = D_8009FE38;
         accelerationRange = D_8009FE3C;
+#endif
         acceleration.y = 0.0f;
         do {
-            firstRandom = (u32)func_150ADA20();
+            randomWord = (u32)func_150ADA20();
+#if defined(__sgi) && !defined(__GNUC__)
+            func_15143794((s16)(randomWord % 127U + heading - 63),
+                (s16)((u32)func_150ADA20() % 31U - 50), radius, &position);
+#else
+            /* The random provider can update radius through the retained pointer. */
             secondRandom = (u32)func_150ADA20();
-            func_15143794((s16)(firstRandom % 127U + heading - 63),
+            func_15143794((s16)(randomWord % 127U + heading - 63),
                 (s16)(secondRandom % 31U - 50), radius, &position);
+#endif
             position.y *= *(f32 *)(source + 0xF0);
             position.x += origin.x;
             position.y += origin.y;
             position.z += origin.z;
-            rotationOrSpeed = func_150ADA68() * 360.0f;
-            rotation.x = rotationOrSpeed;
+            sample = func_150ADA68() * 360.0f;
+            rotation.x = sample;
             rotation.y = func_150ADA68() * 360.0f;
             rotation.z = func_150ADA68() * 360.0f;
             sample = func_150ADA68();
-#if defined(__sgi) && !defined(__GNUC__)
-            /* IDO places this pair at D_8009FE40. Keep the retail low bits. */
-            spread = sample * 0.094000004f + 0.051000003f;
-#else
-            spread = sample * D_8009FE40 + D_8009FE44;
-#endif
+            spread = sample * EMITTER_FACTOR(D_8009FE40, 0.094000004f) + EMITTER_FACTOR(D_8009FE44, 0.051000003f);
             velocity.x = (position.x - origin.x) * spread;
             velocity.y = (position.y - origin.y) * spread;
             velocity.z = (position.z - origin.z) * spread;
-            acceleration.x = func_150ADA68() * accelerationRange + accelerationBase;
-            acceleration.z = func_150ADA68() * accelerationRange + accelerationBase;
-            sizeSample = func_150ADA68();
-            rotationOrSpeed = func_150ADA68();
-            durationRandom = (u32)func_150ADA20();
+            acceleration.x = func_150ADA68() *
+                EMITTER_FACTOR(accelerationRange, 18.645f) + EMITTER_FACTOR(accelerationBase, -9.3225f);
+            acceleration.z = func_150ADA68() *
+                EMITTER_FACTOR(accelerationRange, 18.645f) + EMITTER_FACTOR(accelerationBase, -9.3225f);
+            /* Draw size, speed and lifetime in that order. */
+            spread = func_150ADA68();
+            sample = func_150ADA68();
+            randomWord = (u32)func_150ADA20();
             func_1518A3C0(&position, &rotation,
-                (sizeSample * D_8009FE48 + D_8009FE4C) * sizeFactor, &velocity,
-                &acceleration, rotationOrSpeed * D_8009FE50 + D_8009FE54,
-                D_8009FE58, 7, durationRandom % 41U + 60, 0, 0,
+                (spread * EMITTER_FACTOR(D_8009FE48, 0.080000006f) + EMITTER_FACTOR(D_8009FE4C, 0.1f)) * sizeFactor, &velocity,
+                &acceleration, sample * EMITTER_FACTOR(D_8009FE50, 0.324f) + EMITTER_FACTOR(D_8009FE54, -0.563f),
+                EMITTER_FACTOR(D_8009FE58, 0.944854f), 7, randomWord % 41U + 60, 0, 0,
                 effect[0xC], effect[1]);
             payload->value -= 1.0f;
         } while (1.0f < payload->value);
     }
 }
+#undef EMITTER_FACTOR
 
 
 void func_150BA8F0(u8 *arg0, s32 arg1, u8 arg2) {

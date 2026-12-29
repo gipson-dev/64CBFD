@@ -1,5 +1,9 @@
 # Update Log
 
+## Game attached emitter direct - 2026-12-29
+
+[Note 4930](WORKING_NOTES/4930-game-attached-emitter-direct-20261229.md) removes the last nine guards from updateAttachedActorEmitter. Game now has 4,448 direct matches and 798 guarded functions. Across all sections 5,071 match directly and 848 use guards. All 5,919 converted functions and the complete US ROM still match.
+
 ## Game interaction movement direct - 2026-12-29
 
 [Note 4929](WORKING_NOTES/4929-game-interaction-movement-direct-20261229.md) removes all 49 guards from selectInteractionMovementClip. Game now has 4,447 direct matches and 799 guarded functions. Across all sections 5,070 match directly and 849 use guards. All 5,919 converted functions and the complete US ROM still match.
