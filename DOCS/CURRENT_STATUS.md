@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game material tile animation - 2026-12-29
+
+[Note 4815](WORKING_NOTES/4815-game-material-tile-animation-direct-20261229.md) removes all nine guards from animateMaterialTile. Game now has 4,423 of 5,246 direct matches (84.31%). Overall, 5,044 of 5,919 match directly (85.22%) and 875 use guards. Of 78,609 rows, 75,107 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game material tile transition - 2026-12-29
 
 [Note 4814](WORKING_NOTES/4814-game-material-tile-transition-direct-20261229.md) removes all 16 guards from updateMaterialTileTransition. Game now has 4,422 of 5,246 direct matches (84.29%). Overall, 5,043 of 5,919 match directly (85.20%) and 876 use guards. Of 78,618 rows, 75,116 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.

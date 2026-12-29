@@ -99,6 +99,7 @@
 #define func_1518ABD0 appendBoundedQueueRecord
 #define func_150A24C0 dispatchRecordState
 #define func_150D83D8 updateMaterialTileTransition
+#define func_150D82BC animateMaterialTile
 #define func_15041508 drawCommandGlyph
 #define func_15178EFC setSlotDisplayState
 #define func_15158D2C dispatchOwnerClassTransitions

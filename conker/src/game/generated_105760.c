@@ -16,8 +16,7 @@ s32 func_150D82BC(u8 *material, u8 *actor) {
     s32 index;
     f32 fraction;
     s32 offset;
-    s32 coordinate;
-    s32 previous;
+    s32 word;
 
     animation = *(u8 **)(actor + 0x2D0);
     if (animation == NULL) return 0;
@@ -30,12 +29,11 @@ s32 func_150D82BC(u8 *material, u8 *actor) {
             fraction *= D_800A0B10;
             commands = **(Gfx ***)(material + 0x24);
             for (index = 0; *(s8 *)&commands[index] != -14; index++) {}
-            commands += index;
-            previous = (*(s32 *)commands >> 12) & 0xFFF;
+            /* Only negative offsets are relative to the previous 12-bit S coordinate. */
+            word = (s32)commands[index].words.w0;
             offset = 70.0f * fraction + 2.0f;
-            coordinate = offset;
-            if (offset < 0) coordinate = offset + previous;
-            commands->words.w0 = ((coordinate & 0xFFF) << 12) | 0xF2000000 | 2;
+            if (offset < 0) offset += ((word >> 12) & 0xFFF);
+            commands[index].words.w0 = ((offset & 0xFFF) << 12) | 0xF2000000 | 2;
         }
     }
     return 0;

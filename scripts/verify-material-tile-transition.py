@@ -1,4 +1,4 @@
-"""Verify the US guard-free material tile transition from the Make compiler command."""
+"""Verify the US guard-free material tile callbacks from the Make compiler command."""
 import csv
 from pathlib import Path
 import shlex
@@ -17,17 +17,47 @@ from tools.experiments.game_path_heading_turn_roles import bound_blob
 GAME = ROOT / "conker"
 SOURCE = "src/game/generated_105760.c"
 OBJECT = "build/" + SOURCE + ".o"
-NAME = "func_150D83D8"
-ENTRY = 0x150D83D8
-SIZE = 110 * 4
+# Entry address, instruction count, relocation sites, material table index.
+CALLBACKS = (
+    (0x150D82BC, 71, 4, 1),
+    (0x150D83D8, 110, 8, 19),
+)
+
+
+def verify(target, symbols, image, stream, entry, words, relocations, index):
+    name = f"func_{entry:08X}"
+    raw, refs = payload(target, name)
+    fitted, bindings = payload(GAME / OBJECT, name)
+    if len(raw) != words * 4 or len(refs) != relocations:
+        raise ValueError(f"{name} has unexpected compiler extent or relocation count")
+    if (raw, refs) != (fitted, bindings):
+        raise ValueError(f"{name} differs from its fitted object")
+
+    base, game = image[".game"]
+    linked = game[entry - base:entry - base + len(raw)]
+    stream.seek(0x2D4B0 + entry - 0x15000000)
+    bound = struct.pack(f">{words}I", *bound_blob(raw, refs, symbols))
+    if symbols[name] != entry or bound != linked or linked != stream.read(len(raw)):
+        raise ValueError(f"{name} differs from linked code or retail image")
+
+    data_base, data = image[".game_data"]
+    slot = 0x800841C0 + index * 4 - data_base
+    stream.seek(0x228C80 + index * 4)
+    pointer = struct.pack(">I", entry)
+    if stream.read(4) != pointer or data[slot:slot+4] != pointer:
+        raise ValueError(f"Material callback table entry {index} changed")
+    print(f"{name} matches {words} words and {relocations} relocations directly, callback {index} verified")
 
 
 def main():
+    names = {f"func_{entry:08X}" for entry, *_ in CALLBACKS}
     with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
-        guards = {int(row["offset"], 0) for row in csv.DictReader(stream)
-                  if row["function"] == NAME}
-    if guards:
-        raise ValueError("The entire tile transition must compile directly")
+        for row in csv.DictReader(stream):
+            if row["function"] in names:
+                raise ValueError(f"{row['function']} must compile directly")
+    elf = GAME / "build/conker.us.elf"
+    symbols = {name: row[1] for _, name, row, _ in symbol_rows(elf.read_bytes()) if name}
+    image = sections(elf)
     plan = subprocess.check_output(["make", "-Bn", OBJECT], cwd=GAME, text=True)
     command, = [shlex.split(line) for line in plan.splitlines()
                 if "/cc -c " in line and line.endswith(" -o " + OBJECT + ".compact " + SOURCE)]
@@ -35,33 +65,9 @@ def main():
         target = Path(tmp) / "tile.o"
         command[-2] = str(target)
         subprocess.run(command, cwd=GAME, check=True)
-        raw, refs = payload(target, NAME)
-
-    fitted, bindings = payload(GAME / OBJECT, NAME)
-    if len(raw) != SIZE or len(refs) != 8:
-        raise ValueError("Unexpected compiler extent or relocation count")
-    delta = {i for i in range(0, SIZE, 4)
-             if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)}
-    if delta or (raw, refs) != (fitted, bindings):
-        raise ValueError(f"Raw and fitted tile code or bindings differ at {sorted(delta)}")
-    elf = GAME / "build/conker.us.elf"
-    symbols = {name: row[1] for _, name, row, _ in symbol_rows(elf.read_bytes()) if name}
-    image = sections(elf)
-    base, game = image[".game"]
-    linked = game[ENTRY - base:ENTRY - base + SIZE]
-    with (GAME / "conker.us.bin").open("rb") as stream:
-        stream.seek(0x2D4B0 + ENTRY - 0x15000000)
-        retail = stream.read(SIZE)
-    if symbols[NAME] != ENTRY or struct.pack(">110I", *bound_blob(fitted, bindings, symbols)) != linked or linked != retail:
-        raise ValueError("Bound fitted code, linked slot or retail image differ")
-    data_base, data = image[".game_data"]
-    slot = 0x800841C0 + 19 * 4 - data_base
-    with (GAME / "conker.us.bin").open("rb") as stream:
-        stream.seek(0x228CCC)
-        pointer = stream.read(4)
-    if pointer != struct.pack(">I", ENTRY) or data[slot:slot+4] != pointer:
-        raise ValueError("Material callback table entry 19 changed")
-    print(f"{NAME} matches 110 words and eight relocations directly, callback 19 verified")
+        with (GAME / "conker.us.bin").open("rb") as stream:
+            for callback in CALLBACKS:
+                verify(target, symbols, image, stream, *callback)
 
 
 if __name__ == "__main__":

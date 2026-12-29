@@ -17846,15 +17846,6 @@ generated_49D30,func_1501E2F8,0x03C,0x26B50000,0x26940000,R_MIPS_LO16:D_800C35B0
 generated_49D30,func_1501E2F8,0x040,0x26940000,0x26730000,R_MIPS_LO16:D_800C35EA,R_MIPS_LO16:D_800C3C8C,Schedule sequence table addresses and callee saves in the retail prologue,,,false
 generated_49D30,func_1501E2F8,0x044,0x26730000,0xAFBF0034,R_MIPS_LO16:D_800C3C8C,-,Schedule sequence table addresses and callee saves in the retail prologue,,,false
 generated_49D30,func_1501E2F8,0x048,0x24120001,0xAFB00018,-,-,Schedule sequence table addresses and callee saves in the retail prologue,,,false
-generated_105760,func_150D82BC,0xcc,0x6c1821,0x6c2021,-,-,Normalize closed material tile callback register allocation,,,false
-generated_105760,func_150D82BC,0xd0,0x8c620000,0x8c820000,-,-,Normalize closed material tile callback register allocation,,,false
-generated_105760,func_150D82BC,0xd8,0x26b03,0x27303,-,-,Normalize closed material tile callback register allocation,,,false
-generated_105760,func_150D82BC,0xe0,0x31ae0fff,0x31cf0fff,-,-,Normalize closed material tile callback register allocation,,,false
-generated_105760,func_150D82BC,0xe8,0x44043000,0x44073000,-,-,Normalize closed material tile callback register allocation,,,false
-generated_105760,func_150D82BC,0xf0,0x4810002,0x4e10002,-,-,Normalize closed material tile callback register allocation,,,false
-generated_105760,func_150D82BC,0xf4,0x803025,0xe03025,-,-,Normalize closed material tile callback register allocation,,,false
-generated_105760,func_150D82BC,0xf8,0x8e3021,0xef3021,-,-,Normalize closed material tile callback register allocation,,,false
-generated_105760,func_150D82BC,0x10c,0xac690000,0xac890000,-,-,Normalize closed material tile callback register allocation,,,false
 game_33990,func_15007168,0x0,0x3c020000,0x3c030000,R_MIPS_HI16:D_800BE358,R_MIPS_HI16:D_800BE2F0,Normalize independent save-default address load scheduling,,,false
 game_33990,func_15007168,0x4,0x3c030000,0x3c020000,R_MIPS_HI16:D_800BE2F0,R_MIPS_HI16:D_800BE358,Normalize independent save-default address load scheduling,,,false
 game_33990,func_15007440,0x24,0x3c060000,0x3c030000,R_MIPS_HI16:D_800BE358,R_MIPS_HI16:D_800BE35A,Normalize settings loader checksum and address lifetime,,,false
