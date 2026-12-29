@@ -318,9 +318,9 @@ void *func_1513264C(u8 *descriptor, s32 resource, s32 value,
         *(f32 *)(result + 0x110) = D_800A3868;
     }
     D_800DC63C++;
-    result[0x150] = 0;
     *(s32 *)(result + 0x14C) = resource;
     *(s32 *)(result + 0x168) = value;
+    result[0x150] = 0;
     for (i = 0; i < 4; i++) {
         *(void **)(result + 0x154 + i * 4) = NULL;
     }

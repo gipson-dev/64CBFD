@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game extended resource actor - 2026-12-29
+
+[Note 4909](WORKING_NOTES/4909-game-extended-resource-actor-20261229.md) removes two of the 54 guards from createExtendedResourceActor. Game now has 69,064 of 76,137 guard rows. Overall, 73,286 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Game script ground effect - 2026-12-29
 
 [Note 4908](WORKING_NOTES/4908-game-script-ground-effect-20261229.md) removes 11 of the 53 guards from emitScriptGroundEffect. Game now has 69,066 of 76,139 guard rows. Overall, 73,288 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
