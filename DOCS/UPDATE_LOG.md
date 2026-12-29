@@ -1,5 +1,9 @@
 # Update Log
 
+## Game weighted target selection - 2026-12-29
+
+[Note 4845](WORKING_NOTES/4845-game-weighted-target-20261229.md) removes 143 of the 151 guard rows from selectWeightedTarget. Game has 70,443 guard rows and 4,433 of 5,246 direct matches (84.50%). Overall, 5,054 of 5,919 match directly (85.39%) and 865 use guards. Of 77,592 rows, 74,372 modify output and 3,220 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game cyclic weights - 2026-12-29
 
 [Note 4844](WORKING_NOTES/4844-game-cyclic-weights-20261229.md) removes 184 of the 188 guard rows from buildCyclicWeightProfiles. Game has 70,586 guard rows and 4,433 of 5,246 direct matches (84.50%). Overall, 5,054 of 5,919 match directly (85.39%) and 865 use guards. Of 77,735 rows, 74,389 modify output and 3,346 only check it. All 5,919 converted functions and the US ROM match.

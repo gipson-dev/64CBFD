@@ -2737,13 +2737,6 @@ s32 func_1508A1BC(void);
 
 /* Publish the first minimum weighted neighbor and its current X/Z distance. */
 s32 func_1508B9BC(void) {
-    s32 count = *(s32 *)((u8 *)D_800D23B0 + 0x10);
-    s32 current = *(s32 *)((u8 *)D_800D23B0 + 4);
-    s32 *active = (s32 *)((u8 *)D_800D23B0 + 0x39C);
-    s32 *neighbors = (s32 *)((u8 *)D_800D23B0 + 0x5DC);
-    s32 *distances = (s32 *)((u8 *)D_800D23B0 + 0x9DC);
-    s32 *targets = (s32 *)((u8 *)D_800D23B0 + 0x11C);
-    s32 pairBudget = 1;
     s32 selected;
     s32 best;
     s32 i;
@@ -2752,12 +2745,20 @@ s32 func_1508B9BC(void) {
     s32 score;
     u8 *weights;
     u8 *actor;
+    s32 count = *(s32 *)((u8 *)D_800D23B0 + 0x10);
+    s32 current = *(s32 *)((u8 *)D_800D23B0 + 4);
+    s32 pairBudget = 1;
+    s32 *active = (s32 *)((u8 *)D_800D23B0 + 0x39C);
+    s32 *neighbors = (s32 *)((u8 *)D_800D23B0 + 0x5DC);
+    s32 *distances = (s32 *)((u8 *)D_800D23B0 + 0x9DC);
+    s32 *targets = (s32 *)((u8 *)D_800D23B0 + 0x11C);
     u8 *target;
     f32 weight;
-    f32 targetScale;
+    f32 distanceSquared;
     f32 weightScale;
     f32 dx;
-    f32 dz;
+    /* Reuse the target scale register for the Z difference after selection. */
+    f32 scaleOrDz;
 
     if (count >= 9) {
         pairBudget = 4;
@@ -2767,10 +2768,10 @@ s32 func_1508B9BC(void) {
     weights = (u8 *)D_800D23B0 + current * 16 + 0x15B4;
     selected = -1;
     best = 10000000;
+    i = 0;
     if (count > 0) {
-        targetScale = D_8009DA60;
+        scaleOrDz = D_8009DA60;
         weightScale = D_8009DA64;
-        i = 0;
         do {
             if ((active[i] > 0) && (i != current)) {
                 score = -1;
@@ -2787,7 +2788,7 @@ s32 func_1508B9BC(void) {
                 if (score != -1) {
                     weight = (f32)(u32)weights[i] * weightScale;
                     if (targets[current] == i) {
-                        weight *= targetScale;
+                        weight *= scaleOrDz;
                     }
                     score = (s32)((f32)score * weight);
                     if (score < best) {
@@ -2803,9 +2804,10 @@ s32 func_1508B9BC(void) {
         actor = D_800CC2D0 + current * 0x32C;
         target = D_800CC2D0 + selected * 0x32C;
         dx = *(f32 *)(actor + 0x14) - *(f32 *)(target + 0x14);
-        dz = *(f32 *)(actor + 0x1C) - *(f32 *)(target + 0x1C);
+        scaleOrDz = *(f32 *)(actor + 0x1C) - *(f32 *)(target + 0x1C);
+        distanceSquared = dx * dx + scaleOrDz * scaleOrDz;
         *(s32 *)((u8 *)D_800D23B0 + current * 4 + 0x45C) =
-            (s32)sqrtf(dx * dx + dz * dz);
+            (s32)sqrtf(distanceSquared);
     } else {
         *(s32 *)((u8 *)D_800D23B0 + current * 4 + 0x45C) = best;
     }
