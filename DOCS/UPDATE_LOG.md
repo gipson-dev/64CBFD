@@ -1,5 +1,9 @@
 # Update Log
 
+## Game trigger volume - 2026-12-29
+
+[Note 4858](WORKING_NOTES/4858-game-trigger-volume-20261229.md) removes six modifying guard rows from testActorTriggerVolume. Game has 69,798 guard rows and 4,434 of 5,246 direct matches (84.52%). Overall, 5,055 of 5,919 match directly (85.40%) and 864 use guards. Of 76,947 rows, 74,096 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game trail sampler - 2026-12-29
 
 [Note 4857](WORKING_NOTES/4857-game-trail-sampler-20261229.md) removes four modifying guard rows from sampleOwnerMotionTrail. Game has 69,804 guard rows and 4,434 of 5,246 direct matches (84.52%). Overall, 5,055 of 5,919 match directly (85.40%) and 864 use guards. Of 76,953 rows, 74,102 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM match.

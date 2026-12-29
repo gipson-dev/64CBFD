@@ -546,8 +546,8 @@ s32 func_150A1DA0(struct127 *actor, s32 address, s32 expand) {
     switch (record->flags & 3) {
     case 0: /* Cylinder with optional rotation */
         if (record->angle0 > D_8009F644 || record->parameter10 > D_8009F644) {
-            cosine = record->coefficient2;
             sine = record->coefficient1;
+            cosine = record->coefficient2;
             axis = x;
             otherAxis = z;
             x = axis * cosine - otherAxis * sine;

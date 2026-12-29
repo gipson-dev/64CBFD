@@ -249,6 +249,7 @@
 #define func_15045384 findLowestContext3Height
 #define func_1504554C findHighestContext3Height
 #define func_150E6FAC sampleLinkedRecordPosition
+#define func_150A1DA0 testActorTriggerVolume
 #define func_150A23E4 startRecordSound
 
 #define func_151B77F4 updateTrailRecord
