@@ -43776,14 +43776,8 @@ generated_64120,func_1503A08C,0x528,0x861801A6,0x860F01A6,-,-,Restore fallback b
 generated_64120,func_1503A08C,0x52C,0x440F2000,0x440E2000,-,-,Restore fallback bounds temporary registers,,,false
 generated_64120,func_1503A08C,0x530,0x44983000,0x448F3000,-,-,Restore fallback bounds temporary registers,,,false
 generated_64120,func_1503A08C,0x538,0xA60F01A8,0xA60E01A8,-,-,Restore fallback bounds temporary registers,,,false
-generated_64120,func_1503A08C,0x53C,0x860301A8,0x860401A8,-,-,Restore fallback bounds temporary registers,,,false
-generated_64120,func_1503A08C,0x540,0xA60301B0,0xA60401B0,-,-,Restore fallback bounds temporary registers,,,false
-generated_64120,func_1503A08C,0x548,0xA60301B6,0xA60401B6,-,-,Restore fallback bounds temporary registers,,,false
 generated_64120,func_1503A08C,0x554,0x44093000,0x44193000,-,-,Restore fallback bounds temporary registers,,,false
 generated_64120,func_1503A08C,0x55C,0xA60901AA,0xA61901AA,-,-,Restore fallback bounds temporary registers,,,false
-generated_64120,func_1503A08C,0x560,0x860201AA,0x860301AA,-,-,Restore fallback bounds temporary registers,,,false
-generated_64120,func_1503A08C,0x564,0xA60201AE,0xA60301AE,-,-,Restore fallback bounds temporary registers,,,false
-generated_64120,func_1503A08C,0x568,0xA60201B4,0xA60301B4,-,-,Restore fallback bounds temporary registers,,,false
 generated_13D350,func_15111AF4,0xD8,0x1461000F,0xC7A201F4,-,-,Schedule independent yaw load before scene branch,,,false
 generated_13D350,func_15111AF4,0xDC,0x3C0142EE,0x1461000E,-,-,Schedule independent yaw load before scene branch,,,false
 generated_13D350,func_15111AF4,0xE0,0xC7A201F4,0x3C0142EE,-,-,Schedule independent yaw load before scene branch,,,false

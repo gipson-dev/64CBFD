@@ -1464,10 +1464,10 @@ void func_1503A08C(BoundsActor64120 *actor) {
         actor->cy = actor->y + (h * 7) / 8;
         actor->cz = actor->z;
         actor->top = actor->cy + base * actor->scale;
-        actor->status = 0;
         actor->ax = actor->cx; actor->bx = actor->cx;
-        actor->az = actor->cz; actor->bz = actor->cz;
         actor->ay = actor->top; actor->by = actor->top;
+        actor->az = actor->cz; actor->bz = actor->cz;
+        actor->status = 0;
     }
 }
 

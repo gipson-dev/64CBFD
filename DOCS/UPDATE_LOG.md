@@ -1,5 +1,9 @@
 # Update Log
 
+## Game actor joint bounds - 2026-12-29
+
+[Note 4913](WORKING_NOTES/4913-game-actor-joint-bounds-20261229.md) removes six of the 70 guards from updateActorJointBounds. Game now has 69,027 of 76,100 guard rows. Overall, 73,249 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Game actor route width - 2026-12-29
 
 [Note 4912](WORKING_NOTES/4912-game-actor-route-width-20261229.md) removes four of the 91 guards from selectActorRouteDestination. Game now has 69,033 of 76,106 guard rows. Overall, 73,255 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
