@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game linked effect constructor - 2026-12-29
+
+[Note 4837](WORKING_NOTES/4837-game-linked-effect-constructor-20261229.md) removes all 85 guards from createLinkedEffect. Game has 70,912 guard rows and 4,429 of 5,246 direct matches (84.43%). Overall, 5,050 of 5,919 match directly (85.32%) and 869 use guards. Of 78,061 rows, 74,559 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game trail payload scheduling - 2026-12-29
 
 [Note 4836](WORKING_NOTES/4836-game-trail-payload-scheduling-20261229.md) reduces createTableDrivenTrailEffect from 29 guards to five. Game has 70,997 guard rows and 4,428 of 5,246 direct matches (84.41%). Overall, 5,049 of 5,919 match directly (85.30%) and 870 use guards. Of 78,146 rows, 74,644 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.

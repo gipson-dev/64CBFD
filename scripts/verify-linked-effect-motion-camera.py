@@ -63,12 +63,14 @@ def native_effect():
     # Reuse the original fixture loop with the installed pointer and byte types.
     fixture = link.native_harness("").split("static EffectLinkOwner151CD3CC owner;", 1)[1]
     fixture = re.sub(r"void \*func_151CD4C0\([^{]+\)",
-                     "u8 *func_151CD4C0(u8 *source, u8 variant, s32 identity, u8 ownerMode, s32 sourceKind)",
+                     "u8 *func_151CD4C0(const EffectSource151CD4C0 *source, u8 variant, s32 identity, u8 ownerMode, s32 sourceKind)",
                      fixture, count=1)
+    fixture = fixture.replace("source != sourceA", "(const void *)source != sourceA")
     program = """
 #include <ultra64.h>
 #include "cbfd_function_names.h"
-u8 *func_151CD4C0(u8 *, u8, s32, u8, s32);
+typedef struct { s16 x, y, z, width, height; } EffectSource151CD4C0;
+u8 *func_151CD4C0(const EffectSource151CD4C0 *, u8, s32, u8, s32);
 void func_151CE47C(u8 *);
 """ + types + "\n" + body + "\nstatic EffectLinkOwner151CD3CC owner;" + fixture
     with tempfile.TemporaryDirectory() as tmp:

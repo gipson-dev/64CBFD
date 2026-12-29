@@ -56,7 +56,7 @@ typedef struct {
     u8 mode, selector, reserved16[2];
     s32 zero18;
 } EffectRequest151CD4C0;
-u8 *func_151CD4C0(u8 *, u8, s32, u8, s32);
+u8 *func_151CD4C0(const EffectSource151CD4C0 *, u8, s32, u8, s32);
 
 void func_151CE47C(u8 *);
 
@@ -104,7 +104,7 @@ void func_151CD3CC(EffectLinkOwner151CD3CC *owner, s32 *identity, u8 command) {
         current = link->identity;
         if (current != *identity || link->effect != 0) goto createdOrSkipped;
         effect = func_151CD4C0(
-            link->source, link->variant, link->identity,
+            (const EffectSource151CD4C0 *)link->source, link->variant, link->identity,
             owner->ownerMode, owner->sourceKind);
         link->effect = effect;
         link->source[0x14] = 0;
@@ -121,11 +121,10 @@ createdOrSkipped:
 }
 
 /* Create the linked effect and copy its eighty-byte payload on success. */
-u8 *func_151CD4C0(u8 *sourceBytes, u8 variant, s32 identity, u8 channel, s32 context) {
+u8 *func_151CD4C0(const EffectSource151CD4C0 *source, u8 variant, s32 identity, u8 channel, s32 context) {
     u8 *effect;
     EffectRequest151CD4C0 request;
     EffectPayload151CD4C0 payload;
-    EffectSource151CD4C0 *source = (EffectSource151CD4C0 *)sourceBytes;
 
     f32 width = source->width;
 
@@ -136,12 +135,13 @@ u8 *func_151CD4C0(u8 *sourceBytes, u8 variant, s32 identity, u8 channel, s32 con
     request.lifetime = 300;
     request.parameter = 52;
     request.kind = 11;
+    payload.y = source->y;
     payload.width0 = width * 0.125f;
     payload.width1 = width * 0.125f;
-    payload.parameter10 = D_800AAFB4;
-    payload.parameter14 = D_800AAFB8;
     payload.zero08 = 0.0f;
     payload.zero0C = 0.0f;
+    payload.parameter10 = D_800AAFB4;
+    payload.parameter14 = D_800AAFB8;
     payload.x = request.position.unk0;
     payload.z = request.position.unk8;
     payload.width24 = width * 0.875f;
@@ -154,7 +154,6 @@ u8 *func_151CD4C0(u8 *sourceBytes, u8 variant, s32 identity, u8 channel, s32 con
     payload.lower38 = -16384.0f;
     payload.lower3C = -16384.0f;
     payload.zero20 = 0.0f;
-    payload.y = source->y;
     payload.variant = variant;
     request.zero18 = 0;
     request.mode = 7;
