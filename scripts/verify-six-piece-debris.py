@@ -24,15 +24,19 @@ def verify(test, folder):
     raw = folder / "debris.o"
     subprocess.run([*command[:-2], raw, command[-1]], cwd=GAME, check=True)
     code, refs = payload(raw, name)
+    test.assertIn("--rodata-symbol D_800A6F94", plan)
     fitted, bindings = payload(GAME / obj, name)
     # Cover every word and binding, including formerly redundant CSV rows.
     digest = hashlib.sha256(code + json.dumps(sorted(refs.items())).encode()).hexdigest()
-    test.assertEqual(digest, "e443100ae8d26ada48a0dcd549918355bdc9cdefeab9106bc8edb770a8b772e9")
+    test.assertEqual(digest, "c927179fe3685bc60d50b2a8de75060bf91b7d62e5a66ab09a8cc71b9ff5d3bc")
     test.assertEqual((len(code), len(fitted), len(refs)), (820, 820, 21))
     with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
         rows = [row for row in csv.DictReader(stream) if row["function"] == name]
     offsets = [int(row["offset"], 0) for row in rows]
-    test.assertEqual(len(offsets), 33)
+    test.assertEqual(len(offsets), 25)
+    # Compare against the same retail base used by the production padder.
+    refs = {i: [(kind, "D_800A6F94" if symbol == ".rodata" else symbol)
+                for kind, symbol in entries] for i, entries in refs.items()}
     changes = [i for i in range(0, len(code), 4)
                if code[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
     test.assertEqual(changes, offsets)

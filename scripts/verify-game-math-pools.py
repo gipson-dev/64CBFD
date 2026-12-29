@@ -55,6 +55,29 @@ def pool_relocations(text, refs):
             for i, rows in refs.items() for kind, target in rows if target == ".rodata"}
 
 
+def check_debris_pool(obj):
+    # Eleven floats from D_800A6F94 through D_800A6FBC, followed by alignment.
+    if read_pool(obj) != bytes.fromhex(
+            "3da3d70a 3e99999a bf333333 be4ccccd 3dcccccd 3e6b851f "
+            "3db851ec be4ccccd 36cccccd 3f4ccccd 40d55556 00000000"):
+        raise ValueError("Unexpected debris constants")
+    text, symbols, refs = parse_object(obj)
+    expected = {}
+    for name, pairs in [
+        ("func_15170B90", [(192, 196, 0)]),
+        ("func_15170F4C", [(120, 144, 4), (148, 172, 8), (176, 196, 12),
+                           (236, 240, 16), (248, 252, 20), (256, 312, 24)]),
+        ("func_15171200", [(108, 112, 28), (120, 124, 32),
+                           (136, 152, 36), (760, 780, 40)]),
+    ]:
+        start = symbols[name]["value"]
+        for hi, lo, addend in pairs:
+            expected[start + hi] = ("R_MIPS_HI16", 0)
+            expected[start + lo] = ("R_MIPS_LO16", addend)
+    if pool_relocations(text, refs) != expected:
+        raise ValueError("Unexpected debris pool references")
+
+
 def check_particle_pool(obj):
     # The first float binds to D_800A7174. The flight routine's existing
     # guards bind the next three to D_800A718C, D_800A7190 and D_800A7194.
@@ -164,6 +187,8 @@ def check_pool(obj, value, entry, size):
 
 
 def check_bindings(owner, args):
+    if Path(owner).name == "generated_19E040.c.o.compact" and not args:
+        return check_debris_pool(Path(owner))
     if Path(owner).name == "generated_1A20A0.c.o.compact" and not args:
         return check_particle_pool(Path(owner))
     if Path(owner).name == "generated_CDE80.c.o.compact" and not args:

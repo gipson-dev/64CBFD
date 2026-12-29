@@ -10494,14 +10494,6 @@ generated_19A8B0,func_151700D8,0x418,0x8FB700D4,0x8FB700D4,-,-,Retain quad compi
 generated_19A8B0,func_151700D8,0x41C,0x8FBE00D8,0x8FBE00D8,-,-,Retain quad compiler fingerprint,,,false
 generated_19A8B0,func_151700D8,0x420,0x03E00008,0x03E00008,-,-,Retain quad compiler fingerprint,,,false
 generated_19A8B0,func_151700D8,0x424,0x27BD0190,0x27BD0190,-,-,Retain quad compiler fingerprint,,,false
-generated_19E040,func_15170B90,0x98,0x3C010000,0x3C0138A0,R_MIPS_HI16:D_800A6F94,-,"Normalize checked debris scheduling, FP lifetimes and unescaped staging home",,,false
-generated_19E040,func_15170B90,0x9C,0xC4340000,0x4481C000,R_MIPS_LO16:D_800A6F94,-,"Normalize checked debris scheduling, FP lifetimes and unescaped staging home",,,false
-generated_19E040,func_15170B90,0xA4,0x3C0138A0,0x3C013880,-,-,"Normalize checked debris scheduling, FP lifetimes and unescaped staging home",,,false
-generated_19E040,func_15170B90,0xAC,0x4481C000,0x4481B000,-,-,"Normalize checked debris scheduling, FP lifetimes and unescaped staging home",,,false
-generated_19E040,func_15170B90,0xB8,0x3C013880,0x240B003C,-,-,"Normalize checked debris scheduling, FP lifetimes and unescaped staging home",,,false
-generated_19E040,func_15170B90,0xBC,0x4481B000,0x3C120000,-,R_MIPS_HI16:D_800A6E90,"Normalize checked debris scheduling, FP lifetimes and unescaped staging home",,,false
-generated_19E040,func_15170B90,0xC0,0x240B003C,0x3C010000,-,R_MIPS_HI16:D_800A6F94,"Normalize checked debris scheduling, FP lifetimes and unescaped staging home",,,false
-generated_19E040,func_15170B90,0xC4,0x3C120000,0xC4340000,R_MIPS_HI16:D_800A6E90,R_MIPS_LO16:D_800A6F94,"Normalize checked debris scheduling, FP lifetimes and unescaped staging home",,,false
 generated_19E040,func_15170B90,0xEC,0xE7AA010C,0xA3A90110,-,-,"Normalize checked debris scheduling, FP lifetimes and unescaped staging home",,,false
 generated_19E040,func_15170B90,0xF0,0xA3A90110,0xE7AA010C,-,-,"Normalize checked debris scheduling, FP lifetimes and unescaped staging home",,,false
 generated_19E040,func_15170B90,0x118,0x26520000,0x32D70002,R_MIPS_LO16:D_800A6E90,-,"Normalize checked debris scheduling, FP lifetimes and unescaped staging home",,,false

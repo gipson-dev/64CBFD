@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game six-piece debris pool - 2026-12-29
+
+[Note 4933](WORKING_NOTES/4933-game-six-piece-debris-pool-20261229.md) removes eight modifying rows from emitSixPieceDebris. Game uses 68,763 guard rows across 798 functions. All 5,919 converted functions and the complete US ROM still match.
+
 ## Game jittered particle rate - 2026-12-29
 
 [Note 4932](WORKING_NOTES/4932-game-jittered-particle-rate-20261229.md) removes eight modifying rows from spawnJitteredGroundParticles. Game uses 68,771 guard rows across 798 functions. All 5,919 converted functions and the complete US ROM still match.

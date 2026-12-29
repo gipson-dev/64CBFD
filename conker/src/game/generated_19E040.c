@@ -100,7 +100,12 @@ void func_15170B90(u8 *actor, s32 baseKind, s32 variant, s32 options,
     packet.coefficient[0] = D_800A6F88;
     packet.coefficient[1] = D_800A6F8C;
     packet.coefficient[2] = D_800A6F90;
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Scale the six launch vectors using the first retail pool constant. */
+    coefficient = 0.08f;
+#else
     coefficient = D_800A6F94;
+#endif
     packet.mode = 2;
     packet.alpha = 255;
     packet.zero56 = 0;
@@ -190,9 +195,16 @@ void func_15170F4C(u8 *actor, u8 flags, s32 context) {
     packet.zero56 = 0;
     packet.zero57 = 0;
     packet.zero58 = 0;
+#if defined(__sgi) && !defined(__GNUC__)
+    /* These three floats precede the velocity and spin factors in the pool. */
+    packet.coefficient[0] = 0.3f;
+    packet.coefficient[1] = -0.7f;
+    packet.coefficient[2] = -0.2f;
+#else
     packet.coefficient[0] = D_800A6F98;
     packet.coefficient[1] = D_800A6F9C;
     packet.coefficient[2] = D_800A6FA0;
+#endif
     index = 0;
     do {
         asset = func_1518C900(entry->kind);

@@ -583,7 +583,9 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_FC5F0.c.o: private RETAIL_LITERAL_UNITS :
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_FC5F0.c.o: private RETAIL_LITERAL_surface_emitter := D_800A0848
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_FC5F0.c.o: $(SRC_DIR)/game/surface_emitter.c
 # Table debris emits its original three motion literals at one fixed anchor.
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_19E040.c.o: RETAIL_RODATA_SYMBOL := D_800A6FA4
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_19E040.c.o: RETAIL_RODATA_SYMBOL := D_800A6F94
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_19E040.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_19E040.c.o: ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1AC2F0.c.o: RETAIL_RODATA_SYMBOL := D_800A7280
 # The preset classifiers use four contiguous original jump tables.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_175250.c.o: private RETAIL_PAIRED_FUNCTION := func_15147EB8
