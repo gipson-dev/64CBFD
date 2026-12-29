@@ -1,5 +1,9 @@
 # Update Log
 
+## Game weighted emitter direct - 2026-12-29
+
+[Note 4926](WORKING_NOTES/4926-game-weighted-emitter-direct-20261229.md) removes the final four guards from emitWeightedEvents. Game has 4,446 direct matches and 800 guarded functions. Across all sections 5,069 functions match directly and 850 use guards. The ledger has 75,923 rows, including 73,072 that modify output and 2,851 checks. All 5,919 converted functions and the US ROM still match.
+
 ## Game weighted event direct - 2026-12-29
 
 [Note 4925](WORKING_NOTES/4925-game-weighted-event-direct-20261229.md) removes all 14 guards from emitWeightedEventChildren. Game now has 4,445 direct matches and 801 guarded functions. Across all sections 5,068 functions match without guards and 851 use them. There are 75,927 rows, including 73,076 that modify output and 2,851 checks. All 5,919 converted functions and the US ROM still match.

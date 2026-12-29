@@ -14,7 +14,11 @@ from tools.tests.test_game_child_emission_callback import ChildMatchTests
 
 
 C = ROOT / 'conker'
-UNITS = [('child_emission', 0x150E8D5C, 224, 0x800A1390, 8)]
+UNITS = [
+    ('weighted_emitter', 0x150E8B1C, 144, 0x800A1384, 3),
+    ('child_emission', 0x150E8D5C, 224, 0x800A1390, 8),
+    ('weighted_event', 0x150E9178, 153, 0x800A13B8, 4),
+]
 
 
 def verify(private=None):
@@ -35,7 +39,9 @@ def verify(private=None):
         assert struct.pack(f'>{count}I', *words) == elf[start:start+len(data)] == rom[off:off+len(data)]
         pos = elf_slot_offset(elf, address, size*4)
         literals = elf[pos:pos+size*4]
-        orig = 0x245E50
+        if unit == "child_emission":
+            child_words = list(words)
+        orig = 0x245E50 + (address - 0x800A1390)
         assert literals == rom[orig:orig+size*4]
         if private:
             raw = Path(str(obj)+'.'+unit+'.compact')
@@ -62,7 +68,7 @@ def verify(private=None):
         off = addr-0x15000000+0x2D4B0
         assert elf[pos:pos+size] == rom[off:off+size]
     ChildMatchTests.setUpClass()
-    assert ChildMatchTests.code == list(words)
+    assert ChildMatchTests.code == child_words
     ChildMatchTests().test_paths()
     print('Callback entries, neighboring bodies and guest paths verified')
 

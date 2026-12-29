@@ -16111,10 +16111,6 @@ generated_5D2C0,func_15031070,0x0BC,0x8FA40024,0x8FA40024,-,-,Normalize matrix-p
 generated_5D2C0,func_15031070,0x104,0x24020001,0x24020001,-,-,Normalize matrix-pair resolver key lifetime and recursive success schedule,,,true
 generated_5D2C0,func_15031070,0x110,0x1000000A,0xAE0F0000,-,-,Normalize matrix-pair resolver key lifetime and recursive success schedule,,,false
 generated_5D2C0,func_15031070,0x114,0xAE0F0000,0x1000000A,-,-,Normalize matrix-pair resolver key lifetime and recursive success schedule,0x24020001,-,false
-generated_113D60,func_150E8B1C,0x0BC,0xC4360000,0xC43A0000,R_MIPS_LO16:D_800A1384,R_MIPS_LO16:D_800A1384,Exchange f22 and f26 for the distance limit and second child parameter,,,false
-generated_113D60,func_150E8B1C,0x0D0,0xC43A0000,0xC4360000,R_MIPS_LO16:D_800A138C,R_MIPS_LO16:D_800A138C,Exchange f22 and f26 for the distance limit and second child parameter,,,false
-generated_113D60,func_150E8B1C,0x15C,0x461A803C,0x4616803C,-,-,Exchange f22 and f26 for the distance limit and second child parameter,,,false
-generated_113D60,func_150E8B1C,0x170,0xE7B600B0,0xE7BA00B0,-,-,Exchange f22 and f26 for the distance limit and second child parameter,,,false
 generated_76A60,func_150495B0,0x008,0x27BDFFF0,0x27BDFFE8,-,-,"Normalize scalar smoother frame, floating-register and local schedule allocation",,,false
 generated_76A60,func_150495B0,0x038,0xC4D00000,0xC4D20000,-,-,"Normalize scalar smoother frame, floating-register and local schedule allocation",,,false
 generated_76A60,func_150495B0,0x044,0xC4D00000,0xC4D20000,-,-,"Normalize scalar smoother frame, floating-register and local schedule allocation",,,false
