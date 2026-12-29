@@ -1378,5 +1378,6 @@
 #define func_1503A08C updateActorJointBounds
 #define func_15064B94 selectInteractionMovementClip
 #define func_15000940 initializePaletteStateRows
+#define func_1000C7E8 updateChannel62DistanceVolume
 
 #endif

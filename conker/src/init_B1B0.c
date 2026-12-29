@@ -641,13 +641,14 @@ s32 func_1000C530(s32 packed, u8 channel, f32 arg2, f32 arg3, f32 arg4) {
     D_80041F08 = 0;
     return (timer << 2) | state | (value << 8) | ((u32)mode << 16) | fade;
 }
-s32 func_1000C7E8(s32 arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4) {
-    f32 offset = arg2;
+/* Take one volume ceiling for both the distance falloff and the upper clamp. */
+s32 func_1000C7E8(s32 state, u8 unused, f32 z, f32 unusedY, f32 x) {
+    f32 offset = z;
     f32 value;
-    f32 clamped;
+    f32 clamped, maximum;
 
     if (D_800BE9F0 == 0x31) {
-        if (arg0 != 2) {
+        if (state != 2) {
             if (func_1000B1B0(9) == NULL) {
                 func_1000E704(0x3E, 0, 0xFFFF);
                 func_1000E40C(0x3E, 0x7FFF);
@@ -661,20 +662,21 @@ s32 func_1000C7E8(s32 arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4) {
     if (D_8002B070 == 0) {
         D_8002B070 = 1;
     }
-    if (arg0 != D_8002B070) {
-        arg0 = D_8002B070;
+    if (state != D_8002B070) {
+        state = D_8002B070;
     }
 
+    maximum = D_8002C238;
     offset -= -4000.0f;
-    value = D_8002C238 - sqrtf((offset * offset) + (arg4 * arg4)) * 10.0f;
+    value = maximum - sqrtf((offset * offset) + (x * x)) * 10.0f;
     clamped = value;
     if (value < 100.0f) {
         clamped = 100.0f;
-    } else if (D_8002C238 < value) {
-        clamped = D_8002C238;
+    } else if (maximum < value) {
+        clamped = maximum;
     }
     func_1000E40C(0x3E, clamped);
-    return arg0;
+    return state;
 }
 
 s32 func_1000C934(s32 previous, u8 channel, f32 x, f32 y, f32 z) {

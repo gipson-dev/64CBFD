@@ -1,5 +1,9 @@
 # Update Log
 
+## Init spatial volume - 2026-12-29
+
+[Note 4918](WORKING_NOTES/4918-init-spatial-volume-20261229.md) removes 28 of the 50 guards from updateChannel62DistanceVolume. Init now has 7,045 of 76,047 guard rows. Overall, 73,196 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Game scene pickup growth - 2026-12-29
 
 [Note 4917](WORKING_NOTES/4917-game-scene-pickup-growth-20261229.md) removes ten of the 72 guards from updateScenePickup. Game now has 69,002 of 76,075 guard rows. Overall, 73,224 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
