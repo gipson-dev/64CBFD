@@ -861,6 +861,8 @@
 #define func_151CEA20 updateMidpointMotionAndProgress
 
 #define func_150492CC setBoxDimensionsAndRatios
+#define func_151BEEE0 createActorHitEffect
+#define func_151BF340 createNumberPopup
 #define func_151BD828 createPairedActorAttachments
 #define func_151BD750 sampleTimedTrail
 

@@ -2244,8 +2244,8 @@ void *func_151BEEE0(f32 value, struct17 *position, s32 fieldFC, u8 field11B, u8 
     s32 offset;
 
     if (mode >= 3) return NULL;
-    descriptor.scaleX = 1.0f;
     descriptor.scaleY = 1.0f;
+    descriptor.scaleX = 1.0f;
     descriptor.shape1 = D_800AA8E4;
     descriptor.shape0 = D_800AA8E4;
     descriptor.angle.unk0 = 0.0f;
@@ -2494,8 +2494,8 @@ void func_151BF340(u8 selector, s32 owner) {
         model.width = 0x38;
         model.alpha = 0x80;
         model.count = 0x20;
-        model.field38 = 0;
         model.field04 = 0;
+        model.field38 = 0;
         model.flags14 = 0x200004;
         model.field2C = 0;
         model.firstColor[0] = 255;

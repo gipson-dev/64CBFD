@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game effect descriptor stores - 2026-12-28
+
+[Note 4803](WORKING_NOTES/4803-game-effect-descriptor-stores-20261228.md) records two direct Game stores. Game now uses 71,693 guard rows. Overall, 75,346 of 78,848 rows modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Init recycler registers - 2026-12-28
 
 [Note 4802](WORKING_NOTES/4802-init-recycler-registers-20261228.md) reduces recycleReleasedResourceNodes from 17 guard rows to eight. Init uses 7,153 rows. Overall, 75,348 of 78,850 rows modify output and 3,502 only check it. All 5,919 linked functions and the US ROM match.

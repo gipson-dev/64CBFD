@@ -32958,8 +32958,7 @@ generated_1E73B0,func_151BF340,0x1a8,0xAFAB0118,0xAFAA0118,-,-,Normalize bijecti
 generated_1E73B0,func_151BF340,0x1ac,0xAFAC011C,0xAFAB011C,-,-,Normalize bijective number-popup descriptor setup and closed register/scheduling choices,,,false
 generated_1E73B0,func_151BF340,0x1b0,0x36520004,0x240C00FF,-,-,Normalize bijective number-popup descriptor setup and closed register/scheduling choices,,,false
 generated_1E73B0,func_151BF340,0x1d4,0x240C00FF,0xA3A0012C,-,-,Normalize bijective number-popup descriptor setup and closed register/scheduling choices,,,false
-generated_1E73B0,func_151BF340,0x1d8,0xA3A0012C,0xA3A000F8,-,-,Normalize bijective number-popup descriptor setup and closed register/scheduling choices,,,false
-generated_1E73B0,func_151BF340,0x1dc,0xA3A000F8,0xAFB20108,-,-,Normalize bijective number-popup descriptor setup and closed register/scheduling choices,,,false
+generated_1E73B0,func_151BF340,0x1dc,0xA3A0012C,0xAFB20108,-,-,Normalize bijective number-popup descriptor setup and closed register/scheduling choices,,,false
 generated_1E73B0,func_151BF340,0x1e0,0xAFB20108,0xA3A00120,-,-,Normalize bijective number-popup descriptor setup and closed register/scheduling choices,,,false
 generated_1E73B0,func_151BF340,0x1e4,0xA3A00120,0xA3AC0124,-,-,Normalize bijective number-popup descriptor setup and closed register/scheduling choices,,,false
 generated_1E73B0,func_151BF340,0x23c,0x3C010000,0x44808000,R_MIPS_HI16:D_800AA914,-,Normalize bijective number-popup descriptor setup and closed register/scheduling choices,,,false
@@ -33002,8 +33001,7 @@ generated_1E73B0,func_151BF340,0x4a0,0x29A10002,0x02B16021,-,-,Normalize bijecti
 generated_1E73B0,func_151BF340,0x4a4,0xAD820004,0x01A08025,-,-,Normalize bijective number-popup descriptor setup and closed register/scheduling choices,,,false
 generated_1E73B0,func_151BF340,0x4ac,0x01A08025,0xAD820004,-,-,Normalize bijective number-popup descriptor setup and closed register/scheduling choices,,,false
 generated_1E73B0,func_151BEEE0,0x70,0xE7AE0058,0xE7A20044,-,-,Normalize bijective actor-hit independent private descriptor stores and equal pointer register,,,false
-generated_1E73B0,func_151BEEE0,0x74,0xE7A20044,0xE7A20048,-,-,Normalize bijective actor-hit independent private descriptor stores and equal pointer register,,,false
-generated_1E73B0,func_151BEEE0,0x78,0xE7A20048,0xE7AC0050,-,-,Normalize bijective actor-hit independent private descriptor stores and equal pointer register,,,false
+generated_1E73B0,func_151BEEE0,0x78,0xE7A20044,0xE7AC0050,-,-,Normalize bijective actor-hit independent private descriptor stores and equal pointer register,,,false
 generated_1E73B0,func_151BEEE0,0x7c,0xE7A20060,0xE7AC004C,-,-,Normalize bijective actor-hit independent private descriptor stores and equal pointer register,,,false
 generated_1E73B0,func_151BEEE0,0x80,0xE7A20064,0xE7A00054,-,-,Normalize bijective actor-hit independent private descriptor stores and equal pointer register,,,false
 generated_1E73B0,func_151BEEE0,0x84,0xE7A20068,0xE7AE0058,-,-,Normalize bijective actor-hit independent private descriptor stores and equal pointer register,,,false
