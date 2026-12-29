@@ -91,6 +91,7 @@
 #define func_150C8350 advanceReflectedMotionEntries
 
 #define func_15030158 unlinkAndReleaseResourceNode
+#define func_15080828 prepareAndOpenCommandText
 #define func_15080BE8 releaseCommandTextBuffers
 #define func_15043384 drawQueuedTextAndIcons
 #define func_15042C40 lookupCommandGlyph

@@ -1020,6 +1020,11 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_156160.c.o: RETAIL_PAIR_FLAGS := -Wo,-reg
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1A7260.c.o: RETAIL_PAIRED_FUNCTION := func_1517A3A0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1A7260.c.o: RETAIL_PAIR_FLAGS := -Wo,-no_const_in_reg
 
+# Disable redundant-store optimization only for the grid and command text routines.
+$(BUILD_DIR)/$(SRC_DIR)/game_16DC80.c.o: private RETAIL_PAIRED_FUNCTION := func_151412BC
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_AD9B0.c.o: private RETAIL_PAIRED_FUNCTION := func_15080828
+$(BUILD_DIR)/$(SRC_DIR)/game_16DC80.c.o $(BUILD_DIR)/$(SRC_DIR)/game/generated_AD9B0.c.o: private RETAIL_PAIR_FLAGS := -Wo,-nordstore
+
 literal_objects = $(foreach unit,$(RETAIL_LITERAL_UNITS),--literal-object $(RETAIL_LITERAL_$(unit))=$@.$(unit).compact)
 
 # viMgrMain's function-local retrace counter starts the discarded BSS section.
@@ -1177,6 +1182,7 @@ $(BUILD_DIR)/src/init_50A0.c.o: private RETAIL_BSS_SYMBOL := D_8003BC20
 RETAIL_LITERAL_DIR ?= $(SRC_DIR)/game/translation_units
 $(RETAIL_PAD_PLAIN_O_FILES): $(BUILD_DIR)/%.c.o: %.c $(RETAIL_LAYOUT) ../tools/pad_c_object.py ../tools/pad_generated_object.py retail_word_patches.us.csv
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<
+	$(if $(RETAIL_PAIRED_FUNCTION),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(RETAIL_PAIR_FLAGS) $(MIPSBIT) -o $@.paired.compact $<)
 	$(if $(QUAD_BASIS),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(QUAD_BASIS) $(MIPSBIT) -o $@.basis.compact $<)
 	$(if $(RETAIL_LITERAL_UNITS),$(foreach unit,$(RETAIL_LITERAL_UNITS),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.$(unit).compact $(RETAIL_LITERAL_DIR)/$(unit).c &&) :)
 	$(if $(HUD_UPDATE),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(HUD_UPDATE) $(MIPSBIT) -o $@.hud.compact $<)
@@ -1184,9 +1190,9 @@ $(RETAIL_PAD_PLAIN_O_FILES): $(BUILD_DIR)/%.c.o: %.c $(RETAIL_LAYOUT) ../tools/p
 	$(if $(HUD_UPDATE),$(PYTHON) ../scripts/verify-game-effect-pools.py D_8009DD20 $@.sprites.compact)
 	$(if $(RETAIL_EFFECT_POOL),$(PYTHON) ../scripts/verify-game-effect-pools.py $(RETAIL_RODATA_SYMBOL) $@.compact)
 	$(if $(RETAIL_POOL_CHECK),$(PYTHON) ../tools/$(RETAIL_POOL_CHECK) $@.compact $(literal_objects))
-	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) $(basename $(notdir $<)) $@.padded.s --word-patches retail_word_patches.us.csv $(if $(QUAD_BASIS),--function-object func_1513D6FC=$@.basis.compact) $(if $(HUD_UPDATE),--function-object func_1508F9F4=$@.hud.compact --function-object func_15090630=$@.sprites.compact --function-rodata func_15090630=D_8009DD20) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL)) $(foreach fn,$(RETAIL_ORDERED_FUNCTION) $(RETAIL_ORDERED_FUNCTIONS),--preserve-relocation-order $(fn)) $(foreach pair,$(RETAIL_SLOT_TAILS),--slot-tail $(pair)) $(if $(RETAIL_FINAL_ALIGNMENT),--retain-final-alignment) $(literal_objects) $(if $(RETAIL_BSS_SYMBOL),--bss-symbol $(RETAIL_BSS_SYMBOL))
+	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) $(basename $(notdir $<)) $@.padded.s --word-patches retail_word_patches.us.csv $(if $(RETAIL_PAIRED_FUNCTION),--function-object $(RETAIL_PAIRED_FUNCTION)=$@.paired.compact) $(if $(QUAD_BASIS),--function-object func_1513D6FC=$@.basis.compact) $(if $(HUD_UPDATE),--function-object func_1508F9F4=$@.hud.compact --function-object func_15090630=$@.sprites.compact --function-rodata func_15090630=D_8009DD20) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL)) $(foreach fn,$(RETAIL_ORDERED_FUNCTION) $(RETAIL_ORDERED_FUNCTIONS),--preserve-relocation-order $(fn)) $(foreach pair,$(RETAIL_SLOT_TAILS),--slot-tail $(pair)) $(if $(RETAIL_FINAL_ALIGNMENT),--retain-final-alignment) $(literal_objects) $(if $(RETAIL_BSS_SYMBOL),--bss-symbol $(RETAIL_BSS_SYMBOL))
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
-	rm -f $@.compact $(if $(QUAD_BASIS),$@.basis.compact) $(if $(HUD_UPDATE),$@.hud.compact $@.sprites.compact) $@.padded.s $(foreach unit,$(RETAIL_LITERAL_UNITS),$@.$(unit).compact)
+	rm -f $@.compact $(if $(RETAIL_PAIRED_FUNCTION),$@.paired.compact) $(if $(QUAD_BASIS),$@.basis.compact) $(if $(HUD_UPDATE),$@.hud.compact $@.sprites.compact) $@.padded.s $(foreach unit,$(RETAIL_LITERAL_UNITS),$@.$(unit).compact)
 
 # Keep normal-profile neighbors; select the settings loader's scalar checksum
 # and explicit four-byte groups from its no-unroll object.

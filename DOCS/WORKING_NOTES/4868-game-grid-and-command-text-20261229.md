@@ -1,0 +1,8 @@
+# Game grid and command text
+
+The [Makefile](../../conker/Makefile) uses IDO `-Wo,-nordstore` for just these two functions. Applying the flag to entire files disturbed neighboring functions. The padder selects each routine from a second compilation and retains the default profile for its neighbors. The other 3,875 build commands have unchanged arguments.
+
+- [updateObjectGridChannels](../../conker/src/game_16DC80.c#L247) (func_151412BC) drops from 37 to 31 register guards. The payload pointer now uses the retail register. The [grid verifier](../../scripts/verify-grid-channel.py) checks all 96 words and 14 relocations, the caller, 1,728 guest cases per stream, wrap behavior and 864 native cases.
+- [prepareAndOpenCommandText](../../conker/src/game/generated_AD9B0.c#L139) (func_15080828) drops from 27 to 25 guards. The request address and flags now appear in retail order at words 161 and 162. The [command verifier](../../scripts/verify-command-text.py) checks 240 words, 85 relocations and both remaining scheduling regions. Raw and retail replays cover all instructions across 218 cases each. Native tests exercise 72 cases per profile at -O0, -O2 and -O3 plus four negative controls at -O2.
+
+Both private objects and linked ELF matched the baseline. Production Make preserved all 1,475 object hashes, the ELF, map, linked binary and progress CSV. The US ROM matched all 67,108,864 bytes with SHA-1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`. Assembly retention, alias and Debugger float checks passed. The host port uses the same retail entries and needs no ABI change. Gameplay was not tested.

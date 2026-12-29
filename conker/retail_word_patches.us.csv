@@ -7633,21 +7633,15 @@ game_16DC80,func_151412BC,0x88,0xA4800162,0xA4600162,-,-,Normalize grid updater 
 game_16DC80,func_151412BC,0x8C,0xA4800160,0xA4600160,-,-,Normalize grid updater closed register cycles,,,false
 game_16DC80,func_151412BC,0x90,0xA480015E,0xA460015E,-,-,Normalize grid updater closed register cycles,,,false
 game_16DC80,func_151412BC,0x98,0xA480015C,0xA460015C,-,-,Normalize grid updater closed register cycles,,,false
-game_16DC80,func_151412BC,0xA4,0x24860110,0x24670110,-,-,Normalize grid updater closed register cycles,,,false
-game_16DC80,func_151412BC,0xB0,0x00CE5021,0x00EE4021,-,-,Normalize grid updater closed register cycles,,,false
-game_16DC80,func_151412BC,0xB4,0x8D470024,0x8D0A0024,-,-,Normalize grid updater closed register cycles,,,false
-game_16DC80,func_151412BC,0xBC,0x04E20019,0x05420019,-,-,Normalize grid updater closed register cycles,,,false
-game_16DC80,func_151412BC,0xC0,0x00D87821,0x00F87821,-,-,Normalize grid updater closed register cycles,,,false
+game_16DC80,func_151412BC,0xA4,0x24870110,0x24670110,-,-,Normalize grid updater closed register cycles,,,false
+game_16DC80,func_151412BC,0xB0,0x00EE5021,0x00EE4021,-,-,Normalize grid updater closed register cycles,,,false
+game_16DC80,func_151412BC,0xB4,0x8D460024,0x8D0A0024,-,-,Normalize grid updater closed register cycles,,,false
+game_16DC80,func_151412BC,0xBC,0x04C20019,0x05420019,-,-,Normalize grid updater closed register cycles,,,false
 game_16DC80,func_151412BC,0xC4,0x8DA80000,0x8DA60000,-,-,Normalize grid updater closed register cycles,,,false
-game_16DC80,func_151412BC,0xC8,0x00E8082A,0x0146082A,-,-,Normalize grid updater closed register cycles,,,false
-game_16DC80,func_151412BC,0xD0,0x00D87821,0x00F87821,-,-,Normalize grid updater closed register cycles,,,false
+game_16DC80,func_151412BC,0xC8,0x00C8082A,0x0146082A,-,-,Normalize grid updater closed register cycles,,,false
 game_16DC80,func_151412BC,0xD4,0x8D490034,0x8D090034,-,-,Normalize grid updater closed register cycles,,,false
-game_16DC80,func_151412BC,0xDC,0x00D87821,0x00F87821,-,-,Normalize grid updater closed register cycles,,,false
-game_16DC80,func_151412BC,0xEC,0x00D87821,0x00F87821,-,-,Normalize grid updater closed register cycles,,,false
 game_16DC80,func_151412BC,0xF0,0x01280019,0x01260019,-,-,Normalize grid updater closed register cycles,,,false
-game_16DC80,func_151412BC,0x100,0x0007C840,0x000AC840,-,-,Normalize grid updater closed register cycles,,,false
-game_16DC80,func_151412BC,0x114,0x00CFC821,0x00EFC821,-,-,Normalize grid updater closed register cycles,,,false
-game_16DC80,func_151412BC,0x120,0x00D87821,0x00F87821,-,-,Normalize grid updater closed register cycles,,,false
+game_16DC80,func_151412BC,0x100,0x0006C840,0x000AC840,-,-,Normalize grid updater closed register cycles,,,false
 game_16DC80,func_151412BC,0x140,0x8C840008,0x8C630008,-,-,Normalize grid updater closed register cycles,,,false
 game_16DC80,func_151412BC,0x144,0x5480FFCD,0x5460FFCD,-,-,Normalize grid updater closed register cycles,,,false
 game_16DC80,func_151412BC,0x148,0x8C850058,0x8C650058,-,-,Normalize grid updater closed register cycles,,,false
@@ -40636,8 +40630,6 @@ generated_AD9B0,func_15080828,0x23C,0x3C080000,0x8FA90040,R_MIPS_HI16:D_800D1944
 generated_AD9B0,func_15080828,0x240,0x25080000,0xA02F0000,R_MIPS_LO16:D_800D1944,R_MIPS_LO16:D_800D1995,Schedule event count and text request fields before display,,,false
 generated_AD9B0,func_15080828,0x244,0x8FA90040,0x3C080000,-,R_MIPS_HI16:D_800D1944,Schedule event count and text request fields before display,,,false
 generated_AD9B0,func_15080828,0x24C,0xA02F0000,0x25080000,R_MIPS_LO16:D_800D1995,R_MIPS_LO16:D_800D1944,Schedule event count and text request fields before display,,,false
-generated_AD9B0,func_15080828,0x284,0x37188013,0x24420000,-,R_MIPS_LO16:D_800D1958,Schedule event count and text request fields before display,,,false
-generated_AD9B0,func_15080828,0x288,0x24420000,0x37188013,R_MIPS_LO16:D_800D1958,-,Schedule event count and text request fields before display,,,false
 generated_AD9B0,func_15080828,0x344,0xE5040000,0x240F0064,-,-,Schedule event count and text request fields before display,,,false
 generated_AD9B0,func_15080828,0x348,0xE5260000,0x3C070000,-,R_MIPS_HI16:func_150807F4,Schedule event count and text request fields before display,,,false
 generated_AD9B0,func_15080828,0x34C,0xE5480000,0xAC4B0004,-,-,Schedule event count and text request fields before display,,,false

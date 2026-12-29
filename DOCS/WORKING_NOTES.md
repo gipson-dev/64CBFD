@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game grid and command text - 2026-12-29
+
+[Note 4868](WORKING_NOTES/4868-game-grid-and-command-text-20261229.md) removes six guards from updateObjectGridChannels and two from prepareAndOpenCommandText. Game now uses 69,643 rows. Overall, 73,940 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,056 direct matches and 863 guarded functions.
+
 ## Game sliding object - 2026-12-29
 
 [Note 4867](WORKING_NOTES/4867-game-sliding-object-20261229.md) removes 107 register and spill guards from updateSlidingObjectMotionAndSound. Two jump-table bindings remain. Game now uses 69,651 rows. Overall, 73,948 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,056 direct matches and 863 guarded functions.

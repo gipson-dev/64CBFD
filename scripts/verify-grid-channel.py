@@ -21,13 +21,15 @@ NAME = "func_151412BC"
 
 def verify(tmp):
     plan = subprocess.check_output(["make", "-Bn", OWNER], cwd=GAME, text=True)
-    cmd, = [shlex.split(line) for line in plan.splitlines() if f" -o {OWNER}.compact " in line]
+    cmd, = [shlex.split(line) for line in plan.splitlines() if f" -o {OWNER}.paired.compact " in line]
+    assert "-Wo,-nordstore" in cmd and f"--function-object {NAME}={OWNER}.paired.compact" in plan
     obj = tmp / "owner.o"
     subprocess.run([*cmd[:-2], obj, cmd[-1]], cwd=GAME, check=True)
     raw, refs = payload(obj, NAME)
     fitted, bindings = payload(GAME / OWNER, NAME)
     assert len(raw) == len(fitted) == 384 and refs == bindings and len(refs) == 14
     # Apply the two closed register cycles without moving any instruction.
+    register_map = {2: 4, 4: 3, 3: 2, 6: 10, 10: 8, 8: 6}
     before = struct.unpack(">96I", raw)
     after = []
     for word in before:
@@ -35,13 +37,13 @@ def verify(tmp):
         fields = (21, 16, 11) if op == 0 else (21,) if op == 1 else (21, 16)
         for shift in fields:
             reg = (word >> shift) & 31
-            word ^= (reg ^ guest.REGISTER_MAP.get(reg, reg)) << shift
+            word ^= (reg ^ register_map.get(reg, reg)) << shift
         after.append(word)
     assert struct.pack(">96I", *after) == fitted
     indices = [i for i in range(96) if before[i] != after[i]]
     with (GAME / "retail_word_patches.us.csv").open() as table:
         rows = [r for r in csv.DictReader(table) if r["function"] == NAME]
-    assert len(rows) == 37 and [int(r["offset"], 0) for r in rows] == [i * 4 for i in indices]
+    assert len(rows) == 31 and [int(r["offset"], 0) for r in rows] == [i * 4 for i in indices]
     for row, i in zip(rows, indices):
         reloc = ";".join("%s:%s" % item for item in refs.get(i * 4, [])) or "-"
         assert row["expected_relocations"] == row["replacement_relocations"] == reloc
