@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game position burst speed - 2026-12-29
+
+[Note 4875](WORKING_NOTES/4875-game-position-burst-speed-20261229.md) removes eight guards from dispatchPositionBurst. Game now has 69,577 of 76,650 guard rows. Overall, 73,799 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,057 direct matches and 862 guarded functions.
+
 ## Game owner companion schedule - 2026-12-29
 
 [Note 4874](WORKING_NOTES/4874-game-owner-companion-schedule-20261229.md) removes 54 guards from setupOwnerCompanionEffects. Game now has 69,585 of 76,658 guard rows. Overall, 73,807 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,057 direct matches and 862 guarded functions.

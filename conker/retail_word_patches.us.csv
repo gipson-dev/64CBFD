@@ -29337,48 +29337,40 @@ game_40490,func_150130B4,0x60c,0x24180001,0x240b0001,-,-,Normalize proven descri
 game_40490,func_150130B4,0x610,0xafb80024,0xafab0024,-,-,Normalize proven descriptor callback allocation and independent schedule with equivalent local code indexing,,,false
 game_40490,func_150130B4,0x614,0xafab0020,0xafae0020,-,-,Normalize proven descriptor callback allocation and independent schedule with equivalent local code indexing,,,false
 game_40490,func_150130B4,0x618,0xafac001c,0xafb9001c,-,-,Normalize proven descriptor callback allocation and independent schedule with equivalent local code indexing,,,false
-generated_1355D0,func_15108120,0x84,0xC4280000,0xC4200000,R_MIPS_LO16:D_800A2438,R_MIPS_LO16:D_800A2438,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0x9c,0xE7A80064,0x8D210000,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0xa0,0xE7A80068,0x27A8003C,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0xa4,0x8D210000,0x240D00FF,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0xa8,0x27A8003C,0xAD010000,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0xac,0x240D00FF,0x8D2C0004,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0xb0,0xAD010000,0x240EFFC0,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0xb4,0x8D2C0004,0x240F0029,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0xb8,0x240EFFC0,0xAD0C0004,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0xbc,0x240F0029,0x8D210008,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0xc0,0xAD0C0004,0x24180027,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0xc4,0x8D210008,0x24190014,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0xc8,0x24180027,0xAD010008,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0xcc,0x24190014,0x3C014100,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0xd0,0xAD010008,0x44814000,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0xd4,0x3C014100,0x3C014120,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0xdc,0x3C014120,0x3C010000,-,R_MIPS_HI16:D_800A243C,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0xe0,0x44818000,0xC4300000,-,R_MIPS_LO16:D_800A243C,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0xe4,0x3C010000,0x3C010000,R_MIPS_HI16:D_800A243C,R_MIPS_HI16:D_800A2440,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0xe8,0xC4320000,0xC4320000,R_MIPS_LO16:D_800A243C,R_MIPS_LO16:D_800A2440,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0xec,0x3C010000,0x3C010000,R_MIPS_HI16:D_800A2440,R_MIPS_HI16:D_800A2444,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0xf0,0xC4240000,0xC4240000,R_MIPS_LO16:D_800A2440,R_MIPS_LO16:D_800A2444,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0xf4,0x3C010000,0x3C014220,R_MIPS_HI16:D_800A2444,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0xf8,0xC4260000,0x44813000,R_MIPS_LO16:D_800A2444,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0xfc,0x3C014220,0x8FAA0090,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0x100,0x44814000,0x93AB008F,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0x104,0x8FAA0090,0x3C050000,-,R_MIPS_HI16:D_800A2430,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0x108,0x93AB008F,0x3C060000,-,R_MIPS_HI16:D_800A2434,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0x10c,0x3C050000,0xA7A00048,R_MIPS_HI16:D_800A2430,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0x110,0x3C060000,0xA7AD004A,R_MIPS_HI16:D_800A2434,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0x114,0xA7A00048,0xA7AE004C,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0x118,0xA7AD004A,0xA7AF004E,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0x11c,0xA7AE004C,0xA7B80060,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0x120,0xA7AF004E,0xA7B90062,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0x124,0xA7B80060,0xE7A00064,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0x128,0xA7B90062,0xE7A00068,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0x140,0xE7AA0050,0xE7A80050,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0x144,0xE7B00054,0xE7AA0054,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0x148,0xE7B20058,0xE7B00058,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0x14c,0xE7A4005C,0xE7B2005C,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0x150,0xE7A6006C,0xE7A4006C,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
-generated_1355D0,func_15108120,0x158,0xE7A80010,0xE7A60010,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0x084,0xC4280000,0xC4200000,R_MIPS_LO16:D_800A2438,R_MIPS_LO16:D_800A2438,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x09C,0xE7A80064,0x8D210000,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x0A0,0xE7A80068,0x27A8003C,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x0A4,0x8D210000,0x240D00FF,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x0A8,0x27A8003C,0xAD010000,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x0AC,0x240D00FF,0x8D2C0004,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x0B0,0xAD010000,0x240EFFC0,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x0B4,0x8D2C0004,0x240F0029,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x0B8,0x240EFFC0,0xAD0C0004,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x0BC,0x240F0029,0x8D210008,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x0C0,0xAD0C0004,0x24180027,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x0C4,0x8D210008,0x24190014,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x0C8,0x24180027,0xAD010008,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x0CC,0x24190014,0x3C014100,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x0D0,0xAD010008,0x44814000,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x0F4,0x3C014100,0x3C014220,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x0FC,0x3C014220,0x8FAA0090,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x100,0x44814000,0x93AB008F,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x104,0x8FAA0090,0x3C050000,-,R_MIPS_HI16:D_800A2430,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x108,0x93AB008F,0x3C060000,-,R_MIPS_HI16:D_800A2434,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x10C,0x3C050000,0xA7A00048,R_MIPS_HI16:D_800A2430,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x110,0x3C060000,0xA7AD004A,R_MIPS_HI16:D_800A2434,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x114,0xA7A00048,0xA7AE004C,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x118,0xA7AD004A,0xA7AF004E,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x11C,0xA7AE004C,0xA7B80060,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x120,0xA7AF004E,0xA7B90062,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x124,0xA7B80060,0xE7A00064,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x128,0xA7B90062,0xE7A00068,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x140,0xE7AA0054,0xE7A80050,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x144,0xE7B00058,0xE7AA0054,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x148,0xE7B2005C,0xE7B00058,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x14C,0xE7A4006C,0xE7B2005C,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x150,0xE7A60050,0xE7A4006C,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x158,0xE7A80010,0xE7A60010,-,-,Schedule burst packet stores and bind floating-point constants,,,false
 generated_183640,func_151564F8,0xc0,0x96020044,0x960E0044,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
 generated_183640,func_151564F8,0xd4,0x304EFF00,0x31CFFF00,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
 generated_183640,func_151564F8,0xd8,0x000E7A03,0x000FC203,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false

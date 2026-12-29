@@ -1,0 +1,7 @@
+# Game position burst speed
+
+[dispatchPositionBurst](../../conker/src/game/generated_1355D0.c#L20) (func_15108120) stores the fixed speed after the spread. The packet is private until submission. This moves the constant load and associated stores without changing the actor capture or the helper calls. IDO emits 71 of 105 words and bindings directly, up from 63 in [Note 2797](2797-game-position-burst-dispatcher-guarded-match-20261201.md). The 34 remaining guard rows cover packet scheduling, floating-point temporaries and relocations.
+
+The [regression](../../scripts/verify-position-burst.py) compares the call-free packet block symbolically, then checks the 108-word slot including alignment, 16 relocation sites and the original dispatcher. Retail and unguarded MIPS passed 321 direct, 12 connected helper and 13 caller scenarios including the null lookup for opcode 47. The 32-bit native fixture passed 289 finite cases each at -O0, -O2 and -O3 and rejected an incorrect speed. The helper tests model lower-level providers and do not establish hardware floating-point exception behavior.
+
+The private object and linked ELF matched the baseline. Production Make preserved all 1,475 object hashes, the ELF, map, linked binary and progress CSV. The US ROM matched all 67,108,864 bytes with SHA-1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`. Assembly retention, alias and Debugger float checks passed. The host port uses the same retail entry and needs no ABI change. Gameplay was not tested.

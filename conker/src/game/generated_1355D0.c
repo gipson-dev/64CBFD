@@ -37,13 +37,13 @@ void func_15108120(struct127 *source, u8 channel, s32 context) {
     packet.angleRange = 255;
     packet.pitch = -64;
     packet.pitchRange = 41;
-    packet.speed = 8.0f;
     packet.speedRange = 10.0f;
     packet.vertical = D_800A243C;
     packet.verticalRange = D_800A2440;
     packet.lifetime = 39;
     packet.lifetimeRange = 20;
     packet.spread = D_800A2444;
+    packet.speed = 8.0f;
     func_15152190(&packet, &D_800A2430, &D_800A2434, 1, 40.0f, 0, channel, context);
     func_15136C3C(source, 1, 1, 1, 0, 0, channel, context);
 }
