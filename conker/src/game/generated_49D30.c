@@ -311,8 +311,8 @@ void func_1501CE54(s32 slot) {
         value = 0;
         i = 0;
         if (count > 0) {
-            enabled = D_800C35C8[slot];
             offset = 0;
+            enabled = D_800C35C8[slot];
             do {
                 active = *enabled++;
                 if (active != 0 && *(u16 *)((u8 *)primary + offset) != 0) {
