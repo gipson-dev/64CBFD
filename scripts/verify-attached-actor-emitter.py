@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check the attached emitter's compiler layout, callback and linked US bytes."""
 import csv
+import runpy
 from pathlib import Path
 import subprocess
 import sys
@@ -37,11 +38,20 @@ def verify():
         obj = Path(temp).relative_to(GAME) / "emitter.o"
         subprocess.run(["../ido/ido5.3_recomp/cc", *flags, "-o", obj, SOURCE],
                        cwd=GAME, check=True)
+        pool = runpy.run_path(str(ROOT / "scripts/verify-game-math-pools.py"))
+        pool["check_pool"](GAME / obj, (0.094000004, 0.051000003), acc.ENTRY, acc.SIZE)
         raw, refs = acc.payload(GAME / obj, acc.NAME)
     fitted, bindings = acc.payload(GAME / "build" / (SOURCE + ".o"), acc.NAME)
     assert len(raw) == len(fitted) == len(slot) == 916
     assert len(refs) == len(bindings) == 39
-    assert sorted(refs.values()) == sorted(bindings.values())
+    # The adjacent literals share a base symbol. The second LO16 carries +4.
+    literal = 0x8009FE40
+    pos = acc.elf_slot_offset(elf, literal, 8)
+    assert elf[pos:pos+8] == rom[0x244900:0x244908] == bytes.fromhex("3dc083133d50e561")
+    assert symbols["D_8009FE40"] == literal and symbols["D_8009FE44"] == literal + 4
+    refs = {i: [(kind, "D_8009FE40" if name == ".rodata" else name)
+                for kind, name in entries] for i, entries in refs.items()}
+    assert refs == bindings
     # The local displacements agree even though IDO reserves 16 extra bytes.
     assert raw[:4] == bytes.fromhex("27bdfee8") and fitted[:4] == bytes.fromhex("27bdfef8")
     changes = {i for i in range(0, len(slot), 4)
@@ -49,7 +59,8 @@ def verify():
     assert changes.isdisjoint(4 * word for word in DIRECT)
     with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
         rows = [row for row in csv.DictReader(stream) if row["function"] == acc.NAME]
-    assert len(rows) == len(changes) == 69
+    assert len(rows) == len(changes) == 9
+    assert changes == {4 * i for i in (0, 36, 50, 70, 154, 158, 204, 207, 228)}
     assert changes == {int(row["offset"], 0) for row in rows}
     for row in rows:
         i = int(row["offset"], 0)
@@ -58,7 +69,7 @@ def verify():
             relocation = row[field + "_relocations"]
             assert relocations.get(i, []) == ([] if relocation == "-" else [tuple(relocation.split(":"))])
     assert b"".join(w.to_bytes(4, "big") for w in acc.bound_blob(fitted, bindings, symbols)) == slot
-    print("Attached emitter passed callback 82, 24 direct words, 69 guards and linked US checks.")
+    print("Attached emitter passed callback 82, 220 direct words, 9 guards and linked US checks.")
 
 
 if __name__ == "__main__":

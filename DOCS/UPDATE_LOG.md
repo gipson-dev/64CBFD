@@ -1,5 +1,9 @@
 # Update Log
 
+## Game attached emitter literals - 2026-12-29
+
+[Note 4921](WORKING_NOTES/4921-game-attached-emitter-literals-20261229.md) removes 60 of the 69 guards from updateAttachedActorEmitter. Game now has 68,929 of 75,974 guard rows. Overall, 73,123 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Game attached emitter samples - 2026-12-29
 
 [Note 4920](WORKING_NOTES/4920-game-attached-emitter-samples-20261229.md) removes six of the 75 guards from updateAttachedActorEmitter. Game now has 68,989 of 76,034 guard rows. Overall, 73,183 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.

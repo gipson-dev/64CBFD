@@ -1,0 +1,9 @@
+# Game attached emitter literals
+
+[updateAttachedActorEmitter](../../conker/src/game/generated_E7970.c#L43) (func_150BA55C) emits 220 of 229 words directly, up from 160 in [Note 4920](4920-game-attached-emitter-samples-20261229.md).
+
+The US spread coefficients at ROM offset 0x244900 are 3dc08313 and 3d50e561. The shorter decimal forms 0.094f and 0.051f each round one bit low. Using 0.094000004f and 0.051000003f in IDO lets it keep the rotation vector pointer live across the loop. The native harness still reads the two symbols so it can vary the inputs. The build binds the pair to D_8009FE40 and D_8009FE40+4. The [pool verifier](../../scripts/verify-game-math-pools.py) rejected a one-bit error in either coefficient.
+
+No guards were added. Words 0 and 228 still adjust the 280-byte frame to 264 bytes. Words 36, 50, 70, 154, 158, 204 and 207 still exchange F26 and F30. The [emitter verifier](../../scripts/verify-attached-actor-emitter.py) checks the callback and linked slot. The private oracle passed 1,584 cases per stream with 226 words reached, including 80 bounded prefixes with no termination claim. Each dispatcher stream passed 192 cases covering 45 caller words. Native tests passed 752 cases per profile at -O0, -O2 and -O3 and rejected all 11 mutations.
+
+Production Make preserved 1,474 of 1,475 object hashes. Only generated_E7970.c.o changed. All five neighboring functions stayed identical before and after fitting. The 22 changed ELF bytes were independently reproduced from symbol and string table ordering after the second relocation changed to a pool addend. The map, linked binary and progress CSV remained identical. The US ROM matched all 67,108,864 bytes with SHA-1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`. The host port needs no ABI change. Gameplay was not tested.

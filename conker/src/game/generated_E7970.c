@@ -84,7 +84,12 @@ void func_150BA55C(u8 *effect) {
             rotation.y = func_150ADA68() * 360.0f;
             rotation.z = func_150ADA68() * 360.0f;
             sample = func_150ADA68();
+#if defined(__sgi) && !defined(__GNUC__)
+            /* IDO places this pair at D_8009FE40. Keep the retail low bits. */
+            spread = sample * 0.094000004f + 0.051000003f;
+#else
             spread = sample * D_8009FE40 + D_8009FE44;
+#endif
             velocity.x = (position.x - origin.x) * spread;
             velocity.y = (position.y - origin.y) * spread;
             velocity.z = (position.z - origin.z) * spread;
