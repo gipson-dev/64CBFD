@@ -535,7 +535,7 @@ void func_150768DC(void) {
     struct127 *candidate;
     f32 closest;
     s32 index;
-    u8 script;
+    u8 selected_slot;
     struct124 *definition;
     u8 angle_byte;
 
@@ -546,7 +546,7 @@ void func_150768DC(void) {
     for (index = 0; index < 25; index++) {
         candidate = &D_800CC2D0[index];
         if ((candidate->interaction_state != 0) && (candidate->health != 0) && ((candidate->unkF8 & 0x20) != 0) && (index != own_index)) {
-            if ((D_800D1891 != 0) || (D_800D154C->id != candidate->id)) {
+            if ((D_800D1891 != 0) || (candidate->id != D_800D154C->id)) {
                 if (!(fabsf(D_800D154C->y_position - candidate->y_position) > 50.0f)) {
                     distance = func_1505A72C(D_800D154C, candidate);
                     if (distance < closest) {
@@ -566,11 +566,12 @@ void func_150768DC(void) {
     if (D_800D154C->unkA8 != 0) {
         D_800D154C->unk218 = func_1507BB28(0, D_800D1893);
         D_800D154C->unk218 -= 1;
-        script = D_800D1892;
-        if (script != 0) {
-            selected = &D_800CC2D0[D_800D154C->unkA8 & 0x7F];
+        if (D_800D1892 != 0) {
+            /* The high bit marks a successful search. */
+            selected_slot = D_800D154C->unkA8;
+            selected = &D_800CC2D0[selected_slot & 0x7F];
             selected->unk218 = 0;
-            selected->unk232 = script;
+            selected->unk232 = D_800D1892;
             selected->unk222 = own_index;
         }
     }

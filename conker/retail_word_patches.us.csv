@@ -19309,27 +19309,7 @@ game_A28B0,func_150768DC,0x084,0x26D60000,0x26B50000,R_MIPS_LO16:D_800D1891,R_MI
 game_A28B0,func_150768DC,0x090,0x241E0019,0x24160019,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
 game_A28B0,func_150768DC,0x0C0,0x5275003A,0x527E003A,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
 game_A28B0,func_150768DC,0x0C8,0x92CE0000,0x92AE0000,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x0D8,0x922F0004,0x920F0004,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x0DC,0x92180004,0x92380004,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
 game_A28B0,func_150768DC,0x1AC,0x167EFFBA,0x1676FFBA,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x1D8,0x3C030000,0x3C040000,R_MIPS_HI16:D_800D1892,R_MIPS_HI16:D_800D1892,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x1F0,0x90630000,0x90840000,R_MIPS_LO16:D_800D1892,R_MIPS_LO16:D_800D1892,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x1F4,0x50600014,0x50800014,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x200,0x3C080000,0x3C090000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x204,0x25080000,0x25290000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x208,0x91F800A8,0x91E300A8,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x20C,0x3319007F,0x3078007F,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x210,0x00194880,0x0018C880,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x214,0x01394823,0x0338C823,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x218,0x00094880,0x0019C880,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x21C,0x01394821,0x0338C821,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x220,0x00094880,0x0019C880,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x224,0x01394823,0x0338C823,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x228,0x00094880,0x0019C880,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x22C,0x01394823,0x0338C823,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x230,0x00094880,0x0019C880,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x234,0x01281021,0x03291021,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x23C,0xA0430232,0xA0440232,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
 game_A28B0,func_150768DC,0x240,0xA0550222,0xA05E0222,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
 game_83300,func_1505A3A8,0x020,0x46007382,0x4600A502,-,-,Normalize two independent motion-rate multiplies,,,false
 game_83300,func_1505A3A8,0x028,0x4600A502,0x46007382,-,-,Normalize two independent motion-rate multiplies,,,false

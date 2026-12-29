@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game proximity-cone actor search - 2026-12-29
+
+[Note 4823](WORKING_NOTES/4823-game-proximity-cone-registers-20261229.md) reduces selectNearestActorInCone from 30 guards to 10. Game has 71,185 guard rows and 4,424 of 5,246 direct matches (84.33%). Overall, 5,045 of 5,919 match directly (85.23%) and 874 use guards. Of 78,340 rows, 74,838 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game link trail clipping and taper - 2026-12-29
 
 [Note 4822](WORKING_NOTES/4822-game-link-trail-registers-20261229.md) reduces clipAndTaperLinkTrail from 51 guards to 50. Game has 71,205 guard rows and 4,424 of 5,246 direct matches (84.33%). Overall, 5,045 of 5,919 match directly (85.23%) and 874 use guards. Of 78,360 rows, 74,858 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
