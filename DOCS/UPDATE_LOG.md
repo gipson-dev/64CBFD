@@ -1,5 +1,9 @@
 # Update Log
 
+## Game fixed-point cursor - 2026-12-28
+
+[Note 4806](WORKING_NOTES/4806-game-fixed-point-cursor-20261228.md) halves the guards in advanceFixedPointCursor from 46 to 23. Game uses 71,659 guard rows. Overall, 75,312 of 78,814 rows modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game route neighbor registers - 2026-12-28
 
 [Note 4805](WORKING_NOTES/4805-game-route-neighbor-registers-20261228.md) removes eight guards from selectRouteNeighbor. Game uses 71,682 guard rows. Overall, 75,335 of 78,837 rows modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.

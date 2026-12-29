@@ -1097,9 +1097,12 @@ s32 func_1514401C(u8 index, s32 *velocity, s32 *position, u8 flags) {
     s32 result = 0;
     s32 limit;
     s32 value;
+    u8 count;
 
-    limit = (D_80090B64[index].count << 16) - 1;
-    *position = (u32)*position + (u32)*velocity * (u32)D_800BE9E4;
+    /* The last valid 16.16 position is one unit below the frame count. */
+    count = D_80090B64[index].count;
+    limit = (count << 16) - 1;
+    *position = (u32)*velocity * (u32)D_800BE9E4 + (u32)*position;
     value = *position;
     if (value > limit) {
         if (flags & 1) {
