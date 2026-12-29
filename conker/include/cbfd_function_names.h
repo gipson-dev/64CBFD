@@ -394,6 +394,7 @@
 #define func_15077F64 turnActorTowardNextPathNode
 #define func_15078544 writeRotatedPathOffset
 #define func_15088A08 advanceRouteProgress
+#define func_1508E89C transferSlotState
 #define func_1508ECC0 findPackedPeer
 #define func_15085BE8 buildCategoryHeightBoundaries
 #define func_15088F30 buildRouteControlPoints

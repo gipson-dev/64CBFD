@@ -4019,35 +4019,35 @@ s32 func_1508E89C(s32 destinationSlot, s32 sourceSlot) {
     s32 scriptOffset;
     u8 linkedSlot;
     u8 *destination;
-    u32 sourceBit;
-    u32 inverseDestination;
+    u32 destinationBit;
 
     if (D_800D18A4[destinationSlot] >= 0x33 &&
         !(D_800D18A2 & (1U << destinationSlot))) {
-        inverseDestination = ~(1U << destinationSlot);
-        sourceBit = 1U << sourceSlot;
-        D_800D18A0 &= inverseDestination;
-        D_800D18A2 |= 1U << destinationSlot;
-        D_800D18A0 |= sourceBit;
+        destination = ((SlotTransferActor *)D_800CC2D0)[destinationSlot].bytes;
+        destinationBit = 1U << destinationSlot;
+        D_800D18A0 &= ~destinationBit;
+        D_800D18A2 |= destinationBit;
+        D_800D18A0 |= 1U << sourceSlot;
         func_15085710((s16)destinationSlot, 2, func_150859AC((s16)sourceSlot, 3));
         func_15085710((s16)sourceSlot, 2, 0);
         if (*(s32 *)((u8 *)D_800D23B0 + 0x18) != 0) {
-            *(s32 *)((u8 *)D_800D23B0 + 0x18) &= inverseDestination;
-            *(s32 *)((u8 *)D_800D23B0 + 0x18) |= sourceBit;
+            *(s32 *)((u8 *)D_800D23B0 + 0x18) &= ~destinationBit;
+            *(s32 *)((u8 *)D_800D23B0 + 0x18) |= 1U << sourceSlot;
         }
-        if ((u8 *)D_800D23B0 + 0x9C != 0) {
+        /* Test each computed address and reload the context after each copy. */
+        if ((u8 *)D_800D23B0 + 0x9C) {
             ((s32 *)((u8 *)D_800D23B0 + 0x9C))[destinationSlot] =
                 ((s32 *)((u8 *)D_800D23B0 + 0x9C))[sourceSlot];
         }
-        if ((u8 *)D_800D23B0 + 0x39C != 0) {
+        if ((u8 *)D_800D23B0 + 0x39C) {
             ((s32 *)((u8 *)D_800D23B0 + 0x39C))[destinationSlot] =
                 ((s32 *)((u8 *)D_800D23B0 + 0x39C))[sourceSlot];
         }
-        if ((u8 *)D_800D23B0 + 0x3DC != 0) {
+        if ((u8 *)D_800D23B0 + 0x3DC) {
             ((s32 *)((u8 *)D_800D23B0 + 0x3DC))[destinationSlot] =
                 ((s32 *)((u8 *)D_800D23B0 + 0x3DC))[sourceSlot];
         }
-        if ((u8 *)D_800D23B0 + 0xEB0 != 0) {
+        if ((u8 *)D_800D23B0 + 0xEB0) {
             ((s32 *)((u8 *)D_800D23B0 + 0xEB0))[destinationSlot] =
                 ((s32 *)((u8 *)D_800D23B0 + 0xEB0))[sourceSlot];
             if (((s32 *)((u8 *)D_800D23B0 + 0xEB0))[destinationSlot] >= 0) {
@@ -4057,7 +4057,6 @@ s32 func_1508E89C(s32 destinationSlot, s32 sourceSlot) {
         }
         ((s32 *)((u8 *)D_800D23B0 + 0x16C0))[destinationSlot] =
             ((s32 *)((u8 *)D_800D23B0 + 0x16C0))[sourceSlot];
-        destination = ((SlotTransferActor *)D_800CC2D0)[destinationSlot].bytes;
         savedHalfword = *(s16 *)(*(u8 **)(destination + 0x31C) + 0x1AA);
         func_15062800((struct struct127 *)((SlotTransferActor *)D_800CC2D0)[sourceSlot].bytes,
                       (struct struct127 *)destination);

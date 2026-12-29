@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game slot state transfer - 2026-12-29
+
+[Note 4851](WORKING_NOTES/4851-game-slot-state-transfer-20261229.md) removes 89 of the 100 modifying guard rows from transferSlotState. Game has 69,879 guard rows and 4,434 of 5,246 direct matches (84.52%). Overall, 5,055 of 5,919 match directly (85.40%) and 864 use guards. Of 77,028 rows, 74,177 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game actor target timer - 2026-12-29
 
 [Note 4850](WORKING_NOTES/4850-game-actor-target-timer-20261229.md) removes all 60 modifying guard rows from updateActorTargetTimer. Game has 69,968 guard rows and 4,434 of 5,246 direct matches (84.52%). Overall, 5,055 of 5,919 match directly (85.40%) and 864 use guards. Of 77,117 rows, 74,266 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM match.
