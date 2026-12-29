@@ -1,5 +1,9 @@
 # Working Notes
 
+## Init nearest listener direct match - 2026-12-28
+
+[Note 4788](WORKING_NOTES/4788-init-nearest-listener-direct-20261228.md) removes all four guards from queryNearestListenerSpatialAudio. The remaining 79,152 rows cover 883 functions. All 5,919 linked functions and the complete US ROM match.
+
 ## Debugger float registers - 2026-12-28
 
 [Note 4787](WORKING_NOTES/4787-debugger-float-registers-20261228.md) reduces drawDebuggerFloat from four guards to two. The remaining 79,156 rows cover 884 functions. All 5,919 linked functions and the complete US ROM match.

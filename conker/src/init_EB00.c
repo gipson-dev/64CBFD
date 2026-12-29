@@ -1200,37 +1200,40 @@ s32 func_1001147C(u16 arg0) {
 
 void func_100114D0(s32 x, s32 y, s32 z, s32 scale, s32 nearRangeFlags, s32 farRange,
                    s32 *panOut, s32 *volumeOut, s32 *distanceOut) {
-    struct00 *entry;
+    /* Save the last index in limit before reusing its register for the cursor. */
+    union {
+        u32 count;
+        struct00 *entry;
+    } scan;
     struct00 *selected;
-    u32 count;
     u32 limit;
     u32 index;
     u32 distance;
-    s32 result;
     u32 nearest;
+    s32 result;
     u32 dx;
     u32 dy;
     u32 dz;
 
     /* The count is the last valid index. Zero selects listener zero directly. */
-    count = D_80082FA0;
+    scan.count = D_80082FA0;
     selected = D_80041F68;
-    if (count != 0) {
-        limit = count;
+    if (scan.count != 0) {
+        limit = scan.count;
         nearest = 0xFFFFFFFFU;
-        entry = D_80041F68;
+        scan.entry = D_80041F68;
         index = 0;
         do {
             /* Retail compares the low 32 bits of the squared distance. */
-            dx = (u32)x - entry->unkC;
-            dy = (u32)y - entry->unk10;
-            dz = (u32)z - entry->unk14;
+            dx = (u32)x - scan.entry->unkC;
+            dy = (u32)y - scan.entry->unk10;
+            dz = (u32)z - scan.entry->unk14;
             distance = (dx * dx) + (dy * dy) + (dz * dz);
             if (distance < nearest) {
                 nearest = distance;
-                selected = entry;
+                selected = scan.entry;
             }
-            entry++;
+            scan.entry++;
             index++;
         } while (index <= limit);
     }

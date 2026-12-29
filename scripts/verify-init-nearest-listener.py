@@ -31,19 +31,14 @@ def images(tmp):
     assert refs == bindings and len(refs) == 5 and len(raw) == len(fitted) == 340
     with (GAME/'retail_word_patches.us.csv').open() as stream:
         rows = [r for r in csv.DictReader(stream) if r['function'] == NAME]
-    assert [int(r['offset'], 0) for r in rows] == [36, 40, 52, 60]
-    patched = bytearray(raw)
-    for row in rows:
-        at = int(row['offset'], 0)
-        assert struct.unpack_from('>I', raw, at)[0] == int(row['expected'], 0)
-        struct.pack_into('>I', patched, at, int(row['replacement'], 0))
-    assert patched == fitted
+    assert not rows, 'nearest listener must compile without guard rows'
+    assert raw == fitted
     elf = (GAME/'build/conker.us.elf').read_bytes()
     rom = (GAME/'conker.us.bin').read_bytes()
     symbols = {n: row[1] for _, n, row, _ in symbol_rows(elf) if n}
     at = elf_slot_offset(elf, ENTRY, 340)
     codes = [struct.pack('>85I', *bound_blob(code, refs, symbols)) for code in (raw, fitted)]
-    assert codes[1] == elf[at:at+340] == rom[0x114D0:0x11624]
+    assert codes[0] == codes[1] == elf[at:at+340] == rom[0x114D0:0x11624]
     return codes
 
 
