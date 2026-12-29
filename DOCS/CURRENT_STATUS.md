@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game mesh projection - 2026-12-28
+
+[Note 4777](WORKING_NOTES/4777-game-mesh-projection-20261228.md) reduces projectMeshTextureCoordinates from 78 guards to 49. All 25 relocations now match directly. The 79,548 remaining rows cover 889 functions. All 5,919 linked functions and the complete US ROM match.
+
 ## Game weighted event emitter - 2026-12-28
 
 [Note 4776](WORKING_NOTES/4776-game-weighted-event-emitter-20261228.md) reduces emitWeightedEvents from 44 guards to four. All 21 relocations now match directly. The 79,577 remaining rows cover 889 functions. All 5,919 linked functions and the complete US ROM match.

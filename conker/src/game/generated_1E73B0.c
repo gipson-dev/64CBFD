@@ -150,8 +150,9 @@ s32 func_151BA084(u8 *effect, s16 view) {
     /* Suppress this mesh in the matching player view. */
     if (D_800BE616) {
         player = *(u8 **)(owner + 0x318);
+        /* Use target address arithmetic for the camera flag lookup in IDO. */
         if (player && (*(u8 **)(owner + 0x31C)) &&
-            (*(u8 **)(owner + 0x31C))[0x197] && view == player[0x23D]) {
+            (*(u8 **)((size_t)owner - (-0x31C)))[0x197] && view == player[0x23D]) {
             return 0;
         }
     } else {
@@ -180,8 +181,7 @@ s32 func_151BA084(u8 *effect, s16 view) {
 
     /* Truncate the projected anchor toward zero to select a 1024-unit tile. */
     func_150A7960(model, 0.0f, 67.0f, 159.0f, &world[0], &world[1], &world[2]);
-    func_150A7960(transform, world[0], world[1], world[2], &anchor[0], &anchor[1], &anchor[2]);
-    scale = D_800AA7B8;
+    func_150A7960(transform, world[0], world[1], world[2], &anchor[0], &anchor[1], &anchor[2]); scale = D_800AA7B8;
     anchor[0] *= scale;
     anchor[1] *= scale;
     tileX = (s32)(anchor[0] / 1024.0f) * 1024.0f;
