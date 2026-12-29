@@ -1481,8 +1481,7 @@ s32 func_1519897C(u8 *owner) {
         *(u16 *)(actor + 0x2F8) &= ~0x100;
         return 0;
     }
-    list = lists.index;
-    do {
+    for (list = lists.index; list != lists.index + 3; list++) {
         head = ((u8 **)D_800DCE50)[*list];
         object = head;
         if (head != NULL) {
@@ -1524,8 +1523,7 @@ s32 func_1519897C(u8 *owner) {
             }
             D_800DD190--;
         }
-        list++;
-    } while (list != lists.index + 3);
+    }
     return 1;
 }
 

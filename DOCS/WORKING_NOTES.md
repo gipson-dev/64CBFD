@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game ring list - 2026-12-28
+
+[Note 4782](WORKING_NOTES/4782-game-ring-list-20261228.md) reduces applyRingHitsToObjectLists from ten guards to eight. The remaining 79,384 rows cover 886 functions. All 5,919 linked functions and the complete US ROM match.
+
 ## Game owner record - 2026-12-28
 
 [Note 4781](WORKING_NOTES/4781-game-owner-record-20261228.md) reduces createOwnerTrailRecord from 33 guards to eight. The remaining 79,386 rows cover 886 functions. All 5,919 linked functions and the complete US ROM match.

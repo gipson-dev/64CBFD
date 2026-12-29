@@ -1242,6 +1242,7 @@
 #define func_151C8FCC createSegmentChild
 #define func_15187D6C buildAlternateRotationMatrix
 #define func_1510ADD8 updateCosineMotionAndSound
+#define func_1519897C applyRingHitsToObjectLists
 #define func_1519F4F0 updateSideEffectRing
 #define func_151B6254 updateOwnerSineScale
 #define func_151B9690 emitRadialSprite
