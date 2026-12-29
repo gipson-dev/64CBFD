@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game water buoyancy schedule - 2026-12-28
+
+[Note 4794](WORKING_NOTES/4794-game-water-buoyancy-schedule-20261228.md) reduces applyActorWaterBuoyancy from 30 guards to 19. Game now uses 71,904 guard rows. The project uses 79,068 across 883 functions. All 5,919 linked functions and the full US ROM match.
+
 ## Game packed texture coordinate schedule - 2026-12-28
 
 [Note 4793](WORKING_NOTES/4793-game-packed-coordinate-schedule-20261228.md) reduces updatePackedTextureCoordinates from 39 guards to 29. Game now uses 71,915 guard rows. The project uses 79,079 across 883 functions. All 5,919 linked functions and the full US ROM match.

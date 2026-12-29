@@ -1197,59 +1197,60 @@ void func_15058EA4(struct127 *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 
     }
 }
 
-void func_15058F24(struct127 *arg0, f32 arg1, f32 arg2) {
-    f32 temp_f12;
-    f32 temp_f14;
-    f32 tmp;
-    f32 temp_f16;
+void func_15058F24(struct127 *actor, f32 blend, f32 entryScale) {
+    f32 heightError;
+    f32 surface;
+    f32 correction;
+    f32 velocityLimit;
+    f32 buoyancy;
 
-    temp_f12 = arg1;
-    temp_f16 = 0.5f - arg1;
-    if (arg1 >= 0.5f) {
-        arg1 -= 0.5f;
+    /* The caller's third value is unused. Preserve the original blend for water entry. */
+    entryScale = blend;
+    buoyancy = 0.5f - blend;
+    if (blend >= 0.5f) {
+        blend -= 0.5f;
     }
-    temp_f14 = arg0->unk118 + 9.0f;
-    if ((arg0->y_position < temp_f14) || ((arg0->in_water < 0x64) == 0)) {
 
-        if (0) {};
-
-        if (arg0->in_water == 0) {
-            arg0->y_position = temp_f14;
-            arg0->in_water = (u8)0x64U;
-            arg0->gravity = temp_f16 * -6.0f;
-            arg0->y_velocity *= temp_f12;
+    surface = actor->unk118 + 9.0f;
+    if (actor->y_position < surface || actor->in_water >= 100) {
+        if (actor->in_water == 0) {
+            actor->y_position = surface;
+            actor->in_water = 100;
+            actor->gravity = buoyancy * -6.0f;
+            actor->y_velocity *= entryScale;
         } else {
-            if ((temp_f14 + 100.0f) < arg0->y_position) {
-                arg0->in_water = (u8)0U;
+            if ((surface + 100.0f) < actor->y_position) {
+                actor->in_water = 0;
             }
-            if (temp_f16 < 0.0f) {
-                arg0->gravity = temp_f16 * -6.0f;
+            if (buoyancy < 0.0f) {
+                actor->gravity = buoyancy * -6.0f;
             } else {
-                temp_f12 = arg0->y_position - ((temp_f14 + 10.0f) - (120.0f * arg1));
-                if ((fabsf(temp_f12) < 2.0f) && (fabsf(arg0->y_velocity) < 2.0f)) {
-                    tmp = temp_f12 * D_800994A4;
-                    arg0->gravity = 1.0f;
-                    arg0->y_velocity = 0.0f;
-                    arg0->y_position -= tmp;
+                heightError = actor->y_position - ((surface + 10.0f) - (120.0f * blend));
+                if ((fabsf(heightError) < 2.0f) && (fabsf(actor->y_velocity) < 2.0f)) {
+                    correction = heightError * D_800994A4;
+                    actor->gravity = 1.0f;
+                    actor->y_velocity = 0.0f;
+                    actor->y_position -= correction;
                 } else {
-                    if (temp_f12 > 0.0f) {
-                        if (arg0->y_velocity > 0.0f) {
-                            arg0->gravity = temp_f16 * 6.0f;
-                            arg0->y_velocity *= 0.5f;
+                    if (heightError > 0.0f) {
+                        if (actor->y_velocity > 0.0f) {
+                            actor->gravity = buoyancy * 6.0f;
+                            actor->y_velocity *= 0.5f;
                         }
                     } else {
-                        temp_f12 = temp_f16 * 80.0f;
-                        if (arg0->y_velocity > temp_f12) {
-                            arg0->y_velocity = temp_f12;
+                        velocityLimit = buoyancy * 80.0f;
+                        if (actor->y_velocity > velocityLimit) {
+                            actor->y_velocity = velocityLimit;
                         }
-                        arg0->gravity = temp_f16 * -6.0f;
+                        actor->gravity = buoyancy * -6.0f;
                     }
                 }
             }
         }
-        temp_f12 = -100.0f * arg1;
-        if (arg0->y_velocity < temp_f12) {
-            arg0->y_velocity = temp_f12;
+
+        velocityLimit = -100.0f * blend;
+        if (actor->y_velocity < velocityLimit) {
+            actor->y_velocity = velocityLimit;
         }
     }
 }

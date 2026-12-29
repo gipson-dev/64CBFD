@@ -323,17 +323,6 @@ debugger,func_16000F8C,0x54,0x00631821,0x00031040,-,-,Use retail v0 for the sign
 debugger,func_16000F8C,0x58,0x10600006,0x10400006,-,-,Use retail v0 for the sign-discarding shift and zero test,,,false
 game_161520,func_15135480,0x048,0x54590005,0x57220005,-,-,Use loaded event value as first branch operand,
 game_161520,func_15135480,0x0AC,0x10490005,0x11220005,-,-,Use loaded event value as first branch operand,
-game_83300,func_15058F24,0x014,0xAFA60018,0x3C014110,-,-,Schedule the surface-offset constant instead of IDO's unused third-parameter home,,,false
-game_83300,func_15058F24,0x01C,0x3C014110,0x44813000,-,-,Move the surface-offset constant into retail's f6 lifetime,,,false
-game_83300,func_15058F24,0x020,0x44813000,0x4600A306,-,-,Preserve the original blend factor in f12 before computing its complement,,,false
-game_83300,func_15058F24,0x024,0x4600A306,0x46140401,-,-,Compute the blend-factor complement before the conditional branch,,,false
-game_83300,func_15058F24,0x028,0x45000002,0x45020003,-,-,Use retail's likely branch after the scheduled complement calculation,,,false
-game_83300,func_15058F24,0x02C,0x46140401,0xC4840118,-,-,Load the water-surface base in the likely branch delay slot,,,false
-game_83300,func_15058F24,0x04C,0x908200AD,0x908F00AD,-,-,Load the water-state byte through retail's t7 lifetime,,,false
-game_83300,func_15058F24,0x054,0x29CF0064,0x29C10064,-,-,Keep the range-test result in retail's assembler temporary,,,false
-game_83300,func_15058F24,0x058,0x55E0006E,0x5420006E,-,-,Branch on retail's range-test temporary,,,false
-game_83300,func_15058F24,0x060,0x908200AD,0x908F00AD,-,-,Reload the water-state byte through retail's t7 lifetime,,,false
-game_83300,func_15058F24,0x068,0x5440000E,0x55E0000E,-,-,Test the reloaded water-state byte through t7,,,false
 game_83300,func_15058F24,0x154,0x44814000,0x44815000,-,-,Materialize the settle gravity constant through retail's f10 lifetime,,,false
 game_83300,func_15058F24,0x158,0x46066382,0x46066202,-,-,Scale the settle correction through retail's f8 lifetime,,,false
 game_83300,func_15058F24,0x164,0xE4880024,0xE48A0024,-,-,Store settle gravity from retail's f10 lifetime,,,false
