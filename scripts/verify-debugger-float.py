@@ -33,20 +33,9 @@ def images(tmp):
     assert len(code) == len(fitted) == 184 and refs == bindings and len(refs) == 13
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         guards = [r for r in csv.DictReader(stream) if r["function"] == NAME]
-    assert [int(r["offset"], 0) for r in guards] == [84, 88]
-    # Raw IDO doubles v1 in place. Retail shifts v1 into v0. Each branch
-    # must read the register written by the preceding instruction.
+    assert not guards and code == fitted
     assert struct.unpack_from(">4I", code, 56) == (0x8FA30054, 0x3C017F80, 0x00611024, 0x0002CDC2)
-    assert struct.unpack_from(">2I", code, 84) == (0x00631821, 0x10600006)
-    assert struct.unpack_from(">2I", fitted, 84) == (0x00031040, 0x10400006)
-    patched = bytearray(code)
-    for row in guards:
-        offset = int(row["offset"], 0)
-        assert offset not in refs and row["omit"] == "false" and not row["insert_after"]
-        assert row["expected_relocations"] == row["replacement_relocations"] == "-"
-        assert struct.unpack_from(">I", code, offset)[0] == int(row["expected"], 0)
-        struct.pack_into(">I", patched, offset, int(row["replacement"], 0))
-    assert patched == fitted
+    assert struct.unpack_from(">2I", code, 84) == (0x00031040, 0x10400006)
     scripts = Path(__file__).parent
     sections, _ = runpy.run_path(str(scripts / "verify-assembly-inventory.py"))["read_elf"](
         (GAME / "build/conker.us.elf").read_bytes())
@@ -109,7 +98,7 @@ def guest(image, body, *, rejected_bits=None):
                     count += 1
     if rejected_bits is not None:
         assert count == 1
-        print("Rejected partial guard pair for", hex(rejected_bits))
+        print("Rejected mismatched shift and branch for", hex(rejected_bits))
     else:
         assert count == 6144
         print("Guest cases", count)
@@ -148,10 +137,10 @@ static int run(void) {
 def native(tmp):
     body = re.search(r"^void func_16000F8C\([^;]*?\) \{.*?^}", (GAME / SOURCE).read_text(), re.M | re.S)[0]
     path, exe = tmp / "float.c", tmp / "float"
-    doubling = "bits = (bits / 1U) + (bits / 1U);"
-    assert body.count(doubling) == 1
+    magnitude = "((bits << 1) + 0U * (bits << 1))"
+    assert body.count(magnitude) == 1
     for opt in ("-O0", "-O2", "-O3"):
-        for variant, expected in [(body, 0), (body.replace(doubling, ""), 2)]:
+        for variant, expected in [(body, 0), (body.replace(magnitude, "bits"), 2)]:
             path.write_text(DRIVER.replace("@body", variant) + START)
             subprocess.run(native_command(opt) + ["-mstackrealign", str(path), "-o", str(exe)],
                            cwd=GAME.parent, check=True)
@@ -166,9 +155,9 @@ if __name__ == "__main__":
         image, direct, retail = images(tmp)
         guest(image, direct)
         guest(image, retail)
-        # Omitting the shift tests the exponent mask on a subnormal.
-        # Omitting the branch change tests the sign bit of negative zero.
-        for offset, bits in ((84, 1), (88, 0x80000000)):
-            partial = retail[:offset] + direct[offset:offset+4] + retail[offset+4:]
-            guest(image, partial, rejected_bits=bits)
+        # A stale v0 tests the exponent mask for subnormals. Testing the
+        # unshifted v1 instead treats negative zero as a special value.
+        for offset, word, bits in ((84, 0x00631821, 1), (88, 0x10600006, 0x80000000)):
+            broken = retail[:offset] + struct.pack(">I", word) + retail[offset+4:]
+            guest(image, broken, rejected_bits=bits)
         native(tmp)

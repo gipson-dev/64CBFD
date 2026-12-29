@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Debugger guard-free milestone - 2026-12-29
+
+[Note 4869](WORKING_NOTES/4869-debugger-float-direct-20261229.md) removes the final two Debugger guards. All 181 converted Debugger functions now match directly. The handwritten TLB snapshot remains in assembly. Overall, 5,057 of 5,919 functions match directly (85.44%) and 862 use guards. Of 76,789 rows, 73,938 modify output and 2,851 only check it. All 5,919 linked functions and the US ROM match.
+
 ## Game grid and command text - 2026-12-29
 
 [Note 4868](WORKING_NOTES/4868-game-grid-and-command-text-20261229.md) removes six guards from updateObjectGridChannels and two from prepareAndOpenCommandText. Game now uses 69,643 rows. Overall, 73,940 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,056 direct matches and 863 guarded functions.

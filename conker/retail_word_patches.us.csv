@@ -310,8 +310,6 @@ init_8F90,func_1000A348,0x09C,0x10000007,0xACA20000,-,-,Install the recycled nod
 init_8F90,func_1000A348,0x0A0,0xAC820000,0xACC20004,-,-,Link a nonnull successor back to the recycled node,,,false
 init_8F90,func_1000A348,0x0A4,0xACC20004,0xACA20000,-,-,Install the recycled node after a nonnull successor,,,false
 init_8F90,func_1000A348,0x0AC,0xAC820000,0x00000000,-,-,Preserve retail's free-list splice branch delay slot,,,false
-debugger,func_16000F8C,0x54,0x00631821,0x00031040,-,-,Use retail v0 for the sign-discarding shift and zero test,,,false
-debugger,func_16000F8C,0x58,0x10600006,0x10400006,-,-,Use retail v0 for the sign-discarding shift and zero test,,,false
 game_161520,func_15135480,0x048,0x54590005,0x57220005,-,-,Use loaded event value as first branch operand,
 game_161520,func_15135480,0x0AC,0x10490005,0x11220005,-,-,Use loaded event value as first branch operand,
 game_83300,func_15058F24,0x154,0x44814000,0x44815000,-,-,Materialize the settle gravity constant through retail's f10 lifetime,,,false
