@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game packed point slots direct match - 2026-12-29
+
+[Note 4887](WORKING_NOTES/4887-game-packed-point-slots-direct-20261229.md) removes all 22 remaining guards from buildPackedPointSlots. Game now has 69,223 of 76,296 guard rows. Overall, 73,445 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,061 direct matches and 858 guarded functions.
+
 ## Game context-2 entity flag scheduling - 2026-12-29
 
 [Note 4886](WORKING_NOTES/4886-game-context2-entity-mask-20261229.md) removes 70 guards across both context-2 entity triangle queries. Game now has 69,245 of 76,318 guard rows. Overall, 73,467 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,060 direct matches and 859 guarded functions.
