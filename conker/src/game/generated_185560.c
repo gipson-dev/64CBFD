@@ -320,8 +320,8 @@ s32 func_15158684(u8 *record) {
         motion->velocity.z *= motion->damping;
     }
     motion->velocity.y += motion->verticalAcceleration * D_800BE9A4;
-    accelerationX = (motion->velocity.x - previous.x) * D_800BE9A8;
     accelerationZ = (motion->velocity.z - previous.z) * D_800BE9A8;
+    accelerationX = (motion->velocity.x - previous.x) * D_800BE9A8;
     halfAccelerationY = 0.5f * motion->verticalAcceleration;
     *(f32 *)(record + 0x48) += (previous.x + (0.5f * accelerationX) * D_800BE9A4) * D_800BE9A4;
     *(f32 *)(record + 0x4C) += (previous.y + halfAccelerationY * D_800BE9A4) * D_800BE9A4;

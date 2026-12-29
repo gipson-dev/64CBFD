@@ -122,6 +122,7 @@
 #define func_15140190 buildCachedActorQuad
 #define func_15041508 drawCommandGlyph
 #define func_15178EFC setSlotDisplayState
+#define func_15158684 integrateDampedMotion
 #define func_15158D2C dispatchOwnerClassTransitions
 #define func_1510AA44 advanceClockHandsAndChimes
 

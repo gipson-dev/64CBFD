@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game damped motion - 2026-12-29
+
+[Note 4863](WORKING_NOTES/4863-game-damped-motion-20261229.md) removes six modifying guard rows from integrateDampedMotion. Game has 69,767 guard rows and 4,434 of 5,246 direct matches (84.52%). Overall, 5,055 of 5,919 match directly (85.40%) and 864 use guards. Of 76,916 rows, 74,065 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game projectile aim - 2026-12-29
 
 [Note 4862](WORKING_NOTES/4862-game-projectile-aim-20261229.md) removes five modifying guard rows from createAimedProjectile. Game has 69,773 guard rows and 4,434 of 5,246 direct matches (84.52%). Overall, 5,055 of 5,919 match directly (85.40%) and 864 use guards. Of 76,922 rows, 74,071 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM match.
