@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game billboard threshold - 2026-12-29
+
+[Note 4922](WORKING_NOTES/4922-game-billboard-threshold-20261229.md) removes seven modifying guards from the per-view billboard callback. Game now has 68,922 of 75,967 guard rows. Overall, 73,116 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Game attached emitter literals - 2026-12-29
 
 [Note 4921](WORKING_NOTES/4921-game-attached-emitter-literals-20261229.md) removes 60 of the 69 guards from updateAttachedActorEmitter. Game now has 68,929 of 75,974 guard rows. Overall, 73,123 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.

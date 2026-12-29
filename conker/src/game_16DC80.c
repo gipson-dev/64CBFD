@@ -64,7 +64,7 @@ typedef struct { u32 shift, base; } BillboardDepth;
 typedef s32 (*BillboardGate)(u8 *, s16);
 extern BillboardGate D_80089F90[];
 extern const BillboardDepth D_80089630[];
-extern f32 D_800A51F8, D_800A51FC;
+extern f32 D_800A51FC;
 extern f32 sqrtf(f32);
 #pragma intrinsic (sqrtf)
 f32 *func_15144B34(s32);
@@ -142,7 +142,8 @@ reject:
     weight = axisX*delta[0] + axisY*delta[1] + axisZ[0]*delta[2];
     if (weight < 0) weight = 0.0f;
     if (weight == 0 && !(*(u32 *)(actor + 0x58) & 0x10000)) return NULL;
-    if (!(fabsf(delta[0]) > D_800A51F8 || fabsf(delta[2]) > D_800A51F8)) goto inactive;
+    /* Skip quads with no horizontal direction beyond the retail tolerance. */
+    if (!(fabsf(delta[0]) > 0.0001f || fabsf(delta[2]) > 0.0001f)) goto inactive;
     dx2 = delta[0]*delta[0];
     dz2 = delta[2]*delta[2];
     distance = sqrtf(dx2 + delta[1]*delta[1] + dz2);

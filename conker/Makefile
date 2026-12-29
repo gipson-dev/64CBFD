@@ -1026,6 +1026,9 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1A7260.c.o: RETAIL_PAIRED_FUNCTION := fun
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1A7260.c.o: RETAIL_PAIR_FLAGS := -Wo,-no_const_in_reg
 
 # Disable redundant-store optimization only for the grid and command text routines.
+$(BUILD_DIR)/$(SRC_DIR)/game_16DC80.c.o: private RETAIL_RODATA_SYMBOL := D_800A51F8
+$(BUILD_DIR)/$(SRC_DIR)/game_16DC80.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game_16DC80.c.o: ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game_16DC80.c.o: private RETAIL_PAIRED_FUNCTION := func_151412BC
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_AD9B0.c.o: private RETAIL_PAIRED_FUNCTION := func_15080828
 $(BUILD_DIR)/$(SRC_DIR)/game_16DC80.c.o $(BUILD_DIR)/$(SRC_DIR)/game/generated_AD9B0.c.o: private RETAIL_PAIR_FLAGS := -Wo,-nordstore

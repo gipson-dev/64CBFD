@@ -54,6 +54,7 @@ def check_pool(obj, value, entry, size):
         0x150F4570: (328, 332), 0x151B6254: (4, 8), 0x151B9690: (64, 88), 0x15187D6C: (12, 28), 0x150F0A24: (4, 8), 0x150F695C: (124, 128), 0x1514EECC: (160, 168), 0x1519F4F0: (112, 128), 0x151AE984: (4, 16), 0x151AF388: (4, 16), 0x151B50F4: (4, 16),
     }.get(entry, (0, 4))
     pairs = {
+        0x151408A4: [(884, 888)],
         0x150BA55C: [(524, 528), (532, 536)],
         0x15192358: [(84, 88), (208, 212), (216, 220), (244, 248),
                      (256, 260), (264, 268), (336, 340), (368, 372)],
@@ -123,6 +124,7 @@ def check_bindings(owner, args):
                "generated_1D92F0.c.o.compact": [("primary", "D_800A9D8C", 0.1030000076, 0x151AE984, 304),
                                                 ("reverse_effect_a", "D_800A9DD4", 0.13000001, 0x151AF388, 328)],
                "generated_1E34C0.c.o.compact": [("primary", "D_800AA454", 6.2831855, 0x151B6254, 188)],
+               "game_16DC80.c.o.compact": [("primary", "D_800A51F8", 0.0001, 0x151408A4, 2304)],
                "generated_E7970.c.o.compact": [("primary", "D_8009FE40", (0.094000004, 0.051000003), 0x150BA55C, 916)],
                "generated_1E6B40.c.o.compact": [("primary", "D_800AA580", 0.01745329238, 0x151B9690, 724)],
                "generated_1BF090.c.o.compact": [("ground_contact_effect", "D_800A80FC",
