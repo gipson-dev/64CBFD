@@ -31101,18 +31101,10 @@ generated_1E37D0,func_151B7998,0x268,0x46066301,0x546EFFD6,-,-,"Normalize proved
 generated_1E37D0,func_151B7998,0x26c,0x1000FFD5,0x1000FFD5,-,-,Fold proved BEQ plus unconditional backedge into one BNEL,,,true
 generated_1E37D0,func_151B7998,0x270,0x24A5FFFF,0x2463FFFF,-,-,"Normalize proved trail distance roles, private phi stores, frame and schedule",,,false
 generated_1E37D0,func_151B7998,0x294,0x27BD0050,0x27BD0048,-,-,"Normalize proved trail distance roles, private phi stores, frame and schedule",,,false
-generated_10CD70,func_150DF920,0x0,0x27BDFFB8,0x27BDFF90,-,-,"Normalize proved tile-origin private frame, closed FP and integer temporary roles",,,false
 generated_10CD70,func_150DF920,0xf0,0x24E70000,0x26F70000,R_MIPS_LO16:D_800D9950,R_MIPS_LO16:D_800BE9E4,"Normalize proved tile-origin private frame, closed FP and integer temporary roles",,,false
 generated_10CD70,func_150DF920,0xf4,0x26F70000,0x24E70000,R_MIPS_LO16:D_800BE9E4,R_MIPS_LO16:D_800D9950,"Normalize proved tile-origin private frame, closed FP and integer temporary roles",,,false
-generated_10CD70,func_150DF920,0x118,0xAFA50040,0xAFA50048,-,-,"Normalize proved tile-origin private frame, closed FP and integer temporary roles",,,false
-generated_10CD70,func_150DF920,0x120,0xAFA7003C,0xAFA70038,-,-,"Normalize proved tile-origin private frame, closed FP and integer temporary roles",,,false
-generated_10CD70,func_150DF920,0x124,0x8FA50040,0x8FA50048,-,-,"Normalize proved tile-origin private frame, closed FP and integer temporary roles",,,false
-generated_10CD70,func_150DF920,0x12c,0x8FA7003C,0x8FA70038,-,-,"Normalize proved tile-origin private frame, closed FP and integer temporary roles",,,false
-generated_10CD70,func_150DF920,0x178,0x1072000B,0x1243000B,-,-,"Normalize proved tile-origin private frame, closed FP and integer temporary roles",,,false
 generated_10CD70,func_150DF920,0x180,0x10710009,0x12230009,-,-,"Normalize proved tile-origin private frame, closed FP and integer temporary roles",,,false
-generated_10CD70,func_150DF920,0x198,0x10720003,0x12430003,-,-,"Normalize proved tile-origin private frame, closed FP and integer temporary roles",,,false
 generated_10CD70,func_150DF920,0x1a0,0x5471FFFA,0x5623FFFA,-,-,"Normalize proved tile-origin private frame, closed FP and integer temporary roles",,,false
-generated_10CD70,func_150DF920,0x1a8,0x14710003,0x16230003,-,-,"Normalize proved tile-origin private frame, closed FP and integer temporary roles",,,false
 generated_10CD70,func_150DF920,0x228,0x30580FFF,0x30430FFF,-,-,"Normalize proved tile-origin private frame, closed FP and integer temporary roles",,,false
 generated_10CD70,func_150DF920,0x248,0x030F1821,0x006F1821,-,-,"Normalize proved tile-origin private frame, closed FP and integer temporary roles",,,false
 generated_10CD70,func_150DF920,0x250,0x30D90FFF,0x30D80FFF,-,-,"Normalize proved tile-origin private frame, closed FP and integer temporary roles",,,false
@@ -31122,7 +31114,6 @@ generated_10CD70,func_150DF920,0x268,0x01014825,0x03214025,-,-,"Normalize proved
 generated_10CD70,func_150DF920,0x26c,0x306A0FFF,0x30690FFF,-,-,"Normalize proved tile-origin private frame, closed FP and integer temporary roles",,,false
 generated_10CD70,func_150DF920,0x270,0x012A5825,0x01095025,-,-,"Normalize proved tile-origin private frame, closed FP and integer temporary roles",,,false
 generated_10CD70,func_150DF920,0x274,0xAC8B0000,0xAC8A0000,-,-,"Normalize proved tile-origin private frame, closed FP and integer temporary roles",,,false
-generated_10CD70,func_150DF920,0x2ac,0x27BD0048,0x27BD0070,-,-,"Normalize proved tile-origin private frame, closed FP and integer temporary roles",,,false
 generated_10CD70,func_150DFEFC,0x6c,0x100000C5,0x100000C6,-,-,Normalize proved linked-timer RNG roles and expanded state-pointer reload copy,,,false
 generated_10CD70,func_150DFEFC,0x190,0x0721005C,0x0721005D,-,-,Normalize proved linked-timer RNG roles and expanded state-pointer reload copy,,,false
 generated_10CD70,func_150DFEFC,0x224,0x00409025,0x00409825,-,-,Normalize proved linked-timer RNG roles and expanded state-pointer reload copy,,,false

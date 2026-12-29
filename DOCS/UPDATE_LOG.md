@@ -1,5 +1,9 @@
 # Update Log
 
+## Game tile stack and opcodes - 2026-12-29
+
+[Note 4942](WORKING_NOTES/4942-game-tile-stack-and-opcodes-20261229.md) recovers the tile callback's 112-byte frame, pointer spills and three signed opcode comparisons. updateActivityTileOrigins now matches 159 of 172 words directly. Game has 68,650 guard rows. All 5,919 linked matches and the US ROM remain exact.
+
 ## Game plane coefficient - 2026-12-29
 
 [Note 4941](WORKING_NOTES/4941-game-plane-coefficient-20261229.md) reduces isOnNonpositivePlaneSide from 17 guards to seven. Game now has 68,659 guard rows. The complete US ROM and all 5,919 linked matches remain exact.

@@ -34,15 +34,17 @@ void func_150A3444(s32 effectSlot, s16 x, s16 y, s16 z);
 
 /* Update linked effect origins and the three activity-controlled tile origins. */
 void func_150DF920(s32 view) {
-    struct127 *actor;
-    Gfx *commands;
-    u8 *fade;
+    u32 upper, word;
     s32 i, selector, effectSlot, cursor;
+    struct127 *actor;
     u32 activeOrLower;
     s32 opcode;
+    Gfx *commands;
     f32 x, y, z;
+    u8 *fade;
     s32 ix, iy, iz;
-    u32 upper, word;
+    s8 endList = (s8)G_ENDDL;
+    s8 setTextureImage = (s8)G_SETTIMG;
 
     if (view != 0) return;
     func_151749A0(5, 4);
@@ -85,18 +87,18 @@ void func_150DF920(s32 view) {
         do {
             cursor++;
             opcode = (commands + cursor)->dma.cmd;
-            while (opcode != -3 && opcode != -33) {
+            while (opcode != setTextureImage && opcode != (s8)G_ENDDL) {
                 cursor++;
                 opcode = (commands + cursor)->dma.cmd;
             }
-            if (opcode == -33) {
+            if (opcode == endList) {
                 cursor = -1;
                 break;
             }
         } while (commands[cursor].words.w1 !=
                  0x02000000U + ((u32)i << 24));
         if (cursor != -1) {
-            while ((opcode = (commands + cursor)->dma.cmd) != -14) cursor++;
+            while ((opcode = (commands + cursor)->dma.cmd) != (s8)G_SETTILESIZE) cursor++;
             if (cursor != -1) {
                 /* Once activity is tested, reuse its word for the lower tile coordinate. */
                 if (activeOrLower) {

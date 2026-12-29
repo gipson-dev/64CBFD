@@ -20,19 +20,17 @@ NAME = 'func_150DF920'
 def verify_schedule(raw, refs, fitted, bindings):
     """Derive every allowed difference independently of the CSV."""
     words = list(struct.unpack('>172I', raw))
-    # IDO reserves 72 bytes. Retail reserves 112 and places the command
-    # pointer and fade cursor in different private spill slots.
-    for i, old, new in [(0, -72, -112), (171, 72, 112), (70, 64, 72),
-                        (73, 64, 72), (72, 60, 56), (75, 60, 56)]:
-        assert words[i] & 0xffff == old & 0xffff
-        words[i] = (words[i] & 0xffff0000) | (new & 0xffff)
+    # The 112-byte frame and both pointer spills must now compile directly.
+    assert (words[0], words[171]) == (0x27BDFF90, 0x27BD0070)
+    assert (words[70], words[73]) == (0xAFA50048, 0x8FA50048)
+    assert (words[72], words[75]) == (0xAFA70038, 0x8FA70038)
     words[60], words[61] = words[61], words[60]
     moved = refs.copy()
     moved[240], moved[244] = moved[244], moved[240]
     assert moved == bindings
 
     # Signed command equality tests accept exchanged register operands.
-    for i in (94, 96, 102, 104, 106):
+    for i in (96, 104):
         word = words[i]
         assert word >> 26 in (4, 5, 20, 21)
         words[i] = (word & ~0x03ff0000) | ((word >> 16 & 31) << 21) | ((word >> 21 & 31) << 16)
@@ -80,10 +78,8 @@ def verify(tmp):
         rows = [row for row in csv.DictReader(stream) if row['function'] == NAME]
     offsets = [i for i in range(0, 688, 4)
                if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
-    # Frame and spill locations, independent address setup, signed opcode
-    # comparisons and the final tile packing temporaries are still guarded.
-    guarded_words = [0, 60, 61, 70, 72, 73, 75, 94, 96, 102, 104, 106,
-                     138, 146, 148, 151, 152, 154, 155, 156, 157, 171]
+    # Only address setup, two end-list comparisons and tile packing differ.
+    guarded_words = [60, 61, 96, 104, 138, 146, 148, 151, 152, 154, 155, 156, 157]
     assert offsets == [4 * word for word in guarded_words]
     assert offsets == [int(row['offset'], 0) for row in rows]
     for i, row in zip(offsets, rows):
