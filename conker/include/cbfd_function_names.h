@@ -692,6 +692,7 @@
 #define func_16000B14 runDebuggerLoop
 
 #define func_1000FA64 allocatePositionalSoundRequest
+#define func_10010344 playSecondaryActorSound
 #define func_10008CE8 replacePlayerSequence
 #define func_1000E934 initializeAudioChannelState
 #define func_1000C934 updateSpatialChannelVolume

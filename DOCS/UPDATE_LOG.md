@@ -1,5 +1,9 @@
 # Update Log
 
+## Init secondary actor sound - 2026-12-29
+
+[Note 4871](WORKING_NOTES/4871-init-secondary-actor-sound-20261229.md) removes 16 guards from playSecondaryActorSound. Init now has 7,073 guard rows. Overall, 73,865 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,057 direct matches and 862 guarded functions.
+
 ## Init positional sound request - 2026-12-29
 
 [Note 4870](WORKING_NOTES/4870-init-positional-sound-request-20261229.md) removes 57 guards from allocatePositionalSoundRequest. Init now has 7,089 guard rows. Overall, 73,881 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,057 direct matches and 862 guarded functions.

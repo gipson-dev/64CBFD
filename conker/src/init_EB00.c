@@ -762,41 +762,43 @@ done:
     /* If retirement deactivated the actor, no allocator provided a handle. */
     return handle;
 }
-s32 func_10010344(u16 arg0, void *arg1, s32 arg2, s16 arg3, u16 arg4) {
+s32 func_10010344(u16 sound, void *input, s32 volume, s16 minimum, u16 maximum) {
     struct127 *actor;
-    s32 flags;
+    /* The flags slot holds the returned handle after either request. */
+    u32 flags;
     s32 packed;
     u8 priority;
 
-    actor = arg1;
+    actor = input;
     flags = 0;
     if ((actor->interaction_state == 0) ||
         (actor->interaction_state == 5)) {
         return 0;
     }
 
-    if (arg2 < 0) {
-        arg2 = -arg2;
+    /* A negative volume requests flag 0x100 on the positional path. */
+    if (volume < 0) {
+        volume = -volume;
         flags = 0x100;
     }
 
     if (actor->camera != NULL) {
-        packed = (((u32)actor->unk184 >> 3) & 0x30) << 1;
         priority = D_80041FD9;
+        packed = (((u32)actor->unk184 >> 3) & 0x30) << 1;
         if ((actor->unk31C != NULL) && ((u8)actor->unk31C->unk94 == 1)) {
             priority = 1;
-            arg2 = 0x7FFF;
+            volume = 0x7FFF;
         }
-        flags = func_10010BE8(actor->unk8C, arg0, arg2, 0x40, 0,
+        flags = func_10010BE8(actor->unk8C, sound, volume, 0x40, 0,
                              packed, priority);
         actor->unk8C = flags;
         goto done;
     }
 
     if (actor->id == 0x16) {
-        arg3 *= 2;
-        if (arg4 < arg3) {
-            arg3 = arg4 - 0xC8;
+        minimum *= 2;
+        if (maximum < minimum) {
+            minimum = maximum - 0xC8;
         }
     } else if ((actor->id == 0x8A) && (actor->unk13C != 0)) {
         flags |= 0x100;
@@ -804,11 +806,12 @@ s32 func_10010344(u16 arg0, void *arg1, s32 arg2, s16 arg3, u16 arg4) {
         flags |= 4;
     }
 
+    /* The secondary channel uses a distinct key and the handle at +0x8C. */
     func_1000FD38((s32)func_1000EE70, (s32)actor,
                   actor->unique_id | 0x20000);
-    flags = func_1000FA64(arg0, (s16)actor->x_position,
+    flags = func_1000FA64(sound, (s16)actor->x_position,
                           (s16)actor->y_position,
-                          (s16)actor->z_position, arg2, arg4, arg3,
+                          (s16)actor->z_position, volume, maximum, minimum,
                           (s32)func_1000EE70, actor,
                           actor->unique_id | 0x20000, flags, 0);
     actor->unk8C = flags;
