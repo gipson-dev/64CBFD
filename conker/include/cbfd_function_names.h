@@ -619,6 +619,7 @@
 
 #define func_1514FCE8 emitWorldBursts
 
+#define func_150B17DC updateLinkedActorPosition
 #define func_150F3214 updateLinkedActorScaleTimer
 
 #define func_1501DE18 refreshSequenceSlotActors

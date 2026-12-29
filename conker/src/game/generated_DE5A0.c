@@ -153,9 +153,10 @@ void func_1505A770(struct127 *);
 
 /* Position the linked actor, advance its phase and face the current player. */
 void func_150B17DC(struct127 *actor) {
-    struct127 *linked;
     s32 index;
+    struct127 *linked;
     f32 x, z, y;
+    f32 phase;
 
     linked = func_1505EEB0(10, &index);
     func_15056B08((s32)actor);
@@ -167,7 +168,9 @@ void func_150B17DC(struct127 *actor) {
         actor->gravity = D_8009F8C4;
         actor->unk7E = 0;
     } else {
-        linked->unkB8 = func_150AD78C((f32)(u32)actor->unk7E * D_8009F8C8) * 6.0f;
+        phase = (u32)actor->unk7E;
+        phase *= D_8009F8C8;
+        linked->unkB8 = func_150AD78C(phase) * 6.0f;
         func_1505A770(actor);
         linked->y_position = actor->y_position - 170.0f;
         linked->unk13C = D_800C3E78 + 100;

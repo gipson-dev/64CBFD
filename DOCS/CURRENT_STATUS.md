@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game linked actor position direct - 2026-12-29
+
+[Note 4940](WORKING_NOTES/4940-game-linked-actor-position-direct-20261229.md) removes all 33 guards from updateLinkedActorPosition. All 129 words and 16 relocation sites match directly. Game now has 4,450 direct matches and 796 guarded functions. All 5,919 linked matches and the complete US ROM remain exact.
+
 ## Game sequence scene byte - 2026-12-29
 
 [Note 4939](WORKING_NOTES/4939-game-sequence-scene-byte-20261229.md) removes 15 guards from func_1501E81C. The sequence completion routine now emits 89 of 127 words directly. The total is 75,747 guard rows across 847 functions. All 5,919 linked matches and the complete US ROM are unchanged.
