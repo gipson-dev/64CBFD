@@ -55,8 +55,8 @@ s32 func_15080D20(u8 *origin, u8 *target, s32 part, f32 forwardOffset, f32 radiu
     bound = (f32)(u32)*(u16 *)(D_800D1C90[id] + 0xE) * *(f32 *)(target + 0x14C);
     height = *(s16 *)(D_800D1C90[id] + 0x10);
     height *= *(f32 *)(target + 0x150);
-    dx = center[0] - *(f32 *)(target + 0x14);
     dy = center[1] - (*(f32 *)(target + 0x18) + height);
+    dx = center[0] - *(f32 *)(target + 0x14);
     dz = center[2] - *(f32 *)(target + 0x1C);
     if (dx*dx + dy*dy + dz*dz > bound*bound) return 0;
 

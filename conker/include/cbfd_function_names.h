@@ -388,6 +388,7 @@
 #define func_1507FEA0 finishActorChildState
 #define func_1502F3C8 updateActorAttachmentPositions
 #define func_150234A4 findOrClaimResourceRecord
+#define func_15080D20 queryJointSphereContact
 #define func_15081574 queryActorsByType
 #define func_1507B974 dispatchPathNodeCommand
 #define func_1507BB28 lookupActorScript

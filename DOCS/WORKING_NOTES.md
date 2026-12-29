@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game joint sphere contact - 2026-12-29
+
+[Note 4855](WORKING_NOTES/4855-game-joint-sphere-contact-20261229.md) removes 22 modifying guard rows from queryJointSphereContact. Game has 69,843 guard rows and 4,434 of 5,246 direct matches (84.52%). Overall, 5,055 of 5,919 match directly (85.40%) and 864 use guards. Of 76,992 rows, 74,141 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game target selection address - 2026-12-29
 
 [Note 4854](WORKING_NOTES/4854-game-target-selection-address-20261229.md) removes three modifying guard rows from selectVisibleActorTarget. Game has 69,865 guard rows and 4,434 of 5,246 direct matches (84.52%). Overall, 5,055 of 5,919 match directly (85.40%) and 864 use guards. Of 77,014 rows, 74,163 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM match.
