@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game barrier crossing - 2026-12-29
+
+[Note 4847](WORKING_NOTES/4847-game-barrier-crossing-20261229.md) removes 158 of the 207 guard rows from measureBarrierCrossing. Game has 70,142 guard rows and 4,433 of 5,246 direct matches (84.50%). Overall, 5,054 of 5,919 match directly (85.39%) and 865 use guards. Of 77,291 rows, 74,351 modify output and 2,940 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game route record setup - 2026-12-29
 
 [Note 4846](WORKING_NOTES/4846-game-route-record-setup-20261229.md) removes 143 of the 160 guard rows from setupRouteRecords. Game has 70,300 guard rows and 4,433 of 5,246 direct matches (84.50%). Overall, 5,054 of 5,919 match directly (85.39%) and 865 use guards. Of 77,449 rows, 74,352 modify output and 3,097 only check it. All 5,919 converted functions and the US ROM match.

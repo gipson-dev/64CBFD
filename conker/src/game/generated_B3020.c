@@ -531,7 +531,7 @@ f32 func_15086D94(f32 x, f32 y, f32 z, f32 dx, f32 dz) {
     s32 count;
     s32 i;
     s32 j;
-    s32 id;
+    u8 id; /* Neighbor indices use 0xFF for an empty slot. */
     u8 *nodes;
     u8 *first;
     u8 *second;
