@@ -20,4 +20,22 @@ typedef struct EventPositionPayload113D60 {
     EventPayload113D60 parameters;
 } EventPositionPayload113D60;
 
+typedef struct ExtendedEventPositionPayload113D60 {
+    EventPositionPayload113D60 payload;
+    f32 field18;
+    u8 reserved1C[0x14];
+    s32 field30;
+    u8 field34;
+    u8 field35;
+    u8 reserved36[2];
+    s32 field38;
+} ExtendedEventPositionPayload113D60;
+
+typedef struct EventWeightNode113D60 {
+    void *descriptor;
+    s32 field04;
+    f32 weight;
+    struct EventWeightNode113D60 *next;
+} EventWeightNode113D60;
+
 #endif

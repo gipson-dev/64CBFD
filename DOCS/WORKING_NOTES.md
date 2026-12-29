@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game weighted event direct - 2026-12-29
+
+[Note 4925](WORKING_NOTES/4925-game-weighted-event-direct-20261229.md) removes all 14 guards from emitWeightedEventChildren. Game now has 4,445 direct matches and 801 guarded functions. Across all sections 5,068 functions match without guards and 851 use them. There are 75,927 rows, including 73,076 that modify output and 2,851 checks. All 5,919 converted functions and the US ROM still match.
+
 ## Game billboard offsets - 2026-12-29
 
 [Note 4924](WORKING_NOTES/4924-game-billboard-offsets-20261229.md) removes three modifying guards from attachActorBillboardPair. Game now has 68,896 of 75,941 guard rows. Overall, 73,090 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
