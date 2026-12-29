@@ -16847,10 +16847,6 @@ generated_13BB20,func_1510E670,0x0F8,0xC7A40024,0xC7A00024,-,-,Normalize closed 
 generated_13BB20,func_1510E670,0x0FC,0x44803000,0x44802000,-,-,Normalize closed final normal-Y floating register roles,,,false
 generated_13BB20,func_1510E670,0x104,0x4606203C,0x4604003C,-,-,Normalize closed final normal-Y floating register roles,,,false
 generated_CDE80,func_150A0D8C,0x4c,0x00009825,0x0000A025,-,-,Normalize closed actor scan roles and independent address or argument schedule,,,false
-generated_CDE80,func_150A0D8C,0x54,0x3C010000,0x3C014316,R_MIPS_HI16:D_8009F5A8,-,Normalize closed actor scan roles and independent address or argument schedule,,,false
-generated_CDE80,func_150A0D8C,0x58,0xC43A0000,0x4481E000,R_MIPS_LO16:D_8009F5A8,-,Normalize closed actor scan roles and independent address or argument schedule,,,false
-generated_CDE80,func_150A0D8C,0x5c,0x3C014316,0x3C010000,-,R_MIPS_HI16:D_8009F5A8,Normalize closed actor scan roles and independent address or argument schedule,,,false
-generated_CDE80,func_150A0D8C,0x60,0x4481E000,0xC43A0000,-,R_MIPS_LO16:D_8009F5A8,Normalize closed actor scan roles and independent address or argument schedule,,,false
 generated_CDE80,func_150A0D8C,0x70,0x3C140000,0x3C130000,R_MIPS_HI16:D_800D3098,R_MIPS_HI16:D_800D3098,Normalize closed actor scan roles and independent address or argument schedule,,,false
 generated_CDE80,func_150A0D8C,0x7c,0x26940000,0x26730000,R_MIPS_LO16:D_800D3098,R_MIPS_LO16:D_800D3098,Normalize closed actor scan roles and independent address or argument schedule,,,false
 generated_CDE80,func_150A0D8C,0x84,0x24160019,0x24160001,-,-,Normalize closed actor scan roles and independent address or argument schedule,,,false
@@ -16939,7 +16935,7 @@ generated_CDE80,func_150A09D0,0x30c,0x26B50001,0x26D60001,-,-,Normalize closed r
 generated_CDE80,func_150A09D0,0x310,0x02A5082B,0x02C5082B,-,-,Normalize closed record-state roles and independent register schedule,,,false
 generated_CDE80,func_150A25D4,0x24,0x1020005D,0x1020005F,-,-,Normalize dispatcher address allocation and return scheduling; preserve narrow provider argument padding,,,false
 generated_CDE80,func_150A25D4,0x2c,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009F648,Normalize dispatcher address allocation and return scheduling; preserve narrow provider argument padding,,,false
-generated_CDE80,func_150A25D4,0x34,0x8C2E0090,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009F648,Normalize dispatcher address allocation and return scheduling; preserve narrow provider argument padding,,,false
+generated_CDE80,func_150A25D4,0x34,0x8C2E0094,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009F648,Normalize dispatcher address allocation and return scheduling; preserve narrow provider argument padding,,,false
 generated_CDE80,func_150A25D4,0x48,0x93A40033,0x240500FF,-,-,Normalize dispatcher address allocation and return scheduling; preserve narrow provider argument padding,,,false
 generated_CDE80,func_150A25D4,0x4c,0x11E10053,0x11E10055,-,-,Normalize dispatcher address allocation and return scheduling; preserve narrow provider argument padding,,,false
 generated_CDE80,func_150A25D4,0x50,0x240500FF,0x01E02025,-,-,Normalize dispatcher address allocation and return scheduling; preserve narrow provider argument padding,,,false
@@ -42518,7 +42514,7 @@ generated_CDE80,func_150A11C4,0x55C,0x2DE1001A,0x2DC1001A,-,-,Preserve trigger d
 generated_CDE80,func_150A11C4,0x564,0x000F7880,0x000E7080,-,-,Preserve trigger dispatch and subtype registers,,,false
 generated_CDE80,func_150A11C4,0x568,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009F5B0,Preserve trigger dispatch and subtype registers,,,false
 generated_CDE80,func_150A11C4,0x56C,0x002F0821,0x002E0821,-,-,Preserve trigger dispatch and subtype registers,,,false
-generated_CDE80,func_150A11C4,0x570,0x8C2F0000,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009F5B0,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x570,0x8C2F0004,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009F5B0,Preserve trigger dispatch and subtype registers,,,false
 generated_CDE80,func_150A11C4,0x574,0x01E00008,0x01C00008,-,-,Preserve trigger dispatch and subtype registers,,,false
 generated_CDE80,func_150A11C4,0x57C,0x8FB800B8,0x8FAF00B8,-,-,Preserve trigger dispatch and subtype registers,,,false
 generated_CDE80,func_150A11C4,0x580,0x1300016C,0x11E0016C,-,-,Preserve trigger dispatch and subtype registers,,,false
@@ -42532,7 +42528,7 @@ generated_CDE80,func_150A11C4,0x5B4,0x2DC1000A,0x2D81000A,-,-,Preserve trigger d
 generated_CDE80,func_150A11C4,0x5BC,0x000E7080,0x000C6080,-,-,Preserve trigger dispatch and subtype registers,,,false
 generated_CDE80,func_150A11C4,0x5C0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009F618,Preserve trigger dispatch and subtype registers,,,false
 generated_CDE80,func_150A11C4,0x5C4,0x002E0821,0x002C0821,-,-,Preserve trigger dispatch and subtype registers,,,false
-generated_CDE80,func_150A11C4,0x5C8,0x8C2E0068,0x8C2C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009F618,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x5C8,0x8C2E006C,0x8C2C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009F618,Preserve trigger dispatch and subtype registers,,,false
 generated_CDE80,func_150A11C4,0x5CC,0x01C00008,0x01800008,-,-,Preserve trigger dispatch and subtype registers,,,false
 generated_CDE80,func_150A11C4,0x5D4,0x8E2F00F8,0x8E2D00F8,-,-,Preserve trigger dispatch and subtype registers,,,false
 generated_CDE80,func_150A11C4,0x5DC,0x01E1C824,0x01A1C024,-,-,Preserve trigger dispatch and subtype registers,,,false

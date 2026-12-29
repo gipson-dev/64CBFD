@@ -296,6 +296,9 @@ $(BUILD_DIR)/$(SRC_DIR)/game_981E0.c.o: ../scripts/verify-game-math-pools.py Mak
 $(BUILD_DIR)/$(SRC_DIR)/game_981E0.c.o: private RETAIL_ORDERED_FUNCTIONS := func_1507515C func_150727F0
 $(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: private RETAIL_ORDERED_FUNCTIONS := func_150626EC
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_CD5A0.c.o: private RETAIL_ORDERED_FUNCTIONS := func_150A019C
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_CDE80.c.o: RETAIL_RODATA_SYMBOL := D_8009F5A8
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_CDE80.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_CDE80.c.o: ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_CDE80.c.o: private RETAIL_ORDERED_FUNCTIONS := func_150A29C8
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_215960.c.o: private RETAIL_ORDERED_FUNCTIONS := func_151EA15C
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_90840.c.o: private RETAIL_ORDERED_FUNCTIONS := func_15063C60

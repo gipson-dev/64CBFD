@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game class-6 radius factor - 2026-12-29
+
+[Note 4928](WORKING_NOTES/4928-game-class6-radius-factor-20261229.md) removes four guards from the class-6 actor scan. Game uses 68,869 rows across 800 functions. The US table contains 75,914 rows across 850 functions. All 5,919 converted functions and the full US ROM still match.
+
 ## Game vertex projection scales - 2026-12-29
 
 [Note 4927](WORKING_NOTES/4927-game-vertex-projection-scales-20261229.md) removes five guards from the vertex texture projection loop. Game now uses 68,873 rows across 800 functions. The US table contains 75,918 rows across 850 functions. All 5,919 converted functions and the full US ROM still match.

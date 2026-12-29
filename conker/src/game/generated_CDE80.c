@@ -178,7 +178,12 @@ void func_150A0D8C(void) {
     index = 0;
     offset = 0;
     if (D_800D3094 != 0) {
+#if defined(__sgi) && !defined(__GNUC__)
+        /* IDO places the radius factor before the dispatch tables. */
+        scale = 0.2f;
+#else
         scale = D_8009F5A8;
+#endif
         do {
             record = (GeneratedCDE80Record *)(offset + (u32)D_800D3098);
             if (record->disabled == 0 && (record->flags >> 2) == 6) {

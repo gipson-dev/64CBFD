@@ -27,7 +27,7 @@ PACKETS = [
 ]
 
 
-def check_pool(obj, value, entry, size):
+def read_pool(obj):
     data = obj.read_bytes()
     header = ELF_HEADER.unpack_from(data)
     if header[0][:6] != b"\x7fELF\x01\x02" or header[1:3] != (1, 8):
@@ -37,10 +37,38 @@ def check_pool(obj, value, entry, size):
     names = sections[header[13]]
     strings = data[names[4]:names[4] + names[5]]
     pool, = [s for s in sections if read_c_string(strings, s[0]) == ".rodata"]
+    if pool[1] != 1 or pool[2] & 3 != 2:
+        raise ValueError(f"Invalid read-only pool in {obj}")
+    return data[pool[4]:pool[4] + pool[5]]
+
+
+def check_actor_scan(obj):
+    # The scan shares .rodata with three switch tables. Their existing guards
+    # replace the table references with retail labels before the final link.
+    pool = read_pool(obj)
+    if len(pool) != 0xC0 or pool[:4] != struct.pack(">f", 0.2):
+        raise ValueError("Wrong radius factor or table extent in CDE80")
+    text, symbols, refs = parse_object(obj)
+    expected = {}
+    for name, hi, lo, addend in [
+        ("func_150A0D8C", 92, 96, 0),
+        ("func_150A11C4", 1392, 1400, 4),
+        ("func_150A11C4", 1480, 1488, 0x6C),
+        ("func_150A25D4", 44, 52, 0x94),
+    ]:
+        start = symbols[name]["value"]
+        expected[start + hi] = ("R_MIPS_HI16", 0)
+        expected[start + lo] = ("R_MIPS_LO16", addend)
+    actual = {i: (kind, struct.unpack_from(">H", text, i + 2)[0])
+              for i, rows in refs.items() for kind, target in rows if target == ".rodata"}
+    if symbols["func_150A0D8C"]["size"] != 692 or actual != expected:
+        raise ValueError("Wrong actor scan or switch table bindings in CDE80")
+
+
+def check_pool(obj, value, entry, size):
     values = value if isinstance(value, tuple) else (value,)
     expected_pool = struct.pack(f">{len(values)}f", *values).ljust((4 * len(values) + 15) & ~15, b"\0")
-    if (pool[1] != 1 or pool[2] & 3 != 2
-            or data[pool[4]:pool[4] + pool[5]] != expected_pool):
+    if read_pool(obj) != expected_pool:
         raise ValueError(f"Wrong literal pool for {entry:08X}")
     text, symbols, refs = parse_object(obj)
     fn = symbols[f"func_{entry:08X}"]
@@ -95,6 +123,8 @@ def check_pool(obj, value, entry, size):
 
 
 def check_bindings(owner, args):
+    if Path(owner).name == "generated_CDE80.c.o.compact" and not args:
+        return check_actor_scan(Path(owner))
     targets = {"generated_142560.c.o.compact": [("wave_surface", "D_800A3200", (0.81, 12000.), 0x1511CB44, 2128)],
                "game_16EE20.c.o.compact": UNITS[:2],
                "generated_18A8F0.c.o.compact": UNITS[2:],
