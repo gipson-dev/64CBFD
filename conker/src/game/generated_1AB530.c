@@ -184,53 +184,61 @@ Gfx *func_15095A48(Gfx *, FlareDrawPacket1AB530 *, f32, f32);
 Gfx *func_1517E4A8(Gfx *commands, ListRecord1AB530 *record, s32 group,
                     s32 count, s32 falloff, s32 strength, u8 *intensity) {
     f32 centerX = record->valueC - D_800BE620 * 0.5f;
-    f32 centerY = record->value10 - D_800BE624 * 0.5f;
-    s32 distance;
-    s32 desired;
-    s32 value;
+    /* This declaration order keeps the sprite counter at sp+0xB0. */
     s32 index;
-    s32 factor;
+    f32 centerY = record->value10 - D_800BE624 * 0.5f;
+    s32 step;
+    s32 brightness;
+    s32 amount;
+    s32 distance;
     const u8 *palette;
     f32 x, y;
     FlareDrawPacket1AB530 packet;
 
+    /* Smooth the optional intensity first. It can alias the record below. */
     if (intensity != NULL) {
         if (strength == -1) {
-            desired = 0;
+            amount = 0;
         } else {
-            distance = ((s32)centerX * (s32)centerX + (s32)centerY * (s32)centerY) * falloff / 10;
-            if (distance < 120) {
-                desired = (120 - distance) * 176 / 120;
+            index = ((s32)centerX * (s32)centerX + (s32)centerY * (s32)centerY) * falloff / 10;
+            if (index < 120) {
+                amount = (120 - index) * 176 / 120;
             } else {
-                desired = 0;
+                amount = 0;
             }
         }
-        value = *intensity;
-        if ((desired - value < 0 ? value - desired : desired - value) < (D_800BE9E4 * 5)) {
-            value = desired;
-        } else if (value < desired) {
-            value += (D_800BE9E4 * 5);
+        brightness = *intensity;
+        step = D_800BE9E4 * 5;
+        distance = amount - brightness;
+        if ((distance < 0 ? -distance : distance) < step) {
+            brightness = amount;
+        } else if (brightness < amount) {
+            brightness += step;
         } else {
-            value -= (D_800BE9E4 * 5);
+            brightness -= step;
         }
-        *intensity = value;
+        *intensity = brightness;
     }
+
+    /* Recompute the distance after writing intensity, then smooth the record. */
     distance = ((s32)centerX * (s32)centerX + (s32)centerY * (s32)centerY) * falloff / 10;
     if (record->valueC < 2.0f || record->valueC >= D_800BE620 - 2 ||
         record->value10 < 0.0f || record->value10 >= D_800BE624) {
-        desired = 0;
+        brightness = 0;
     } else if (strength == -1) {
-        desired = 0;
+        brightness = 0;
     } else {
-        desired = (1760000 / (distance + 10000) * strength) / 256;
+        brightness = (1760000 / (distance + 10000) * strength) / 256;
     }
-    value = record->state28;
-    if ((desired - value < 0 ? value - desired : desired - value) < (D_800BE9E4 * 10)) {
-        record->state28 = desired;
-    } else if (desired < value) {
-        record->state28 = value - (D_800BE9E4 * 10);
+    index = record->state28;
+    step = D_800BE9E4 * 10;
+    amount = brightness - index;
+    if ((amount < 0 ? -amount : amount) < step) {
+        record->state28 = brightness;
+    } else if (brightness < index) {
+        record->state28 = index - step;
     } else {
-        record->state28 = value + (D_800BE9E4 * 10);
+        record->state28 = index + step;
     }
 
     if (distance < 200000 && record->state28 > 0 &&
@@ -247,21 +255,21 @@ Gfx *func_1517E4A8(Gfx *commands, ListRecord1AB530 *record, s32 group,
             commands = func_150950D4(commands, &D_800903AC, 0, 0, 0, 0, 2, 256, 256, 3);
             D_800DDD60 = 1;
         }
-        value = (record->state28 * record->second30) >> 8;
+        /* Reuse the distance as the sprite spacing once the cutoff has passed. */
+        brightness = record->second30;
+        brightness = (record->state28 * brightness) >> 8;
         palette = D_800A7250 + group * 7;
-        factor = 2;
-        for (index = 0; index < count; index++) {
-            x = record->valueC - centerX * (f32)factor / 5.0f;
-            y = record->value10 - centerY * (f32)factor / 5.0f;
-            desired = palette[index];
-            y += desired * 0.015625f;
-            packet.alpha = value;
+        for (index = 0, distance = 2; index < count; distance += 2, index++) {
+            x = record->valueC - centerX * (f32)distance / 5.0f;
+            y = record->value10 - centerY * (f32)distance / 5.0f;
+            amount = palette[index];
+            y += amount * 0.015625f;
+            packet.alpha = brightness;
+            packet.extentX = (s32)((amount << 12) * D_800380A0 / 255.0f);
+            packet.extentY = (s32)((amount << 12) * D_800380A4 / 255.0f);
             D_800D2DAB = 0;
-            packet.extentX = (s32)((desired << 12) * D_800380A0 / 255.0f);
-            packet.extentY = (s32)((desired << 12) * D_800380A4 / 255.0f);
             commands = func_15095A48(commands, &packet, x, y);
             gDPPipeSync(commands++);
-            factor += 2;
         }
     }
     return commands;

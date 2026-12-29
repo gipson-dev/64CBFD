@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game flare draw - 2026-12-28
+
+[Note 4785](WORKING_NOTES/4785-game-flare-draw-20261228.md) removes all 162 guards from drawListFlareSprites. The remaining 79,193 rows cover 884 functions. All 5,919 linked functions and the complete US ROM match.
+
 ## Game resource query - 2026-12-28
 
 [Note 4784](WORKING_NOTES/4784-game-resource-query-20261228.md) removes all 23 guards from queryResourceRecordsAlongSegment. The remaining 79,355 rows cover 885 functions. All 5,919 linked functions and the complete US ROM match.
