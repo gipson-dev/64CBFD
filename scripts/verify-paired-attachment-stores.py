@@ -32,7 +32,7 @@ def main():
     base, game = sections(elf)[".game"]
     check_owner(SOURCE, CASES, rows, symbols, base, game)
     check_owner("src/game/generated_100810.c", (
-        (0x150D3360, 450, 35, (0x3BC, 0x3C0, 0x3C4, 0x408, 0x4A4)),
+        (0x150D3360, 450, 35, (0x318, 0x31C, 0x3BC, 0x3C0, 0x3C4, 0x408, 0x414, 0x4A4)),
     ), rows, symbols, base, game)
     check_owner("src/game/generated_126F60.c", (
         (0x150F9BB0, 386, 45, (0xD8, 0xDC, 0xF4, 0xF8, 0xFC, 0x234)),
@@ -70,7 +70,7 @@ def verify(target, obj, name, entry, words, sites, guards, symbols, linked):
         raise ValueError("Unexpected compiler extent or relocation count")
     delta = {i for i in range(0, size, 4)
              if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)}
-    if len(delta) > {0x151BD828: 98, 0x150F9BB0: 107, 0x150D3360: 86}.get(entry, words):
+    if len(delta) > {0x151BD828: 98, 0x150F9BB0: 107, 0x150D3360: 83}.get(entry, words):
         raise ValueError("Paired attachment guard count increased")
     if delta != guards:
         raise ValueError(f"Guard offsets disagree with the compiler at {sorted(delta ^ guards)}")

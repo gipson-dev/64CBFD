@@ -106,12 +106,12 @@ void func_150D3360(u8 *actor, u8 slot, s32 context) {
     LINK_SOUND(0x5B4);
     if (D_8008FD8C < 7 || *(s32 *)(actor + 0x318)) LINK_SOUND(0x5BC);
 
+    data.first.params.offset = D_800A09E8;
+    data.first.params.farOffset = D_800A09E8;
     data.first.params.width = 200.0f;
     data.first.params.height = 40.0f;
     data.first.params.farWidth = 40.0f;
     data.first.params.farHeight = 40.0f;
-    data.first.params.offset = D_800A09E8;
-    data.first.params.farOffset = D_800A09E8;
     data.first.params.alpha = D_800A09EC;
     data.first.params.farAlpha = D_800A09F0;
     data.first.params.falloff = D_800A09F4;

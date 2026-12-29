@@ -72666,10 +72666,8 @@ generated_1F2730,func_151C577C,0x668,0x461C0102,0x461E0102,-,-,Preserve impact b
 generated_100810,func_150D3360,0x304,0x44816000,0x44811000,-,-,Preserve linked billboard float register and independent store scheduling,,,false
 generated_100810,func_150D3360,0x308,0x3C0142C8,0x3C010000,-,R_MIPS_HI16:D_800A09E8,Preserve linked billboard float register and independent store scheduling,,,false
 generated_100810,func_150D3360,0x30C,0x44817000,0xC42C0000,-,R_MIPS_LO16:D_800A09E8,Preserve linked billboard float register and independent store scheduling,,,false
-generated_100810,func_150D3360,0x310,0x3C014348,0x3C0142C8,-,-,Preserve linked billboard float register and independent store scheduling,,,false
-generated_100810,func_150D3360,0x314,0x44813000,0x44817000,-,-,Preserve linked billboard float register and independent store scheduling,,,false
-generated_100810,func_150D3360,0x318,0x3C010000,0x3C014348,R_MIPS_HI16:D_800A09E8,-,Preserve linked billboard float register and independent store scheduling,,,false
-generated_100810,func_150D3360,0x31C,0xC4220000,0x44813000,R_MIPS_LO16:D_800A09E8,-,Preserve linked billboard float register and independent store scheduling,,,false
+generated_100810,func_150D3360,0x310,0x3C010000,0x3C0142C8,R_MIPS_HI16:D_800A09E8,-,Preserve linked billboard float register and independent store scheduling,,,false
+generated_100810,func_150D3360,0x314,0xC4220000,0x44817000,R_MIPS_LO16:D_800A09E8,-,Preserve linked billboard float register and independent store scheduling,,,false
 generated_100810,func_150D3360,0x39C,0xAFAC01A0,0xE7A20164,-,-,Preserve linked billboard float register and independent store scheduling,,,false
 generated_100810,func_150D3360,0x3A0,0xAFA001A4,0xE7A20168,-,-,Preserve linked billboard float register and independent store scheduling,,,false
 generated_100810,func_150D3360,0x3A4,0xA7A001B2,0xE7A2016C,-,-,Preserve linked billboard float register and independent store scheduling,,,false
@@ -72694,9 +72692,8 @@ generated_100810,func_150D3360,0x3F8,0xE7AC0164,0xA3A80118,-,-,Preserve linked b
 generated_100810,func_150D3360,0x3FC,0xE7AC0168,0xA3A90119,-,-,Preserve linked billboard float register and independent store scheduling,,,false
 generated_100810,func_150D3360,0x400,0xE7AC016C,0xA3AA011A,-,-,Preserve linked billboard float register and independent store scheduling,,,false
 generated_100810,func_150D3360,0x404,0xE7AE0120,0xA3AB011B,-,-,Preserve linked billboard float register and independent store scheduling,,,false
-generated_100810,func_150D3360,0x40C,0xE7A60160,0xE7AE0120,-,-,Preserve linked billboard float register and independent store scheduling,,,false
-generated_100810,func_150D3360,0x410,0xE7A20170,0x27AD01EC,-,-,Preserve linked billboard float register and independent store scheduling,,,false
-generated_100810,func_150D3360,0x414,0xE7A20174,0xE7A60160,-,-,Preserve linked billboard float register and independent store scheduling,,,false
+generated_100810,func_150D3360,0x40C,0xE7A20170,0xE7AE0120,-,-,Preserve linked billboard float register and independent store scheduling,,,false
+generated_100810,func_150D3360,0x410,0xE7A20174,0x27AD01EC,-,-,Preserve linked billboard float register and independent store scheduling,,,false
 generated_100810,func_150D3360,0x48C,0xAFAF0148,0xE7A0013C,-,-,Preserve linked billboard float register and independent store scheduling,,,false
 generated_100810,func_150D3360,0x490,0xA3AE014C,0xE7A00140,-,-,Preserve linked billboard float register and independent store scheduling,,,false
 generated_100810,func_150D3360,0x494,0xA3AC014D,0xE7A00144,-,-,Preserve linked billboard float register and independent store scheduling,,,false

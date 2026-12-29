@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game billboard offsets - 2026-12-29
+
+[Note 4924](WORKING_NOTES/4924-game-billboard-offsets-20261229.md) removes three modifying guards from attachActorBillboardPair. Game now has 68,896 of 75,941 guard rows. Overall, 73,090 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Game number popup scale - 2026-12-29
 
 [Note 4923](WORKING_NOTES/4923-game-number-popup-scale-20261229.md) removes 23 modifying guards from createNumberPopup. Game now has 68,899 of 75,944 guard rows. Overall, 73,093 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
