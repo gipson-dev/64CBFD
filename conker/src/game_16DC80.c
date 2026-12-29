@@ -253,10 +253,8 @@ void func_151412BC(void) {
     s32 x;
     s32 y;
     u32 flags;
-    row = D_800DCE50;
-    do {
-        bucket = 0;
-        do {
+    for (row = D_800DCE50; ;) {
+        for (bucket = 0; bucket < 4; bucket++) {
             node = ((u8 **)row)[((s32 *)&D_800A5168)[bucket]];
             if (node != NULL) {
                 do {
@@ -286,10 +284,12 @@ void func_151412BC(void) {
                     node = *(u8 **)(node + 8);
                 } while (node != NULL);
             }
-            bucket++;
-        } while (bucket < 4);
+        }
         row += 0x1A0;
-    } while (row != (u8 *)&D_800DD190);
+        if (row == (u8 *)&D_800DD190) {
+            break;
+        }
+    }
 }
 
 void func_1514143C(struct210 *object) {

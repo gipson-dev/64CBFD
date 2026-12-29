@@ -810,6 +810,7 @@
 
 #define func_1518A214 applyDescriptorSubtypeAppearance
 
+#define func_151412BC updateObjectGridChannels
 #define func_1514143C copyObjectPositionToVertex
 
 #define func_1518F7C4 advanceRandomizedAttachmentStep

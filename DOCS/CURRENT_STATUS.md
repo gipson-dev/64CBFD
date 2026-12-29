@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game grid channel - 2026-12-28
+
+[Note 4783](WORKING_NOTES/4783-game-grid-channel-20261228.md) reduces updateObjectGridChannels from 43 guards to 37. The remaining 79,378 rows cover 886 functions. All 5,919 linked functions and the complete US ROM match.
+
 ## Game ring list - 2026-12-28
 
 [Note 4782](WORKING_NOTES/4782-game-ring-list-20261228.md) reduces applyRingHitsToObjectLists from ten guards to eight. The remaining 79,384 rows cover 886 functions. All 5,919 linked functions and the complete US ROM match.
