@@ -1,4 +1,4 @@
-"""Rebuild the highest triangle query and check every US instruction and binding."""
+"""Rebuild the triangle height queries and check every US instruction and binding."""
 import csv
 from pathlib import Path
 import shlex
@@ -9,6 +9,8 @@ import tempfile
 from verify_ido_slots import GAME, payload
 from tools.experiments.game_actor_state_tick_integration import elf_slot_offset, symbol_rows
 from tools.experiments.game_path_heading_turn_roles import bound_blob
+from tools.tests import game_context2_height_pair_oracle as context2
+from tools.tests import game_entity_height_pair_oracle as entity
 from tools.tests import game_highest_height_150450cc_oracle as guest
 
 SOURCE = "src/game/generated_71820.c"
@@ -62,8 +64,51 @@ def verify(raw):
     print(len(cases), "guest cases, 138 direct words and six cursor guards")
 
 
+
+def verify_entity_pair(raw, oracle, size, counts):
+    elf = (GAME / "build/conker.us.elf").read_bytes()
+    symbols = {n: row[1] for _, n, row, _ in symbol_rows(elf) if n}
+    for kind, function in enumerate(oracle.FUNCTIONS):
+        code, refs = payload(raw, function)
+        fitted, bindings = payload(GAME / OBJ, function)
+        assert len(code) == len(fitted) == size
+        # The helper can change the saved selection at sp+0x20.
+        assert struct.unpack_from(">I", code, 0)[0] == 0x27BDFFD8
+        for index, op in ((18, 0xAFA00020), (31, 0x8FA00020)):
+            assert struct.unpack_from(">I", code, 4 * index)[0] & 0xFFE0FFFF == op
+        offsets = [i for i in range(0, size, 4)
+                   if code[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
+        with (GAME / "retail_word_patches.us.csv").open() as stream:
+            rows = [r for r in csv.DictReader(stream) if r["function"] == function]
+        assert len(offsets) == counts[kind]
+        assert [int(r["offset"], 0) for r in rows] == offsets
+        for offset, row in zip(offsets, rows):
+            for data, table, field in ((code, refs, "expected"), (fitted, bindings, "replacement")):
+                assert int(row[field], 0) == int.from_bytes(data[offset:offset+4], "big")
+                names = ";".join(f"{t}:{n}" for t, n in table.get(offset, []))
+                assert row[field + "_relocations"] == (names or "-")
+
+        entry = oracle.ENTRIES[kind]
+        assert symbols[function] == entry
+        start = elf_slot_offset(elf, entry, size)
+        with (GAME / "conker.us.bin").open("rb") as rom:
+            rom.seek(0x7257C + entry - 0x150450CC)
+            linked = struct.pack(f">{size // 4}I", *bound_blob(fitted, bindings, symbols))
+            assert rom.read(size) == elf[start:start+size] == linked
+        cases = oracle.cases(kind)
+        words = oracle.words(raw, kind)
+        for case in cases:
+            machine = oracle.Oracle(words, oracle.fixture(case), case)
+            machine.run()
+            oracle.check(machine, case)
+        print(function, len(cases), "guest cases,", len(offsets), "guards")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Assertions required")
     with tempfile.TemporaryDirectory(dir="/tmp") as directory:
-        verify(compile_owner(Path(directory)))
+        raw = compile_owner(Path(directory))
+        verify(raw)
+        verify_entity_pair(raw, context2, 612, (55, 57))
+        verify_entity_pair(raw, entity, 580, (33, 35))
