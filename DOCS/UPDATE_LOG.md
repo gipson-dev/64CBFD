@@ -1,5 +1,9 @@
 # Update Log
 
+## Game ground rebound - 2026-12-29
+
+[Note 4839](WORKING_NOTES/4839-game-ground-rebound-20261229.md) reduces updateGroundReboundEffect from 26 guards to two. Game has 70,838 guard rows and 4,430 of 5,246 direct matches (84.45%). Overall, 5,051 of 5,919 match directly (85.34%) and 868 use guards. Of 77,987 rows, 74,485 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game actor angular trail - 2026-12-29
 
 [Note 4838](WORKING_NOTES/4838-game-actor-angular-trail-20261229.md) removes all 50 guards from emitActorAngularTrail. Game has 70,862 guard rows and 4,430 of 5,246 direct matches (84.45%). Overall, 5,051 of 5,919 match directly (85.34%) and 868 use guards. Of 78,011 rows, 74,509 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
