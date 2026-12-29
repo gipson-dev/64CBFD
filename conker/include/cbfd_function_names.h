@@ -911,6 +911,7 @@
 #define func_1509B810 insertOrderedScriptNode
 #define func_1509B5AC acquireScriptNode
 #define func_1502B4A8 relocateResourceOffsets
+#define func_1502AB04 installAssetTablePairs
 #define func_1502AC88 lookupCachedAssetOffset
 #define func_15088D58 snapActorToRoute
 #define func_1508855C findActorRouteIndex
