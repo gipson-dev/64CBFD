@@ -927,6 +927,7 @@
 #define func_15153F18 emitAngularTrails
 
 #define func_151D69B4 emitLocalizedAndBandEffects
+#define func_151D6BFC createCashModelAndLabel
 
 #define func_1514FF44 emitBasisBandRequests
 #define func_15150178 emitAngularBandRequests

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game cash model and label schedule - 2026-12-28
+
+[Note 4796](WORKING_NOTES/4796-game-cash-model-label-schedule-20261228.md) reduces createCashModelAndLabel from 84 guards to 9. Game now uses 71,822 guard rows. The project uses 78,986 across 883 functions. All 5,919 linked functions and the full US ROM match.
+
 ## Game band effect schedule - 2026-12-28
 
 [Note 4795](WORKING_NOTES/4795-game-band-effect-schedule-20261228.md) reduces emitLocalizedAndBandEffects from 52 guards to 45. Game now uses 71,897 guard rows. The project uses 79,061 across 883 functions. All 5,919 linked functions and the full US ROM match.

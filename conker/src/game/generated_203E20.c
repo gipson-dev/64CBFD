@@ -180,18 +180,18 @@ void *func_150CFF10(u8, u8 *, s16, s32, s8, u8, u8, s32);
 /* Create the resource and an attached cash label using the live status value. */
 void func_151D6BFC(u8 *actor, u8 channel, s32 owner) {
     CashModel151D6BFC model;
+    u32 product;
     CashText151D6BFC text;
     u8 *event;
     u8 *created;
+    u32 amount;
     s32 state;
 
-    model.beforeDraw = 1;
-    model.afterDraw = -1;
     model.flags = 0x27;
     model.firstTick = -1;
     model.secondTick = 3;
-    model.alpha = 128;
-    model.count = 32;
+    model.beforeDraw = 1;
+    model.afterDraw = -1;
     model.lifetime = 150;
     model.resource = 165;
     model.field0C = 23;
@@ -200,6 +200,8 @@ void func_151D6BFC(u8 *actor, u8 channel, s32 owner) {
     model.field2D = 8;
     model.mode = 1;
     model.width = 0x38;
+    model.alpha = 128;
+    model.count = 32;
     model.field38 = 0;
     model.flags10 = 0;
     model.field2C = 0;
@@ -225,7 +227,8 @@ void func_151D6BFC(u8 *actor, u8 channel, s32 owner) {
     text.payload.identity = actor[0x3B];
     text.payload.fadeStart = 8;
     text.payload.fadeRate = 31;
-    text.payload.amount = (u32)func_150859AC(0, 6);
+    amount = (u32)func_150859AC(0, 6);
+    text.payload.amount = amount;
     event = (u8 *)func_1509B570(0x83);
     if (event != NULL) {
         /* Preserve the retail low-word increment and signed comparison. */
@@ -236,7 +239,8 @@ void func_151D6BFC(u8 *actor, u8 channel, s32 owner) {
             text.payload.amount = 0;
         } else if (state < 3) {
             /* Multiply modulo 32 bits, then divide the signed low word. */
-            text.payload.amount = (u32)((s32)(text.payload.amount * (u32)state) / 3);
+            product = (u32)text.payload.amount * state;
+            text.payload.amount = (u32)((s32)product / 3);
         }
     } else {
         text.payload.amount = 0;
