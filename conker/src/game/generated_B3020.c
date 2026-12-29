@@ -1382,8 +1382,7 @@ s32 func_150888A8(u8 excludedId, u8 recordIndex, s8 alternate) {
     u8 *secondEntry;
 
     excluded = excludedId;
-    selected = 0xFF;
-    fallback = 0xFF;
+    selected = fallback = 0xFF;
     if (alternate != 0) {
         requested = 1;
     } else {
@@ -1391,10 +1390,11 @@ s32 func_150888A8(u8 excludedId, u8 recordIndex, s8 alternate) {
     }
     record = D_800D2350 + recordIndex * 0x10;
     firstCandidate = record[9];
-    if (firstCandidate != 0xFF && excluded != firstCandidate) {
+    if (0xFF != firstCandidate && excluded != firstCandidate) {
         firstEntry = D_800D2350 + firstCandidate * 0x10;
         if (firstEntry[0xE] == 0) {
-            if (requested != firstEntry[0xF]) {
+            kind = firstEntry[0xF];
+            if (requested != kind) {
                 selected = firstCandidate & 0xFF;
             } else {
                 fallback = firstCandidate & 0xFF;

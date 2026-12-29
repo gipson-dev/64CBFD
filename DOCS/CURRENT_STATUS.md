@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game route neighbor registers - 2026-12-28
+
+[Note 4805](WORKING_NOTES/4805-game-route-neighbor-registers-20261228.md) removes eight guards from selectRouteNeighbor. Game uses 71,682 guard rows. Overall, 75,335 of 78,837 rows modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game command glyph lookup - 2026-12-28
 
 [Note 4804](WORKING_NOTES/4804-game-command-glyph-lookup-20261228.md) removes three guards from lookupCommandGlyph. Game uses 71,690 guard rows. Overall, 75,343 of 78,845 rows modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
