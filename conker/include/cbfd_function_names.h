@@ -1275,5 +1275,6 @@
 #define func_1515A78C queryEffectFloorAndEmitContact
 #define func_151A4638 spawnInverseMotionEffect
 #define func_151A4A38 emitAttachedPointEffects
+#define func_151B09BC createOwnerTrailRecord
 
 #endif

@@ -240,18 +240,18 @@ void *memcpy(void *, const void *, u32);
 u8 *func_151B09BC(u8 *owner, u8 *source, s16 duration, u8 channel, s32 context) {
     u8 *created;
     OwnerRecord151B09BC record;
-    OwnerBinding151B09BC binding;
     s32 type;
     s16 chosenDuration;
     u8 countdown;
+    OwnerBinding151B09BC binding;
     s32 i;
 
     if (owner == NULL) return NULL;
     type = source != NULL ? ((source[4] == 0x53 || source[4] == 0xA5) ? 4 : func_15134070(source)) : 4;
     if (type == 99) return NULL;
-    type = D_800A3FE6[type * 16]; /* Category replaces the consumed table index. */
-    if (type == 2) return NULL;
-    if (type == 1) record.selector = 1;
+    i = D_800A3FE6[type * 16]; /* The category is consumed before the clear loop. */
+    if (i == 2) return NULL;
+    if (i == 1) record.selector = 1;
     else record.selector = 0;
     binding.owner = owner;
     binding.identity = owner[0x3B];
@@ -260,8 +260,8 @@ u8 *func_151B09BC(u8 *owner, u8 *source, s16 duration, u8 channel, s32 context) 
     if (duration == -1) chosenDuration = 300;
     else { chosenDuration = duration; countdown = 1; }
     record.owner = owner;
-    record.identity = owner[0x3B];
     record.zero90 = 0.0f;
+    record.identity = owner[0x3B];
     record.zeroed[0] = 0;
     record.zeroed[1] = 0;
     record.zeroed[2] = 0;
@@ -272,10 +272,11 @@ u8 *func_151B09BC(u8 *owner, u8 *source, s16 duration, u8 channel, s32 context) 
     record.zeroed[7] = 0;
     record.zeroed[8] = 0;
     record.zeroed[9] = 0;
-    for (i = 0; i < 8; i++) {
-        record.groups[i][0] = 0;
-        record.groups[i][1] = 0;
-        record.groups[i][2] = 0;
+    /* Bias the index by three rows to keep the IDO unrolled cursor at sp+0x68. */
+    for (i = 3; i < 11; i++) {
+        record.groups[i - 3][0] = 0;
+        record.groups[i - 3][1] = 0;
+        record.groups[i - 3][2] = 0;
     }
     created = func_151491F4(chosenDuration, -1, 19, countdown, 15, sizeof(record), channel, context);
     if (created != NULL) memcpy(created + 0x28, &record, sizeof(record));

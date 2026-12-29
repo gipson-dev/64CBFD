@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game owner record - 2026-12-28
+
+[Note 4781](WORKING_NOTES/4781-game-owner-record-20261228.md) reduces createOwnerTrailRecord from 33 guards to eight. The remaining 79,386 rows cover 886 functions. All 5,919 linked functions and the complete US ROM match.
+
 ## Game attached emission - 2026-12-28
 
 [Note 4780](WORKING_NOTES/4780-game-attached-emission-20261228.md) removes both guards from emitAttachedPointEffects. Game reaches 4,413 / 5,246 guard-free and the overall count reaches 5,033 / 5,919 (85.03%). The remaining 79,411 rows cover 886 functions. All 5,919 linked functions and the complete US ROM match.
