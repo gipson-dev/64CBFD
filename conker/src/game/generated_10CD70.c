@@ -52,8 +52,8 @@ void func_150DF920(s32 view) {
         selector = 7;
         if (actor != NULL) {
             func_150A2864(effectSlot, 0);
-            y = actor->y_position + 200.0f;
             x = actor->x_position;
+            y = actor->y_position + 200.0f;
             z = actor->z_position;
             ix = (s32)x;
             iy = (s32)y;
@@ -83,10 +83,10 @@ void func_150DF920(s32 view) {
         cursor = -1;
         do {
             cursor++;
-            opcode = ((Gfx *)((u32)commands + ((u32)cursor << 3)))->dma.cmd;
+            opcode = (commands + cursor)->dma.cmd;
             while (opcode != -3 && opcode != -33) {
                 cursor++;
-                opcode = ((Gfx *)((u32)commands + ((u32)cursor << 3)))->dma.cmd;
+                opcode = (commands + cursor)->dma.cmd;
             }
             if (opcode == -33) {
                 cursor = -1;
@@ -95,7 +95,7 @@ void func_150DF920(s32 view) {
         } while (commands[cursor].words.w1 !=
                  0x02000000U + ((u32)i << 24));
         if (cursor != -1) {
-            while (((Gfx *)((u32)commands + ((u32)cursor << 3)))->dma.cmd != -14) cursor++;
+            while ((commands + cursor)->dma.cmd != -14) cursor++;
             if (cursor != -1) {
                 if (enabled) {
                     word = commands[cursor].words.w0;
@@ -103,7 +103,7 @@ void func_150DF920(s32 view) {
                     lower = word & 0xFFF;
                     lower += (*fade / 16) * (u32)D_800BE9E4;
                 } else {
-                    upper = lower = 2;
+                    lower = upper = 2;
                 }
                 commands[cursor].words.w0 = 0xF2000000U |
                     ((upper & 0xFFF) << 12) | (lower & 0xFFF);

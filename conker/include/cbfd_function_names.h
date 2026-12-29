@@ -1129,6 +1129,7 @@
 
 #define func_150DF820 updateActorWaterState
 
+#define func_150DF920 updateActivityTileOrigins
 #define func_150DFDD0 updateTileFade
 
 #define func_151ED90C createDisplayListResource

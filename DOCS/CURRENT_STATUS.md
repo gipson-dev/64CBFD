@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game activity tile origins - 2026-12-29
+
+[Note 4936](WORKING_NOTES/4936-game-activity-tile-origins-20261229.md) removes eight modifying rows from updateActivityTileOrigins. Game uses 68,740 guard rows across 798 functions. All 5,919 converted functions and the complete US ROM still match.
+
 ## Game category boundary pool - 2026-12-29
 
 [Note 4935](WORKING_NOTES/4935-game-category-boundary-pool-20261229.md) removes six modifying rows from buildCategoryHeightBoundaries. Game uses 68,748 guard rows across 798 functions. All 5,919 converted functions and the complete US ROM still match.
