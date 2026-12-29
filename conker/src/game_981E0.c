@@ -111,7 +111,6 @@ f32 func_1506AD30(struct127 *actor, f32 frame, u8 mode) {
     struct197 *state;
 
     u32 sequence;
-    u8 command;
     u8 allowed;
     s32 filterIndex;
 
@@ -138,7 +137,7 @@ f32 func_1506AD30(struct127 *actor, f32 frame, u8 mode) {
             state = actor->unk2D0;
             sequence = state->animation.sequence;
             if (D_800C35EA == 0 || D_800C365E != 0) {
-                command = ((AnimationEvent1506AD30 *)actor->pad1C4)[actor->unk138].command;
+                u8 command = ((AnimationEvent1506AD30 *)actor->pad1C4)[actor->unk138].command;
                 if (mode) {
                     /* The zero terminator also suppresses an unlisted command. */
                     for (filterIndex = 0; mode; filterIndex++) {

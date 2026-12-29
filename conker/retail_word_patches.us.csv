@@ -32331,14 +32331,6 @@ generated_B21B0,func_15085430,0x21c,0xe6000164,0xe6020164,-,-,Normalize proved a
 generated_B21B0,func_15085430,0x220,0xe6000168,0xe6020168,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
 generated_B21B0,func_15085430,0x224,0xe600016c,0xe602016c,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
 generated_B21B0,func_15085430,0x22c,0xe6000170,0xe6020170,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
-game_981E0,func_1506AD30,0xa0,0x2413000C,0x2414000c,-,-,Exchange saved registers for the event stride and published payload address,,,false
-game_981E0,func_1506AD30,0xa4,0x03130019,0x3140019,-,-,Exchange saved registers for the event stride and published payload address,,,false
-game_981E0,func_1506AD30,0xdc,0x3C140000,0x3c130000,R_MIPS_HI16:D_800D1580,R_MIPS_HI16:D_800D1580,Exchange saved registers for the event stride and published payload address,,,false
-game_981E0,func_1506AD30,0xe4,0x26940000,0x26730000,R_MIPS_LO16:D_800D1580,R_MIPS_LO16:D_800D1580,Exchange saved registers for the event stride and published payload address,,,false
-game_981E0,func_1506AD30,0x110,0xAE890000,0xae690000,-,-,Exchange saved registers for the event stride and published payload address,,,false
-game_981E0,func_1506AD30,0x114,0xC6880000,0xc6680000,-,-,Exchange saved registers for the event stride and published payload address,,,false
-game_981E0,func_1506AD30,0x140,0x01B30019,0x1b40019,-,-,Exchange saved registers for the event stride and published payload address,,,false
-game_981E0,func_1506AD30,0x1d8,0x01530019,0x1540019,-,-,Exchange saved registers for the event stride and published payload address,,,false
 generated_AEB40,func_15084A18,0x3c,0x24130008,0x24120008,-,-,"Normalize resource-expiration register lifetimes, private slots and equivalent loop scheduling",,,false
 generated_AEB40,func_15084A18,0x4c,0x50610062,0x50610061,-,-,"Normalize resource-expiration register lifetimes, private slots and equivalent loop scheduling",,,false
 generated_AEB40,func_15084A18,0x50,0x8fab005c,0x8fa9005c,-,-,"Normalize resource-expiration register lifetimes, private slots and equivalent loop scheduling",,,false

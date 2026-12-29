@@ -45,16 +45,7 @@ def programs(out):
     assert retail == struct.unpack_from(">145I", elf, pos)
     with (C / "retail_word_patches.us.csv").open() as ledger:
         rows = [r for r in csv.DictReader(ledger) if r["function"] == name]
-    # Only s3/s4 differ. Both are saved before use and restored by the epilogue.
-    fields = {40: (16,), 41: (16,), 55: (16,), 57: (21, 16),
-              68: (21,), 69: (21,), 80: (16,), 118: (16,)}
-    assert [int(r["offset"], 0) for r in rows] == [i * 4 for i in fields]
-    words = list(struct.unpack(">145I", raw))
-    for i, shifts in fields.items():
-        for shift in shifts:
-            assert (words[i] >> shift) & 31 in (19, 20)
-            words[i] ^= (19 ^ 20) << shift
-    assert struct.pack(">145I", *words) == fitted
+    assert not rows and raw == fitted and len(raw) == 580
     natural, linked = [tuple(guest.bound_blob(code, refs, syms, elf_order=True))
                        for code in (raw, fitted)]
     assert linked == retail
@@ -121,6 +112,6 @@ if __name__ == "__main__":
         streams = programs(out)
         guest.O = out
         guest.streams = lambda: streams
-        guest.main()
+        guest.main(require_direct=True)
         check_native(out)
         check_callers(streams)

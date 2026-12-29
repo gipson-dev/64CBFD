@@ -1,5 +1,9 @@
 # Update Log
 
+## Game animation event walker direct match - 2026-12-29
+
+[Note 4889](WORKING_NOTES/4889-game-animation-event-walker-direct-20261229.md) removes all eight remaining guards from dispatchDueAnimationEvents. Game now has 69,209 of 76,282 guard rows. Overall, 73,431 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,063 direct matches and 856 guarded functions.
+
 ## Game highest triangle direct match - 2026-12-29
 
 [Note 4888](WORKING_NOTES/4888-game-highest-triangle-direct-20261229.md) removes all six remaining guards from findHighestTriangleAtOrBelowPoint. Game now has 69,217 of 76,290 guard rows. Overall, 73,439 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,062 direct matches and 857 guarded functions.
