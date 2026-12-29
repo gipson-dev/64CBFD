@@ -11924,10 +11924,8 @@ generated_B3020,func_150870D0,0x14C,0xA3A50045,0x00003025,-,-,Schedule cursor by
 generated_B3020,func_150870D0,0x150,0x00003025,0xA3B10046,-,-,Schedule cursor bytes,,,false
 generated_B3020,func_150870D0,0x1D4,0x00009025,0x26940000,-,R_MIPS_LO16:D_8008FD90,Schedule address and offset,,,false
 generated_B3020,func_150870D0,0x1D8,0x26940000,0x00009025,R_MIPS_LO16:D_8008FD90,-,Schedule address and offset,,,false
-generated_B3020,func_150870D0,0x1F4,0xA217002B,0xA21E002B,-,-,Schedule seed and record stores,,,false
-generated_B3020,func_150870D0,0x1F8,0xA216002D,0x93AC004B,-,-,Schedule seed and record stores,,,false
-generated_B3020,func_150870D0,0x1FC,0xA21E002E,0xA216002D,-,-,Schedule seed and record stores,,,false
-generated_B3020,func_150870D0,0x200,0x93AC004B,0xA217002E,-,-,Schedule seed and record stores,,,false
+generated_B3020,func_150870D0,0x1F4,0xA217002B,0xA21E002B,-,-,Use the retail seed register for the route record,,,false
+generated_B3020,func_150870D0,0x200,0xA21E002E,0xA217002E,-,-,Use the retail seed register for the route record,,,false
 generated_B3020,func_15087350,0x0,0x27BDFE38,0x27BDFE38,-,-,Normalize source-derived route update output word 0; closed complete layout,,,false
 generated_B3020,func_15087350,0x4,0xAFBF0044,0xAFBF0044,-,-,Normalize source-derived route update output word 1; closed complete layout,,,false
 generated_B3020,func_15087350,0x8,0xAFB40040,0xAFB40040,-,-,Normalize source-derived route update output word 2; closed complete layout,,,false

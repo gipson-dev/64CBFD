@@ -695,9 +695,9 @@ void func_150870D0(s32 key, s32 playerCount, s32 extraCount) {
                     record = offset + D_800872A0;
                     func_15088824(record);
                     record[0x2B] = neighbor0;
+                    record[0x2C] = scratch.seed[3];
                     record[0x2D] = selected;
                     record[0x2E] = neighbor1;
-                    record[0x2C] = scratch.seed[3];
                     if (i < D_800D2398) {
                         record[0x31] = i;
                     }
