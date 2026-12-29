@@ -80,7 +80,11 @@ def verify_entity_pair(raw, oracle, size, counts):
                    if code[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
         with (GAME / "retail_word_patches.us.csv").open() as stream:
             rows = [r for r in csv.DictReader(stream) if r["function"] == function]
+        # Both pairs now match through the last vertex store and loop delay slot.
+        assert code[:84 * 4] == fitted[:84 * 4]
         assert len(offsets) == counts[kind]
+        if oracle is entity:
+            assert offsets == [4 * i for i in range(84, 91)]
         assert [int(r["offset"], 0) for r in rows] == offsets
         for offset, row in zip(offsets, rows):
             for data, table, field in ((code, refs, "expected"), (fitted, bindings, "replacement")):
@@ -110,5 +114,5 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory(dir="/tmp") as directory:
         raw = compile_owner(Path(directory))
         verify(raw)
-        verify_entity_pair(raw, context2, 612, (55, 57))
-        verify_entity_pair(raw, entity, 580, (33, 35))
+        verify_entity_pair(raw, context2, 612, (39, 41))
+        verify_entity_pair(raw, entity, 580, (7, 7))

@@ -676,7 +676,6 @@ s32 func_15045880(f32 *position, f32 threshold, s32 *input, HeightResult71820 *r
     f32 height;
     HeightCandidate71820 *candidate;
     QueryTriangle71820 *triangle;
-    QueryVertex71820 **vertexPointers;
     s32 vertexOffset;
     HeightEntity71820 *entity;
     u32 *metadataTable;
@@ -697,10 +696,9 @@ s32 func_15045880(f32 *position, f32 threshold, s32 *input, HeightResult71820 *r
     if (selected != -1) {
         candidate = &D_800D3300[selected];
         triangle = candidate->triangle;
-        vertexPointers = triangle->vertices;
         vertexOffset = candidate->vertexIndex;
         for (vertexSlot = 0; vertexSlot != 3; vertexSlot++) {
-            QueryVertex71820 *vertex = (QueryVertex71820 *)((u8 *)vertexPointers[vertexSlot] + vertexOffset);
+            QueryVertex71820 *vertex = (QueryVertex71820 *)((u8 *)triangle->vertices[vertexSlot] + vertexOffset);
             result->vertices[vertexSlot * 3] = vertex->x;
             result->vertices[vertexSlot * 3 + 1] = vertex->y;
             result->vertices[vertexSlot * 3 + 2] = vertex->z;
@@ -746,7 +744,6 @@ s32 func_15045AE4(f32 *position, f32 threshold, s32 *input, HeightResult71820 *r
     f32 height;
     HeightCandidate71820 *candidate;
     QueryTriangle71820 *triangle;
-    QueryVertex71820 **vertexPointers;
     s32 vertexOffset;
     HeightEntity71820 *entity;
     u32 *metadataTable;
@@ -767,10 +764,9 @@ s32 func_15045AE4(f32 *position, f32 threshold, s32 *input, HeightResult71820 *r
     if (selected != -1) {
         candidate = &D_800D3300[selected];
         triangle = candidate->triangle;
-        vertexPointers = triangle->vertices;
         vertexOffset = candidate->vertexIndex;
         for (vertexSlot = 0; vertexSlot != 3; vertexSlot++) {
-            QueryVertex71820 *vertex = (QueryVertex71820 *)((u8 *)vertexPointers[vertexSlot] + vertexOffset);
+            QueryVertex71820 *vertex = (QueryVertex71820 *)((u8 *)triangle->vertices[vertexSlot] + vertexOffset);
             result->vertices[vertexSlot * 3] = vertex->x;
             result->vertices[vertexSlot * 3 + 1] = vertex->y;
             result->vertices[vertexSlot * 3 + 2] = vertex->z;
@@ -814,7 +810,6 @@ s32 func_15045D48(f32 *position, f32 threshold, s32 *input, HeightResult71820 *r
     f32 height;
     HeightCandidate71820 *candidate;
     QueryTriangle71820 *triangle;
-    QueryVertex71820 **vertexPointers;
     s32 vertexOffset;
     HeightEntity71820 *entity;
     u32 *metadataTable;
@@ -833,10 +828,9 @@ s32 func_15045D48(f32 *position, f32 threshold, s32 *input, HeightResult71820 *r
     if (selected != -1) {
         candidate = &D_800D3300[selected];
         triangle = candidate->triangle;
-        vertexPointers = triangle->vertices;
         vertexOffset = candidate->vertexIndex;
         for (vertexSlot = 0; vertexSlot != 3; vertexSlot++) {
-            QueryVertex71820 *vertex = (QueryVertex71820 *)((u8 *)vertexPointers[vertexSlot] + vertexOffset);
+            QueryVertex71820 *vertex = (QueryVertex71820 *)((u8 *)triangle->vertices[vertexSlot] + vertexOffset);
             result->vertices[vertexSlot * 3] = vertex->x;
             result->vertices[vertexSlot * 3 + 1] = vertex->y;
             result->vertices[vertexSlot * 3 + 2] = vertex->z;
@@ -851,10 +845,10 @@ s32 func_15045D48(f32 *position, f32 threshold, s32 *input, HeightResult71820 *r
             result->metadata = entity->metadata;
         }
         result->flags |= 6;
-        result->state = 3;
         if ((entity->flags & 0x80) == 0x80) {
             result->flags |= 1;
         }
+        result->state = 3;
         if (result->height <= threshold) {
             result->flags |= 2;
             return 1;
@@ -874,7 +868,6 @@ s32 func_15045F8C(f32 *position, f32 threshold, s32 *input, HeightResult71820 *r
     f32 height;
     HeightCandidate71820 *candidate;
     QueryTriangle71820 *triangle;
-    QueryVertex71820 **vertexPointers;
     s32 vertexOffset;
     HeightEntity71820 *entity;
     u32 *metadataTable;
@@ -893,10 +886,9 @@ s32 func_15045F8C(f32 *position, f32 threshold, s32 *input, HeightResult71820 *r
     if (selected != -1) {
         candidate = &D_800D3300[selected];
         triangle = candidate->triangle;
-        vertexPointers = triangle->vertices;
         vertexOffset = candidate->vertexIndex;
         for (vertexSlot = 0; vertexSlot != 3; vertexSlot++) {
-            QueryVertex71820 *vertex = (QueryVertex71820 *)((u8 *)vertexPointers[vertexSlot] + vertexOffset);
+            QueryVertex71820 *vertex = (QueryVertex71820 *)((u8 *)triangle->vertices[vertexSlot] + vertexOffset);
             result->vertices[vertexSlot * 3] = vertex->x;
             result->vertices[vertexSlot * 3 + 1] = vertex->y;
             result->vertices[vertexSlot * 3 + 2] = vertex->z;
@@ -912,10 +904,10 @@ s32 func_15045F8C(f32 *position, f32 threshold, s32 *input, HeightResult71820 *r
             result->metadata = entity->metadata;
         }
         result->flags |= 6;
-        result->state = 3;
         if ((entity->flags & 0x80) == 0x80) {
             result->flags |= 1;
         }
+        result->state = 3;
         if (threshold <= result->height) {
             result->flags |= 2;
             return 1;

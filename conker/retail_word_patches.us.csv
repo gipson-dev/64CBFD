@@ -17639,91 +17639,21 @@ generated_71820,func_150450CC,0x178,0x84580002,0xA4780006,-,-,Normalize coordina
 generated_71820,func_150450CC,0x17C,0xA4780000,0x84590004,-,-,Normalize coordinate-cursor update and preserve its effective halfword addresses,,,false
 generated_71820,func_150450CC,0x180,0x84590004,0xA4790008,-,-,Normalize coordinate-cursor update and preserve its effective halfword addresses,,,false
 generated_71820,func_150450CC,0x188,0xA4790002,0x24630006,-,-,Normalize coordinate-cursor update and preserve its effective halfword addresses,,,false
-generated_71820,func_15045D48,0x028,0x2409FFFF,0x2408FFFF,-,-,Close entity-query register roles,,,false
-generated_71820,func_15045D48,0x048,0xAFA90020,0xAFA80020,-,-,Close entity-query register roles,,,false
-generated_71820,func_15045D48,0x07C,0x8FA90020,0x8FA80020,-,-,Close entity-query register roles,,,false
-generated_71820,func_15045D48,0x0D8,0x00604825,0x00604025,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045D48,0x0F4,0x1121004A,0x1101004A,-,-,Close entity-query register roles,,,false
-generated_71820,func_15045D48,0x0F8,0x00096100,0x00086100,-,-,Close entity-query register roles,,,false
-generated_71820,func_15045D48,0x104,0x018D5021,0x018D4821,-,-,Close entity-query register roles,,,false
-generated_71820,func_15045D48,0x108,0x8D470004,0x8D2A0004,-,-,Close entity-query register roles,,,false
-generated_71820,func_15045D48,0x10C,0x8D480008,0x8D270008,-,-,Close entity-query register roles,,,false
-generated_71820,func_15045D48,0x11C,0x00E02825,0x01402825,-,-,Close entity-query register roles,,,false
-generated_71820,func_15045D48,0x128,0x24630006,0x24A50004,-,-,Preserve entity-query effective addresses and per-path publication schedule,,,false
-generated_71820,func_15045D48,0x12C,0x01C81021,0x01C71021,-,-,Preserve entity-query effective addresses and per-path publication schedule,,,false
-generated_71820,func_15045D48,0x134,0xA46FFFFE,0xA46F0004,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045D48,0x13C,0xA4780000,0xA4780006,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045D48,0x144,0xA4790002,0xA4790008,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045D48,0x14C,0x24A50004,0x24630006,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045D48,0x150,0x8D4B000C,0x8D23000C,-,-,Close entity-query register roles,,,false
+generated_71820,func_15045D48,0x150,0x8D2B000C,0x8D23000C,-,-,Preserve entity height register allocation and cursor scheduling,,,false
 generated_71820,func_15045D48,0x154,0x3C0D0000,0x3C0C0000,R_MIPS_HI16:D_800DBEF4,R_MIPS_HI16:D_800DBEF4,Close entity-query register roles,,,false
 generated_71820,func_15045D48,0x158,0x8DAD0000,0x8D8C0000,R_MIPS_LO16:D_800DBEF4,R_MIPS_LO16:D_800DBEF4,Close entity-query register roles,,,false
 generated_71820,func_15045D48,0x15C,0x000B6080,0x00035880,-,-,Close entity-query register roles,,,false
 generated_71820,func_15045D48,0x160,0x018B6021,0x01635821,-,-,Close entity-query register roles,,,false
 generated_71820,func_15045D48,0x164,0x000C6140,0x000B5940,-,-,Close entity-query register roles,,,false
 generated_71820,func_15045D48,0x168,0x018D1021,0x016C1021,-,-,Close entity-query register roles,,,false
-generated_71820,func_15045D48,0x18C,0x00EE7823,0x014E7823,-,-,Close entity-query register roles,,,false
-generated_71820,func_15045D48,0x1C0,0x24190003,0x24010080,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045D48,0x1C4,0xA219001D,0x240E0003,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045D48,0x1D0,0x904B006F,0x9059006F,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045D48,0x1D4,0x24010080,0x370D0001,-,-,Preserve entity-query effective addresses and per-path publication schedule,,,false
-generated_71820,func_15045D48,0x1D8,0x370E0001,0x332B0080,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045D48,0x1DC,0x316C0080,0x55610003,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045D48,0x1E0,0x55810003,0xA20E001D,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045D48,0x1E4,0xC7AA002C,0xA20D001C,-,-,Preserve entity-query effective addresses and per-path publication schedule,,,false
-generated_71820,func_15045D48,0x1E8,0xA20E001C,0xA20E001D,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045F8C,0x028,0x2409FFFF,0x2408FFFF,-,-,Close entity-query register roles,,,false
-generated_71820,func_15045F8C,0x048,0xAFA90020,0xAFA80020,-,-,Close entity-query register roles,,,false
-generated_71820,func_15045F8C,0x07C,0x8FA90020,0x8FA80020,-,-,Close entity-query register roles,,,false
-generated_71820,func_15045F8C,0x0D8,0x00604825,0x00604025,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045F8C,0x0F4,0x1121004A,0x1101004A,-,-,Close entity-query register roles,,,false
-generated_71820,func_15045F8C,0x0F8,0x00096100,0x00086100,-,-,Close entity-query register roles,,,false
-generated_71820,func_15045F8C,0x104,0x018D5021,0x018D4821,-,-,Close entity-query register roles,,,false
-generated_71820,func_15045F8C,0x108,0x8D470004,0x8D2A0004,-,-,Close entity-query register roles,,,false
-generated_71820,func_15045F8C,0x10C,0x8D480008,0x8D270008,-,-,Close entity-query register roles,,,false
-generated_71820,func_15045F8C,0x11C,0x00E02825,0x01402825,-,-,Close entity-query register roles,,,false
-generated_71820,func_15045F8C,0x128,0x24630006,0x24A50004,-,-,Preserve entity-query effective addresses and per-path publication schedule,,,false
-generated_71820,func_15045F8C,0x12C,0x01C81021,0x01C71021,-,-,Preserve entity-query effective addresses and per-path publication schedule,,,false
-generated_71820,func_15045F8C,0x134,0xA46FFFFE,0xA46F0004,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045F8C,0x13C,0xA4780000,0xA4780006,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045F8C,0x144,0xA4790002,0xA4790008,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045F8C,0x14C,0x24A50004,0x24630006,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045F8C,0x150,0x8D4B000C,0x8D23000C,-,-,Close entity-query register roles,,,false
+generated_71820,func_15045F8C,0x150,0x8D2B000C,0x8D23000C,-,-,Preserve entity height register allocation and cursor scheduling,,,false
 generated_71820,func_15045F8C,0x154,0x3C0D0000,0x3C0C0000,R_MIPS_HI16:D_800DBEF4,R_MIPS_HI16:D_800DBEF4,Close entity-query register roles,,,false
 generated_71820,func_15045F8C,0x158,0x8DAD0000,0x8D8C0000,R_MIPS_LO16:D_800DBEF4,R_MIPS_LO16:D_800DBEF4,Close entity-query register roles,,,false
 generated_71820,func_15045F8C,0x15C,0x000B6080,0x00035880,-,-,Close entity-query register roles,,,false
 generated_71820,func_15045F8C,0x160,0x018B6021,0x01635821,-,-,Close entity-query register roles,,,false
 generated_71820,func_15045F8C,0x164,0x000C6140,0x000B5940,-,-,Close entity-query register roles,,,false
 generated_71820,func_15045F8C,0x168,0x018D1021,0x016C1021,-,-,Close entity-query register roles,,,false
-generated_71820,func_15045F8C,0x18C,0x00EE7823,0x014E7823,-,-,Close entity-query register roles,,,false
-generated_71820,func_15045F8C,0x1C0,0x24190003,0x24010080,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045F8C,0x1C4,0xA219001D,0x240E0003,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045F8C,0x1D0,0x904B006F,0x9059006F,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045F8C,0x1D4,0x24010080,0x370D0001,-,-,Preserve entity-query effective addresses and per-path publication schedule,,,false
-generated_71820,func_15045F8C,0x1D8,0x370E0001,0x332B0080,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045F8C,0x1DC,0x316C0080,0x55610003,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045F8C,0x1E0,0x55810003,0xA20E001D,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045F8C,0x1E4,0xC60A0000,0xA20D001C,-,-,Preserve entity-query effective addresses and per-path publication schedule,,,false
-generated_71820,func_15045F8C,0x1E8,0xA20E001C,0xA20E001D,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045F8C,0x1EC,0xC60A0000,0xC7B0002C,-,-,Preserve entity-query effective addresses and per-path publication schedule,,,false
-generated_71820,func_15045F8C,0x1F0,0xC7B0002C,0xC60A0000,-,-,Preserve entity-query effective addresses and per-path publication schedule,,,false
-generated_71820,func_15045880,0x028,0x2409FFFF,0x2408FFFF,-,-,Close context2 query register roles,,,false
-generated_71820,func_15045880,0x048,0xAFA90020,0xAFA80020,-,-,Close context2 query register roles,,,false
-generated_71820,func_15045880,0x07C,0x8FA90020,0x8FA80020,-,-,Close context2 query register roles,,,false
-generated_71820,func_15045880,0x0D8,0x00604825,0x00604025,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045880,0x0F4,0x11210052,0x11010052,-,-,Close context2 query register roles,,,false
-generated_71820,func_15045880,0x0F8,0x00096100,0x00086100,-,-,Close context2 query register roles,,,false
-generated_71820,func_15045880,0x104,0x018D5021,0x018D4821,-,-,Close context2 query register roles,,,false
-generated_71820,func_15045880,0x108,0x8D470004,0x8D2A0004,-,-,Close context2 query register roles,,,false
-generated_71820,func_15045880,0x10C,0x8D480008,0x8D270008,-,-,Close context2 query register roles,,,false
-generated_71820,func_15045880,0x11C,0x00E02825,0x01402825,-,-,Close context2 query register roles,,,false
-generated_71820,func_15045880,0x128,0x24630006,0x24A50004,-,-,Preserve context2 vertex effective addresses and loop schedule,,,false
-generated_71820,func_15045880,0x12C,0x01C81021,0x01C71021,-,-,Preserve context2 vertex effective addresses and loop schedule,,,false
-generated_71820,func_15045880,0x134,0xA46FFFFE,0xA46F0004,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045880,0x13C,0xA4780000,0xA4780006,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045880,0x144,0xA4790002,0xA4790008,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045880,0x14C,0x24A50004,0x24630006,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045880,0x150,0x8D43000C,0x8D22000C,-,-,Preserve entity height register allocation and cursor scheduling,,,false
+generated_71820,func_15045880,0x150,0x8D23000C,0x8D22000C,-,-,Preserve entity height register allocation and cursor scheduling,,,false
 generated_71820,func_15045880,0x15C,0x00650019,0x00450019,-,-,Preserve entity height register allocation and cursor scheduling,,,false
 generated_71820,func_15045880,0x168,0x3C0D0000,0x3C0E0000,R_MIPS_HI16:D_800DBE3C,R_MIPS_HI16:D_800DBE3C,Preserve entity height register allocation and cursor scheduling,,,false
 generated_71820,func_15045880,0x170,0x016C1021,0x016C6821,-,-,Preserve entity height register allocation and cursor scheduling,,,false
@@ -17734,7 +17664,7 @@ generated_71820,func_15045880,0x180,0x8C4D0040,0x5080000F,-,-,Preserve entity he
 generated_71820,func_15045880,0x184,0x8DAD0000,0x8C6E0040,R_MIPS_LO16:D_800DBE3C,-,Preserve entity height register allocation and cursor scheduling,,,false
 generated_71820,func_15045880,0x188,0x2401000C,0x8DCE0000,-,R_MIPS_LO16:D_800DBE3C,Close cached entity roles and metadata branch edges,,,false
 generated_71820,func_15045880,0x18C,0x94580058,0x2401000C,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045880,0x190,0x00ED7023,0x95B90058,-,-,Preserve entity height register allocation and cursor scheduling,,,false
+generated_71820,func_15045880,0x190,0x014D7023,0x95B90058,-,-,Preserve entity height register allocation and cursor scheduling,,,false
 generated_71820,func_15045880,0x194,0x01C1001A,0x014E7823,-,-,Preserve entity height register allocation and cursor scheduling,,,false
 generated_71820,func_15045880,0x198,0x00007812,0x01E1001A,-,-,Preserve entity height register allocation and cursor scheduling,,,false
 generated_71820,func_15045880,0x19C,0x01F81823,0x0000C012,-,-,Preserve entity height register allocation and cursor scheduling,,,false
@@ -17749,7 +17679,7 @@ generated_71820,func_15045880,0x1BC,0x9202001C,0x8C6E0040,-,-,Preserve entity he
 generated_71820,func_15045880,0x1C0,0x24010080,0xAE0E0018,-,-,Close cached entity roles and metadata branch edges,,,false
 generated_71820,func_15045880,0x1C4,0x344E0006,0x920F001C,-,-,Preserve entity height register allocation and cursor scheduling,,,false
 generated_71820,func_15045880,0x1C8,0xA20E001C,0x35F80006,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045880,0x1CC,0x8D58000C,0xA218001C,-,-,Preserve entity height register allocation and cursor scheduling,,,false
+generated_71820,func_15045880,0x1CC,0x8D38000C,0xA218001C,-,-,Preserve entity height register allocation and cursor scheduling,,,false
 generated_71820,func_15045880,0x1D0,0x8CCF0000,0x8D22000C,-,-,Preserve entity height register allocation and cursor scheduling,,,false
 generated_71820,func_15045880,0x1D4,0x03050019,0x8CD90000,-,-,Preserve entity height register allocation and cursor scheduling,,,false
 generated_71820,func_15045880,0x1D8,0x35D80001,0x24010080,-,-,Preserve entity height register allocation and cursor scheduling,,,false
@@ -17762,23 +17692,7 @@ generated_71820,func_15045880,0x1F4,0x55A10005,0x55C10005,-,-,Preserve entity he
 generated_71820,func_15045880,0x1FC,0xA218001C,0x920F001C,-,-,Preserve entity height register allocation and cursor scheduling,,,false
 generated_71820,func_15045880,0x200,0x10000002,0x35F80001,-,-,Preserve late entity reloads and flags forwarding/state edges,,,false
 generated_71820,func_15045880,0x204,0xA20F001D,0xA218001C,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045AE4,0x028,0x2409FFFF,0x2408FFFF,-,-,Close context2 query register roles,,,false
-generated_71820,func_15045AE4,0x048,0xAFA90020,0xAFA80020,-,-,Close context2 query register roles,,,false
-generated_71820,func_15045AE4,0x07C,0x8FA90020,0x8FA80020,-,-,Close context2 query register roles,,,false
-generated_71820,func_15045AE4,0x0D8,0x00604825,0x00604025,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045AE4,0x0F4,0x11210052,0x11010052,-,-,Close context2 query register roles,,,false
-generated_71820,func_15045AE4,0x0F8,0x00096100,0x00086100,-,-,Close context2 query register roles,,,false
-generated_71820,func_15045AE4,0x104,0x018D5021,0x018D4821,-,-,Close context2 query register roles,,,false
-generated_71820,func_15045AE4,0x108,0x8D470004,0x8D2A0004,-,-,Close context2 query register roles,,,false
-generated_71820,func_15045AE4,0x10C,0x8D480008,0x8D270008,-,-,Close context2 query register roles,,,false
-generated_71820,func_15045AE4,0x11C,0x00E02825,0x01402825,-,-,Close context2 query register roles,,,false
-generated_71820,func_15045AE4,0x128,0x24630006,0x24A50004,-,-,Preserve context2 vertex effective addresses and loop schedule,,,false
-generated_71820,func_15045AE4,0x12C,0x01C81021,0x01C71021,-,-,Preserve context2 vertex effective addresses and loop schedule,,,false
-generated_71820,func_15045AE4,0x134,0xA46FFFFE,0xA46F0004,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045AE4,0x13C,0xA4780000,0xA4780006,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045AE4,0x144,0xA4790002,0xA4790008,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045AE4,0x14C,0x24A50004,0x24630006,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045AE4,0x150,0x8D43000C,0x8D22000C,-,-,Preserve entity height register allocation and cursor scheduling,,,false
+generated_71820,func_15045AE4,0x150,0x8D23000C,0x8D22000C,-,-,Preserve entity height register allocation and cursor scheduling,,,false
 generated_71820,func_15045AE4,0x15C,0x00650019,0x00450019,-,-,Preserve entity height register allocation and cursor scheduling,,,false
 generated_71820,func_15045AE4,0x168,0x3C0D0000,0x3C0E0000,R_MIPS_HI16:D_800DBE3C,R_MIPS_HI16:D_800DBE3C,Preserve entity height register allocation and cursor scheduling,,,false
 generated_71820,func_15045AE4,0x170,0x016C1021,0x016C6821,-,-,Preserve entity height register allocation and cursor scheduling,,,false
@@ -17789,7 +17703,7 @@ generated_71820,func_15045AE4,0x180,0x8C4D0040,0x5080000F,-,-,Preserve entity he
 generated_71820,func_15045AE4,0x184,0x8DAD0000,0x8C6E0040,R_MIPS_LO16:D_800DBE3C,-,Preserve entity height register allocation and cursor scheduling,,,false
 generated_71820,func_15045AE4,0x188,0x2401000C,0x8DCE0000,-,R_MIPS_LO16:D_800DBE3C,Close cached entity roles and metadata branch edges,,,false
 generated_71820,func_15045AE4,0x18C,0x94580058,0x2401000C,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045AE4,0x190,0x00ED7023,0x95B90058,-,-,Preserve entity height register allocation and cursor scheduling,,,false
+generated_71820,func_15045AE4,0x190,0x014D7023,0x95B90058,-,-,Preserve entity height register allocation and cursor scheduling,,,false
 generated_71820,func_15045AE4,0x194,0x01C1001A,0x014E7823,-,-,Preserve entity height register allocation and cursor scheduling,,,false
 generated_71820,func_15045AE4,0x198,0x00007812,0x01E1001A,-,-,Preserve entity height register allocation and cursor scheduling,,,false
 generated_71820,func_15045AE4,0x19C,0x01F81823,0x0000C012,-,-,Preserve entity height register allocation and cursor scheduling,,,false
@@ -17804,7 +17718,7 @@ generated_71820,func_15045AE4,0x1BC,0x9202001C,0x8C6E0040,-,-,Preserve entity he
 generated_71820,func_15045AE4,0x1C0,0x24010080,0xAE0E0018,-,-,Close cached entity roles and metadata branch edges,,,false
 generated_71820,func_15045AE4,0x1C4,0x344E0006,0x920F001C,-,-,Preserve entity height register allocation and cursor scheduling,,,false
 generated_71820,func_15045AE4,0x1C8,0xA20E001C,0x35F80006,-,-,Preserve entity height register allocation and cursor scheduling,,,false
-generated_71820,func_15045AE4,0x1CC,0x8D58000C,0xA218001C,-,-,Preserve entity height register allocation and cursor scheduling,,,false
+generated_71820,func_15045AE4,0x1CC,0x8D38000C,0xA218001C,-,-,Preserve entity height register allocation and cursor scheduling,,,false
 generated_71820,func_15045AE4,0x1D0,0x8CCF0000,0x8D22000C,-,-,Preserve entity height register allocation and cursor scheduling,,,false
 generated_71820,func_15045AE4,0x1D4,0x03050019,0x8CD90000,-,-,Preserve entity height register allocation and cursor scheduling,,,false
 generated_71820,func_15045AE4,0x1D8,0x35D80001,0x24010080,-,-,Preserve entity height register allocation and cursor scheduling,,,false
