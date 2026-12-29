@@ -602,16 +602,15 @@ void func_151A4638(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, u8 *owner) {
     packet.field20 = 255;
     packet.field22 = 1;
     packet.field24 = 1.0f;
-    scale = func_150ADA68();
+    /* Both fields share one random sample before velocity scaling. */
+    scale = func_150ADA68() * 50.0f + 500.0f;
+    packet.secondValue = scale;
     packet.position.x = x;
     packet.position.y = y;
     packet.position.z = z;
-    /* The two volatile accesses preserve the retail floating-point order. */
-    scale = scale * 50.0f + 500.0f;
-    ((volatile InverseMotionEffect151A4638 *)&packet)->firstValue = scale;
-    packet.secondValue = scale;
     scale = D_800A8D60 * D_800BE9A8;
-    ((volatile InverseMotionEffect151A4638 *)&packet)->velocity.x = -vx * scale;
+    packet.firstValue = packet.secondValue;
+    packet.velocity.x = -vx * scale;
     packet.velocity.y = -vy * scale;
     packet.velocity.z = -vz * scale;
     packet.field54 = 0.0f;

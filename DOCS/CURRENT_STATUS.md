@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game inverse motion - 2026-12-28
+
+[Note 4779](WORKING_NOTES/4779-game-inverse-motion-20261228.md) retires all 37 guards and one omission for spawnInverseMotionEffect. Game reaches 4,412 / 5,246 guard-free. Overall 5,032 / 5,919 (85.01%) clears 85% before rounding. The remaining 79,413 rows cover 887 functions. All 5,919 linked functions and the complete US ROM match.
+
 ## Game effect contact - 2026-12-28
 
 [Note 4778](WORKING_NOTES/4778-game-effect-contact-20261228.md) retires all 98 guards and three insertions for queryEffectFloorAndEmitContact. Game reaches 4,411 / 5,246 guard-free. Overall 5,031 / 5,919 rounds to 85.00%, one function short of the exact threshold. The remaining 79,450 rows cover 888 functions. All 5,919 linked functions and the complete US ROM match.
