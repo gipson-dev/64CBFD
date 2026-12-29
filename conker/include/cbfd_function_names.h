@@ -1370,5 +1370,6 @@
 #define func_150EFEC8 createOwnerRay
 #define func_150AEEB0 emitRadialActorBurst
 #define func_150BA55C updateAttachedActorEmitter
+#define func_150E4928 emitScriptGroundEffect
 
 #endif

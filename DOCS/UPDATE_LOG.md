@@ -1,5 +1,9 @@
 # Update Log
 
+## Game script ground effect - 2026-12-29
+
+[Note 4908](WORKING_NOTES/4908-game-script-ground-effect-20261229.md) removes 11 of the 53 guards from emitScriptGroundEffect. Game now has 69,066 of 76,139 guard rows. Overall, 73,288 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Game attached actor emitter - 2026-12-29
 
 [Note 4907](WORKING_NOTES/4907-game-attached-actor-emitter-20261229.md) removes 18 of the 93 guards from updateAttachedActorEmitter. Game now has 69,077 of 76,150 guard rows. Overall, 73,299 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.

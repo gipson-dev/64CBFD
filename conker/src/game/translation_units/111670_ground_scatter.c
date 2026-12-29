@@ -83,13 +83,13 @@ void func_150E4928(u8 *record) {
     volatile s32 selectedX;
     f32 height;
     volatile s32 selectedZ;
+    s32 x, z;
     s32 best;
     volatile u32 surface;
     s32 count;
     GroundVertex111670 transformed[3];
     f32 tx, ty, tz;
     f32 matrix[4][4];
-    s32 x, z;
     u32 *triangle;
 
     height = D_800A1128;
