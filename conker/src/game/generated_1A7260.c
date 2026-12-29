@@ -131,12 +131,9 @@ void func_15179FE0(u8 variant, s16 x, s16 y, s16 z, s8 verticalSpeed,
 
 /* Advance the piece, damp its horizontal motion, then fade and retire it. */
 void func_1517A1EC(SettleFade1517A84C *record) {
-    u32 step;
-    u32 randomWord;
+    s32 ticks;
     s32 remaining;
     s32 opacity;
-    s32 packed;
-    s32 ticks;
 
     record->x += record->speedX;
     record->y -= record->speedY;
@@ -148,29 +145,33 @@ void func_1517A1EC(SettleFade1517A84C *record) {
         record->speedY++;
     }
     if (record->timer < record->motionMode) {
-        randomWord = (u32)func_150ADA20();
-        step = randomWord % record->dampingRange;
+        u32 randomWord = (u32)func_150ADA20();
+        u32 step = randomWord % record->dampingRange;
         record->speedX += -(record->speedX < 0 ? -1 : 1) * step;
         randomWord = (u32)func_150ADA20();
         step = randomWord % record->dampingRange;
         record->speedZ += -(record->speedZ < 0 ? -1 : 1) * step;
     }
     ticks = D_800BE9E4;
-    remaining = (s32)((u32)record->timer - (u32)ticks);
+    remaining = record->timer;
+    remaining = (s32)((u32)remaining - (u32)ticks);
     if (remaining < 0) {
         remaining = 0;
-        opacity = (s32)((u32)record->opacity - ((u32)ticks << 2));
+        opacity = record->opacity;
+        opacity = (s32)((u32)opacity - ((u32)ticks << 2));
         if (opacity < 0) {
             opacity = 0;
         }
         record->opacity = opacity;
     }
     record->timer = remaining;
-    if (record->opacity == 0 ||
-        ((packed = record->retireNibbles) != 0 &&
-         (packed >> 4) == (packed & 15))) {
-        func_1516972C(record);
+    if (record->opacity != 0) {
+        if (!record->retireNibbles ||
+            (record->retireNibbles >> 4) != (record->retireNibbles & 15)) {
+            return;
+        }
     }
+    func_1516972C(record);
 }
 
 s32 func_1517A394(register s32 arg0) {

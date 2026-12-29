@@ -1361,5 +1361,6 @@
 #define func_151B09BC createOwnerTrailRecord
 #define func_150CE200 projectFramebufferBounds
 #define func_1514C858 dispatchRandomAngleEffects
+#define func_1517A1EC updatePieceMotionAndFade
 
 #endif

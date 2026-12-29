@@ -1,5 +1,9 @@
 # Update Log
 
+## Game piece motion and fade direct match - 2026-12-29
+
+[Note 4893](WORKING_NOTES/4893-game-piece-motion-fade-direct-20261229.md) removes all 15 remaining guards from updatePieceMotionAndFade. Game now has 69,152 of 76,225 guard rows. Overall, 73,374 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Game slot state transfer direct match - 2026-12-29
 
 [Note 4892](WORKING_NOTES/4892-game-slot-state-transfer-direct-20261229.md) removes all 11 remaining guards from transferSlotState. Game now has 69,167 of 76,240 guard rows. Overall, 73,389 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,066 direct matches and 853 guarded functions.
