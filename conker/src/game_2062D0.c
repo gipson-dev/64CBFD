@@ -43,7 +43,7 @@ s32 func_151D9534(struct BounceOwner *, struct17 *);
 void func_151D9EB0(u8 *owner);
 s32 func_151DA368(u8 *);
 u8 *func_151DA6F8(void *, void *, f32, s16, u8, f32, s32, u8,
-    f32, f32, u8, u8, s32, s16, s16, s32, u8, s32);
+    f32, f32, volatile u8, u8, s32, s16, s16, s32, u8, s32);
 void func_151DAB58(u8, f32, u8, void *, u8, u8, s32);
 Vtx *func_151DAE28(u8 *, s16);
 void *func_151DB5D0(u8, const struct17 *, const struct17 *, f32, f32, f32, f32, s16, u8, s16, s16, u8, u8, s32);
@@ -736,12 +736,15 @@ s32 func_151DA6A8(u8 *actor) {
 /* Configure the trail and copy its initial values only after allocation succeeds. */
 u8 *func_151DA6F8(void *position, void *velocity, f32 scale, s16 duration,
     u8 mode, f32 time, s32 requestSelector, u8 opaque, f32 first, f32 second,
-    u8 fade, u8 selector, s32 extraBytes, s16 firstValue, s16 secondValue,
+    volatile u8 fade, u8 selector, s32 extraBytes, s16 firstValue, s16 secondValue,
     s32 requestValue, u8 channel, s32 context) {
     u8 *created;
     TrailRequest151DA6F8 request;
     TrailDescriptor151DA6F8 descriptor;
-    TrailPayload151DA6F8 payload;
+    union {
+        volatile TrailPayload151DA6F8 payload;
+        u8 bytes[sizeof(TrailPayload151DA6F8)];
+    } packet;
     s32 flags;
     s32 firstContribution, secondContribution;
     s32 firstFlag;
@@ -778,9 +781,10 @@ u8 *func_151DA6F8(void *position, void *velocity, f32 scale, s16 duration,
         firstFlag = 0;
         secondFlag = 0;
     }
-    payload.first = first;
-    payload.second = second;
-    payload.selector = selector;
+    /* Store the selector and both samples before reading the fade byte. */
+    packet.payload.selector = selector;
+    packet.payload.first = first;
+    packet.payload.second = second;
     render.zero = 0;
     render.command = 0x220005;
     render.mode = 0x50600;
@@ -801,7 +805,7 @@ u8 *func_151DA6F8(void *position, void *velocity, f32 scale, s16 duration,
         firstFlag, secondFlag, 0, fadeFlag, fadeAlpha, &render,
         extraBytes, channel, context);
     if (created != NULL) {
-        memcpy(*(u8 **)(created + 0x98) + 0x48, &payload, sizeof(payload));
+        memcpy(*(u8 **)(created + 0x98) + 0x48, packet.bytes, sizeof(packet.bytes));
     }
     return created;
 }

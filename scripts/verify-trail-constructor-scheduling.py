@@ -34,7 +34,7 @@ def verify(folder):
     assert refs == fitted_refs and len(refs) == 10
     with (C / "retail_word_patches.us.csv").open() as file:
         guards = [r for r in csv.DictReader(file) if r["function"] == NAME]
-    changed = [*range(82, 105), 106, *range(130, 135)]
+    changed = list(range(130, 135))
     assert [int(r["offset"], 0) for r in guards] == [i * 4 for i in changed]
     rebuilt = bytearray(before)
     for i, row in zip(changed, guards):
