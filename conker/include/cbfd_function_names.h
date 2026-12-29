@@ -1270,5 +1270,6 @@
 #define func_15114F44 validatePointerListsAndPublishValues
 #define func_15007558 writeEepromSettingsPacket
 #define func_1515AA84 spawnRandomLifetimeEffect
+#define func_150E8B1C emitWeightedEvents
 
 #endif

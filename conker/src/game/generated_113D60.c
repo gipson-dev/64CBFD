@@ -1051,6 +1051,7 @@ void func_150E8B1C(u8 *record) {
     f32 limit;
     f32 first;
     f32 second;
+    EventPositionPayload113D60 child;
     EventPayload113D60 *payload;
     EventWeightNode113D60 *node;
     f32 *origin;
@@ -1058,18 +1059,15 @@ void func_150E8B1C(u8 *record) {
     f32 dx;
     f32 dy;
     f32 dz;
-    EventPositionPayload113D60 child;
 
     origin = func_15144B34(D_800BE9E8);
     fraction = func_150ADA68();
-    payload = (EventPayload113D60 *)(record + 0x28);
+    /* Keep the payload address in its own register for IDO. */
+    payload = (EventPayload113D60 *)((size_t)record - (-0x28));
     payload->field08 += ((payload->field00 + fraction * payload->field04) * D_800BE9A4) * D_800DCD90;
     if (payload->field08 > 1.0f) {
-        second = D_800A1384;
-        first = D_800A1388;
-        limit = D_800A138C;
-
-        do {
+        /* Snapshot the parameters together before any selection callbacks. */
+        second = D_800A1384; first = D_800A1388; limit = D_800A138C; do {
             fraction = func_150ADA68();
             fraction *= D_800DCD90;
             node = (EventWeightNode113D60 *)D_800DCDC4;
