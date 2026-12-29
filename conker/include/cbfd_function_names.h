@@ -74,6 +74,7 @@
 #define func_15127520 updateCameraSoundTransition
 #define func_15095060 selectTextureFrameDescriptor
 #define func_100100E0 retargetMatchingActorSounds
+#define func_1506C460 createAimedProjectile
 #define func_1506D6B4 dispatchFloorHealthCommand
 
 #define func_1514BC08 smoothRandomActorTargets

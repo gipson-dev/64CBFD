@@ -1,5 +1,9 @@
 # Update Log
 
+## Game projectile aim - 2026-12-29
+
+[Note 4862](WORKING_NOTES/4862-game-projectile-aim-20261229.md) removes five modifying guard rows from createAimedProjectile. Game has 69,773 guard rows and 4,434 of 5,246 direct matches (84.52%). Overall, 5,055 of 5,919 match directly (85.40%) and 864 use guards. Of 76,922 rows, 74,071 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game actor orientation - 2026-12-29
 
 [Note 4861](WORKING_NOTES/4861-game-actor-orientation-20261229.md) removes eight modifying guard rows from updateActorYawAndPitch. Game has 69,778 guard rows and 4,434 of 5,246 direct matches (84.52%). Overall, 5,055 of 5,919 match directly (85.40%) and 864 use guards. Of 76,927 rows, 74,076 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM match.

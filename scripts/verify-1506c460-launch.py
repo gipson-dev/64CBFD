@@ -21,7 +21,42 @@ RETURN = 0x15001000
 FREE, REUSE, RELEASE = 0x1505ED34, 0x1505EEB0, 0x15060F28
 
 
-def verify(image):
+def compile_launch():
+    import shlex
+    import subprocess
+    import tempfile
+    from verify_ido_slots import payload
+    from tools.pad_generated_object import parse_object
+    from tools.experiments.game_actor_classifier_candidates import sections
+    from tools.experiments.game_actor_state_tick_integration import symbol_rows
+    from tools.experiments.game_path_heading_turn_roles import bound_blob
+
+    owner = "src/game_981E0.c"
+    obj = "build/" + owner + ".o"
+    plan = subprocess.check_output(["make", "-Bn", obj], cwd=GAME, text=True)
+    cmd, = [shlex.split(line) for line in plan.splitlines() if f" -o {obj}.compact " in line]
+    name = "func_1506C460"
+    with tempfile.TemporaryDirectory(dir="/tmp") as folder:
+        raw = Path(folder) / "launch.o"
+        subprocess.run([*cmd[:-2], raw, owner], cwd=GAME, check=True)
+        code, refs = payload(raw, name)
+        start = parse_object(raw)[1][name]["value"]
+        pool = sections(raw)[".rodata"][1]
+    elf = (GAME / "build/conker.us.elf").read_bytes()
+    symbols = {n: row[1] for _, n, row, _ in symbol_rows(elf) if n}
+    assert symbols[name] == ENTRY and len(code) == 643 * 4
+    # The two compiler switch tables contain offsets into the owner's text.
+    offsets = sorted(struct.unpack_from(">H", code, i + 2)[0] for i, entries in refs.items()
+                     if entries == [("R_MIPS_LO16", ".rodata")])
+    assert offsets == [56, 124]
+    targets = struct.unpack_from(">33I", pool, offsets[0])
+    assert all(start <= target < start + len(code) and target % 4 == 0 for target in targets)
+    tables = struct.pack(">33I", *(ENTRY + target - start for target in targets))
+    words = bound_blob(code, refs, {**symbols, ".rodata": 0x80170000 - offsets[0]})
+    return struct.pack(">643I", *words), tables
+
+
+def verify(image, candidate=None, snapshots=None):
     code = image[0x2D4B0:0x2275E0]
     jal = struct.pack(">I", 0x0C000000 | ((ENTRY >> 2) & 0x3FFFFFF))
     assert [0x15000000 + i for i in range(0, len(code), 4) if code[i:i+4] == jal] == CALLS
@@ -31,6 +66,14 @@ def verify(image):
     cpu.mem_map(0x10000000, 0x30000)
     cpu.mem_write(0x15000000, code)
     cpu.mem_write(0x82B20, image[0x2275E0:0x255880])
+
+    if candidate is not None:
+        cpu.mem_write(ENTRY, candidate[0])
+        cpu.mem_write(0x170000, candidate[1])
+
+    def snapshot():
+        if snapshots is not None:
+            snapshots.append((bytes(cpu.mem_read(ACTORS & 0x1FFFFFFF, 26 * STRIDE)), tuple(calls)))
 
     def put(addr, fmt, *values):
         cpu.mem_write(addr & 0x1FFFFFFF, struct.pack(">" + fmt, *values))
@@ -110,6 +153,7 @@ def verify(image):
         assert read(actor + 0x31C, "I") == (0x80130000 if allocate else 0,)
         x, y, z = (3.5, -12, 40) if explicit else (10, 70, 30)
         assert read(actor + 0x14, "fff") == (x, 80 if height else y, z)
+        snapshot()
         count += 1
     # Execute the ride caller through its stores, stopping before the next helper.
     def stop_caller(uc, pc, size, data):
@@ -132,6 +176,7 @@ def verify(image):
         assert read(actor + 0x124, "B") == (3,)
         assert read(actor + 0x221, "b") == (-alternate,)
         assert read(actor + 0x284, "B") == (1 - alternate,)
+        snapshot()
         count += 1
     # Give each joint a different translation. Both encodings must feed the
     # retail transform the signed attachment offsets in the same order.
@@ -180,6 +225,7 @@ def verify(image):
             records = 4 if command >= 2 else 0
             assert calls.count(0x1515D480) == records
             assert read(actor + 0x301, "B") == (int(records > 0),)
+            snapshot()
             count += 1
     # Isolate the launcher's aiming policy from target selection and trigonometry.
     put(ORIGIN, "fff", 30, 25, 40)
@@ -232,10 +278,16 @@ def verify(image):
         assert read(actor + 0x3C, "f") == (horizontal,)
         assert read(actor + 0x80, "B") == (2 if variant & 32 else 255,)
         assert read(actor + 0x126, "B") == (2 if variant & 32 else 0,)
+        snapshot()
         count += 1
     return count
 
 
 if __name__ == "__main__":
-    for path in (GAME / "conker.us.bin", GAME / "build/conker.us.bin"):
-        print(path.relative_to(GAME), verify(path.read_bytes()), "launch cases passed")
+    retail = (GAME / "conker.us.bin").read_bytes()
+    expected, actual = [], []
+    assert verify(retail, snapshots=expected) == len(expected) == 984
+    assert verify(retail, compile_launch(), actual) == len(actual) == 984
+    assert actual == expected
+    assert verify((GAME / "build/conker.us.bin").read_bytes()) == 984
+    print("984 launch cases passed for retail, raw IDO and production")

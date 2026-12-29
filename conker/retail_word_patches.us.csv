@@ -74498,14 +74498,9 @@ game_981E0,func_1506C460,0x69C,0x8FA2008C,0x8FA20054,-,-,Preserve projectile con
 game_981E0,func_1506C460,0x6A0,0xC7AA006C,0xC7AA0060,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
 game_981E0,func_1506C460,0x6A4,0xC7A40068,0xC7A4005C,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
 game_981E0,func_1506C460,0x6E8,0xE7A80078,0xE7A8006C,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
-game_981E0,func_1506C460,0x6EC,0xC606001C,0xC60A001C,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
-game_981E0,func_1506C460,0x6F0,0xC7A80078,0xC6060018,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
-game_981E0,func_1506C460,0x6F4,0x46068281,0xC7A8006C,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
-game_981E0,func_1506C460,0x6F8,0x46084182,0x460A8101,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
-game_981E0,func_1506C460,0x6FC,0xE7AA0070,0x46069301,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
-game_981E0,func_1506C460,0x700,0xC6040018,0xE7A40064,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
-game_981E0,func_1506C460,0x704,0xC7AA0070,0x46084182,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
-game_981E0,func_1506C460,0x708,0x46049301,0xC7AA0064,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x6F4,0xC7A80078,0xC7A8006C,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x700,0xE7A40070,0xE7A40064,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x708,0xC7AA0070,0xC7AA0064,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
 game_981E0,func_1506C460,0x724,0xC7AE0070,0xC7AE0064,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
 game_981E0,func_1506C460,0x728,0xC7AC0078,0xC7AC006C,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
 game_981E0,func_1506C460,0x73C,0xE7AA0060,0xE7AA004C,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false

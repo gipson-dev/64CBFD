@@ -894,8 +894,8 @@ struct127 *func_1506C460(f32 yaw, f32 horizontal, f32 vertical, f32 offset,
         leadZ = target->z_position + vz;
         leadY = target->y_position + 30.0f + target->y_velocity * 4.0f;
         dx = leadX - actor->x_position;
-        dz = leadZ - actor->z_position;
         dy = leadY - actor->y_position;
+        dz = leadZ - actor->z_position;
         pitch = func_150484A0(dy, sqrtf(dx * dx + dz * dz)) * D_80099C94;
         heading = func_1505A630(dx, -dz, 0);
         pitchAngle = (s32)pitch;
