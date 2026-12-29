@@ -1581,24 +1581,36 @@ void func_1516972C(struct102 *);
 
 /* Mark a record as released, then trim released records from the tail. */
 void func_15114B94(u32 index) {
-    u32 count, boundary, offset;
-    u8 *record;
+    /* The N64 table uses 0xA0-byte records with a child pointer at 0x94. */
+    typedef struct {
+        u8 pad00[0x6E];
+        u8 marker;
+        u8 flags6F;
+        u8 flags;
+        u8 pad71[0x23];
+        struct102 *child;
+        u8 pad98[8];
+    } ReleaseRecord;
+
+    u32 count, boundary;
+
     if (index < (u32)D_800DBEF0) {
-        offset = index * 0xA0;
-        record = D_800DBEF4 + offset;
-        if (*(struct102 **)(record + 0x94) != NULL) {
-            func_1516972C(*(struct102 **)(record + 0x94));
-            *(struct102 **)(D_800DBEF4 + offset + 0x94) = NULL;
+        if (((ReleaseRecord *)D_800DBEF4)[index].child != NULL) {
+            func_1516972C(((ReleaseRecord *)D_800DBEF4)[index].child);
+            /* The release helper may replace the table. */
+            ((ReleaseRecord *)D_800DBEF4)[index].child = NULL;
         }
-        D_800DBEF4[offset + 0x70] |= 8;
-        D_800DBEF4[offset + 0x6E] = 1;
+        ((ReleaseRecord *)D_800DBEF4)[index].flags |= 8;
+        ((ReleaseRecord *)D_800DBEF4)[index].marker = 1;
     }
+
     count = (u32)D_800DBEF0;
     boundary = count - D_800DBF98;
-    while (count != 0 && (D_800DBEF4[(count - 1) * 0xA0 + 0x70] & 8)) {
+    while (count != 0 && (((ReleaseRecord *)D_800DBEF4)[count - 1].flags & 8)) {
         if (count - 1 >= boundary && D_800DBF98 != 0) D_800DBF98--;
         else boundary--;
-        D_800DBEF0 = --count;
+        D_800DBEF0 = count - 1;
+        count--;
     }
 }
 

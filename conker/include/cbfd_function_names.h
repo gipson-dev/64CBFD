@@ -103,6 +103,7 @@
 #define func_150F34F4 updateActorInputMovement
 #define func_1501BBB8 pollControllerInputs
 #define func_151A175C updateEffectCurve
+#define func_15114B94 releaseRecordAndTrimTail
 #define func_15041508 drawCommandGlyph
 #define func_15178EFC setSlotDisplayState
 #define func_15158D2C dispatchOwnerClassTransitions
