@@ -11,7 +11,7 @@ from verify_ido_slots import GAME, payload
 from tools.experiments.game_actor_state_tick_integration import elf_slot_offset
 from tools.experiments.game_path_heading_turn_roles import bound_blob
 from tools.tests import game_cyclic_weight_profiles_oracle as oracle
-from tools.tests.test_game_cyclic_weight_profiles_match import CallerModel, WindowStop, MODE
+from tools.tests.test_game_cyclic_weight_profiles_match import CallerModel, WindowStop, MODE, state
 from tools.tests.test_game_projected_packet_draw import native_command
 
 NAME = "func_1508BC20"
@@ -24,10 +24,14 @@ def images(raw, fitted, table):
     code, refs = payload(raw, NAME)
     output, bindings = payload(fitted, NAME)
     assert len(code) == len(output) == 756 and refs == bindings and len(refs) == 6
-    assert hashlib.sha256(code).hexdigest() == "589a71f5ad0879c309ae0aa79888cabaccaebbf9c41e5f4d79191540d26fdd1c"
+    assert hashlib.sha256(code).hexdigest() == "0c217ff7f1b6e9b4a815df18f18f34ae1778ec06b5723451035769626c564d3a"
     with table.open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
-    assert [int(r["offset"], 0) for r in rows] == [168, 172, 184, 220]
+    assert [int(r["offset"], 0) for r in rows] == [172, 184]
+    # Only the independent step reload and scratch pointer setup can move.
+    assert code[172:176] == output[184:188] and code[184:188] == output[172:176]
+    assert struct.unpack_from(">I", code, 168)[0] == 0xE7A60048
+    assert struct.unpack_from(">I", code, 220)[0] == 0xC7A80048
     patched = bytearray(code)
     for row in rows:
         i = int(row["offset"], 0)
@@ -58,10 +62,13 @@ def guest(programs, window, rng):
     def compare(case, phase=0, poison=0xA5, connected=None):
         memory = oracle.fixture(case, poison)
         wanted, calls, stores = oracle.reference(memory, case, poison)
+        states = []
         for words in programs:
             model = oracle.WeightModel(words, memory, case, phase, connected=connected).run()
             assert model.calls == calls and oracle.public_stores(model) == stores
             assert oracle.public(model.memory) == oracle.public(wanted)
+            states.append(state(model))
+        assert states[0] == states[1]
 
     for case in oracle.cases():
         for phase in (0, 8):
@@ -104,7 +111,7 @@ def native(tmp, source):
     body = text[start:text.index("\n}", start)+2]
     corpus = list(oracle.native_cases())
     path, exe = tmp / "weights.c", tmp / "weights"
-    for old, new in [("", ""), ("170 / divisor", "169 / divisor"),
+    for old, new in [("", ""), ("170 / i", "169 / i"),
                      ("value >= 256", "value > 256"), ("weights += 16", "weights += count")]:
         assert not old or body.count(old) == 1
         path.write_text(oracle.native_harness(body.replace(old, new), corpus))

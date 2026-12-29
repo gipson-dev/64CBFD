@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game cyclic weight count - 2026-12-29
+
+[Note 4849](WORKING_NOTES/4849-game-cyclic-weight-count-20261229.md) removes two of the four guard rows from buildCyclicWeightProfiles. Game has 70,028 guard rows and 4,433 of 5,246 direct matches (84.50%). Overall, 5,054 of 5,919 match directly (85.39%) and 865 use guards. Of 77,177 rows, 74,326 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game actor sine selector - 2026-12-29
 
 [Note 4848](WORKING_NOTES/4848-game-actor-sine-selector-20261229.md) removes 112 of the 138 guard rows from selectActorBySineScore. Game has 70,030 guard rows and 4,433 of 5,246 direct matches (84.50%). Overall, 5,054 of 5,919 match directly (85.39%) and 865 use guards. Of 77,179 rows, 74,328 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM match.

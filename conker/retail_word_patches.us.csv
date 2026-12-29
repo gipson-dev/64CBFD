@@ -13084,10 +13084,8 @@ generated_B3020,func_15086098,0x2B0,0xD7BE0048,0xD7BE0048,-,-,Normalize proven r
 generated_B3020,func_15086098,0x2B4,0x8FB00050,0x8FB00050,-,-,Normalize proven refinement private/FP/loop lifetime; source word 0x2B4,,,false
 generated_B3020,func_15086098,0x2B8,0x03E00008,0x03E00008,-,-,Normalize proven refinement private/FP/loop lifetime; source word 0x2B8,,,false
 generated_B3020,func_15086098,0x2BC,0x27BD0078,0x27BD0070,-,-,Normalize proven refinement private/FP/loop lifetime; source word 0x2BC,,,false
-generated_B3020,func_1508BC20,0xA8,0xE7A60044,0xE7A60048,-,-,Use the retail count spill at sp+0x48,,,false
 generated_B3020,func_1508BC20,0xAC,0x8FB2006C,0x27A20050,-,-,Initialize the scratch cursor before reloading the independent row step,,,false
 generated_B3020,func_1508BC20,0xB8,0x27A20050,0x8FB2006C,-,-,Initialize the scratch cursor before reloading the independent row step,,,false
-generated_B3020,func_1508BC20,0xDC,0xC7A80044,0xC7A80048,-,-,Use the retail count spill at sp+0x48,,,false
 generated_B3020,func_15086D94,0xE8,0x468033A0,0x46803320,-,-,Normalize proven crossing FP/copy/schedule; source word 0xE8,,,false
 generated_B3020,func_15086D94,0xF4,0x46804520,0x468043A0,-,-,Normalize proven crossing FP/copy/schedule; source word 0xF4,,,false
 generated_B3020,func_15086D94,0xF8,0x460EC182,0x460CC182,-,-,Normalize proven crossing FP/copy/schedule; source word 0xF8,,,false

@@ -2821,10 +2821,11 @@ f32 func_150ADA68(void);
 /* Fill each weight row from a random cyclic origin with an upper-threshold bounce. */
 void func_1508BC20(void) {
     s32 row;
+    f32 countScale;
     s32 count = D_8008FD8C;
     u8 *weights = (u8 *)D_800D23B0 + 0x15B4;
-    s32 divisor = count >> 1;
-    s32 i;
+    /* The divisor shares its local with the loop index. */
+    s32 i = count >> 1;
     s32 position;
     /* Preserve the division and step store even when no rows are active. */
     volatile s32 step;
@@ -2833,17 +2834,18 @@ void func_1508BC20(void) {
     s32 delta;
     s8 used[16];
 
-    if (divisor < 2) {
-        divisor = 2;
+    if (i < 2) {
+        i = 2;
     }
-    step = 170 / divisor;
+    step = 170 / i;
+    countScale = (f32)count;
     for (row = 0; row < count; row++, weights += 16) {
         delta = step;
         direction = -1;
         value = 85;
         for (i = 0; i != 16; ++i) { used[i] = 0; }
         /* The inclusive RNG endpoint is used without an initial index clamp. */
-        position = (s32)(func_150ADA68() * (f32)count);
+        position = (s32)(func_150ADA68() * countScale);
         if (func_150ADA68() > 0.5f) {
             direction = 1;
         }
