@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game route record setup - 2026-12-29
+
+[Note 4846](WORKING_NOTES/4846-game-route-record-setup-20261229.md) removes 143 of the 160 guard rows from setupRouteRecords. Game has 70,300 guard rows and 4,433 of 5,246 direct matches (84.50%). Overall, 5,054 of 5,919 match directly (85.39%) and 865 use guards. Of 77,449 rows, 74,352 modify output and 3,097 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game weighted target selection - 2026-12-29
 
 [Note 4845](WORKING_NOTES/4845-game-weighted-target-20261229.md) removes 143 of the 151 guard rows from selectWeightedTarget. Game has 70,443 guard rows and 4,433 of 5,246 direct matches (84.50%). Overall, 5,054 of 5,919 match directly (85.39%) and 865 use guards. Of 77,592 rows, 74,372 modify output and 3,220 only check it. All 5,919 converted functions and the US ROM match.

@@ -35,7 +35,7 @@ and cross-project boundaries are maintained separately in the
 
 ## Status
 
-Snapshot verified on 2026-12-28. "Converted" counts functions with C source.
+Snapshot verified on 2026-12-29. "Converted" counts functions with C source.
 "Byte-exact" counts linked matches, including guarded matches. See
 [Current Decomp Status](DOCS/CURRENT_STATUS.md) for the detailed handoff.
 
@@ -66,9 +66,9 @@ with `python scripts/verify-guard-counts.py` after generating US progress.
 
 | Section | Guard-free matches | Guarded functions | Guard rows | Modifying | Check only |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Total | `[#############+--]` 5,054 (85.39%) | `[##+-------------]` 865 (14.61%) | 77,592 | 74,372 | 3,220 |
+| Total | `[#############+--]` 5,054 (85.39%) | `[##+-------------]` 865 (14.61%) | 77,449 | 74,352 | 3,097 |
 | Init | `[##############+-]` 441 (89.63%) | `[#+--------------]` 51 (10.37%) | 7,147 | 7,116 | 31 |
-| Game | `[#############+--]` 4,433 (84.50%) | `[##+-------------]` 813 (15.50%) | 70,443 | 67,254 | 3,189 |
+| Game | `[#############+--]` 4,433 (84.50%) | `[##+-------------]` 813 (15.50%) | 70,300 | 67,234 | 3,066 |
 | Debugger | `[###############+]` 180 (99.45%) | `[+---------------]` 1 (0.55%) | 2 | 2 | 0 |
 
 ### Assembly retained in the US build

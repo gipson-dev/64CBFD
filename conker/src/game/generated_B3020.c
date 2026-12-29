@@ -627,7 +627,6 @@ void func_150870D0(s32 key, s32 playerCount, s32 extraCount) {
         u8 reservedC[20];
     } scratch;
     s32 limit;
-    s32 humanLimit;
     s32 i;
     u32 offset;
     u32 length;
@@ -647,8 +646,9 @@ void func_150870D0(s32 key, s32 playerCount, s32 extraCount) {
     if (start != 0xFF) {
         selected = 0xFF;
         table = D_800D2350;
-        limit = (D_800D23A8 * 0xFF) & 0xFF;
         route = table + start * 0x10;
+        limit = D_800D23A8 * 0xFF;
+        limit &= 0xFF;
         for (i = 0; i != 5; i++) {
             candidate = route[9];
             if (candidate != 0xFF) {
@@ -688,24 +688,22 @@ void func_150870D0(s32 key, s32 playerCount, s32 extraCount) {
             playerCount = (s32)((u32)playerCount + (u32)extraCount);
             D_800D2394 = 0;
             D_800872A0 = allocate_memory((u32)playerCount * 0x84u, 1, 0, 0);
+            i = 0;
             if (playerCount > 0) {
                 offset = 0;
-                i = 0;
                 do {
-                    record = D_800872A0 + offset;
+                    record = offset + D_800872A0;
                     func_15088824(record);
                     record[0x2B] = neighbor0;
-                    start = scratch.seed[3];
                     record[0x2D] = selected;
                     record[0x2E] = neighbor1;
-                    record[0x2C] = start;
+                    record[0x2C] = scratch.seed[3];
                     if (i < D_800D2398) {
                         record[0x31] = i;
                     }
-                    humanLimit = D_8008FD90;
+                    record[0x30] = i >= D_8008FD90;
                     record[0x26] = length;
                     offset += 0x84;
-                    record[0x30] = i >= humanLimit;
                     i++;
                 } while (i != playerCount);
             }

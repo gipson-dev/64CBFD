@@ -365,6 +365,7 @@
 #define func_151A5F70 handleRegionIdEvent
 #define func_151D7000 drawAttachedCashLabel
 #define func_151D10E4 queryActorTransformPoint
+#define func_150870D0 setupRouteRecords
 #define func_1508B9BC selectWeightedTarget
 #define func_1508BC20 buildCyclicWeightProfiles
 #define func_1508DA1C resetParallelContextArrays
