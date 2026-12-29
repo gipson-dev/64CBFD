@@ -1,0 +1,9 @@
+# Game random angle dispatcher direct match
+
+[dispatchRandomAngleEffects](../../conker/src/game/generated_176A00.c#L1212) (func_1514C858) emits all 135 instructions and seven relocations directly. Computing pointY between pointX and pointZ and looking up the selected constructor in the loop restores the register allocation and stack spill at 0xA4 in the 216-byte frame. The constructor receives the signed start angle even when the sine index wraps. All 17 guards from [Note 2931](2931-game-random-angle-effect-dispatcher-match-20261207.md) are gone.
+
+The [pool checker](https://github.com/gipson-dev/64CBFD-Tools/blob/c44ff8e35b722eee26c6d7b920e2d3a2249ab821/check_radial_burst_1514ab5c_pool.py) accepts the new raw body hash while retaining relocation and literal checks. All 33 neighboring raw functions and the literal pool stayed unchanged.
+
+The [regression](../../scripts/verify-random-angle-dispatch.py) compares raw, fitted, ELF and original US bytes. The guest suite covered all 135 words in 1,581 cases, including 801 using the real sine and handwritten RNG routines. Two caller windows passed 768 executions. Native tests passed 1,322 cases per profile (-O0, -O2, -O3) and rejected eight mutations including a cached callback and a narrowed start argument. These checks use local N289 ABI fixtures and compatible callback models. They cover the software break prefix for zero span. Full parent execution and hardware exception behavior remain outside this test.
+
+The private object and linked ELF matched the baseline. Production Make preserved all 1,475 object hashes, the ELF, map, linked binary and progress CSV. The US ROM matched all 67,108,864 bytes with SHA-1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`. Assembly retention, alias and Debugger float checks passed. The host port uses the same retail entry and needs no ABI change. Gameplay was not tested.

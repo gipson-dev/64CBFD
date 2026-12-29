@@ -1,5 +1,9 @@
 # Update Log
 
+## Game random angle dispatcher direct match - 2026-12-29
+
+[Note 4891](WORKING_NOTES/4891-game-random-angle-dispatch-direct-20261229.md) removes all 17 remaining guards from dispatchRandomAngleEffects. Game now has 69,178 of 76,251 guard rows. Overall, 73,400 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,065 direct matches and 854 guarded functions.
+
 ## Game framebuffer bounds direct match - 2026-12-29
 
 [Note 4890](WORKING_NOTES/4890-game-framebuffer-bounds-direct-20261229.md) removes all 14 remaining guards from projectFramebufferBounds. Game now has 69,195 of 76,268 guard rows. Overall, 73,417 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,064 direct matches and 855 guarded functions.

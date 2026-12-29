@@ -1214,9 +1214,7 @@ void func_1514C858(f32 x, f32 y, f32 z, f32 radius, s16 start,
                    f32 arg10, s32 context, u8 channel) {
     s16 span, minimum, index;
     u8 angle;
-    f32 initialQuarter, initialSample, quarter, sample, baseX, baseZ, pointX, pointZ;
-    RadialCallback176A00 *entry;
-    AngularCallback176A00 callback;
+    f32 initialQuarter, initialSample, quarter, sample, baseX, baseZ, pointX, pointY, pointZ;
 
     initialQuarter = func_151423D8((u8)((s16)start - 64));
     initialSample = func_151423D8((u8)start);
@@ -1231,18 +1229,17 @@ void func_1514C858(f32 x, f32 y, f32 z, f32 radius, s16 start,
     if ((s16)count > 0) {
         baseX = radius * initialQuarter;
         baseZ = radius * initialSample;
-        entry = &D_8008AA00[(u8)selector];
         do {
             angle = (u32)func_150ADA20() % (u32)(s32)span + (s32)minimum;
             quarter = func_151423D8((u8)(angle - 64));
             sample = func_151423D8(angle);
             pointX = baseX * sample + x;
+            pointY = y - radius * quarter;
             pointZ = baseZ * sample + z;
-            callback = (AngularCallback176A00)*entry;
-            if (callback != 0) {
-                if (!callback(3, index, pointX, y - radius * quarter, pointZ,
-                              x, y, z, angle, (s16)start, radius,
-                              arg9, arg10, context, (u8)channel)) {
+            if (D_8008AA00[selector] != 0) {
+                if (!((AngularCallback176A00)D_8008AA00[selector])(
+                        3, index, pointX, pointY, pointZ, x, y, z, angle,
+                        (s16)start, radius, arg9, arg10, context, (u8)channel)) {
                     return;
                 }
             }

@@ -1360,5 +1360,6 @@
 #define func_151A4A38 emitAttachedPointEffects
 #define func_151B09BC createOwnerTrailRecord
 #define func_150CE200 projectFramebufferBounds
+#define func_1514C858 dispatchRandomAngleEffects
 
 #endif
