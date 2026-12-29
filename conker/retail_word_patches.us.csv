@@ -49874,12 +49874,10 @@ generated_B21B0,func_15084D70,0x3A0,0x8FB9009C,0xAFB8009C,-,-,Schedule independe
 generated_B21B0,func_15084D70,0x3A4,0xAFA000A0,0x8FB9009C,-,-,Schedule independent spawn setup and multiplayer address reload around unchanged branch delays,,,false
 generated_B21B0,func_15084D70,0x3A8,0x25290000,0xA0D901B0,R_MIPS_LO16:D_800BE616,-,Schedule independent spawn setup and multiplayer address reload around unchanged branch delays,,,false
 generated_B21B0,func_15084D70,0x3AC,0xA0D901B0,0xAFA000A0,-,-,Schedule independent spawn setup and multiplayer address reload around unchanged branch delays,,,false
-game_33990,func_15006590,0x0CC,0x240400CC,0x240200CC,-,-,Preserve EEPROM checksum and slot registers and independent instruction order,,,false
-game_33990,func_15006590,0x0E8,0x008E2021,0x004E1021,-,-,Preserve EEPROM checksum and slot registers and independent instruction order,,,false
-game_33990,func_15006590,0x0EC,0x308FFFFF,0x304FFFFF,-,-,Preserve EEPROM checksum and slot registers and independent instruction order,,,false
-game_33990,func_15006590,0x0F8,0x01E02025,0x01E01025,-,-,Preserve EEPROM checksum and slot registers and independent instruction order,,,false
-game_33990,func_15006590,0x240,0x24420000,0x24630009,R_MIPS_LO16:D_800D2E60,R_MIPS_LO16:D_800D2E60,Preserve EEPROM checksum and slot registers and independent instruction order,,,false
-game_33990,func_15006590,0x244,0x24630009,0x24420000,R_MIPS_LO16:D_800D2E60,R_MIPS_LO16:D_800D2E60,Preserve EEPROM checksum and slot registers and independent instruction order,,,false
+game_33990,func_15006590,0x0CC,0x240400CC,0x240200CC,-,-,Preserve the retail v0 checksum accumulator instead of a0,,,false
+game_33990,func_15006590,0x0E8,0x008E2021,0x004E1021,-,-,Preserve the retail v0 checksum accumulator instead of a0,,,false
+game_33990,func_15006590,0x0EC,0x308FFFFF,0x304FFFFF,-,-,Preserve the retail v0 checksum accumulator instead of a0,,,false
+game_33990,func_15006590,0x0F8,0x01E02025,0x01E01025,-,-,Preserve the retail v0 checksum accumulator instead of a0,,,false
 generated_1CA420,func_1519D454,0x4A4,0x4503FF93,0x4501FF92,-,-,Restore ordinary loop backedge with the same cursor load at loop entry instead of its taken-only delay slot,,,false
 generated_1CA420,func_1519D454,0x4A8,0x8238002E,0x00000000,-,-,Restore ordinary loop backedge with the same cursor load at loop entry instead of its taken-only delay slot,,,false
 generated_142560,func_1511BEBC,0x0B0,0x44989000,0x44982000,-,-,Normalize floating register allocation and independent scheduling in pre-step coordinates,,,false

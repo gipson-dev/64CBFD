@@ -161,7 +161,8 @@ void _start(void) {
 def verify(tmp):
     with (GAME / 'retail_word_patches.us.csv').open() as stream:
         rows = [r for r in csv.DictReader(stream) if r['function'] == NAME]
-    assert len(rows) == 6
+    assert len(rows) == 4
+    assert {int(row['offset'], 0) for row in rows} == {0xCC, 0xE8, 0xEC, 0xF8}
     plan = subprocess.check_output(['make', '-Bn', OWNER], cwd=GAME, text=True)
     cmd, = [shlex.split(line) for line in plan.splitlines() if f' -o {OWNER}.compact ' in line]
     obj = tmp / 'reader.o'

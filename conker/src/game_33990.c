@@ -117,10 +117,9 @@ void func_15006590(s32 page) {
         ((u8 *)D_800D2E4C)[i] = *in++;
         i++;
     } while (i < 27);
-    p = D_800D2E60;
-    do {
-        *p++ = *in++;
-    } while (p < D_800D2E60 + 9);
+    for (p = D_800D2E60; p < D_800D2E60 + 9; p++) {
+        *p = *in++;
+    }
     D_800BE3DF = *in++;
     D_800BE3E0 = *in++;
     D_800BE3E4 = *in++ << 8;

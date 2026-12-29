@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game EEPROM page copy - 2026-12-28
+
+[Note 4772](WORKING_NOTES/4772-game-eeprom-page-copy-20261228.md) reduces readEepromSavePage from six guards to four. Only the checksum register differs. The 79,641 remaining guard rows cover 890 functions. All 5,919 linked functions and the US ROM still match.
+
 ## Game edge pair scheduling - 2026-12-28
 
 [Note 4771](WORKING_NOTES/4771-game-edge-pair-scheduling-20261228.md) reduces emitTransformedEdgePair from six guards to four. All 13 relocations now match directly. The 79,643 remaining guard rows cover 890 functions. All 5,919 linked functions and the US ROM still match.
