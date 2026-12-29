@@ -39,8 +39,8 @@ def main():
         raise ValueError("Unexpected compiler extent or relocation count")
     delta = {i for i in range(0, SIZE, 4)
              if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)}
-    bounds = {147, 148, 199, 220, 221, 270}
-    snapshots = {155, 158, 160, 162, 226, 229, 232}
+    bounds = {147, 148, 199}
+    snapshots = {155, 158, 160, 162}
     allowed = bounds | snapshots
     if delta != {int(row["offset"], 0) for row in rows} or len(rows) != len(delta):
         raise ValueError("Controller guards must cover each compiler difference exactly once")
@@ -52,7 +52,7 @@ def main():
             reloc = "|".join(f"{kind}:{symbol}" for kind, symbol in table.get(i, [])) or "-"
             if int(row[field], 0) != struct.unpack_from(">I", code, i)[0] or row[field + "_relocations"] != reloc:
                 raise ValueError(f"Stale {field} guard at {i:#x}")
-        # Table end pointers use t3 instead of a1. The button mask uses a1 instead of v1.
+        # The physical history end pointer uses t3 instead of a1. The button mask uses a1 instead of v1.
         old, new = (11, 5) if i // 4 in bounds else (5, 3)
         word = struct.unpack_from(">I", raw, i)[0]
         for shift in (21, 16):

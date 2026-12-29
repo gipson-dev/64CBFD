@@ -44078,12 +44078,6 @@ generated_48FD0,func_1501BBB8,0x278,0x01E5C024,0x01E3C024,-,-,Normalize controll
 generated_48FD0,func_1501BBB8,0x280,0xA4E50000,0xA4E30000,-,-,Normalize controller polling register allocation,,,false
 generated_48FD0,func_1501BBB8,0x288,0xA5050000,0xA5030000,-,-,Normalize controller polling register allocation,,,false
 generated_48FD0,func_1501BBB8,0x31C,0x00EB082B,0x00E5082B,-,-,Normalize controller polling register allocation,,,false
-generated_48FD0,func_1501BBB8,0x370,0x3C0B0000,0x3C050000,R_MIPS_HI16:D_800BE700,R_MIPS_HI16:D_800BE700,Normalize controller polling register allocation,,,false
-generated_48FD0,func_1501BBB8,0x374,0x256B0008,0x24A50008,R_MIPS_LO16:D_800BE700,R_MIPS_LO16:D_800BE700,Normalize controller polling register allocation,,,false
-generated_48FD0,func_1501BBB8,0x388,0x94C50000,0x94C30000,-,-,Normalize controller polling register allocation,,,false
-generated_48FD0,func_1501BBB8,0x394,0x0305C824,0x0303C824,-,-,Normalize controller polling register allocation,,,false
-generated_48FD0,func_1501BBB8,0x3A0,0xA4E50000,0xA4E30000,-,-,Normalize controller polling register allocation,,,false
-generated_48FD0,func_1501BBB8,0x438,0x14EBFFD2,0x14E5FFD2,-,-,Normalize controller polling register allocation,,,false
 generated_1B81D0,func_1518AD20,0x058,0x450000FD,0x450200FE,-,-,Normalize fragment callback boolean return and delay slots,,,false
 generated_1B81D0,func_1518AD20,0x05C,0x24030001,0x24020001,-,-,Normalize fragment callback boolean return and delay slots,,,false
 generated_1B81D0,func_1518AD20,0x060,0x966E0066,0x44810000,-,-,Preserve fragment descriptor initialization order,,,false

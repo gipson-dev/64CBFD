@@ -1,5 +1,9 @@
 # Update Log
 
+## Game controller button snapshots - 2026-12-29
+
+[Note 4954](WORKING_NOTES/4954-game-controller-physical-buttons-20261229.md) reduces pollControllerInputs from 13 guard rows to seven. Game uses 68,514 rows and the project uses 75,559. All 5,919 converted functions match retail at link time.
+
 ## Game save writer checksum initialization - 2026-12-29
 
 [Note 4953](WORKING_NOTES/4953-game-save-writer-checksum-20261229.md) reduces writeEepromSaveSlot from 169 guard rows to 165. Game uses 68,520 rows and the project uses 75,565. All 5,919 converted functions match retail at link time.
