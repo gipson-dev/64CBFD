@@ -15876,8 +15876,6 @@ game_33990,func_1500707C,0x0D4,0x8FB5002C,0x8FB50028,-,-,Normalize closed saved-
 game_33990,func_1500707C,0x0D8,0x8FB60030,0x8FB6002C,-,-,Normalize closed saved-register allocation and frame spill packing,0x8FB70030,-,false
 game_33990,func_15007558,0x01C,0x24420002,0x24420000,R_MIPS_LO16:D_800BE358,R_MIPS_LO16:D_800BE358,Pair settings packet base with the retail payload store displacement,,,false
 game_33990,func_15007558,0x034,0xA04EFFFF,0xA04E0001,-,-,Pair settings packet base with the retail payload store displacement,,,false
-game_C8950,func_1509B810,0x014,0x8D020008,0x8D030008,-,-,"Exchange the tail snapshot and initial cursor registers",,,false
-game_C8950,func_1509B810,0x01C,0x00401825,0x00601025,-,-,"Exchange the tail snapshot and initial cursor registers",,,false
 generated_193430,func_15166118,0x040,0x00403825,0x00404025,-,-,"Normalize closed allocator-result, quad-loop and parameter-store register allocation",,,false
 generated_193430,func_15166118,0x04C,0x00401825,0x00003025,-,-,"Normalize closed allocator-result, quad-loop and parameter-store register allocation",,,false
 generated_193430,func_15166118,0x050,0x00002825,0x00401825,-,-,"Normalize closed allocator-result, quad-loop and parameter-store register allocation",,,false

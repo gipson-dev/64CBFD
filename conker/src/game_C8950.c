@@ -137,13 +137,12 @@ void func_1509B764(ScriptNodeC8950 *node) {
 void func_1509B810(ScriptNodeC8950 *node) {
     s32 length;
     ScriptNodeC8950 *cursor;
-    ScriptNodeC8950 *tail;
+    ScriptNodeC8950 *oldHead;
     s32 key;
     s32 count;
     s32 mask = 0xFFFF03FF;
 
     cursor = SCRIPT_LIST_C8950.unk8;
-    tail = cursor;
     key = node->kind & mask;
     length = SCRIPT_LIST_C8950.length;
     if (length == 0) {
@@ -162,7 +161,7 @@ void func_1509B810(ScriptNodeC8950 *node) {
             if ((cursor->kind & mask) >= key) {
                 goto next_node;
             } else {
-                if (cursor == tail) {
+                if (cursor == SCRIPT_LIST_C8950.unk8) {
                     node->prev = cursor;
                     node->next = NULL;
                     cursor->next = node;
@@ -186,11 +185,11 @@ next_node:
             break;
         }
     }
-    cursor = SCRIPT_LIST_C8950.unk4;
+    oldHead = SCRIPT_LIST_C8950.unk4;
     SCRIPT_LIST_C8950.unk4 = node;
     node->prev = NULL;
-    node->next = cursor;
-    cursor->prev = node;
+    node->next = oldHead;
+    oldHead->prev = node;
     SCRIPT_LIST_C8950.length++;
 }
 

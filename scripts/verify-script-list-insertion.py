@@ -31,13 +31,8 @@ def verify(tmp):
                                 12: [("R_MIPS_LO16", "D_800D2F48")]}
     with (GAME / "retail_word_patches.us.csv").open() as ledger:
         guards = [r for r in csv.DictReader(ledger) if r["function"] == NAME]
-    assert [int(r["offset"], 0) for r in guards] == [20, 28]
-    patched = bytearray(code)
-    for row in guards:
-        offset = int(row["offset"], 0)
-        assert struct.unpack_from(">I", code, offset)[0] == int(row["expected"], 0)
-        struct.pack_into(">I", patched, offset, int(row["replacement"], 0))
-    assert patched == fitted
+    assert not guards, "Script node insertion must compile directly"
+    assert code == fitted
     rom = GAME / "conker.us.bin"
     elf = (GAME / "build/conker.us.elf").read_bytes()
     retail = rom.read_bytes()
@@ -52,13 +47,12 @@ def verify(tmp):
         words[0] = (words[0] & 0xFFFF0000) | ((base+0x8000) >> 16)
         words[3] = (words[3] & 0xFFFF0000) | (base & 0xFFFF)
         symbols = {"D_800D2F48": base}
-        normalized = list(bound_blob(bytes(patched), refs, symbols, elf_order=True))
+        compiled = list(bound_blob(code, refs, symbols, elf_order=True))
         linked = oracle.linked(GAME / obj, label+"-fitted", entry, base)
         direct = oracle.linked(raw, label+"-raw", entry, base)
-        assert words == normalized == linked
-        assert [i for i in range(59) if words[i] != direct[i]] == [5, 7]
         rebound = list(bound_blob(fitted, bindings, symbols, elf_order=True))
-        return [words, normalized, linked, rebound], direct
+        assert words == compiled == direct == linked == rebound
+        return [words, compiled, linked, rebound], direct
 
     source = (GAME / UNIT).read_text()
     start = source.index("/* Insert by the low ten kind bits")

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game script list direct - 2026-12-29
+
+[Note 4938](WORKING_NOTES/4938-game-script-list-direct-20261229.md) removes the final two guards from insertOrderedScriptNode. Game now has 4,449 direct matches and 797 guarded functions. Across all sections 5,072 match directly and 847 use guards. All 5,919 converted functions and the complete US ROM still match.
+
 ## Game tile coordinate registers - 2026-12-29
 
 [Note 4937](WORKING_NOTES/4937-game-tile-coordinate-registers-20261229.md) removes 21 more modifying rows from updateActivityTileOrigins. Game uses 68,719 guard rows across 798 functions. All 5,919 converted functions and the complete US ROM still match.
