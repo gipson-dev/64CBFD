@@ -1364,5 +1364,6 @@
 #define func_1517A1EC updatePieceMotionAndFade
 #define func_15073FA0 releaseAnimationProjectile
 #define func_1511DF6C updateScenePickup
+#define func_150511E8 updateActorAxisResponse
 
 #endif

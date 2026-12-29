@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game actor axis clamp - 2026-12-29
+
+[Note 4898](WORKING_NOTES/4898-game-actor-axis-clamp-20261229.md) removes three of the 91 guards from updateActorAxisResponse. Game now has 69,132 of 76,205 guard rows. Overall, 73,354 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Game elevated burst flags - 2026-12-29
 
 [Note 4897](WORKING_NOTES/4897-game-elevated-burst-flags-20261229.md) removes four of the 27 guards from emitElevatedBurst. Game now has 69,135 of 76,208 guard rows. Overall, 73,357 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.

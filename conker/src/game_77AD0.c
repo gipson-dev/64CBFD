@@ -2811,8 +2811,8 @@ void func_150511E8(struct127 *actor) {
                 clamped = 1;
             }
             if (fabsf(directionZ) > 1.0f) {
-                directionZ = directionZ < 0 ? -1.0f : 1.0f;
                 clamped = 1;
+                directionZ = directionZ < 0 ? -1.0f : 1.0f;
             }
             z = directionZ;
             directionX = x;
