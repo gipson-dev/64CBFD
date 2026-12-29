@@ -550,6 +550,9 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1228D0.c.o: private RETAIL_POOL_CHECK := 
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_124260.c.o: RETAIL_RODATA_SYMBOL := D_800A1BB0
 # Fractional points use their two original adjacent coefficient literals.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_133190.c.o: RETAIL_RODATA_SYMBOL := D_800A2420
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_135D00.c.o: RETAIL_RODATA_SYMBOL := D_800A24A0
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_135D00.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_135D00.c.o: ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_135780.c.o: RETAIL_RODATA_SYMBOL := D_800A2450
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_138520.c.o: private RETAIL_LITERAL_UNITS := viewport_renderer
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_138520.c.o: private RETAIL_LITERAL_viewport_renderer := jtbl_800A2C2C

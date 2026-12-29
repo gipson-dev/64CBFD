@@ -1,5 +1,9 @@
 # Update Log
 
+## Game vertex projection scales - 2026-12-29
+
+[Note 4927](WORKING_NOTES/4927-game-vertex-projection-scales-20261229.md) removes five guards from the vertex texture projection loop. Game now uses 68,873 rows across 800 functions. The US table contains 75,918 rows across 850 functions. All 5,919 converted functions and the full US ROM still match.
+
 ## Game weighted emitter direct - 2026-12-29
 
 [Note 4926](WORKING_NOTES/4926-game-weighted-emitter-direct-20261229.md) removes the final four guards from emitWeightedEvents. Game has 4,446 direct matches and 800 guarded functions. Across all sections 5,069 functions match directly and 850 use guards. The ledger has 75,923 rows, including 73,072 that modify output and 2,851 checks. All 5,919 converted functions and the US ROM still match.

@@ -374,8 +374,14 @@ s32 func_15109120(u8 *owner, s16 view) {
         axisX = 1.0f;
         axisZ = 0.0f;
     }
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Retail stores the two texture scales together at D_800A24A0. */
+    horizontalScale = 0.213000014f;
+    verticalScale = 0.35800001f;
+#else
     horizontalScale = D_800A24A0;
     verticalScale = D_800A24A4;
+#endif
     for (index = 0; index < 16; index++) {
         vertex = *(Vtx **)&(*(OwnerBytes135D00 *)owner)[((u32)D_800BE9C0 << 4) + (s32)view * 4 + 0x58] + index;
         func_150A7960(matrix, vertex->v.ob[0], vertex->v.ob[1], vertex->v.ob[2], &projected[0], &projected[1], &projected[2]);
