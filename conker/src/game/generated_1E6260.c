@@ -255,6 +255,7 @@ s32 func_151B9408(struct225 *base) {
     ScaledPointLinks151B9408 *links;
     ScaledSegmentEndpoints151B9408 *segment;
 
+    links = &owner->links;
     func_150A8050(workspace.values, 0.0f, 0.0f, state->zRotation);
     workspace.values[3][0] = state->xPosition;
     workspace.values[3][1] = state->yPosition;
@@ -269,7 +270,6 @@ s32 func_151B9408(struct225 *base) {
     workspace.values[2][1] *= state->horizontalScale;
     workspace.values[2][2] *= state->horizontalScale;
     func_150A7960(workspace.values, 0.0f, -150.0f, 0.0f, &point[0], &point[1], &point[2]);
-    links = &owner->links;
     owner->renderRecord->unkE = (s32)point[0];
     owner->renderRecord->unk10 = (s32)point[1];
     owner->renderRecord->unk12 = (s32)point[2];
@@ -283,9 +283,13 @@ s32 func_151B9408(struct225 *base) {
         segment->startX = state->xPosition + dx * extent;
         links->segment->startY = state->yPosition + dy * extent;
         links->segment->startZ = state->zPosition + dz * extent;
-        links->segment->endX = links->segment->startX + dx * 500.0f;
-        links->segment->endY = links->segment->startY + dy * 500.0f;
-        links->segment->endZ = links->segment->startZ + dz * 500.0f;
+        /* Reload the segment between writes, keeping each axis on one segment. */
+        segment = links->segment;
+        segment->endX = segment->startX + dx * 500.0f;
+        segment = links->segment;
+        segment->endY = segment->startY + dy * 500.0f;
+        segment = links->segment;
+        segment->endZ = segment->startZ + dz * 500.0f;
     }
     return 1;
 }

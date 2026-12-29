@@ -1,5 +1,9 @@
 # Update Log
 
+## Game scaled segment endpoints - 2026-12-29
+
+[Note 4827](WORKING_NOTES/4827-game-scaled-segment-registers-20261229.md) removes all 17 guards from updateScaledSegmentEndpoints. Game has 71,131 guard rows and 4,427 of 5,246 direct matches (84.39%). Overall, 5,048 of 5,919 match directly (85.28%) and 871 use guards. Of 78,286 rows, 74,784 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game record-state dispatch - 2026-12-29
 
 [Note 4826](WORKING_NOTES/4826-game-record-state-dispatch-registers-20261229.md) reduces dispatchRecordState from 22 guards to 14. Game has 71,148 guard rows and 4,426 of 5,246 direct matches (84.37%). Overall, 5,047 of 5,919 match directly (85.27%) and 872 use guards. Of 78,303 rows, 74,801 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
