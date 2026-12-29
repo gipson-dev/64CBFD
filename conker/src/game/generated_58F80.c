@@ -1889,19 +1889,18 @@ void func_1505E650(u8 *, u16, f32, f32, f32, f32, s32);
 void func_1507EABC(u8 *);
 
 void func_1502FBE8(u8 *actor) {
-    s32 index, mode;
+    s32 index;
     u32 resource;
     s32 animation;
-    s32 frame;
 
-    index = actor[0x1C9];
-    if (index != 0) {
+    if (actor[0x1C9] != 0) {
         resource = D_800D1588[actor[4]];
-        if (index == 255) {
+        /* Request 255 resets the selector. Other requests are one-based. */
+        if (actor[0x1C9] == 255) {
             actor[0x1C9] = 0;
             index = 0;
         } else {
-            index--;
+            index = actor[0x1C9] - 1;
             if (index >= actor[0x2C9] || index == actor[0x1C8]) {
                 return;
             }
@@ -1909,23 +1908,21 @@ void func_1502FBE8(u8 *actor) {
         animation = (*(u8 **)(actor + 0x2C4))[index];
         func_150837D4((s32)((u32)actor - (u32)D_800CC2D0) / 0x32C, animation, 0);
         actor[0x1C8] = index;
-        mode = D_800C35EA;
-        if (mode == 1) {
+        if (D_800C35EA == 1) {
             D_800C3638 = 0;
         }
         if (resource != D_800D1588[animation]) {
-            frame = *(u16 *)(actor + 0x84);
-            if (frame >= D_800C5A90[animation]) {
+            if (*(u16 *)(actor + 0x84) >= D_800C5A90[animation]) {
                 *(u16 *)(actor + 0x84) = 0xFFFF;
                 func_1505E650(actor, 0, 1.0f, 0.0f, 0.0f, 0.0f, 0);
-                mode = D_800C35EA;
             } else {
+                /* Save the valid frame before invalidating the actor field. */
+                s32 frame = *(u16 *)(actor + 0x84);
                 *(u16 *)(actor + 0x84) = 0xFFFF;
                 func_1505E650(actor, frame, 1.0f, 0.0f, 0.0f, 0.0f, 0);
-                mode = D_800C35EA;
             }
         }
-        if (mode == 1) {
+        if (D_800C35EA == 1) {
             D_800C3638 = 1;
         }
         func_1507EABC(actor);
