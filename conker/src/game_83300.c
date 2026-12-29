@@ -4520,41 +4520,48 @@ extern s32 **D_800C4488[];
 /* Update packed coordinates with the original strict single-wrap tests. */
 void func_15062D10(s32 slot, s32 entry, s32 dx, s32 dy, s32 bank, s32 absolute) {
     s32 *command;
-    s32 first;
+    union { s32 *base; s32 width; } span;
+    s32 word;
+    /* Taking the address keeps the entry argument in its retail O32 stack slot. */
     s32 *entryHome = &entry;
-    s32 width;
     s32 height;
     s32 x;
     s32 y;
+
+    (void)entryHome;
     if ((&D_800D19A0)[slot] == 0) {
         return;
     }
-    command = D_800C4488[slot][bank] + *entryHome * 2;
-    width = ((command[1] >> 12) & 0xFFF) + 2;
-    height = (command[1] & 0xFFF) + 2;
-    first = command[0];
+
+    /* The bank base is dead once the command pointer is formed. */
+    span.base = D_800C4488[slot][bank];
+    command = span.base + entry * 2;
+    word = command[1];
+    span.width = ((word >> 12) & 0xFFF) + 2;
+    height = (word & 0xFFF) + 2;
+    word = command[0];
     if (absolute != 0) {
         x = dx & 0xFFF;
     } else {
-        x = (s32)((u32)((first >> 12) & 0xFFF) + (u32)dx);
-        if (width < x) {
-            x -= width;
+        x = (s32)((u32)((word >> 12) & 0xFFF) + (u32)dx);
+        if (span.width < x) {
+            x -= span.width;
         } else if (x < 0) {
-            x += width;
+            x += span.width;
         }
     }
     if (absolute != 0) {
         y = dy & 0xFFF;
     } else {
-        y = (s32)((u32)(first & 0xFFF) + (u32)dy);
+        y = (s32)((u32)(word & 0xFFF) + (u32)dy);
         if (height < y) {
             y -= height;
         } else if (y < 0) {
             y += height;
         }
     }
-    first = (first & 0xFF000000) | (y & 0xFFF);
-    command[0] = first | ((x & 0xFFF) << 12);
+    word = (word & 0xFF000000) | (y & 0xFFF);
+    command[0] = word | ((x & 0xFFF) << 12);
 }
 /* Rotate the selected texture-coordinate section of each matching actor.
  * Reload the coordinate slot for each dispatch, preserving helper mutations.

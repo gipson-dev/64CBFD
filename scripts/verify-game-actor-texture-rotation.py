@@ -6,9 +6,38 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from tools.experiments.game_packed_coordinate_roles import prove
 from verify_ido_slots import GAME, payload
 from tools.experiments.game_path_heading_turn_roles import bound_blob
 from tools.experiments.game_actor_state_tick_integration import elf_slot_offset
+
+
+def verify_coordinates(raw, owner):
+    """Check the packed command updater without rescheduling raw instructions."""
+    name = "func_15062D10"
+    code, refs = payload(raw, name)
+    padded, bindings = payload(owner, name)
+    assert len(code) == len(padded) == 276 and refs == bindings and len(refs) == 4
+    proof = prove(code, padded, refs)
+    assert proof["states"] == 265 and proof["paths"] == 17
+    assert proof["register_fields_only"] and proof["ordered_memory_and_conditions"]
+
+    with (GAME / "retail_word_patches.us.csv").open() as stream:
+        rows = [r for r in csv.DictReader(stream) if r["function"] == name]
+    changed = [i for i in range(0, 276, 4) if code[i:i+4] != padded[i:i+4]]
+    assert len(changed) == 29 and changed == [int(r["offset"], 0) for r in rows]
+    for pos, row in zip(changed, rows):
+        assert pos not in refs
+        assert struct.unpack_from(">I", code, pos)[0] == int(row["expected"], 0)
+        assert struct.unpack_from(">I", padded, pos)[0] == int(row["replacement"], 0)
+        assert row["expected_relocations"] == row["replacement_relocations"] == "-"
+
+    linked = struct.pack(">69I", *bound_blob(padded, bindings))
+    rom = (GAME / "conker.us.bin").read_bytes()
+    elf = (GAME / "build/conker.us.elf").read_bytes()
+    pos = elf_slot_offset(elf, 0x15062D10, len(code))
+    assert linked == rom[0x901C0:0x902D4] == elf[pos:pos+len(code)]
+    print("Packed coordinates verified across 69 words, 17 paths and 29 register guards.")
 
 
 def verify(tmp):
@@ -23,6 +52,7 @@ def verify(tmp):
         subprocess.run(shlex.split(recipe.split(" > ")[0]), cwd=GAME, stdout=stream, check=True)
     raw = tmp / "raw.o"
     subprocess.run([*args[:-2], raw, processed], cwd=GAME, check=True)
+    verify_coordinates(raw, GAME / obj)
     code, refs = payload(raw, name)
     padded, bindings = payload(GAME / obj, name)
 

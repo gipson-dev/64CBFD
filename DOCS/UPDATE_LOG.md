@@ -1,5 +1,9 @@
 # Update Log
 
+## Game packed texture coordinate schedule - 2026-12-28
+
+[Note 4793](WORKING_NOTES/4793-game-packed-coordinate-schedule-20261228.md) reduces updatePackedTextureCoordinates from 39 guards to 29. Game now uses 71,915 guard rows. The project uses 79,079 across 883 functions. All 5,919 linked functions and the full US ROM match.
+
 ## Game actor texture and palette frame - 2026-12-28
 
 [Note 4792](WORKING_NOTES/4792-game-actor-visual-frame-20261228.md) reduces updateActorTexturesAndPalettes from 74 guards to 34. Game now uses 71,925 guard rows. The project uses 79,089 across 883 functions. All 5,919 linked functions and the full US ROM match.
