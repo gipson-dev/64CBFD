@@ -254,11 +254,11 @@ void func_150B2740(u8 index, u8 slot) {
     packet.fields.direction.z = 10.0f * sine;
     packet.fields.field0C = D_8009FB74;
     packet.fields.field24 = 128;
+    packet.fields.field38 = 0;
     packet.fields.field26 = 255;
     packet.fields.field30 = 2;
     packet.fields.field31 = 5;
     packet.fields.field10 = 4;
-    packet.fields.field38 = 0;
     packet.fields.field36 = 30;
     packet.fields.field1C = 6;
     packet.fields.field32 = 5;

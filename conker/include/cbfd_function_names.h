@@ -1366,5 +1366,6 @@
 #define func_1511DF6C updateScenePickup
 #define func_150511E8 updateActorAxisResponse
 #define func_150F9BB0 createLinkedAttachmentPairs
+#define func_150B2740 emitTransitionEffects
 
 #endif
