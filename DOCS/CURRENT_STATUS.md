@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game record-state dispatch - 2026-12-29
+
+[Note 4826](WORKING_NOTES/4826-game-record-state-dispatch-registers-20261229.md) reduces dispatchRecordState from 22 guards to 14. Game has 71,148 guard rows and 4,426 of 5,246 direct matches (84.37%). Overall, 5,047 of 5,919 match directly (85.27%) and 872 use guards. Of 78,303 rows, 74,801 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game actor animation selector - 2026-12-29
 
 [Note 4825](WORKING_NOTES/4825-game-animation-request-registers-20261229.md) removes all 14 guards from applyActorAnimationRequest. Game has 71,156 guard rows and 4,426 of 5,246 direct matches (84.37%). Overall, 5,047 of 5,919 match directly (85.27%) and 872 use guards. Of 78,311 rows, 74,809 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.

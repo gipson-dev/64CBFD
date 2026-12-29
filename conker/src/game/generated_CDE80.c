@@ -639,13 +639,12 @@ s32 func_15183290(s32,s32,s32,u8,s32,s32,s32,s32,s32,s32,s32);
 
 /* Submit eligible records, then publish the live service result or phase floor. */
 void func_150A24C0(GeneratedCDE80Record *record, s32 selector) {
-    u8 kind;
+    u8 modeAfterCall;
     s32 result;
     s32 property;
     s16 parameter18;
     u8 parameter1A, parameter1C, parameter1D;
     s32 parameter20;
-    s16 secondOrigin;
     u8 *bytes = (u8 *)record;
     if (selector != 255) {
         if (((u32)record->field1C & 255) == 0 || record->field17 == 9) {
@@ -656,14 +655,14 @@ void func_150A24C0(GeneratedCDE80Record *record, s32 selector) {
             parameter1D = bytes[0x1D];
             parameter20 = record->field20;
             /* Pass the current mode, then recheck it after the service call. */
-            kind = record->field17;
-            secondOrigin = record->origin1;
             result = func_15183290(record->origin0,
-                secondOrigin + (parameter1D << 4), record->origin2,
-                property & 255, kind,
+                record->origin1 + (parameter1D << 4), record->origin2,
+                property & 255, record->field17,
                 *(s16 *)(bytes + 6), selector, parameter18,
                 parameter1A, parameter1C, parameter20);
-            if (result != -1 && record->field17 != 9) {
+            if (result != -1) {
+                modeAfterCall = record->field17;
+                if (modeAfterCall == 9) return;
                 record->field1C = (((u32)result << 8) | 0xF0) |
                     ((u32)record->field1C & 0xFFFF0000);
             }

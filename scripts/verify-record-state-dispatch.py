@@ -26,7 +26,11 @@ def main():
     with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
         rows = [row for row in csv.DictReader(stream) if row["function"] == NAME]
     guards = {int(row["offset"], 0) for row in rows}
-    if len(guards) != len(rows) or len(rows) > 22 or guards.intersection({232, 236, 244}):
+    # Only temporary register fields around the service call still differ.
+    fields = {12: (16,), 17: (16,), 24: (16,), 27: (16,), 28: (16,), 29: (16,),
+              30: (16,), 31: (11,), 32: (21,), 37: (21, 16), 38: (16,),
+              40: (16,), 44: (16,), 47: (21,)}
+    if len(guards) != len(rows) or not guards <= {4 * index for index in fields}:
         raise ValueError("Unexpected guards on the record-state dispatcher")
     plan = subprocess.check_output(["make", "-Bn", OBJECT], cwd=GAME, text=True)
     command, = [shlex.split(line) for line in plan.splitlines()
@@ -46,6 +50,9 @@ def main():
         raise ValueError(f"Unexpected dispatch differences at {sorted(delta ^ guards)}")
     for row in rows:
         offset = int(row["offset"], 0)
+        mask = sum(31 << shift for shift in fields[offset // 4])
+        if (int(row["expected"], 0) ^ int(row["replacement"], 0)) & ~mask:
+            raise ValueError(f"Non-register change at {offset:#x}")
         if (struct.unpack_from(">I", raw, offset)[0] != int(row["expected"], 0) or
                 struct.unpack_from(">I", fitted, offset)[0] != int(row["replacement"], 0)):
             raise ValueError(f"Stale guard at {offset:#x}")
