@@ -3924,6 +3924,7 @@ void func_1511F4D0(u8 *record) {
     s32 first;
     s32 second;
     s32 packed;
+    s32 progress;
     s32 existing;
     s32 base[2];
     s32 next;
@@ -3931,7 +3932,8 @@ void func_1511F4D0(u8 *record) {
     s32 quotient;
 
     mode = record[0x73] & 3;
-    if ((record[0x73] & 4) == 4) {
+    first = record[0x73] & 4;
+    if (first == 4) {
         if (mode == 2) {
             mode = 0;
         } else if (mode == 1) {
@@ -3939,9 +3941,9 @@ void func_1511F4D0(u8 *record) {
         }
     }
     span = (s32)(*(f32 *)(record + 0x30) * (f32)*(s32 *)(record + 0x3C));
-    packed = *(s32 *)(record + 0x84);
-    first = packed & 0xFFFF;
-    second = (packed >> 16) & 0xFFFF;
+    progress = *(s32 *)(record + 0x84);
+    first = progress & 0xFFFF;
+    second = (progress >> 16) & 0xFFFF;
     existing = *(s32 *)(record + 0x7C);
     if (existing == 0) {
         packed = ((u32)*(s16 *)(record + 0x12) << 16) | (*(s16 *)(record + 0x10) & 0xFFFF);

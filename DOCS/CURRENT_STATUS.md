@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game staged coordinate schedule - 2026-12-29
+
+[Note 4946](WORKING_NOTES/4946-game-staged-coordinate-schedule-20261229.md) removes 26 guards from updateStagedCoordinates. IDO emits 87 of 166 words directly. Game has 68,617 guard rows. All 5,919 linked matches and the complete US ROM remain byte-exact.
+
 ## Game compact sprite completion - 2026-12-29
 
 [Note 4945](WORKING_NOTES/4945-game-compact-sprite-completion-20261229.md) restores the completion byte in updateCompactSprite. IDO emits 159 of 195 words directly. Game has 68,643 guard rows. All 5,919 converted functions and the complete US ROM remain byte-exact.

@@ -907,6 +907,7 @@
 
 #define func_1509F354 playRandomMaskedSound
 
+#define func_1511F4D0 updateStagedCoordinates
 #define func_15167E0C updateCompactSprite
 #define func_1502BAD0 renderActorDisplayListPass
 #define func_1502C974 dispatchActorRender
