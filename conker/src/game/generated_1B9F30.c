@@ -57,9 +57,10 @@ u8 *func_1518CA80(EffectDescriptor1B9F30 *input, u8 useFloatPosition) {
         packet.position[0] = (s32)input->position.x;
         packet.position[1] = (s32)input->position.y;
         packet.position[2] = (s32)input->position.z;
-        packet.fractionX = (s32)(input->position.x * 256.0f);
-        packet.fractionY = (s32)(input->position.y * 256.0f);
-        packet.fractionZ = (s32)(input->position.z * 256.0f);
+        /* Truncate to fixed point, then keep only the fractional byte. */
+        packet.fractionX = (u16)(s32)(input->position.x * 256.0f);
+        packet.fractionY = (u16)(s32)(input->position.y * 256.0f);
+        packet.fractionZ = (u16)(s32)(input->position.z * 256.0f);
     } else {
         packet.position[0] = input->fixedPosition[0];
         packet.position[1] = input->fixedPosition[1];
@@ -77,7 +78,7 @@ u8 *func_1518CA80(EffectDescriptor1B9F30 *input, u8 useFloatPosition) {
     packet.value24 = input->value16;
     packet.value26 = input->value18;
     packet.packed = (u32)(s32)input->value1A << 16;
-    packet.packed = packet.packed + (s32)input->value1C;
+    packet.packed += input->value1C;
     packet.flags = input->flags;
     packet.zero1A = 0;
     packet.zero8 = 0;
