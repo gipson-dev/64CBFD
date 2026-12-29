@@ -1,5 +1,6 @@
 """Check both projectile-release calls and animation event 155 with modeled helpers."""
 
+import csv
 from pathlib import Path
 import struct
 import subprocess
@@ -204,6 +205,14 @@ if __name__ == "__main__":
     end = start + 425*4
     assert linked[start:end] == retail[start:end]
     raw = compile_raw(GAME / "src/game_981E0.c", "func_15073FA0", 425*4)
+    # Only transform scheduling and the command register still need guards.
+    pending = [87, 88, 89, 90, 91, 92, 95, 96, 97, 122, 131, 140, 178, 179]
+    with (GAME / "retail_word_patches.us.csv").open() as fp:
+        offsets = [int(row["offset"], 0) for row in csv.DictReader(fp)
+                   if row["function"] == "func_15073FA0"]
+    assert offsets == [i * 4 for i in pending]
+    assert [i for i in range(0, len(raw), 4)
+            if raw[i:i+4] != retail[start+i:start+i+4]] == offsets
     candidate = bytearray(retail)
     candidate[start:end] = raw
     reference = verify(retail)

@@ -3582,8 +3582,8 @@ void func_15073FA0(void) {
         shot->y_position = owner->y_position - 40.0f;
         shot->unk222 = owner->unk222;
     }
-    shot->health |= 0x80;
     shot->unk232 = mode;
+    shot->health |= 0x80;
 }
 
 void func_15074644(void) {
