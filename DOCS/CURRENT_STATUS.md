@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game cyclic weights - 2026-12-29
+
+[Note 4844](WORKING_NOTES/4844-game-cyclic-weights-20261229.md) removes 184 of the 188 guard rows from buildCyclicWeightProfiles. Game has 70,586 guard rows and 4,433 of 5,246 direct matches (84.50%). Overall, 5,054 of 5,919 match directly (85.39%) and 865 use guards. Of 77,735 rows, 74,389 modify output and 3,346 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game fixed-span points - 2026-12-29
 
 [Note 4843](WORKING_NOTES/4843-game-fixed-span-points-20261229.md) removes three of the 17 guards from initializeFixedSpanPoints. Game has 70,770 guard rows and 4,433 of 5,246 direct matches (84.50%). Overall, 5,054 of 5,919 match directly (85.39%) and 865 use guards. Of 77,919 rows, 74,417 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.

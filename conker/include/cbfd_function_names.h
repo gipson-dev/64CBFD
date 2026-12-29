@@ -365,6 +365,7 @@
 #define func_151A5F70 handleRegionIdEvent
 #define func_151D7000 drawAttachedCashLabel
 #define func_151D10E4 queryActorTransformPoint
+#define func_1508BC20 buildCyclicWeightProfiles
 #define func_1508DA1C resetParallelContextArrays
 #define func_1502EEF4 updateActorSlotBytes
 #define func_150380C0 selectFallbackActor
