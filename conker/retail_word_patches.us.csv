@@ -7774,7 +7774,6 @@ game_16EE20,func_15144CEC,0x170,0x01796021,0x01595821,-,-,Normalize projection w
 game_16EE20,func_15144CEC,0x174,0xC58A0038,0xC5720038,-,-,Normalize projection wrapper closed temporary allocation and independent four-word capture schedule,,,false
 game_16EE20,func_15144CEC,0x178,0x46045181,0x46109101,-,-,Normalize projection wrapper closed temporary allocation and independent four-word capture schedule,,,false
 game_16EE20,func_15144CEC,0x17C,0xE6060004,0xE6040004,-,-,Normalize projection wrapper closed temporary allocation and independent four-word capture schedule,,,false
-game_16EE20,func_151452C4,0x78,0x46004282,0x46080282,-,-,Preserve retail X product operand order,,,false
 game_16EE20,func_15145CD0,0x8,0xAFB2002C,0xAFB10028,-,-,Normalize point-list closed saved-register cycle and independent prologue schedule,,,false
 game_16EE20,func_15145CD0,0x10,0x00808025,0x00E08025,-,-,Normalize point-list closed saved-register cycle and independent prologue schedule,,,false
 game_16EE20,func_15145CD0,0x14,0x00E09025,0x00808825,-,-,Normalize point-list closed saved-register cycle and independent prologue schedule,,,false

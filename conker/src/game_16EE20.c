@@ -1519,7 +1519,9 @@ s32 func_151452C4(struct17 *originInput, struct17 *directionInput, struct17 *cen
     /* The output points may overlap the input vectors. */
     direction.point = *directionInput;
     origin = *originInput;
-    projection = z * direction.values[2] + (y * direction.values[1] + x * direction.values[0]);
+    /* Keep the Z term separate for the retail IDO multiply order. */
+    projection = x * direction.point.unk0 + y * direction.point.unk4;
+    projection += z * direction.values[2];
     radiusSquared = radius * radius;
     perpendicularSquared = x * x + y * y + z * z - projection * projection;
     if (radiusSquared < perpendicularSquared) {

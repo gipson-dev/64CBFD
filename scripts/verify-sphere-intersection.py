@@ -29,7 +29,7 @@ DOT = 0x15144A74
 def verify(tmp):
     with (GAME / 'retail_word_patches.us.csv').open() as stream:
         rows = [r for r in csv.DictReader(stream) if r['function'] == NAME]
-    assert len(rows) == 1
+    assert not rows
     plan = subprocess.check_output(['make', '-Bn', OWNER], cwd=GAME, text=True)
     cmd, = [shlex.split(line) for line in plan.splitlines() if f' -o {OWNER}.compact ' in line]
     raw = tmp / 'sphere.o'
@@ -38,9 +38,8 @@ def verify(tmp):
     fit, bindings = payload(GAME / OWNER, NAME)
     assert len(code) == len(fit) == 504 and refs == bindings and len(refs) == 1
     trial, fitted = (list(bound_blob(blob, refs)) for blob in (code, fit))
-    changed = {4*i for i in range(126) if trial[i] != fitted[i]}
-    assert changed == {0x78} == {int(row['offset'], 0) for row in rows}
-    assert trial[30] == 0x46004282 and fitted[30] == 0x46080282
+    assert code == fit and trial == fitted
+    assert trial[30] == 0x46080282
     rom = (GAME / 'conker.us.bin').read_bytes()
     elf = (GAME / 'build/conker.us.elf').read_bytes()
 

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game sphere intersection - 2026-12-29
+
+[Note 4842](WORKING_NOTES/4842-game-sphere-intersection-20261229.md) removes the last guard from intersectRaySphere. Game has 70,773 guard rows and 4,433 of 5,246 direct matches (84.50%). Overall, 5,054 of 5,919 match directly (85.39%) and 865 use guards. Of 77,922 rows, 74,420 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game asset table installer - 2026-12-29
 
 [Note 4841](WORKING_NOTES/4841-game-asset-table-installer-20261229.md) removes all 41 guards from installAssetTablePairs. Game has 70,774 guard rows and 4,432 of 5,246 direct matches (84.48%). Overall, 5,053 of 5,919 match directly (85.37%) and 866 use guards. Of 77,923 rows, 74,421 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
