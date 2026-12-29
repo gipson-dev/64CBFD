@@ -10047,9 +10047,6 @@ generated_6B320,func_1503E5F8,0x1EC,0x8FB800D4,0x8FAF00D4,-,-,Normalize complete
 generated_6B320,func_1503E5F8,0x1F4,0xE7120000,0xE5F20000,-,-,Normalize complete matrix decomposer compiler allocation and scheduling,,,false
 generated_6B320,func_1503E5F8,0x1F8,0x8FB900D8,0x8FB800D8,-,-,Normalize complete matrix decomposer compiler allocation and scheduling,,,false
 generated_6B320,func_1503E5F8,0x1FC,0xE7240000,0xE7040000,-,-,Normalize complete matrix decomposer compiler allocation and scheduling,,,false
-generated_6E770,func_15042C40,0x018,0x2861007B,0x2881007B,-,-,Normalize glyph lookup cached byte and closed scratch allocation,,,false
-generated_6E770,func_15042C40,0x020,0x2462FFE0,0x2482FFE0,-,-,Normalize glyph lookup cached byte and closed scratch allocation,,,false
-generated_6E770,func_15042C40,0x030,0x308200FF,0x306200FF,-,-,Normalize glyph lookup cached byte and closed scratch allocation,,,false
 generated_6E770,func_15042C40,0x08C,0x24060003,0x24040003,-,-,Normalize glyph lookup cached byte and closed scratch allocation,,,false
 generated_6E770,func_15042C40,0x098,0x2407005F,0x2406005F,-,-,Normalize glyph lookup cached byte and closed scratch allocation,,,false
 generated_6E770,func_15042C40,0x0AC,0x00C01025,0x00801025,-,-,Normalize glyph lookup cached byte and closed scratch allocation,,,false

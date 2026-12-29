@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game command glyph lookup - 2026-12-28
+
+[Note 4804](WORKING_NOTES/4804-game-command-glyph-lookup-20261228.md) removes three guards from lookupCommandGlyph. Game uses 71,690 guard rows. Overall, 75,343 of 78,845 rows modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game effect descriptor stores - 2026-12-28
 
 [Note 4803](WORKING_NOTES/4803-game-effect-descriptor-stores-20261228.md) records two direct Game stores. Game now uses 71,693 guard rows. Overall, 75,346 of 78,848 rows modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.

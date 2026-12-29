@@ -600,11 +600,8 @@ s32 func_15042C40(u8 character) {
     s32 index;
     u8 *cursor;
 
-    if (character >= 0x61 && character < 0x7B) {
-        normalized = character - 0x20;
-    } else {
-        normalized = character;
-    }
+    /* Fold ASCII lowercase for lookup only. A miss returns the original byte. */
+    normalized = character >= 'a' && character <= 'z' ? character - ('a' - 'A') : character;
     if (character == 0x20) {
         return 0x60;
     }
