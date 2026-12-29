@@ -29,7 +29,7 @@ OWNER = 'build/src/game/generated_1D2B10.c.o'
 def verify(tmp):
     with (GAME / 'retail_word_patches.us.csv').open() as stream:
         rows = [r for r in csv.DictReader(stream) if r['function'] == source.NAME]
-    assert len(rows) == 35
+    assert len(rows) == 33
     plan = subprocess.check_output(['make', '-Bn', OWNER], cwd=GAME, text=True)
     cmd, = [shlex.split(s) for s in plan.splitlines() if f' -o {OWNER}.compact ' in s]
     obj = tmp / 'qualified.o'
@@ -40,6 +40,13 @@ def verify(tmp):
     changed = {i for i in range(0, 1612, 4)
                if code[i:i+4] != fit[i:i+4] or refs.get(i) != bindings.get(i)}
     assert changed == {int(r['offset'], 0) for r in rows}
+    for row in rows:
+        offset = int(row['offset'], 0)
+        assert not row['insert_after'] and row['omit'] == 'false'
+        for key, data, relocations in (('expected', code, refs), ('replacement', fit, bindings)):
+            assert int(row[key], 0) == struct.unpack_from('>I', data, offset)[0]
+            entries = relocations.get(offset, [])
+            assert row[key + '_relocations'] == (';'.join(':'.join(pair) for pair in entries) or '-')
     elf = (GAME / 'build/conker.us.elf').read_bytes()
     symbols = {n: r[1] for _, n, r, _ in symbol_rows(elf) if n}
     streams = dict(retail=source.retail(), raw=bound_blob(code, refs, symbols),

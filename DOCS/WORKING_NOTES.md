@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game region height bounds - 2026-12-29
+
+[Note 4864](WORKING_NOTES/4864-game-region-height-bounds-20261229.md) removes two modifying guard rows from emitHeightSampledRegionParticles. Game has 69,765 guard rows and 4,434 of 5,246 direct matches (84.52%). Overall, 5,055 of 5,919 match directly (85.40%) and 864 use guards. Of 76,914 rows, 74,063 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game damped motion - 2026-12-29
 
 [Note 4863](WORKING_NOTES/4863-game-damped-motion-20261229.md) removes six modifying guard rows from integrateDampedMotion. Game has 69,767 guard rows and 4,434 of 5,246 direct matches (84.52%). Overall, 5,055 of 5,919 match directly (85.40%) and 864 use guards. Of 76,916 rows, 74,065 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM match.

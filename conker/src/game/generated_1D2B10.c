@@ -98,7 +98,8 @@ void func_151A5660(u8 *owner) {
                 secondOffset = secondOffset * ((f32)state->source->secondRadius + (f32)state->source->secondRadius) + (f32)-state->source->secondRadius;
                 packet.position.x = (f32)state->source->x + (firstOffset2 * sine2 + secondOffset * cosine2);
                 packet.position.z = (f32)state->source->z + (secondOffset * sine2 - firstOffset2 * cosine2);
-                upper = (f32)(state->source->y + state->source->height);
+                /* Keep both height bounds in one expression for IDO scheduling. */
+                upper = (f32)(state->source->y + state->source->height),
                 lower = (f32)(state->source->y - state->source->height);
                 mode = state->queryHeight;
                 goto sampledQuery;
