@@ -858,7 +858,6 @@ init_B1B0,func_1000C7E8,0x138,0x8FBF0014,0x8FA20018,-,-,Normalize the recovered 
 init_B1B0,func_1000C7E8,0x13C,0x27BD0018,0x8FBF0014,-,-,Normalize the recovered spatial-volume callback to retail register allocation and instruction schedule,,,false
 init_B1B0,func_1000C7E8,0x140,0x03E00008,0x27BD0018,-,-,Normalize the recovered spatial-volume callback to retail register allocation and instruction schedule,,,false
 init_B1B0,func_1000C7E8,0x144,0x00000000,0x03E00008,-,-,Normalize the recovered spatial-volume callback to retail register allocation and instruction schedule,,,false
-init_EB00,func_1000F568,0x0B8,0x008C6824,0x004C6824,-,-,Use the identical availability copy in v0 instead of a0 for the initial bit test,,,false
 init_B1B0,func_1000E934,0x078,0xAC500004,0x24840004,-,-,Normalize recovered initializer to retail scheduler order,,,false
 init_B1B0,func_1000E934,0x07C,0xAC710004,0xAC500004,-,-,Normalize recovered initializer to retail scheduler order,,,false
 init_B1B0,func_1000E934,0x080,0xAC500008,0xAC710004,-,-,Normalize recovered initializer to retail scheduler order,,,false

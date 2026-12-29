@@ -387,7 +387,9 @@ s32 func_1000F568(s32 baseIndex, u32 choiceCount) {
                 choices = (1 << choiceCount) - 1;
                 available = raw = 0xFF;
             }
-            if ((raw & (1U << random)) == 0) {
+            /* IDO folds the zero product but keeps the initial mask test
+             * and the cyclic search in the same register. */
+            if (((available + 0 * raw) & (1U << random)) == 0) {
                 do {
                     selected = (s32)(selected + 1) % (s32)choiceCount;
                 } while ((available & (1U << selected)) == 0);

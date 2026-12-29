@@ -31,9 +31,8 @@ def images(tmp):
     assert len(code) == len(fitted) == 336 and len(refs) == 3 and refs == bindings
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
-    assert len(rows) == 1 and int(rows[0]["offset"], 0) == 0xB8
-    assert code[:184] == fitted[:184] and code[188:] == fitted[188:]
-    assert code[184:188].hex() == "008c6824" and fitted[184:188].hex() == "004c6824"
+    assert not rows, "The sound selector must compile without any word guards"
+    assert code == fitted
     elf = (GAME / "build/conker.us.elf").read_bytes()
     rom = (GAME / "conker.us.bin").read_bytes()
     symbols = {n: r[1] for _, n, r, _ in symbol_rows(elf) if n}
