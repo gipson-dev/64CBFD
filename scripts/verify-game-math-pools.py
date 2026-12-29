@@ -84,6 +84,8 @@ def check_pool(obj, value, entry, size):
     pairs = {
         0x151408A4: [(884, 888)],
         0x151BF340: [(576, 584)], 0x151BE210: [(436, 440)],
+        0x15064B94: [(2972, 2992), (3108, 3120), (3192, 3224),
+                     (3332, 3336), (3556, 3576), (3680, 3688)],
         0x15109120: [(428, 432), (444, 448)],
         0x150E8B1C: [(144, 188), (192, 196), (200, 208)],
         0x150E9178: [(148, 192), (196, 200), (204, 208), (212, 220)],
@@ -130,6 +132,8 @@ def check_bindings(owner, args):
                "generated_18A8F0.c.o.compact": UNITS[2:],
                "generated_1CBE20.c.o.compact": PACKETS[:2],
                "generated_1CC440.c.o.compact": [("side_effect_ring", "D_800A8CF0", 20000., 0x1519F4F0, 768), *PACKETS[2:]],
+               "generated_90840.c.o.compact": [("interaction_movement", "D_80099868",
+                                                (0.3, 0.3, 0.3, 0.2, 0.3, 0.65), 0x15064B94, 3784)],
                "generated_135D00.c.o.compact": [("primary", "D_800A24A0", (0.213000014, 0.35800001), 0x15109120, 740)],
                "generated_112F90.c.o.compact": [("primary", "D_800A1170", 0.017453292, 0x150E5AE0, 1252)],
                "generated_1188E0.c.o.compact": [("resource_effect_pair", "D_800A14FC", 1.640999913, 0x150EBC80, 568)],

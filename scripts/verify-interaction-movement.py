@@ -1,4 +1,4 @@
-"""Check the interaction running clip, direct caller and fitted US slot."""
+"""Check the interaction movement selector, direct caller and fitted US slot."""
 import csv
 from pathlib import Path
 import shlex
@@ -28,36 +28,29 @@ def verify():
     assert linked(0x1504C2E0, 8) == bytes.fromhex("0d4192e5 e7ac002c")
     slot = linked(0x15064B94, 3784)
     plan = subprocess.check_output(["make", "-Bn", OBJECT], cwd=GAME, text=True)
-    line, = [line for line in plan.splitlines() if f" -o {OBJECT}.compact " in line]
+    line, = [line for line in plan.splitlines() if f" -o {OBJECT}.interaction_movement.compact " in line]
     args = shlex.split(line)
     with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
         obj = Path(tmp) / "movement.o"
-        source = Path(tmp) / "movement.c"
-        pre, = [line for line in plan.splitlines() if line.endswith(" > " + args[-1])]
-        source.write_bytes(subprocess.check_output(shlex.split(pre.split(" > ")[0]), cwd=GAME))
-        subprocess.run([*args[:-2], obj, source], cwd=GAME, check=True)
+        subprocess.run([*args[:-2], obj, args[-1]], cwd=GAME, check=True)
         raw, refs = payload(obj, NAME)
     fitted, bindings = payload(GAME / OBJECT, NAME)
     assert len(raw) == len(fitted) == 3784
     assert len(refs) == len(bindings) == 114
-    assert sorted(refs.values()) == sorted(bindings.values())
+    assert raw == fitted
+    assert {i: [(kind, "D_80099868" if symbol == ".rodata" else symbol)
+                for kind, symbol in rows] for i, rows in refs.items()} == bindings
+    symbols[".rodata"] = 0x80099868
+    assert b"".join(w.to_bytes(4, "big") for w in bound_blob(raw, refs, symbols)) == slot
+    assert rom[0x23E328:0x23E340] == bytes.fromhex(
+        "3e99999a 3e99999a 3e99999a 3e4ccccd 3e99999a 3f266666")
     assert b"".join(w.to_bytes(4, "big") for w in bound_blob(fitted, bindings, symbols)) == slot
     # The branch reads t5. Both outcomes execute the clip assignment.
     assert raw[870*4:874*4] == slot[870*4:874*4]
     assert raw[873*4:874*4] == bytes.fromhex("2403004e")
-    changed = {i for i in range(0, 3784, 4)
-               if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)}
     with (GAME / "retail_word_patches.us.csv").open(newline="") as ledger:
-        rows = [r for r in csv.DictReader(ledger) if r["function"] == NAME]
-    assert len(rows) == len(changed) == 49
-    assert changed == {int(r["offset"], 0) for r in rows}
-    for row in rows:
-        i = int(row["offset"], 0)
-        assert int.from_bytes(raw[i:i+4], "big") == int(row["expected"], 0)
-        assert int.from_bytes(fitted[i:i+4], "big") == int(row["replacement"], 0)
-        for relocs, key in ((refs, "expected_relocations"), (bindings, "replacement_relocations")):
-            assert row[key] == (";".join(":".join(pair) for pair in relocs.get(i, [])) or "-")
-    print("Interaction movement passed caller, running branch, 49 guards and 946 linked words.")
+        assert not any(r["function"] == NAME for r in csv.DictReader(ledger))
+    print("Interaction movement passed caller, six constants and all 946 direct words.")
 
 
 if __name__ == "__main__":

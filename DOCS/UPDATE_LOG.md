@@ -1,5 +1,9 @@
 # Update Log
 
+## Game interaction movement direct - 2026-12-29
+
+[Note 4929](WORKING_NOTES/4929-game-interaction-movement-direct-20261229.md) removes all 49 guards from selectInteractionMovementClip. Game now has 4,447 direct matches and 799 guarded functions. Across all sections 5,070 match directly and 849 use guards. All 5,919 converted functions and the complete US ROM still match.
+
 ## Game class-6 radius factor - 2026-12-29
 
 [Note 4928](WORKING_NOTES/4928-game-class6-radius-factor-20261229.md) removes four guards from the class-6 actor scan. Game uses 68,869 rows across 800 functions. The US table contains 75,914 rows across 850 functions. All 5,919 converted functions and the full US ROM still match.

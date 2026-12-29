@@ -247,9 +247,10 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_142560.c.o: private RETAIL_LITERAL_wave_s
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_142560.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_142560.c.o: private RETAIL_LITERAL_scene_sound := jtbl_800A3218_game
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_142560.c.o: $(SRC_DIR)/game/scene_sound.c $(SRC_DIR)/game/wave_surface.c $(SRC_DIR)/game/angle_motion.c ../scripts/verify_angle_table.py ../scripts/verify-game-math-pools.py Makefile
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_90840.c.o: private RETAIL_LITERAL_UNITS := pending_action
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_90840.c.o: private RETAIL_LITERAL_UNITS := pending_action interaction_movement
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_90840.c.o: private RETAIL_LITERAL_interaction_movement := D_80099868
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_90840.c.o: private RETAIL_LITERAL_pending_action := jtbl_800996D8_game
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_90840.c.o: $(SRC_DIR)/game/translation_units/pending_action.c Makefile
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_90840.c.o: $(SRC_DIR)/game/translation_units/pending_action.c $(SRC_DIR)/game/translation_units/interaction_movement.c ../scripts/verify-game-math-pools.py Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game_A9D90.c.o: private RETAIL_LITERAL_UNITS := actor_response
 $(BUILD_DIR)/$(SRC_DIR)/game_A9D90.c.o: private RETAIL_LITERAL_actor_response := jtbl_8009B884_game
 $(BUILD_DIR)/$(SRC_DIR)/game_A9D90.c.o: $(SRC_DIR)/game/translation_units/actor_response.c Makefile
@@ -1095,10 +1096,12 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_90840.c.o: \
 	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< --post-process $@.command.compact \
 		--assembler "$(AS) $(ASFLAGS)" --asm-prelude include/asm_processor_prelude.inc
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.pending_action.compact $(SRC_DIR)/game/translation_units/pending_action.c
+	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.interaction_movement.compact $(SRC_DIR)/game/translation_units/interaction_movement.c
+	$(PYTHON) ../scripts/verify-game-math-pools.py $@.compact $(literal_objects)
 	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,90840) $@.padded.s \
 		--function-object func_15065A5C=$@.command.compact --word-patches retail_word_patches.us.csv --filename generated_90840 --rodata-symbol $(RETAIL_RODATA_SYMBOL) $(foreach fn,$(RETAIL_ORDERED_FUNCTIONS),--preserve-relocation-order $(fn)) $(literal_objects)
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
-	rm -f $@.compact $@.command.compact $@.padded.s $@.pending_action.compact
+	rm -f $@.compact $@.command.compact $@.padded.s $@.pending_action.compact $@.interaction_movement.compact
 
 # Preserve no-unroll neighbors; select only the route projection, cyclic weights,
 # and mode-context initializer from the qualified normal-profile object.
