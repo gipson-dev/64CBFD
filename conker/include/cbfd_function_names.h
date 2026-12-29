@@ -123,6 +123,7 @@
 #define func_1502FBE8 applyActorAnimationRequest
 #define func_151B9408 updateScaledSegmentEndpoints
 #define func_151D7A38 sampleActorTrail
+#define func_151D7CD0 shapeActorTrail
 #define func_1518EF54 advanceBlendedEndpoints
 #define func_15191980 dispatchOwnerTimerEvent
 #define func_15191A84 dispatchOwnerReleaseEvent

@@ -426,11 +426,12 @@ s32 func_151D7A38(u8 *owner) {
     return 1;
 }
 
+/* Trim the actor trail to 80 units, update its phase and fade the tail. */
 s32 func_151D7CD0(u8 *owner) {
     f32 *payload;
     u8 *records;
-    f32 *previous;
     f32 total;
+    f32 *previous;
     f32 xTrim;
     f32 vector[3];
     f32 yTrim;
