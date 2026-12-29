@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game actor pass sprite state - 2026-12-29
+
+[Note 4944](WORKING_NOTES/4944-game-actor-pass-sprite-state-20261229.md) recovers two sprite-state comparisons in renderActorDisplayListPass. The actor pass now emits 164 of 173 words directly. Game has 68,645 guard rows. The full US ROM remains byte-identical.
+
 ## Game texture scan opcodes - 2026-12-29
 
 [Note 4943](WORKING_NOTES/4943-game-texture-scan-opcodes-20261229.md) recovers three signed opcode comparisons in findTextureTileRun. The scanner now emits 69 of 71 words directly. Game has 68,647 guard rows, and the complete US ROM still matches.

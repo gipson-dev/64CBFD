@@ -59,6 +59,7 @@ Gfx *func_1502BAD0(Gfx *commands, s32 mode, s16 view) {
     ActorDisplay58F80 *actor;
     s32 slot;
     s32 state;
+    s8 spriteState = 2;
 
     gSPDisplayList(commands++, D_80084160);
     actor = D_800CC2D0;
@@ -72,7 +73,7 @@ Gfx *func_1502BAD0(Gfx *commands, s32 mode, s16 view) {
         if (state == 3 || state == 5) {
             continue;
         }
-        if (state == 2) {
+        if (state == spriteState) {
             if (mode != 2) {
                 continue;
             }
@@ -95,7 +96,7 @@ Gfx *func_1502BAD0(Gfx *commands, s32 mode, s16 view) {
                 continue;
             }
         } else if (mode == 2) {
-            if (state != 2) {
+            if (state != spriteState) {
                 if (state == 7 || (state != 0 && state != 1)) {
                     continue;
                 }
@@ -105,7 +106,7 @@ Gfx *func_1502BAD0(Gfx *commands, s32 mode, s16 view) {
             }
         }
         /* The filter callback can change the state used to select a renderer. */
-        if (actor->state == 2) {
+        if (actor->state == spriteState) {
             commands = func_1502C408(commands, slot);
         } else {
             commands = func_1502C974(commands, slot, view, mode, 0);
