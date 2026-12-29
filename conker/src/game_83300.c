@@ -4229,10 +4229,14 @@ void func_15061B4C(void) {
     struct127 *actor;
     s32 id;
     s32 i;
-    s32 offset;
     u8 updated[10];
     f32 weights[4];
+    s32 offset;
     PaletteRates rates;
+    s32 mappedFrame;
+    s32 paletteIndex;
+    u32 cycleFrame;
+    f32 weight;
 
     bzero(updated, sizeof(updated));
     /* The linker symbol after the 25 regular slots is a separate object on hosts. */
@@ -4283,13 +4287,12 @@ void func_15061B4C(void) {
             func_15062D10(id, 170, FX.offset, 0, 0, 1);
             updated[3] = 1;
         } else if (id == 0x3A && !updated[4]) {
-
             rates = D_800860F0;
 
             if (actor->unk1D4) {
-                for (i = 0; i < 4; i++) {
-                    weights[i] = (func_150489B0(FX.phase[i]) + 1.0f) * 0.5f;
-                    FX.phase[i] += rates.rate[i];
+                for (paletteIndex = 0; paletteIndex < 4; paletteIndex++) {
+                    weights[paletteIndex] = (func_150489B0(FX.phase[paletteIndex]) + 1.0f) * 0.5f;
+                    FX.phase[paletteIndex] += rates.rate[paletteIndex];
                 }
                 func_1501B660(actor, weights, 1);
                 updated[4] = 1;
@@ -4306,8 +4309,9 @@ void func_15061B4C(void) {
             }
             /* This timer advances per actor even when texture scrolling was shared. */
             if (FX.ticks >= 4) {
+                cycleFrame = FRAME[1];
                 FX.ticks = 0;
-                FRAME[1] = FRAME[1] == 5 ? 0 : FRAME[1] + 1;
+                FRAME[1] = cycleFrame == 5 ? 0 : cycleFrame + 1;
                 if (FRAME[1] >= 3) {
                     FRAME[0] = 5 - FRAME[1];
                 } else {
@@ -4328,18 +4332,16 @@ void func_15061B4C(void) {
             FRAME[0] = frame;
         } else if (id == 0x5B) {
             for (i = 0; i < 2; i++) {
-                s32 frame = FRAME[4 + i];
+                mappedFrame = FRAME[4 + i];
 
-                if (frame >= 10) {
-                    frame -= 10;
+                if (mappedFrame >= 10) {
+                    mappedFrame -= 10;
                 } else {
-                    frame = D_8009942C[frame];
+                    mappedFrame = D_8009942C[mappedFrame];
                 }
-                FRAME[i] = frame;
+                FRAME[i] = mappedFrame;
             }
         } else if (id == 0x54) {
-            f32 weight;
-
             if (actor->unk2EC) {
                 FX.fade = FX.fade < 235 ? FX.fade + 20 : 255;
             } else {
@@ -4355,7 +4357,7 @@ void func_15061B4C(void) {
                     func_15062D10(id, 0x257, 0, 4, 0, 0);
                 }
             } else {
-                func_15062FC0(actor, 0, 0, 4096, 4096, 12, 0, actor->unk84.uh == 1 ? -D_800BE9E4 * 40 : 0);
+                func_15062FC0(actor, 0, 0, 4096, 4096, 12, 0, actor->unk84.uh == 1 ? D_800BE9E4 * -40 : 0);
             }
         } else if (id == 0x42) {
             if (actor->unk84.uh == 2 || actor->unk84.uh == 1) {

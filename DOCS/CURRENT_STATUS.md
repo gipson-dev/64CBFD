@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game actor texture and palette frame - 2026-12-28
+
+[Note 4792](WORKING_NOTES/4792-game-actor-visual-frame-20261228.md) reduces updateActorTexturesAndPalettes from 74 guards to 34. Game now uses 71,925 guard rows. The project uses 79,089 across 883 functions. All 5,919 linked functions and the full US ROM match.
+
 ## Game texture rotation index - 2026-12-28
 
 [Note 4791](WORKING_NOTES/4791-game-texture-rotation-index-20261228.md) reduces rotateActorTextureSection from 16 guards to 14. Game now uses 71,965 guard rows. The project uses 79,129 across 883 functions. All 5,919 linked functions and the full US ROM match.
