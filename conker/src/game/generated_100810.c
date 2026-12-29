@@ -146,8 +146,8 @@ void func_150D3360(u8 *actor, u8 slot, s32 context) {
     data.firstDescriptor.rgba[1] = 255;
     data.firstDescriptor.rgba[2] = 255;
     data.firstDescriptor.rgba[3] = 255;
-    data.firstDescriptor.width = 100.0f;
     data.firstDescriptor.height = 100.0f;
+    data.firstDescriptor.width = 100.0f;
     data.firstDescriptor.lower = request.lower;
     data.firstDescriptor.upper = upper;
     data.firstDescriptor.scale.unk0 = 1.0f;
@@ -156,10 +156,10 @@ void func_150D3360(u8 *actor, u8 slot, s32 context) {
     data.firstDescriptor.flags = 0xCD2006;
     data.firstDescriptor.red = 255;
     data.firstDescriptor.green = 255;
-    data.firstDescriptor.blue = 0;
     data.firstDescriptor.variant = 6;
     data.firstDescriptor.zero48 = 0;
     data.firstDescriptor.alpha = 255;
+    data.firstDescriptor.blue = 0;
     links->first = func_151407D0(&data.first, 0x60, (u8 *)&data.firstDescriptor,
                                   0, 0, 0, 0, -1, slot, context);
 

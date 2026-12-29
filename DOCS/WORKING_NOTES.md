@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game billboard descriptor stores - 2026-12-29
+
+[Note 4904](WORKING_NOTES/4904-game-billboard-descriptor-stores-20261229.md) removes two of the 88 guards from attachActorBillboardPair. Game now has 69,105 of 76,178 guard rows. Overall, 73,327 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Game transition particle stores - 2026-12-29
 
 [Note 4903](WORKING_NOTES/4903-game-transition-particle-stores-20261229.md) removes three of the 61 guards from emitTransitionEffects. Game now has 69,107 of 76,180 guard rows. Overall, 73,329 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
