@@ -84,7 +84,7 @@ def verify_entity_pair(raw, oracle, size, counts):
         assert code[:84 * 4] == fitted[:84 * 4]
         assert len(offsets) == counts[kind]
         if oracle is entity:
-            assert offsets == [4 * i for i in range(84, 91)]
+            assert (code, refs) == (fitted, bindings) and not rows
         assert [int(r["offset"], 0) for r in rows] == offsets
         for offset, row in zip(offsets, rows):
             for data, table, field in ((code, refs, "expected"), (fitted, bindings, "replacement")):
@@ -115,4 +115,4 @@ if __name__ == "__main__":
         raw = compile_owner(Path(directory))
         verify(raw)
         verify_entity_pair(raw, context2, 612, (39, 41))
-        verify_entity_pair(raw, entity, 580, (7, 7))
+        verify_entity_pair(raw, entity, 580, (0, 0))

@@ -806,6 +806,7 @@ s32 func_15045D48(f32 *position, f32 threshold, s32 *input, HeightResult71820 *r
     s32 count;
     s32 selected;
     s32 candidateIndex;
+    s32 entityIndex;
     s32 vertexSlot;
     f32 height;
     HeightCandidate71820 *candidate;
@@ -835,8 +836,10 @@ s32 func_15045D48(f32 *position, f32 threshold, s32 *input, HeightResult71820 *r
             result->vertices[vertexSlot * 3 + 1] = vertex->y;
             result->vertices[vertexSlot * 3 + 2] = vertex->z;
         }
-        entity = &D_800DBEF4[candidate->padC];
-        result->value = (s32)entity;
+        entityIndex = candidate->padC;
+        /* State 3 stores the N64 entity address in the result payload. */
+        result->value = (s32)&D_800DBEF4[entityIndex];
+        entity = (HeightEntity71820 *)result->value;
         metadataTable = entity->metadataTable;
         if (metadataTable != NULL) {
             s32 metadataIndex = (s32)((u32)(triangle - D_800DBE3C) - entity->firstTriangle);
@@ -864,6 +867,7 @@ s32 func_15045F8C(f32 *position, f32 threshold, s32 *input, HeightResult71820 *r
     s32 count;
     s32 selected;
     s32 candidateIndex;
+    s32 entityIndex;
     s32 vertexSlot;
     f32 height;
     HeightCandidate71820 *candidate;
@@ -894,8 +898,10 @@ s32 func_15045F8C(f32 *position, f32 threshold, s32 *input, HeightResult71820 *r
             result->vertices[vertexSlot * 3 + 2] = vertex->z;
         }
         /* The fourth candidate word is an entity index in this collector. */
-        entity = &D_800DBEF4[candidate->padC];
-        result->value = (s32)entity;
+        entityIndex = candidate->padC;
+        /* State 3 stores the N64 entity address in the result payload. */
+        result->value = (s32)&D_800DBEF4[entityIndex];
+        entity = (HeightEntity71820 *)result->value;
         metadataTable = entity->metadataTable;
         if (metadataTable != NULL) {
             s32 metadataIndex = (s32)((u32)(triangle - D_800DBE3C) - entity->firstTriangle);

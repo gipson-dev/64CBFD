@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game entity height direct matches - 2026-12-29
+
+[Note 4885](WORKING_NOTES/4885-game-entity-height-direct-20261229.md) removes the final 14 guards from both state-3 entity triangle queries. Game now has 69,315 of 76,388 guard rows. Overall, 73,537 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,060 direct matches and 859 guarded functions.
+
 ## Game entity vertex copy - 2026-12-29
 
 [Note 4884](WORKING_NOTES/4884-game-entity-vertex-copy-20261229.md) removes 86 guards from four entity triangle queries. Game now has 69,329 of 76,402 guard rows. Overall, 73,551 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,058 direct matches and 861 guarded functions.
