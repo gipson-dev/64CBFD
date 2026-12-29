@@ -1,0 +1,9 @@
+# Game band effect schedule
+
+[emitLocalizedAndBandEffects](../../conker/src/game/generated_203E20.c#L80) (func_151D69B4) now emits 101 of 146 words directly, up from 94 in [Note 4572](4572-game-trail-and-band-20261227.md). Moving the mode clear and the two count assignments restored nine offsets and introduced two at +0x208 and +0x210. The function still needs 45 guards. Its 224-byte frame and 17 relocation sites are preserved in the fitted object.
+
+The first emitter can change the position. The second descriptor still reads X, Y and Z in sequence after that call. IDO uses t6, t7 and t8 for the base count, count range and Z sample. Retail uses t7, t8 and t6 respectively. The [verifier](../../scripts/verify-dual-height-effects.py) pins the six instructions that define and consume those values. It follows the actual registers in each stream while comparing the instruction labels with retail register names. The instructions and bindings then agree as a multiset. Every reaching definition, stack write and final register agrees.
+
+The call site at 0x1511A294 and complete linked slot match retail. Raw and linked MIPS each passed 512 modeled cases. Native C passed 1,024 cases and rejected two mutations at each of -O0, -O2 and -O3. This covers helper interactions and descriptor values. Live gameplay and hardware behavior remain untested.
+
+The private fitted object and independent ELF matched the baseline byte for byte. Production rebuilt the affected unit. All 1,475 object hashes, 20,292 symbols, ELF, map, decompressed binary and progress CSV stayed identical. All 5,919 linked functions match with zero drift, the assembly audit retained 132 entries and the 67,108,864-byte US ROM matched SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a. Existing duplicate Make recipe warnings remain.

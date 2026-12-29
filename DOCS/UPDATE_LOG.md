@@ -1,5 +1,9 @@
 # Update Log
 
+## Game band effect schedule - 2026-12-28
+
+[Note 4795](WORKING_NOTES/4795-game-band-effect-schedule-20261228.md) reduces emitLocalizedAndBandEffects from 52 guards to 45. Game now uses 71,897 guard rows. The project uses 79,061 across 883 functions. All 5,919 linked functions and the full US ROM match.
+
 ## Game water buoyancy schedule - 2026-12-28
 
 [Note 4794](WORKING_NOTES/4794-game-water-buoyancy-schedule-20261228.md) reduces applyActorWaterBuoyancy from 30 guards to 19. Game now uses 71,904 guard rows. The project uses 79,068 across 883 functions. All 5,919 linked functions and the full US ROM match.

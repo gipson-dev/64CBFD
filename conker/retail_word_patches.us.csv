@@ -34948,58 +34948,51 @@ generated_1B9F30,func_1518CA80,0x1f8,0x92090031,0x920c0031,-,-,Normalize tempora
 generated_1B9F30,func_1518CA80,0x204,0xafab0014,0xafae0014,-,-,Normalize temporary GP allocation and commutative packed-word addition,,,false
 generated_1B9F30,func_1518CA80,0x208,0xafaa0010,0xafad0010,-,-,Normalize temporary GP allocation and commutative packed-word addition,,,false
 generated_1B9F30,func_1518CA80,0x210,0xa3a9005b,0xa3ac005b,-,-,Normalize temporary GP allocation and commutative packed-word addition,,,false
-generated_203E20,func_151D69B4,0x138,0x3C014120,0x240F000F,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x13C,0x240F000F,0x860C0010,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x140,0xE7A00064,0x3C014120,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x144,0x860C0010,0x24180006,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x148,0x24180006,0x448C3000,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x150,0x448C3000,0x2408FFC0,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x154,0x2408FFC0,0x46803220,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x158,0x2409000C,0x44813000,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x15C,0x46803220,0x3C0140C0,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x160,0x44813000,0x2409000C,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x164,0x3C0140C0,0x240A003C,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x168,0x240A003C,0x240B002D,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x16C,0x240B002D,0xE7A80030,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x170,0x240C00C8,0x860D0012,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x174,0xE7A80030,0x44814000,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x178,0x860D0012,0x3C010000,-,R_MIPS_HI16:D_800AB270,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x17C,0xE7A0006C,0x448D5000,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x180,0x44814000,0x240C00C8,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x184,0x448D5000,0x240D0037,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x188,0x3C010000,0x46805420,R_MIPS_HI16:D_800AB270,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x18C,0x240D0037,0xC42A0000,-,R_MIPS_LO16:D_800AB270,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x190,0x46805420,0x3C010000,-,R_MIPS_HI16:D_800AB274,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x194,0xC42A0000,0x27A40028,R_MIPS_LO16:D_800AB270,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x198,0x3C010000,0x27A50030,R_MIPS_HI16:D_800AB274,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x19C,0x27A40028,0x27A600BC,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x1A0,0x27A50030,0xE7B00034,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x1A4,0x27A600BC,0x860E0014,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x1A8,0xE7B00034,0xC4300000,-,R_MIPS_LO16:D_800AB274,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x1AC,0x860E0014,0x3C014230,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x1B0,0xC4300000,0x448E9000,R_MIPS_LO16:D_800AB274,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x1B4,0x3C014230,0xA7AF003C,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x1B8,0x448E9000,0xA7B8003E,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x1BC,0xA7AF003C,0x46809120,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x1C0,0xA7B8003E,0x44819000,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x1C4,0x46809120,0x3C0142B0,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x1C8,0x44819000,0x240E0001,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x1CC,0x3C0142B0,0x240F0009,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x1D0,0x240E0001,0x24180001,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x1D4,0x240F0009,0xE7A40038,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x1D8,0x24180001,0x44812000,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x1DC,0xE7A40038,0xA7A00028,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x1E0,0x44812000,0xA7B9002A,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x1E4,0xA7A00028,0xA7A8002C,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x1E8,0xA7B9002A,0xA7A9002E,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x1EC,0xA7A8002C,0xA7AA0048,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x1F0,0xA7A9002E,0xA7AB004A,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x1F4,0xA7AA0048,0xA3AC0054,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x1F8,0xA7AB004A,0xA3AD0055,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x1FC,0xA3AC0054,0xA3AE0060,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x200,0xA3AD0055,0xA3AF0061,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x204,0xA3AE0060,0xE7A00064,-,-,Schedule band initialization after the localized emitter,,,false
-generated_203E20,func_151D69B4,0x20C,0xA3AF0061,0xE7A0006C,-,-,Schedule band initialization after the localized emitter,,,false
+generated_203E20,func_151D69B4,0x138,0x240E000F,0x240F000F,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x13C,0x240F0006,0x860C0010,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x140,0xE7A00064,0x3C014120,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x144,0x860C0010,0x24180006,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x148,0x3C014120,0x448C3000,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x150,0x448C3000,0x2408FFC0,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x154,0x2408FFC0,0x46803220,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x158,0x2409000C,0x44813000,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x15C,0x46803220,0x3C0140C0,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x160,0x44813000,0x2409000C,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x164,0x3C0140C0,0x240A003C,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x168,0x240A003C,0x240B002D,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x16C,0x240B002D,0xE7A80030,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x170,0x240C00C8,0x860D0012,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x174,0xE7A80030,0x44814000,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x178,0x860D0012,0x3C010000,-,R_MIPS_HI16:D_800AB270,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x17C,0xA3A00068,0x448D5000,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x180,0xA7AE003C,0x240C00C8,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x184,0x448D5000,0x240D0037,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x188,0xA7AF003E,0x46805420,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x18C,0xE7A0006C,0xC42A0000,-,R_MIPS_LO16:D_800AB270,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x190,0x46805420,0x3C010000,-,R_MIPS_HI16:D_800AB274,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x194,0x44814000,0x27A40028,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x198,0x3C010000,0x27A50030,R_MIPS_HI16:D_800AB270,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x19C,0xC42A0000,0x27A600BC,R_MIPS_LO16:D_800AB270,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x1A0,0x3C010000,0xE7B00034,R_MIPS_HI16:D_800AB274,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x1A4,0x240D0037,0x860E0014,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x1A8,0xE7B00034,0xC4300000,-,R_MIPS_LO16:D_800AB274,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x1AC,0x86180014,0x3C014230,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x1B0,0xC4300000,0x448E9000,R_MIPS_LO16:D_800AB274,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x1B4,0x3C014230,0xA7AF003C,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x1B8,0x44989000,0xA7B8003E,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x1BC,0x240E0001,0x46809120,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x1C0,0x240F0009,0x44819000,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x1C4,0x46809120,0x3C0142B0,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x1C8,0x44819000,0x240E0001,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x1CC,0x3C0142B0,0x240F0009,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x1D4,0xA7A00028,0xE7A40038,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x1D8,0xA7B9002A,0x44812000,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x1DC,0xE7A40038,0xA7A00028,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x1E0,0x44812000,0xA7B9002A,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x204,0xAFB80010,0xE7A00064,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x208,0x27A40028,0xA3A00068,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x20C,0x27A50030,0xE7A0006C,-,-,Schedule band initialization and align count and source Z registers,,,false
+generated_203E20,func_151D69B4,0x210,0x27A600BC,0xAFB80010,-,-,Schedule band initialization and align count and source Z registers,,,false
 generated_203E20,func_151D6BFC,0x0,0x27bdff60,0x27bdff58,-,-,Normalize proved descriptor schedule and private text/frame layout; preserve control flow and unsigned product,,,false
 generated_203E20,func_151D6BFC,0x8,0xafa400a0,0xafa400a8,-,-,Normalize proved descriptor schedule and private text/frame layout; preserve control flow and unsigned product,,,false
 generated_203E20,func_151D6BFC,0xc,0xafa500a4,0xafa500ac,-,-,Normalize proved descriptor schedule and private text/frame layout; preserve control flow and unsigned product,,,false

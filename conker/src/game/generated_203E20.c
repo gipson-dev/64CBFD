@@ -115,11 +115,12 @@ void func_151D69B4(EffectPosition151D69B4 *source, HeightActor71820 *actor) {
     band.settings.chance34 = 1.0f;
     band.settings.position[0] = source->position[0];
     band.settings.position[1] = source->position[1];
+    band.settings.mode38 = 0;
     band.settings.chance3C = 1.0f;
-    band.settings.position[2] = source->position[2];
-    band.angles.firstBase = 0;
     band.settings.countBase = 15;
     band.settings.countRange = 6;
+    band.settings.position[2] = source->position[2];
+    band.angles.firstBase = 0;
     band.angles.firstRange = 255;
     band.settings.radiusBase = 10.0f;
     band.settings.radiusRange = 6.0f;
@@ -134,7 +135,6 @@ void func_151D69B4(EffectPosition151D69B4 *source, HeightActor71820 *actor) {
     band.settings.valueBase28 = 44.0f;
     band.settings.valueRange2C = 88.0f;
     band.settings.reserved30 = 1;
-    band.settings.mode38 = 0;
     band.settings.selector = 9;
     /* Convert the same surface address through the O32 unsigned word so IDO
      * recomputes it here instead of spilling it across the first emitter. */

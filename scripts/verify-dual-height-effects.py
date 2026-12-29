@@ -23,10 +23,29 @@ OBJ = "build/" + SOURCE + ".o"
 HEIGHT, LOCAL, BAND = 0x1504715C, 0x15153F18, 0x15150178
 
 
-def dependencies(sites):
+def band_registers(stream):
+    # Two counts and source Z use t6,t7,t8 before the final argument setup.
+    # Pin both ends of each lifetime and retain the original relocation data.
+    normalized = list(stream)
+    for i, old, new in (
+        (78, 0x240E000F, 0x240F000F), (96, 0xA7AE003C, 0xA7AF003C),
+        (79, 0x240F0006, 0x24180006), (98, 0xA7AF003E, 0xA7B8003E),
+        (107, 0x86180014, 0x860E0014), (110, 0x44989000, 0x448E9000),
+    ):
+        assert stream[i] == (old, ())
+        normalized[i] = (new, ())
+    return normalized
+
+
+def dependencies(sites, labels=None):
     """Compare reaching definitions, final registers and distinct stack writes."""
     regs, stores, uses = {}, {}, Counter()
-    for word, refs in sites:
+    # Follow actual registers. Only the instruction labels use retail names.
+    if labels is None:
+        labels = sites
+    assert len(labels) == len(sites)
+    for (word, refs), (label, bindings) in zip(sites, labels):
+        assert refs == bindings
         op, rs, rt, fs, fd = word >> 26, word >> 21 & 31, word >> 16 & 31, word >> 11 & 31, word >> 6 & 31
         reads, dest = [rs], rt
         if op == 15:  # lui
@@ -46,11 +65,11 @@ def dependencies(sites):
             start = word & 65535
             for offset in range(start, start+{40: 1, 41: 2, 43: 4, 57: 4}[op]):
                 assert offset not in stores
-                stores[offset] = word
+                stores[offset] = label
         else:
             assert op in (9, 33)  # addiu, lh
         inputs = tuple(regs.get(r, r) for r in reads)
-        node = (word, refs, inputs)
+        node = (label, refs, inputs)
         uses[node] += 1
         if dest is not None:
             regs[dest] = node
@@ -81,13 +100,17 @@ def images(tmp):
         streams.append([(w, tuple(refs.get(i*4, []))) for i, w in enumerate(struct.unpack(">146I", code))])
     assert bound[1] == checked(ENTRY, 584)
     a, b = streams
-    assert a[:76] == b[:76] and a[134:] == b[134:] and Counter(a) == Counter(b)
-    assert dependencies(a[76:134]) == dependencies(b[76:134])
+    assert a[:76] == b[:76] and a[134:] == b[134:]
+    normalized = band_registers(a)
+    assert Counter(normalized) == Counter(b)
+    for stream in (a, b):
+        assert [w & 65535 for w, _ in stream[76:134] if w >> 26 == 33] == [16, 18, 20]
+    assert dependencies(a[76:134], normalized[76:134]) == dependencies(b[76:134])
     with (GAME / "retail_word_patches.us.csv").open() as f:
         rows = [r for r in csv.DictReader(f) if r["function"] == NAME]
     assert [int(r["offset"], 0) for r in rows] == [4*i for i in range(146) if a[i] != b[i]]
-    assert len(rows) == 52 and all(not r["insert_after"] and r["omit"] == "false" for r in rows)
-    assert all(a[i] == b[i] for i in (76, 77, 83, 130, 132, 133))
+    assert len(rows) == 45 and all(not r["insert_after"] and r["omit"] == "false" for r in rows)
+    assert all(a[i] == b[i] for i in (76, 77, 83, 116, *range(121, 129), 133))
     for row in rows:
         index = int(row["offset"], 0) // 4
         for field, stream in (("expected", a), ("replacement", b)):
