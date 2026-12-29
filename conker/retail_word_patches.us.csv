@@ -74289,8 +74289,6 @@ generated_175250,func_1514803C,0x390,0x460A4601,0x46062581,-,-,Schedule first ri
 generated_175250,func_1514803C,0x394,0xC50A0008,0xC7A60104,-,-,Schedule first ribbon camera loads,,,false
 generated_175250,func_1514803C,0x398,0x46062581,0x460A4601,-,-,Schedule first ribbon camera loads,,,false
 generated_175250,func_1514803C,0x39C,0xC7A60104,0xC50A0008,-,-,Schedule first ribbon camera loads,,,false
-generated_142560,func_1511DF6C,0x148,0x46120102,0x46009102,-,-,Normalize pickup cosine multiply operand order,,,false
-generated_142560,func_1511DF6C,0x190,0x46040282,0x46002282,-,-,Normalize pickup cosine multiply operand order,,,false
 generated_142560,func_1511DF6C,0x4D0,0x448D3000,0x448D2000,-,-,Normalize pickup overlap floating register allocation,,,false
 generated_142560,func_1511DF6C,0x4D8,0x46804320,0x468041A0,-,-,Normalize pickup overlap floating register allocation,,,false
 generated_142560,func_1511DF6C,0x4E0,0xC604001C,0xC608001C,-,-,Normalize pickup overlap floating register allocation,,,false

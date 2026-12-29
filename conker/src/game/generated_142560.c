@@ -3569,6 +3569,7 @@ void func_1511DF6C(u8 *record) {
     u16 *object;
     s32 value, exclusion;
     s32 mode;
+    f32 cosine;
 
     if (!PICKUP->state) {
         state = PICKUP->state =
@@ -3597,8 +3598,10 @@ void func_1511DF6C(u8 *record) {
             /* fall through */
         default:
             PICKUP->spin += D_800BE9E4 * D_800A32F0;
-            PICKUP->tilt = 8.0f * cosf((u32)state->tiltPhase * D_800A32F4);
-            PICKUP->lift = 12.0f * cosf((u32)state->liftPhase * D_800A32F8);
+            cosine = cosf((u32)state->tiltPhase * D_800A32F4);
+            PICKUP->tilt = 8.0f * cosine;
+            cosine = cosf((u32)state->liftPhase * D_800A32F8);
+            PICKUP->lift = 12.0f * cosine;
             state->tiltPhase = (u32)((u32)state->tiltPhase + D_800BE9E4 * D_800A32FC);
             state->liftPhase = (u32)((u32)state->liftPhase + D_800BE9E4 * D_800A3300);
             break;

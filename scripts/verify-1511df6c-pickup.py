@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Compare scene action 40 before word patches, directly and through the scene dispatcher."""
 from pathlib import Path
+import csv
 import struct
 import subprocess
 import sys
@@ -195,6 +196,16 @@ if __name__ == "__main__":
     image = (GAME / "conker.us.bin").read_bytes()
     assert image[0x22D930:0x22D934] == pack("I", ENTRY)
     raw = compile_raw(GAME / "src/game/generated_142560.c", "func_1511DF6C", 517 * 4)
+    retail_body = image[OFFSET:OFFSET + len(raw)]
+    linked = (GAME / "build/conker.us.bin").read_bytes()
+    assert linked[OFFSET:OFFSET + len(raw)] == retail_body
+    # Only the overlap and scale blocks still require register guards.
+    with (GAME / "retail_word_patches.us.csv").open() as stream:
+        guards = [int(row["offset"], 0) for row in csv.DictReader(stream)
+                  if row["function"] == "func_1511DF6C"]
+    assert len(guards) == 72 and min(guards) == 308 * 4
+    assert [i for i in range(0, len(raw), 4)
+            if raw[i:i+4] != retail_body[i:i+4]] == guards
     expected = execute(image, image[OFFSET:OFFSET + 517 * 4])
     hits = [0, 0]
     for n, (retail, candidate) in enumerate(zip(expected, execute(image, raw), strict=True)):

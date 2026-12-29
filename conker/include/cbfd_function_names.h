@@ -1363,5 +1363,6 @@
 #define func_1514C858 dispatchRandomAngleEffects
 #define func_1517A1EC updatePieceMotionAndFade
 #define func_15073FA0 releaseAnimationProjectile
+#define func_1511DF6C updateScenePickup
 
 #endif

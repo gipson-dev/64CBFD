@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game scene pickup cosine schedule - 2026-12-29
+
+[Note 4896](WORKING_NOTES/4896-game-scene-pickup-cosine-20261229.md) removes two of the 74 guards from updateScenePickup. Game now has 69,139 of 76,212 guard rows. Overall, 73,361 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Game owner timer schedule - 2026-12-29
 
 [Note 4895](WORKING_NOTES/4895-game-owner-timer-schedule-20261229.md) removes four of the 29 guards from dispatchOwnerTimerEvent. Game now has 69,141 of 76,214 guard rows. Overall, 73,363 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
