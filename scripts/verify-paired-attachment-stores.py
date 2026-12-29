@@ -16,7 +16,6 @@ from tools.experiments.game_path_heading_turn_roles import bound_blob
 
 GAME = ROOT / "conker"
 SOURCE = "src/game/generated_1E73B0.c"
-OBJECT = "build/" + SOURCE + ".o"
 # Retail entry, words, raw relocation sites and stores that must compile directly.
 CASES = (
     (0x151BD828, 345, 41, (*range(0x3C0, 0x3D8, 4), 0xD4, 0xD8, 0xF0, 0xF4, 0xF8, 0x230)),
@@ -31,31 +30,39 @@ def main():
     elf = GAME / "build/conker.us.elf"
     symbols = {name: row[1] for _, name, row, _ in symbol_rows(elf.read_bytes()) if name}
     base, game = sections(elf)[".game"]
-    plan = subprocess.check_output(["make", "-Bn", OBJECT], cwd=GAME, text=True)
+    check_owner(SOURCE, CASES, rows, symbols, base, game)
+    check_owner("src/game/generated_126F60.c", (
+        (0x150F9BB0, 386, 45, (0xD8, 0xDC, 0xF4, 0xF8, 0xFC, 0x234)),
+    ), rows, symbols, base, game)
+
+
+def check_owner(source, cases, rows, symbols, base, game):
+    obj = "build/" + source + ".o"
+    plan = subprocess.check_output(["make", "-Bn", obj], cwd=GAME, text=True)
     command, = [shlex.split(line) for line in plan.splitlines()
-                if "/cc -c " in line and line.endswith(" -o " + OBJECT + ".compact " + SOURCE)]
+                if "/cc -c " in line and line.endswith(" -o " + obj + ".compact " + source)]
     with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
         target = Path(tmp) / "attachments.o"
         command[-2] = str(target)
         subprocess.run(command, cwd=GAME, check=True)
-        for entry, words, sites, stores in CASES:
+        for entry, words, sites, stores in cases:
             name = f"func_{entry:08X}"
             guards = {int(row["offset"], 0) for row in rows if row["function"] == name}
             if guards.intersection(stores):
                 raise ValueError(f"{name} lost a direct instruction")
             start = entry - base
-            verify(target, name, entry, words, sites, guards, symbols, game[start:start + words * 4])
+            verify(target, obj, name, entry, words, sites, guards, symbols, game[start:start + words * 4])
 
 
-def verify(target, name, entry, words, sites, guards, symbols, linked):
+def verify(target, obj, name, entry, words, sites, guards, symbols, linked):
     size = words * 4
     raw, refs = payload(target, name)
-    fitted, bindings = payload(GAME / OBJECT, name)
+    fitted, bindings = payload(GAME / obj, name)
     if len(raw) != size or len(refs) != sites:
         raise ValueError("Unexpected compiler extent or relocation count")
     delta = {i for i in range(0, size, 4)
              if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)}
-    if entry == 0x151BD828 and len(delta) > 98:
+    if len(delta) > {0x151BD828: 98, 0x150F9BB0: 107}.get(entry, words):
         raise ValueError("Paired attachment guard count increased")
     if delta != guards:
         raise ValueError(f"Guard offsets disagree with the compiler at {sorted(delta ^ guards)}")

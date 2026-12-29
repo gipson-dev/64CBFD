@@ -1365,5 +1365,6 @@
 #define func_15073FA0 releaseAnimationProjectile
 #define func_1511DF6C updateScenePickup
 #define func_150511E8 updateActorAxisResponse
+#define func_150F9BB0 createLinkedAttachmentPairs
 
 #endif

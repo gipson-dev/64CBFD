@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game linked attachment owner - 2026-12-29
+
+[Note 4902](WORKING_NOTES/4902-game-linked-attachment-owner-20261229.md) removes four of the 111 guards from createLinkedAttachmentPairs. Game now has 69,110 of 76,183 guard rows. Overall, 73,332 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Game paired attachment owner - 2026-12-29
 
 [Note 4901](WORKING_NOTES/4901-game-paired-attachment-owner-20261229.md) removes four of the 102 guards from createPairedActorAttachments. Game now has 69,114 of 76,187 guard rows. Overall, 73,336 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
