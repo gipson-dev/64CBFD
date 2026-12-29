@@ -96,6 +96,7 @@
 #define func_1518CA80 buildParticleRequest
 #define func_150B2EB4 emitAngularParticle
 #define func_150B3188 emitTunedAngularParticle
+#define func_1518ABD0 appendBoundedQueueRecord
 #define func_15041508 drawCommandGlyph
 #define func_15178EFC setSlotDisplayState
 #define func_15158D2C dispatchOwnerClassTransitions

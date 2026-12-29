@@ -1,5 +1,9 @@
 # Update Log
 
+## Game bounded queue - 2026-12-29
+
+[Note 4811](WORKING_NOTES/4811-game-bounded-queue-direct-20261229.md) removes all 17 guards from the bounded queue append routine. Game now has 4,421 of 5,246 direct matches (84.27%). Overall, 5,042 of 5,919 match directly (85.18%) and 877 use guards. Of 78,646 rows, 75,144 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game angular emitters - 2026-12-29
 
 [Note 4810](WORKING_NOTES/4810-game-angular-emitters-direct-20261229.md) removes all 61 guards from two angular particle emitters. Game now has 4,420 of 5,246 direct matches (84.25%). Overall, 5,041 of 5,919 match directly (85.17%) and 878 use guards. Of 78,663 rows, 75,161 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
