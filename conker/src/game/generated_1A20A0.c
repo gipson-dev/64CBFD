@@ -132,7 +132,12 @@ void func_15174BF0(s32 count, s32 slot, s32 x, s32 y, s32 z, s32 view,
     heading = (s32)func_15048FC8(&relative);
     i = 0;
     if (count > 0) {
+#if defined(__sgi) && !defined(__GNUC__)
+        /* The angular rate uses the first float in the retail particle pool. */
+        rateScale = 0.01f;
+#else
         rateScale = D_800A7174;
+#endif
 again:
         particle = func_15167A68(10, 0, 0xF8, 1, 0xFF, 1);
         if (particle != NULL) {

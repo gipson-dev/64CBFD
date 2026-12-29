@@ -19354,14 +19354,6 @@ generated_1B0740,func_15183290,0x554,0x8FAC0090,0x8FAB0090,-,-,Normalize closed 
 generated_1B0740,func_15183290,0x564,0x240B0002,0x240C0002,-,-,Normalize closed effect dispatcher temporary roles and commutative address operands,,,false
 generated_1B0740,func_15183290,0x568,0xAFAB0038,0xAFAC0038,-,-,Normalize closed effect dispatcher temporary roles and commutative address operands,,,false
 generated_1B0740,func_15183290,0x5B0,0xAFAC0044,0xAFAB0044,-,-,Normalize closed effect dispatcher temporary roles and commutative address operands,,,false
-generated_1A20A0,func_15174BF0,0xE0,0xC7BC00F0,0xC7BA00F0,-,-,Restore particle private homes closed temporary roles and surface classification scheduling,,,false
-generated_1A20A0,func_15174BF0,0xE4,0xC4380000,0xC43E0000,R_MIPS_LO16:D_800A7174,R_MIPS_LO16:D_800A7174,Restore particle private homes closed temporary roles and surface classification scheduling,,,false
-generated_1A20A0,func_15174BF0,0xEC,0x4481F000,0x4481E000,-,-,Restore particle private homes closed temporary roles and surface classification scheduling,,,false
-generated_1A20A0,func_15174BF0,0xF4,0xC7BA00F4,0xC7B800F4,-,-,Restore particle private homes closed temporary roles and surface classification scheduling,,,false
-generated_1A20A0,func_15174BF0,0x1F0,0xE61E00B4,0xE61C00B4,-,-,Restore particle private homes closed temporary roles and surface classification scheduling,,,false
-generated_1A20A0,func_15174BF0,0x218,0x46185402,0x461E5402,-,-,Restore particle private homes closed temporary roles and surface classification scheduling,,,false
-generated_1A20A0,func_15174BF0,0x240,0x461A4282,0x46184282,-,-,Restore particle private homes closed temporary roles and surface classification scheduling,,,false
-generated_1A20A0,func_15174BF0,0x244,0x461C5400,0x461A5400,-,-,Restore particle private homes closed temporary roles and surface classification scheduling,,,false
 generated_1A20A0,func_15174BF0,0x2DC,0x27A7009C,0x0C000000,-,R_MIPS_26:func_1510F8D8,Restore particle private homes closed temporary roles and surface classification scheduling,,,false
 generated_1A20A0,func_15174BF0,0x2E0,0x0C000000,0x27A7009C,R_MIPS_26:func_1510F8D8,-,Restore particle private homes closed temporary roles and surface classification scheduling,,,false
 generated_1A20A0,func_15174BF0,0x2E4,0x00008825,0x44829000,-,-,Restore particle private homes closed temporary roles and surface classification scheduling,,,false
@@ -57025,7 +57017,7 @@ generated_1A20A0,func_15175958,0x754,0x05410004,0x05610004,-,-,Bind flight liter
 generated_1A20A0,func_15175958,0x864,0x55C00082,0x55C00084,-,-,Bind flight literals and normalize model branches delay slots and registers,,,false
 generated_1A20A0,func_15175958,0x868,0x304A0001,0x44807000,-,-,Bind flight literals and normalize model branches delay slots and registers,,,false
 generated_1A20A0,func_15175958,0x8C4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A718C,Bind flight literals and normalize model branches delay slots and registers,,,false
-generated_1A20A0,func_15175958,0x8C8,0xC42C0000,0xC42C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A718C,Bind flight literals and normalize model branches delay slots and registers,,,false
+generated_1A20A0,func_15175958,0x8C8,0xC42C0004,0xC42C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A718C,Bind flight literals and normalize model branches delay slots and registers,,,false
 generated_1A20A0,func_15175958,0x8D8,0x45020035,0x45020036,-,-,Bind flight literals and normalize model branches delay slots and registers,,,false
 generated_1A20A0,func_15175958,0x8DC,0xC60200B0,0x44807000,-,-,Bind flight literals and normalize model branches delay slots and registers,,,false
 generated_1A20A0,func_15175958,0x8F0,0xC60E00AC,0xC60C00AC,-,-,Bind flight literals and normalize model branches delay slots and registers,,,false
@@ -57132,11 +57124,11 @@ generated_1A20A0,func_15175958,0xB3C,0xC60200B8,0x3C0B0000,-,R_MIPS_HI16:D_800BE
 generated_1A20A0,func_15175958,0xB40,0xC60800B4,0x8D6B0000,-,R_MIPS_LO16:D_800BE9E4,Bind flight literals and normalize model branches delay slots and registers,,,false
 generated_1A20A0,func_15175958,0xB44,0x448C5000,0xC60200B8,-,-,Bind flight literals and normalize model branches delay slots and registers,,,false
 generated_1A20A0,func_15175958,0xB48,0x3C010000,0xC60800B4,R_MIPS_HI16:.rodata,-,Bind flight literals and normalize model branches delay slots and registers,,,false
-generated_1A20A0,func_15175958,0xB4C,0xC4200004,0x448B5000,R_MIPS_LO16:.rodata,-,Bind flight literals and normalize model branches delay slots and registers,,,false
+generated_1A20A0,func_15175958,0xB4C,0xC4200008,0x448B5000,R_MIPS_LO16:.rodata,-,Bind flight literals and normalize model branches delay slots and registers,,,false
 generated_1A20A0,func_15175958,0xB50,0x46805320,0x3C010000,-,R_MIPS_HI16:D_800A7194,Bind flight literals and normalize model branches delay slots and registers,,,false
 generated_1A20A0,func_15175958,0xB54,0x3C010000,0x46805020,R_MIPS_HI16:.rodata,-,Bind flight literals and normalize model branches delay slots and registers,,,false
 generated_1A20A0,func_15175958,0xB58,0x460C1102,0x46001102,-,-,Bind flight literals and normalize model branches delay slots and registers,,,false
-generated_1A20A0,func_15175958,0xB64,0xC42A0008,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A7194,Bind flight literals and normalize model branches delay slots and registers,,,false
+generated_1A20A0,func_15175958,0xB64,0xC42A000C,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A7194,Bind flight literals and normalize model branches delay slots and registers,,,false
 generated_1A20A0,func_15175958,0xB70,0xE60800B8,0x44811000,-,-,Bind flight literals and normalize model branches delay slots and registers,,,false
 generated_1A20A0,func_15175958,0xB74,0xC60400B8,0x3C010000,-,R_MIPS_HI16:D_800A7198,Bind flight literals and normalize model branches delay slots and registers,,,false
 generated_1A20A0,func_15175958,0xB78,0x4604003C,0xE60800B8,-,-,Bind flight literals and normalize model branches delay slots and registers,,,false

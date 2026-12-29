@@ -1,6 +1,7 @@
 """Verify the jittered particle constructor against the original assembly and US image."""
 import csv
 import inspect
+import runpy
 from pathlib import Path
 import shlex
 import shutil
@@ -47,7 +48,7 @@ def verify(tmp):
     ledger = GAME / 'retail_word_patches.us.csv'
     with ledger.open() as stream:
         rows = [r for r in csv.DictReader(stream) if r['function'] == source.NAME]
-    assert len(rows) == 38
+    assert len(rows) == 30
     plan = subprocess.check_output(['make', '-Bn', OWNER], cwd=GAME, text=True)
     cmd, = [shlex.split(s) for s in plan.splitlines() if f' -o {OWNER}.compact ' in s]
     raw = tmp / 'selected.o'
@@ -61,7 +62,14 @@ def verify(tmp):
     subprocess.run(['mips-linux-gnu-as', '-EB', '-mtune=vr4300', '-march=vr4300',
                     '-mabi=32', '-I', 'include', '-o', tmp / 'retail.o', tmp / 'original.s'],
                    cwd=GAME, check=True)
+    pools = runpy.run_path(str(ROOT / 'scripts/verify-game-math-pools.py'))
+    pools['check_particle_pool'](raw)
+    constants = pools['read_pool'](raw)
+    rom = (GAME / 'conker.us.bin').read_bytes()
+    assert constants == rom[0x24BC34:0x24BC38] + rom[0x24BC4C:0x24BC58]
     code, refs = payload(raw, source.NAME)
+    refs = {i: [(kind, 'D_800A7174' if n == '.rodata' else n) for kind, n in entries]
+            for i, entries in refs.items()}
     fit, bindings = payload(GAME / OWNER, source.NAME)
     assert len(code) == len(fit) == 948
     assert len(refs) == len(bindings) == 24
@@ -76,9 +84,9 @@ def verify(tmp):
     unit = 'generated_1A20A0'
     outputs = [
         padder.pg.emit_padded_assembly(raw, GAME / 'asm/1A20A0.s', filename=unit,
-                                       word_patches_path=ledger),
+                                       word_patches_path=ledger, rodata_symbol='D_800A7174'),
         padder.pc.emit_padded_assembly(raw, GAME / 'retail_layout.us.txt', unit,
-                                      word_patches_path=ledger),
+                                      word_patches_path=ledger, rodata_symbol='D_800A7174'),
     ]
     objects = []
     for i, text in enumerate(outputs):
@@ -99,7 +107,12 @@ def verify(tmp):
             assert link(tmp, obj, symbols, delta, data) == ref
     with patch.multiple(source, ROOT=ROOT, OUT=tmp):
         print(len(rows), 'guards, two padders, four GNU link layouts')
-        guest.main()
+        # Bind the raw IDO pool to the same address used in both GNU links.
+        def bind_particle(words, relocations):
+            return bound_blob(words, relocations, {**symbols, '.rodata': 0x800A7174})
+
+        with patch.object(guest, 'bound_blob', bind_particle):
+            guest.main()
         # The historical fixture predates the signed RNG declaration. Adapt only
         # its provider definition, preserving the production body and all controls.
         harness = inspect.getsource(native.main)

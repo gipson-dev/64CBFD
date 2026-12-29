@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game jittered particle rate - 2026-12-29
+
+[Note 4932](WORKING_NOTES/4932-game-jittered-particle-rate-20261229.md) removes eight modifying rows from spawnJitteredGroundParticles. Game uses 68,771 guard rows across 798 functions. All 5,919 converted functions and the complete US ROM still match.
+
 ## Game actor part pools - 2026-12-29
 
 [Note 4931](WORKING_NOTES/4931-game-actor-part-pools-20261229.md) removes 32 relocation guards across four Game routines. The ledger now has 75,824 rows, including 68,779 in Game. All four still have saved-register guards. The 5,071 direct functions, 848 guarded functions and complete US ROM remain byte-exact.

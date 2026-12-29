@@ -50,6 +50,32 @@ def read_pool(obj):
     return data[pool[4]:pool[4] + pool[5]]
 
 
+def pool_relocations(text, refs):
+    return {i: (kind, struct.unpack_from(">H", text, i + 2)[0])
+            for i, rows in refs.items() for kind, target in rows if target == ".rodata"}
+
+
+def check_particle_pool(obj):
+    # The first float binds to D_800A7174. The flight routine's existing
+    # guards bind the next three to D_800A718C, D_800A7190 and D_800A7194.
+    if read_pool(obj) != bytes.fromhex("3c23d70a 3e4ccccd 3e199999 3baa10e0"):
+        raise ValueError("Unexpected particle rate or flight constants")
+    text, symbols, refs = parse_object(obj)
+    particle = symbols["func_15174BF0"]
+    flight = symbols["func_15175958"]
+    expected = {}
+    for fn, hi, lo, addend in [
+        (particle, 212, 228, 0),
+        (flight, 2244, 2248, 4),
+        (flight, 2888, 2892, 8),
+        (flight, 2900, 2916, 12),
+    ]:
+        expected[fn["value"] + hi] = ("R_MIPS_HI16", 0)
+        expected[fn["value"] + lo] = ("R_MIPS_LO16", addend)
+    if particle["size"] != 948 or pool_relocations(text, refs) != expected:
+        raise ValueError("Unexpected particle rate or flight relocations")
+
+
 def check_actor_scan(obj):
     # The scan shares .rodata with three switch tables. Their existing guards
     # replace the table references with retail labels before the final link.
@@ -67,8 +93,7 @@ def check_actor_scan(obj):
         start = symbols[name]["value"]
         expected[start + hi] = ("R_MIPS_HI16", 0)
         expected[start + lo] = ("R_MIPS_LO16", addend)
-    actual = {i: (kind, struct.unpack_from(">H", text, i + 2)[0])
-              for i, rows in refs.items() for kind, target in rows if target == ".rodata"}
+    actual = pool_relocations(text, refs)
     if symbols["func_150A0D8C"]["size"] != 692 or actual != expected:
         raise ValueError("Wrong actor scan or switch table bindings in CDE80")
 
@@ -139,6 +164,8 @@ def check_pool(obj, value, entry, size):
 
 
 def check_bindings(owner, args):
+    if Path(owner).name == "generated_1A20A0.c.o.compact" and not args:
+        return check_particle_pool(Path(owner))
     if Path(owner).name == "generated_CDE80.c.o.compact" and not args:
         return check_actor_scan(Path(owner))
     targets = {"generated_142560.c.o.compact": [("wave_surface", "D_800A3200", (0.81, 12000.), 0x1511CB44, 2128)],
