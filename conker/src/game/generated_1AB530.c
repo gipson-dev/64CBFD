@@ -122,8 +122,10 @@ Gfx *func_1517E28C(Gfx *commands, s32 unusedCategory) {
                     skip = 1;
                 } else {
                     f32 *position = D_8008CFFC[D_800B0DF0[0x10]];
-                    if (func_1517EAAC(position[0], position[1], position[2],
-                                      &node->valueC, &node->value10) != 1) {
+                    /* Check projection success before reusing strength for brightness. */
+                    strength = func_1517EAAC(position[0], position[1], position[2],
+                                             &node->valueC, &node->value10);
+                    if (strength != 1) {
                         skip = 1;
                     }
                     strength = 255;
@@ -136,11 +138,14 @@ Gfx *func_1517E28C(Gfx *commands, s32 unusedCategory) {
                 if (func_1517EC1C(node, &sampleDepth) != 1) {
                     skip = 1;
                 }
-                strength = -1;
+                /* Both depth paths need fresh flags after the helper. */
                 if ((s32)((u32)node->depth2C - sampleDepth) < 30) {
                     strength = 256;
+                    flags = node->flags2E;
+                } else {
+                    strength = -1;
+                    flags = node->flags2E;
                 }
-                flags = node->flags2E;
             }
             {
                 u8 *intensity = (flags & 2) ? &D_800DD2D0 : NULL;

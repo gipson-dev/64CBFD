@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game flare list - 2026-12-28
+
+[Note 4786](WORKING_NOTES/4786-game-flare-list-20261228.md) reduces renderProjectedFlareList from 43 guards to eight. The remaining 79,158 rows cover 884 functions. All 5,919 linked functions and the complete US ROM match.
+
 ## Game flare draw - 2026-12-28
 
 [Note 4785](WORKING_NOTES/4785-game-flare-draw-20261228.md) removes all 162 guards from drawListFlareSprites. The remaining 79,193 rows cover 884 functions. All 5,919 linked functions and the complete US ROM match.
