@@ -36,8 +36,9 @@ void func_1503B840(struct127 *object) {
     if (object->interaction_state != 1) {
         return;
     }
-    end = D_80098836;
-    identity = object->unk84.uh;
+    /* Test the three priority IDs before the general list. */
+    end = D_80098836,
+    identity = object->unk84.uh,
     cursor = D_80098830;
     do {
         if (identity == *cursor++) {

@@ -1260,6 +1260,7 @@
 #define func_150BDF0C updateTimedOwnerEffect
 
 #define func_1503CF20 loadMainResource
+#define func_1503B840 applyInteractionIdFlags
 
 #define func_1000B060 encodePlanarAudioPan
 #define func_1000C530 updatePackedAudioState

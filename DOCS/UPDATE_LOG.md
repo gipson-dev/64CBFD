@@ -1,5 +1,9 @@
 # Update Log
 
+## Game interaction ID flags - 2026-12-29
+
+[Note 4835](WORKING_NOTES/4835-game-interaction-id-flags-20261229.md) reduces applyInteractionIdFlags from five guards to four. Game has 71,021 guard rows and 4,428 of 5,246 direct matches (84.41%). Overall, 5,049 of 5,919 match directly (85.30%) and 870 use guards. Of 78,170 rows, 74,668 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Init channel state relocations - 2026-12-29
 
 [Note 4834](WORKING_NOTES/4834-init-channel-state-relocations-20261229.md) reduces initializeAudioChannelState from 24 guards to 18. Init has 7,147 guard rows and 441 of 492 direct matches (89.63%). Overall, 5,049 of 5,919 match directly (85.30%) and 870 use guards. Of 78,171 rows, 74,669 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
