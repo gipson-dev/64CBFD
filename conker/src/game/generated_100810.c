@@ -125,15 +125,16 @@ void func_150D3360(u8 *actor, u8 slot, s32 context) {
     data.first.params.screenY[3] = -1;
     data.first.params.attachment = NULL;
     data.first.params.scale = 1.0f;
-    data.first.params.depth[0] = 0;
-    data.first.params.depth[1] = 0;
-    data.first.params.depth[2] = 0;
+    /* Clear all four slots before submission. IDO schedules slots 0-2 last. */
     data.first.params.depth[3] = 0;
     data.first.params.visibility[0] = 0;
     data.first.params.visibility[1] = 0;
     data.first.params.visibility[2] = 0;
     data.first.params.visibility[3] = 0;
     data.first.params.subtype = 0;
+    data.first.params.depth[0] = 0;
+    data.first.params.depth[1] = 0;
+    data.first.params.depth[2] = 0;
     data.first.params.selector = -1;
     data.firstDescriptor.kind = 21;
     data.firstDescriptor.mode = 3;

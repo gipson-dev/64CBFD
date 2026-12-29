@@ -1,5 +1,9 @@
 # Update Log
 
+## Game billboard depth stores - 2026-12-28
+
+[Note 4798](WORKING_NOTES/4798-game-billboard-depth-stores-20261228.md) reduces attachActorBillboardPair from 91 guard rows to 88. Game uses 71,816 rows. Of 78,980 rows overall, 75,478 modify output and 3,502 only check it. All 5,919 linked functions and the full US ROM match.
+
 ## Game particle color stores - 2026-12-28
 
 [Note 4797](WORKING_NOTES/4797-game-particle-color-stores-20261228.md) reduces submitRandomizedShortParticle from 140 guard rows to 137. Game now uses 71,819 guard rows. The project uses 78,983 across 883 functions. All 5,919 linked functions and the full US ROM match.
