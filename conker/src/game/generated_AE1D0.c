@@ -58,10 +58,10 @@ s32 func_15080D20(u8 *origin, u8 *target, s32 part, f32 forwardOffset, f32 radiu
     dy = center[1] - (*(f32 *)(target + 0x18) + height);
     dx = center[0] - *(f32 *)(target + 0x14);
     dz = center[2] - *(f32 *)(target + 0x1C);
-    if (dx*dx + dy*dy + dz*dz > bound*bound) return 0;
+    if (dy*dy + dx*dx + dz*dz > bound*bound) return 0;
 
-    count = D_8009CBCC[part];
     base = D_80086C60[part];
+    count = D_8009CBCC[part];
     matrices = *(u8 **)(target + 0x1D4);
     i = 0;
     if (count > 0) {
@@ -76,7 +76,7 @@ s32 func_15080D20(u8 *origin, u8 *target, s32 part, f32 forwardOffset, f32 radiu
             dz = center[2] - world[2];
             limit = (f32)(u32)sphere->radius;
             limit = limit * *(f32 *)(target + 0x14C) + radius;
-            if (!(dx*dx + dy*dy + dz*dz > limit*limit)) {
+            if (!(dy*dy + dx*dx + dz*dz > limit*limit)) {
                 if (!target[0x125]) {
                     func_1505D1C4(*(f32 *)(target + 0x14), *(f32 *)(target + 0x18),
                                   *(f32 *)(target + 0x1C), queryMode, (origin - D_800CC2D0) / 0x32C, 0, 0, 0);

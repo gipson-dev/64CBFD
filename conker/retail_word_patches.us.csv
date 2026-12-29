@@ -39568,8 +39568,7 @@ generated_176A00,func_1514B364,0x3D8,0xE7A00094,0xAFA900A4,-,-,Schedule probe ar
 generated_AE1D0,func_15080D20,0x0C8,0xC7B200A0,0xC7A600A0,-,-,Allocate contact query registers,,,false
 generated_AE1D0,func_15080D20,0x0D4,0x3C120000,0x3C150000,R_MIPS_HI16:D_8009CBCC,R_MIPS_HI16:D_8009CBCC,Allocate contact query registers,,,false
 generated_AE1D0,func_15080D20,0x0DC,0x46009182,0x46003202,-,-,Allocate contact query registers,,,false
-generated_AE1D0,func_15080D20,0x0E0,0x02509021,0x00105880,-,-,Schedule sphere index and count address,,,false
-generated_AE1D0,func_15080D20,0x0E4,0x00105880,0x02B0A821,-,-,Schedule sphere index and count address,,,false
+generated_AE1D0,func_15080D20,0x0E4,0x02509021,0x02B0A821,-,-,Schedule sphere index and count address,,,false
 generated_AE1D0,func_15080D20,0x0EC,0x46065200,0x46085400,-,-,Allocate contact query registers,,,false
 generated_AE1D0,func_15080D20,0x0F4,0x46009187,0x46003207,-,-,Allocate contact query registers,,,false
 generated_AE1D0,func_15080D20,0x0F8,0xE7A800A0,0xE7B000A0,-,-,Allocate contact query registers,,,false
@@ -39612,8 +39611,7 @@ generated_AE1D0,func_15080D20,0x1A0,0xC68A001C,0xC684001C,-,-,Schedule center re
 generated_AE1D0,func_15080D20,0x1A4,0x46083301,0x46085301,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
 generated_AE1D0,func_15080D20,0x1A8,0x4614A182,0x4614A282,-,-,Allocate contact query registers,,,false
 generated_AE1D0,func_15080D20,0x1AC,0x460A2381,0x46043381,-,-,Allocate contact query registers,,,false
-generated_AE1D0,func_15080D20,0x1B0,0x460C6202,0x46021202,-,-,Allocate contact query registers,,,false
-generated_AE1D0,func_15080D20,0x1B8,0x46021102,0x460C6182,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x1B8,0x460C6102,0x460C6182,-,-,Allocate contact query registers,,,false
 generated_AE1D0,func_15080D20,0x1BC,0x46044280,0x46064100,-,-,Allocate contact query registers,,,false
 generated_AE1D0,func_15080D20,0x1C4,0x46085100,0x46082180,-,-,Allocate contact query registers,,,false
 generated_AE1D0,func_15080D20,0x1C8,0x4604303C,0x4606503C,-,-,Allocate contact query registers,,,false
@@ -39645,8 +39643,6 @@ generated_AE1D0,func_15080D20,0x288,0x46805020,0x46802220,-,-,Allocate contact q
 generated_AE1D0,func_15080D20,0x290,0x44814000,0x44815000,-,-,Allocate contact query registers,,,false
 generated_AE1D0,func_15080D20,0x298,0x46080000,0x460A4200,-,-,Allocate contact query registers,,,false
 generated_AE1D0,func_15080D20,0x2A0,0x46003102,0x46064102,-,-,Allocate contact query registers,,,false
-generated_AE1D0,func_15080D20,0x2B0,0x460C6202,0x46021202,-,-,Allocate contact query registers,,,false
-generated_AE1D0,func_15080D20,0x2B8,0x46021182,0x460C6182,-,-,Allocate contact query registers,,,false
 generated_AE1D0,func_15080D20,0x328,0x1632FFB5,0x1635FFB5,-,-,Allocate contact query registers,,,false
 generated_10DD20,func_150E0870,0x094,0x02002825,0xE7AA0090,-,-,Schedule actor burst ground probe and call delay store,,,false
 generated_10DD20,func_150E0870,0x098,0xE7AA0090,0xC610001C,-,-,Schedule actor burst ground probe and call delay store,,,false

@@ -1,5 +1,9 @@
 # Update Log
 
+## Game joint sphere contact - 2026-12-29
+
+[Note 4916](WORKING_NOTES/4916-game-joint-sphere-contact-20261229.md) removes four of the 83 guards from queryJointSphereContact. Game now has 69,012 of 76,085 guard rows. Overall, 73,234 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Game palette state rows - 2026-12-29
 
 [Note 4915](WORKING_NOTES/4915-game-palette-state-rows-20261229.md) removes eight of the 73 guards from initializePaletteStateRows. Game now has 69,016 of 76,089 guard rows. Overall, 73,238 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.

@@ -21,7 +21,7 @@ def verify(raw, fitted, ledger):
     code, refs = payload(raw, NAME)
     output, bindings = payload(fitted, NAME)
     assert len(code) == len(output) == 876 and len(refs) == len(bindings) == 18
-    assert hashlib.sha256(code).hexdigest() == "42edd734e49e91a31e2c9ca993098bfd5e8d13981a5c02bc1e4eff21c38afae8"
+    assert hashlib.sha256(code).hexdigest() == "77d3916d49664d5b1b7a1680fb77c06cc91c274c0cc8bddfbbdbd7ed9e74f4bf"
     assert code[:4] == output[:4] == bytes.fromhex("27bdff30")
     moved = dict(refs)
     moved[92*4] = moved.pop(96*4)
@@ -35,7 +35,8 @@ def verify(raw, fitted, ledger):
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
     changed = [i for i in range(0, len(code), 4)
                if code[i:i+4] != output[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert len(rows) == 83 and [int(r["offset"], 0) for r in rows] == changed
+    assert len(rows) == 79 and [int(r["offset"], 0) for r in rows] == changed
+    assert set(changed).isdisjoint(4 * i for i in (56, 108, 172, 174))
     for pos, row in zip(changed, rows):
         assert not row["insert_after"] and row["omit"] == "false"
         for key, data, entries in (("expected", code, refs), ("replacement", output, bindings)):
@@ -60,7 +61,7 @@ def verify(raw, fitted, ledger):
     seen, records = model.replay(bound_blob(code, refs, symbols), rom)
     assert len(records) == 128 and len(seen) == 212 and records == test.records
     test.test_native()
-    print("219 words, 18 bindings, 83 guards, 128 paired guest cases and three native profiles")
+    print("219 words, 18 bindings, 79 guards, 128 paired guest cases and three native profiles")
 
 
 if __name__ == "__main__":
