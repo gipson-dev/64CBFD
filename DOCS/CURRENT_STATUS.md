@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game owner companion schedule - 2026-12-29
+
+[Note 4874](WORKING_NOTES/4874-game-owner-companion-schedule-20261229.md) removes 54 guards from setupOwnerCompanionEffects. Game now has 69,585 of 76,658 guard rows. Overall, 73,807 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,057 direct matches and 862 guarded functions.
+
 ## Game point batch pointers - 2026-12-29
 
 [Note 4873](WORKING_NOTES/4873-game-point-batch-pointers-20261229.md) removes two guards from transformPointBatch. Game now has 69,639 of 76,712 guard rows. Overall, 73,861 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,057 direct matches and 862 guarded functions.

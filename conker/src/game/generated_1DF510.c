@@ -257,7 +257,6 @@ void func_151B2690(u8 *volatile actor) {
 
     work.packet.actor = pair;
     work.packet.route = 1;
-    work.packet.first.owner = endpoint;
     work.packet.first.code = endpoint[0x3B];
     work.packet.first.kind = 5;
     work.packet.first.offset = D_800AA320;
@@ -274,6 +273,7 @@ void func_151B2690(u8 *volatile actor) {
     work.request.end.x = *(f32 *)(endpoint + 0x14);
     work.request.end.y = *(f32 *)(endpoint + 0x18);
     work.request.end.z = *(f32 *)(endpoint + 0x1C);
+    work.packet.first.owner = endpoint;
     work.request.active = 1;
     work.request.enabled = 1;
     work.request.extra = 1;

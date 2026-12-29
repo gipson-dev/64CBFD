@@ -4,6 +4,7 @@
 /* Opt in before compiling native C definitions and callers. Keep the retail
  * build's address symbols for the linker, layout reports and guard checks.
  * These names describe recovered behavior and are not original debug names. */
+#define func_151B2690 setupOwnerCompanionEffects
 #define func_15007360 updateAndSubmitSaveChecksum
 #define func_1500727C loadAndValidateSaveBlock
 #define func_16000F8C drawDebuggerFloat
