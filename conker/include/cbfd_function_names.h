@@ -907,6 +907,7 @@
 
 #define func_1509F354 playRandomMaskedSound
 
+#define func_15020388 initializeCumulativePathLengths
 #define func_151895F4 drawActorMatrixHistory
 #define func_1511B7D4 updateMeshVertices
 #define func_1511F4D0 updateStagedCoordinates

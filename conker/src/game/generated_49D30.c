@@ -1114,8 +1114,7 @@ void func_15020388(s32 index, s32 group) {
     f32 dx;
     f32 dy;
     f32 dz;
-    f32 squared;
-    u16 count;
+    s32 count;
     u16 flag;
 
     if (D_800C35C8[group][index] >= 2) {
@@ -1156,9 +1155,10 @@ void func_15020388(s32 index, s32 group) {
                             dx *= dx;
                             dy *= dy;
                             dz *= dz;
-                            squared = dx + (dy + dz);
-                            if (squared != 0.0f) {
-                                total += sqrtf(squared);
+                            /* Reuse the Z term for the squared distance. */
+                            dz = dx + (dy + dz);
+                            if (dz != 0.0f) {
+                                total += sqrtf(dz);
                             }
                             sample ^= 1;
                     }

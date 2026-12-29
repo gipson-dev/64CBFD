@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game path length registers - 2026-12-29
+
+[Note 4949](WORKING_NOTES/4949-game-path-length-registers-20261229.md) removes six guards from initializeCumulativePathLengths. Game now has 68,594 guard rows. The linked recount remains 5,919/5,919 and the complete US ROM matches retail.
+
 ## Game matrix history index - 2026-12-29
 
 [Note 4948](WORKING_NOTES/4948-game-matrix-history-index-20261229.md) removes twelve guards from drawActorMatrixHistory. Game now has 68,600 guard rows. All 5,919 linked matches and the complete US ROM remain byte-exact.
