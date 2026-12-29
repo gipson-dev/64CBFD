@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game actor target timer - 2026-12-29
+
+[Note 4850](WORKING_NOTES/4850-game-actor-target-timer-20261229.md) removes all 60 modifying guard rows from updateActorTargetTimer. Game has 69,968 guard rows and 4,434 of 5,246 direct matches (84.52%). Overall, 5,055 of 5,919 match directly (85.40%) and 864 use guards. Of 77,117 rows, 74,266 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game cyclic weight count - 2026-12-29
 
 [Note 4849](WORKING_NOTES/4849-game-cyclic-weight-count-20261229.md) removes two of the four guard rows from buildCyclicWeightProfiles. Game has 70,028 guard rows and 4,433 of 5,246 direct matches (84.50%). Overall, 5,054 of 5,919 match directly (85.39%) and 865 use guards. Of 77,177 rows, 74,326 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM match.

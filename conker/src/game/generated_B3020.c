@@ -3546,11 +3546,11 @@ f32 func_150ADA68(void);
 s32 func_1508D850(s32 slot) {
     s32 *targets = (s32 *)((u8 *)D_800D23B0 + 0x11C);
     s32 *timers = (s32 *)((u8 *)D_800D23B0 + 0x29C);
-    s32 *timer;
     u8 *actor = D_800CC2D0 + slot * 0x32C;
     u8 *targetActor;
     s32 target;
     s32 distanceClass;
+    s32 threshold;
     f32 dx;
     f32 dz;
     f32 distance;
@@ -3569,14 +3569,14 @@ s32 func_1508D850(s32 slot) {
     } else {
         distanceClass = distance > 2000.0f ? 1 : 2;
     }
-    timer = timers + slot;
-    if (D_80087320[D_800E0BD0 * 3 + distanceClass] < *timer) {
-        *timer = 0;
-        if ((0x10000U << targets[slot]) & *(u32 *)((u8 *)D_800D23B0 + slot * 4 + 0x16C0)) {
+    threshold = D_80087320[D_800E0BD0 * 3 + distanceClass];
+    if (threshold < timers[slot]) {
+        timers[slot] = 0;
+        if (*(u32 *)((u8 *)D_800D23B0 + (slot * 4) + 0x16C0) & (0x10000U << targets[slot])) {
             func_1508EB90(slot, 0x61, 0x2000);
         }
     }
-    if (*timer == 0) {
+    if (timers[slot] == 0) {
         (*(u8 **)(actor + 0x31C))[0x12A] = 0;
         distance = func_150ADA68();
         if (D_800872E8[D_800E0BD0] < (s32)(distance * 100.0f)) {
