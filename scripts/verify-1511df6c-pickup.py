@@ -203,9 +203,11 @@ if __name__ == "__main__":
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         guards = [int(row["offset"], 0) for row in csv.DictReader(stream)
                   if row["function"] == "func_1511DF6C"]
-    assert len(guards) == 72 and min(guards) == 308 * 4
+    assert len(guards) == 62 and min(guards) == 308 * 4
     assert [i for i in range(0, len(raw), 4)
             if raw[i:i+4] != retail_body[i:i+4]] == guards
+    direct = (404, 406, 409, 432, 444, 447, 460, 490, 502, 505)
+    assert all(i * 4 not in guards for i in direct)
     expected = execute(image, image[OFFSET:OFFSET + 517 * 4])
     hits = [0, 0]
     for n, (retail, candidate) in enumerate(zip(expected, execute(image, raw), strict=True)):

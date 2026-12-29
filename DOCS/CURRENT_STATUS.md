@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game scene pickup growth - 2026-12-29
+
+[Note 4917](WORKING_NOTES/4917-game-scene-pickup-growth-20261229.md) removes ten of the 72 guards from updateScenePickup. Game now has 69,002 of 76,075 guard rows. Overall, 73,224 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Game joint sphere contact - 2026-12-29
 
 [Note 4916](WORKING_NOTES/4916-game-joint-sphere-contact-20261229.md) removes four of the 83 guards from queryJointSphereContact. Game now has 69,012 of 76,085 guard rows. Overall, 73,234 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.

@@ -3565,7 +3565,7 @@ void func_1511DF6C(u8 *record) {
     f32 radius;
     s32 blocked;
     u16 height, width, depth;
-    f32 distanceSq, dx, dz;
+    f32 distanceSqOrScaleStep, dx, dz;
     u16 *object;
     s32 value, exclusion;
     s32 mode;
@@ -3626,12 +3626,12 @@ void func_1511DF6C(u8 *record) {
             do {
                 dx = PICKUP->x - actor->x_position;
                 dz = PICKUP->z - actor->z_position;
-                distanceSq = dx * dx + dz * dz;
+                distanceSqOrScaleStep = dx * dx + dz * dz;
             } while (0);
             dx = (((s8 *)actor->unk31C)[0x1AF] & 255) * 0.015625f;
             if (((u8 *)actor->unk31C)[0x84]) dx *= D_800A3304;
             radius *= dx;
-            if (distanceSq < radius * radius) {
+            if (distanceSqOrScaleStep < radius * radius) {
                 func_1507C3E0(actor, &height, &width, &depth);
                 if (PICKUP->y < *(f32 *)((u8 *)actor + 0x17C) &&
                     actor->y_position < PICKUP->y + radius &&
@@ -3649,7 +3649,8 @@ nextActor:
     }
 
     if (state->stage == 0) {
-        PICKUP->scale[2] += D_800A3308 * state->size;
+        distanceSqOrScaleStep = D_800A3308 * state->size;
+        PICKUP->scale[2] += distanceSqOrScaleStep;
         if (PICKUP->scale[2] >= state->size) {
             PICKUP->scale[2] = state->size;
             state->pulsePhase = 0;
