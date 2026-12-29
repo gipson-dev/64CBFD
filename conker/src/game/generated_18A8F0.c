@@ -147,14 +147,15 @@ Gfx *func_1515D6D0(Gfx *gfx, s32 view) {
     gMoveWd(gfx++, 0x10, 8, ((u32)(D_800DCD10[0] >> 16) << 16) | ((D_800DCD10[1] >> 16) & 0xFFFF));
     gMoveWd(gfx++, 0x10, 4, (u32)(D_800DCD10[2] >> 16) << 16);
     gMoveWd(gfx++, 0x10, 12, (u32)(D_800DCD10[2] >> 16) << 16);
-    gMoveWd(gfx++, 0x10, 16, ((u32)D_800DCD10[0] << 16) | (D_800DCD10[1] & 0xFFFF));
-    gMoveWd(gfx++, 0x10, 24, ((u32)D_800DCD10[0] << 16) | (D_800DCD10[1] & 0xFFFF));
-    gMoveWd(gfx++, 0x10, 20, (u32)D_800DCD10[2] << 16);
-    gMoveWd(gfx++, 0x10, 28, (u32)D_800DCD10[2] << 16);
+    /* Pack the fractional halves independently for each command. */
+    gMoveWd(gfx++, 0x10, 16, _SHIFTL(D_800DCD10[0], 16, 16) | _SHIFTL(D_800DCD10[1], 0, 16));
+    gMoveWd(gfx++, 0x10, 24, _SHIFTL(D_800DCD10[0], 16, 16) | _SHIFTL(D_800DCD10[1], 0, 16));
+    gMoveWd(gfx++, 0x10, 20, _SHIFTL(D_800DCD10[2], 16, 16));
+    gMoveWd(gfx++, 0x10, 28, _SHIFTL(D_800DCD10[2], 16, 16));
     gMoveWd(gfx++, 0x10, 32, 0);
-    gMoveWd(gfx++, 0x10, 36, (u32)D_800DCD10[3] << 16);
+    gMoveWd(gfx++, 0x10, 36, _SHIFTL(D_800DCD10[3], 16, 16));
     gMoveWd(gfx++, 0x10, 40, 0);
-    gMoveWd(gfx++, 0x10, 44, (u32)D_800DCD10[3] << 16);
+    gMoveWd(gfx++, 0x10, 44, _SHIFTL(D_800DCD10[3], 16, 16));
     return gfx;
 }
 
