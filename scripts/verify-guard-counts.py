@@ -18,6 +18,12 @@ def modifies(row):
             != parse_relocation_spec(row["replacement_relocations"]))
 
 
+def share(value, count):
+    filled, remainder = divmod(16 * value, count)
+    bar = "#" * filled + ("+" if remainder else "")
+    return f"`[{bar:-<16}]` {value:,} ({value/count:.2%})"
+
+
 def table():
     with (ROOT / "conker/progress.csv").open(newline="") as stream:
         owners = {(r["filename"], r["function"]): r["section"]
@@ -39,12 +45,10 @@ def table():
         keys = {k for k in owners if section == "total" or owners[k] == section}
         count = len(keys)
         free = len(keys - guarded)
-        filled = 24 * free // count
-        bar = "#" * filled + "-" * (24 - filled)
         total = sum(rows.values()) if section == "total" else rows[section]
         changed = sum(edits.values()) if section == "total" else edits[section]
-        yield (f"| {section.title()} | `[{bar}]` {free:,} / {count:,} ({free/count:.2%}) "
-               f"| {count-free:,} | {total:,} | {changed:,} | {total-changed:,} |")
+        yield (f"| {section.title()} | {share(free, count)} | {share(count-free, count)} "
+               f"| {total:,} | {changed:,} | {total-changed:,} |")
 
 
 if __name__ == "__main__":

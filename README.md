@@ -55,7 +55,9 @@ Snapshot verified on 2026-12-28. "Converted" counts functions with C source.
 
 ### Matching guards
 
-The bars show the share of converted functions that match without guards.
+The bars show the share of converted functions in each section that match
+with and without guards. Each `#` represents 6.25 percentage points and
+`+` marks a partial segment.
 Each guarded function counts once, even when it has multiple entries in the
 [US word patch table](conker/retail_word_patches.us.csv).
 Modifying rows replace a word or relocation, insert a word, or omit one.
@@ -64,10 +66,10 @@ with `python scripts/verify-guard-counts.py` after generating US progress.
 
 | Section | Guard-free matches | Guarded functions | Guard rows | Modifying | Check only |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Total | `[####################----]` 5,049 / 5,919 (85.30%) | 870 | 78,171 | 74,669 | 3,502 |
-| Init | `[#####################---]` 441 / 492 (89.63%) | 51 | 7,147 | 7,116 | 31 |
-| Game | `[####################----]` 4,428 / 5,246 (84.41%) | 818 | 71,022 | 67,551 | 3,471 |
-| Debugger | `[#######################-]` 180 / 181 (99.45%) | 1 | 2 | 2 | 0 |
+| Total | `[#############+--]` 5,049 (85.30%) | `[##+-------------]` 870 (14.70%) | 78,171 | 74,669 | 3,502 |
+| Init | `[##############+-]` 441 (89.63%) | `[#+--------------]` 51 (10.37%) | 7,147 | 7,116 | 31 |
+| Game | `[#############+--]` 4,428 (84.41%) | `[##+-------------]` 818 (15.59%) | 71,022 | 67,551 | 3,471 |
+| Debugger | `[###############+]` 180 (99.45%) | `[+---------------]` 1 (0.55%) | 2 | 2 | 0 |
 
 ### Assembly retained in the US build
 
