@@ -7,7 +7,7 @@ typedef struct { u8 *before; u8 *after; u8 before_identity; u8 after_identity; u
 
 void func_1516972C(struct102 *);
 
-/* Non-matching placeholders for the text-only asm slice asm/FB600.s. */
+/* Owner-linked effects and framebuffer callbacks from asm/FB600.s. */
 
 typedef struct {
     u8 active, callback, flags, reserved3;
@@ -76,14 +76,12 @@ s32 func_150CE200(u8 *record) {
     f32 depth;
     f32 homogeneousW;
     f32 reciprocal;
-    f32 halfWidth;
-    f32 halfHeight;
 
     payload = (LargeOwnerPayloadFB600 *)(record + 0x18);
     if (((struct127 *)payload->owner)->interaction_state == 0) {
         return 0;
     }
-    if (payload->identity != ((struct127 *)payload->owner)->unique_id) {
+    if (((struct127 *)payload->owner)->unique_id != payload->identity) {
         return 0;
     }
     if (((struct127 *)payload->owner)->unk1D4 == NULL) {
@@ -92,8 +90,8 @@ s32 func_150CE200(u8 *record) {
         func_15143134(D_800A07F0, transformed.coordinates, (u8 *)((struct127 *)payload->owner)->unk1D4 + 0xD00);
         if (func_15144CEC(&transformed.point, payload->projected, &depth,
                          &homogeneousW, &reciprocal, (u8)D_80082FA4) != 0) {
-            halfWidth = payload->first * reciprocal;
-            halfHeight = payload->second * reciprocal;
+            f32 halfWidth = payload->first * reciprocal;
+            f32 halfHeight = payload->second * reciprocal;
             payload->firstX = (s32)(payload->projected[0] - halfWidth);
             payload->firstY = (s32)(payload->projected[1] - halfHeight);
             payload->lastX = (s32)(payload->projected[0] + halfWidth);
@@ -112,7 +110,6 @@ s32 func_150CE200(u8 *record) {
                 if (291.0f < (f32)payload->lastX) payload->lastX = 291;
                 if (215.0f < (f32)payload->lastY) payload->lastY = 215;
                 payload->enabled |= 1;
-                return 1;
             }
         } else {
             payload->enabled &= ~1;

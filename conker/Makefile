@@ -896,6 +896,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_188440.c.o: RETAIL_POOL_CHECK := check_ac
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_188440.c.o: ../tools/check_accumulator_burst_1515b21c_pool.py ../tools/experiments/game_accumulator_burst_1515b21c_manifest.json
 
 # Verify the projected bounds literal and complete owner before retaining retail data.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_FB600.c.o: RETAIL_RODATA_SYMBOL := D_800A0800
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_FB600.c.o: RETAIL_POOL_CHECK := check_framebuffer_bounds_150ce200_pool.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_FB600.c.o: ../tools/check_framebuffer_bounds_150ce200_pool.py ../tools/experiments/game_framebuffer_bounds_150ce200_pool_manifest.json
 

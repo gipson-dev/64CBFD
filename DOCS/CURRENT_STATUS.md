@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game framebuffer bounds direct match - 2026-12-29
+
+[Note 4890](WORKING_NOTES/4890-game-framebuffer-bounds-direct-20261229.md) removes all 14 remaining guards from projectFramebufferBounds. Game now has 69,195 of 76,268 guard rows. Overall, 73,417 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,064 direct matches and 855 guarded functions.
+
 ## Game animation event walker direct match - 2026-12-29
 
 [Note 4889](WORKING_NOTES/4889-game-animation-event-walker-direct-20261229.md) removes all eight remaining guards from dispatchDueAnimationEvents. Game now has 69,209 of 76,282 guard rows. Overall, 73,431 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,063 direct matches and 856 guarded functions.
