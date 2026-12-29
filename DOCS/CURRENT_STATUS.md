@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game sliding object - 2026-12-29
+
+[Note 4867](WORKING_NOTES/4867-game-sliding-object-20261229.md) removes 107 register and spill guards from updateSlidingObjectMotionAndSound. Two jump-table bindings remain. Game now uses 69,651 rows. Overall, 73,948 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,056 direct matches and 863 guarded functions.
+
 ## Init sound selector - 2026-12-29
 
 [Note 4866](WORKING_NOTES/4866-init-sound-selector-direct-20261229.md) documents the final guard removal for selectSoundVariant. Init now has 442 of 492 direct matches (89.84%) and 50 guarded functions. Overall, 5,056 of 5,919 match directly (85.42%) and 863 use guards. Of 76,906 rows, 74,055 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM match.

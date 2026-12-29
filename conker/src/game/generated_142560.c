@@ -2568,7 +2568,7 @@ void func_1511B07C(u8 *actor) {
     s32 pattern;
     s32 x;
     s32 z;
-    s32 savedX;
+    s32 pad; /* Keep the retail stack slot for the sound request. */
     s32 xFirst = 0;
     s32 zFirst = 0;
     s32 sound = 0;
@@ -2580,8 +2580,7 @@ void func_1511B07C(u8 *actor) {
         *(s32 *)(actor + 0x7C) = *(s16 *)(actor + 0x10) | 0x80000000;
         *(s32 *)(actor + 0x80) = *(s16 *)(actor + 0x14);
     }
-    savedX = *(s32 *)(actor + 0x7C);
-    x = (s16)savedX;
+    x = (s16)*(s32 *)(actor + 0x7C);
     z = *(s32 *)(actor + 0x80);
     pattern = *(s32 *)(actor + 0x3C) & 0x3FF;
     if (pattern >= 4 && pattern < 7) {
