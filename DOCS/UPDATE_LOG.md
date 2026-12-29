@@ -1,5 +1,9 @@
 # Update Log
 
+## Game attached emission - 2026-12-28
+
+[Note 4780](WORKING_NOTES/4780-game-attached-emission-20261228.md) removes both guards from emitAttachedPointEffects. Game reaches 4,413 / 5,246 guard-free and the overall count reaches 5,033 / 5,919 (85.03%). The remaining 79,411 rows cover 886 functions. All 5,919 linked functions and the complete US ROM match.
+
 ## Game inverse motion - 2026-12-28
 
 [Note 4779](WORKING_NOTES/4779-game-inverse-motion-20261228.md) retires all 37 guards and one omission for spawnInverseMotionEffect. Game reaches 4,412 / 5,246 guard-free. Overall 5,032 / 5,919 (85.01%) clears 85% before rounding. The remaining 79,413 rows cover 887 functions. All 5,919 linked functions and the complete US ROM match.

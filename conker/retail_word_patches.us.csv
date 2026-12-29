@@ -24815,8 +24815,6 @@ generated_1D0840,func_151A3BE4,0x954,0x01E05025,0x01E04825,-,-,Normalize ribbon 
 generated_1D0840,func_151A3BE4,0x958,0x00004812,0x00005012,-,-,Normalize ribbon renderer register allocation and schedule after composed whole-function semantic proof,,,false
 generated_1D0840,func_151A3BE4,0x95c,0x0009C203,0x000A6A03,-,-,Normalize ribbon renderer register allocation and schedule after composed whole-function semantic proof,,,false
 generated_1D0840,func_151A3BE4,0x960,0x330900FF,0x31AA00FF,-,-,Normalize ribbon renderer register allocation and schedule after composed whole-function semantic proof,,,false
-generated_1D0840,func_151A4A38,0x1d0,0x87B9002A,0x44818000,-,-,Preserve the proved independent angle-load and floating constant schedule,,,false
-generated_1D0840,func_151A4A38,0x1d4,0x44818000,0x87B9002A,-,-,Preserve the proved independent angle-load and floating constant schedule,,,false
 generated_1D2B10,func_151A5660,0x264,0x46004282,0x46080282,-,-,Restore ordered region-offset multiply operands,,,false
 generated_1D2B10,func_151A5660,0x298,0x46003202,0x46060202,-,-,Restore ordered region-offset multiply operands,,,false
 generated_1D2B10,func_151A5660,0x2EC,0x92060040,0x84430002,-,-,Normalize region-sampling register roles and independent schedule,,,false

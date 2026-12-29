@@ -808,6 +808,7 @@ void func_151A4A38(u8 *owner) {
         packet.field30 = 300.0f;
         packet.field34 = 400.0f;
         packet.position = position;
+        packet.field2C = 1.0f;
         packet.field26 = 1;
         packet.field28 = 0;
         packet.field2A = 1;
@@ -821,7 +822,6 @@ void func_151A4A38(u8 *owner) {
         packet.field63 = 0;
         packet.field54 = -0.5f;
         packet.field58 = -0.5f;
-        packet.field2C = 1.0f;
         packet.field4C = 0.0f;
         packet.field50 = 15.0f;
         if (func_150ADA20() & 1) packet.flags |= 0x40;

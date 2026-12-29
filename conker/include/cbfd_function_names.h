@@ -1274,5 +1274,6 @@
 #define func_151BA084 projectMeshTextureCoordinates
 #define func_1515A78C queryEffectFloorAndEmitContact
 #define func_151A4638 spawnInverseMotionEffect
+#define func_151A4A38 emitAttachedPointEffects
 
 #endif
