@@ -2493,12 +2493,12 @@ void func_151BF340(u8 selector, s32 owner) {
         model.mode = 1;
         model.width = 0x38;
         model.alpha = 0x80;
-        model.count = 0x20;
-        model.field04 = 0;
         model.field38 = 0;
+        model.field04 = 0;
         model.flags14 = 0x200004;
         model.field2C = 0;
         model.firstColor[0] = 255;
+        model.count = 0x20;
         model.firstColor[2] = 255;
         model.firstColor[3] = 255;
         model.secondColor[0] = 255;
@@ -2513,9 +2513,9 @@ void func_151BF340(u8 selector, s32 owner) {
         model.position.unk0 = 300.0f;
         model.position.unk4 = D_800D2458 ? 32.0f : 79.0f;
         model.position.unk8 = 0.0f;
-        /* Capture the scale before the three shared vector reads. */
-        transform.first = D_800AA914;
+        /* Snapshot the shared position and scale before model creation. */
         transform.position = D_800A5480;
+        transform.first = D_800AA914;
         transform.second = D_800AA914;
         child = (u8 *)func_15157010((s32)&model, 0, 1.0f, 0, 0, 20, selector, owner);
         state->model = child;

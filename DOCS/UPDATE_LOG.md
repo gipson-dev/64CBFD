@@ -1,5 +1,9 @@
 # Update Log
 
+## Game number popup schedule - 2026-12-29
+
+[Note 4899](WORKING_NOTES/4899-game-number-popup-schedule-20261229.md) removes nine of the 82 guards from createNumberPopup. Game now has 69,123 of 76,196 guard rows. Overall, 73,345 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Game actor axis clamp - 2026-12-29
 
 [Note 4898](WORKING_NOTES/4898-game-actor-axis-clamp-20261229.md) removes three of the 91 guards from updateActorAxisResponse. Game now has 69,132 of 76,205 guard rows. Overall, 73,354 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
