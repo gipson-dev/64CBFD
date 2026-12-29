@@ -1613,7 +1613,6 @@ void func_151BD828(u8 *owner, u8 channel, s32 context) {
         settings.values[3] = D_800AA88C;
         settings.values[4] = D_800AA890;
         settings.values[5] = D_800AA890;
-        settings.values[6] = 1.0f;
         settings.values[7] = D_800AA894;
         settings.values[8] = D_800AA898;
         settings.colors[0] = -1;
@@ -1624,11 +1623,7 @@ void func_151BD828(u8 *owner, u8 channel, s32 context) {
         settings.colors[6] = -1;
         settings.colors[3] = -1;
         settings.colors[7] = -1;
-        settings.flags = 0;
-        settings.rate = 1.0f;
-        settings.limits[0] = 0;
-        settings.limits[1] = 0;
-        settings.limits[2] = 0;
+        /* Initialize the tail first so IDO groups the shared scale and limit stores. */
         settings.limits[3] = 0;
         settings.bytes[0] = 0;
         settings.bytes[1] = 0;
@@ -1636,6 +1631,12 @@ void func_151BD828(u8 *owner, u8 channel, s32 context) {
         settings.bytes[3] = 0;
         settings.bytes[4] = 15;
         settings.bytes[5] = -1;
+        settings.values[6] = 1.0f;
+        settings.flags = 0;
+        settings.rate = 1.0f;
+        settings.limits[0] = 0;
+        settings.limits[1] = 0;
+        settings.limits[2] = 0;
         second.mode = 96;
         second.kind = 3;
         second.flags = 0x2203;

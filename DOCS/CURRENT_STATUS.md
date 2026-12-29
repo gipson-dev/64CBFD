@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game paired attachment stores - 2026-12-28
+
+[Note 4801](WORKING_NOTES/4801-game-paired-attachment-stores-20261228.md) reduces createPairedActorAttachments from 108 guard rows to 102. Game uses 71,695 rows. Of 78,859 rows overall, 75,357 modify output and 3,502 only check it. All 5,919 linked functions and the US ROM match.
+
 ## Game directional menu direct match - 2026-12-28
 
 [Note 4800](WORKING_NOTES/4800-game-directional-menu-direct-20261228.md) removes all 106 guards from submitDirectionalMenuRecords. Game now has 4,416 guard-free functions and 71,701 guard rows. Overall, 5,037 of 5,919 functions match directly (85.10%). The 882 guarded functions use 78,865 rows, including 3,502 checks. All linked functions and the US ROM match.

@@ -861,6 +861,7 @@
 #define func_151CEA20 updateMidpointMotionAndProgress
 
 #define func_150492CC setBoxDimensionsAndRatios
+#define func_151BD828 createPairedActorAttachments
 #define func_151BD750 sampleTimedTrail
 
 #define func_151082D0 emitRegionParticles
