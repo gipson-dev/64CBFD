@@ -73142,15 +73142,12 @@ game_83300,func_15062800,0x25C,0x1488FFEA,0x1485FFEA,-,-,Exchange actor stride a
 game_83300,func_1505DADC,0x060,0x0000B025,0x0000A025,-,-,Restore target selection saved register allocation,,,false
 game_83300,func_1505DADC,0x064,0x241700FF,0x241E00FF,-,-,Restore target selection saved register allocation,,,false
 game_83300,func_1505DADC,0x06C,0x00E0F025,0x00E0B825,-,-,Restore target selection saved register allocation,,,false
-game_83300,func_1505DADC,0x07C,0x3C140000,0x3C150000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Restore target selection saved register allocation,,,false
-game_83300,func_1505DADC,0x088,0x26940000,0x26B50000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Restore target selection saved register allocation,,,false
-game_83300,func_1505DADC,0x090,0x2415032C,0x2416032C,-,-,Restore target selection saved register allocation,,,false
-game_83300,func_1505DADC,0x094,0x02350019,0x02360019,-,-,Restore target selection saved register allocation,,,false
-game_83300,func_1505DADC,0x09C,0x028F8021,0x02AF8021,-,-,Restore target selection saved register allocation,,,false
-game_83300,func_1505DADC,0x0B4,0x02744023,0x02754023,-,-,Restore target selection saved register allocation,,,false
-game_83300,func_1505DADC,0x0C0,0x0115001A,0x0116001A,-,-,Restore target selection saved register allocation,,,false
-game_83300,func_1505DADC,0x0CC,0x16A00002,0x16C00002,-,-,Restore target selection saved register allocation,,,false
-game_83300,func_1505DADC,0x0DC,0x16A10004,0x16C10004,-,-,Restore target selection saved register allocation,,,false
+game_83300,func_1505DADC,0x090,0x2414032C,0x2416032C,-,-,Restore target selection saved register allocation,,,false
+game_83300,func_1505DADC,0x094,0x02340019,0x02360019,-,-,Restore target selection saved register allocation,,,false
+game_83300,func_1505DADC,0x09C,0x01F58021,0x02AF8021,-,-,Add the actor table base before the scaled slot index,,,false
+game_83300,func_1505DADC,0x0C0,0x0114001A,0x0116001A,-,-,Restore target selection saved register allocation,,,false
+game_83300,func_1505DADC,0x0CC,0x16800002,0x16C00002,-,-,Restore target selection saved register allocation,,,false
+game_83300,func_1505DADC,0x0DC,0x16810004,0x16C10004,-,-,Restore target selection saved register allocation,,,false
 game_83300,func_1505DADC,0x108,0x53C2005B,0x52E2005B,-,-,Restore target selection saved register allocation,,,false
 game_83300,func_1505DADC,0x160,0x52C00045,0x52800045,-,-,Restore target selection saved register allocation,,,false
 game_83300,func_1505DADC,0x1D4,0xC610001C,0xC6040014,-,-,Schedule visibility query arguments,,,false

@@ -2778,7 +2778,7 @@ s32 func_1505DADC(struct127 *actor, u16 *outHeading, s32 pitch, u8 excluded, u8 
 
     if (excluded == 0xFE) closest = D_80099538;
     for (i = 0; i < 25; i++) {
-        target = &D_800CC2D0[i];
+        target = i + D_800CC2D0;
         if (!target->interaction_state || !target->health ||
             i == (u8)(actor - D_800CC2D0) || !(target->unkF8 & 0x40) ||
             i == excluded || !target->unk2FA) continue;

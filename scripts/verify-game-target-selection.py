@@ -30,7 +30,7 @@ def verify(tmp):
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == name]
     assert [int(r["offset"], 0)//4 for r in rows] == [
-        24, 25, 27, 31, 34, 36, 37, 39, 45, 48, 51, 55, 66, 88, 117, 118,
+        24, 25, 27, 36, 37, 39, 48, 51, 55, 66, 88, 117, 118,
         119, 120, 123, 124, 125, 126, 127, 131, 132, 134, 135, 136, 153, 154, 162,
     ]
     assert refs == bindings
@@ -38,7 +38,8 @@ def verify(tmp):
     after = struct.unpack(">179I", padded)
     # The ray setup permutes complete instructions, preserving every operand.
     assert sorted(before[117:137]) == sorted(after[117:137])
-    registers = {20: 21, 21: 22, 22: 20, 23: 30, 30: 23}
+    registers = {20: 22, 22: 20, 23: 30, 30: 23}
+    assert all(before[i] == after[i] for i in (31, 34, 45))
     patched = bytearray(code)
     for row in rows:
         pos = int(row["offset"], 0)
@@ -47,7 +48,11 @@ def verify(tmp):
         assert old == int(row["expected"], 0) and new == int(row["replacement"], 0)
         reloc = ",".join(kind + ":" + sym for kind, sym in refs.get(pos, [])) or "-"
         assert row["expected_relocations"] == row["replacement_relocations"] == reloc
-        if not 117 <= i < 137:
+        if i == 39:
+            # The scaled index and the table base are the two inputs to addu.
+            assert old & 0xFC00003F == 0x21
+            assert new == (old & 0xFC00FFFF) | ((old & 0x03E00000) >> 5) | ((old & 0x001F0000) << 5)
+        elif not 117 <= i < 137:
             # Only R-format instructions encode a destination in bits 11..15.
             mapped = old
             for shift in ((21, 16, 11) if old >> 26 == 0 else (21, 16)):
@@ -61,7 +66,7 @@ def verify(tmp):
     pos = elf_slot_offset(elf, 0x1505DADC, len(code))
     data = struct.pack(">179I", *bound_blob(padded, bindings))
     assert data == rom[0x8AF8C:0x8B258] == elf[pos:pos+len(data)]
-    print("All 179 words, nine relocation sites and 31 target selection guards verified.")
+    print("All 179 words, nine relocation sites and 28 target selection guards verified.")
 
 
 if __name__ == "__main__":
