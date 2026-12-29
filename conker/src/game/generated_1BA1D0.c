@@ -2528,10 +2528,12 @@ void func_15191980(OwnerEventRecord15191980 *record,
  * Keep the event pointer and command byte in their retail argument homes. */
 void func_15191A84(OwnerEventRecord15191A84 *record,
                    OwnerEvent15191980 *volatile event, s32 rawCommand) {
+    OwnerEvent15191980 *forwarded;
+
     if (((u8 *)&rawCommand)[3] == 0x0C ||
         ((u8 *)&rawCommand)[3] == 0x0E ||
         ((u8 *)&rawCommand)[3] == 0x50) {
-        if (record->owner != event->owner && record->ownerId != event->ownerId) {
+        if (event->owner != record->owner && event->ownerId != record->ownerId) {
             return;
         }
         func_1516972C((struct102 *)record);
@@ -2541,8 +2543,10 @@ void func_15191A84(OwnerEventRecord15191A84 *record,
         func_1516972C((struct102 *)record);
         return;
     }
+    /* Retail saves the forwarding argument before testing the timer command. */
+    forwarded = event;
     if (((u8 *)&rawCommand)[3] == 0x0D) {
-        if (record->owner != event->owner && record->ownerId != event->ownerId) {
+        if (event->owner != record->owner && event->ownerId != record->ownerId) {
             return;
         }
         {
@@ -2553,7 +2557,7 @@ void func_15191A84(OwnerEventRecord15191A84 *record,
         }
         return;
     }
-    func_15169850((s32)event, ((volatile u8 *)&rawCommand)[3],
+    func_15169850((s32)forwarded, ((volatile u8 *)&rawCommand)[3],
                   (s32)&record->owner, (s32)&record->ownerId, (s32)record);
 }
 
