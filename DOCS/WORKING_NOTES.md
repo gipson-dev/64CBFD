@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game plane coefficient - 2026-12-29
+
+[Note 4941](WORKING_NOTES/4941-game-plane-coefficient-20261229.md) reduces isOnNonpositivePlaneSide from 17 guards to seven. Game now has 68,659 guard rows. The complete US ROM and all 5,919 linked matches remain exact.
+
 ## Game linked actor position direct - 2026-12-29
 
 [Note 4940](WORKING_NOTES/4940-game-linked-actor-position-direct-20261229.md) removes all 33 guards from updateLinkedActorPosition. All 129 words and 16 relocation sites match directly. Game now has 4,450 direct matches and 796 guarded functions. All 5,919 linked matches and the complete US ROM remain exact.

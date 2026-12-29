@@ -51,12 +51,16 @@ def f32(x):
 
 def samples():
     rng = random.Random(0x150A2E4C)
-    for i in range(512):
+    for i in range(1024):
         origin = tuple(rng.randint(-32768, 32767) for _ in range(3))
         c, scale, a, b, x, y = [f32(rng.uniform(-300, 300)) for _ in range(6)]
         if i < 3:
             origin = (-32768, 32767, 0)
             c, scale, a, b, x, y = 0, 1, 1, 0, -32769 + i, 0
+        elif i < 6:
+            # Isolate coefficient0 at either side of the inclusive boundary.
+            origin = (32767, -32768, 1)
+            c, scale, a, b, x, y = i - 4, 1, 0, 0, 0, -32767
         dx = f32(x - origin[0])
         dy = f32(y - origin[1])
         dz = f32(dy - origin[2])
@@ -121,6 +125,28 @@ void _start(void) {
                 assert subprocess.run([exe]).returncode == result, (opt, result)
 
 
+def check_schedule(code, retail):
+    # Both schedules use the same products in f4 and f6. The independent
+    # coefficient load, zero setup and add use a different order and registers.
+    coefficient, zero, total, scaled, correction, result = (
+        (0, 8, 18, 10, 4, 6) if retail else (18, 4, 16, 8, 10, 16)
+    )
+
+    def single(op, dst, left, right):
+        return 0x46000000 | right << 16 | left << 11 | dst << 6 | op
+
+    load = 0xC4800024 | coefficient << 16  # lwc1 from plane + 0x24
+    clear = 0x44800000 | zero << 11       # mtc1 from zero
+    add = single(0, total, 4, 6)
+    order = (clear, load, add) if retail else (load, add, clear)
+    words = struct.unpack(">38I", code)
+    assert (words[20], words[24], words[25]) == order
+    assert words[26] == single(2, scaled, total, 2)
+    assert words[28] == single(2, correction, 14, coefficient)
+    assert words[29] == single(1, result, scaled, correction)
+    assert words[30] == single(0x3E, 0, result, zero)
+
+
 def verify():
     rom = (GAME / "conker.us.bin").read_bytes()
     elf = (GAME / "build/conker.us.elf").read_bytes()
@@ -153,8 +179,13 @@ def verify():
     fitted, bindings = payload(GAME / "build" / (SOURCE + ".o"), NAME)
     assert not refs and not bindings and fitted == slot and len(raw) == len(slot)
     changes = [i for i in range(0, 152, 4) if raw[i:i+4] != fitted[i:i+4]]
-    assert len(changes) == 17 and changes == [int(row["offset"], 0) for row in guards]
+    check_schedule(raw, False)
+    check_schedule(slot, True)
+    assert changes == [4 * i for i in (20, 24, 25, 26, 28, 29, 30)]
+    assert changes == [int(row["offset"], 0) for row in guards]
     for row, offset in zip(guards, changes):
+        assert row["expected_relocations"] == row["replacement_relocations"] == "-"
+        assert row["omit"] == "false" and not row["insert_after"] and not row["insert_after_relocations"]
         assert int(row["expected"], 0) == struct.unpack_from(">I", raw, offset)[0]
         assert int(row["replacement"], 0) == struct.unpack_from(">I", slot, offset)[0]
     cases = list(samples())

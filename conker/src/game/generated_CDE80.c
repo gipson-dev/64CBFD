@@ -887,6 +887,7 @@ s32 func_150A2E4C(GeneratedCDE80Plane *plane, f32 value0, f32 value1,
     f32 factor0;
     f32 factor2;
     f32 result;
+    f32 coefficient0;
 
     origin = plane;
     value0 = value0 - origin->origin0;
@@ -897,9 +898,9 @@ s32 func_150A2E4C(GeneratedCDE80Plane *plane, f32 value0, f32 value1,
     factor0 = plane->coefficient1;
     factor2 = plane->coefficient2;
     result = value2 * factor2 + value0 * factor0;
-    factor0 = plane->coefficient0;
+    coefficient0 = plane->coefficient0;
     factor2 = plane->scale;
-    result = result * factor2 - value1 * factor0;
+    result = result * factor2 - value1 * coefficient0;
     if (result <= 0.0f) {
         return 1;
     }

@@ -7461,23 +7461,13 @@ init_15550,_n_handleEvent,0x1354,0x8FB00030,0x00000000,-,-,Normalize Rare sound-
 init_15550,_n_handleEvent,0x1358,0x27BD00C8,0x00000000,-,-,Normalize Rare sound-player event dispatcher compiler layout,0x8FBF0034,-,false
 init_15550,_n_handleEvent,0x135C,0x03E00008,0x8FB0002C,-,-,Normalize Rare sound-player event dispatcher compiler layout,0x8FB10030,-,false
 init_15550,_n_handleEvent,0x1360,0x00000000,0x03E00008,-,-,Normalize Rare sound-player event dispatcher compiler layout,0x27BD00A8,-,false
-generated_CDE80,func_150A2E4C,0x020,0x44989000,0x00001025,-,-,Normalize plane-side predicate floating-point allocation,,,false
-generated_CDE80,func_150A2E4C,0x028,0x00001025,0x44982000,-,-,Normalize plane-side predicate floating-point allocation,,,false
-generated_CDE80,func_150A2E4C,0x030,0x46809120,0x46066301,-,-,Normalize plane-side predicate floating-point allocation,,,false
-generated_CDE80,func_150A2E4C,0x034,0x460A7381,0x468021A0,-,-,Normalize plane-side predicate floating-point allocation,,,false
-generated_CDE80,func_150A2E4C,0x038,0x46066301,0x460A7381,-,-,Normalize plane-side predicate floating-point allocation,,,false
-generated_CDE80,func_150A2E4C,0x03C,0x46047181,0x46067201,-,-,Normalize plane-side predicate floating-point allocation,,,false
-generated_CDE80,func_150A2E4C,0x040,0xE7A6000C,0xE7A8000C,-,-,Normalize plane-side predicate floating-point allocation,,,false
-generated_CDE80,func_150A2E4C,0x048,0xC7A8000C,0xC7AA000C,-,-,Normalize plane-side predicate floating-point allocation,,,false
-generated_CDE80,func_150A2E4C,0x050,0x46024282,0x44804000,-,-,Normalize plane-side predicate floating-point allocation,,,false
-generated_CDE80,func_150A2E4C,0x054,0xC4820028,0x46025102,-,-,Normalize plane-side predicate floating-point allocation,,,false
-generated_CDE80,func_150A2E4C,0x058,0x44804000,0xC4820028,-,-,Normalize plane-side predicate floating-point allocation,,,false
-generated_CDE80,func_150A2E4C,0x05C,0x46006482,0x46006182,-,-,Normalize plane-side predicate floating-point allocation,,,false
-generated_CDE80,func_150A2E4C,0x064,0x46125400,0x46062480,-,-,Normalize plane-side predicate floating-point allocation,,,false
-generated_CDE80,func_150A2E4C,0x068,0x46028102,0x46029282,-,-,Normalize plane-side predicate floating-point allocation,,,false
-generated_CDE80,func_150A2E4C,0x070,0x46007182,0x46007102,-,-,Normalize plane-side predicate floating-point allocation,,,false
-generated_CDE80,func_150A2E4C,0x074,0x46062401,0x46045181,-,-,Normalize plane-side predicate floating-point allocation,,,false
-generated_CDE80,func_150A2E4C,0x078,0x4608803E,0x4608303E,-,-,Normalize plane-side predicate floating-point allocation,,,false
+generated_CDE80,func_150A2E4C,0x050,0xC4920024,0x44804000,-,-,Normalize independent plane coefficient load and floating-point allocation,,,false
+generated_CDE80,func_150A2E4C,0x060,0x46062400,0xC4800024,-,-,Normalize independent plane coefficient load and floating-point allocation,,,false
+generated_CDE80,func_150A2E4C,0x064,0x44802000,0x46062480,-,-,Normalize independent plane coefficient load and floating-point allocation,,,false
+generated_CDE80,func_150A2E4C,0x068,0x46028202,0x46029282,-,-,Normalize independent plane coefficient load and floating-point allocation,,,false
+generated_CDE80,func_150A2E4C,0x070,0x46127282,0x46007102,-,-,Normalize independent plane coefficient load and floating-point allocation,,,false
+generated_CDE80,func_150A2E4C,0x074,0x460A4401,0x46045181,-,-,Normalize independent plane coefficient load and floating-point allocation,,,false
+generated_CDE80,func_150A2E4C,0x078,0x4604803E,0x4608303E,-,-,Normalize independent plane coefficient load and floating-point allocation,,,false
 generated_6A3D0,func_1503D774,0x078,0xAC6A0000,0x00001025,-,-,Normalize lazy-loader final independent status and publication schedule,,,false
 generated_6A3D0,func_1503D774,0x07C,0x00001025,0xAC6A0000,-,-,Normalize lazy-loader final independent status and publication schedule,,,false
 generated_B3020,func_15086BD0,0x094,0x00000000,0x00000000,-,-,Retain duplicate coordinate distance return,0x03E00008,-,false
