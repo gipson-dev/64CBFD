@@ -790,9 +790,10 @@ s32 func_151A0C0C(s32 first, s32 ordinal, f32 x, f32 y, f32 z,
     packet.positionX = (s16)x;
     packet.positionY = (s16)y;
     packet.positionZ = (s16)z;
-    packet.color0 = D_8008F8D0[style];
-    packet.color1 = packet.color0;
-    packet.color2 = packet.color0;
+    /* Seed the last component so IDO stores the three equal bytes in order. */
+    packet.color2 = D_8008F8D0[style];
+    packet.color0 = packet.color2;
+    packet.color1 = packet.color2;
     /* All three fractional bytes intentionally come from x in retail. */
     packet.scaledX = (s8)(s32)(x * 256.0f);
     packet.scaledY = packet.scaledX;

@@ -605,6 +605,7 @@
 
 #define func_1519EB8C spawnSourceLinkedActor
 #define func_1519ED24 updateSourceLinkedActor
+#define func_151A0C0C submitRandomizedShortParticle
 #define func_151A0E40 submitFixedDebugPacket
 #define func_151A0F28 submitAlternateFixedDebugPacket
 

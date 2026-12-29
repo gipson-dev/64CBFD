@@ -1,5 +1,9 @@
 # Update Log
 
+## Game particle color stores - 2026-12-28
+
+[Note 4797](WORKING_NOTES/4797-game-particle-color-stores-20261228.md) reduces submitRandomizedShortParticle from 140 guard rows to 137. Game now uses 71,819 guard rows. The project uses 78,983 across 883 functions. All 5,919 linked functions and the full US ROM match.
+
 ## Game cash model and label schedule - 2026-12-28
 
 [Note 4796](WORKING_NOTES/4796-game-cash-model-label-schedule-20261228.md) reduces createCashModelAndLabel from 84 guards to 9. Game now uses 71,822 guard rows. The project uses 78,986 across 883 functions. All 5,919 linked functions and the full US ROM match.
