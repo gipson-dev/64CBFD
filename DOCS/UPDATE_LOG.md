@@ -1,5 +1,9 @@
 # Update Log
 
+## Game highest triangle metadata - 2026-12-29
+
+[Note 4882](WORKING_NOTES/4882-game-highest-triangle-metadata-20261229.md) removes 17 guards from findHighestTriangleAtOrBelowPoint. Game now has 69,487 of 76,560 guard rows. Overall, 73,709 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,058 direct matches and 861 guarded functions.
+
 ## Game oscillator scale store - 2026-12-29
 
 [Note 4881](WORKING_NOTES/4881-game-oscillator-scale-store-20261229.md) removes one guard from createSegmentedOscillator. Game now has 69,504 of 76,577 guard rows. Overall, 73,726 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,058 direct matches and 861 guarded functions.

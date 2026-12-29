@@ -331,6 +331,7 @@
 #define func_151319C4 dispatchRecordPlaneContact
 #define func_15011D60 createTaggedResourceEffect
 
+#define func_150450CC findHighestTriangleAtOrBelowPoint
 #define func_15044ED0 findLowestTriangleAbovePoint
 #define func_1502FD70 updateActorSlotTimer
 #define func_15165F80 createOrientedQuadPair

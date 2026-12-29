@@ -17639,23 +17639,6 @@ generated_71820,func_150450CC,0x178,0x84580002,0xA4780006,-,-,Normalize coordina
 generated_71820,func_150450CC,0x17C,0xA4780000,0x84590004,-,-,Normalize coordinate-cursor update and preserve its effective halfword addresses,,,false
 generated_71820,func_150450CC,0x180,0x84590004,0xA4790008,-,-,Normalize coordinate-cursor update and preserve its effective halfword addresses,,,false
 generated_71820,func_150450CC,0x188,0xA4790002,0x24630006,-,-,Normalize coordinate-cursor update and preserve its effective halfword addresses,,,false
-generated_71820,func_150450CC,0x18C,0x3C020000,0x3C030000,R_MIPS_HI16:D_800DBE5C,R_MIPS_HI16:D_800DBE5C,Normalize metadata/flags register lifetimes and independent publication schedule,,,false
-generated_71820,func_150450CC,0x190,0x8C420000,0x8C630000,R_MIPS_LO16:D_800DBE5C,R_MIPS_LO16:D_800DBE5C,Normalize metadata/flags register lifetimes and independent publication schedule,,,false
-generated_71820,func_150450CC,0x198,0x5040000E,0x5060000E,-,-,Normalize metadata/flags register lifetimes and independent publication schedule,,,false
-generated_71820,func_150450CC,0x1AC,0x90E3001C,0x016C1023,-,-,Normalize metadata/flags register lifetimes and independent publication schedule,,,false
-generated_71820,func_150450CC,0x1B0,0x016C6823,0x0041001A,-,-,Normalize metadata/flags register lifetimes and independent publication schedule,,,false
-generated_71820,func_150450CC,0x1B4,0x01A1001A,0x00006812,-,-,Normalize metadata/flags register lifetimes and independent publication schedule,,,false
-generated_71820,func_150450CC,0x1B8,0x00007012,0x000D7080,-,-,Normalize metadata/flags register lifetimes and independent publication schedule,,,false
-generated_71820,func_150450CC,0x1BC,0x000E7880,0x006E7821,-,-,Normalize metadata/flags register lifetimes and independent publication schedule,,,false
-generated_71820,func_150450CC,0x1C0,0x004FC021,0x8DF80000,-,-,Normalize metadata/flags register lifetimes and independent publication schedule,,,false
-generated_71820,func_150450CC,0x1C4,0x8F190000,0xACF80018,-,-,Normalize metadata/flags register lifetimes and independent publication schedule,,,false
-generated_71820,func_150450CC,0x1CC,0xACF90018,0x90F9001C,-,-,Normalize metadata/flags register lifetimes and independent publication schedule,,,false
-generated_71820,func_150450CC,0x1D4,0x90E3001C,0x90F9001C,-,-,Normalize metadata/flags register lifetimes and independent publication schedule,,,false
-generated_71820,func_150450CC,0x1D8,0x240B0001,0x240C0001,-,-,Normalize metadata/flags register lifetimes and independent publication schedule,,,false
-generated_71820,func_150450CC,0x1DC,0x346C0007,0xA0EC001D,-,-,Normalize metadata/flags register lifetimes and independent publication schedule,,,false
-generated_71820,func_150450CC,0x1E0,0xA0EB001D,0x372B0007,-,-,Normalize metadata/flags register lifetimes and independent publication schedule,,,false
-generated_71820,func_150450CC,0x1E4,0xA0EC001C,0xA0EB001C,-,-,Normalize metadata/flags register lifetimes and independent publication schedule,,,false
-generated_71820,func_150450CC,0x1F4,0x358E0002,0x356E0002,-,-,Normalize metadata/flags register lifetimes and independent publication schedule,,,false
 generated_71820,func_15045D48,0x028,0x2409FFFF,0x2408FFFF,-,-,Close entity-query register roles,,,false
 generated_71820,func_15045D48,0x048,0xAFA90020,0xAFA80020,-,-,Close entity-query register roles,,,false
 generated_71820,func_15045D48,0x07C,0x8FA90020,0x8FA80020,-,-,Close entity-query register roles,,,false

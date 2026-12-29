@@ -471,7 +471,6 @@ s32 func_150450CC(f32 *position, f32 threshold, HeightResult71820 *result) {
     s32 candidateIndex;
     s32 selected;
     s32 count;
-    u8 flags;
     s32 vertexSlot;
     f32 height;
     HeightCandidate71820 *candidate;
@@ -509,14 +508,13 @@ s32 func_150450CC(f32 *position, f32 threshold, HeightResult71820 *result) {
             result->vertices[vertexSlot * 3 + 2] = vertex->z;
         }
         if (D_800DBE5C != NULL) {
-            result->metadata = D_800DBE5C[candidate->triangle - D_800DBE3C];
-            flags = result->flags;
+            s32 metadataIndex = candidate->triangle - D_800DBE3C;
+            result->metadata = D_800DBE5C[metadataIndex];
         } else {
             result->metadata = 0;
-            flags = result->flags;
         }
+        result->flags |= 7;
         result->state = 1;
-        result->flags = flags | 7;
         result->value = 0;
         if (threshold <= result->height) {
             result->flags |= 2;
