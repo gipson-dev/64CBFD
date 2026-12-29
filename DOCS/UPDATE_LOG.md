@@ -1,5 +1,9 @@
 # Update Log
 
+## Game slot state transfer direct match - 2026-12-29
+
+[Note 4892](WORKING_NOTES/4892-game-slot-state-transfer-direct-20261229.md) removes all 11 remaining guards from transferSlotState. Game now has 69,167 of 76,240 guard rows. Overall, 73,389 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,066 direct matches and 853 guarded functions.
+
 ## Game random angle dispatcher direct match - 2026-12-29
 
 [Note 4891](WORKING_NOTES/4891-game-random-angle-dispatch-direct-20261229.md) removes all 17 remaining guards from dispatchRandomAngleEffects. Game now has 69,178 of 76,251 guard rows. Overall, 73,400 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,065 direct matches and 854 guarded functions.

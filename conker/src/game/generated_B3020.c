@@ -4016,17 +4016,16 @@ s32 func_1508E89C(s32 destinationSlot, s32 sourceSlot) {
     s32 actorIndex;
     s32 savedHalfword;
     u8 *script;
-    s32 scriptOffset;
-    u8 linkedSlot;
     u8 *destination;
+    u8 linkedSlot;
     u32 destinationBit;
 
     if (D_800D18A4[destinationSlot] >= 0x33 &&
         !(D_800D18A2 & (1U << destinationSlot))) {
         destination = ((SlotTransferActor *)D_800CC2D0)[destinationSlot].bytes;
         destinationBit = 1U << destinationSlot;
-        D_800D18A0 &= ~destinationBit;
         D_800D18A2 |= destinationBit;
+        D_800D18A0 &= ~destinationBit;
         D_800D18A0 |= 1U << sourceSlot;
         func_15085710((s16)destinationSlot, 2, func_150859AC((s16)sourceSlot, 3));
         func_15085710((s16)sourceSlot, 2, 0);
@@ -4064,7 +4063,7 @@ s32 func_1508E89C(s32 destinationSlot, s32 sourceSlot) {
             linkedSlot = destination[0x13C] - 100;
             script = func_1509B570(D_800D2E48);
             if (script != 0) {
-                scriptOffset = ((SlotTransferActor *)D_800CC2D0)[linkedSlot].bytes[0x3B] - 20;
+                s32 scriptOffset = ((SlotTransferActor *)D_800CC2D0)[linkedSlot].bytes[0x3B] - 20;
                 actorIndex = (SlotTransferActor *)destination - (SlotTransferActor *)D_800CC2D0;
                 ((s32 *)(script + 0x24B8))[scriptOffset] = actorIndex | 0x2000;
                 ((s32 *)(script + 0x24DC))[scriptOffset] = actorIndex;

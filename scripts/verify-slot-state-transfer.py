@@ -1,7 +1,6 @@
 """Check slot transfer scheduling, private storage and callback order."""
 from dataclasses import astuple
 import csv
-import hashlib
 import json
 from pathlib import Path
 import shlex
@@ -24,37 +23,9 @@ def verify(tmp, source, raw, fitted, table):
     code, refs = payload(raw, NAME)
     output, bindings = payload(fitted, NAME)
     assert len(code) == len(output) == 756 and len(refs) == len(bindings) == 26
-    assert hashlib.sha256(code).hexdigest() == "532b7f08660ce87055dbe0ba2182198050678d0cfe91938cb6fa6cccf5e0c10b"
-
-    # Rename the two short-lived mask registers and move the OR before the store.
-    words = list(struct.unpack(">189I", code))
-    words[19] ^= (25 ^ 11) << 16
-    words[23] ^= (25 ^ 11) << 21
-    words[26], words[27] = words[27] ^ ((12 ^ 25) << 11), words[26]
-    words[29] ^= (12 ^ 25) << 16
-    # Move both halves of the actor base together with their bindings.
-    order = [143, 145, 142, 141, 146, 144]
-    words[141:147] = [words[i] for i in order]
-    assert struct.pack(">189I", *words) == output
-    moved = dict(refs)
-    moved[141*4] = moved.pop(143*4)
-    moved[142*4] = moved.pop(145*4)
-    assert moved == bindings
-
-    def describe(entries):
-        return ";".join(f"{kind}:{name}" for kind, name in entries) or "-"
-
+    assert code == output and refs == bindings
     with table.open() as stream:
-        rows = [row for row in csv.DictReader(stream) if row["function"] == NAME]
-    assert [int(row["offset"], 0) for row in rows] == [
-        4*i for i in (19, 23, 26, 27, 29, *range(141, 147))]
-    for row in rows:
-        offset = int(row["offset"], 0)
-        assert not row["insert_after"] and row["omit"] == "false"
-        assert int(row["expected"], 0) == struct.unpack_from(">I", code, offset)[0]
-        assert int(row["replacement"], 0) == words[offset//4]
-        assert row["expected_relocations"] == describe(refs.get(offset, []))
-        assert row["replacement_relocations"] == describe(bindings.get(offset, []))
+        assert not any(row["function"] == NAME for row in csv.DictReader(stream))
 
     elf = (GAME / "build/conker.us.elf").read_bytes()
     symbols = {n: row[1] for _, n, row, _ in symbol_rows(elf) if n}
