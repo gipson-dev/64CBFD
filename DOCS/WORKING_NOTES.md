@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game point batch pointers - 2026-12-29
+
+[Note 4873](WORKING_NOTES/4873-game-point-batch-pointers-20261229.md) removes two guards from transformPointBatch. Game now has 69,639 of 76,712 guard rows. Overall, 73,861 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,057 direct matches and 862 guarded functions.
+
 ## Game trail phase scheduling - 2026-12-29
 
 [Note 4872](WORKING_NOTES/4872-game-trail-phase-scheduling-20261229.md) removes two guards from sampleOwnerMotionTrail. Game accounts for 69,641 of 76,714 rows (90.78%). The README now shows the share of guard rows per section alongside the function counts. Overall, 73,863 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,057 direct matches and 862 guarded functions.

@@ -33,7 +33,7 @@ def check_build(tmp):
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         guards = {int(r["offset"], 16): (int(r["expected"], 16), int(r["replacement"], 16))
                   for r in csv.DictReader(stream) if r["function"] == NAME}
-    assert len(guards) == 13
+    assert len(guards) == 11
     assert guards == {i: (a, b) for i, a, b in zip(range(0, 240, 4), struct.unpack(">60I", code),
                                                    struct.unpack(">60I", fitted)) if a != b}
     elf = (GAME / "build/conker.us.elf").read_bytes()
@@ -47,7 +47,11 @@ def check_build(tmp):
     assert struct.pack(">60I", *bound_blob(fitted, reloc, symbols)) == rom[0x173264:0x173354]
     offset_of_caller = CALLER - 0x14FD2B50
     assert struct.pack(">I", 0x0C000000 | ((ENTRY >> 2) & 0x3FFFFFF)) in rom[offset_of_caller:offset_of_caller+0x4A0]
-    return rom[0x2D4B0:0x22D4B0]
+    image = rom[0x2D4B0:0x22D4B0]
+    raw_image = bytearray(image)
+    start = ENTRY - 0x15000000
+    raw_image[start:start + len(code)] = struct.pack(">60I", *bound_blob(code, refs, symbols))
+    return image, bytes(raw_image)
 
 
 def guest(image):
@@ -115,9 +119,9 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory(dir="/tmp") as directory:
         tmp = Path(directory)
         points = [i * 0.25 - 10 for i in range(108)]
-        for run in [guest(check_build(tmp)), *(native(tmp, o) for o in ("-O0", "-O2", "-O3"))]:
+        for run in [*(guest(image) for image in check_build(tmp)), *(native(tmp, o) for o in ("-O0", "-O2", "-O3"))]:
             for count in range(-1, 37):
                 for offsets in [(0, 0, 0), (-32768, 1, 32767), (9, -17, -131)]:
                     expected = [v + offsets[i % 3] if i < count * 3 else 0 for i, v in enumerate(points)]
                     assert run(offsets, points, count) == tuple(expected + [0] * 3)
-    print("114 cases each on MIPS and three native profiles")
+    print("114 cases each on retail and unguarded MIPS and three native profiles")

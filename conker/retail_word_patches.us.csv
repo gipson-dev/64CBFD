@@ -7711,19 +7711,17 @@ game_16EE20,func_15145CD0,0xB8,0x2652FFFF,0x2610FFFF,-,-,Normalize point-list cl
 game_16EE20,func_15145CD0,0xBC,0x26100004,0x26310004,-,-,Normalize point-list closed saved-register cycle and independent prologue schedule,,,false
 game_16EE20,func_15145CD0,0xC0,0x1E40FFF1,0x1E00FFF1,-,-,Normalize point-list closed saved-register cycle and independent prologue schedule,,,false
 game_16EE20,func_15145CD0,0xC4,0x26310004,0x26520004,-,-,Normalize point-list closed saved-register cycle and independent prologue schedule,,,false
-game_16EE20,func_15145DB4,0x8,0xAFB40034,0xAFB2002C,-,-,Normalize point-batch closed register cycles and independent saved-register store schedule,,,false
-game_16EE20,func_15145DB4,0x14,0x00E0A025,0x00E09025,-,-,Normalize point-batch closed register cycles and independent saved-register store schedule,,,false
-game_16EE20,func_15145DB4,0x20,0xAFB30030,0xAFB40034,-,-,Normalize point-batch closed register cycles and independent saved-register store schedule,,,false
-game_16EE20,func_15145DB4,0x24,0xAFB2002C,0xAFB30030,-,-,Normalize point-batch closed register cycles and independent saved-register store schedule,,,false
-game_16EE20,func_15145DB4,0x54,0x26320004,0x26330004,-,-,Normalize point-batch closed register cycles and independent saved-register store schedule,,,false
-game_16EE20,func_15145DB4,0x58,0x26330008,0x26340008,-,-,Normalize point-batch closed register cycles and independent saved-register store schedule,,,false
-game_16EE20,func_15145DB4,0x88,0x1A800010,0x1A400010,-,-,Normalize point-batch closed register cycles and independent saved-register store schedule,,,false
-game_16EE20,func_15145DB4,0xA0,0xAFB30018,0xAFB40018,-,-,Normalize point-batch closed register cycles and independent saved-register store schedule,,,false
-game_16EE20,func_15145DB4,0xA4,0xAFB20014,0xAFB30014,-,-,Normalize point-batch closed register cycles and independent saved-register store schedule,,,false
-game_16EE20,func_15145DB4,0xB4,0x2694FFFF,0x2652FFFF,-,-,Normalize point-batch closed register cycles and independent saved-register store schedule,,,false
-game_16EE20,func_15145DB4,0xC0,0x2652000C,0x2673000C,-,-,Normalize point-batch closed register cycles and independent saved-register store schedule,,,false
-game_16EE20,func_15145DB4,0xC4,0x1E80FFF3,0x1E40FFF3,-,-,Normalize point-batch closed register cycles and independent saved-register store schedule,,,false
-game_16EE20,func_15145DB4,0xC8,0x2673000C,0x2694000C,-,-,Normalize point-batch closed register cycles and independent saved-register store schedule,,,false
+game_16EE20,func_15145DB4,0x008,0xAFB40034,0xAFB2002C,-,-,Preserve the point batch count and output pointer register assignments,,,false
+game_16EE20,func_15145DB4,0x014,0x00E0A025,0x00E09025,-,-,Preserve the point batch count and output pointer register assignments,,,false
+game_16EE20,func_15145DB4,0x020,0xAFB30030,0xAFB40034,-,-,Preserve the point batch count and output pointer register assignments,,,false
+game_16EE20,func_15145DB4,0x024,0xAFB2002C,0xAFB30030,-,-,Preserve the point batch count and output pointer register assignments,,,false
+game_16EE20,func_15145DB4,0x054,0x26320008,0x26330004,-,-,Preserve the point batch count and output pointer register assignments,,,false
+game_16EE20,func_15145DB4,0x058,0x26330004,0x26340008,-,-,Preserve the point batch count and output pointer register assignments,,,false
+game_16EE20,func_15145DB4,0x088,0x1A800010,0x1A400010,-,-,Preserve the point batch count and output pointer register assignments,,,false
+game_16EE20,func_15145DB4,0x0A0,0xAFB20018,0xAFB40018,-,-,Preserve the point batch count and output pointer register assignments,,,false
+game_16EE20,func_15145DB4,0x0B4,0x2694FFFF,0x2652FFFF,-,-,Preserve the point batch count and output pointer register assignments,,,false
+game_16EE20,func_15145DB4,0x0C4,0x1E80FFF3,0x1E40FFF3,-,-,Preserve the point batch count and output pointer register assignments,,,false
+game_16EE20,func_15145DB4,0x0C8,0x2652000C,0x2694000C,-,-,Preserve the point batch count and output pointer register assignments,,,false
 game_16EE20,func_15145EA4,0x8,0xAFB20038,0xAFB10034,-,-,"Normalize matrix-list closed GP cycle, independent save order and equality operand order",,,false
 game_16EE20,func_15145EA4,0xC,0x00E09025,0x00E08825,-,-,"Normalize matrix-list closed GP cycle, independent save order and equality operand order",,,false
 game_16EE20,func_15145EA4,0x1C,0xAFB10034,0xAFB20038,-,-,"Normalize matrix-list closed GP cycle, independent save order and equality operand order",,,false

@@ -1802,8 +1802,8 @@ void func_15145DB4(u8 *cursor, struct17 *input, struct17 *destination, s32 count
     translation = matrix[3];
     offset = (const s16 *)(cursor + 0x10);
     x = &destination->unk0;
-    y = &destination->unk4;
     z = &destination->unk8;
+    y = &destination->unk4;
     translation[0] = offset[0];
     translation[1] = offset[1];
     translation[2] = offset[2];
