@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game state tile size direct match - 2026-12-29
+
+[Note 4951](WORKING_NOTES/4951-game-state-tile-size-direct-20261229.md) removes all 55 guards from updateStateTileSize. Game now has 4,451 guard-free functions out of 5,246. Overall 5,074 of 5,919 are guard-free and all 5,919 linked functions match retail.
+
 ## Game animation launch slots - 2026-12-29
 
 [Note 4950](WORKING_NOTES/4950-game-animation-launch-slots-20261229.md) removes five guards from launchAnimationEffect. Game now has 68,589 guard rows. All 5,919 converted functions and the complete US ROM remain byte-exact.

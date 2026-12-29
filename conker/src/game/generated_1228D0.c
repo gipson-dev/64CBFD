@@ -215,6 +215,7 @@ s32 func_150F5A54(u8 *node, u8 *actor) {
         return 0;
     }
     commands = *(Gfx **)*(u8 **)(node + 0x24);
+    remaining = 1;
     fixed = 0;
     switch (*(s32 *)(node + 0x38)) {
         case 0:
@@ -244,7 +245,6 @@ s32 func_150F5A54(u8 *node, u8 *actor) {
         }
     }
     index = 0;
-    remaining = 1;
     do {
         remaining--;
         while (*(s8 *)&commands[index] != (s8)G_SETTILESIZE) {
