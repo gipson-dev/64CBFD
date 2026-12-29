@@ -82,6 +82,11 @@ def verify(entry, source, words, relocations, limit, recovered, owner=None):
         assert [refs for _, refs in raw] == [refs for _, refs in linked]
     normalized = raw
     if entry == 0x150C0C38:
+        # Emit start, end, render flags and the first two callbacks in retail order.
+        assert raw[147:152] == linked[147:152]
+        with (GAME / "conker.us.bin").open("rb") as image:
+            image.seek(0x2306EC)
+            assert struct.unpack(">I", image.read(4))[0] == entry
         # The saved entry offset must survive the payload copy at sp + 0x60.
         assert raw[277:279] == linked[277:279]
         assert b"".join(word for word, _ in raw[277:279]) == bytes.fromhex("AFA70060 8FA70060")
@@ -178,6 +183,6 @@ if __name__ == "__main__":
     verify(0x151A4590, "src/game/generated_1D0840.c", 42, 3, 9, {*range(0x3C, 0x6C, 4), 0x80, 0x84})
     verify(0x150AF738, "src/game/generated_DC6B0.c", 22, 1, 0, set())
     verify(0x150B06B0, "src/game/generated_DDB60.c", 236, 47, 0, set())
-    verify(0x150C0C38, "src/game/generated_EDE60.c", 344, 19, 17, {0x454, 0x458})
+    verify(0x150C0C38, "src/game/generated_EDE60.c", 344, 19, 12, {0x454, 0x458, *range(147 * 4, 152 * 4, 4)})
     verify(0x151C2F48, "src/game/generated_1EF500.c", 213, 16, 6, {0x1C, 0x5C})
     verify(0x151AE984, "src/game/generated_1D92F0.c", 76, 11, 0, range(0, 0x130, 4))

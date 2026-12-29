@@ -1,5 +1,9 @@
 # Update Log
 
+## Game trail emitter stores - 2026-12-29
+
+[Note 4900](WORKING_NOTES/4900-game-trail-emitter-stores-20261229.md) removes five of the 17 guards from updateTrailEmitter. Game now has 69,118 of 76,191 guard rows. Overall, 73,340 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Game number popup schedule - 2026-12-29
 
 [Note 4899](WORKING_NOTES/4899-game-number-popup-schedule-20261229.md) removes nine of the 82 guards from createNumberPopup. Game now has 69,123 of 76,196 guard rows. Overall, 73,345 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.

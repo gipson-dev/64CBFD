@@ -157,6 +157,10 @@ void func_150C0C38(TrailOwner *owner) {
                 p.zero10 = 0;
                 p.rgba[3] = 255;
                 p.opacity = 255;
+                p.callbacks[2] = -1;
+                p.callbacks[3] = 0;
+                p.callbacks[4] = -1;
+                p.callbacks[5] = 0;
                 p.acceleration.x = 0;
                 p.acceleration.y = 0.0f;
                 p.acceleration.z = 0.0f;
@@ -166,10 +170,6 @@ void func_150C0C38(TrailOwner *owner) {
                 p.renderFlags = 0x80de01;
                 p.callbacks[0] = 8;
                 p.callbacks[1] = 6;
-                p.callbacks[2] = -1;
-                p.callbacks[3] = 0;
-                p.callbacks[4] = -1;
-                p.callbacks[5] = 0;
                 payload = owner;
                 while (owner->count > 1.0f && self->freeHead != -1) {
                     index = owner->freeHead;
