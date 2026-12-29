@@ -523,6 +523,7 @@
 
 #define func_15034728 clearMaskedBoneMatrixBases
 #define func_151918BC updateLinkedOwnerEffect
+#define func_15034860 finalizeActorCommands
 #define func_15034EB4 adjustScaledRecordValues
 
 #define func_15159084 checkActorHeightClass

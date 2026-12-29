@@ -111,8 +111,8 @@ s32 func_15034860(u8 *output, u8 *actor, s32 first, s32 second) {
             scale = (f32)(u32)actor[0x201] * D_80097D44;
         }
         primaryIndex = first;
-        value = (s32)((f32)(u32)actor[0x1FE] * scale * D_80097D48);
         lower = 40;
+        value = (s32)((f32)(u32)actor[0x1FE] * scale * D_80097D48);
         if (!suppressed) {
             *(s16 *)output = (u32)primaryIndex * 6 + primaryBias;
             *(s16 *)(output + 2) = value;
