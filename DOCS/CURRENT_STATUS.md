@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Debugger float registers - 2026-12-28
+
+[Note 4787](WORKING_NOTES/4787-debugger-float-registers-20261228.md) reduces drawDebuggerFloat from four guards to two. The remaining 79,156 rows cover 884 functions. All 5,919 linked functions and the complete US ROM match.
+
 ## Game flare list - 2026-12-28
 
 [Note 4786](WORKING_NOTES/4786-game-flare-list-20261228.md) reduces renderProjectedFlareList from 43 guards to eight. The remaining 79,158 rows cover 884 functions. All 5,919 linked functions and the complete US ROM match.

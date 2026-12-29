@@ -61,10 +61,10 @@ Each guarded function counts once, even when it has multiple entries in the
 
 | Section | Guard-free matches | Guarded functions | Guard rows |
 | --- | ---: | ---: | ---: |
-| Total | `[####################----]` 5,035 / 5,919 (85.07%) | 884 | 79,158 |
+| Total | `[####################----]` 5,035 / 5,919 (85.07%) | 884 | 79,156 |
 | Init | `[#####################---]` 440 / 492 (89.43%) | 52 | 7,166 |
 | Game | `[####################----]` 4,415 / 5,246 (84.16%) | 831 | 71,988 |
-| Debugger | `[#######################-]` 180 / 181 (99.45%) | 1 | 4 |
+| Debugger | `[#######################-]` 180 / 181 (99.45%) | 1 | 2 |
 
 ### Assembly retained in the US build
 

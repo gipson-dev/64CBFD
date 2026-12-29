@@ -458,7 +458,8 @@ void func_16000F8C(s32 row, f32 value) {
         if ((((bits & 0x7F800000U) >> 23) == 0) ||
             (((bits & 0x7F800000U) >> 23) >= 0xFFU)) {
             /* Unsigned doubling discards only the sign bit, including for -0. */
-            bits += bits;
+            /* IDO folds both divisions and keeps the input in v1 for the mask. */
+            bits = (bits / 1U) + (bits / 1U);
             if (bits != 0) {
                 func_160012B0(row, D_160047D0);
                 return;
