@@ -35780,12 +35780,10 @@ generated_1E30A0,func_151B5BF0,0x254,0x6000d,0x24050003,-,-,"Normalize pulse con
 generated_1E30A0,func_151B5BF0,0x258,0xa7ab00bc,0x240600ff,-,-,"Normalize pulse constructor integer schedule and scratch allocation; preserve FP, private homes and checksum",,,false
 generated_1E30A0,func_151B5BF0,0x294,0x3e00008,0x3e00008,-,-,"Normalize pulse constructor integer schedule and scratch allocation; preserve FP, private homes and checksum; retain unreachable retail return tail",0x00000000,-,false
 generated_1E30A0,func_151B5BF0,0x298,0x0,0x3e00008,-,-,"Normalize pulse constructor integer schedule and scratch allocation; preserve FP, private homes and checksum; retain unreachable retail return tail",0x00000000,-,false
-generated_E8C10,func_150BD740,0x44,0x27b700d8,0x26310000,-,R_MIPS_LO16:D_8009FF40,Normalize edge transform pointer initialization order,,,false
-generated_E8C10,func_150BD740,0x4c,0x26310000,0x27b20108,R_MIPS_LO16:D_8009FF40,-,Normalize edge transform pointer initialization order,,,false
-generated_E8C10,func_150BD740,0x58,0x27b20108,0x26b50000,-,R_MIPS_LO16:D_8009FFA0,Normalize edge transform pointer initialization order,,,false
-generated_E8C10,func_150BD740,0x60,0x02e0a025,0x27b400d8,-,-,Normalize edge transform pointer initialization order,,,false
-generated_E8C10,func_150BD740,0x64,0x26b50000,0x27b000a8,R_MIPS_LO16:D_8009FFA0,-,Normalize edge transform pointer initialization order,,,false
-generated_E8C10,func_150BD740,0x68,0x27b000a8,0x27b700d8,-,-,Normalize edge transform pointer initialization order,,,false
+generated_E8C10,func_150BD740,0x4c,0x27b700d8,0x27b20108,-,-,Form the shared stack address independently for the second output and third array limit,,,false
+generated_E8C10,func_150BD740,0x60,0x27b20108,0x27b400d8,-,-,Form the shared stack address independently for the second output and third array limit,,,false
+generated_E8C10,func_150BD740,0x64,0x02e0a025,0x27b000a8,-,-,Form the shared stack address independently for the second output and third array limit,,,false
+generated_E8C10,func_150BD740,0x68,0x27b000a8,0x27b700d8,-,-,Form the shared stack address independently for the second output and third array limit,,,false
 generated_DC360,func_150AEEB0,0x0,0x27bdfed0,0x27bdfee0,-,-,"Normalize actor-burst private frame and packet homes, byte-angle/register allocation, and independent integer/FP schedules; preserve helper order and packet values",,,false
 generated_DC360,func_150AEEB0,0x48,0xafa50134,0xafa50124,-,-,"Normalize actor-burst private frame and packet homes, byte-angle/register allocation, and independent integer/FP schedules; preserve helper order and packet values",,,false
 generated_DC360,func_150AEEB0,0x84,0xafa000d4,0xafa000bc,-,-,"Normalize actor-burst private frame and packet homes, byte-angle/register allocation, and independent integer/FP schedules; preserve helper order and packet values",,,false

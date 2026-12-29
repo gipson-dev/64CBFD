@@ -55,9 +55,10 @@ def verify():
     assert raw[:4] == fitted[:4] == bytes.fromhex("27bd fec8")
     changes = {i for i in range(0, len(raw), 4)
                if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)}
-    assert len(guards) == 6
+    assert refs == bindings
+    assert len(guards) == 4
     assert changes == {int(row["offset"], 0) for row in guards}
-    assert changes == {4*i for i in (17, 19, 22, 24, 25, 26)}
+    assert changes == {4*i for i in (19, 24, 25, 26)}
     truth = struct.unpack(">133I", slot)
     assert tuple(bound_blob(fitted, bindings)) == truth
     words = tuple(bound_blob(raw, refs))

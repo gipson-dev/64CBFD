@@ -741,12 +741,9 @@ void func_150BD740(u8 *actor, u8 flags, s32 unusedMode) {
     const EdgeEffectPoint150BD740 *baseA, *tipA;
     const EdgeEffectPoint150BD740 *baseB, *tipB;
 
-    if (actor != NULL && *(u8 **)(actor + 0x1D4) != NULL) {
-        firstInput = D_8009FF40;
-        firstOutput = first;
-        secondInput = D_8009FF70;
-        secondOutput = second;
-        thirdInput = D_8009FFA0;
+    /* Keep these lines grouped so IDO finishes the first and third input addresses in retail order. */
+    if (actor != NULL && *(u8 **)(actor + 0x1D4) != NULL) { firstInput = D_8009FF40;
+        firstOutput = first; secondInput = D_8009FF70; secondOutput = second; thirdInput = D_8009FFA0;
         thirdOutput = third;
         limit = third + 4;
         do {
