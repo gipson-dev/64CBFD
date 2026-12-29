@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game actor part pools - 2026-12-29
+
+[Note 4931](WORKING_NOTES/4931-game-actor-part-pools-20261229.md) removes 32 relocation guards across four Game routines. The ledger now has 75,824 rows, including 68,779 in Game. All four still have saved-register guards. The 5,071 direct functions, 848 guarded functions and complete US ROM remain byte-exact.
+
 ## Game attached emitter direct - 2026-12-29
 
 [Note 4930](WORKING_NOTES/4930-game-attached-emitter-direct-20261229.md) removes the last nine guards from updateAttachedActorEmitter. Game now has 4,448 direct matches and 798 guarded functions. Across all sections 5,071 match directly and 848 use guards. All 5,919 converted functions and the complete US ROM still match.

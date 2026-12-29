@@ -31,6 +31,10 @@ EMITTER_FACTORS = (0.3143, 0.58100003, -9.3225, 18.645, 0.094000004, 0.051000003
                    0.080000006, 0.1, 0.324, -0.563, 0.944854)
 
 
+PART_FACTORS = (0.64900005, -0.708, 0.208, 6.12, -15.3730011, 30.7460022)
+PART_RELOCS = [(620, 624), (736, 740), (744, 804), (820, 824), (828, 832), (840, 868)]
+
+
 def read_pool(obj):
     data = obj.read_bytes()
     header = ELF_HEADER.unpack_from(data)
@@ -86,6 +90,10 @@ def check_pool(obj, value, entry, size):
         0x150F4570: (328, 332), 0x151B6254: (4, 8), 0x151B9690: (64, 88), 0x15187D6C: (12, 28), 0x150F0A24: (4, 8), 0x150F695C: (124, 128), 0x1514EECC: (160, 168), 0x1519F4F0: (112, 128), 0x151AE984: (4, 16), 0x151AF388: (4, 16), 0x151B50F4: (4, 16),
     }.get(entry, (0, 4))
     pairs = {
+        0x15139D74: PART_RELOCS,
+        0x1513A6E0: PART_RELOCS,
+        0x1513ABB8: [(hi + 12, lo + 12) for hi, lo in PART_RELOCS],
+        0x1513B0F8: [(616, 620), (740, 744), (748, 804), (824, 828), (832, 836), (844, 872)],
         0x151408A4: [(884, 888)],
         0x151BF340: [(576, 584)], 0x151BE210: [(436, 440)],
         0x15064B94: [(2972, 2992), (3108, 3120), (3192, 3224),
@@ -155,6 +163,10 @@ def check_bindings(owner, args):
                "game_476D0.c.o.compact": [("primary", "D_800968F4", 0.008726646, 0x1501B0A0, 396)],
                "game_A28B0.c.o.compact": [("packed_scale", "D_8009A144", 0.01, 0x15076D3C, 184)],
                "game_161520.c.o.compact": [("actor_point_burst", "D_800A4950", 0.07, 0x1513A48C, 264),
+                    ("default_part_burst", "D_800A4920", PART_FACTORS, 0x15139D74, 1240),
+                    ("four_part_burst", "D_800A4970", PART_FACTORS, 0x1513A6E0, 1240),
+                    ("paired_part_burst", "D_800A4988", PART_FACTORS, 0x1513ABB8, 1280),
+                    ("two_part_burst", "D_800A49A0", PART_FACTORS, 0x1513B0F8, 1244),
                     ("ground_splashes", "D_800A4618", 5000., 0x15136404, 660),
                     ("impact_burst", "D_800A4634", (0.0929, 0.0643, 1.033617973, 0.959544003,
                      1.30000007, 1.9), 0x15136F50, 1728)],

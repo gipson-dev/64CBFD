@@ -1136,7 +1136,15 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1D6E80.c.o \
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_F3270.c.o \
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_F3BA0.c.o: include/game/trail.h include/game/emitter.h include/game/moving_particle.inc
 # Keep the zero-width random multiplier in the joint particle path.
-$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_UNITS := actor_part_burst scaled_part_burst two_resource_burst impact_response impact_burst ground_splashes actor_point_burst
+$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_UNITS := actor_part_burst scaled_part_burst two_resource_burst impact_response impact_burst ground_splashes actor_point_burst default_part_burst four_part_burst paired_part_burst two_part_burst
+$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_default_part_burst := D_800A4920
+$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: $(SRC_DIR)/game/translation_units/default_part_burst.c
+$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_four_part_burst := D_800A4970
+$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: $(SRC_DIR)/game/translation_units/four_part_burst.c
+$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_paired_part_burst := D_800A4988
+$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: $(SRC_DIR)/game/translation_units/paired_part_burst.c
+$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_two_part_burst := D_800A49A0
+$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: $(SRC_DIR)/game/translation_units/two_part_burst.c
 $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_actor_part_burst := D_800A48C4
 $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_scaled_part_burst := D_800A4900
 $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_two_resource_burst := D_800A4960
@@ -1154,7 +1162,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: \
 	$(PYTHON) ../tools/$(RETAIL_POOL_CHECK) $@.compact $(literal_objects)
 	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) game_161520 $@.padded.s \
 		--function-object func_15138BC0=$@.effects.compact --function-object func_15138C80=$@.effects.compact --word-patches retail_word_patches.us.csv \
-		--fixed-literal-patches func_15136404 --rodata-symbol $(RETAIL_RODATA_SYMBOL) $(literal_objects)
+		--fixed-literal-patches func_15136404 --fixed-literal-patches func_15139D74 --fixed-literal-patches func_1513A6E0 --fixed-literal-patches func_1513ABB8 --fixed-literal-patches func_1513B0F8 --rodata-symbol $(RETAIL_RODATA_SYMBOL) $(literal_objects)
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $@.effects.compact $@.padded.s $(foreach unit,$(RETAIL_LITERAL_UNITS),$@.$(unit).compact)
 
