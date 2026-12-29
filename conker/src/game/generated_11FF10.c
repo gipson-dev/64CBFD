@@ -511,7 +511,8 @@ disabled_done:
         previousInput = actor->valueC4;
         actor->valueC4 += ((magnitude - previousInput) *
                                   (D_800A1990 * D_800D1550));
-        actor->heading = (u32)actor->heading - (u32)(s32)(actor->valueC4 * D_800D1550 *
+        /* Truncate the turn delta before wrapping the 16-bit heading. */
+        actor->heading -= (s16)(s32)(actor->valueC4 * D_800D1550 *
                   D_800A1994 * ((100.0f - speed) * D_800A1998) * 220.0f);
         actor->turnStep = 25;
         func_150599C8(actor, 8, actor->heading);
@@ -581,9 +582,8 @@ disabled_done:
         }
         actor->flagAD = 10;
         if (D_800CC284->buttons & 0x10) {
-            index = D_800CC284->y;
             value = actor->valueB8;
-            actor->valueB8 += (((f32)index - value) * D_800A19C4);
+            actor->valueB8 += (((f32)D_800CC284->y - value) * D_800A19C4);
             actor->verticalVelocity = 0.0f;
             actor->acceleration = 0.0f;
         } else {
