@@ -150,6 +150,7 @@
 #define func_15155CFC drawAttachedActorEffect
 #define func_150E9178 emitWeightedEventChildren
 #define func_150F1A00 scaleActorMatrixByPhase
+#define func_150F1B48 writeActorCoordinatePacket
 #define func_15179DB0 deformWaveVertices
 #define func_1517A3A0 drawEffectPiece
 #define func_1517A9A8 setupCachedEffectVariant

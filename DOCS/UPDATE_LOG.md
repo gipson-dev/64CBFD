@@ -1,5 +1,9 @@
 # Update Log
 
+## Game actor coordinate packet - 2026-12-29
+
+[Note 4840](WORKING_NOTES/4840-game-actor-coordinate-packet-20261229.md) removes all 23 guards from writeActorCoordinatePacket. Game has 70,815 guard rows and 4,431 of 5,246 direct matches (84.46%). Overall, 5,052 of 5,919 match directly (85.35%) and 867 use guards. Of 77,964 rows, 74,462 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game ground rebound - 2026-12-29
 
 [Note 4839](WORKING_NOTES/4839-game-ground-rebound-20261229.md) reduces updateGroundReboundEffect from 26 guards to two. Game has 70,838 guard rows and 4,430 of 5,246 direct matches (84.45%). Overall, 5,051 of 5,919 match directly (85.34%) and 868 use guards. Of 77,987 rows, 74,485 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
