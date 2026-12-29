@@ -83,21 +83,22 @@ void func_151B01B8(u8 *actor, u8 *source) {
     ActorTrailAngles151B01B8 angles;
     u8 heading;
     HeightResult71820 surface;
-    union { s32 type; u8 *record; } selected;
+    s32 type;
 
     if (actor != NULL && *(u8 **)(actor + 0x1D4) != NULL && (actor[0x74] & 15) != 15) {
         func_1504715C(&surface, (HeightActor71820 *)actor);
-        selected.type = source != NULL ?
+        type = source != NULL ?
             ((source[4] == 0x53 || source[4] == 0xA5) ? 4 : func_15134070(source)) : 4;
-        if (selected.type != 99) {
-            selected.record = &D_800A3FD8[selected.type * 16];
-            if (selected.record[14] != 2) {
+        if (type != 99) {
+            /* The event source is no longer needed. Keep the selected record across the transform. */
+            source = &D_800A3FD8[type * 16];
+            if (source[14] != 2) {
                 heading = (*(u16 *)(actor + 0x7A) >> 8) + 64;
                 func_15143134(D_800AA120, trail.position, *(u8 **)(actor + 0x1D4) + 0x180);
-                angles.firstAngleBase = heading - 104;
                 trail.timeBase = D_800AA2A0;
                 trail.countBase = 10;
                 trail.countRange = 20;
+                angles.firstAngleBase = heading - 104;
                 angles.firstAngleRange = 208;
                 angles.secondAngleBase = -27;
                 angles.secondAngleRange = 54;
@@ -113,7 +114,7 @@ void func_151B01B8(u8 *actor, u8 *source) {
                 trail.radiusBase = 6.0f;
                 trail.radiusRange = D_800AA2B0;
                 trail.opaqueChance = 0.5f;
-                if (selected.record[14] == 1) trail.selector = 1;
+                if (source[14] == 1) trail.selector = 1;
                 else trail.selector = 0;
                 trail.firstValue = 16;
                 trail.secondValue = 15;
