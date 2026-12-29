@@ -199,6 +199,7 @@
 #define func_150B6D34 markMenuResourceSlots
 #define func_150B6D78 releaseResourceSlots
 #define func_150B6E3C updateSlidingMenuFrameAndOpacity
+#define func_150B7220 submitDirectionalMenuRecords
 #define func_150B73F0 interpolateMenuPosition
 #define func_150A104C applyViewRecords
 #define func_151A6BD8 findEffectBySource

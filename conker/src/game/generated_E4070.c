@@ -311,14 +311,11 @@ void func_150B7220(s32 x, s32 y, s32 duration, s32 priority) {
     MenuRecordDescriptorE4070 descriptor;
     s32 centerY = y;
     s32 extent;
-    s32 coordinate;
-    u32 packedX;
-    u32 packedY;
+    u16 packedY;
 
-    packedX = (u32)x << 16;
-    packedY = (u16)centerY;
     descriptor.asset = D_80091924;
-    descriptor.field08 = packedX | packedY;
+    descriptor.field08 = ((u32)x << 16) | (u16)centerY;
+    packedY = (u16)centerY;
     descriptor.field0C = duration;
     descriptor.field14 = duration;
     descriptor.field18 = 0;
@@ -336,36 +333,31 @@ void func_150B7220(s32 x, s32 y, s32 duration, s32 priority) {
     descriptor.field35 = 255;
     descriptor.field36 = 7;
     descriptor.field37 = 17;
-    extent = x;
-    if (x < (D_800BE638 >> 1)) {
-        extent = (s32)((u32)D_800BE638 - (u32)x);
-    }
-    coordinate = (s32)((u32)centerY - (u32)extent);
-    descriptor.field10 = packedX | ((u32)coordinate & 0xFFFF);
+
+    extent = x < (D_800BE638 >> 1) ? (s32)((u32)D_800BE638 - (u32)x) : x;
+
+    descriptor.field10 = ((u32)x << 16) | (((u32)centerY - (u32)extent) & 0xFFFF);
     descriptor.field39 = 0;
     descriptor.field16 = 0;
     descriptor.field1C = (f32)x;
-    descriptor.field20 = (f32)coordinate;
+    descriptor.field20 = (f32)(s32)((u32)centerY - (u32)extent);
     func_15169900(&descriptor, priority);
 
-    coordinate = (s32)((u32)centerY + (u32)extent);
-    descriptor.field10 = packedX | ((u32)coordinate & 0xFFFF);
+    descriptor.field10 = ((u32)x << 16) | (((u32)centerY + (u32)extent) & 0xFFFF);
     descriptor.field39 = 8;
-    descriptor.field20 = (f32)coordinate;
+    descriptor.field20 = (f32)(s32)((u32)centerY + (u32)extent);
     func_15169900(&descriptor, priority);
 
-    coordinate = (s32)((u32)x - (u32)extent);
-    descriptor.field1C = (f32)coordinate;
-    descriptor.field10 = ((u32)coordinate << 16) | packedY;
+    descriptor.field1C = (f32)(s32)((u32)x - (u32)extent);
+    descriptor.field10 = (((u32)x - (u32)extent) << 16) | packedY;
     descriptor.field39 = 4;
     descriptor.field16 = 0x100;
     descriptor.field20 = (f32)centerY;
     func_15169900(&descriptor, priority);
 
-    coordinate = (s32)((u32)x + (u32)extent);
-    descriptor.field10 = ((u32)coordinate << 16) | packedY;
+    descriptor.field10 = (((u32)x + (u32)extent) << 16) | (u16)centerY;
     descriptor.field39 = 0;
-    descriptor.field1C = (f32)coordinate;
+    descriptor.field1C = (f32)(s32)((u32)x + (u32)extent);
     func_15169900(&descriptor, priority);
 }
 
