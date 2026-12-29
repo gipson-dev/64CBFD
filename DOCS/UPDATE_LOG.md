@@ -1,5 +1,9 @@
 # Update Log
 
+## Game menu orbit camera - 2026-12-29
+
+[Note 4853](WORKING_NOTES/4853-game-menu-orbit-camera-20261229.md) removes nine modifying guard rows from updateMenuOrbitCamera. Game has 69,868 guard rows and 4,434 of 5,246 direct matches (84.52%). Overall, 5,055 of 5,919 match directly (85.40%) and 864 use guards. Of 77,017 rows, 74,166 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game route record seed - 2026-12-29
 
 [Note 4852](WORKING_NOTES/4852-game-route-record-seed-20261229.md) removes two more modifying guard rows from setupRouteRecords. Game has 69,877 guard rows and 4,434 of 5,246 direct matches (84.52%). Overall, 5,055 of 5,919 match directly (85.40%) and 864 use guards. Of 77,026 rows, 74,175 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM match.

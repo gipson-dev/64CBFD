@@ -52,6 +52,7 @@
 
 #define func_1509D08C checkResourceRowDependencies
 #define func_15133A50 resetRecordWithOffset
+#define func_151E6C1C updateMenuOrbitCamera
 #define func_151E8620 dispatchBoundedDisplayList
 
 #define func_15155EF8 releaseKeyedTimerRecord

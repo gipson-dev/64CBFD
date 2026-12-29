@@ -3149,7 +3149,8 @@ void func_151E6C1C(s32 player) {
     s32 k, change;
     s32 i;
     u8 key;
-    camera = &((MenuOrbitCamera *)D_800DBFF0)[player];
+    /* Scale the player index before loading the camera array base. */
+    camera = player + (MenuOrbitCamera *)D_800DBFF0;
     if (!ORBIT->page) {
         base = 0;
         count = 6;
