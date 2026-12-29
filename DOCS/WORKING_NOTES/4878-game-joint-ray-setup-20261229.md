@@ -1,0 +1,7 @@
+# Game joint ray setup
+
+[emitJointRayEffects](../../conker/src/game/generated_119370.c#L32) (func_150EBEC0) declares the selected joint pointer before the two random draw temporaries and prepares the input pointer after the joint lookup address. This restores the angle and speed stack offsets without changing the order of the draws or the 272-byte frame. Compared with [Note 3283](3283-game-joint-effect-match-20261218.md), 14 offsets now match and two new offsets need guards. Direct output rises from 196 to 208 of 325 words.
+
+The [regression](../../scripts/verify-joint-ray-effects.py) compares all 117 guard rows and the 45 bindings, including eight sites where joint and input addresses move. Both neighboring functions retain their code and relocations. The unguarded MIPS and US helper traces matched across 67 cases, reaching 324 instructions. Word 133 is unreachable. The existing joint effect unit tests checked both caller sites, native output at -O0, -O2 and -O3 and five negative controls. These checks use modeled collision and rendering helpers.
+
+The private object and linked ELF matched the baseline. Production Make preserved all 1,475 object hashes, the ELF, map, linked binary and progress CSV. The US ROM matched all 67,108,864 bytes with SHA-1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`. Assembly retention, alias and Debugger float checks passed. The host port uses the same retail entry and needs no ABI change. Gameplay was not tested.

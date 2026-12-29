@@ -1,5 +1,9 @@
 # Update Log
 
+## Game joint ray setup - 2026-12-29
+
+[Note 4878](WORKING_NOTES/4878-game-joint-ray-setup-20261229.md) removes 12 guards from emitJointRayEffects. Game now has 69,543 of 76,616 guard rows. Overall, 73,765 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,057 direct matches and 862 guarded functions.
+
 ## Game sequence sound channel - 2026-12-29
 
 [Note 4877](WORKING_NOTES/4877-game-sequence-sound-channel-20261229.md) removes 13 guards from handleFinalSequenceEvent. Game now has 69,555 of 76,628 guard rows. Overall, 73,777 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,057 direct matches and 862 guarded functions.

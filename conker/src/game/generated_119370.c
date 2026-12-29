@@ -41,10 +41,10 @@ void *func_150EBEC0(struct127 *owner, u8 side, u8 channel, s32 context) {
     Header header;
     Header2 position;
     f32 parameters[2];
+    u8 *joint;
     /* The draws are sequenced explicitly and reuse two temporary slots. */
     union { f32 spread; u32 angle; } variation;
     union { f32 speed; u32 size; } magnitude;
-    u8 *joint;
 
     if (owner == NULL) return NULL;
     if (side >= 2) return NULL;
@@ -57,9 +57,9 @@ void *func_150EBEC0(struct127 *owner, u8 side, u8 channel, s32 context) {
     ray.unk0 -= origin.unk0;
     ray.unk4 -= origin.unk4;
     ray.unk8 -= origin.unk8;
-    input = &D_800A1518[side];
     output = &point;
     joint = &D_800A1548[side];
+    input = &D_800A1518[side];
     func_15145EA4(&input, &output, (u8 *)owner->unk1D4 + *joint * 64, 1);
     if (func_150AC9C0(origin.unk0, origin.unk4, origin.unk8, ray.unk0, ray.unk4, ray.unk8,
                       0, NULL, &hit.unk0, &hit.unk4, &hit.unk8, NULL, NULL, 0, 0.0f)) {

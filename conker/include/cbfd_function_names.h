@@ -8,6 +8,7 @@
 #define func_15108120 dispatchPositionBurst
 #define func_1501CE54 updateSequenceRecordMaximum
 #define func_15029BB8 handleFinalSequenceEvent
+#define func_150EBEC0 emitJointRayEffects
 #define func_15007360 updateAndSubmitSaveChecksum
 #define func_1500727C loadAndValidateSaveBlock
 #define func_16000F8C drawDebuggerFloat
