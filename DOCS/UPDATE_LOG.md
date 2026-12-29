@@ -1,5 +1,9 @@
 # Update Log
 
+## Game trail phase scheduling - 2026-12-29
+
+[Note 4872](WORKING_NOTES/4872-game-trail-phase-scheduling-20261229.md) removes two guards from sampleOwnerMotionTrail. Game accounts for 69,641 of 76,714 rows (90.78%). The README now shows the share of guard rows per section alongside the function counts. Overall, 73,863 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,057 direct matches and 862 guarded functions.
+
 ## Init secondary actor sound - 2026-12-29
 
 [Note 4871](WORKING_NOTES/4871-init-secondary-actor-sound-20261229.md) removes 16 guards from playSecondaryActorSound. Init now has 7,073 guard rows. Overall, 73,865 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,057 direct matches and 862 guarded functions.

@@ -53,7 +53,7 @@ def verify(raw, fitted, ledger, source, folder):
     code, refs = payload(raw, NAME)
     output, bindings = payload(fitted, NAME)
     assert len(code) == len(output) == 764 and refs == bindings and len(refs) == 7
-    assert hashlib.sha256(code).hexdigest() == "8671e9c8db75652a85b48d7fdbce167683958cf3469562cf85387ac1303b1856"
+    assert hashlib.sha256(code).hexdigest() == "bc742b44a404025b3eb0ea063d725ba9759b9b8e1d5e04979ae039a211c70a34"
 
     def ref(entries, pos):
         return ";".join(":".join(pair) for pair in entries.get(pos, [])) or "-"
@@ -62,7 +62,7 @@ def verify(raw, fitted, ledger, source, folder):
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
     changed = [i for i in range(0, len(code), 4)
                if code[i:i+4] != output[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert len(rows) == 29 and [int(r["offset"], 0) for r in rows] == changed
+    assert len(rows) == 27 and [int(r["offset"], 0) for r in rows] == changed
     for pos, row in zip(changed, rows):
         assert not row["insert_after"] and row["omit"] == "false"
         for key, data, entries in (("expected", code, refs), ("replacement", output, bindings)):

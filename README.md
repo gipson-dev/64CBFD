@@ -55,8 +55,9 @@ Snapshot verified on 2026-12-29. "Converted" counts functions with C source.
 
 ### Matching guards
 
-The bars show the share of converted functions in each section that match
-with and without guards. Each `#` represents 6.25 percentage points and
+The first two bars show the share of converted functions in each section that match
+with and without guards. The third bar shows each section's share of all guard rows.
+Each `#` represents 6.25 percentage points and
 `+` marks a partial segment.
 Each guarded function counts once, even when it has multiple entries in the
 [US word patch table](conker/retail_word_patches.us.csv).
@@ -64,12 +65,12 @@ Modifying rows replace a word or relocation, insert a word, or omit one.
 Check-only rows validate the existing output. [Verify the counts](scripts/verify-guard-counts.py)
 with `python scripts/verify-guard-counts.py` after generating US progress.
 
-| Section | Guard-free matches | Guarded functions | Guard rows | Modifying | Check only |
+| Section | Guard-free matches | Guarded functions | Guard rows (% of all rows) | Modifying | Check only |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Total | `[#############+--]` 5,057 (85.44%) | `[##+-------------]` 862 (14.56%) | 76,716 | 73,865 | 2,851 |
-| Init | `[##############+-]` 442 (89.84%) | `[#+--------------]` 50 (10.16%) | 7,073 | 7,042 | 31 |
-| Game | `[#############+--]` 4,434 (84.52%) | `[##+-------------]` 812 (15.48%) | 69,643 | 66,823 | 2,820 |
-| Debugger | `[################]` 181 (100.00%) | `[----------------]` 0 (0.00%) | 0 | 0 | 0 |
+| Total | `[#############+--]` 5,057 (85.44%) | `[##+-------------]` 862 (14.56%) | `[################]` 76,714 (100.00%) | 73,863 | 2,851 |
+| Init | `[##############+-]` 442 (89.84%) | `[#+--------------]` 50 (10.16%) | `[#+--------------]` 7,073 (9.22%) | 7,042 | 31 |
+| Game | `[#############+--]` 4,434 (84.52%) | `[##+-------------]` 812 (15.48%) | `[##############+-]` 69,641 (90.78%) | 66,821 | 2,820 |
+| Debugger | `[################]` 181 (100.00%) | `[----------------]` 0 (0.00%) | `[----------------]` 0 (0.00%) | 0 | 0 |
 
 ### Assembly retained in the US build
 

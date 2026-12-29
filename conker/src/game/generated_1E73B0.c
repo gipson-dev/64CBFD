@@ -1033,13 +1033,13 @@ s32 func_151BC794(u8 *actor) {
         reciprocal = 1.0f / pending;
         age = state->age + D_800BE9A4;
         distance = state->phase;
-        position = state->previous;
         phase = distance;
-        distance = state->distance - distance;
+        position = state->previous;
         ageStep = -(age * reciprocal);
         step.x = delta.x * reciprocal;
         step.y = delta.y * reciprocal;
         step.z = delta.z * reciprocal;
+        distance = state->distance - distance;
         phaseStep = distance * reciprocal;
         do {
             cursor.entry = &entries[*(s8 *)(actor + 0x2E)];

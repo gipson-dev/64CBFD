@@ -19,6 +19,8 @@ def modifies(row):
 
 
 def share(value, count):
+    if not count:
+        return "`[----------------]` 0 (0.00%)"
     filled, remainder = divmod(16 * value, count)
     bar = "#" * filled + ("+" if remainder else "")
     return f"`[{bar:-<16}]` {value:,} ({value/count:.2%})"
@@ -39,7 +41,7 @@ def table():
             rows[section] += 1
             edits[section] += modifies(row)
 
-    yield "| Section | Guard-free matches | Guarded functions | Guard rows | Modifying | Check only |"
+    yield "| Section | Guard-free matches | Guarded functions | Guard rows (% of all rows) | Modifying | Check only |"
     yield "| --- | ---: | ---: | ---: | ---: | ---: |"
     for section in ("total", "init", "game", "debugger"):
         keys = {k for k in owners if section == "total" or owners[k] == section}
@@ -48,7 +50,7 @@ def table():
         total = sum(rows.values()) if section == "total" else rows[section]
         changed = sum(edits.values()) if section == "total" else edits[section]
         yield (f"| {section.title()} | {share(free, count)} | {share(count-free, count)} "
-               f"| {total:,} | {changed:,} | {total-changed:,} |")
+               f"| {share(total, sum(rows.values()))} | {changed:,} | {total-changed:,} |")
 
 
 if __name__ == "__main__":
