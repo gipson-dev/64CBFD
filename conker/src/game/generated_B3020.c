@@ -1978,11 +1978,12 @@ extern f32 D_8009DA58;
 /* Select the first eligible actor with the greatest distance-weighted sine score. */
 s32 func_15089F9C(s32 slot) {
     u8 *state = (u8 *)D_800D23B0;
+    /* Keep walking the original state array even if sinf changes the context. */
     s32 *states = (s32 *)(state + 0xE64);
     u32 activeMask = *(u32 *)(state + 0x14);
     s32 count = *(s32 *)(state + 0x10);
-    s32 selected = -1;
     s32 slotOffset = slot * 4;
+    s32 selected = -1;
     s32 i;
     u32 bit;
     u8 *actor;
@@ -2005,12 +2006,12 @@ s32 func_15089F9C(s32 slot) {
         maximum = 8000.0f;
     }
     best = D_8009DA50;
-    if (count > 0) {
+    i = 0;
+    if (i < count) {
         phase = D_8009DA54;
-        i = 0;
         do {
             bit = 1U << i;
-            if ((states[i] != 3) && (activeMask & bit) &&
+            if ((*states != 3) && (activeMask & bit) &&
                 (*(u32 *)((u8 *)D_800D23B0 + slotOffset + 0x16C0) & (bit << 16))) {
                 factor = D_8009DA58 / (maximum - minimum);
                 actor = D_800CC2D0 + i * 0x32C;
@@ -2034,6 +2035,7 @@ s32 func_15089F9C(s32 slot) {
                     selected = i;
                 }
             }
+            states++;
         } while (++i < count);
     }
     return selected;

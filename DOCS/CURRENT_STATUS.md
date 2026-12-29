@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game actor sine selector - 2026-12-29
+
+[Note 4848](WORKING_NOTES/4848-game-actor-sine-selector-20261229.md) removes 112 of the 138 guard rows from selectActorBySineScore. Game has 70,030 guard rows and 4,433 of 5,246 direct matches (84.50%). Overall, 5,054 of 5,919 match directly (85.39%) and 865 use guards. Of 77,179 rows, 74,328 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game barrier crossing - 2026-12-29
 
 [Note 4847](WORKING_NOTES/4847-game-barrier-crossing-20261229.md) removes 158 of the 207 guard rows from measureBarrierCrossing. Game has 70,142 guard rows and 4,433 of 5,246 direct matches (84.50%). Overall, 5,054 of 5,919 match directly (85.39%) and 865 use guards. Of 77,291 rows, 74,351 modify output and 2,940 only check it. All 5,919 converted functions and the US ROM match.

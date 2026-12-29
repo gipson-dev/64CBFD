@@ -367,6 +367,7 @@
 #define func_151D10E4 queryActorTransformPoint
 #define func_15086D94 measureBarrierCrossing
 #define func_150870D0 setupRouteRecords
+#define func_15089F9C selectActorBySineScore
 #define func_1508B9BC selectWeightedTarget
 #define func_1508BC20 buildCyclicWeightProfiles
 #define func_1508DA1C resetParallelContextArrays
