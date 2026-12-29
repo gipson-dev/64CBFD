@@ -32,8 +32,8 @@ u8 *func_15147DA0(void *, void *, s32, s32, s32, s32, s32, s32,
 void func_150AEEB0(u8 *actor, u8 flags) {
     ActorBurstRequest150AEEB0 request;
     ActorBurstPayload150AEEB0 payload;
-    ActorBurstRender150AEEB0 render;
     f32 pitchSin, pitchCos, yawSin, yawCos, speed, horizontalSpeed;
+    ActorBurstRender150AEEB0 render;
     s16 yaw;
     u8 pitch;
     s32 remaining = 30;

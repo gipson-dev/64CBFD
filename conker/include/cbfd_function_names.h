@@ -1368,5 +1368,6 @@
 #define func_150F9BB0 createLinkedAttachmentPairs
 #define func_150B2740 emitTransitionEffects
 #define func_150EFEC8 createOwnerRay
+#define func_150AEEB0 emitRadialActorBurst
 
 #endif

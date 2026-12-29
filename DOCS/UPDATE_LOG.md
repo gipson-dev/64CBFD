@@ -1,5 +1,9 @@
 # Update Log
 
+## Game radial actor burst - 2026-12-29
+
+[Note 4906](WORKING_NOTES/4906-game-radial-actor-burst-20261229.md) removes nine of the 72 guards from emitRadialActorBurst. Game now has 69,095 of 76,168 guard rows. Overall, 73,317 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
+
 ## Game owner ray stack layout - 2026-12-29
 
 [Note 4905](WORKING_NOTES/4905-game-owner-ray-stack-20261229.md) removes one of the 64 guards from createOwnerRay. Game now has 69,104 of 76,177 guard rows. Overall, 73,326 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,067 direct matches and 852 guarded functions.
