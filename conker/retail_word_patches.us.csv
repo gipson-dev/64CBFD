@@ -30574,8 +30574,6 @@ generated_64120,func_15039ED0,0x168,0x460E003C,0x4602003C,-,-,Normalize proved r
 generated_64120,func_15039ED0,0x174,0x460E003C,0x4602003C,-,-,Normalize proved redundant return traffic FP allocation and independent load/home schedules,,,false
 generated_64120,func_15039ED0,0x188,0xE60E0000,0xE6020000,-,-,Normalize proved redundant return traffic FP allocation and independent load/home schedules,,,false
 generated_64120,func_15039ED0,0x1ac,0x00A01025,0x00A01025,-,-,Normalize proved redundant return traffic FP allocation and independent load/home schedules,,,true
-game_83300,func_15062E24,0x58,0x00008825,0x01C0F025,-,-,Schedule texture rotation loop setup,,,false
-game_83300,func_15062E24,0x5c,0x01C0F025,0x00008825,-,-,Schedule texture rotation loop setup,,,false
 game_83300,func_15062E24,0x68,0x3C150000,0x3C160000,R_MIPS_HI16:D_800C5338,R_MIPS_HI16:D_800C5338,"Schedule actor and texture table addresses",,,false
 game_83300,func_15062E24,0x6c,0x26100000,0x26D60000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800C5338,"Schedule actor and texture table addresses",,,false
 game_83300,func_15062E24,0x70,0x26B50000,0x26100000,R_MIPS_LO16:D_800C5338,R_MIPS_LO16:D_800CC2D0,"Schedule actor and texture table addresses",,,false

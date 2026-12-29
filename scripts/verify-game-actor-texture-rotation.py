@@ -31,13 +31,15 @@ def verify(tmp):
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == name]
     # The table address lows and their relocations move together.
-    source = {22: 23, 23: 22, 27: 28, 28: 27, 29: 30, 30: 29, 81: 83, 82: 81, 83: 82}
+    source = {27: 28, 28: 27, 29: 30, 30: 29, 81: 83, 82: 81, 83: 82}
     fields = {26: (16,), 27: (21, 16), 29: (16,), 30: (16,), 43: (21,), 46: (16,),
               66: (11,), 71: (21, 16), 74: (21,), 81: (21,), 89: (16,)}
     registers = {21: 22, 22: 23, 23: 21, 4: 5, 2: 4}
     assert [int(r["offset"], 0)//4 for r in rows] == sorted(source.keys() | fields.keys())
     before = struct.unpack(">103I", code)
     after = struct.unpack(">103I", padded)
+    # IDO now copies the category offset before clearing the actor index.
+    assert before[22:24] == (0x01C0F025, 0x00008825)
     for i in range(103):
         j = source.get(i, i)
         word = before[j]
@@ -56,7 +58,7 @@ def verify(tmp):
     pos = elf_slot_offset(elf, 0x15062E24, len(code))
     linked = struct.pack(">103I", *bound_blob(padded, bindings))
     assert linked == rom[0x902D4:0x90470] == elf[pos:pos+len(code)]
-    print("103 words, 11 relocations, 96-byte frame and 16 guards verified.")
+    print("103 words, 11 relocations, 96-byte frame and 14 guards verified.")
 
 
 if __name__ == "__main__":

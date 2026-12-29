@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game texture rotation index - 2026-12-28
+
+[Note 4791](WORKING_NOTES/4791-game-texture-rotation-index-20261228.md) reduces rotateActorTextureSection from 16 guards to 14. Game now uses 71,965 guard rows. The project uses 79,129 across 883 functions. All 5,919 linked functions and the full US ROM match.
+
 ## Game hit rule locals - 2026-12-28
 
 [Note 4790](WORKING_NOTES/4790-game-hit-rule-locals-20261228.md) reduces resolveActorHitRules from 111 guards to 104. Game now uses 71,967 guard rows. The project uses 79,131 across 883 functions. All 5,919 linked functions and the full US ROM match.

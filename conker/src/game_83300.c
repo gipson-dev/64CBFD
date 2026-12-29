@@ -4566,8 +4566,8 @@ void func_15062E24(s32 category, s32 vertexOffset, s32 vertexCount,
 
     /* A dispatch may change the active page before the next actor. */
 #define ACTIVE_VERTEX_PAGE(i) (((Vtx **)((u8 *)&D_800CC2D0[i] + 0x28C))[D_800BE9C0])
-    index = 0;
     if (D_800C6360[category] != 0) {
+        index = 0;
         actor = D_800CC2D0;
         for (; index < 25; index++, actor++) {
             if (actor->interaction_state != 0 && actor->id == category &&
