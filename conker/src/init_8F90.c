@@ -1020,6 +1020,7 @@ void func_1000A348(void) {
     struct54 *next;
     struct54 *freeHead;
     struct54 *successor;
+    struct54 *insertAfter;
     u32 *release;
 
     current = (struct54 *)D_800406A0.unk4;
@@ -1042,10 +1043,16 @@ void func_1000A348(void) {
 
             freeHead = D_800406A0.unk10;
             if (freeHead != NULL) {
-                /* Insert immediately after the free head, preserving its successor. */
-                current->unk0 = freeHead->unk0;
-                current->unk4 = freeHead;
-                successor = freeHead->unk0;
+                /* IDO folds the full-width mask but keeps the manager in a3.
+                 * Native builds keep the full pointer width. */
+#if defined(__sgi) && !defined(__GNUC__)
+                insertAfter = (struct54 *)((u32)freeHead & ~0U);
+#else
+                insertAfter = freeHead;
+#endif
+                current->unk0 = insertAfter->unk0;
+                current->unk4 = insertAfter;
+                successor = insertAfter->unk0;
                 if (successor == NULL) {
                     freeHead->unk0 = current;
                 } else {

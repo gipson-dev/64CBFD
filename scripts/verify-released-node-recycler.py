@@ -78,7 +78,7 @@ def guest(tmp):
     assert len(code) == 204 and refs == bindings and len(refs) == 2
     with (GAME / "retail_word_patches.us.csv").open() as ledger:
         rows = [r for r in csv.DictReader(ledger) if r["function"] == NAME]
-    assert len(rows) == 17
+    assert [int(row["offset"], 0) for row in rows] == [0x8C, 0x90, 0x94, 0x98, 0x9C, 0xA0, 0xA4, 0xAC]
     patched = bytearray(code)
     for row in rows:
         at = int(row["offset"], 0)
