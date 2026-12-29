@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game frame timing - 2026-12-29
+
+[Note 4865](WORKING_NOTES/4865-game-frame-timing-20261229.md) removes seven modifying guard rows from updateFrameTiming. Game has 69,758 guard rows and 4,434 of 5,246 direct matches (84.52%). Overall, 5,055 of 5,919 match directly (85.40%) and 864 use guards. Of 76,907 rows, 74,056 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game region height bounds - 2026-12-29
 
 [Note 4864](WORKING_NOTES/4864-game-region-height-bounds-20261229.md) removes two modifying guard rows from emitHeightSampledRegionParticles. Game has 69,765 guard rows and 4,434 of 5,246 direct matches (84.52%). Overall, 5,055 of 5,919 match directly (85.40%) and 864 use guards. Of 76,914 rows, 74,063 modify output and 2,851 only check it. All 5,919 converted functions and the US ROM match.

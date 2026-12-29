@@ -621,7 +621,8 @@ void func_15019F20(void) {
 
     divisor = D_800BEA0C;
     D_800BEA08 = D_800BE9E4;
-    if (divisor != 0) {
+    /* IDO shares the global test and cached divisor in one byte load. */
+    if (D_800BEA0C != 0) {
         if (divisor == 1) {
             D_800BE9E4 = 0;
             D_800BE5E0 = 0;
