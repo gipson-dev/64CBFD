@@ -578,19 +578,19 @@ void func_150B791C(void) {
         func_1516972C(((void **)D_800D9898)[2]);
         ((void **)D_800D9898)[2] = NULL;
     }
+    descriptor.field1C = 230.0f;
     descriptor.field31 = 3;
     descriptor.field2C = 64;
     descriptor.field2E = 16;
     descriptor.field30 = 5;
     descriptor.field20 = 150.0f;
-    descriptor.field1C = 230.0f;
-    descriptor.field0C = (s32)descriptor.field20;
     descriptor.field24 = 0;
     descriptor.field26 = 0;
     descriptor.field14 = 0;
     descriptor.field16 = 0;
     descriptor.field18 = 0;
     descriptor.asset = D_8009190C;
+    descriptor.field0C = (s32)descriptor.field20;
     descriptor.secondaryAsset = NULL;
     descriptor.field08 = 0;
     descriptor.field10 = 0;
@@ -610,17 +610,17 @@ void func_150B791C(void) {
     ((void **)D_800D9898)[5] = func_15169968(&descriptor);
     descriptor.field16 = 256;
     descriptor.field08 = 256;
-    descriptor.field35 = 255;
     descriptor.field20 = 170.0f;
     descriptor.field0C = (s32)descriptor.field20;
+    descriptor.field35 = 255;
     /* The gate is slot6, but the original release argument is the first result. */
     if (((void **)D_800D9898)[6] != NULL) func_1516972C(((void **)D_800D9898)[5]);
     ((void **)D_800D9898)[6] = func_15169968(&descriptor);
     descriptor.field16 = 512;
     descriptor.field08 = 512;
-    descriptor.field35 = 128;
     descriptor.field20 = 190.0f;
     descriptor.field0C = (s32)descriptor.field20;
+    descriptor.field35 = 128;
     /* Likewise, slot7 gates a release of the then-current slot5 pointer. */
     if (((void **)D_800D9898)[7] != NULL) {
         func_1516972C(((void **)D_800D9898)[5]);
