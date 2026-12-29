@@ -115,16 +115,21 @@ s32 func_15195868(u8 *displayList, s32 assetId, s32 occurrence, s32 *tileCount) 
     s32 opcode;
     s32 next;
     s32 second;
+    s8 setTextureImage;
+    s8 endList;
 
+    setTextureImage = (s8)G_SETTIMG;
     *tileCount = 0;
     index = -1;
+    endList = (s8)G_ENDDL;
     for (;;) {
         index++;
-        while ((s8)G_SETTIMG != (opcode = *(s8 *)(displayList + (index << 3))) &&
-               (s8)G_ENDDL != opcode) {
+        opcode = *(s8 *)(displayList + (index << 3));
+        while (opcode != setTextureImage && opcode != (s8)G_ENDDL) {
             index++;
+            opcode = *(s8 *)(displayList + (index << 3));
         }
-        if ((s8)G_ENDDL == opcode) {
+        if (opcode == endList) {
             return -1;
         }
         /* Read the image address even for wildcard asset zero. */

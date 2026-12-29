@@ -15,10 +15,10 @@ from tools.experiments.game_actor_state_tick_integration import elf_slot_offset
 match = suite.match
 GAME = suite.ROOT / "conker"
 UNIT = "src/game/generated_1C2C60.c"
-RAW_SHA = "1c7a3a8561d9fa62c40bc76695fef08997b85c98a3567cf22880040ef480ce37"
-# Only operand order differs in five equality branches. No register remapping.
+RAW_SHA = "14e2d9f066e62d0b35773eaf0cdc27d232b95af5b16c4f77925c509c17e1fc96"
+# Only operand order differs in two end-list comparisons. No register remapping.
 ROLES = {}
-SWAPS = (15, 17, 23, 25, 27)
+SWAPS = (17, 25)
 
 
 def verify(tmp, out):
@@ -35,6 +35,10 @@ def verify(tmp, out):
     assert (normalized, bindings) == match.function_blob(fitted)
     with (GAME / "retail_word_patches.us.csv").open() as ledger:
         rows = [r for r in csv.DictReader(ledger) if r["function"] == match.FUNCTION]
+    assert len(rows) == 2
+    assert all(r["expected_relocations"] == r["replacement_relocations"] == "-"
+               and r["omit"] == "false" and not r["insert_after"]
+               and not r["insert_after_relocations"] for r in rows)
     assert [(int(r["offset"], 0), int(r["expected"], 0), int(r["replacement"], 0))
             for r in rows] == [(i, struct.unpack_from(">I", code, i)[0],
                                  struct.unpack_from(">I", normalized, i)[0])

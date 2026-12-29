@@ -16538,11 +16538,8 @@ generated_1B5CC0,func_151897A4,0xd8,0x1656FFF0,0x1615FFF0,-,-,Normalize closed m
 generated_1B5CC0,func_151897A4,0xe0,0x8E650010,0x8E630010,-,-,Normalize closed matrix-batch register and conditional-load reorganization,,,false
 generated_1B5CC0,func_151897A4,0xe4,0x8FAC0044,0x8FAB0044,-,-,Normalize closed matrix-batch register and conditional-load reorganization,,,false
 generated_1B5CC0,func_151897A4,0xec,0xA0AC008A,0xA06B008A,-,-,Normalize closed matrix-batch register and conditional-load reorganization,,,false
-generated_1C2C60,func_15195868,0x3c,0x1048000B,0x1102000B,-,-,Preserve retail command comparison operand order,,,false
 generated_1C2C60,func_15195868,0x44,0x10490009,0x11220009,-,-,Preserve retail command comparison operand order,,,false
-generated_1C2C60,func_15195868,0x5c,0x10480003,0x11020003,-,-,Preserve retail command comparison operand order,,,false
 generated_1C2C60,func_15195868,0x64,0x5449FFFA,0x5522FFFA,-,-,Preserve retail command comparison operand order,,,false
-generated_1C2C60,func_15195868,0x6c,0x14490003,0x15220003,-,-,Preserve retail command comparison operand order,,,false
 generated_1B8F40,func_1518C69C,0x10C,0xA1590020,0x24040014,-,-,"Schedule the independent 20-byte stride before the owner mark and selector reload",,,false
 generated_1B8F40,func_1518C69C,0x110,0x820B002D,0xA1590020,-,-,"Schedule the independent 20-byte stride before the owner mark and selector reload",,,false
 generated_1B8F40,func_1518C69C,0x114,0x24040014,0x820B002D,-,-,"Schedule the independent 20-byte stride before the owner mark and selector reload",,,false

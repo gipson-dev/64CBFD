@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game texture scan opcodes - 2026-12-29
+
+[Note 4943](WORKING_NOTES/4943-game-texture-scan-opcodes-20261229.md) recovers three signed opcode comparisons in findTextureTileRun. The scanner now emits 69 of 71 words directly. Game has 68,647 guard rows, and the complete US ROM still matches.
+
 ## Game tile stack and opcodes - 2026-12-29
 
 [Note 4942](WORKING_NOTES/4942-game-tile-stack-and-opcodes-20261229.md) recovers the tile callback's 112-byte frame, pointer spills and three signed opcode comparisons. updateActivityTileOrigins now matches 159 of 172 words directly. Game has 68,650 guard rows. All 5,919 linked matches and the US ROM remain exact.
