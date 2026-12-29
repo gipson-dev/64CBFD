@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game accumulator descriptor stores - 2026-12-28
+
+[Note 4799](WORKING_NOTES/4799-game-accumulator-descriptor-stores-20261228.md) reduces emitAccumulatedBursts from 130 guard rows to 121. Game uses 71,807 rows. Of 78,971 rows overall, 75,469 modify output and 3,502 only check it. All 5,919 linked functions and the US ROM match.
+
 ## Game billboard depth stores - 2026-12-28
 
 [Note 4798](WORKING_NOTES/4798-game-billboard-depth-stores-20261228.md) reduces attachActorBillboardPair from 91 guard rows to 88. Game uses 71,816 rows. Of 78,980 rows overall, 75,478 modify output and 3,502 only check it. All 5,919 linked functions and the full US ROM match.

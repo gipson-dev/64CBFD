@@ -854,6 +854,7 @@
 
 #define func_151B8BE0 updateOscillationAndPulse
 
+#define func_1515B21C emitAccumulatedBursts
 #define func_1515B994 updateBurstMotionAndExtent
 
 #define func_151CEA20 updateMidpointMotionAndProgress

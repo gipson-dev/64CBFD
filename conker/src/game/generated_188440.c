@@ -145,6 +145,7 @@ void func_1515B21C(struct260 *owner) {
         work.descriptor.resource = 47;
         work.descriptor.mode08 = 0xC01;
         work.descriptor.flags = 0x200005;
+        work.descriptor.field0C = 0;
         work.descriptor.field04 = 0;
         work.descriptor.color1A = 0;
         work.descriptor.color19 = 0;
@@ -154,7 +155,6 @@ void func_1515B21C(struct260 *owner) {
         work.descriptor.color15 = 0;
         work.descriptor.color14 = 0;
         work.descriptor.field10 = 0;
-        work.descriptor.field0C = 0;
         work.descriptor.alpha = 255;
         work.descriptor.field22 = 0;
         work.descriptor.field24 = 0.0f;
