@@ -264,8 +264,8 @@ Gfx *func_15043384(Gfx *commands) {
     s32 pulse;
     f32 scale;
 
-    D_80085CD0 = (s32)((u32)D_80085CD0 + 1);
     entry = (TextLine *)D_800CBD64;
+    D_80085CD0 = (s32)((u32)D_80085CD0 + 1);
     if (entry) {
         gSPDisplayList(commands++, &D_800859A0);
         gDPSetOtherMode(commands++, 0x002C3F, 0x00504240);

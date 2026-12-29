@@ -51739,15 +51739,9 @@ game_70200,func_15043384,0x034,0xAFB00040,0x3C0E0000,-,R_MIPS_HI16:D_80085CD0,Sc
 game_70200,func_15043384,0x038,0xF7B40038,0x8DCE0000,-,R_MIPS_LO16:D_80085CD0,Schedule queue tick and empty-list delay slot,,,false
 game_70200,func_15043384,0x03C,0x8CAE0000,0x3C100000,-,R_MIPS_HI16:D_800CBD64,Schedule queue tick and empty-list delay slot,,,false
 game_70200,func_15043384,0x040,0x3C100000,0x8E100000,R_MIPS_HI16:D_800CBD64,R_MIPS_LO16:D_800CBD64,Schedule queue tick and empty-list delay slot,,,false
-game_70200,func_15043384,0x044,0x3C040000,0x3C010000,R_MIPS_HI16:D_800859A0,R_MIPS_HI16:D_80085CD0,Schedule queue tick and empty-list delay slot,,,false
+game_70200,func_15043384,0x044,0x8E100000,0x3C010000,R_MIPS_LO16:D_800CBD64,R_MIPS_HI16:D_80085CD0,Schedule queue tick and empty-list delay slot,,,false
 game_70200,func_15043384,0x04C,0xACAF0000,0x1200015A,-,-,Schedule queue tick and empty-list delay slot,,,false
-game_70200,func_15043384,0x050,0x8E100000,0xAC2F0000,R_MIPS_LO16:D_800CBD64,R_MIPS_LO16:D_80085CD0,Schedule queue tick and empty-list delay slot,,,false
-game_70200,func_15043384,0x054,0x24840000,0x02401025,R_MIPS_LO16:D_800859A0,-,Schedule queue tick and empty-list delay slot,,,false
-game_70200,func_15043384,0x058,0x02401025,0x3C040000,-,R_MIPS_HI16:D_800859A0,Schedule queue tick and empty-list delay slot,,,false
-game_70200,func_15043384,0x05C,0x12000156,0x24840000,-,R_MIPS_LO16:D_800859A0,Schedule queue tick and empty-list delay slot,,,false
-game_70200,func_15043384,0x064,0x26520008,0xAC580000,-,-,Schedule queue tick and empty-list delay slot,,,false
-game_70200,func_15043384,0x068,0xAC580000,0xAC440004,-,-,Schedule queue tick and empty-list delay slot,,,false
-game_70200,func_15043384,0x06C,0xAC440004,0x26520008,-,-,Schedule queue tick and empty-list delay slot,,,false
+game_70200,func_15043384,0x050,0x12000159,0xAC2F0000,-,R_MIPS_LO16:D_80085CD0,Schedule queue tick and empty-list delay slot,,,false
 game_70200,func_15043384,0x098,0x3C140000,0x3C130000,R_MIPS_HI16:D_80090060,R_MIPS_HI16:D_80090060,Allocate text shadow and image descriptor registers,,,false
 game_70200,func_15043384,0x09C,0x26940000,0x26730000,R_MIPS_LO16:D_80090060,R_MIPS_LO16:D_80090060,Allocate text shadow and image descriptor registers,,,false
 game_70200,func_15043384,0x0CC,0x00009825,0x0000A025,-,-,Allocate text shadow and image descriptor registers,,,false

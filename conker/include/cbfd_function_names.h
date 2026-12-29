@@ -90,6 +90,7 @@
 
 #define func_15030158 unlinkAndReleaseResourceNode
 #define func_15080BE8 releaseCommandTextBuffers
+#define func_15043384 drawQueuedTextAndIcons
 #define func_15042C40 lookupCommandGlyph
 #define func_150888A8 selectRouteNeighbor
 #define func_1514401C advanceFixedPointCursor
