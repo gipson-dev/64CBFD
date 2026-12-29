@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game effect curve callback - 2026-12-29
+
+[Note 4819](WORKING_NOTES/4819-game-effect-curve-registers-20261229.md) reduces updateEffectCurve from 75 guards to 37. Game has 71,223 guard rows and 4,424 of 5,246 direct matches (84.33%). Overall, 5,045 of 5,919 match directly (85.23%) and 874 use guards. Of 78,378 rows, 74,876 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game controller polling - 2026-12-29
 
 [Note 4818](WORKING_NOTES/4818-game-controller-poll-registers-20261229.md) reduces pollControllerInputs from 63 guards to 13. Game has 71,261 guard rows and 4,424 of 5,246 direct matches (84.33%). Overall, 5,045 of 5,919 match directly (85.23%) and 874 use guards. Of 78,416 rows, 74,914 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.

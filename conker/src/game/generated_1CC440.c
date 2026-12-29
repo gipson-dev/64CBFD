@@ -975,38 +975,42 @@ typedef struct {
 void func_151A175C(EffectCurve1CC440 *effect) {
     s16 *curve = effect->curve;
     s32 age = effect->age;
-    s32 value, velocity;
+    s32 px, py, pz;
+    s32 vx, vy, vz;
+
     if (curve[2] < age) {
         effect->intensity = curve[0] * (curve[1] - age);
     }
     if (curve[5] < age) {
-        value = curve[3] * (curve[4] - age);
-        effect->sizeY = value;
-        effect->sizeX = value;
+        effect->sizeX = effect->sizeY = curve[3] * (curve[4] - age);
     }
     if (curve[6] < age) {
-        velocity = (s32)(((u32)(s32)curve[7] << 8) | (u32)(s32)curve[10]);
-        value = (s32)(((u32)(s32)effect->x << 8) | effect->fractionX);
-        value = (s32)((u32)value + (u32)velocity * (u32)D_800BE9E4);
-        effect->x = value >> 8;
-        effect->fractionX = value;
-        velocity = (s32)(((u32)(s32)curve[8] << 8) | (u32)(s32)curve[11]);
-        value = (s32)(((u32)(s32)effect->y << 8) | effect->fractionY);
-        value = (s32)((u32)value + (u32)velocity * (u32)D_800BE9E4);
-        effect->y = value >> 8;
-        effect->fractionY = value;
-        velocity = (s32)(((u32)(s32)curve[9] << 8) | (u32)(s32)curve[12]);
-        value = (s32)(((u32)(s32)effect->z << 8) | effect->fractionZ);
-        value = (s32)((u32)value + (u32)velocity * (u32)D_800BE9E4);
-        effect->z = value >> 8;
-        effect->fractionZ = value;
+        /* Positions have eight fractional bits. Sign-extend both velocity halfwords. */
+        px = effect->x;
+        px = (s32)(((u32)px << 8) | effect->fractionX);
+        vx = (s32)((u32)(s32)curve[10] | ((u32)(s32)curve[7] << 8));
+        px = (s32)((u32)px + (u32)vx * (u32)D_800BE9E4);
+        effect->x = px >> 8;
+        effect->fractionX = px;
+
+        py = effect->y;
+        py = (s32)(((u32)py << 8) | effect->fractionY);
+        vy = (s32)((u32)(s32)curve[11] | ((u32)(s32)curve[8] << 8));
+        py = (s32)((u32)py + (u32)vy * (u32)D_800BE9E4);
+        effect->y = py >> 8;
+        effect->fractionY = py;
+
+        pz = effect->z;
+        pz = (s32)(((u32)pz << 8) | effect->fractionZ);
+        vz = (s32)((u32)(s32)curve[12] | ((u32)(s32)curve[9] << 8));
+        pz = (s32)((u32)pz + (u32)vz * (u32)D_800BE9E4);
+        effect->z = pz >> 8;
+        effect->fractionZ = pz;
         age = effect->age;
     }
     if (age < curve[13]) effect->intensity = curve[14] * age;
     if (age < curve[15]) {
-        value = curve[16] * age;
-        effect->sizeY = value;
-        effect->sizeX = value;
+        effect->sizeX = effect->sizeY = curve[16] * age;
     }
 }
 
