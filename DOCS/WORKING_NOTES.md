@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game save writer checksum initialization - 2026-12-29
+
+[Note 4953](WORKING_NOTES/4953-game-save-writer-checksum-20261229.md) reduces writeEepromSaveSlot from 169 guard rows to 165. Game uses 68,520 rows and the project uses 75,565. All 5,919 converted functions match retail at link time.
+
 ## Game route neighbor register reuse - 2026-12-29
 
 [Note 4952](WORKING_NOTES/4952-game-route-neighbor-registers-20261229.md) reduces selectPreferredRouteNeighbor from 52 guard rows to 42. Game now uses 68,524 rows and the project uses 75,569. All 5,919 converted functions still match retail at link time.

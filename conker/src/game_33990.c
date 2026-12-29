@@ -223,6 +223,7 @@ void func_15006BEC(s32 slot) {
     u8 bits, bit;
     u16 checksum;
 
+    checksum = 0xCC;
     entry = (SaveSlot33990 *)(u32)&D_800BE3F8;
     selected = &entry[slot];
     generation = (selected->generation + 1U) & 0x7FFFFFFF;
@@ -293,7 +294,6 @@ void func_15006BEC(s32 slot) {
             mask >>= 1;
         }
     }
-    checksum = 0xCC;
     checksum += D_800BE35A[0] << 2;
     checksum += D_800BE35B << 3;
     p = D_800BE35C;
