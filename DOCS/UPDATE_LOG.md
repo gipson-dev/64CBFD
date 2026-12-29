@@ -1,5 +1,9 @@
 # Update Log
 
+## Game settings writer - 2026-12-28
+
+[Note 4773](WORKING_NOTES/4773-game-settings-writer-20261228.md) reduces writeEepromSettingsPacket from three guards to two. The 79,640 remaining guard rows cover 890 functions. All 5,919 linked functions and the US ROM still match.
+
 ## Game EEPROM page copy - 2026-12-28
 
 [Note 4772](WORKING_NOTES/4772-game-eeprom-page-copy-20261228.md) reduces readEepromSavePage from six guards to four. Only the checksum register differs. The 79,641 remaining guard rows cover 890 functions. All 5,919 linked functions and the US ROM still match.

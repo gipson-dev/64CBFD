@@ -460,9 +460,8 @@ void func_15007558(void) {
     s8 *settings;
     u8 *record;
 
-    record = D_800BE358 + 2;
-    settings = D_800E0BE0;
-    do {
+    /* Group both cursors with the loop header for IDO address scheduling. */
+    record = D_800BE358 + 2; settings = D_800E0BE0; do {
         *record++ = *settings++;
     } while ((u32)settings < (u32)D_800E0BFC);
     checksum = 0xCC;
