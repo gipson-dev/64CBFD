@@ -1360,8 +1360,8 @@ Vtx *func_15140190(u8 *actor, s16 view) {
     } else {
         return NULL;
     }
-    points[0][2] = 0.0f;
     points[0][0] = *(f32 *)(actor + 0x2C);
+    points[0][2] = 0.0f;
     points[0][1] = *(f32 *)(actor + 0x30);
     points[1][0] = -*(f32 *)(actor + 0x2C);
     points[1][1] = *(f32 *)(actor + 0x30);

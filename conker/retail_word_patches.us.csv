@@ -7656,11 +7656,10 @@ generated_B3020,func_1508B2A8,0x048,0xA04A0036,0xA06A0036,-,-,Normalize complete
 generated_B3020,func_1508B2A8,0x0F8,0x308200FF,0x308300FF,-,-,Normalize complete visitor masked neighbor temporary from v0 to v1,,,false
 generated_B3020,func_1508B2A8,0x0FC,0x000258C3,0x000358C3,-,-,Normalize complete visitor masked neighbor temporary from v0 to v1,,,false
 generated_B3020,func_1508B2A8,0x108,0x304E0003,0x306E0003,-,-,Normalize complete visitor masked neighbor temporary from v0 to v1,,,false
-game_169510,func_15140190,0x0B4,0x02402025,0xC624002C,-,-,Normalize cached quad first corner independent setup schedule,,,false
-game_169510,func_15140190,0x0B8,0xE7B40060,0x02402025,-,-,Normalize cached quad first corner independent setup schedule,,,false
-game_169510,func_15140190,0x0BC,0xC624002C,0xE7A40058,-,-,Normalize cached quad first corner independent setup schedule,,,false
-game_169510,func_15140190,0x0C0,0xE7A40058,0xC6260030,-,-,Normalize cached quad first corner independent setup schedule,,,false
-game_169510,func_15140190,0x0C4,0xC6260030,0xE7B40060,-,-,Normalize cached quad first corner independent setup schedule,,,false
+game_169510,func_15140190,0x0B0,0xC624002C,0x27B20088,-,-,Restore independent matrix address and first corner scheduling,,,false
+game_169510,func_15140190,0x0B4,0x27B20088,0xC624002C,-,-,Restore independent matrix address and first corner scheduling,,,false
+game_169510,func_15140190,0x0B8,0xE7B40060,0x02402025,-,-,Restore independent matrix address and first corner scheduling,,,false
+game_169510,func_15140190,0x0C4,0x02402025,0xE7B40060,-,-,Restore independent matrix address and first corner scheduling,,,false
 game_16DC80,func_151407D0,0x06C,0x1040000C,0x1040000D,-,-,Normalize payload copy closed success join schedule,,,false
 game_16DC80,func_151407D0,0x098,0x10000003,0xA08D0059,-,-,Normalize payload copy closed success join schedule,,,false
 game_16DC80,func_151407D0,0x09C,0xA08D0059,0x10000003,-,-,Normalize payload copy closed success join schedule,,,false
