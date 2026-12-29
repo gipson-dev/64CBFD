@@ -1248,6 +1248,7 @@ s32 func_1518EF54(BlendedDualPointMotion1518EF54 *motion) {
         u8 retained00[0x4C];
         f32 blend;
     } *payload = (void *)((u8 *)motion + 0x110);
+    f32 x, y, z;
     f32 damping = motion->damping;
     f32 step;
     f32 dx, dy, dz;
@@ -1265,9 +1266,14 @@ s32 func_1518EF54(BlendedDualPointMotion1518EF54 *motion) {
     motion->endPoint[0] += dx;
     motion->endPoint[1] += dy;
     motion->endPoint[2] += dz;
-    motion->endPoint[0] = motion->position[0] + (motion->endPoint[0] - motion->position[0]) * motion->blend;
-    motion->endPoint[1] = motion->position[1] + (motion->endPoint[1] - motion->position[1]) * payload->blend;
-    motion->endPoint[2] = motion->position[2] + (motion->endPoint[2] - motion->position[2]) * payload->blend;
+
+    /* Blend from the advanced position. Y and Z first recover the retail FPR allocation. */
+    y = motion->position[1];
+    z = motion->position[2];
+    x = motion->position[0];
+    motion->endPoint[0] = x + (motion->endPoint[0] - x) * motion->blend;
+    motion->endPoint[1] = y + (motion->endPoint[1] - y) * payload->blend;
+    motion->endPoint[2] = z + (motion->endPoint[2] - z) * payload->blend;
     return 1;
 }
 

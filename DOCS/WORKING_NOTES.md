@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game blended endpoints - 2026-12-29
+
+[Note 4831](WORKING_NOTES/4831-game-blended-endpoints-20261229.md) reduces advanceBlendedEndpoints from 51 to five guards. Game has 71,043 guard rows and 4,428 of 5,246 direct matches (84.41%). Overall, 5,049 of 5,919 match directly (85.30%) and 870 use guards. Of 78,198 rows, 74,696 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game cached quad scheduling - 2026-12-29
 
 [Note 4830](WORKING_NOTES/4830-game-cached-quad-scheduling-20261229.md) reduces buildCachedActorQuad from five to four guards. Game has 71,089 guard rows and 4,428 of 5,246 direct matches (84.41%). Overall, 5,049 of 5,919 match directly (85.30%) and 870 use guards. Of 78,244 rows, 74,742 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
