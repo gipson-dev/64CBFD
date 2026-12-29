@@ -1269,5 +1269,6 @@
 #define func_1515E278 shadePointColor
 #define func_15114F44 validatePointerListsAndPublishValues
 #define func_15007558 writeEepromSettingsPacket
+#define func_1515AA84 spawnRandomLifetimeEffect
 
 #endif

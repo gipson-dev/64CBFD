@@ -1306,27 +1306,25 @@ void func_1515A974(u8 * volatile owner, s32 unused) {
 }
 
 /* Submit the position and retained owner state with a randomized lifetime. */
-void func_1515AA84(u8 * volatile owner,
+void func_1515AA84(u8 *owner,
         PayloadVector1515AA84 *position, f32 scalar, s32 unused3) {
     ExtendedRandomPayload1515AA84 payload;
-    u8 *ownerAfter;
     LifetimeRange1515AA84 *range;
     u32 random;
-    u8 * record;
-    u16 lifetime;
+    u8 *record;
 
     payload.zero = 0.0f;
     payload.position = *position;
     payload.scalar = scalar;
     payload.ownerState = *(OwnerState1515AA84 *)(owner + 0x84);
     random = func_150ADA20();
-    ownerAfter = owner;
-    range = (LifetimeRange1515AA84 *)(ownerAfter + 0x80);
-    lifetime = random % (range->rangeMinusOne + 1U) + range->minimum;
-    record = (u8 *)func_15149130((s16)lifetime,
+    /* Subtract the negative offset so IDO forms the +0x80 range address once. */
+    range = (LifetimeRange1515AA84 *)((size_t)owner - (-0x80));
+    record = (u8 *)func_15149130(
+        (s16)(random % (range->rangeMinusOne + 1U) + range->minimum),
         -1, 0x3F, -1, 1, 0, (void *)0x3C,
-        ownerAfter[0xC], ownerAfter[1]);
+        owner[0xC], owner[1]);
     if (record != NULL) {
-        memcpy((u8 *)record + 0x28, &payload, sizeof(payload));
+        memcpy(record + 0x28, &payload, sizeof(payload));
     }
 }
