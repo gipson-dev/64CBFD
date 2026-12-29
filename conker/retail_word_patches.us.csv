@@ -18096,30 +18096,27 @@ generated_1B8F40,func_1518BD60,0x2F0,0x448D9000,0x448E9000,-,-,Normalize proved 
 generated_1B8F40,func_1518BD60,0x304,0x326E00FF,0x326F00FF,-,-,Normalize proved owner-pair register roles and private setup schedule,,,false
 generated_1B8F40,func_1518BD60,0x308,0x29C10002,0x29E10002,-,-,Normalize proved owner-pair register roles and private setup schedule,,,false
 generated_1B8F40,func_1518BD60,0x310,0x01C09825,0x01E09825,-,-,Normalize proved owner-pair register roles and private setup schedule,,,false
-generated_CDE80,func_150A24C0,0x030,0x920D0017,0x92020017,-,-,Normalize record-state service temporary register allocation,,,false
-generated_CDE80,func_150A24C0,0x044,0x920D0017,0x92020017,-,-,Normalize record-state service temporary register allocation,,,false
-generated_CDE80,func_150A24C0,0x060,0x860C0002,0x86190002,-,-,Normalize record-state service temporary register allocation,,,false
-generated_CDE80,func_150A24C0,0x06C,0xAFAD0010,0xAFA20010,-,-,Normalize record-state service temporary register allocation,,,false
+generated_CDE80,func_150A24C0,0x030,0x920C0017,0x92020017,-,-,Normalize record-state service temporary register allocation,,,false
+generated_CDE80,func_150A24C0,0x044,0x920C0017,0x92020017,-,-,Normalize record-state service temporary register allocation,,,false
+generated_CDE80,func_150A24C0,0x060,0x860D0002,0x86190002,-,-,Normalize record-state service temporary register allocation,,,false
+generated_CDE80,func_150A24C0,0x06C,0xAFAC0010,0xAFA20010,-,-,Normalize record-state service temporary register allocation,,,false
 generated_CDE80,func_150A24C0,0x070,0x860E0006,0x860D0006,-,-,Normalize record-state service temporary register allocation,,,false
 generated_CDE80,func_150A24C0,0x074,0x8FAF0044,0x8FAE0044,-,-,Normalize record-state service temporary register allocation,,,false
 generated_CDE80,func_150A24C0,0x078,0x30F900FF,0x30F800FF,-,-,Normalize record-state service temporary register allocation,,,false
 generated_CDE80,func_150A24C0,0x07C,0x000AC100,0x000A6100,-,-,Normalize record-state service temporary register allocation,,,false
 generated_CDE80,func_150A24C0,0x080,0x03203825,0x03003825,-,-,Normalize record-state service temporary register allocation,,,false
-generated_CDE80,func_150A24C0,0x094,0x01982821,0x032C2821,-,-,Normalize record-state service temporary register allocation,,,false
+generated_CDE80,func_150A24C0,0x094,0x01B82821,0x032C2821,-,-,Normalize record-state service temporary register allocation,,,false
 generated_CDE80,func_150A24C0,0x098,0xAFAE0014,0xAFAD0014,-,-,Normalize record-state service temporary register allocation,,,false
 generated_CDE80,func_150A24C0,0x0A0,0xAFAF0018,0xAFAE0018,-,-,Normalize record-state service temporary register allocation,,,false
 generated_CDE80,func_150A24C0,0x0B0,0x92180017,0x920F0017,-,-,Normalize record-state service temporary register allocation,,,false
 generated_CDE80,func_150A24C0,0x0B8,0x0002CA00,0x0002C200,-,-,Normalize record-state service temporary register allocation,,,false
 generated_CDE80,func_150A24C0,0x0BC,0x53010011,0x51E10011,-,-,Normalize record-state service temporary register allocation,,,false
-generated_CDE80,func_150A24C0,0x0C4,0x8E0E001C,0x8E0C001C,-,-,Normalize record-state service temporary register allocation,,,false
-generated_CDE80,func_150A24C0,0x0CC,0x372D00F0,0x371900F0,-,-,Normalize record-state service temporary register allocation,,,false
-generated_CDE80,func_150A24C0,0x0D0,0x01C17824,0x01816824,-,-,Normalize record-state service temporary register allocation,,,false
-generated_CDE80,func_150A24C0,0x0D4,0x01AFC025,0x032D7025,-,-,Normalize record-state service temporary register allocation,,,false
-generated_CDE80,func_150A24C0,0x0DC,0xAE18001C,0xAE0E001C,-,-,Normalize record-state service temporary register allocation,,,false
-generated_CDE80,func_150A24C0,0x0E8,0x00802825,0x00801025,-,-,Normalize record-state service temporary register allocation,,,false
-generated_CDE80,func_150A24C0,0x0EC,0x24050002,0x24020002,-,-,Normalize record-state service temporary register allocation,,,false
-generated_CDE80,func_150A24C0,0x0F4,0x0061C824,0x00617824,-,-,Normalize record-state service temporary register allocation,,,false
-generated_CDE80,func_150A24C0,0x0F8,0x03257025,0x01E2C025,-,-,Normalize record-state service temporary register allocation,,,false
+generated_CDE80,func_150A24C0,0x0C4,0x8E0F001C,0x8E0C001C,-,-,Normalize record-state service temporary register allocation,,,false
+generated_CDE80,func_150A24C0,0x0CC,0x372E00F0,0x371900F0,-,-,Normalize record-state service temporary register allocation,,,false
+generated_CDE80,func_150A24C0,0x0D0,0x01E1C024,0x01816824,-,-,Normalize record-state service temporary register allocation,,,false
+generated_CDE80,func_150A24C0,0x0D4,0x01D8C825,0x032D7025,-,-,Normalize record-state service temporary register allocation,,,false
+generated_CDE80,func_150A24C0,0x0DC,0xAE19001C,0xAE0E001C,-,-,Normalize record-state service temporary register allocation,,,false
+generated_CDE80,func_150A24C0,0x0F8,0x01E27025,0x01E2C025,-,-,Normalize record-state service temporary register allocation,,,false
 generated_CDE80,func_150A24C0,0x0FC,0xAE0E001C,0xAE18001C,-,-,Normalize record-state service temporary register allocation,,,false
 game_168A90,func_1513B5E0,0x064,0xAFA20070,0x3C160000,-,R_MIPS_HI16:D_80082FA0,Normalize resource-view creator closed register lifetimes and independent schedule,,,false
 game_168A90,func_1513B5E0,0x068,0x8C580000,0x26D60000,-,R_MIPS_LO16:D_80082FA0,Normalize resource-view creator closed register lifetimes and independent schedule,,,false

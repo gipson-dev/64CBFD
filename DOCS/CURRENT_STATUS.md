@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game record-state dispatch - 2026-12-29
+
+[Note 4812](WORKING_NOTES/4812-game-record-state-dispatch-20261229.md) removes three Game guards. Game now uses 71,488 guard rows. Of 78,643 rows overall, 75,141 modify output and 3,502 only check it. The direct count stays at 5,042 of 5,919 (85.18%). All 5,919 linked functions and the US ROM match.
+
 ## Game bounded queue - 2026-12-29
 
 [Note 4811](WORKING_NOTES/4811-game-bounded-queue-direct-20261229.md) removes all 17 guards from the bounded queue append routine. Game now has 4,421 of 5,246 direct matches (84.27%). Overall, 5,042 of 5,919 match directly (85.18%) and 877 use guards. Of 78,646 rows, 75,144 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
