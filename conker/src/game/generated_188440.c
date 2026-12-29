@@ -142,10 +142,11 @@ void func_1515B21C(struct260 *owner) {
     state = (GroundPayload1515AF90 *)((u8 *)owner + 0x28);
     state->zero += state->scale * D_800BE9A4; /* zero is the emission accumulator. */
     if (1.0f < state->zero) {
+        work.descriptor.field0C = 0;
+        work.descriptor.field50 = 0.0f;
         work.descriptor.resource = 47;
         work.descriptor.mode08 = 0xC01;
         work.descriptor.flags = 0x200005;
-        work.descriptor.field0C = 0;
         work.descriptor.field04 = 0;
         work.descriptor.color1A = 0;
         work.descriptor.color19 = 0;
@@ -155,8 +156,8 @@ void func_1515B21C(struct260 *owner) {
         work.descriptor.color15 = 0;
         work.descriptor.color14 = 0;
         work.descriptor.field10 = 0;
-        work.descriptor.alpha = 255;
         work.descriptor.field22 = 0;
+        work.descriptor.alpha = 255;
         work.descriptor.field24 = 0.0f;
         work.descriptor.renderFlags = 0x3207;
         work.descriptor.mode60 = 5;
@@ -166,7 +167,7 @@ void func_1515B21C(struct260 *owner) {
         work.descriptor.position = state->position;
         work.descriptor.field3C = 0.0f;
         work.descriptor.field40 = 0.0f;
-        work.descriptor.field44 = 0.0f;
+        work.payload.upperHeight = state->upperHeight;
         work.descriptor.field1E = 50;
         work.descriptor.field20 = 5;
         work.payload.mode04 = 0;
@@ -174,10 +175,9 @@ void func_1515B21C(struct260 *owner) {
         work.payload.mode18 = 0;
         work.payload.mode19 = 0;
         work.descriptor.field48 = 0.0f;
-        work.descriptor.field50 = 0.0f;
+        work.descriptor.field44 = 0.0f;
         work.payload.initialScale = 1.2000000476837158f;
         work.payload.inverseScale = 0.8333333134651184f;
-        work.payload.upperHeight = state->upperHeight;
         if (func_150ADA20() & 1) work.descriptor.renderFlags |= 0x40;
         if (func_150ADA20() & 1) work.descriptor.renderFlags |= 0x80;
         do {

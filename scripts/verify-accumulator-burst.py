@@ -47,14 +47,15 @@ def main():
     with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
         guards = {int(r["offset"], 0) for r in csv.DictReader(stream)
                   if r["function"] == guest.r.FN}
-    assert not guards.intersection(range(0xB0, 0xD4, 4))
-    assert raw[44:53] == retail[44:53]
+    direct = [*range(41, 53), 54, *range(62, 71), *range(78, 85)]
+    assert len(guards) == 101
+    assert all(i * 4 not in guards and raw[i] == retail[i] for i in direct)
     programs = [("retail", retail), ("raw", raw), ("fitted", fitted)]
     cases = list(guest.corpus())
     for case in cases:
         guest.compare(case, programs)
     print(f"{len(cases)} cases across three streams, {len(guards)} guard rows, "
-          "nine direct descriptor stores, all 246 fitted words exact")
+          f"{len(direct)} protected direct words, all 246 fitted words exact")
 
 
 if __name__ == "__main__":

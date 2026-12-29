@@ -1,0 +1,9 @@
+# Game accumulator scale loads
+
+[emitAccumulatedBursts](../../conker/src/game/generated_188440.c#L136) clears two descriptor fields before assigning the resource, writes the alpha after field22 and captures the upper height before filling the remaining payload fields. No call intervenes. All nine direct stores from [Note 4799](4799-game-accumulator-descriptor-stores-20261228.md) remain direct. Another 20 words now match, bringing direct output to 145 of 246 words with 101 remaining guards. Two rows change only relocation bindings.
+
+The [pool checker](https://github.com/gipson-dev/64CBFD-Tools/blob/77195e99c513fb56601d1367d6f40e2c97de36fc/check_accumulator_burst_1515b21c_pool.py) pins the new body and owner. The two scale loads now use four relocation sites at owner offsets 936 through 948, 16 bytes later. The 64-byte literal pool, all 26 pool references and all 11 neighboring functions were preserved. The checker rejected the prior schedule, a changed store, a changed relocation and a changed literal.
+
+The [regression](../../scripts/verify-accumulator-burst.py) protects all 29 recovered words. All 606 guest cases passed against retail, prior raw, current raw and fitted streams. The connected harness passed 288 cases with original dispatcher and RNG code. The native harness passed 606 cases per profile at -O0, -O2 and -O3 and rejected six mutations. The harnesses used current inputs in place of the archived preflight snapshot. Allocation and terminal deletion remain modeled.
+
+The private object and linked ELF matched the baseline. Production Make preserved all 1,475 object hashes, the ELF, map, linked binary and progress CSV. The US ROM matched all 67,108,864 bytes with SHA-1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`. Assembly retention, alias and Debugger float checks passed. The host port uses the same retail entry and needs no ABI change. Gameplay was not tested.

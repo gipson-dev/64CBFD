@@ -1,5 +1,9 @@
 # Update Log
 
+## Game accumulator scale loads - 2026-12-29
+
+[Note 4880](WORKING_NOTES/4880-game-accumulator-scale-loads-20261229.md) removes 20 guards from emitAccumulatedBursts. Game now has 69,505 of 76,578 guard rows. Overall, 73,727 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,058 direct matches and 861 guarded functions.
+
 ## Game four menu records direct match - 2026-12-29
 
 [Note 4879](WORKING_NOTES/4879-game-four-menu-records-direct-20261229.md) removes all 18 guards from replaceFourMenuRecords. Game now has 69,525 of 76,598 guard rows. Overall, 73,747 rows modify output and 2,851 only check it. All 5,919 converted functions and the US ROM still match, with 5,058 direct matches and 861 guarded functions.
