@@ -94,6 +94,8 @@
 #define func_151EB96C drawFadingHudTextList
 #define func_1509499C buildPackedPointSlots
 #define func_1518CA80 buildParticleRequest
+#define func_150B2EB4 emitAngularParticle
+#define func_150B3188 emitTunedAngularParticle
 #define func_15041508 drawCommandGlyph
 #define func_15178EFC setSlotDisplayState
 #define func_15158D2C dispatchOwnerClassTransitions

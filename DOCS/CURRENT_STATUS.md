@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game angular emitters - 2026-12-29
+
+[Note 4810](WORKING_NOTES/4810-game-angular-emitters-direct-20261229.md) removes all 61 guards from two angular particle emitters. Game now has 4,420 of 5,246 direct matches (84.25%). Overall, 5,041 of 5,919 match directly (85.17%) and 878 use guards. Of 78,663 rows, 75,161 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game particle request builder - 2026-12-29
 
 [Note 4809](WORKING_NOTES/4809-game-particle-request-direct-20261229.md) removes all 45 guards from buildParticleRequest. Game now has 4,418 of 5,246 direct matches (84.22%). Overall, 5,039 of 5,919 match directly (85.13%) and 880 use guards. Of 78,724 rows, 75,222 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.

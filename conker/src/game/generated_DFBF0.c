@@ -325,10 +325,11 @@ s32 func_150B2EB4(s32 source,s16 index,f32 x,f32 y,f32 z,
     descriptor.position[2] = z;
     descriptor.field04 = D_8009FB8C;
     speed = func_150ADA68() * 31.0f + 18.0f;
-    index = (u32)start + (s32)(((60.0f * headingSine) * radius) * extra) - 64U;
+    /* Narrow each angular offset before applying the yaw or pitch bias. */
+    index = (u32)start + (s16)(s32)(((60.0f * headingSine) * radius) * extra) - 64U;
     yawCosine = func_151423D8((u8)(index - 64));
     yawSine = func_151423D8((u8)index);
-    index = (s32)(48.0f * headingCosine) - 20;
+    index = (s16)(s32)(48.0f * headingCosine) - 20;
     pitchCosine = func_151423D8((u8)(index - 64));
     pitchSine = func_151423D8((u8)index);
     horizontal = speed * pitchSine;
@@ -406,10 +407,11 @@ s32 func_150B3188(s32 source,s16 index,f32 x,f32 y,f32 z,
     descriptor.position[2] = z;
     descriptor.field04 = D_8009FBAC;
     speed = func_150ADA68() * speedRange + speedBase;
-    index = (u32)start + (s32)(((yawScale * headingSine) * radius) * extra) - 64U;
+    /* Narrow each angular offset before applying the yaw or pitch bias. */
+    index = (u32)start + (s16)(s32)(((yawScale * headingSine) * radius) * extra) - 64U;
     yawCosine = func_151423D8((u8)(index - 64));
     yawSine = func_151423D8((u8)index);
-    index = (s32)(pitchScale * headingCosine) - 20;
+    index = (s16)(s32)(pitchScale * headingCosine) - 20;
     pitchCosine = func_151423D8((u8)(index - 64));
     pitchSine = func_151423D8((u8)index);
     horizontal = speed * pitchSine;
