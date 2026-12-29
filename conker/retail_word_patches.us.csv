@@ -57279,19 +57279,6 @@ game_14FF90,func_15123A54,0xC98,0x46104480,0x460E4400,-,-,Normalize orbit camera
 game_14FF90,func_15123A54,0xCA4,0xE6120300,0xE6100300,-,-,Normalize orbit camera registers and collision delay slots,,,false
 game_14FF90,func_15123A54,0xCA8,0x46109381,0x460E8481,-,-,Normalize orbit camera registers and collision delay slots,,,false
 game_14FF90,func_15123A54,0xCAC,0x460E7202,0x46129202,-,-,Normalize orbit camera registers and collision delay slots,,,false
-generated_50D80,func_15029BB8,0x2A0,0xA4680004,0xA06A0000,-,-,Normalize sequence audio and effect register allocation and scheduling,,,false
-generated_50D80,func_15029BB8,0x2A4,0xA4680006,0x0009C3C0,-,-,Normalize sequence audio and effect register allocation and scheduling,,,false
-generated_50D80,func_15029BB8,0x2A8,0xA06A0000,0xA06C000E,-,-,Normalize sequence audio and effect register allocation and scheduling,,,false
-generated_50D80,func_15029BB8,0x2AC,0xA06C000E,0x8FAD00D4,-,-,Normalize sequence audio and effect register allocation and scheduling,,,false
-generated_50D80,func_15029BB8,0x2B0,0x8FAD00D4,0xA4680004,-,-,Normalize sequence audio and effect register allocation and scheduling,,,false
-generated_50D80,func_15029BB8,0x2B4,0x0009C3C0,0xA4680006,-,-,Normalize sequence audio and effect register allocation and scheduling,,,false
-generated_50D80,func_15029BB8,0x2B8,0x0309C023,0xA06D0001,-,-,Normalize sequence audio and effect register allocation and scheduling,,,false
-generated_50D80,func_15029BB8,0x2BC,0xA06D0001,0x8FAE00B0,-,-,Normalize sequence audio and effect register allocation and scheduling,,,false
-generated_50D80,func_15029BB8,0x2C0,0x8FAE00B0,0x0309C023,-,-,Normalize sequence audio and effect register allocation and scheduling,,,false
-generated_50D80,func_15029BB8,0x2C8,0x24187D00,0xA46E0008,-,-,Normalize sequence audio and effect register allocation and scheduling,,,false
-generated_50D80,func_15029BB8,0x2CC,0xA46E0008,0x8FAF00B4,-,-,Normalize sequence audio and effect register allocation and scheduling,,,false
-generated_50D80,func_15029BB8,0x2D0,0x8FAF00B4,0xA479000C,-,-,Normalize sequence audio and effect register allocation and scheduling,,,false
-generated_50D80,func_15029BB8,0x2D4,0xA479000C,0x24187D00,-,-,Normalize sequence audio and effect register allocation and scheduling,,,false
 generated_50D80,func_15029BB8,0x664,0x86080002,0x86090002,-,-,Normalize sequence audio and effect register allocation and scheduling,,,false
 generated_50D80,func_15029BB8,0x688,0x24030001,0x24080001,-,-,Normalize sequence audio and effect register allocation and scheduling,,,false
 generated_50D80,func_15029BB8,0x6A8,0x81820004,0x81830004,-,-,Normalize sequence audio and effect register allocation and scheduling,,,false

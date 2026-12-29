@@ -1,0 +1,9 @@
+# Game sequence sound channel
+
+[handleFinalSequenceEvent](../../conker/src/game/generated_50D80.c#L2975) (func_15029BB8) writes the channel immediately after the group in the newly allocated sound state. Both duration fields still receive the same value before the callback can observe the state. This recovers the complete 14-word block at indices 168 through 181, including 13 previously guarded instructions.
+
+IDO now matches 752 of 826 words directly. The 74 remaining adjustments cover animation and effect paths. The 208-byte frame, 59 relocation sites and all ten neighbors were preserved across the normal, event and no-unroll compiler profiles. The normal profile supplies this function. See [Note 3603](3603-game-sequence-handler-match-20261221.md) for the event contract.
+
+The [tools regression](https://github.com/gipson-dev/64CBFD-Tools/blob/fc851c7f14c208a4e237e140517a76aea40dcb3b/tests/test_game_sequence_handler_15029bb8.py) checks both router call sites and the seek argument, selects the normal compact output and independently reconstructs all remaining guards. Run `python3 -B -m unittest tools.tests.test_game_sequence_handler_15029bb8` after building US with the pinned tools. Unpatched MIPS and retail matched over 1,440 scenarios reaching 811 instructions and all 23 helper targets. Native -O0 and -O2 matched 76,876 output bytes each. Wrong channel, volume, flag and rate mutations failed as intended. Providers are modeled and actual audio playback remains untested.
+
+The private object and linked ELF matched the baseline. Production Make preserved all 1,475 object hashes, the ELF, map, linked binary and progress CSV. The US ROM matched all 67,108,864 bytes with SHA-1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`. Assembly retention, alias and Debugger float checks passed. The host port uses the same retail entry and needs no ABI change. Gameplay was not tested.

@@ -3035,9 +3035,9 @@ s32 func_15029BB8(s32 value, s32 channel, s32 parameter, s32 time, s32 group, u8
             if (sound) {
                 sound->sequenceId = D_800C35E8[group];
                 sound->group = group;
+                sound->channel = channel;
                 sound->remaining = duration;
                 sound->duration = duration;
-                sound->channel = channel;
                 sound->fadeIn = fadeIn;
                 sound->fadeOut = fadeOut;
                 sound->volume = volume * 0x7FFF >> 8;
