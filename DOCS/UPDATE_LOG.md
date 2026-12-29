@@ -1,5 +1,9 @@
 # Update Log
 
+## Game material tile transition - 2026-12-29
+
+[Note 4814](WORKING_NOTES/4814-game-material-tile-transition-direct-20261229.md) removes all 16 guards from updateMaterialTileTransition. Game now has 4,422 of 5,246 direct matches (84.29%). Overall, 5,043 of 5,919 match directly (85.20%) and 876 use guards. Of 78,618 rows, 75,116 modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.
+
 ## Game route neighbor registers - 2026-12-29
 
 [Note 4813](WORKING_NOTES/4813-game-route-neighbor-registers-20261229.md) removes nine more guards from selectRouteNeighbor. Game uses 71,479 guard rows. Overall, 75,132 of 78,634 rows modify output and 3,502 only check it. All 5,919 converted functions and the US ROM match.

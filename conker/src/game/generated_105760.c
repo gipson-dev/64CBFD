@@ -81,8 +81,8 @@ s32 func_150D83D8(u8 *material, u8 *actor) {
             counter = *(s32 *)(material + 0x3C);
             break;
         case 3:
-            counter = (s32)((u32)*(s32 *)(material + 0x3C) - ((u32)D_800BE9E4 << 2));
-            *(s32 *)(material + 0x3C) = counter;
+            *(u32 *)(material + 0x3C) -= (u32)D_800BE9E4 << 2;
+            counter = *(s32 *)(material + 0x3C);
             if (counter <= 0) {
                 *(s32 *)(material + 0x3C) = 0;
                 *(s32 *)(material + 0x38) = 4;
