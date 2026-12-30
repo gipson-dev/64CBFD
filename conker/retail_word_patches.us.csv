@@ -46469,16 +46469,6 @@ generated_1C2C60,func_1519A9A4,0x524,0x00005812,0xC42A0000,-,R_MIPS_LO16:D_800BE
 generated_1C2C60,func_1519A9A4,0x528,0x028B6021,0x00005812,-,-,Schedule opacity exit and rebase texture scroll loop,,,false
 generated_1C2C60,func_1519A9A4,0x52C,0xC5840018,0x028B6021,-,-,Schedule opacity exit and rebase texture scroll loop,,,false
 generated_1C2C60,func_1519A9A4,0x530,0x240C2203,0xC5840018,-,-,Schedule opacity exit and rebase texture scroll loop,,,false
-generated_1C2C60,func_1519A9A4,0x56C,0x4600C506,0x152D0002,-,-,Align segment search and child request setup,,,false
-generated_1C2C60,func_1519A9A4,0x570,0x152D0002,0x00404025,-,-,Align segment search and child request setup,,,false
-generated_1C2C60,func_1519A9A4,0x574,0x00404025,0x00004825,-,-,Align segment search and child request setup,,,false
-generated_1C2C60,func_1519A9A4,0x578,0x00004825,0xC624014C,-,-,Align segment search and child request setup,,,false
-generated_1C2C60,func_1519A9A4,0x57C,0xC624014C,0xC6260084,-,-,Align segment search and child request setup,,,false
-generated_1C2C60,func_1519A9A4,0x580,0xC6260084,0x4600C506,-,-,Align segment search and child request setup,,,false
-generated_1C2C60,func_1519A9A4,0x588,0x00002025,0x46062202,-,-,Align segment search and child request setup,,,false
-generated_1C2C60,func_1519A9A4,0x58C,0x46062202,0x00002025,-,-,Align segment search and child request setup,,,false
-generated_1C2C60,func_1519A9A4,0x594,0xE7A800E8,0xE7A800D4,-,-,Align segment search and child request setup,,,false
-generated_1C2C60,func_1519A9A4,0x5B4,0xC7AA00E8,0xC7AA00D4,-,-,Align segment search and child request setup,,,false
 generated_1C2C60,func_1519A9A4,0x5D0,0x4500003B,0x4502003C,-,-,Align segment search and child request setup,,,false
 generated_1C2C60,func_1519A9A4,0x5D4,0x00000000,0x00602025,-,-,Schedule trail interpolation and child setup,,,false
 generated_1C2C60,func_1519A9A4,0x6C0,0x10A20003,0x00602025,-,-,Schedule trail interpolation and child setup,,,false

@@ -2526,12 +2526,13 @@ s32 func_1519A9A4(u8 *owner) {
             TrailMotion1519A9A4 motion;
             RingPoint15199A10 *previous;
             f32 width = 0.0f;
-            f32 distance = 0.0f;
+            f32 distance;
             f32 fraction;
             KinematicVector position;
-            f32 target;
+            s32 found;
             KinematicVector direction;
-            s32 index, found;
+            s32 index;
+            f32 target;
             tail = *(s8 *)(owner + 45);
             next = tail + 1;
             if (next == owner[37]) next = 0;
@@ -2539,9 +2540,10 @@ s32 func_1519A9A4(u8 *owner) {
             /* Retail leaves position and direction unwritten on a miss.
              * Even a valid preset can miss after clipping rounds a tiny
              * final segment to zero. See working notes 3503 and 3504. */
+            index = *(s8 *)(owner + 46);
+            distance = 0.0f;
             found = 0;
             previous = NULL;
-            index = *(s8 *)(owner + 46);
             do {
                 if (--index < 0) index = owner[37] - 1;
                 point = &points[index];
