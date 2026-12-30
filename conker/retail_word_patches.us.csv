@@ -28083,8 +28083,6 @@ game_36680,func_1500AC14,0x120,0x14600002,0x00000000,-,-,Normalize resource-slot
 game_36680,func_1500AC14,0x124,0x00000000,0x0007000D,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
 game_36680,func_1500AC14,0x128,0x0007000D,0x26520001,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
 game_36680,func_1500AC14,0x12c,0x26520001,0x2401000F,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x130,0x26940004,0x26100010,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x134,0x26100010,0x26940004,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
 game_36680,func_1500AC14,0x138,0x1656FFC7,0x1641FFC6,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
 game_36680,func_1500AC14,0x13c,0x26730004,0x26B50004,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
 generated_1228D0,func_150F6178,0x30,0x10000055,0x10000058,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false

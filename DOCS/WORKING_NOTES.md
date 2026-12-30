@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game resource slot increments - 2026-12-29
+
+[Note 4958](WORKING_NOTES/4958-game-resource-slot-increments-20261229.md) reduces initializeResourceSlots from 57 guard rows to 55. Game uses 68,503 rows and the project uses 75,548. All 5,919 converted functions match retail at link time.
+
 ## Game sequence record maximum scan - 2026-12-29
 
 [Note 4957](WORKING_NOTES/4957-game-sequence-record-maximum-20261229.md) reduces updateSequenceRecordMaximum from 39 guard rows to 35. Game uses 68,505 rows and the project uses 75,550. All 5,919 converted functions match retail at link time.

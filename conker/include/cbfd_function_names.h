@@ -1351,6 +1351,7 @@
 #define func_1517E4A8 drawListFlareSprites
 #define func_15174BF0 spawnJitteredGroundParticles
 #define func_151A5660 emitHeightSampledRegionParticles
+#define func_1500AC14 initializeResourceSlots
 #define func_15006590 readEepromSavePage
 #define func_15006BEC writeEepromSaveSlot
 #define func_1510E388 solveTrianglePlaneSlopes

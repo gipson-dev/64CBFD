@@ -619,7 +619,7 @@ void func_1500AC14(void) {
     slot = D_800DDA90;
     preset = D_800BE4A0;
     for (index = 0, outputOffset = 0; index < 15;
-         index++, outputOffset += 4, slot++, preset++) {
+         index++, slot++, outputOffset += 4, preset++) {
         id = preset->id;
         slot->address = 0;
         slot->pending = NULL;
