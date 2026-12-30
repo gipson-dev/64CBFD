@@ -649,7 +649,13 @@ void func_1500AD84(s32 slot, u32 preset, u32 options) {
     u8 *channelValue = &D_800DDBD0[slot];
     u32 savedOptions = options;
     s16 value;
+    s16 first, second;
+    s16 *pair;
     ChannelPreset36680 *entry;
+
+    /* IDO folds this jump and saves options before testing the preset. */
+    goto checkPreset;
+checkPreset:
     if (preset != 255) {
         entry = &D_80095CE0[preset];
         options = entry->flags;
@@ -663,8 +669,11 @@ void func_1500AD84(s32 slot, u32 preset, u32 options) {
             D_800DDBE0[slot] = 0;
         }
         D_800DDBF0[slot] = (options & 0x80) ? 2 : 1;
-        D_800BE438[slot][0] = entry->first;
-        D_800BE438[slot][1] = entry->second;
+        pair = D_800BE438[slot];
+        first = entry->first;
+        second = entry->second;
+        pair[0] = first;
+        pair[1] = second;
         D_800DDBC0[slot] = preset;
         D_800DDC80[slot] = savedOptions & 0x7F;
         if (savedOptions & 0x80) D_800DDC00 |= 1U << slot;

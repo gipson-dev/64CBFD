@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Game channel preset initialization - 2026-12-30
+
+[Note 5142](WORKING_NOTES/5142-game-channel-preset-20261230.md) removes 11 guards from `initializeChannelPreset`.
+Game has 63,637 rows across 756 guarded functions. Overall 5,114 functions
+match without guards and 805 use 70,523 rows.
+
 ## Game effect curve age reload - 2026-12-30
 
 [Note 5141](WORKING_NOTES/5141-game-effect-curve-age-20261230.md) removes two more guards from `updateEffectCurve`.

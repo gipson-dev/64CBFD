@@ -36,7 +36,12 @@ def verify(tmp):
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [row for row in csv.DictReader(stream) if row["function"] == NAME]
     offsets = [i for i in range(0, 388, 4) if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert len(offsets) == 47 and offsets == [int(row["offset"], 0) for row in rows]
+    assert len(offsets) == 36 and offsets == [int(row["offset"], 0) for row in rows]
+    # Preset test and option-bit update now come straight from IDO.
+    assert raw[4:12] == fitted[4:12] and raw[224:252] == fitted[224:252]
+    # The first coefficient at word 45 now uses t0 instead of t9.
+    assert raw[180:184] == bytes.fromhex("a4480000")
+    assert fitted[180:184] == bytes.fromhex("a4590000")
     for i, row in zip(offsets, rows):
         assert row["expected_relocations"] == relocations(refs, i)
         assert row["replacement_relocations"] == relocations(bindings, i)
@@ -68,7 +73,7 @@ def verify(tmp):
         assert guest.public(candidate.memory) == guest.public(guest.reference(case, candidate.initial))
         visited.update(candidate.visits)
     assert set(range(symbols[NAME], symbols[NAME] + 388, 4)) <= visited
-    print("97 words verified, 47 guards, channel loop call and 3240 ordered access comparisons")
+    print("97 words verified, 36 guards, channel loop call and 3240 ordered access comparisons")
 
 
 if __name__ == "__main__":
