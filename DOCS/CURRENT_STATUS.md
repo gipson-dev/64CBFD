@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game attachment history registers - 2026-12-29
+
+[Note 4984](WORKING_NOTES/4984-game-attachment-history-registers-20261229.md) reduces drawAttachmentHistoryStrip from 399 guards to 393. Game uses 67,789 rows and the project uses 74,834. All 5,919 converted functions match retail at link time.
+
 ## Game reflection mode registers - 2026-12-29
 
 [Note 4983](WORKING_NOTES/4983-game-reflection-mode-registers-20261229.md) reduces reflectMatricesAndFade from 238 guards to 230. Game uses 67,795 rows and the project uses 74,840. All 5,919 converted functions match retail at link time.

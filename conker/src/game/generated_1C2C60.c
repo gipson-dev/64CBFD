@@ -1025,7 +1025,8 @@ Gfx *func_15197148(u8 *owner, Gfx *output, s16 view) {
                 previous = *(s8 *)(owner + 0x2E) - 1;
                 if (previous < 0) previous = owner[0x25] - 1;
                 index = previous - 1;
-                if (index < 0) index = owner[0x25] - 1;
+                /* Keep the wrap test explicit for IDO register allocation. */
+                if ((index < 0) != 0) index = owner[0x25] - 1;
                 previousPosition = entries[previous].point;
                 entry = &entries[index];
                 position = entry->point;

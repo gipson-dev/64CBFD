@@ -19,6 +19,7 @@
 #define func_150417AC drawTextAndInlineIcons
 #define func_151A3BE4 drawCameraFacingRingRibbon
 #define func_151787AC updateTrackerMotionAndVisibility
+#define func_15197148 drawAttachmentHistoryStrip
 #define func_15034F30 reflectMatricesAndFade
 #define func_1501CE54 updateSequenceRecordMaximum
 #define func_15029BB8 handleFinalSequenceEvent
