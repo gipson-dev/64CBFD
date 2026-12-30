@@ -1270,14 +1270,18 @@ void func_151A24A8(u8 *effect) {
         effect[0x3F] = parameters[9] * time;
     }
     if (time < parameters[10]) {
-        u32 increment = parameters[11] * (u32)D_800BE9E4;
+        /* Sample the step once. Both dimensions wrap at 16 bits. */
+        s16 increment = (s16)(parameters[11] * (u32)D_800BE9E4);
 
         *(s16 *)(effect + 0x34) += increment;
         *(s16 *)(effect + 0x36) += increment;
+        /* IDO folds this jump and reloads time after both stores. */
+        goto refreshTime;
+refreshTime:
         time = *(s16 *)(effect + 0x38);
     }
     if (time < parameters[6]) {
-        s32 colour;
+        u16 colour;
 
         effect[0x2F] = 0x13;
         *(u16 *)(effect + 0x44) |= 0x101;
@@ -1306,10 +1310,14 @@ void func_151A25E0(u8 *effect) {
         effect[0x3F] = parameters[9] * time;
     }
     if (time < parameters[10]) {
-        u32 increment = parameters[11] * (u32)D_800BE9E4;
+        /* Sample the step once. Both dimensions wrap at 16 bits. */
+        s16 increment = (s16)(parameters[11] * (u32)D_800BE9E4);
 
         *(s16 *)(effect + 0x34) += increment;
         *(s16 *)(effect + 0x36) += increment;
+        /* IDO folds this jump and reloads time after both stores. */
+        goto refreshTime;
+refreshTime:
         time = *(s16 *)(effect + 0x38);
     }
     if (time < parameters[12]) {

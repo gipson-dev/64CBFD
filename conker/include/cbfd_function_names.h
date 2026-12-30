@@ -163,6 +163,8 @@
 #define func_150F34F4 updateActorInputMovement
 #define func_1501BBB8 pollControllerInputs
 #define func_151A175C updateEffectCurve
+#define func_151A24A8 updateEffectColourTransition
+#define func_151A25E0 updateEffectLifetimeGrowth
 #define func_15114B94 releaseRecordAndTrimTail
 #define func_1515D6D0 emitViewCoefficients
 #define func_150D3FD4 clipAndTaperLinkTrail

@@ -1,5 +1,11 @@
 # Working Notes
 
+## Game effect ramps - 2026-12-30
+
+[Note 5140](WORKING_NOTES/5140-game-effect-ramps-20261230.md) removes 52 guards from two lifetime callbacks.
+Game has 63,650 rows across 756 guarded functions. Overall 5,114 functions
+match without guards and 805 use 70,536 rows.
+
 ## Game mesh projection - 2026-12-30
 
 [Note 5139](WORKING_NOTES/5139-game-mesh-projection-20261230.md) removes five guards from `projectMeshTextureCoordinates`.
