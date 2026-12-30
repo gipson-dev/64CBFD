@@ -140,11 +140,11 @@ void func_15189A00(MotionEffect15189900 *effect) {
     effect->elapsed += (effect->descriptor.rate + func_150ADA68() * effect->descriptor.rateRange) * D_800BE9A4;
     if (effect->elapsed > 1.0f) {
         baseline = effect->baselineY;
-        payload.floor = D_800A73A4;
         request.active = 1;
         request.mode = 5;
         payload.width = 16;
         payload.height = 15;
+        payload.floor = D_800A73A4;
         payload.flags = 72;
         payload.kind = 3;
         payload.channel = 255;
@@ -163,7 +163,12 @@ void func_15189A00(MotionEffect15189900 *effect) {
             request.x = effect->descriptor.positionX + fraction * effect->descriptor.velocityX;
             request.y = effect->descriptor.positionY + fraction * effect->descriptor.velocityY;
             request.z = effect->descriptor.positionZ + fraction * effect->descriptor.velocityZ;
+            /* Finish each field store before drawing the next random value. */
+            goto drawGravity;
+drawGravity:
             payload.gravity = func_150ADA68() * effect->descriptor.gravityRange + effect->descriptor.gravity;
+            goto drawYaw;
+drawYaw:
             yaw = effect->descriptor.yaw - (u32)func_150ADA20() % (effect->descriptor.yawRange * 2 + 1) - -effect->descriptor.yawRange;
             pitch = (u32)func_150ADA20() % (effect->descriptor.pitchRange + 1) + effect->descriptor.pitch;
             speed = func_150ADA68() * effect->descriptor.speedRange + effect->descriptor.speed;
@@ -174,6 +179,8 @@ void func_15189A00(MotionEffect15189900 *effect) {
             payload.vx = speed * sinPitch * cosYaw;
             payload.vy = -speed * cosPitch;
             payload.vz = speed * sinPitch * sinYaw;
+            goto drawThreshold;
+drawThreshold:
             payload.threshold = func_150ADA68() * effect->descriptor.thresholdRange + effect->descriptor.threshold;
             payload.alpha = (u32)func_150ADA20() % (effect->descriptor.alphaRange + 1) + effect->descriptor.alpha;
             request.duration = (u32)func_150ADA20() % (effect->descriptor.durationRange + 1) + effect->descriptor.duration;

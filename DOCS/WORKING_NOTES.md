@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game motion emitter scheduling - 2026-12-30
+
+[Note 5038](WORKING_NOTES/5038-game-motion-emitter-scheduling-20261230.md) removes 15 guards from `func_15189A00`. Game uses 66,029 rows and the project uses 72,941. All 5,919 converted functions match retail at link time.
+
 ## Game region five scheduling - 2026-12-30
 
 [Note 5037](WORKING_NOTES/5037-game-region-five-scheduling-20261230.md) removes seven guards from `func_1500DE88`. Game uses 66,044 rows and the project uses 72,956. All 5,919 converted functions match retail at link time.
