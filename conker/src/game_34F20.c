@@ -158,7 +158,8 @@ void func_15007B3C(void) {
     func_150163D0(D_800BE9F0);
     func_150092DC();
     func_15000AD0(D_800BE9F0);
-    if (D_800BE9F0 == 29)
+    /* Explicit scene test preserves IDO register allocation through setup. */
+    if ((D_800BE9F0 == 29) != 0)
         func_151E81EC();
     func_1500E470(D_800BE9F0);
     func_15009150(D_800BE9F0);

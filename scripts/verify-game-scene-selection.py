@@ -42,12 +42,22 @@ def verify(tmp):
     assert struct.pack(">426I", *linked) == elf[pos:pos+1704]
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         offsets = [int(r["offset"], 0) for r in csv.DictReader(stream) if r["function"] == NAME]
-    assert len(offsets) == 49
+    assert len(offsets) == 27
     assert [4*i for i in range(426) if words[i] != linked[i]] == offsets
     # The entire changed block, including both calls, must come straight from IDO.
     window = struct.pack(">426I", *words)[BEGIN-ENTRY:END-ENTRY]
     assert window == elf[pos+BEGIN-ENTRY:pos+END-ENTRY]
-    SceneInitializationTest().test_scene_initialization()
+    # The raw switch uses text-relative offsets. Confirm that all destinations
+    # resolve to the table installed in the guest fixture.
+    from tools.experiments.game_actor_classifier_candidates import sections
+    from tools.pad_generated_object import parse_object
+    pool = sections(raw)[".rodata"][1]
+    start = parse_object(raw)[1][NAME]["value"]
+    table = struct.pack(">45I", *(ENTRY + i - start for i in struct.unpack_from(">45I", pool)))
+    assert table == (GAME / "conker.us.bin").read_bytes()[0x23A510:0x23A5C4]
+    test = SceneInitializationTest()
+    traces = test.replay()
+    assert len(traces) == 132 and test.replay(struct.pack(">426I", *words)) == traces
     return window
 
 
@@ -83,7 +93,11 @@ def guest(window):
 
 DRIVER = r"""
 #include <ultra64.h>
-static s32 stage, first, second;
+static s32 stage, first, second, D_800BE9F0, calls;
+static void func_151E81EC(void) { calls++; }
+static void checkScene(void) {
+@scene
+}
 static void func_15013000(void) { stage = 1; }
 static void func_1507DFE4(s32 a, s32 b) { stage++; first = a; second = b; }
 static void check(s32 selection, s32 savedSelection) {
@@ -91,6 +105,11 @@ static void check(s32 selection, s32 savedSelection) {
 }
 static int run(void) {
     s32 saved, chosen;
+    for (D_800BE9F0 = 0; D_800BE9F0 < 66; D_800BE9F0++) {
+        calls = 0;
+        checkScene();
+        if (calls != (D_800BE9F0 == 29)) return 3;
+    }
     for (saved = 0; saved < 256; saved++) for (chosen = -1; chosen < 256; chosen++) {
         stage = 0;
         check(chosen, saved);
@@ -105,10 +124,17 @@ static int run(void) {
 def native(tmp):
     source = (GAME / SOURCE).read_text().split("void func_15007B3C(void) {", 1)[1]
     window = source[source.index("    func_15013000();"):source.index("    func_151E562C();")]
+    begin = source.index("    func_15000AD0(D_800BE9F0);")
+    scene = source[source.index("\n", begin)+1:source.index("    func_1500E470(", begin)]
+    assert scene.count("== 29") == 1
     path, exe = tmp / "selection.c", tmp / "selection"
     for opt in ("-O0", "-O2", "-O3"):
-        for variant, expected in [(window, 0), (window.replace("savedSelection - 1", "savedSelection"), 2)]:
-            path.write_text(DRIVER.replace("@window", variant) + START)
+        for variant, gate, expected in (
+            (window, scene, 0),
+            (window.replace("savedSelection - 1", "savedSelection"), scene, 2),
+            (window, scene.replace("== 29", "== 28"), 3),
+        ):
+            path.write_text(DRIVER.replace("@window", variant).replace("@scene", gate) + START)
             subprocess.run(native_command(opt) + ["-mstackrealign", str(path), "-o", str(exe)],
                            cwd=GAME.parent, check=True)
             assert subprocess.run([exe]).returncode == expected

@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game scene gate scheduling - 2026-12-29
+
+[Note 4987](WORKING_NOTES/4987-game-scene-gate-scheduling-20261229.md) reduces initializeRequestedScene from 49 guards to 27. Game uses 67,745 rows and the project uses 74,717. All 5,919 converted functions match retail at link time.
+
 ## Init float precision scheduling - 2026-12-29
 
 [Note 4986](WORKING_NOTES/4986-init-float-precision-scheduling-20261229.md) reduces formatInitFloatingPoint from 176 guards to 103. Init uses 6,972 rows and the project uses 74,739. All 5,919 converted functions match retail at link time.
