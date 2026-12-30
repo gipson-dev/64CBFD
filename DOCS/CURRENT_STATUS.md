@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Game menu action dispatch - 2026-12-30
+
+[Note 5134](WORKING_NOTES/5134-game-menu-action-schedule-20261230.md) reduces `dispatchSelectedMenuAction` from 40 guards to 21.
+Game uses 63,795 rows across 757 functions. Across all sections,
+806 functions use 70,681 rows and 5,113 match without guards.
+
 ## Game mode 1 point generation - 2026-12-30
 
 [Note 5133](WORKING_NOTES/5133-game-mode-one-points-20261230.md) reduces `buildModeOnePoints` from ten guards to three.

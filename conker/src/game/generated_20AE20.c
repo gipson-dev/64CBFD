@@ -2279,15 +2279,20 @@ void func_151E4BD8(void) {
     s8 action;
     s8 multiplePlayers = 0;
     s32 sequence;
+    s8 *entries;
 
     D_8008FE2C = 0;
     D_800BEAC1 = 0;
     D_8008FDA4 = 0;
+    entries = D_800AB68C;
     menu = D_8008FDD4;
     D_800E0A90 = 0;
-    action = D_800AB68C[menu[0x42] * 10 + 7];
+    action = entries[menu[0x42] * 10 + 7];
     D_8008FDC0 &= 0xF369;
-    if (D_800AB68C[menu[0x42] * 10 + 5] >= 0) {
+    /* The button mask can change the selector. Read it again for the player gate. */
+    goto checkPlayers;
+checkPlayers:
+    if (entries[menu[0x42] * 10 + 5] >= 0) {
         if (D_800E0AC0[0] == 1) multiplePlayers++;
         if (D_800E0AC1 == 1) multiplePlayers++;
         if (D_800E0AC2 == 1) multiplePlayers++;
