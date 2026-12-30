@@ -1,5 +1,11 @@
 # Working Notes
 
+## Game context-2 entity heights - 2026-12-30
+
+[Note 5130](WORKING_NOTES/5130-game-context2-entity-heights-direct-20261230.md) removes all ten guards from the lowest and highest
+context-2 entity triangle queries. Game uses 63,837 rows across 757 functions.
+Across all sections, 806 functions use 70,723 rows and 5,113 match without guards.
+
 ## Game timed attachment trails - 2026-12-30
 
 [Note 5129](WORKING_NOTES/5129-game-timed-attachment-trails-direct-20261230.md) removes the last five guards from `updateTimedAttachmentTrails`.

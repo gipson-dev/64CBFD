@@ -710,11 +710,12 @@ s32 func_15045880(f32 *position, f32 threshold, s32 *input, HeightResult71820 *r
             result->metadata = entity->metadata;
         }
         result->flags |= 6;
+        goto reloadEntity;
+reloadEntity:
         /* Retail reloads both entity operands after the result publications. */
         entityIndex = candidate->padC;
         if ((D_800DBEF4[entityIndex].flags & 0x80) == 0x80) {
-            u8 *entityFlags = &result->flags;
-            *entityFlags |= 1;
+            result->flags |= 1;
         }
         result->state = 2;
         if (result->height <= threshold) {
@@ -773,11 +774,12 @@ s32 func_15045AE4(f32 *position, f32 threshold, s32 *input, HeightResult71820 *r
             result->metadata = entity->metadata;
         }
         result->flags |= 6;
+        goto reloadEntity;
+reloadEntity:
         /* This context also reloads both entity operands after publication. */
         entityIndex = candidate->padC;
         if ((D_800DBEF4[entityIndex].flags & 0x80) == 0x80) {
-            u8 *entityFlags = &result->flags;
-            *entityFlags |= 1;
+            result->flags |= 1;
         }
         result->state = 2;
         if (threshold <= result->height) {

@@ -60,7 +60,7 @@ def verify(raw):
 
 
 
-def verify_entity_pair(raw, oracle, size, counts):
+def verify_entity_pair(raw, oracle, size):
     elf = (GAME / "build/conker.us.elf").read_bytes()
     symbols = {n: row[1] for _, n, row, _ in symbol_rows(elf) if n}
     for kind, function in enumerate(oracle.FUNCTIONS):
@@ -71,27 +71,9 @@ def verify_entity_pair(raw, oracle, size, counts):
         assert struct.unpack_from(">I", code, 0)[0] == 0x27BDFFD8
         for index, op in ((18, 0xAFA00020), (31, 0x8FA00020)):
             assert struct.unpack_from(">I", code, 4 * index)[0] & 0xFFE0FFFF == op
-        offsets = [i for i in range(0, size, 4)
-                   if code[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
+        assert (code, refs) == (fitted, bindings)
         with (GAME / "retail_word_patches.us.csv").open() as stream:
-            rows = [r for r in csv.DictReader(stream) if r["function"] == function]
-        # Both pairs now match through the last vertex store and loop delay slot.
-        assert code[:84 * 4] == fitted[:84 * 4]
-        assert len(offsets) == counts[kind]
-        if oracle is entity:
-            assert (code, refs) == (fitted, bindings) and not rows
-        else:
-            # IDO prepares the independent 0x80 mask four instructions early.
-            assert refs == bindings and offsets == [4 * i for i in range(114, 119)]
-            early = struct.unpack_from(">5I", code, 114 * 4)
-            assert early[0] == 0x24010080
-            assert early[1:] + early[:1] == struct.unpack_from(">5I", fitted, 114 * 4)
-        assert [int(r["offset"], 0) for r in rows] == offsets
-        for offset, row in zip(offsets, rows):
-            for data, table, field in ((code, refs, "expected"), (fitted, bindings, "replacement")):
-                assert int(row[field], 0) == int.from_bytes(data[offset:offset+4], "big")
-                names = ";".join(f"{t}:{n}" for t, n in table.get(offset, []))
-                assert row[field + "_relocations"] == (names or "-")
+            assert not any(row["function"] == function for row in csv.DictReader(stream))
 
         entry = oracle.ENTRIES[kind]
         assert symbols[function] == entry
@@ -106,7 +88,7 @@ def verify_entity_pair(raw, oracle, size, counts):
             machine = oracle.Oracle(words, oracle.fixture(case), case)
             machine.run()
             oracle.check(machine, case)
-        print(function, len(cases), "guest cases,", len(offsets), "guards")
+        print(function, len(cases), "guest cases,", size // 4, "direct words and no guards")
 
 
 if __name__ == "__main__":
@@ -115,5 +97,10 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory(dir="/tmp") as directory:
         raw = compile_owner(Path(directory))
         verify(raw)
-        verify_entity_pair(raw, context2, 612, (5, 5))
-        verify_entity_pair(raw, entity, 580, (0, 0))
+        verify_entity_pair(raw, context2, 612)
+        verify_entity_pair(raw, entity, 580)
+
+        # Exercise both context-2 queries with the live declarations and bodies.
+        from tools.tests import game_context2_height_pair_native as native
+        (Path(directory) / "final-owner.c").write_bytes((GAME / SOURCE).read_bytes())
+        native.main(Path(directory))
