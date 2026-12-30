@@ -991,7 +991,7 @@ Gfx *func_15197148(u8 *owner, Gfx *output, s16 view) {
     f32 crossZ;
     f32 length, scale;
     s16 alpha, u;
-    u32 textureBase;
+    u32 textureVHigh;
 
     if (*(s8 *)(owner + 0x2C) >= 2) {
         func_151D5D60(owner + 0x84, view, (owner[0x25] << 5) + 160, &cursor, NULL);
@@ -1052,14 +1052,14 @@ Gfx *func_15197148(u8 *owner, Gfx *output, s16 view) {
                 normalY = normalY * scale;
                 normalZ = normalZ * scale;
             }
-            textureBase = 0x4000;
+            textureVHigh = 0x47C0;
             alpha = (entry->mark * entry->lifetime) >> 8;
             u = (previousPhase + 256) << 6;
             cursor->v.ob[0] = (s32)(previousPosition.axis[0] + normalX);
             cursor->v.ob[1] = (s32)(previousPosition.axis[1] + normalY);
             cursor->v.ob[2] = (s32)(previousPosition.axis[2] + normalZ);
             cursor->v.tc[0] = u;
-            cursor->v.tc[1] = 0x47C0;
+            cursor->v.tc[1] = textureVHigh;
             cursor->v.cn[0] = 255;
             cursor->v.cn[1] = 255;
             cursor->v.cn[2] = 255;
@@ -1070,7 +1070,7 @@ Gfx *func_15197148(u8 *owner, Gfx *output, s16 view) {
             cursor->v.ob[1] = (s32)(previousPosition.axis[1] - normalY);
             cursor->v.ob[2] = (s32)(previousPosition.axis[2] - normalZ);
             cursor->v.tc[0] = u;
-            cursor->v.tc[1] = textureBase;
+            cursor->v.tc[1] = 0x4000;
             cursor->v.cn[0] = 255;
             cursor->v.cn[1] = 255;
             cursor->v.cn[2] = 255;
@@ -1103,7 +1103,7 @@ Gfx *func_15197148(u8 *owner, Gfx *output, s16 view) {
                 cursor->v.ob[1] = (s32)(position.axis[1] + dy);
                 cursor->v.ob[2] = (s32)(position.axis[2] + dz);
                 cursor->v.tc[0] = u;
-                cursor->v.tc[1] = 0x47C0;
+                cursor->v.tc[1] = textureVHigh;
                 cursor->v.cn[0] = 255;
                 cursor->v.cn[1] = 255;
                 cursor->v.cn[2] = 255;
@@ -1114,7 +1114,7 @@ Gfx *func_15197148(u8 *owner, Gfx *output, s16 view) {
                 cursor->v.ob[1] = (s32)(position.axis[1] - dy);
                 cursor->v.ob[2] = (s32)(position.axis[2] - dz);
                 cursor->v.tc[0] = u;
-                cursor->v.tc[1] = textureBase;
+                cursor->v.tc[1] = 0x4000;
                 cursor->v.cn[0] = 255;
                 cursor->v.cn[1] = 255;
                 cursor->v.cn[2] = 255;
