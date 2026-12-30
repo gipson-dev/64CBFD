@@ -596,6 +596,9 @@ s32 func_150E5810(GroundContact111670 *effect, f32 oldX, f32 oldY, f32 oldZ, f32
         effect->flags &= ~0x6F;
     } else {
         if (triangle != NULL) {
+            /* Keep plane setup after the null test in the IDO schedule. */
+            goto copyTriangle;
+copyTriangle:
             for (i = 0; i < 3; i++) {
                 plane.points[i][0] = triangle[i * 3];
                 plane.points[i][1] = triangle[i * 3 + 1];

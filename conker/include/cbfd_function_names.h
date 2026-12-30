@@ -1452,5 +1452,6 @@
 #define func_15096D78 dispatchCameraScriptCommand
 #define func_150B12FC updateActorTurnMotion
 #define func_151DF574 updateChapterSelector
+#define func_150E5810 resolveEffectGroundContact
 
 #endif
