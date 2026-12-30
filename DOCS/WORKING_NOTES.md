@@ -1,5 +1,11 @@
 # Working Notes
 
+## Game extended resource actor - 2026-12-30
+
+[Note 5135](WORKING_NOTES/5135-game-extended-resource-actor-20261230.md) reduces `createExtendedResourceActor` from 52 guards to 34.
+Game uses 63,777 rows across 757 functions. Across all sections,
+806 functions use 70,663 rows and 5,113 match without guards.
+
 ## Game menu action dispatch - 2026-12-30
 
 [Note 5134](WORKING_NOTES/5134-game-menu-action-schedule-20261230.md) reduces `dispatchSelectedMenuAction` from 40 guards to 21.

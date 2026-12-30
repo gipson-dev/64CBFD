@@ -311,19 +311,22 @@ void *func_1513264C(u8 *descriptor, s32 resource, s32 value,
         *(ExtendedState15F680 *)(result + 0x110) = *state;
     } else {
         /* Retail initializes only these default-state fields. */
+        *(f32 *)(result + 0x110) = D_800A3868;
         *(u32 *)(result + 0x130) = 0;
         result[0x12D] = 0;
         result[0x12C] = 0;
         *(u32 *)(result + 0x128) = 0;
-        *(f32 *)(result + 0x110) = D_800A3868;
     }
     D_800DC63C++;
+    result[0x150] = 0;
     *(s32 *)(result + 0x14C) = resource;
     *(s32 *)(result + 0x168) = value;
-    result[0x150] = 0;
     for (i = 0; i < 4; i++) {
         *(void **)(result + 0x154 + i * 4) = NULL;
     }
+    /* IDO folds the boundary between the four slots and their trailing pointer. */
+    goto clearResourceTail;
+clearResourceTail:
     *(void **)(result + 0x164) = NULL;
     if (resource != 0) {
         for (i = 0; i <= D_80082FA0; i++) {
