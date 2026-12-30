@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game particle ribbon schedule - 2026-12-30
+
+[Note 5077](WORKING_NOTES/5077-game-particle-ribbon-schedule-20261230.md) removes 6 modifying guards from `drawParticleRingRibbon`. Game now uses 65,362 guard rows and the project uses 72,250. All 5,919 converted functions match retail at link time.
+
 ## Game attachment strip schedule - 2026-12-30
 
 [Note 5076](WORKING_NOTES/5076-game-attachment-strip-schedule-20261230.md) removes 13 modifying guards from `drawAttachmentHistoryStrip`. Game now uses 65,368 guard rows and the project uses 72,256. All 5,919 converted functions match retail at link time.

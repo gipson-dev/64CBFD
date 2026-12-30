@@ -299,6 +299,9 @@ Gfx *func_150B4710(ParticleRingOwner150B40E8 *owner, Gfx *output, s16 view) {
             profile = owner->aux;
             entries = owner->records;
             sync = 1;
+            /* IDO folds this jump and preserves the retail instruction order. */
+            goto initializeRibbonFade;
+initializeRibbonFade:
             factor = 0;
             if (profile->flags & 2) {
                 s32 forwardIndex;

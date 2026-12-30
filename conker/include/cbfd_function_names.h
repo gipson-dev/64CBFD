@@ -1441,5 +1441,6 @@
 #define func_15003570 scanResourceHeaderExtents
 #define func_151CB110 drawFramebufferLens
 #define func_15126378 updateAimCamera
+#define func_150B4710 drawParticleRingRibbon
 
 #endif
