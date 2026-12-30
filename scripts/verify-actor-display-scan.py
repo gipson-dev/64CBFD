@@ -34,18 +34,9 @@ def verify(tmp):
     code, refs = payload(raw, NAME)
     fitted, bindings = payload(GAME / OBJECT, NAME)
     assert len(code) == len(fitted) == 692 and refs == bindings and len(refs) == 20
-    # Keep the original constant register cycle. Sprite tests now match directly.
-    guards = {i: pair for i, pair in suite.GUARDS.items() if i not in (0xBC, 0x160)}
-    assert len(guards) == 9
+    assert code == fitted
     with (GAME / "retail_word_patches.us.csv").open() as stream:
-        rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
-    assert len(rows) == len(guards)
-    for r in rows:
-        assert r["filename"] == "generated_58F80" and r["omit"] == "false"
-        assert not r["insert_after"] and not r["insert_after_relocations"]
-        assert r["expected_relocations"] == r["replacement_relocations"] == "-"
-    assert {int(r["offset"], 0): (int(r["expected"], 0), int(r["replacement"], 0))
-            for r in rows} == guards
+        assert not any(row["function"] == NAME for row in csv.DictReader(stream))
     elf = (GAME / "build/conker.us.elf").read_bytes()
     symbols = {name: row[1] for _, name, row, _ in symbol_rows(elf) if name}
     rom = (GAME / "conker.us.bin").read_bytes()
@@ -67,18 +58,16 @@ def verify(tmp):
 
     with patch.object(suite, "source_body", return_value=body), \
             patch.object(suite.screen, "compile_candidate", isolated), \
-            patch.object(suite, "GUARDS", guards):
+            patch.object(suite, "GUARDS", {}):
         try:
             cls.setUpClass()
             assert cls.raw == list(bound_blob(code, refs, symbols))
             assert cls.words == cls.retail == list(bound_blob(fitted, bindings, symbols))
-            assert suite.guarded(list(struct.unpack(">173I", code))) == list(struct.unpack(">173I", fitted))
+            assert cls.raw == cls.retail
             types = "typedef signed char s8; typedef unsigned short u16; typedef struct struct102 struct102;\n"
             cls.fixture = cls.fixture.replace(suite.screen.DECLARATIONS, types + declarations)
             assert declarations in cls.fixture
             for method in (
-                "test_closed_register_cycle_and_commutative_branches_only",
-                "test_guards_reject_stale_words_and_omissions_do_not_claim_exactness",
                 "test_retained_unreachable_id_load_has_no_control_flow_predecessor",
                 "test_target_gate_matrix_with_independent_predicate",
                 "test_target_signed_view_frame_phase_and_all_slot_lifetimes",
@@ -89,7 +78,7 @@ def verify(tmp):
                 "test_native_all_slots_views_packets_callback_mutations_and_redirect",
             ):
                 getattr(cls(method), method)()
-            print(f"{cls.cases} guest cases per body, 194123 native cases and 9 guards verified")
+            print(f"{cls.cases} guest cases per body, 194123 native cases and all 173 words verified without guards")
         finally:
             cls.doClassCleanups()
 

@@ -7198,15 +7198,6 @@ generated_CDE80,func_150A2E4C,0x078,0x4604803E,0x4608303E,-,-,Normalize independ
 generated_6A3D0,func_1503D774,0x078,0xAC6A0000,0x00001025,-,-,Normalize lazy-loader final independent status and publication schedule,,,false
 generated_6A3D0,func_1503D774,0x07C,0x00001025,0xAC6A0000,-,-,Normalize lazy-loader final independent status and publication schedule,,,false
 generated_B3020,func_15086BD0,0x094,0x00000000,0x00000000,-,-,Retain duplicate coordinate distance return,0x03E00008,-,false
-generated_58F80,func_1502BAD0,0x070,0x24170007,0x24170001,-,-,Normalize actor-scan closed constant allocation and equality operand order,,,false
-generated_58F80,func_1502BAD0,0x074,0x24160001,0x24160007,-,-,Normalize actor-scan closed constant allocation and equality operand order,,,false
-generated_58F80,func_1502BAD0,0x0E8,0x5057002C,0x52C2002C,-,-,Normalize actor-scan closed constant allocation and equality operand order,,,false
-generated_58F80,func_1502BAD0,0x11C,0x1676000E,0x1677000E,-,-,Normalize actor-scan closed constant allocation and equality operand order,,,false
-generated_58F80,func_1502BAD0,0x124,0x50570031,0x52C20031,-,-,Normalize actor-scan closed constant allocation and equality operand order,,,false
-generated_58F80,func_1502BAD0,0x12C,0x5056002F,0x52E2002F,-,-,Normalize actor-scan closed constant allocation and equality operand order,,,false
-generated_58F80,func_1502BAD0,0x168,0x50570020,0x52C20020,-,-,Normalize actor-scan closed constant allocation and equality operand order,,,false
-generated_58F80,func_1502BAD0,0x178,0x5456001C,0x56E2001C,-,-,Normalize actor-scan closed constant allocation and equality operand order,,,false
-generated_58F80,func_1502BAD0,0x204,0x16760007,0x16770007,-,-,Normalize actor-scan closed constant allocation and equality operand order,,,false
 generated_58F80,func_1502F3C8,0x018,0x3C110000,0x3C100000,R_MIPS_HI16:D_800D121C,R_MIPS_HI16:D_800CC2D0,Order actor cursor and transform base before the sentinel,,,false
 generated_58F80,func_1502F3C8,0x01C,0x3C100000,0x3C120000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Order actor cursor and transform base before the sentinel,,,false
 generated_58F80,func_1502F3C8,0x020,0x3C120000,0x3C110000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800D121C,Order actor cursor and transform base before the sentinel,,,false

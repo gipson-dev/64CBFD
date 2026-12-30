@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game actor display pass direct match - 2026-12-30
+
+[Note 5103](WORKING_NOTES/5103-game-actor-display-direct-20261230.md) removes all nine guards from `renderActorDisplayListPass`. Game has 4,478 guard-free matches and 64,849 guard rows. Overall, 5,102 functions match without guards and 71,735 guard rows remain. All 5,919 converted functions match at link time.
+
 ## Init channel slot order - 2026-12-30
 
 [Note 5102](WORKING_NOTES/5102-init-channel-slot-order-20261230.md) removes two guards from `initializeAudioChannelState`. Init now has 6,886 guard rows. Across all sections 71,744 rows remain, with 5,101 guard-free matches and 818 guarded matches.

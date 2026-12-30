@@ -59,6 +59,8 @@ Gfx *func_1502BAD0(Gfx *commands, s32 mode, s16 view) {
     ActorDisplay58F80 *actor;
     s32 slot;
     s32 state;
+    s8 stateOne = 1;
+    s8 stateSeven = 7;
     s8 spriteState = 2;
 
     gSPDisplayList(commands++, D_80084160);
@@ -81,7 +83,7 @@ Gfx *func_1502BAD0(Gfx *commands, s32 mode, s16 view) {
             continue;
         }
         if (mode == 6) {
-            if (state != 7) {
+            if (state != stateSeven) {
                 continue;
             }
         } else if (mode == 0) {
@@ -89,7 +91,7 @@ Gfx *func_1502BAD0(Gfx *commands, s32 mode, s16 view) {
                 continue;
             }
         } else if (mode == 1) {
-            if (state == 7 || state == 1) {
+            if (state == stateSeven || state == stateOne) {
                 continue;
             }
             if (state == 0 && func_1506196C(actor, view) < 255) {
@@ -97,7 +99,7 @@ Gfx *func_1502BAD0(Gfx *commands, s32 mode, s16 view) {
             }
         } else if (mode == 2) {
             if (state != spriteState) {
-                if (state == 7 || (state != 0 && state != 1)) {
+                if (state == stateSeven || (state != 0 && state != stateOne)) {
                     continue;
                 }
                 if (state == 0 && func_1506196C(actor, view) == 255) {
@@ -113,6 +115,10 @@ Gfx *func_1502BAD0(Gfx *commands, s32 mode, s16 view) {
             if (slot == 0) {
                 commands = func_150368C4(commands, slot, view);
             }
+            /* Keep the slot-zero follow-up inside the generic rendering path. */
+            goto genericDone;
+genericDone:
+            ;
         }
     }
     D_8003C8E0 = 0x1FFFFFF;
