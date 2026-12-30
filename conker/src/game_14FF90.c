@@ -1700,6 +1700,9 @@ s32 func_15126378(struct108 *camera) {
                   camera->unk5F0 & 0x10);
     zoom = camera->unk19C / offset;
     zoom = AIM_LIMIT(zoom, 0.0f, 1.0f);
+    /* IDO folds this jump and preserves the retail instruction order. */
+    goto checkAimInput;
+checkAimInput:
     if (!(buttons & 0x10) || !mode || state->cancel || (!((u8 *)camera->unk3D0)[0x1CA] && mode != 0x29) ||
         (camera->unk3D0->stunned && !camera->unk3D0->unk65 && (s32)camera->unk3D0->unk28 && mode != 0x1F &&
          mode != 0x29)) {

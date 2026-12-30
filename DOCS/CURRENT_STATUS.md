@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game aim camera schedule - 2026-12-30
+
+[Note 5075](WORKING_NOTES/5075-game-aim-camera-schedule-20261230.md) removes 17 modifying guards from `updateAimCamera`. Game now uses 65,381 guard rows and the project uses 72,269. All 5,919 converted functions match retail at link time.
+
 ## Game actor channel schedule - 2026-12-30
 
 [Note 5074](WORKING_NOTES/5074-game-actor-channel-schedule-20261230.md) removes 25 modifying guards from `applyActorGroupChannels`. Game now uses 65,398 guard rows and the project uses 72,286. All 5,919 converted functions match retail at link time.
