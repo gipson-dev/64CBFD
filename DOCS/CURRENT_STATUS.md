@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game trail feed interpolation - 2026-12-30
+
+[Note 5016](WORKING_NOTES/5016-game-trail-feed-interpolation-20261230.md) reduces updateAttachedTrailFeed from 424 guard rows to 88. Game uses 66,449 rows and the project uses 73,361. All 5,919 converted functions match retail at link time.
+
 ## Game trail sprite layout - 2026-12-30
 
 [Note 5015](WORKING_NOTES/5015-game-trail-sprite-layout-20261230.md) reduces updateAttachedTrailFeed from 468 guard rows to 424. Game uses 66,785 rows and the project uses 73,697. All 5,919 converted functions match retail at link time.

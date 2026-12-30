@@ -2139,7 +2139,7 @@ s32 func_15199C34(u8 *owner) {
     f32 elapsedOrSpeed;
     points = *(RingPoint15199A10 **)(owner + 148);
     actor = feed->source;
-    if (!*(s32 *)actor || feed->identity != actor[59]) return 0;
+    if (*(s32 *)actor == 0 || feed->identity != actor[59]) return 0;
     if ((actor[116] & 15) == 15) feed->flags |= 16;
     else feed->flags &= ~16;
     if (*(u8 **)(actor + 468)) {
@@ -2165,11 +2165,11 @@ s32 func_15199C34(u8 *owner) {
     }
     *(KinematicVector *)(owner + 16) = start;
     feed->pending += feed->rate * D_800BE9A4;
-    if (feed->pending > 1) {
-        f32 step, inverse;
+    if (feed->pending > 1.0f) {
+        f32 inverse, step;
         KinematicVector delta, endDelta, current, currentEnd, advance, endAdvance;
         RingPoint15199A10 *point;
-        inverse = 1 / feed->pending;
+        inverse = 1.0f / feed->pending;
         elapsedOrSpeed = feed->elapsed + D_800BE9A4;
         step = elapsedOrSpeed * inverse;
         current = feed->previous;
@@ -2198,7 +2198,7 @@ s32 func_15199C34(u8 *owner) {
             point->textureU = feed->textureU;
             func_1519BE1C(&point->position, &point->velocity, feed->acceleration, elapsedOrSpeed);
             point->width += feed->growth * elapsedOrSpeed;
-            if (++*(s8 *)(owner + 46) == owner[37]) owner[46] = 0;
+            if (owner[37] == ++*(s8 *)(owner + 46)) owner[46] = 0;
             ++*(s8 *)(owner + 44);
             if (*(s8 *)(owner + 45) == *(s8 *)(owner + 46)) {
                 if (++*(s8 *)(owner + 45) == owner[37]) owner[45] = 0;
@@ -2338,18 +2338,14 @@ s32 func_15199C34(u8 *owner) {
         if (feed->countdown < 0) {
             struct { u8 type, pad; s16 duration; u8 intensity, mask, index, reserved; } event;
             u32 durationRoll;
-            u32 intensityRoll;
-            u32 countdownRoll;
             event.type = 1;
             durationRoll = func_150ADA20();
             event.duration = durationRoll % 21 + 20;
             event.mask = 1 << (*(u8 **)(actor + 792))[573];
-            intensityRoll = func_150ADA20();
-            event.intensity = intensityRoll % 7 + 2;
+            event.intensity = (u32)func_150ADA20() % 7 + 2;
             event.index = 255;
             func_151D8868((u8 *)&event, 0, owner[12], owner[1]);
-            countdownRoll = func_150ADA20();
-            feed->countdown = countdownRoll % 21 + 120;
+            feed->countdown = (u32)func_150ADA20() % 21 + 120;
         }
     }
     return 1;
