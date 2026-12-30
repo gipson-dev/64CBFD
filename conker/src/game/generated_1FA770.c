@@ -1636,6 +1636,9 @@ s32 func_151D15D0(u8 *base) {
                     normal.x *= inverse;
                     normal.z *= inverse;
                     previous->normal = normal;
+                    /* IDO folds this boundary into the success return. */
+                    goto trailNormalUpdated;
+trailNormalUpdated:
                     return 1;
                 } else {
                     previous->normal.z = previous->normal.x = 0.0f;
@@ -1755,6 +1758,9 @@ s32 func_151CEC54(u8 *base) {
                     previous->normal = normal;
                     previous->offset.x = normal.x * 51.0f;
                     previous->offset.z = normal.z * 51.0f;
+                    /* IDO folds this boundary into the success return. */
+                    goto ribbonOffsetUpdated;
+ribbonOffsetUpdated:
                     return 1;
                 } else {
                     previous->offset.x = 0.0f;

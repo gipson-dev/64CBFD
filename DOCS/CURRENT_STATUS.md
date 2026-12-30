@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game trail and ribbon returns - 2026-12-30
+
+[Note 5050](WORKING_NOTES/5050-game-trail-ribbon-returns-20261230.md) removes 92 guards from `func_151D15D0` and `func_151CEC54`. Game uses 65,792 rows and the project uses 72,704. All 5,919 converted functions match retail at link time.
+
 ## Game attachment update return - 2026-12-30
 
 [Note 5049](WORKING_NOTES/5049-game-attachment-update-return-20261230.md) removes thirteen guards from `func_150EFA4C`. Game uses 65,884 rows and the project uses 72,796. All 5,919 converted functions match retail at link time.
