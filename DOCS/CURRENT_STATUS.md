@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Game EEPROM erase - 2026-12-30
+
+[Note 5123](WORKING_NOTES/5123-game-eeprom-erase-20261230.md) reduces `eraseEepromSaveSlot` from 29 guard rows
+to 10. Game uses 64,047 of 70,933 rows. All 5,109 guard-free and 810
+guarded functions match at link time.
+
 ## Game save serialization - 2026-12-30
 
 [Note 5122](WORKING_NOTES/5122-game-save-byte-scheduling-20261230.md) reduces `writeEepromSaveSlot` from 151 guard rows

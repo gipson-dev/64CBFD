@@ -318,7 +318,6 @@ void func_1500707C(s32 slot) {
     s32 i;
     s8 *entry;
     s32 block;
-    s32 status;
 
     for (i = 0; i < 8; i++) {
         *((u8 *)D_800BE358 + i) = 0xFF;
@@ -328,9 +327,9 @@ void func_1500707C(s32 slot) {
         entry = (s8 *)&D_800BE3D8;
         for (i = 0; i != 4; i++) {
             if (slot == *entry) {
-                block = (i << 4) + 4;
-                status = func_151DD4E0(&D_800BE900, (u8)block, D_800BE358);
-                func_151DD4E0(&D_800BE900, (u8)(block + 1), D_800BE358);
+                block = i * 16 + 4;
+                func_151DD4E0(&D_800BE900, block, D_800BE358);
+                func_151DD4E0(&D_800BE900, ++block, D_800BE358);
             }
             entry++;
         }
