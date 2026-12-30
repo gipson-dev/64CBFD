@@ -1,5 +1,11 @@
 # Working Notes
 
+## Game save serialization - 2026-12-30
+
+[Note 5122](WORKING_NOTES/5122-game-save-byte-scheduling-20261230.md) reduces `writeEepromSaveSlot` from 151 guard rows
+to 125. Game uses 64,066 of 70,952 rows. All 5,109 guard-free and 810
+guarded functions match at link time.
+
 ## Game actor descriptor colors - 2026-12-30
 
 [Note 5121](WORKING_NOTES/5121-game-record-color-20261230.md) reduces `spawnActorFromDispatchRecord` from 211

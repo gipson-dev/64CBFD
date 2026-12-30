@@ -250,7 +250,7 @@ void func_15006BEC(s32 slot) {
         osWritebackDCacheAll();
         func_151DD4E0(&D_800BE900, (page << 4) + 19, D_800BE358);
     }
-    i = 0;
+
     if (!D_800BE3F0) {
         D_800BE3F0 = (u8 *)func_1502B5C8(NULL, 1, 7) + 8;
     }
@@ -261,6 +261,7 @@ void func_15006BEC(s32 slot) {
     out[3] = generation >> 8;
     out[4] = generation;
     out = (u8 *)((u32)out + 5);
+    i = 0;
     do {
         *out++ = ((u8 *)D_800D2E4C)[i];
         i++;
@@ -272,12 +273,13 @@ void func_15006BEC(s32 slot) {
     *out++ = *(s8 *)&D_800BE3DF;
     *out++ = D_800BE3E0;
     D_800BE3E4 = func_150859AC(0, 6);
-    *out++ = D_800BE3E4 >> 8;
-    *out++ = D_800BE3E4;
-    *out++ = (u32)D_800BE3E8 >> 24;
-    *out++ = (u32)D_800BE3E8 >> 16;
-    *out++ = (u32)D_800BE3E8 >> 8;
-    *out++ = D_800BE3E8;
+    /* Serialize the status and elapsed time most significant byte first. */
+    *out++ = (u8)(D_800BE3E4 >> 8);
+    *out++ = D_800BE3E4 & 0xFF;
+    *out++ = ((u32)D_800BE3E8 >> 24) & 0xFF;
+    *out++ = ((u32)D_800BE3E8 >> 16) & 0xFF;
+    *out++ = (u8)((u32)D_800BE3E8 >> 8);
+    *out++ = D_800BE3E8 & 0xFF;
     p = out;
     for (i = 0; i < 69; i++) *p++ = 0;
 
