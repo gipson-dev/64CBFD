@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game actor hit angle store - 2026-12-29
+
+[Note 4963](WORKING_NOTES/4963-game-actor-hit-angle-store-20261229.md) reduces createActorHitEffect from ten guards to nine. Game uses 68,482 rows and the project uses 75,527. All 5,919 converted functions match retail at link time.
+
 ## Game segment emitter stores - 2026-12-29
 
 [Note 4962](WORKING_NOTES/4962-game-segment-emitter-stores-20261229.md) reduces emitAttachedActorSegments from 13 guards to 12. Game uses 68,483 rows and the project uses 75,528. All 5,919 converted functions match retail at link time.

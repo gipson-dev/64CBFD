@@ -19,7 +19,7 @@ SOURCE = "src/game/generated_1E73B0.c"
 # Retail entry, words, raw relocation sites and stores that must compile directly.
 CASES = (
     (0x151BD828, 345, 41, (*range(0x3C0, 0x3D8, 4), 0xD4, 0xD8, 0xF0, 0xF4, 0xF8, 0x230)),
-    (0x151BEEE0, 122, 8, (0x74,)),
+    (0x151BEEE0, 122, 8, (0x74, 0x88)),
     (0x151BF340, 311, 20, (0x1D8,)),
 )
 
@@ -72,7 +72,16 @@ def verify(target, obj, name, entry, words, sites, guards, symbols, linked):
         raise ValueError("Unexpected compiler extent or relocation count")
     delta = {i for i in range(0, size, 4)
              if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)}
-    if len(delta) > {0x151BD828: 98, 0x150F9BB0: 107, 0x150D3360: 74}.get(entry, words):
+    if entry == 0x151BEEE0:
+        # IDO groups the scale and angle stores differently. They write ten
+        # independent floats in the descriptor before it escapes to the factory.
+        stores = struct.unpack_from(">10I", raw, 0x70)
+        expected = struct.unpack_from(">10I", fitted, 0x70)
+        if (sorted(stores) != sorted(expected)
+                or any(word >> 21 != (57 << 5 | 29) for word in stores)
+                or {word & 0xFFFF for word in stores} != set(range(0x44, 0x6C, 4))):
+            raise ValueError("Actor hit descriptor stores changed")
+    if len(delta) > {0x151BD828: 98, 0x151BEEE0: 9, 0x150F9BB0: 107, 0x150D3360: 74}.get(entry, words):
         raise ValueError("Paired attachment guard count increased")
     if delta != guards:
         raise ValueError(f"Guard offsets disagree with the compiler at {sorted(delta ^ guards)}")

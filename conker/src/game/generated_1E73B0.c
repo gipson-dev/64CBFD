@@ -2199,11 +2199,11 @@ void *func_151BEEE0(f32 value, struct17 *position, s32 fieldFC, u8 field11B, u8 
     if (mode >= 3) return NULL;
     descriptor.scaleY = 1.0f;
     descriptor.scaleX = 1.0f;
+    descriptor.angle.unk8 = 0.0f;
     descriptor.shape1 = D_800AA8E4;
     descriptor.shape0 = D_800AA8E4;
     descriptor.angle.unk0 = 0.0f;
     descriptor.angle.unk4 = value;
-    descriptor.angle.unk8 = 0.0f;
     descriptor.scale.unk0 = 1.0f;
     descriptor.scale.unk4 = 1.0f;
     descriptor.scale.unk8 = 1.0f;
