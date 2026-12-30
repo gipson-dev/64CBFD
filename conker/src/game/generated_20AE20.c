@@ -3282,8 +3282,7 @@ void func_151E6C1C(s32 player) {
                 segment--;
                 turnT = 1.0f;
             }
-            for (i = 1; i <= n; i++)
-                func_15086CBC(path[i - 1], &x[i], &y[i], &z[i]);
+            for (i = 1; i <= n; i++) { func_15086CBC(path[i - 1], &x[i], &y[i], &z[i]); }
             x[0] = x[1] - (x[2] - x[1]);
             y[0] = y[1] - (y[2] - y[1]);
             z[0] = z[1] - (z[2] - z[1]);
@@ -3428,6 +3427,9 @@ void func_151E6C1C(s32 player) {
     camera->roll = 0.0f;
     camera->width = camera->width2 = 20.0f;
     camera->height = camera->height2 = 15.0f;
+    /* IDO folds the jump and loads the first actor key in the call delay slot. */
+    goto lookupOrbitActor;
+lookupOrbitActor:
     other = func_151149AC(0xf8);
     if (other)
         other[0x6e] = 1;
