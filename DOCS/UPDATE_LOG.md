@@ -1,5 +1,9 @@
 # Update Log
 
+## Game view strip allocation - 2026-12-30
+
+[Note 5021](WORKING_NOTES/5021-game-view-strip-allocation-20261230.md) reduces drawViewFacingTrailStrip from 324 guard rows to 302. Game uses 66,289 rows and the project uses 73,201. All 5,919 converted functions match retail at link time.
+
 ## Game view strip visibility - 2026-12-30
 
 [Note 5020](WORKING_NOTES/5020-game-view-strip-visibility-20261230.md) reduces drawViewFacingTrailStrip from 378 guard rows to 324. Game uses 66,311 rows and the project uses 73,223. All 5,919 converted functions match retail at link time.

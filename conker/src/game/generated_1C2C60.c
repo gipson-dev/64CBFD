@@ -2696,7 +2696,7 @@ Gfx *func_1519B4B8(u8 *owner, Gfx *output, s16 view) {
                 (prior->position.z + entry->position.z) * 0.5f,
                 sqrtf(dx * dx + dz * dz), 2.0f * *(f32 *)(profile + 0x2C) + fabsf(dy), D_800A8AF4)) return output;
     }
-    func_151D5D60(owner + 0x84, view, owner[0x25] * 32 + 160, &cursor, NULL);
+    func_151D5D60(owner + 0x84, view, sizeof(Vtx) * (owner[0x25] * 2 + 10), &cursor, NULL);
     if (cursor == NULL) return output;
     eye = func_15144B34(view);
     sync = 1;
@@ -2709,8 +2709,8 @@ Gfx *func_1519B4B8(u8 *owner, Gfx *output, s16 view) {
         if (index < 0) index = owner[0x25] - 1;
         previousPosition = *(KinematicVector *)(owner + 0x10);
         previousWidth = *(f32 *)(profile + 0x2C);
-        previousU = *(f32 *)(profile + 0x144);
         previousAlpha = profile[0x3A];
+        previousU = *(f32 *)(profile + 0x144);
     } else {
         previous = *(s8 *)(owner + 0x2E) - 1;
         if (previous < 0) previous = owner[0x25] - 1;
@@ -2719,14 +2719,14 @@ Gfx *func_1519B4B8(u8 *owner, Gfx *output, s16 view) {
         prior = entries + previous;
         previousPosition = prior->position;
         previousWidth = prior->width;
-        previousU = prior->textureU;
         previousAlpha = prior->opacity;
+        previousU = prior->textureU;
     }
     entry = entries + index;
     position = entry->position;
     width = entry->width;
-    textureU = entry->textureU;
     alpha = entry->opacity;
+    textureU = entry->textureU;
     eyeX = previousPosition.x - eye[0];
     eyeY = previousPosition.y - eye[1];
     eyeZ = previousPosition.z - eye[2];
@@ -2754,8 +2754,7 @@ Gfx *func_1519B4B8(u8 *owner, Gfx *output, s16 view) {
     cursor->v.cn[1] = 255;
     cursor->v.cn[2] = 255;
     cursor->v.cn[3] = previousAlpha;
-    cursor->v.flag = 0;
-    cursor++;
+    (cursor++)->v.flag = 0;
     cursor->v.ob[0] = (s32)(previousPosition.x - sideX);
     cursor->v.ob[1] = (s32)(previousPosition.y - normalY);
     cursor->v.ob[2] = (s32)(previousPosition.z - normalZ);
@@ -2765,8 +2764,7 @@ Gfx *func_1519B4B8(u8 *owner, Gfx *output, s16 view) {
     cursor->v.cn[1] = 255;
     cursor->v.cn[2] = 255;
     cursor->v.cn[3] = previousAlpha;
-    cursor->v.flag = 0;
-    cursor++;
+    (cursor++)->v.flag = 0;
     do {
         eyeX = position.x - eye[0];
         eyeY = position.y - eye[1];
@@ -2795,8 +2793,7 @@ Gfx *func_1519B4B8(u8 *owner, Gfx *output, s16 view) {
         cursor->v.cn[1] = 255;
         cursor->v.cn[2] = 255;
         cursor->v.cn[3] = alpha;
-        cursor->v.flag = 0;
-        cursor++;
+        (cursor++)->v.flag = 0;
         cursor->v.ob[0] = (s32)(position.x - sideX);
         cursor->v.ob[1] = (s32)(position.y - normalY);
         cursor->v.ob[2] = (s32)(position.z - normalZ);
@@ -2806,8 +2803,7 @@ Gfx *func_1519B4B8(u8 *owner, Gfx *output, s16 view) {
         cursor->v.cn[1] = 255;
         cursor->v.cn[2] = 255;
         cursor->v.cn[3] = alpha;
-        cursor->v.flag = 0;
-        cursor++;
+        (cursor++)->v.flag = 0;
         gSPVertex(output++, cursor - 4, 4, 0);
         gSP1Triangle(output++, 0, 1, 2, 0);
         gSP1Triangle(output++, 1, 3, 2, 0);
@@ -2825,9 +2821,9 @@ Gfx *func_1519B4B8(u8 *owner, Gfx *output, s16 view) {
         previousPosition = prior->position;
         position = entry->position;
         width = entry->width;
+        alpha = entry->opacity;
         previousU = prior->textureU;
         textureU = entry->textureU;
-        alpha = entry->opacity;
     } while (previous != *(s8 *)(owner + 0x2D));
     return output;
 }
