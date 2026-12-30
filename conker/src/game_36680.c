@@ -626,7 +626,8 @@ void func_1500AC14(void) {
         slot->alignedSize = 0;
         slot->state = 0;
         if (id == 255) continue;
-        if (D_800BE478[index] != 0 || id == 59) {
+        /* Preset 59 loads even when this slot is disabled. */
+        if (D_800BE478[index] != 0 || (id == 59) != 0) {
             dimensions = (ResourceDimensions36680 *)((u8 *)&D_800DDB80 + outputOffset);
             value = func_1502B020(&size, 2, 0, id);
             divisor = size;

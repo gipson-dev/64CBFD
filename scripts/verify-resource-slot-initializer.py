@@ -38,7 +38,7 @@ def verify(tmp):
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [row for row in csv.DictReader(stream) if row["function"] == NAME]
     offsets = [i for i in range(0, 368, 4) if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert len(offsets) == 55 and offsets == [int(row["offset"], 0) for row in rows]
+    assert len(offsets) == 54 and offsets == [int(row["offset"], 0) for row in rows]
     for i, row in zip(offsets, rows):
         assert row["expected_relocations"] == relocations(refs, i)
         assert row["replacement_relocations"] == relocations(bindings, i)
@@ -57,14 +57,11 @@ def verify(tmp):
     from tools.tests import game_resource_slot_initializer_1500ac14_guest as guest
     words = list(bound_blob(raw, refs, symbols))
     truth = list(struct.unpack(">92I", retail))
-    for pattern in (0, 1, 3, 5):
-        for mutation in range(8):
-            case = guest.cases.Case(17, pattern, mutation, False, 0)
-            baseline = guest.run(truth, case)
-            candidate = guest.run(words, case)
-            assert candidate.memory == baseline.memory and candidate.trace == baseline.trace
-            assert candidate.events == baseline.events and candidate.trapped == baseline.trapped
-    print("92 words verified, 55 guards, startup call and 32 ordered access comparisons")
+    from tools.tests import game_resource_slot_initializer_1500ac14_native as native
+    normal, traps, forced = guest.compare_streams(truth, words)
+    assert normal + traps == 384 and forced == 150
+    print("92 words verified, 54 guards, startup call and 534 ordered access comparisons")
+    native.main((GAME / "src/game_36680.c").read_text(), tmp)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,9 @@
 # Update Log
 
+## Game resource slot scheduling - 2026-12-29
+
+[Note 4994](WORKING_NOTES/4994-game-resource-slot-scheduling-20261229.md) reduces initializeResourceSlots from 55 guards to 54. Game uses 67,677 rows and the project uses 74,589. All 5,919 converted functions match retail at link time.
+
 ## Game animated packet scheduling - 2026-12-29
 
 [Note 4993](WORKING_NOTES/4993-game-animated-packet-scheduling-20261229.md) reduces drawAnimatedTexturePacket from 42 guards to 39. Game uses 67,678 rows and the project uses 74,590. All 5,919 converted functions match retail at link time.
