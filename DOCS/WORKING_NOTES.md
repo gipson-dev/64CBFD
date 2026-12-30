@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game endpoint burst literals - 2026-12-30
+
+[Note 5112](WORKING_NOTES/5112-game-endpoint-burst-literals-20261230.md) removes ten guards from `emitEndpointImpactBurst`. The project now has 71,472 guard rows, including 64,586 in Game. All 5,103 guard-free and 816 guarded functions match at link time.
+
 ## Game ribbon zero normals - 2026-12-30
 
 [Note 5111](WORKING_NOTES/5111-game-ribbon-zero-normals-20261230.md) removes eight guards from two ribbon renderers. The project now has 71,482 guard rows, including 64,596 in Game. All 5,103 guard-free and 816 guarded functions match at link time.

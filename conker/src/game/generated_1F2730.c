@@ -167,8 +167,6 @@ void *memcpy(void *, const void *, u32);
 void *func_151D9014(void *, f32 *, u8, f32, s16, u8, f32, u8,
                     f32, f32, u8, s32, u8, u8, u8, s32);
 
-extern f32 D_800AAACC, D_800AAAD0, D_800AAAD4, D_800AAADC;
-extern f32 D_800AAAE0, D_800AAAE4, D_800AAAE8, D_800AAAEC;
 s32 func_15137C64(struct17 *, struct17 *, struct17 *, struct17 *, struct17 *,
                   struct17 *, struct17 *, struct17 *);
 void func_151DC034(void *, f32, u8, s16, u8, u8, s32);
@@ -204,7 +202,7 @@ void func_151C577C(f32 *from, f32 *to, f32 *axis, u8 mist, u8 spray, u8 particle
 
     if (spray) {
         remaining = (u32)func_150ADA20() % 3U + 5;
-        factor = D_800AAACC;
+        factor = 0.1f;
         while (remaining) {
             /* Reuse the radius temporary for the angle after projecting the plane. */
             radiusOrAngle = (func_150ADA68() * 33.0f + 60.0f) * factor;
@@ -217,14 +215,14 @@ void func_151C577C(f32 *from, f32 *to, f32 *axis, u8 mist, u8 spray, u8 particle
             sampleA = func_150ADA20();
             scaleOrSpeed = func_150ADA68();
             func_150ADA20(); /* Retail advances the generator before submission. */
-            func_151DA6F8(&start, &radial, radiusOrAngle * D_800AAAD0 + D_800AAAD4,
+            func_151DA6F8(&start, &radial, radiusOrAngle * 0.162f + 0.193f,
                           sampleB % 9U + 18, sampleA % 156U + 100, scaleOrSpeed * 4.0f + 4.0f,
                           3, 0, 1.0f, 1.0f, 1, 1, 0, 16, 15, 0, slot, context);
             remaining--;
         }
     }
 
-    factor = D_800AAADC;
+    factor = 0.1f;
     if (mist) {
         count = (u32)func_150ADA20() % 6U + 5;
         while (count) {
@@ -236,7 +234,7 @@ void func_151C577C(f32 *from, f32 *to, f32 *axis, u8 mist, u8 spray, u8 particle
             sampleA = func_150ADA20();
             sampleB = func_150ADA20();
             scaleOrSpeed = func_150ADA68();
-            func_151D9014(&end.basis, &velocity.unk0, 1, radiusOrAngle * D_800AAAE0 + D_800AAAE4,
+            func_151D9014(&end.basis, &velocity.unk0, 1, radiusOrAngle * 0.68200004f + (-0.41200003f),
                           sampleA % 11U + 5, sampleB % 156U + 100, scaleOrSpeed * 60.0f + 80.0f,
                           0, 1.0f, 1.0f, 1, 0, 1, 0, slot, context);
             count--;
@@ -245,7 +243,7 @@ void func_151C577C(f32 *from, f32 *to, f32 *axis, u8 mist, u8 spray, u8 particle
 
     if (particles) {
         count = (u32)func_150ADA20() % 7U + 3;
-        extra = D_800AAAE8;
+        extra = 0.950865f;
         packet.paletteIndex = 108;
         packet.code08 = 0x5103;
         packet.flags00 = 0x200005;
@@ -271,7 +269,7 @@ void func_151C577C(f32 *from, f32 *to, f32 *axis, u8 mist, u8 spray, u8 particle
         packet.value1C = 255;
         packet.position = end.point;
         packet.velocity.x = packet.velocity.y = packet.velocity.z = 0.0f;
-        factor = D_800AAAEC;
+        factor = 0.001f;
         while (count > 0) {
             u8 *created;
             sampleA = func_150ADA20();

@@ -1616,6 +1616,10 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E73B0.c.o: RETAIL_RODATA_SYMBOL := D_800
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1ED0F0.c.o: RETAIL_RODATA_SYMBOL := D_800AA9C4
 # The attachment trail uses a single 1.1f scale constant.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1EF500.c.o: RETAIL_RODATA_SYMBOL := D_800AAA7C
+# The burst pool skips the unused duplicate at D_800AAAD8 in the retail data.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1F2730.c.o: private RETAIL_RODATA_SYMBOL := D_800AAACC
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1F2730.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-endpoint-impact-burst.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1F2730.c.o: ../scripts/verify-game-endpoint-impact-burst.py ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1F3780.c.o: CFLAGS += -Wo,-loopunroll,0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1F3780.c.o: RETAIL_RODATA_SYMBOL := D_800AAC04
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_124920.c.o \
