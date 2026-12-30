@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Audio record cleanup - 2026-12-30
+
+[Note 5149](WORKING_NOTES/5149-init-audio-record-cleanup-20261230.md) removes two branch guards from `cleanAndDispatchAudioRecords`.
+Init now uses 6,884 rows across 49 guarded functions. Overall 802 functions
+use 70,035 rows and 5,117 match without guards.
+
 ## Actor context dispatch - 2026-12-30
 
 [Note 5148](WORKING_NOTES/5148-game-actor-kind-schedule-20261230.md) removes one guard from `updateActiveActorContexts`.

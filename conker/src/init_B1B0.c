@@ -20,12 +20,6 @@ void func_1000D96C(s32 arg0, s32 arg1, s32 arg2);
 void func_1000E17C(void);
 void func_1000E2F4(s32 arg0);
 void func_1000E934(void);
-/* Preserve the three independent retail address-materialization lifetimes. */
-extern struct137 D_800419A8_pass2[12];
-extern struct137 D_800419A8_pass3[12];
-extern OSMesgQueue D_80041E58_pass1[3];
-extern OSMesgQueue D_80041E58_pass2[3];
-extern OSMesgQueue D_80041E58_pass3[3];
 extern u8 D_80041970[];
 extern u8 D_800C35E8;
 s32 func_15178EFC(s32 arg0);
@@ -1389,7 +1383,7 @@ void func_1000DEC4(void) {
             D_800419A8[i].unk4 = -1;
         }
 
-        *(s32 *)&D_800419A8[i].pad60 = 0;
+        D_800419A8[i].link60 = NULL;
     }
 }
 
@@ -1474,16 +1468,42 @@ s32 func_1000E134(s32 arg0) {
     return 0;
 }
 
+/* Audio record cleanup uses three passes over the same twelve records. */
+#if defined(__sgi) && !defined(__GNUC__)
+/* Preserve the three independent retail address-materialization lifetimes. */
+extern struct137 D_800419A8_pass2[12];
+extern struct137 D_800419A8_pass3[12];
+extern OSMesgQueue D_80041E58_pass1[3];
+extern OSMesgQueue D_80041E58_pass2[3];
+extern OSMesgQueue D_80041E58_pass3[3];
+#define AUDIO_RECORD_TYPE(id) (*(s32 *)&D_8002B074[id].unk4 & ~0xF0)
+#else
+#define D_800419A8_pass2 D_800419A8
+#define D_800419A8_pass3 D_800419A8
+#define D_80041E58_pass1 (D_800419A8 + 12)
+#define D_80041E58_pass2 (D_800419A8 + 12)
+#define D_80041E58_pass3 (D_800419A8 + 12)
+static s32 audioRecordType(s32 id) {
+    s32 flags;
+    __builtin_memcpy(&flags, (const u8 *)&D_8002B074[id] + 4, sizeof(flags));
+    return flags & ~0xF0;
+}
+#define AUDIO_RECORD_TYPE(id) audioRecordType(id)
+#endif
+
 void func_1000E17C(void) {
     struct137 *entry;
     struct137 *linked;
     s32 type;
+    s32 typeOne = 1;
+    s32 typeThree = 3;
 
+    /* Invalidate records without a runtime slot before examining links. */
     entry = D_800419A8;
     do {
         if (entry->unk4 > 0) {
-            type = *(s32 *)&D_8002B074[entry->unk4].unk4 & ~0xF0;
-            if (((type == 1) || (type == 3)) && (entry->unk0 == -1)) {
+            type = AUDIO_RECORD_TYPE(entry->unk4);
+            if (((typeOne == type) || (typeThree == type)) && (entry->unk0 == -1)) {
                 entry->unk4 = -1;
             }
         }
@@ -1493,9 +1513,9 @@ void func_1000E17C(void) {
     entry = D_800419A8_pass2;
     do {
         if (entry->unk4 > 0) {
-            linked = *(struct137 **)&entry->pad60;
+            linked = entry->link60;
             if ((linked != NULL) && (linked->unk4 == -1)) {
-                *(struct137 **)&entry->pad60 = NULL;
+                entry->link60 = NULL;
             }
 
             linked = entry->unk10;
@@ -1506,17 +1526,25 @@ void func_1000E17C(void) {
         entry++;
     } while (entry < (struct137 *)D_80041E58_pass2);
 
+    /* Dispatch only after both links have been checked for every record. */
     entry = D_800419A8_pass3;
     do {
         if (entry->unk4 > 0) {
-            type = *(s32 *)&D_8002B074[entry->unk4].unk4 & ~0xF0;
-            if (((type == 1) || (type == 3)) && (entry->unk0 != -1)) {
+            type = AUDIO_RECORD_TYPE(entry->unk4);
+            if (((typeOne == type) || (typeThree == type)) && (entry->unk0 != -1)) {
                 func_1000DE1C(entry->unk4, 4);
             }
         }
         entry++;
     } while (entry != (struct137 *)D_80041E58_pass3);
 }
+
+#undef AUDIO_RECORD_TYPE
+#undef D_800419A8_pass2
+#undef D_800419A8_pass3
+#undef D_80041E58_pass1
+#undef D_80041E58_pass2
+#undef D_80041E58_pass3
 void func_1000E2F4(s32 mode) {
     struct151 *entry;
     s32 i;

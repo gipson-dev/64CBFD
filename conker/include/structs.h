@@ -1521,8 +1521,7 @@ struct struct137 {
     u16 unk5A; // used
     u16 pad5C;
     u16 pad5E;
-    u16 pad60;
-    u16 pad62;
+    struct137 *link60;
 }; // 0x64 (100) bytes
 
 typedef struct {
