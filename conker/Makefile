@@ -1454,12 +1454,14 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_6E770.c.o: $(SRC_DIR)/game/generated_6E77
 	rm -f $@.compact $@.measure.compact $@.padded.s
 
 # Limit saved registers for the text-window constructor only.
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_197C20.c.o: $(SRC_DIR)/game/generated_197C20.c $$(call generated_slice_asm,197C20) ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
+# The tick has its own 32-entry switch table at jtbl_800A6CD8.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_197C20.c.o: $(SRC_DIR)/game/generated_197C20.c $(SRC_DIR)/game/translation_units/text_window_tick.c $$(call generated_slice_asm,197C20) ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) -Wo,-rege,3 $(MIPSBIT) -o $@.window.compact $<
-	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,197C20) $@.padded.s --function-object func_1516A7B0=$@.window.compact --word-patches retail_word_patches.us.csv --filename generated_197C20 $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL))
+	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.tick.compact $(SRC_DIR)/game/translation_units/text_window_tick.c
+	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,197C20) $@.padded.s --function-object func_1516A7B0=$@.window.compact --literal-object jtbl_800A6CD8=$@.tick.compact --word-patches retail_word_patches.us.csv --filename generated_197C20 $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL))
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
-	rm -f $@.compact $@.window.compact $@.padded.s
+	rm -f $@.compact $@.window.compact $@.tick.compact $@.padded.s
 endif
 
 ifeq ($(VERSION),us)

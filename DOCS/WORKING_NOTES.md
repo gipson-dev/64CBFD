@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game text window tick - 2026-12-30
+
+[Note 5032](WORKING_NOTES/5032-game-text-window-tick-20261230.md) removes all 39 guards from `func_1516AA70`. Game uses 66,068 rows and the project uses 72,980. All 5,919 converted functions match retail at link time.
+
 ## Game text window measurement - 2026-12-30
 
 [Note 5031](WORKING_NOTES/5031-game-text-window-measurement-20261230.md) reduces the guard count for `func_1516A7B0` from 9 to 3. Game uses 66,107 rows and the project uses 73,019. All 5,919 converted functions match retail at link time.
