@@ -483,6 +483,9 @@ Gfx *func_1519D9F4(u8 *owner, Gfx *output, s16 view) {
             cursor->v.ob[1] = (s32)(previousPosition.v[1]);
             cursor->v.ob[2] = (s32)(previousPosition.v[2] - previousWidthZ);
             cursor->v.tc[0] = previousPhase << 6;
+            /* IDO folds this jump and preserves the retail instruction order. */
+            goto setPreviousTextureRow;
+setPreviousTextureRow:
             cursor->v.tc[1] = 0x7C0;
             cursor->v.cn[0] = 255;
             cursor->v.cn[1] = 255;

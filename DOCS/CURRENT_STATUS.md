@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game horizontal attachment strip schedule - 2026-12-30
+
+[Note 5070](WORKING_NOTES/5070-game-horizontal-attachment-strip-schedule-20261230.md) removes the last two guards from playSecondaryActorSound. Init now has 443 guard-free functions and 6,888 rows. The project has 5,087 guard-free functions and 72,398 rows. All 5,919 converted functions match retail at link time.
+
 ## Game animation sound schedule - 2026-12-30
 
 [Note 5069](WORKING_NOTES/5069-game-animation-sound-schedule-20261230.md) removes the last two guards from playSecondaryActorSound. Init now has 443 guard-free functions and 6,888 rows. The project has 5,087 guard-free functions and 72,398 rows. All 5,919 converted functions match retail at link time.
