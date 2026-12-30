@@ -653,6 +653,7 @@
 #define func_15016588 buildResourceQueryBitmap
 #define func_1000B294 repairChannelOwnerReferences
 #define func_1000B3D4 attachAudioChannelChild
+#define func_1000D2F8 updateAudioChannelSlot
 
 #define func_150233E4 releaseSequenceResources
 #define func_15010600 resetPairedByteArrays

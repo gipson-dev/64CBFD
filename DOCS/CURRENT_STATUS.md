@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Init channel update scheduling - 2026-12-29
+
+[Note 4992](WORKING_NOTES/4992-init-channel-update-scheduling-20261229.md) reduces updateAudioChannelSlot from 113 guards to 78. Init uses 6,912 rows and the project uses 74,593. All 5,919 converted functions match retail at link time.
+
 ## Init channel attachment scheduling - 2026-12-29
 
 [Note 4991](WORKING_NOTES/4991-init-channel-attachment-scheduling-20261229.md) reduces attachAudioChannelChild from 28 guards to 3. Init uses 6,947 rows and the project uses 74,628. All 5,919 converted functions match retail at link time.

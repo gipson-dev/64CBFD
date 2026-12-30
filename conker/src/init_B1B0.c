@@ -970,13 +970,13 @@ extern AudioChannelUpdateEntry D_8002B07C[];
 extern AudioChannelByteEntry D_8002B080[];
 
 /* Keep the indexed channel slot as an expression to preserve retail's frame. */
-#define slot (&D_800417B0[arg0])
+#define slot (&D_800417B0[channel])
 
-void func_1000D2F8(u8 arg0, f32 arg1, f32 arg2, s32 arg3) {
+void func_1000D2F8(u8 channel, f32 arg1, f32 arg2, s32 updateBits) {
     s32 state;
     register s32 i;
     register struct151 *entry;
-    state = func_1000853C(arg0);
+    state = func_1000853C(channel);
     entry = *slot;
     if (entry == NULL) {
         return;
@@ -985,7 +985,7 @@ void func_1000D2F8(u8 arg0, f32 arg1, f32 arg2, s32 arg3) {
     if ((entry->unk24 != 0) &&
         (func_1000CDA0(((u8 *)entry)[0x23], (struct137 *)entry->unk10) != 0)) {
         entry = *slot;
-        func_10008C6C(arg0, entry->unk24 - 1);
+        func_10008C6C(channel, entry->unk24 - 1);
         entry = *slot;
         if (entry->unk28 != 0) {
             entry->unk30 = entry->unk28;
@@ -994,7 +994,7 @@ void func_1000D2F8(u8 arg0, f32 arg1, f32 arg2, s32 arg3) {
         }
         entry->unk4C = 0x7FFF;
         (*slot)->unk4E = 0x7FFF;
-        func_1000CC54(arg0);
+        func_1000CC54(channel);
         (*slot)->unk24 = 0;
         (*slot)->unk20 = 0;
     }
@@ -1013,7 +1013,7 @@ void func_1000D2F8(u8 arg0, f32 arg1, f32 arg2, s32 arg3) {
                 func_1000B294((s32 *)*slot);
                 if (((struct151 *)(*slot)->unk60)->unk4 > 0) {
                     if (func_10008CE8(
-                            arg0,
+                            channel,
                             ((struct151 *)(*slot)->unk60)->unk4) == -1) {
                         ((struct151 *)(*slot)->unk60)->unk10 = NULL;
                         ((struct151 *)(*slot)->unk60)->unk18 = 0;
@@ -1022,31 +1022,32 @@ void func_1000D2F8(u8 arg0, f32 arg1, f32 arg2, s32 arg3) {
                         *slot = NULL;
                     } else {
                         *slot = (struct151 *)(*slot)->unk60;
-                        (*slot)->unk0 = arg0;
+                        (*slot)->unk0 = channel;
                         (*slot)->unk18 = 0;
-                        D_800418A0[arg0] = 0;
-                        D_80041890[arg0] = 0;
-                        D_80041880[arg0] = 0;
+                        D_800418A0[channel] = 0;
+                        D_80041890[channel] = 0;
+                        D_80041880[channel] = 0;
                         entry = *slot;
                         if (D_8002B080[entry->unk4].value != 0) {
-                            func_10008C04(arg0,
+                            func_10008C04(channel,
                                          D_8002B080[entry->unk4].value, 100);
                             entry = *slot;
                         }
                         if (entry->unk24 != 0) {
-                            func_10008C6C(arg0, entry->unk24 - 1);
+                            func_10008C6C(channel, entry->unk24 - 1);
                             (*slot)->unk24 = 0;
                             entry = *slot;
                         }
                         entry->unk30 = 0;
-                        func_1000CC54(arg0);
-                        func_100084D8(arg0);
+                        func_1000CC54(channel);
+                        func_100084D8(channel);
                         if ((*slot)->unk38 != 0) {
-                            func_100088F0(arg0, (*slot)->unk38, 0);
+                            func_100088F0(channel, (*slot)->unk38, 0);
                         }
-                        for (i = 0; i < 16; i++) {
+                        /* Reload the active slot after each callback before clearing its byte. */
+                        for (i = 0; (i < 16) != 0; i++) {
                             if ((*slot)->unk3C[i] != 0) {
-                                func_10008660(arg0, i, (*slot)->unk3C[i], 1);
+                                func_10008660(channel, i, (*slot)->unk3C[i], 1);
                                 (*slot)->unk3C[i] = 0;
                             }
                         }
@@ -1063,7 +1064,7 @@ void func_1000D2F8(u8 arg0, f32 arg1, f32 arg2, s32 arg3) {
                        ((u8 *)entry->unk60)[0x1B],
                        (struct137 *)((struct151 *)entry->unk60)->unk10) != 0) {
             (*slot)->unk15 = 0;
-            func_10008F24(arg0);
+            func_10008F24(channel);
         }
         entry = *slot;
     } else if (entry->unk4 == 0) {
@@ -1081,7 +1082,7 @@ void func_1000D2F8(u8 arg0, f32 arg1, f32 arg2, s32 arg3) {
     if (entry->unk4 > 0) {
         if (D_8002B07C[entry->unk4].update != NULL) {
             (*slot)->unk34 = D_8002B07C[entry->unk4].update(
-                entry->unk34, arg0, arg1, arg2, *(f32 *)&arg3);
+                entry->unk34, channel, arg1, arg2, *(f32 *)&updateBits);
             entry = *slot;
         }
     }
@@ -1101,7 +1102,7 @@ void func_1000D2F8(u8 arg0, f32 arg1, f32 arg2, s32 arg3) {
         (*slot)->unk1C = 0;
     }
 
-    func_1000CC54(arg0);
+    func_1000CC54(channel);
     entry = *slot;
     if (((u8 *)entry)[0x14] != 0) {
         if ((entry->unk10 != NULL) && (entry->unk10 != (s32 *)entry) &&
