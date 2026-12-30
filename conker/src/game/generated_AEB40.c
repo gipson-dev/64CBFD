@@ -771,6 +771,10 @@ void func_15083384(struct127 *object, s32 setupId) {
             }
             if ((difference >> 1) != 0) {
                 object->unk94 &= ~2;
+                /* Keep the flag store ahead of the common animation path. */
+                goto flagsStored;
+flagsStored:
+                ;
             }
             break;
         case 17: case 18: case 19: case 20:

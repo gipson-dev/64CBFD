@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game object setup scheduling - 2026-12-30
+
+[Note 5098](WORKING_NOTES/5098-game-setup-mode-schedule-20261230.md) removes ten scheduling guards from `applyObjectSetupMode`. One jump-table offset guard remains. Game uses 64,903 guard rows and the project uses 71,791. The guard-free count stays at 5,099. All 5,919 converted functions match at link time.
+
 ## Game object event retarget direct match - 2026-12-30
 
 [Note 5097](WORKING_NOTES/5097-game-object-event-direct-20261230.md) removes all four guards from `retargetObjectEvent`. Game has 4,475 guard-free matches and 64,913 guard rows. Overall, 5,099 functions match without guards and 71,801 guard rows remain. All 5,919 converted functions match at link time.

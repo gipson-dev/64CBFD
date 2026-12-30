@@ -115,6 +115,35 @@ void _start(void) {
     print('native passed')
 
 
+def verify_setup_mode(obj, rows, symbols, pool, data, base):
+    # The impact switch contributes 17 extra entries before the setup table.
+    name = 'func_15083384'
+    entry = 0x15083384
+    assert symbols[name] == entry
+    row, = [r for r in rows if r[1] == name]
+    assert row[0] == 'generated_AEB40' and int(row[2], 0) == 0x28
+    assert row[3:7] == ['0x8C2F0168', '0x8C2F0124', 'R_MIPS_LO16:.rodata',
+                        'R_MIPS_LO16:D_8009CC30']
+    assert row[8:] == ['', '', 'false']
+
+    code, refs = guest.payload(obj, name)
+    fitted, sites = guest.payload(GAME / 'build/src/game/generated_AEB40.c.o', name)
+    assert len(code) == 484 and len(refs) == 3
+    assert refs[0x28] == [('R_MIPS_LO16', '.rodata')]
+    assert sites[0x28] == [('R_MIPS_LO16', 'D_8009CC30')]
+    assert code[0x28:0x2C] == bytes.fromhex('8C2F0168')
+    expected = code[:0x28] + bytes.fromhex('8C2F0124') + code[0x2C:]
+    assert expected == fitted
+    assert guest.bound_blob(expected, refs, symbols) == guest.bound_blob(fitted, sites, symbols)
+
+    start = parse_object(obj)[1][name]['value']
+    destinations = struct.unpack_from('>30I', pool, 0x124 + 17 * 4)
+    assert all(start <= pos < start + len(code) and pos % 4 == 0 for pos in destinations)
+    table = b''.join(struct.pack('>I', entry + pos - start) for pos in destinations)
+    assert table == data[POOL-base+0x124:POOL-base+0x19C]
+    print('Setup mode verified 121 words, one table offset guard and 30 switch targets')
+
+
 def verify(tmp, sources, guards):
     rom = (GAME / 'conker.us.bin').read_bytes()
     path = GAME / 'build/conker.us.elf'
@@ -133,6 +162,7 @@ def verify(tmp, sources, guards):
     assert pool[:16] == data[POOL-base:POOL-base+16] == bytes.fromhex('48ce4c8049ce4c804ae6ca08469c4000')
     assert symbols[NAME] == ENTRY and symbols['D_8009CC30'] == POOL
     symbols['.rodata'] = POOL
+    verify_setup_mode(obj, rows, symbols, pool, data, base)
     raw = struct.pack('>27I', *guest.bound_blob(*guest.payload(obj, NAME), symbols))
     _, functions, _ = parse_object(obj)
     impact, refs = guest.payload(obj, 'func_15081E78')

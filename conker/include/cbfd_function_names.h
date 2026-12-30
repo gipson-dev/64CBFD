@@ -1452,6 +1452,7 @@
 #define func_15096D78 dispatchCameraScriptCommand
 #define func_150B12FC updateActorTurnMotion
 #define func_151DF574 updateChapterSelector
+#define func_15083384 applyObjectSetupMode
 #define func_151D324C retargetObjectEvent
 #define func_151C1180 advanceProjectileLifetime
 #define func_151606A8 transformActorReferencePoint
