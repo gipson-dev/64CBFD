@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game sky batch coordinates - 2026-12-30
+
+[Note 5010](WORKING_NOTES/5010-game-sky-batch-coordinates-20261230.md) reduces drawSkyTileBatch from 297 guard rows to 283. Game uses 66,936 rows and the project uses 73,848. All 5,919 converted functions match retail at link time.
+
 ## Game sky batch stack - 2026-12-30
 
 [Note 5009](WORKING_NOTES/5009-game-sky-batch-stack-20261230.md) reduces drawSkyTileBatch from 311 guard rows to 297. Game uses 66,950 rows and the project uses 73,862. All 5,919 converted functions match retail at link time.

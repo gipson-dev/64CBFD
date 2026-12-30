@@ -373,25 +373,25 @@ Gfx *func_15110CFC(Gfx *dl, Vtx **buffer, s32 base, s32 unused, s32 layer, u32 w
             case 'x':
                 ax = cx = bx = dx = x;
                 ay = by = v;
-                cy = dy = v + dyStep;
                 az = dz = u;
+                cy = dy = v + dyStep;
                 bz = cz = u + dxStep;
                 break;
             case 'Y':
             case 'y':
-                ax = dx = u;
-                bx = cx = u + dxStep;
                 ay = by = cy = dy = y;
+                bx = cx = u + dxStep;
                 az = bz = v;
+                ax = dx = u;
                 cz = dz = v + dyStep;
                 break;
             case 'Z':
             case 'z':
-                ax = dx = u;
-                bx = cx = u + dxStep;
-                ay = by = v;
-                cy = dy = v + dyStep;
                 az = bz = cz = dz = z;
+                cy = dy = v + dyStep;
+                bx = cx = u + dxStep;
+                ax = dx = u;
+                ay = by = v;
                 break;
             }
             centerX = (ax + cx) >> 1;
