@@ -234,11 +234,12 @@ void func_15006BEC(s32 slot) {
         }
         entry++;
     } while ((u32)entry < (u32)D_800BE428);
+    /* Explicit page and 27-byte copy loop tests preserve IDO temporary allocation. */
     page = 0;
     i = 0;
     do {
         if ((1 << i) & unused) page = i;
-    } while (++i < 4);
+    } while ((++i < 4) != 0);
     selected->page = page;
     selected->generation = generation;
     if (D_8002AC5C == 0) {
@@ -260,7 +261,7 @@ void func_15006BEC(s32 slot) {
     do {
         *out++ = ((u8 *)D_800D2E4C)[i];
         i++;
-    } while (i < 27);
+    } while ((i < 27) != 0);
     p = D_800D2E60;
     do {
         *out++ = *p++;

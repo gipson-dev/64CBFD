@@ -1,5 +1,9 @@
 # Update Log
 
+## Game save writer scheduling - 2026-12-29
+
+[Note 4997](WORKING_NOTES/4997-game-save-writer-scheduling-20261229.md) reduces writeEepromSaveSlot from 165 guards to 151. Game uses 67,532 rows and the project uses 74,444. All 5,919 converted functions match retail at link time.
+
 ## Game scene loader scheduling - 2026-12-29
 
 [Note 4996](WORKING_NOTES/4996-game-scene-loader-scheduling-20261229.md) reduces loadScenePlacements from 232 guards to 178. Game uses 67,546 rows and the project uses 74,458. All 5,919 converted functions match retail at link time.
