@@ -2704,18 +2704,19 @@ Gfx *func_1519B4B8(u8 *owner, Gfx *output, s16 view) {
     output = func_15142B7C(output, 0x200005, 0x1F0600);
     output = func_1513F4E4(output, 76, &sync);
     output = func_15142FBC(output, D_800D2C9C | 0x80000 | 0x2CA0, D_800A4AC8[6] | D_800A4AC8[7], &sync);
-    if (*(u16 *)(owner + 0x1E) & 2) {
+    /* Explicit zero tests keep IDO's strip setup and loop registers aligned. */
+    if ((*(u16 *)(owner + 0x1E) & 2) != 0) {
         index = *(s8 *)(owner + 0x2E) - 1;
-        if (index < 0) index = owner[0x25] - 1;
+        if ((index < 0) != 0) index = owner[0x25] - 1;
         previousPosition = *(KinematicVector *)(owner + 0x10);
         previousWidth = *(f32 *)(profile + 0x2C);
         previousAlpha = profile[0x3A];
         previousU = *(f32 *)(profile + 0x144);
     } else {
         previous = *(s8 *)(owner + 0x2E) - 1;
-        if (previous < 0) previous = owner[0x25] - 1;
+        if ((previous < 0) != 0) previous = owner[0x25] - 1;
         index = previous - 1;
-        if (index < 0) index = owner[0x25] - 1;
+        if ((index < 0) != 0) index = owner[0x25] - 1;
         prior = entries + previous;
         previousPosition = prior->position;
         previousWidth = prior->width;
