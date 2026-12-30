@@ -1,5 +1,9 @@
 # Update Log
 
+## Init float precision scheduling - 2026-12-29
+
+[Note 4986](WORKING_NOTES/4986-init-float-precision-scheduling-20261229.md) reduces formatInitFloatingPoint from 176 guards to 103. Init uses 6,972 rows and the project uses 74,739. All 5,919 converted functions match retail at link time.
+
 ## Game sequence channel scheduling - 2026-12-29
 
 [Note 4985](WORKING_NOTES/4985-game-sequence-channel-scheduling-20261229.md) removes 11 guards each from applySequenceChannels and querySequenceActorFocus. Game uses 67,767 rows and the project uses 74,812. All 5,919 converted functions match retail at link time.

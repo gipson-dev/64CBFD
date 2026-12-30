@@ -68,7 +68,8 @@ void func_10001550(struct246 *arg0, u8 arg1) {
     zero = 0;
     one = 1;
     zero2 = zero;
-    if (arg0->unk24 < 0) {
+    /* Explicit sign test preserves IDO scheduling for default precision. */
+    if ((arg0->unk24 < 0) != 0) {
         arg0->unk24 = 6;
     } else if (arg0->unk24 == 0 && (arg1 == 'g' || arg1 == 'G')) {
         arg0->unk24 = 1;
@@ -129,7 +130,9 @@ void func_10001550(struct246 *arg0, u8 arg1) {
                     }
                     ptr = ptr + 8;
                     for (j = 8; lo > 0 && --j >= 0;) {
-                        ldiv_t qr = ldiv(lo, 10);
+                        ldiv_t qr;
+
+                        qr = ldiv(lo, 10);
 
                         *--ptr = qr.rem + '0';
                         lo = qr.quot;
