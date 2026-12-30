@@ -273,7 +273,7 @@ Gfx *func_150417AC(Gfx *dl, f32 x, f32 y, u8 *inText, u8 red, u8 green, u8 blue,
     while (index < length) {
         /* A full buffer rolls back only this character. */
         start = dl;
-        if (D_800CBD57 != currentR || D_800CBD58[0] != currentG || D_800CBD59 != currentB ||
+        if ((D_800CBD57 != currentR) != 0 || D_800CBD58[0] != currentG || D_800CBD59 != currentB ||
             D_800CBD58[2] != currentA) {
             D_800CBD57 = currentR;
             D_800CBD58[0] = currentG;
