@@ -100,8 +100,7 @@ void func_15166118(s32 first, s32 second, s32 x, s32 y, s32 z,
     created = (u8 *)func_15167A68(4, category, 0xA8, 1, selector, 1);
     if (created != NULL) {
         created[0x95] = 2;
-        vertices = created;
-        quad = 0;
+        quad = 0, vertices = created;
         do {
             quad++;
             vertices += 0x40;
@@ -115,6 +114,9 @@ void func_15166118(s32 first, s32 second, s32 x, s32 y, s32 z,
             *(s16 *)(vertices + 0xA) = 0x2800;
         } while (quad != 2);
         *(s16 *)(created + 0x9E) = 1;
+        /* Keep the allocator result live across the vertex loop. */
+        goto setLifetime;
+setLifetime:
         created[0x92] = lifetime;
         created[0x93] = lifetime;
         *(s16 *)(created + 0x98) = x;

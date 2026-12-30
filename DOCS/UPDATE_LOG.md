@@ -1,5 +1,9 @@
 # Update Log
 
+## Game double-quad initializer scheduling - 2026-12-30
+
+[Note 5104](WORKING_NOTES/5104-game-double-quad-scheduling-20261230.md) reduces `spawnDoubleQuadEffect` from 30 guards to six. Game has 64,825 guard rows and the project has 71,711. The 5,102 guard-free and 817 guarded functions all match at link time.
+
 ## Game actor display pass direct match - 2026-12-30
 
 [Note 5103](WORKING_NOTES/5103-game-actor-display-direct-20261230.md) removes all nine guards from `renderActorDisplayListPass`. Game has 4,478 guard-free matches and 64,849 guard rows. Overall, 5,102 functions match without guards and 71,735 guard rows remain. All 5,919 converted functions match at link time.
