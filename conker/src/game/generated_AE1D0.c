@@ -165,6 +165,9 @@ s32 func_1508114C(u8 *actor, struct17 *origin, struct17 *direction,
     offset[1] = sphere->y;
     offset[2] = sphere->z;
     *entry = savedNear;
+    /* IDO folds this jump between the entry and exit stores. */
+    goto storeExitPoint;
+storeExitPoint:
     *exitPoint = savedFar;
     if (hitCenter == NULL) goto done;
     *hitCenter = savedCenter;

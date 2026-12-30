@@ -44,6 +44,9 @@ s32 func_15104634(f32 x, f32 z, f32 targetHeight, f32 *heightOut) {
         return 0;
     }
     acceptedCount = 0;
+    /* IDO folds the jumps at the scan and selection boundaries. */
+    goto scanHits;
+scanHits:
     for (i = 0; i < hits; i++) {
         for (j = 0; j < 3; j++) {
             vertex = (s16 *)(D_800D3300[i].vertices + D_800D3300[i].offsets[j]);
@@ -71,6 +74,8 @@ s32 func_15104634(f32 x, f32 z, f32 targetHeight, f32 *heightOut) {
             value = -(D_800D3300[j].fixedHeight * (1.0f / 256.0f) - targetHeight);
         }
         if (value < orientation || nearest == -1) {
+            goto selectNearestHeight;
+selectNearestHeight:
             orientation = value;
             nearest = j;
         }

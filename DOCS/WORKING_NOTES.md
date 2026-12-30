@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game height and joint query schedules - 2026-12-30
+
+[Note 5061](WORKING_NOTES/5061-game-height-joint-query-schedules-20261230.md) removes 22 guards from the nearest height and joint ray queries. Game now has 4,463 of 5,246 converted functions guard-free (85.07%). Game uses 65,565 rows and the project uses 72,477. All 5,919 converted functions match retail at link time.
+
 ## Game flight height schedule - 2026-12-30
 
 [Note 5060](WORKING_NOTES/5060-game-flight-height-schedule-20261230.md) removes 29 guards from the flight height callback. Game now has 4,463 of 5,246 converted functions guard-free (85.07%). Game uses 65,587 rows and the project uses 72,499. All 5,919 converted functions match retail at link time.
