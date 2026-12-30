@@ -326,12 +326,16 @@ void func_151D324C(struct224 *object, struct223 *event, u8 command) {
     s32 first;
     if (command == 0) {
         func_151D33FC(object, event);
+        /* Keep the release check separate from the shared callback lookup in IDO. */
+        goto releaseChecked;
+releaseChecked:
+        ;
     } else if (command == 0x2D) {
         first = event->unk0;
         if (first == object->unk10) {
             object->unk10 = event->unk4.w;
             object->unk14 = event->unk9;
-        } else if (event->unk4.w == object->unk10) {
+        } else if (object->unk10 == event->unk4.w) {
             object->unk10 = first;
             object->unk14 = event->unk8;
         }

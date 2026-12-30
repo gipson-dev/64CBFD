@@ -15281,10 +15281,6 @@ generated_142560,func_15116058,0x010,0x00027403,0x0018CC00,-,-,Preserve signed p
 generated_142560,func_15116058,0x014,0x01C01025,0x000C6C00,-,-,Preserve signed packed offset extraction and index initialization before vertex writes,,,false
 generated_142560,func_15116058,0x018,0x00003025,0x00191403,-,-,Preserve signed packed offset extraction and index initialization before vertex writes,,,false
 generated_142560,func_15116058,0x020,0x3065FFFF,0x000D2C03,-,-,Preserve signed packed offset extraction and index initialization before vertex writes,,,false
-game_1FFF60,func_151D324C,0x014,0x14C00009,0x14C0000A,-,-,Restore object-event command reload and selector delay schedule,,,false
-game_1FFF60,func_151D324C,0x034,0x10000013,0x93A60023,-,-,Restore object-event command reload and selector delay schedule,0x10000014,-,false
-game_1FFF60,func_151D324C,0x038,0x93A60023,0x9089001D,-,-,Restore object-event command reload and selector delay schedule,,,false
-game_1FFF60,func_151D324C,0x070,0x54790005,0x57230005,-,-,Retain equivalent paired-reference comparison operand order,,,false
 generated_157840,func_1512B53C,0x004,0x51C0002C,0x3C050000,-,R_MIPS_HI16:D_800BE628,Normalize actor slot refill opening schedule,,,false
 generated_157840,func_1512B53C,0x008,0x00001025,0x24A50000,-,R_MIPS_LO16:D_800BE628,Normalize actor slot refill opening schedule,,,false
 generated_157840,func_1512B53C,0x00C,0x9099023D,0x51C0002A,-,-,Normalize actor slot refill opening schedule,,,false

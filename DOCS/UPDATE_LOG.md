@@ -1,5 +1,9 @@
 # Update Log
 
+## Game object event retarget direct match - 2026-12-30
+
+[Note 5097](WORKING_NOTES/5097-game-object-event-direct-20261230.md) removes all four guards from `retargetObjectEvent`. Game has 4,475 guard-free matches and 64,913 guard rows. Overall, 5,099 functions match without guards and 71,801 guard rows remain. All 5,919 converted functions match at link time.
+
 ## Game scripted view light direct match - 2026-12-30
 
 [Note 5096](WORKING_NOTES/5096-game-view-light-direct-20261230.md) removes all five remaining guards from `updateScriptedViewLight`. Game has 4,474 guard-free matches and 64,917 guard rows. Overall, 5,098 functions match without guards and 71,805 guard rows remain. All 5,919 converted functions match at link time.
