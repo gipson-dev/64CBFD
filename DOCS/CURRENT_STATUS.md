@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game sequence actor focus - 2026-12-29
+
+[Note 4970](WORKING_NOTES/4970-game-sequence-actor-focus-20261229.md) reduces querySequenceActorFocus from 130 guards to 77. Game uses 68,414 rows and the project uses 75,459. All 5,919 converted functions match retail at link time.
+
 ## Game actor trail stores - 2026-12-29
 
 [Note 4969](WORKING_NOTES/4969-game-actor-trail-stores-20261229.md) reduces emitActorParticleTrail from 67 guards to 64. Game uses 68,467 rows and the project uses 75,512. All 5,919 converted functions match retail at link time.

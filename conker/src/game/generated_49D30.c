@@ -1606,7 +1606,8 @@ s32 func_15021DB8(f32 *first, f32 *second, f32 *third,
     index = 0;
     if (count > 0) {
         active = D_800C35C8[group];
-        for (; index < count; index++, active++) {
+        /* Scan through the last active slot in this sequence group. */
+        do {
             if (*active != 0) {
                 descriptor = &((SequenceApplyDescriptor49D30 *)D_800C35F0[group])[index];
                 if (descriptor->kind == 2 && D_800CC2D0[actorIndex].unique_id == descriptor->argument) {
@@ -1641,7 +1642,9 @@ s32 func_15021DB8(f32 *first, f32 *second, f32 *third,
                     return 0;
                 }
             }
-        }
+            index++;
+            active++;
+        } while (index <= count - 1);
     }
     return 0;
 }

@@ -1,0 +1,78 @@
+"""Check the sequence focus query against its linked and retail US slot."""
+import csv
+from pathlib import Path
+import shlex
+import struct
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from tools.experiments.game_actor_state_tick_integration import elf_slot_offset, symbol_rows
+from tools.experiments.game_paired_ground_constructor_match import payload
+from tools.experiments.game_path_heading_turn_roles import bound_blob
+
+GAME = ROOT / "conker"
+NAME = "func_15021DB8"
+OWNER = "build/src/game/generated_49D30.c.o"
+
+
+def relocations(table, offset):
+    return "|".join(f"{kind}:{symbol}" for kind, symbol in table.get(offset, ())) or "-"
+
+
+def check_guards(obj, name, size, sites, count):
+    raw, refs = payload(obj, name)
+    fitted, bindings = payload(GAME / OWNER, name)
+    assert len(raw) == len(fitted) == size and len(refs) == len(bindings) == sites
+    with (GAME / "retail_word_patches.us.csv").open() as stream:
+        rows = [row for row in csv.DictReader(stream) if row["function"] == name]
+    offsets = [i for i in range(0, size, 4) if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
+    assert len(offsets) == count and offsets == [int(row["offset"], 0) for row in rows]
+    for i, row in zip(offsets, rows):
+        assert row["expected_relocations"] == relocations(refs, i)
+        assert row["replacement_relocations"] == relocations(bindings, i)
+        assert row["omit"] == "false" and not row["insert_after"] and not row["insert_after_relocations"]
+        assert int(row["expected"], 0) == struct.unpack_from(">I", raw, i)[0]
+        assert int(row["replacement"], 0) == struct.unpack_from(">I", fitted, i)[0]
+
+    return raw, refs, fitted, bindings, offsets
+
+
+def verify(tmp):
+    plan = subprocess.check_output(["make", "-Bn", OWNER], cwd=GAME, text=True)
+    cmd, = [shlex.split(line) for line in plan.splitlines()
+            if "/cc -c " in line and f" -o {OWNER}.compact " in line]
+    obj = tmp / "focus.o"
+    subprocess.run([*cmd[:-2], obj, cmd[-1]], cwd=GAME, check=True)
+    raw, refs, fitted, bindings, offsets = check_guards(obj, NAME, 620, 24, 77)
+    elf = (GAME / "build/conker.us.elf").read_bytes()
+    symbols = {name: row[1] for _, name, row, _ in symbol_rows(elf) if name}
+    assert symbols[NAME] == 0x15021DB8
+    at = elf_slot_offset(elf, symbols[NAME], 620)
+    rom = (GAME / "conker.us.bin").read_bytes()
+
+    offset = symbols[NAME] - 0x15000000 + 0x2D4B0
+    retail = rom[offset:offset+620]
+    assert elf[at:at+620] == retail
+    truth = struct.unpack(">155I", retail)
+    assert tuple(bound_blob(fitted, bindings, symbols)) == truth
+
+    # Check the raw sentinel literal and loop tail before any word patches.
+    pool = tmp / "pool.bin"
+    subprocess.run(["mips-linux-gnu-objcopy", "-O", "binary", "-j", ".rodata", obj, pool],
+                   check=True)
+    assert pool.read_bytes()[0x30:0x34] == bytes.fromhex("C7C34F80")
+    symbols[".rodata"] = 0x800969E0
+    words = tuple(bound_blob(raw, refs, symbols))
+    assert words[140:] == truth[140:]
+    assert all(i < 142 * 4 for i in offsets)
+    print("155 focus words verified, 77 guards, 24 relocation sites and direct loop tail checked")
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Assertions required")
+    with tempfile.TemporaryDirectory(dir="/tmp") as folder:
+        verify(Path(folder))
