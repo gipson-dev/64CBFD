@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game attached effect direct match - 2026-12-30
+
+[Note 5100](WORKING_NOTES/5100-game-attached-effect-direct-20261230.md) removes all 16 guards from `updateAttachedEffect`. Game has 4,476 guard-free matches and 64,865 guard rows. Overall, 5,100 functions match without guards and 71,753 guard rows remain. All 5,919 converted functions match at link time.
+
 ## Game grouped visibility scheduling - 2026-12-30
 
 [Note 5099](WORKING_NOTES/5099-game-grouped-visibility-schedule-20261230.md) removes 22 of 26 guards from `updateGroupedVisibility`. Game now uses 64,881 guard rows and the project uses 71,769. The guard-free count stays at 5,099. All 5,919 converted functions match at link time.

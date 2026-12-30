@@ -84,8 +84,8 @@ AttachedChild1515589C *func_1515D5F8(s32, s32, s32, s32, s32, s32, s32, s32, s32
 
 /* Advance the attached effect and keep its child at the actor's bobbing position. */
 void func_1515589C(AttachedEffect15155CFC *owner) {
-    struct127 *actor;
     struct126 *actorState;
+    struct127 *actor;
     s32 actorSlot;
     s32 kind;
     s32 timer;
@@ -127,6 +127,10 @@ void func_1515589C(AttachedEffect15155CFC *owner) {
                 wave = func_15048A40(owner->phase);
                 owner->child->y = (s32)(wave * 15.0f + (actor->y_position + 160.0f + owner->height + heightOffset));
                 owner->child->z = (s32)actor->z_position;
+                /* Keep the final coordinate store ahead of the case exit in IDO. */
+                goto childPositioned;
+childPositioned:
+                ;
             } else {
                 owner->child = func_1515D5F8(0, 0, 0, 2, 255, 255, 255, 255, 0, 0);
             }
@@ -152,7 +156,8 @@ void func_1515589C(AttachedEffect15155CFC *owner) {
             owner->phase = (u32)owner->phase + ((u32)D_800BE9E4 << 1);
             if (owner->child != NULL) {
                 owner->child->x = (s32)actor->x_position;
-                wave = func_15048A40(owner->phase);
+                /* Sequence the wave call and height update in one expression. */
+                wave = func_15048A40(owner->phase),
                 owner->child->y = (s32)(wave * 15.0f + (actor->y_position + 160.0f));
                 owner->child->z = (s32)actor->z_position;
             } else {
