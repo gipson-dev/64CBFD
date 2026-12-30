@@ -12,6 +12,7 @@
 #define func_151E43DC updateMultiplayerResultsMenu
 #define func_1517BBAC buildPositionBillboards
 #define func_15051558 updateActorMovementAndTilt
+#define func_150DD640 drawEffectTrail
 #define func_1501CE54 updateSequenceRecordMaximum
 #define func_15029BB8 handleFinalSequenceEvent
 #define func_150EBEC0 emitJointRayEffects

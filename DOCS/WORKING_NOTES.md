@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game effect trail registers - 2026-12-29
+
+[Note 4974](WORKING_NOTES/4974-game-effect-trail-registers-20261229.md) reduces drawEffectTrail from 292 guards to 212. Game uses 68,100 rows and the project uses 75,145. All 5,919 converted functions match retail at link time.
+
 ## Game actor movement latch - 2026-12-29
 
 [Note 4973](WORKING_NOTES/4973-game-actor-movement-latch-20261229.md) reduces updateActorMovementAndTilt from 204 guards to 109. Game uses 68,180 rows and the project uses 75,225. All 5,919 converted functions match retail at link time.

@@ -918,7 +918,7 @@ Gfx *func_150DD640(EffectActorDCEA0 *actor, Gfx *dl, s16 view) {
 #endif
             } else {
                 previous = actor->head - 1;
-                if (previous < 0) previous = actor->capacity - 1;
+                if ((previous < 0) != 0) previous = actor->capacity - 1;
                 index = previous - 1;
                 if (index < 0) index = actor->capacity - 1;
                 start = points[previous].pos;
