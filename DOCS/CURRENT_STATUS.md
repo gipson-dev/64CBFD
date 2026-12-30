@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game trail feed stack - 2026-12-30
+
+[Note 5014](WORKING_NOTES/5014-game-trail-feed-stack-20261230.md) reduces updateAttachedTrailFeed from 524 guard rows to 468. Game uses 66,829 rows and the project uses 73,741. All 5,919 converted functions match retail at link time.
+
 ## Game cached target stores - 2026-12-30
 
 [Note 5013](WORKING_NOTES/5013-game-cached-target-stores-20261230.md) reduces updateCachedTargetImpact from 167 guard rows to 162. Game uses 66,885 rows and the project uses 73,797. All 5,919 converted functions match retail at link time.

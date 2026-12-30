@@ -2129,15 +2129,14 @@ u8 *func_151D8868(u8 *, s32, u8, s32);
 
 /* Second timer selector 12 feeds the trail ring from an attached actor. */
 s32 func_15199C34(u8 *owner) {
-    u8 *savedOwner = owner;
+    TrailFeed15199C34 *feed = *(TrailFeed15199C34 **)(owner + 152);
     RingPoint15199A10 *points;
-    TrailFeed15199C34 *feed = *(TrailFeed15199C34 **)(savedOwner + 152);
-    KinematicVector start, end, burst, sprite;
     u8 *actor;
+    KinematicVector start, end, burst, sprite;
     struct17 *inputs[4], *outputs[4];
-    points = *(RingPoint15199A10 **)(savedOwner + 148);
+    points = *(RingPoint15199A10 **)(owner + 148);
     actor = feed->source;
-    if (!*(s32 *)actor || feed->identity != actor[59]) return 0;
+    if (*(s32 *)actor == 0 || feed->identity != actor[59]) return 0;
     if ((actor[116] & 15) == 15) feed->flags |= 16;
     else feed->flags &= ~16;
     if (*(u8 **)(actor + 468)) {
@@ -2153,18 +2152,16 @@ s32 func_15199C34(u8 *owner) {
         feed->flags &= ~1;
     } else {
         KinematicVector forward, side;
-        f32 length;
         func_15145740(actor, &forward, &side, NULL, 0.0f);
-        length = D_800A8AE0;
         start.x = *(f32 *)(actor + 20);
         start.y = *(f32 *)(actor + 24) + 33.0f;
         start.z = *(f32 *)(actor + 28);
-        end.x = forward.x * length + start.x;
-        end.y = forward.y * length + start.y;
-        end.z = forward.z * length + start.z;
+        end.x = forward.x * D_800A8AE0 + start.x;
+        end.y = forward.y * D_800A8AE0 + start.y;
+        end.z = forward.z * D_800A8AE0 + start.z;
         feed->flags |= 1;
     }
-    *(KinematicVector *)(savedOwner + 16) = start;
+    *(KinematicVector *)(owner + 16) = start;
     feed->pending += feed->rate * D_800BE9A4;
     if (feed->pending > 1) {
         f32 elapsed, step, inverse;
@@ -2188,7 +2185,7 @@ s32 func_15199C34(u8 *owner) {
         endAdvance.y = endDelta.y * inverse;
         endAdvance.z = endDelta.z * inverse;
         do {
-            point = &points[*(s8 *)(savedOwner + 46)];
+            point = &points[*(s8 *)(owner + 46)];
             point->position = current;
             point->velocity.x = currentEnd.x - current.x;
             point->velocity.y = currentEnd.y - current.y;
@@ -2199,11 +2196,11 @@ s32 func_15199C34(u8 *owner) {
             point->textureU = feed->textureU;
             func_1519BE1C(&point->position, &point->velocity, feed->acceleration, elapsed);
             point->width += feed->growth * elapsed;
-            if (++*(s8 *)(savedOwner + 46) == savedOwner[37]) savedOwner[46] = 0;
-            ++*(s8 *)(savedOwner + 44);
-            if (*(s8 *)(savedOwner + 45) == *(s8 *)(savedOwner + 46)) {
-                if (++*(s8 *)(savedOwner + 45) == savedOwner[37]) savedOwner[45] = 0;
-                --*(s8 *)(savedOwner + 44);
+            if (++*(s8 *)(owner + 46) == owner[37]) owner[46] = 0;
+            ++*(s8 *)(owner + 44);
+            if (*(s8 *)(owner + 45) == *(s8 *)(owner + 46)) {
+                if (++*(s8 *)(owner + 45) == owner[37]) owner[45] = 0;
+                --*(s8 *)(owner + 44);
             }
             current.x += advance.x;
             current.y += advance.y;
@@ -2265,7 +2262,7 @@ s32 func_15199C34(u8 *owner) {
                     motion.threshold = func_150ADA68() * feed->thresholdRange + feed->threshold;
                     motion.alpha = func_150ADA68() * feed->alphaRange + feed->alpha;
                     func_15147DA0(&request, &motion, 0, 1, 0, 0, 0, 0, 0, 0, 0,
-                                  &render, 0, savedOwner[12], savedOwner[1]);
+                                  &render, 0, owner[12], owner[1]);
                 }
                 feed->bursts -= 1.0f;
             } while (feed->bursts > 1.0f);
@@ -2321,7 +2318,7 @@ s32 func_15199C34(u8 *owner) {
                     packet.velocity.y = (side.y * u + up.y * v + direction.y) * speed;
                     packet.velocity.z = (side.z * u + up.z * v + direction.z) * speed;
                     packet.drag = func_150ADA68() * feed->dragRange + feed->drag;
-                    func_15130280(&packet, 1, NULL, 0, savedOwner[12], savedOwner[1]);
+                    func_15130280(&packet, 1, NULL, 0, owner[12], owner[1]);
                 }
                 feed->sprites -= 1.0f;
             } while (feed->sprites > 1.0f);
@@ -2338,12 +2335,16 @@ s32 func_15199C34(u8 *owner) {
         feed->countdown -= D_800BE9E4;
         if (feed->countdown < 0) {
             struct { u8 type, pad; s16 duration; u8 intensity, mask, index, reserved; } event;
+            u32 durationRoll;
+            u32 intensityRoll;
             event.type = 1;
-            event.duration = (u32)func_150ADA20() % 21 + 20;
+            durationRoll = func_150ADA20();
+            event.duration = durationRoll % 21 + 20;
             event.mask = 1 << (*(u8 **)(actor + 792))[573];
-            event.intensity = (u32)func_150ADA20() % 7 + 2;
+            intensityRoll = func_150ADA20();
+            event.intensity = intensityRoll % 7 + 2;
             event.index = 255;
-            func_151D8868((u8 *)&event, 0, savedOwner[12], savedOwner[1]);
+            func_151D8868((u8 *)&event, 0, owner[12], owner[1]);
             feed->countdown = (u32)func_150ADA20() % 21 + 120;
         }
     }
