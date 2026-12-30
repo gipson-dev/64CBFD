@@ -157,7 +157,7 @@ s32 func_15108658(PhaseState15108658 *record, void *scratch) {
     } else {
         record->phaseFlags = 0x20000;
     }
-    if (phase->cooldown != 0.0f) {
+    if (phase->cooldown != 0) {
         left = 11.0f - phase->cooldown;
         if (phase->cooldown < D_800A2460 || left < D_800A2460) {
             record->phaseFlags = 0;
@@ -166,14 +166,13 @@ s32 func_15108658(PhaseState15108658 *record, void *scratch) {
             record->displayState = 3;
         }
         phase->cooldown -= D_800BE9A4;
-        if (phase->cooldown < 0.0f) {
+        if (phase->cooldown < 0) {
             phase->cooldown = 0.0f;
             record->displayState = -1;
         }
-        return 1;
     } else {
         phase->remaining -= D_800BE9A4;
-        if (phase->remaining < 0.0f) {
+        if (phase->remaining < 0) {
             return 0;
         }
         if (record->phaseFlags == 0x20000 && func_150ADA68() < D_800A2464) {

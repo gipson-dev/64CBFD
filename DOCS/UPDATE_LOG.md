@@ -1,5 +1,9 @@
 # Update Log
 
+## Game timed phase exit - 2026-12-30
+
+[Note 5048](WORKING_NOTES/5048-game-timed-phase-exit-20261230.md) removes eleven guards from `func_15108658`. Game uses 65,897 rows and the project uses 72,809. All 5,919 converted functions match retail at link time.
+
 ## Game owner timer forwarding - 2026-12-30
 
 [Note 5047](WORKING_NOTES/5047-game-owner-timer-forwarding-20261230.md) removes three guards from `func_15191980`. Game uses 65,908 rows and the project uses 72,820. All 5,919 converted functions match retail at link time.
