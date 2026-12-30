@@ -224,11 +224,11 @@ void func_15120158(struct108 *camera) {
 
     s32 horizontal;
     s32 vertical;
-    f32 projected, lift;
-    f32 sensitivity;
-    f32 dx, dz, delta;
-    f32 z, x, scale, targetZ;
+    f32 lift, projected;
+    f32 dx, sensitivity, dz, delta;
+    f32 z, targetZ;
     CameraEntry *state;
+    f32 x, scale;
 
     func_1510E7A4(NULL, NULL, &floorY, &CAM(f32, 0x360), NULL, NULL, camera->unk2F8, camera->unk2FC,
                   camera->unk300, camera->unk2FC, 0, 0, D_800A338C, camera->unk2FC);

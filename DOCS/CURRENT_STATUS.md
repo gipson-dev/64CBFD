@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game actor view stack - 2026-12-29
+
+[Note 5005](WORKING_NOTES/5005-game-actor-view-stack-20261229.md) reduces updateActorViewCamera from 207 guard rows to 194. Game uses 67,066 rows and the project uses 73,978. All 5,919 converted functions match retail at link time.
+
 ## Game menu panel stack - 2026-12-29
 
 [Note 5004](WORKING_NOTES/5004-game-menu-panel-stack-20261229.md) reduces drawMultiplayerMenuPanel from 271 guard rows to 266. Game uses 67,079 rows and the project uses 73,991. All 5,919 converted functions match retail at link time.
