@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game animated packet scheduling - 2026-12-29
+
+[Note 4993](WORKING_NOTES/4993-game-animated-packet-scheduling-20261229.md) reduces drawAnimatedTexturePacket from 42 guards to 39. Game uses 67,678 rows and the project uses 74,590. All 5,919 converted functions match retail at link time.
+
 ## Init channel update scheduling - 2026-12-29
 
 [Note 4992](WORKING_NOTES/4992-init-channel-update-scheduling-20261229.md) reduces updateAudioChannelSlot from 113 guards to 78. Init uses 6,912 rows and the project uses 74,593. All 5,919 converted functions match retail at link time.

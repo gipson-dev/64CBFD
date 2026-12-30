@@ -461,9 +461,10 @@ Gfx *func_15167C58(Gfx *output, AnimatedState15167 *state, volatile s32 unused) 
     packet.x = state->x; packet.y = state->y; packet.z = state->z;
     packet.width = state->width; packet.height = state->height;
     packet.alpha = state->alpha; packet.zero = 0;
-    if (state->mode != 255) mode = 3;
+    /* Retail sign-extends mode, so even 0xFF selects pair 3. */
+    if ((state->mode != 255) != 0) mode = 3;
     else if (state->mode == 255) mode = 9;
-    output = func_15142FBC(output, 0x2C00, D_800A4AC8[mode * 2 + 1] | D_800A4AC8[mode * 2] | 4, (u8 *)&sync.value);
+    output = func_15142FBC(output, 0x2C00, D_800A4AC8[mode * 2] | D_800A4AC8[mode * 2 + 1] | 4, (u8 *)&sync.value);
     return func_15095760(output, (s16 *)&packet);
 }
 /* Return the allocated particle so callers can append their extra payload. */
