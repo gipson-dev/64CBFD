@@ -1,5 +1,11 @@
 # Update Log
 
+## Game dialogue window - 2026-12-30
+
+[Note 5125](WORKING_NOTES/5125-game-dialogue-window-scheduling-20261230.md) reduces `drawDialogueWindow` from 461 to 357 guard rows.
+Game now uses 63,922 rows. Across all sections, 809 functions use 70,808 rows
+and 5,110 match without guards.
+
 ## Game quad effect - 2026-12-30
 
 [Note 5124](WORKING_NOTES/5124-game-quad-effect-direct-20261230.md) retires all 21 guards from `spawnQuadEffectFromDispatchRecord`.

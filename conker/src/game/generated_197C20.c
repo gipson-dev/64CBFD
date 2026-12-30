@@ -158,6 +158,8 @@ Gfx *func_1516C934(Gfx *, TextDrawWindow *, u8, u8, u8, u8);
 #define WINDOW_SETUP(icon) list = (Gfx *)func_15094F70((s32)list, &icon, 0, (u8 *)&sprite, 0, 0, 0, 2, 3)
 #define WINDOW_DRAW(x, y) list = func_15095A48(list, &sprite, x, y)
 #define WINDOW_FADE(a) (sprite.alpha = (a), sprite.alpha = (sprite.alpha * opacity) >> 8)
+/* Keep the low byte explicit for the shadow layers and the front panel. */
+#define WINDOW_FADE_BYTE(a) (sprite.alpha = (a), sprite.alpha = ((sprite.alpha * opacity) >> 8) & 0xFF)
 #define WINDOW_COMBINE PRIMITIVE, 0, TEXEL0, 0, PRIMITIVE, 0, TEXEL0, 0
 
 /* Draw the shadow and foreground of the dialogue window before its lines.
@@ -192,7 +194,7 @@ Gfx *func_1516B6BC(Gfx *list, void *node, s16 view) {
     gDPSetCombineMode(list++, WINDOW_COMBINE, WINDOW_COMBINE);
     gDPSetOtherMode(list++, G_TF_BILERP | G_TC_FILT | 0xF, D_800A4AC8[51] | D_800A4AC8[50] | 4);
     if (w->request->source.flags & 2) {
-        WINDOW_FADE(w->panelAlpha * 64.0f / 255.0f);
+        WINDOW_FADE_BYTE(w->panelAlpha * 64.0f / 255.0f);
         WINDOW_SETUP(D_8009056C);
     } else {
         WINDOW_SETUP(D_8009055C);
@@ -210,7 +212,7 @@ Gfx *func_1516B6BC(Gfx *list, void *node, s16 view) {
     if (w->request->source.flags & 2) {
         if (w->state == 1) w->pointerX = w->x;
         WINDOW_SETUP(D_8009058C);
-        WINDOW_FADE(w->pointerAlpha * 64.0f / 255.0f);
+        WINDOW_FADE_BYTE(w->pointerAlpha * 64.0f / 255.0f);
         if (w->angle > D_800A6D80) {
             w->pointerX += (w->originX + dx - w->pointerX) * D_800A6D84;
             WINDOW_DRAW(w->pointerX, w->originY - dy);
@@ -220,7 +222,7 @@ Gfx *func_1516B6BC(Gfx *list, void *node, s16 view) {
         }
         sprite.extentX /= 2;
         sprite.extentY /= 2;
-        WINDOW_FADE(w->tipAlpha * 64.0f / 255.0f);
+        WINDOW_FADE_BYTE(w->tipAlpha * 64.0f / 255.0f);
         WINDOW_SETUP(D_8009058C);
         if (w->angle > D_800A6D8C) {
             WINDOW_DRAW(w->originX - 2.5f, w->originY + -2.5f);
@@ -294,7 +296,7 @@ Gfx *func_1516B6BC(Gfx *list, void *node, s16 view) {
     sprite.extentX = (w->width + w->width) / D_80090562 * D_800A6DB4 * w->scale;
     sprite.extentY = w->height / D_80090564 * D_800A6DB8 * w->scale;
     if (w->request->source.flags & 2) {
-        WINDOW_FADE(w->panelAlpha);
+        WINDOW_FADE_BYTE(w->panelAlpha);
         WINDOW_SETUP(D_8009056C);
     } else {
         WINDOW_SETUP(D_8009055C);
@@ -307,6 +309,7 @@ Gfx *func_1516B6BC(Gfx *list, void *node, s16 view) {
 }
 #undef WINDOW_SETUP
 #undef WINDOW_DRAW
+#undef WINDOW_FADE_BYTE
 #undef WINDOW_FADE
 #undef WINDOW_COMBINE
 
