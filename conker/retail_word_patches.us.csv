@@ -47081,12 +47081,7 @@ generated_20AE20,func_151DE8F0,0x71C,0x1041001E,0x1048001E,-,-,Reuse mode one an
 generated_20AE20,func_151DE8F0,0x730,0x24010001,0x3C010000,-,R_MIPS_HI16:D_8008FEF8,Reuse mode one and schedule the page test delay slot,,,false
 generated_20AE20,func_151DE8F0,0x734,0x10410003,0x51020004,-,-,Reuse mode one and schedule the page test delay slot,,,false
 generated_20AE20,func_151DE8F0,0x738,0x3C010000,0x2459FFFF,R_MIPS_HI16:D_8008FEF8,-,Reuse mode one and schedule the page test delay slot,,,false
-generated_20AE20,func_151DE8F0,0x754,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800AB960_game,Bind menu jump table to retail pool,,,false
-generated_20AE20,func_151DE8F0,0x75C,0x8C390000,0x8C390000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800AB960_game,Bind menu jump table to retail pool,,,false
-generated_20AE20,func_151DE8F0,0x7B0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800AB960_game,Bind menu jump table to retail pool,,,false
-generated_20AE20,func_151DE8F0,0x7B8,0x8C380018,0x8C380018,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800AB960_game,Bind menu jump table to retail pool,,,false
 generated_20AE20,func_151DE8F0,0x844,0xA0390000,0xA0280000,R_MIPS_LO16:D_8008FE40,R_MIPS_LO16:D_8008FE40,Reuse the shared mode constant for the roster flag,,,false
-generated_20AE20,func_151E2404,0x80,0x8C2D0058,0x8C2D0028,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Retain the later menu table after the two title switches,,,false
 generated_A9260,func_1507C3E0,0x004,0xAFA700AC,0xAFBF001C,-,-,Home dimension outputs and preserve ra and f20,,,false
 generated_A9260,func_1507C3E0,0x008,0x00A03825,0xF7B40010,-,-,Home dimension outputs and preserve ra and f20,,,false
 generated_A9260,func_1507C3E0,0x010,0x27A80038,0xAFA600A8,-,-,Home dimension outputs and preserve ra and f20,,,false
@@ -49575,7 +49570,7 @@ generated_20AE20,func_151E565C,0x52C,0x2F21000B,0x2DC1000B,-,-,Normalize round r
 generated_20AE20,func_151E565C,0x534,0x0019C880,0x000E7080,-,-,Normalize round ranking register lifetimes and loop scheduling,,,false
 generated_20AE20,func_151E565C,0x538,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800ABA38,Normalize round ranking register lifetimes and loop scheduling,,,false
 generated_20AE20,func_151E565C,0x53C,0x00390821,0x002E0821,-,-,Normalize round ranking register lifetimes and loop scheduling,,,false
-generated_20AE20,func_151E565C,0x540,0x8C390080,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800ABA38,Normalize round ranking register lifetimes and loop scheduling,,,false
+generated_20AE20,func_151E565C,0x540,0x8C390058,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800ABA38,Normalize round ranking register lifetimes and loop scheduling,,,false
 generated_20AE20,func_151E565C,0x544,0x03200008,0x01C00008,-,-,Normalize round ranking register lifetimes and loop scheduling,,,false
 generated_20AE20,func_151E565C,0x55C,0x80D80003,0x80D90003,-,-,Normalize round ranking register lifetimes and loop scheduling,,,false
 generated_20AE20,func_151E565C,0x564,0x2B010003,0x2B210003,-,-,Normalize round ranking register lifetimes and loop scheduling,,,false

@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Game chapter settings save - 2026-12-30
+
+[Note 5114](WORKING_NOTES/5114-game-chapter-settings-save-20261230.md) removes the last guard from `saveSelectedChapterSettings`
+and four title-menu guards. Game now uses 64,460 of 71,346 guard rows.
+All 5,105 guard-free and 814 guarded functions match at link time.
+
 ## Game actor alpha - 2026-12-30
 
 [Note 5113](WORKING_NOTES/5113-game-actor-alpha-direct-20261230.md) removes all 121 guards from `writeActorProjectedAlpha`.
