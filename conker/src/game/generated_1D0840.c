@@ -409,7 +409,8 @@ Gfx *func_151A3BE4(u8 *owner, Gfx *output, s16 view) {
                 previousPhase = entry->phase + profile->phaseOffset;
             } else {
                 previous = *(s8 *)(owner + 0x2E) - 1;
-                if (previous < 0) previous = owner[0x25] - 1;
+                /* Keep the wrap test explicit for the retail temporary registers. */
+                if ((previous < 0) != 0) previous = owner[0x25] - 1;
                 index = previous - 1;
                 if (index < 0) index = owner[0x25] - 1;
                 entry = &entries[previous];

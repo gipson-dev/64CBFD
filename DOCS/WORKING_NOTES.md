@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game ring ribbon registers - 2026-12-29
+
+[Note 4979](WORKING_NOTES/4979-game-ring-ribbon-registers-20261229.md) reduces drawCameraFacingRingRibbon from 357 guards to 335. Game uses 67,843 rows and the project uses 74,888. All 5,919 converted functions match retail at link time.
+
 ## Game inline icon color registers - 2026-12-29
 
 [Note 4978](WORKING_NOTES/4978-game-inline-icon-color-registers-20261229.md) reduces drawTextAndInlineIcons from 819 guards to 797. Game uses 67,865 rows and the project uses 74,910. All 5,919 converted functions match retail at link time.
