@@ -60,6 +60,14 @@ def replay(words, linked, body):
         for opt in ("-O0", "-O2", "-O3"):
             suite.run_native("positive" + opt, native, opt, 0)
         controls = suite.controls()
+        # Check both forwarded addresses on the current body as well as the frozen controls.
+        for label, original, mutation in (
+            ("current-owner-address", "(s32)ownerSlot,", "(s32)(ownerSlot + 1),"),
+            ("current-id-address", "(ownerSlot + 1)", "ownerSlot"),
+        ):
+            if native.count(original) != 1 or label in controls:
+                raise ValueError(f"Review owner timer control {label}")
+            controls[label] = native.replace(original, mutation)
         for label, negative in controls.items():
             suite.run_native("control-" + label, negative, "-O2", 1)
         faults = suite.GameOwnerEventDispatchMatchTests("test_04_registry_abi_and_active_root_fault_boundaries")
@@ -90,10 +98,10 @@ def main():
         raise ValueError("Unexpected compiler extent or relocation count")
     if refs != match.RETAIL_BINDINGS:
         raise ValueError("Unexpected release or forward bindings")
-    if hashlib.sha256(raw).hexdigest() != "8e9744cfb716f44a45c4232e43ad655f2be0e0b74d38a0da4664ce820b38a44b":
+    if hashlib.sha256(raw).hexdigest() != "2f9de982b16c2d258f8a546e35f4c9400ccd1de532533cfcf3206b690b9f6ae1":
         raise ValueError("Requalify the changed compiler schedule")
     delta = {i for i in range(0, SIZE, 4) if raw[i:i+4] != fitted[i:i+4]}
-    if (len(delta) != 25 or len(delta) != len(rows)
+    if (len(delta) != 22 or len(delta) != len(rows)
             or delta != {int(row["offset"], 0) for row in rows}):
         raise ValueError("Unexpected owner event guard coverage")
     for row in rows:

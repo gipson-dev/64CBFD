@@ -2501,6 +2501,7 @@ void func_151918BC(u8 *record) {
 void func_15191980(OwnerEventRecord15191980 *record,
                    OwnerEvent15191980 *volatile event, s32 rawCommand) {
     OwnerEvent15191980 *forwarded;
+    u8 **ownerSlot = &record->owner;
 
     if (((u8 *)&rawCommand)[3] == 0x0D) {
         if (event->owner != record->owner && event->ownerId != record->ownerId) {
@@ -2511,8 +2512,10 @@ void func_15191980(OwnerEventRecord15191980 *record,
         return;
     }
 
-    /* Keep the forwarding argument separate from the live owner checks. */
+    /* Capture the forwarding argument before testing release commands. */
     forwarded = event;
+    goto checkRelease;
+checkRelease:
     if (((u8 *)&rawCommand)[3] == 0x0C ||
         ((u8 *)&rawCommand)[3] == 0x50 ||
         ((u8 *)&rawCommand)[3] == 0x0E) {
@@ -2526,8 +2529,9 @@ void func_15191980(OwnerEventRecord15191980 *record,
         func_1516972C((struct102 *)record);
         return;
     }
+    /* The owner ID follows the pointer at record offset 0x14. */
     func_15169850((s32)forwarded, ((volatile u8 *)&rawCommand)[3],
-                  (s32)&record->owner, (s32)&record->ownerId, (s32)record);
+                  (s32)ownerSlot, (s32)(ownerSlot + 1), (s32)record);
 }
 
 /* Release matching owner events before applying timer or forwarding commands.

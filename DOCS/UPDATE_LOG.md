@@ -1,5 +1,9 @@
 # Update Log
 
+## Game owner timer forwarding - 2026-12-30
+
+[Note 5047](WORKING_NOTES/5047-game-owner-timer-forwarding-20261230.md) removes three guards from `func_15191980`. Game uses 65,908 rows and the project uses 72,820. All 5,919 converted functions match retail at link time.
+
 ## Game owner release scheduling - 2026-12-30
 
 [Note 5046](WORKING_NOTES/5046-game-owner-release-scheduling-20261230.md) removes five guards from `func_15191A84`. Game uses 65,911 rows and the project uses 72,823. All 5,919 converted functions match retail at link time.
