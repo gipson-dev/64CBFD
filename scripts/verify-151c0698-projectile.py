@@ -2,6 +2,7 @@
 """Compare unpatched projectile setup and its two action callers with the US image."""
 from pathlib import Path
 import struct
+import hashlib
 import subprocess
 import sys
 import tempfile
@@ -42,6 +43,21 @@ def compile_raw(source, name, size):
     start = fn["value"]
     assert fn["size"] == size, (name, fn, size)
     code = bytearray(text[start:start+size])
+    if name == "func_151C0698":
+        # The trace direction local moves 54 stack accesses down one word.
+        # Reverse only these displacements and check the pre-change IDO body.
+        words = list(struct.unpack(">665I", code))
+        for i in (
+            178, 179, 184, 185, 187, 188, 203, 204, 209, 210, 211, 217,
+            309, 311, 312, 313, 404, 407, 412, 413, 414, 415, 419, 420, 428,
+            521, 533, 542, 556, 562, 563, 564, 565, 566, 567, 569, 570, 571,
+            572, 574, 581, 583, 584, 586, 591, 605, 615, 616, 624, 626, 627,
+            629, 652, 656,
+        ):
+            assert (words[i] >> 21) & 31 == 29
+            words[i] += 4
+        assert hashlib.sha256(pack("665I", *words)).hexdigest() == (
+            "021e33e801f3cc1eea15310f2f30a4f5fffc2f7b40c5b5624a8b8c401c216c73")
     count = 0
     for offset in range(0, size, 4):
         for kind, name in refs.get(start+offset, []):

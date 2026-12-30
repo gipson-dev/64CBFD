@@ -421,6 +421,7 @@ void func_151C0698(struct127 *actor, struct127 *partner, ProjectileExclusions *f
     Projectile151C1180 state;
     ProjectileSpawn151C0698 spawn;
     u8 *created;
+    struct17 *traceDirection;
     Header header;
     Header2 position;
     struct17 first, second, offset;
@@ -485,7 +486,8 @@ void func_151C0698(struct127 *actor, struct127 *partner, ProjectileExclusions *f
         mask = func_151D5B6C(aimed ? &altStart : &origin, (vertex *)(aimed ? &altDirection : &direction),
                              (s32)actor, 3, (s32)filter);
     }
-    if (!func_151C196C(&trace, &origin, aimed ? NULL : &direction,
+    traceDirection = aimed ? NULL : &direction;
+    if (!func_151C196C(&trace, &origin, traceDirection,
                        aimed ? &altStart : NULL, aimed ? &altDirection : NULL,
                        (u8 *)actor, (s32)filter, &crossing, &distance, &ground, mask)) return;
 
