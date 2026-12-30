@@ -130,6 +130,9 @@ void func_150FB8C0(struct127 *actor, u8 side, f32 age, u8 mode, u8 slot, s32 con
         hit.z = eye->z + distance * ((PairedEffectAim *)linked->unk31C)->direction.z;
         ray.x = ((PairedEffectAim *)linked->unk31C)->direction.x;
         ray.y = ((PairedEffectAim *)linked->unk31C)->direction.y;
+        /* IDO folds this jump and defers the aim flag reload until ray.z. */
+        goto finishAimRay;
+finishAimRay:
         ray.z = ((PairedEffectAim *)linked->unk31C)->direction.z;
     } else {
         direction.x -= origin.x;

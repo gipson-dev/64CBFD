@@ -1,5 +1,9 @@
 # Update Log
 
+## Game paired emitter schedule - 2026-12-30
+
+[Note 5073](WORKING_NOTES/5073-game-paired-emitter-schedule-20261230.md) removes 28 modifying guards from `emitPairedActorEffect`. Game now uses 65,423 guard rows and the project uses 72,311. All 5,919 converted functions match retail at link time.
+
 ## Game framebuffer lens schedule - 2026-12-30
 
 [Note 5072](WORKING_NOTES/5072-game-framebuffer-lens-schedule-20261230.md) removes eight modifying guards from `drawFramebufferLens`. Game now uses 65,451 guard rows and the project uses 72,339. All 5,919 converted functions match retail at link time.
