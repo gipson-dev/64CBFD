@@ -15505,19 +15505,14 @@ game_305D0,func_15003570,0x040,0x3C150000,0x3C150000,R_MIPS_HI16:D_800B87A0,R_MI
 game_305D0,func_15003570,0x04C,0x26730000,0x26B50000,R_MIPS_LO16:D_80091D20,R_MIPS_LO16:D_800BC444,Restore bounded metadata cursor/temporary roles and independent address or integer schedule,,,false
 game_305D0,func_15003570,0x050,0x26520000,0x26730000,R_MIPS_LO16:D_800B87A0,R_MIPS_LO16:D_800B87A0,Restore bounded metadata cursor/temporary roles and independent address or integer schedule,,,false
 game_305D0,func_15003570,0x054,0x26B53CA4,0x26520000,R_MIPS_LO16:D_800B87A0,R_MIPS_LO16:D_80091D20,Restore bounded metadata cursor/temporary roles and independent address or integer schedule,,,false
-game_305D0,func_15003570,0x084,0x02911821,0x02341021,-,-,Restore bounded metadata cursor/temporary roles and independent address or integer schedule,,,false
-game_305D0,func_15003570,0x088,0x90780000,0x90580000,-,-,Restore bounded metadata cursor/temporary roles and independent address or integer schedule,,,false
-game_305D0,func_15003570,0x08C,0x906F0003,0x904F0003,-,-,Restore bounded metadata cursor/temporary roles and independent address or integer schedule,,,false
-game_305D0,func_15003570,0x090,0x90690001,0x90490001,-,-,Restore bounded metadata cursor/temporary roles and independent address or integer schedule,,,false
-game_305D0,func_15003570,0x094,0x906C0002,0x904C0002,-,-,Restore bounded metadata cursor/temporary roles and independent address or integer schedule,,,false
 game_305D0,func_15003570,0x098,0x966E0000,0x964E0000,-,-,Restore bounded metadata cursor/temporary roles and independent address or integer schedule,,,false
-game_305D0,func_15003570,0x0B0,0x016D2021,0x26730002,-,-,Restore bounded metadata cursor/temporary roles and independent address or integer schedule,,,false
+game_305D0,func_15003570,0x0B0,0x016D1821,0x26730002,-,-,Restore bounded metadata cursor/temporary roles and independent address or integer schedule,,,false
 game_305D0,func_15003570,0x0B4,0x26520002,0x016D1821,-,-,Restore bounded metadata cursor/temporary roles and independent address or integer schedule,,,false
-game_305D0,func_15003570,0x0B8,0x01D12821,0x01D1C021,-,-,Restore bounded metadata cursor/temporary roles and independent address or integer schedule,,,false
-game_305D0,func_15003570,0x0BC,0xA644FFFE,0x26520002,-,-,Restore bounded metadata cursor/temporary roles and independent address or integer schedule,,,false
+game_305D0,func_15003570,0x0B8,0x01D12021,0x01D1C021,-,-,Restore bounded metadata cursor/temporary roles and independent address or integer schedule,,,false
+game_305D0,func_15003570,0x0BC,0xA643FFFE,0x26520002,-,-,Restore bounded metadata cursor/temporary roles and independent address or integer schedule,,,false
 game_305D0,func_15003570,0x0C0,0x26730002,0xA663FFFE,-,-,Restore bounded metadata cursor/temporary roles and independent address or integer schedule,,,false
 game_305D0,func_15003570,0x0C4,0x1655FFE4,0x1675FFE4,-,-,Restore bounded metadata cursor/temporary roles and independent address or integer schedule,,,false
-game_305D0,func_15003570,0x0C8,0x02058021,0x02188021,-,-,Restore bounded metadata cursor/temporary roles and independent address or integer schedule,,,false
+game_305D0,func_15003570,0x0C8,0x02048021,0x02188021,-,-,Restore bounded metadata cursor/temporary roles and independent address or integer schedule,,,false
 generated_1C0B10,func_15193660,0x048,0xC4200000,0xC42E0000,R_MIPS_LO16:D_800A81C4,R_MIPS_LO16:D_800A81C4,Normalize floating register roles and independent address setup in point effect payload,,,false
 generated_1C0B10,func_15193660,0x084,0x44807000,0x44800000,-,-,Normalize floating register roles and independent address setup in point effect payload,,,false
 generated_1C0B10,func_15193660,0x0A8,0x240E0021,0x3C010000,-,R_MIPS_HI16:D_800A81E0,Normalize floating register roles and independent address setup in point effect payload,,,false

@@ -1,16 +1,20 @@
 # Working Notes
 
+## Game resource header schedule - 2026-12-30
+
+[Note 5071](WORKING_NOTES/5071-game-resource-header-schedule-20261230.md) removes 5 modifying guards from `scanResourceHeaderExtents`. Game now uses 65,459 guard rows and the project uses 72,347. All 5,919 converted functions match retail at link time.
+
 ## Game horizontal attachment strip schedule - 2026-12-30
 
-[Note 5070](WORKING_NOTES/5070-game-horizontal-attachment-strip-schedule-20261230.md) removes the last two guards from playSecondaryActorSound. Init now has 443 guard-free functions and 6,888 rows. The project has 5,087 guard-free functions and 72,398 rows. All 5,919 converted functions match retail at link time.
+[Note 5070](WORKING_NOTES/5070-game-horizontal-attachment-strip-schedule-20261230.md) removes 30 modifying guards from `drawHorizontalAttachmentStrip`. Game now uses 65,464 guard rows and the project uses 72,352. All 5,919 converted functions match retail at link time.
 
 ## Game animation sound schedule - 2026-12-30
 
-[Note 5069](WORKING_NOTES/5069-game-animation-sound-schedule-20261230.md) removes the last two guards from playSecondaryActorSound. Init now has 443 guard-free functions and 6,888 rows. The project has 5,087 guard-free functions and 72,398 rows. All 5,919 converted functions match retail at link time.
+[Note 5069](WORKING_NOTES/5069-game-animation-sound-schedule-20261230.md) removes 10 modifying guards from `dispatchAnimationSound`. Game now uses 65,494 guard rows and the project uses 72,382. All 5,919 converted functions match retail at link time.
 
 ## Game angular channel schedule - 2026-12-30
 
-[Note 5068](WORKING_NOTES/5068-game-angular-channel-schedule-20261230.md) removes the last two guards from playSecondaryActorSound. Init now has 443 guard-free functions and 6,888 rows. The project has 5,087 guard-free functions and 72,398 rows. All 5,919 converted functions match retail at link time.
+[Note 5068](WORKING_NOTES/5068-game-angular-channel-schedule-20261230.md) removes 6 modifying guards from `updateActorAngularChannel`. Game now uses 65,504 guard rows and the project uses 72,392. All 5,919 converted functions match retail at link time.
 
 ## Init secondary actor sound direct match - 2026-12-30
 

@@ -184,7 +184,10 @@ void func_15003570(void) {
             skip = 0;
         }
         func_10004514(source, buffer, 16, 1);
-        header = buffer + skip;
+        /* IDO folds this jump and uses the return register for the header. */
+        goto parseHeader;
+parseHeader:
+        header = skip + buffer;
         value = ((u32)header[0] << 24) + ((u32)header[1] << 16) + ((u32)header[2] << 8) + header[3];
         amount = *length + skip;
         *extent++ = value;
