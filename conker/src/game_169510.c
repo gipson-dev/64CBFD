@@ -1098,6 +1098,9 @@ Vtx *func_1513F114(u8 *actor, s16 view) {
         upperCos = upper * cosine;
         scratch.cursor[2].v.ob[0] = (s32)(*(f32 *)(actor + 0x34) + work * side);
         scratch.cursor[2].v.ob[1] = (s32)((*(f32 *)(actor + 0x38) + upperCos) - widthSin);
+        /* IDO folds this jump and ends the upper Y calculation before reusing work. */
+        goto storeUpperDepth;
+storeUpperDepth:
         scratch.cursor[2].v.ob[2] = (s32)(*(f32 *)(actor + 0x3C) - work * forward);
         scratch.cursor[2].v.flag = 0;
         work = widthCos - verticalSin;

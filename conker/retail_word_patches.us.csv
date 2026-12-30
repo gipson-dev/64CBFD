@@ -16350,23 +16350,10 @@ game_169510,func_1513F114,0x138,0x46004302,0x46080302,-,-,Normalize closed bend 
 game_169510,func_1513F114,0x150,0x46106302,0x460E6302,-,-,Normalize closed pre-trig F14 F16 F18 role cycle,,,false
 game_169510,func_1513F114,0x154,0xE7AE0084,0xE7B0007C,-,-,Normalize independent lower and forward spill schedule,,,false
 game_169510,func_1513F114,0x158,0xE7B2007C,0xE7B20084,-,-,Normalize independent lower and forward spill schedule,,,false
-game_169510,func_1513F114,0x290,0x46045182,0x46045302,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x294,0x46067200,0x460C7180,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x298,0xE7A60034,0x46003207,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x29C,0x46004287,0x46144102,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x2A0,0x46145102,0xE7A80034,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x2A4,0xE7AA0030,0xC60A0034,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x2A8,0xC6060034,0x46045180,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x2AC,0x46043200,0x4600320D,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x2B0,0x4600428D,0x440A4000,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x2B4,0x440A5000,0x00000000,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x2B8,0x00000000,0xA56A0020,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x2BC,0xA56A0020,0xC7AA0078,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x2C0,0xC7A60078,0x8FAE008C,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x2C4,0xC6040038,0x46005102,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x2C8,0x8FAE008C,0x460C7001,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x2CC,0x46003082,0xE7A40040,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x2D0,0x46022200,0xC6060038,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
+game_169510,func_1513F114,0x2A0,0xE7A80030,0xE7A80034,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
+game_169510,func_1513F114,0x2C8,0xE7A4003C,0x460C7001,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
+game_169510,func_1513F114,0x2CC,0xC6060038,0xE7A40040,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
+game_169510,func_1513F114,0x2D0,0x46043200,0xC6060038,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
 game_169510,func_1513F114,0x2D4,0x46104281,0x46043200,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
 game_169510,func_1513F114,0x2D8,0x4600518D,0x46104281,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
 game_169510,func_1513F114,0x2DC,0x440D3000,0x4600518D,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
@@ -16374,28 +16361,12 @@ game_169510,func_1513F114,0x2E0,0x00000000,0x440D3000,-,-,Normalize proved upper
 game_169510,func_1513F114,0x2E4,0xA5CD0022,0x00000000,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
 game_169510,func_1513F114,0x2E8,0xC7A80030,0xA5CD0022,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
 game_169510,func_1513F114,0x2EC,0xC604003C,0xC7A80034,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x2F0,0x8FB9008C,0xC604003C,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
+game_169510,func_1513F114,0x2F0,0x460C7081,0xC604003C,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
 game_169510,func_1513F114,0x2F4,0x46124282,0x8FB9008C,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x2F8,0x460A2181,0x46124282,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x2FC,0x4600320D,0x460A2181,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x300,0x44184000,0x46140282,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x304,0x00000000,0x4600320D,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x308,0xA7380024,0x44184000,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x30C,0x8FA8008C,0x00000000,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x310,0xA5000026,0xA7380024,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x314,0xC7A40034,0x8FA8008C,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x318,0xC60A0034,0xA5000026,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x31C,0x8FAB008C,0xC6040034,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x320,0x46047301,0x8FAB008C,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x324,0x46146182,0x460A2180,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x328,0x46065200,0x4600320D,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x32C,0x4600410D,0x440A4000,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x330,0x440A2000,0x00000000,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x334,0x00000000,0xA56A0030,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x338,0xA56A0030,0xC7AA0040,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x33C,0xC60A0038,0xC6040038,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x344,0x46025180,0x460A2180,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-game_169510,func_1513F114,0x34C,0x46126182,0x46120182,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
+game_169510,func_1513F114,0x2F8,0x8FB9008C,0x46124282,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
+game_169510,func_1513F114,0x300,0x46141282,0x46140282,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
+game_169510,func_1513F114,0x338,0xC7AA003C,0xC7AA0040,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
+game_169510,func_1513F114,0x34C,0x46121182,0x46120182,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
 generated_13BB20,func_1510E670,0x0F8,0xC7A40024,0xC7A00024,-,-,Normalize closed final normal-Y floating register roles,,,false
 generated_13BB20,func_1510E670,0x0FC,0x44803000,0x44802000,-,-,Normalize closed final normal-Y floating register roles,,,false
 generated_13BB20,func_1510E670,0x104,0x4606203C,0x4604003C,-,-,Normalize closed final normal-Y floating register roles,,,false
