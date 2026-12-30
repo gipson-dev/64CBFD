@@ -180,11 +180,14 @@ s32 func_151BA084(u8 *effect, s16 view) {
     transform[2][3] = 0.0f;
     transform[3][3] = 1.0f;
 
-    /* Truncate the projected anchor toward zero to select a 1024-unit tile. */
+    /* IDO folds this jump and finishes the four matrix stores before projection. */
+    goto projectAnchor;
+projectAnchor:
     func_150A7960(model, 0.0f, 67.0f, 159.0f, &world[0], &world[1], &world[2]);
     func_150A7960(transform, world[0], world[1], world[2], &anchor[0], &anchor[1], &anchor[2]); scale = D_800AA7B8;
     anchor[0] *= scale;
     anchor[1] *= scale;
+    /* Truncate toward zero to select a 1024-unit tile. */
     tileX = (s32)(anchor[0] / 1024.0f) * 1024.0f;
     tileY = (s32)(anchor[1] / 1024.0f) * 1024.0f;
 

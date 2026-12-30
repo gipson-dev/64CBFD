@@ -1,5 +1,11 @@
 # Working Notes
 
+## Game mesh projection - 2026-12-30
+
+[Note 5139](WORKING_NOTES/5139-game-mesh-projection-20261230.md) removes five guards from `projectMeshTextureCoordinates`.
+Game has 63,702 rows across 756 guarded functions. Overall 5,114 functions
+match without guards and 805 use 70,588 rows.
+
 ## Game radial actor burst - 2026-12-30
 
 [Note 5138](WORKING_NOTES/5138-game-radial-actor-burst-20261230.md) removes 13 guards from `emitRadialActorBurst`.
