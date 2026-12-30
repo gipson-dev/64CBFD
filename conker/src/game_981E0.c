@@ -653,6 +653,9 @@ void func_1506BF5C(void) {
             sound = func_10011EB8(8, NULL, sound);
             surface = 8;
         } else {
+            /* IDO folds this jump and preserves the retail instruction order. */
+            goto selectSurfaceSound;
+selectSurfaceSound:
             sound = func_10011EB8(surface, (s16 *)&volume, sound);
         }
         if (!sound) break;
