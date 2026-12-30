@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game matrix reflection scheduling - 2026-12-29
+
+[Note 4995](WORKING_NOTES/4995-game-matrix-reflection-scheduling-20261229.md) reduces reflectMatricesAndFade from 230 guards to 153. Game uses 67,600 rows and the project uses 74,512. All 5,919 converted functions match retail at link time.
+
 ## Game resource slot scheduling - 2026-12-29
 
 [Note 4994](WORKING_NOTES/4994-game-resource-slot-scheduling-20261229.md) reduces initializeResourceSlots from 55 guards to 54. Game uses 67,677 rows and the project uses 74,589. All 5,919 converted functions match retail at link time.

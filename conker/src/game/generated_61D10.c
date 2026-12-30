@@ -335,7 +335,8 @@ primary:
         } else {
             firstMode = mode;
             if (distance < nearDistance) {
-            if (firstMode == 0) {
+            /* Keep the explicit mode-zero test for IDO register allocation. */
+            if ((firstMode == 0) != 0) {
                 nearDistance = 10.0f;
                 if (distance < nearDistance) {
                     record[4] = (u32)((opacity / nearDistance) * distance);
