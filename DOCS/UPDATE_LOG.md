@@ -1,5 +1,9 @@
 # Update Log
 
+## Game mesh ripple scheduling - 2026-12-30
+
+[Note 5086](WORKING_NOTES/5086-game-mesh-ripple-schedule-20261230.md) reduces `updateMeshRipple` from 65 guards to 45. Game now uses 65,218 rows and the project uses 72,106. Guard-free counts stay at 4,468 in Game and 5,092 overall. All 5,919 converted functions still match at link time.
+
 ## Game slot effect probe copy - 2026-12-30
 
 [Note 5085](WORKING_NOTES/5085-game-slot-effect-probe-20261230.md) reduces `updateSlotEffect27` from 58 guards to 36. Game now uses 65,238 rows and the project uses 72,126. Guard-free counts stay at 4,468 in Game and 5,092 overall. All 5,919 converted functions still match at link time.

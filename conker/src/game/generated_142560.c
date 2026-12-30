@@ -2480,6 +2480,9 @@ void func_1511A838(MeshRippleRecord *mesh) {
         if (state->angle < previous || (state->angle > 128 && previous <= 128)) {
             state->amplitude *= decay;
         }
+        /* IDO folds this jump and keeps the wave sample after phase decay. */
+        goto sampleWave;
+sampleWave:
         wave = func_15048A40(state->angle);
         state->displacement = state->amplitude * wave;
         if (state->amplitude <= 3.0f) {

@@ -1447,5 +1447,6 @@
 #define func_150D54C8 emitOwnerTrailParticles
 #define func_151DC97C emitPointPaletteParticles
 #define func_15128030 advanceCameraBlend
+#define func_1511A838 updateMeshRipple
 
 #endif
