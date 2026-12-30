@@ -55,14 +55,14 @@ void *func_15149550(RegionPacket151A5660 *, u8, u8, s32, u8, s32);
 
 /* Sample a region and emit repeatedly while its accumulator exceeds one. */
 void func_151A5660(u8 *owner) {
-    u8 heightAccepted;
+    s32 heightAccepted;
     RegionPacket151A5660 packet;
     RegionState151A5660 *state = (RegionState151A5660 *)(owner + 0x28);
     f32 lower, upper, cosine2, sine2, firstOffset2, secondOffset;
     f32 cosine0, sine0, radius0, cosine1, sine1, radius1;
     f32 horizontal, vertical;
     u8 angle;
-    s32 mode;
+    s32 randomWord;
     RegionPosition151A5660 query;
 
     if (state->source == NULL) {
@@ -92,17 +92,24 @@ void func_151A5660(u8 *owner) {
                 angle = (u8)(u32)(state->source->angle * D_800A8D80);
                 cosine2 = func_151423D8((u8)(angle - 64));
                 sine2 = func_151423D8((u8)angle);
+                /* IDO reloads each radius after its draw. Sequence those loads explicitly on other compilers. */
+#if defined(__sgi) && !defined(__GNUC__)
+                firstOffset2 = func_150ADA68() * ((f32)state->source->radius + (f32)state->source->radius) + (f32)-state->source->radius;
+                secondOffset = func_150ADA68() * ((f32)state->source->secondRadius + (f32)state->source->secondRadius) + (f32)-state->source->secondRadius;
+#else
                 firstOffset2 = func_150ADA68();
                 firstOffset2 = firstOffset2 * ((f32)state->source->radius + (f32)state->source->radius) + (f32)-state->source->radius;
                 secondOffset = func_150ADA68();
                 secondOffset = secondOffset * ((f32)state->source->secondRadius + (f32)state->source->secondRadius) + (f32)-state->source->secondRadius;
+#endif
                 packet.position.x = (f32)state->source->x + (firstOffset2 * sine2 + secondOffset * cosine2);
                 packet.position.z = (f32)state->source->z + (secondOffset * sine2 - firstOffset2 * cosine2);
-                /* Keep both height bounds in one expression for IDO scheduling. */
-                upper = (f32)(state->source->y + state->source->height),
+                /* Keep the query flag read in the branch delay slot after both bounds. */
+                upper = (f32)(state->source->y + state->source->height);
                 lower = (f32)(state->source->y - state->source->height);
-                mode = state->queryHeight;
-                goto sampledQuery;
+                goto finishBoxBounds;
+finishBoxBounds:
+                break;
             case 0:
                 angle = (u32)func_150ADA20() & 255;
                 cosine0 = func_151423D8((u8)(angle - 64));
@@ -110,10 +117,11 @@ void func_151A5660(u8 *owner) {
                 radius0 = func_150ADA68() * (f32)state->source->radius;
                 packet.position.x = (f32)state->source->x + radius0 * sine0;
                 packet.position.z = (f32)state->source->z - radius0 * cosine0;
-                lower = (f32)state->source->y;
                 upper = (f32)(state->source->y + state->source->height);
-                mode = state->queryHeight;
-                goto sampledQuery;
+                lower = (f32)state->source->y;
+                goto finishBaseBounds;
+finishBaseBounds:
+                break;
             case 1:
                 angle = (u32)func_150ADA20() & 255;
                 cosine1 = func_151423D8((u8)(angle - 64));
@@ -131,9 +139,7 @@ void func_151A5660(u8 *owner) {
                 lower = (f32)(state->source->y - state->source->height);
                 break;
             }
-            mode = state->queryHeight;
-        sampledQuery:
-            if (mode) {
+            if (state->queryHeight) {
                 query.x = packet.position.x;
                 query.y = upper;
                 query.z = packet.position.z;
@@ -142,6 +148,10 @@ void func_151A5660(u8 *owner) {
                     packet.position.y = state->heightResult.height;
                 } else {
                     packet.position.y = lower;
+                    /* Store the fallback before branching past the no-query path. */
+                    goto finishFallback;
+finishFallback:
+                    ;
                 }
             } else {
                 packet.position.y = lower;
@@ -153,14 +163,14 @@ void func_151A5660(u8 *owner) {
             packet.value10 = D_800A8D8C * vertical;
             packet.value18 = D_800A8D90 * vertical;
             packet.value1C = D_800A8D94 * vertical;
-            /* The completed selector now holds the full random word. */
-            mode = func_150ADA20();
-            packet.lifetime = (u32)mode % (state->lifetimeRange + 1) + state->lifetimeBase;
+            /* Keep the full draw for the unsigned remainder. */
+            randomWord = func_150ADA20();
+            packet.lifetime = (u32)randomWord % (state->lifetimeRange + 1) + state->lifetimeBase;
             packet.value38 = func_150ADA68() * state->range2C + state->value28;
             packet.value40 = func_150ADA68() * state->range34 + state->value30;
             packet.value44 = func_150ADA68() * state->range3C + state->value38;
-            mode = func_150ADA20();
-            packet.value2C = (u32)mode % (state->byteRange + 1) + state->byteBase;
+            randomWord = func_150ADA20();
+            packet.value2C = (u32)randomWord % (state->byteRange + 1) + state->byteBase;
             func_15149550(&packet, 10, 0, 0, owner[0xC], owner[1]);
             state->accumulator -= 1.0f;
         } while (1.0f < state->accumulator);

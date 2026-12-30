@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game region particles direct match - 2026-12-30
+
+[Note 5045](WORKING_NOTES/5045-game-region-particles-direct-20261230.md) removes all 33 guards from `func_151A5660`. Game uses 65,916 rows and the project uses 72,828. All 5,919 converted functions match retail at link time.
+
 ## Game effect dispatch scheduling - 2026-12-30
 
 [Note 5044](WORKING_NOTES/5044-game-effect-dispatch-scheduling-20261230.md) removes six guards from `func_15141A7C`. Game uses 65,949 rows and the project uses 72,861. All 5,919 converted functions match retail at link time.

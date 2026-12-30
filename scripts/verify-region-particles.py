@@ -26,10 +26,46 @@ GAME = ROOT / 'conker'
 OWNER = 'build/src/game/generated_1D2B10.c.o'
 
 
+def verify_iteration(raw, retail):
+    """Prove the emitted loop directly, including operand order and the full height result."""
+    report = iteration.prove(raw, retail)
+    assert report['paths'] == 42
+    # Positive control from the original loop proof. Swap t8 and t9 only in
+    # general-purpose register operands of the verified loop instructions.
+    renamed = list(raw)
+    for shift, indices in (
+        (21, (82, 180, 337, 341)),
+        (16, (81, 82, 83, 158, 164, 178, 232, 234, 235, 335, 337, 338, 373, 377, 378, 383)),
+        (11, (234,)),
+    ):
+        for index in indices:
+            assert (raw[index] >> shift) & 31 in (24, 25)
+            renamed[index] ^= 1 << shift
+    assert iteration.prove(renamed, retail)['paths'] == report['paths']
+    controls = (
+        ('first radius product', 153, 0x46080282, 0x46004282),
+        ('second radius product', 166, 0x46060202, 0x46003202),
+        ('height branch', 294, 0x50400005, 0x54400005),
+        ('fallback coordinate', 302, 0xE7B400C0, 0xE7B400C4),
+        ('loop decrement', 385, 0x461C3481, 0x461C3480),
+        ('lifetime divisor', 337, 0x27190001, 0x27190002),
+    )
+    for name, index, expected, replacement in controls:
+        changed = list(raw)
+        assert changed[index] == expected, name
+        changed[index] = replacement
+        try:
+            iteration.prove(changed, retail)
+        except (AssertionError, ValueError):
+            continue
+        raise AssertionError(f'Ineffective iteration control {name}')
+    print(f"Verified {report['paths']} loop paths and {len(controls)} negative controls")
+
+
 def verify(tmp):
     with (GAME / 'retail_word_patches.us.csv').open() as stream:
         rows = [r for r in csv.DictReader(stream) if r['function'] == source.NAME]
-    assert len(rows) == 33
+    assert not rows, 'Region emitter must compile without guards'
     plan = subprocess.check_output(['make', '-Bn', OWNER], cwd=GAME, text=True)
     cmd, = [shlex.split(s) for s in plan.splitlines() if f' -o {OWNER}.compact ' in s]
     obj = tmp / 'qualified.o'
@@ -37,21 +73,12 @@ def verify(tmp):
     code, refs = payload(obj, source.NAME)
     fit, bindings = payload(GAME / OWNER, source.NAME)
     assert len(code) == len(fit) == 1612 and len(refs) == len(bindings) == 36
-    changed = {i for i in range(0, 1612, 4)
-               if code[i:i+4] != fit[i:i+4] or refs.get(i) != bindings.get(i)}
-    assert changed == {int(r['offset'], 0) for r in rows}
-    for row in rows:
-        offset = int(row['offset'], 0)
-        assert not row['insert_after'] and row['omit'] == 'false'
-        for key, data, relocations in (('expected', code, refs), ('replacement', fit, bindings)):
-            assert int(row[key], 0) == struct.unpack_from('>I', data, offset)[0]
-            entries = relocations.get(offset, [])
-            assert row[key + '_relocations'] == (';'.join(':'.join(pair) for pair in entries) or '-')
+    assert code == fit and refs == bindings
     elf = (GAME / 'build/conker.us.elf').read_bytes()
     symbols = {n: r[1] for _, n, r, _ in symbol_rows(elf) if n}
     streams = dict(retail=source.retail(), raw=bound_blob(code, refs, symbols),
                    padded=bound_blob(fit, bindings, symbols))
-    assert streams['padded'] == streams['retail']
+    assert streams['raw'] == streams['padded'] == streams['retail']
     expected = struct.pack('>403I', *streams['retail'])
     pos = elf_slot_offset(elf, source.ENTRY, 1612)
     assert expected == elf[pos:pos+1612]
@@ -67,7 +94,8 @@ def verify(tmp):
         stack.enter_context(patch.object(source, 'programs', lambda: streams))
         stack.enter_context(patch.object(source, 'installed',
                                          lambda: body in (ROOT / source.SOURCE).read_text()))
-        for module in (ranges, prefix, iteration, guest, callers, native):
+        verify_iteration(streams['raw'], streams['retail'])
+        for module in (ranges, prefix, guest, callers, native):
             module.main()
 
 
