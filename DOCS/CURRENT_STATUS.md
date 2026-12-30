@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game actor context scheduling - 2026-12-29
+
+[Note 5000](WORKING_NOTES/5000-game-actor-context-scheduling-20261229.md) reduces updateActiveActorContexts from 44 guards to 39. Game uses 67,358 rows and the project uses 74,270. All 5,919 converted functions match retail at link time.
+
 ## Game vertex job scheduling - 2026-12-29
 
 [Note 4999](WORKING_NOTES/4999-game-vertex-job-scheduling-20261229.md) reduces processVertexJobs from 161 guards to four. Game uses 67,363 rows and the project uses 74,275. All 5,919 converted functions match retail at link time.

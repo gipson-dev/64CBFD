@@ -295,9 +295,8 @@ void func_1504ADD0(void) {
     struct127 *actor;
     u8 fallback[6];
 
-    slot = 0;
     if (D_800C35EA != 1) {
-
+        slot = 0;
         do {
             actor = &D_800CC2D0[slot];
             if (actor->interaction_state != 0) {
@@ -313,7 +312,6 @@ void func_1504ADD0(void) {
                 if (actor->id == 0x28 || actor->id == 0x77) func_150ED578(actor);
             }
             slot++;
-
         } while (slot != 25);
     }
 }
