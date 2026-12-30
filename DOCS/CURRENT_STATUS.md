@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game attachment update return - 2026-12-30
+
+[Note 5049](WORKING_NOTES/5049-game-attachment-update-return-20261230.md) removes thirteen guards from `func_150EFA4C`. Game uses 65,884 rows and the project uses 72,796. All 5,919 converted functions match retail at link time.
+
 ## Game timed phase exit - 2026-12-30
 
 [Note 5048](WORKING_NOTES/5048-game-timed-phase-exit-20261230.md) removes eleven guards from `func_15108658`. Game uses 65,897 rows and the project uses 72,809. All 5,919 converted functions match retail at link time.
