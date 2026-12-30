@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game camera blend scheduling - 2026-12-30
+
+[Note 5084](WORKING_NOTES/5084-game-camera-blend-schedule-20261230.md) reduces `advanceCameraBlend` from 28 guards to seven. Game now uses 65,260 rows and the project uses 72,148. Guard-free counts stay at 4,468 in Game and 5,092 overall. All 5,919 converted functions still match at link time.
+
 ## Game type 91 emitter direct match - 2026-12-30
 
 [Note 5083](WORKING_NOTES/5083-game-type91-emitter-direct-20261230.md) removes all 30 guards from `emitPointPaletteParticles`. This raises the guard-free count to 4,468 in Game and 5,092 overall. Game now uses 65,281 guard rows and the project uses 72,169. All 5,919 converted functions match retail at link time.

@@ -2060,6 +2060,9 @@ s32 func_15128030(struct108 *c) {
         /* Fall through to apply the initial sample in the same frame. */
     case 2:
         done = *(s16 *)((u8 *)c + 0x840) == 0;
+        /* IDO folds this jump and schedules the remaining sample as one block. */
+        goto applyBlend;
+applyBlend:
         if (c->unk23C) {
             b->fraction = 1.0f;
             done = 1;
