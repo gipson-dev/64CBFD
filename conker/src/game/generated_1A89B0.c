@@ -305,7 +305,7 @@ void func_1517BBAC(s32 x, s32 y, s32 z, s32 radius, f32 angle, s32 viewX, s32 vi
     }
     i = firstRecord;
     if (((!sortZ && ((step == 1 && firstRecord < D_800DDD20 && D_800DDD18[firstRecord].position[0] < maxX) ||
-                     (step == -1 && firstRecord >= 0 && D_800DDD18[firstRecord].position[0] > minX))) ||
+                     ((step == -1) != 0 && firstRecord >= 0 && D_800DDD18[firstRecord].position[0] > minX))) ||
          (sortZ && ((step == 1 && firstRecord < D_800DDD20 && D_800DDD18[firstRecord].position[2] < maxZ) ||
                     (step == -1 && firstRecord >= 0 && D_800DDD18[firstRecord].position[2] > minZ))))) {
         count = (u32)D_800DDD20 < D_800DDD0C ? (u32)D_800DDD20 : D_800DDD0C;
