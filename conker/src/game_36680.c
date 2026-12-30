@@ -822,21 +822,14 @@ s32 func_1500B3B0(s16 pattern, volatile u8 flags, s32 channel, s32 texture,
 /* Emit a triangle-centroid vertex and start its positional sound. */
 s32 func_1500B714(s16 amount, u8 flags, s32 channel, s32 texture,
                    s32 vertexIndex, const s16 *const points[3]) {
-    const s16 *third;
-    const s16 *first;
-    const s16 *second;
-    s16 x, y, z;
     u16 volume = amount;
-    s32 divisor = 3;
+    s32 x, y, z;
 
-    third = points[2];
-    first = points[0];
-    second = points[1];
-    x = (third[0] + first[0] + second[0]) / divisor;
-    y = (third[1] + first[1] + second[1]) / divisor;
-    z = (third[2] + first[2] + second[2]) / divisor;
+    x = (points[0][0] + points[1][0] + points[2][0]) / 3;
+    y = (points[0][1] + points[1][1] + points[2][1]) / 3;
+    z = (points[0][2] + points[1][2] + points[2][2]) / 3;
     vertexIndex = func_1500AF08(vertexIndex, channel, texture,
-                              x, y, z, 128, flags, vertexIndex);
+                              (s16)x, (s16)y, (s16)z, 128, flags, vertexIndex);
     if ((f32)(u32)(u16)amount > 62.5f) {
         volume = 62;
     }

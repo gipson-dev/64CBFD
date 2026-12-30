@@ -1410,6 +1410,7 @@
 #define func_1500AC14 initializeResourceSlots
 #define func_1500AD84 initializeChannelPreset
 #define func_1500B1F4 emitInterpolatedVertices
+#define func_1500B714 emitTriangleCentroidAndPlaySound
 #define func_1500B8F4 emitWeightedVerticesState57
 #define func_1500BAB8 emitWeightedVerticesState08
 #define func_1500BC7C emitWeightedVerticesState21

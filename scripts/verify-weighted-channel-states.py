@@ -1,4 +1,4 @@
-"""Check the weighted channel callbacks against their linked and retail US slots."""
+"""Check the interpolated and centroid vertex callbacks against their linked and retail US slots."""
 import csv
 from pathlib import Path
 import shlex
@@ -14,7 +14,7 @@ from tools.experiments.game_paired_ground_constructor_match import payload
 from tools.experiments.game_path_heading_turn_roles import bound_blob
 
 GAME = ROOT / "conker"
-NAMES = ("func_1500B1F4", "func_1500B8F4", "func_1500BAB8", "func_1500BC7C")
+NAMES = ("func_1500B1F4", "func_1500B714", "func_1500B8F4", "func_1500BAB8", "func_1500BC7C")
 OWNER = "build/src/game_36680.c.o"
 
 
@@ -35,27 +35,14 @@ def verify(tmp):
         raw, refs = payload(obj, name)
         fitted, bindings = payload(GAME / OWNER, name)
         rows = [row for row in guards if row["function"] == name]
-        if name == "func_1500B1F4":
-            assert not rows and raw == fitted and len(raw) == 444
-            assert refs == bindings and len(refs) == 3
-            branch = 96
+        if name == "func_1500B714":
+            assert not rows and raw == fitted and len(raw) == 480
+            assert refs == bindings == {
+                328: [("R_MIPS_26", "func_1500AF08")],
+                452: [("R_MIPS_26", "func_1000FA64")],
+            }
         else:
-            assert len(raw) == 456 and len(fitted) == 452
-            assert len(refs) == 5 and 404 not in refs
-            assert {(i - 4 if i > 404 else i): v for i, v in refs.items()} == bindings
-            # Only C defines the zero-count return for the state callbacks.
-            row, = rows
-            assert int(row["offset"], 0) == 404 and row["omit"] == "true"
-            assert int(row["expected"], 0) == int(row["replacement"], 0) == 0x8FA20060
-            assert row["expected_relocations"] == row["replacement_relocations"] == "-"
-            assert not row["insert_after"] and not row["insert_after_relocations"]
-            assert raw[404:408] == bytes.fromhex("8fa20060")
-            assert raw[:404] + raw[408:] == fitted
-            branch = 95
-
-        # IDO advances weights before the branch and copies nextIndex in its delay slot.
-        advance, loop, copy = struct.unpack_from(">3I", raw, 4 * (branch - 1))
-        assert (advance, loop >> 26, copy) == (0x26100008, 5, 0x00409825)
+            check_interpolation(name, raw, fitted, refs, bindings, rows)
         size = len(fitted)
         address = int(name[5:], 16)
         assert symbols[name] == address
@@ -63,7 +50,31 @@ def verify(tmp):
         offset = 0x2D4B0 + address - 0x15000000
         linked = struct.pack(f">{size // 4}I", *bound_blob(fitted, bindings, symbols))
         assert linked == elf[slot:slot+size] == image[offset:offset+size]
-        print(name, size // 4, "retail words,", len(rows), "guards")
+        print(name, size // 4, "retail words,", "guards", len(rows))
+
+
+def check_interpolation(name, raw, fitted, refs, bindings, rows):
+    if name == "func_1500B1F4":
+        assert not rows and raw == fitted and len(raw) == 444
+        assert refs == bindings and len(refs) == 3
+        branch = 96
+    else:
+        assert len(raw) == 456 and len(fitted) == 452
+        assert len(refs) == 5 and 404 not in refs
+        assert {(i - 4 if i > 404 else i): v for i, v in refs.items()} == bindings
+        # Only C defines the zero-count return for the state callbacks.
+        row, = rows
+        assert int(row["offset"], 0) == 404 and row["omit"] == "true"
+        assert int(row["expected"], 0) == int(row["replacement"], 0) == 0x8FA20060
+        assert row["expected_relocations"] == row["replacement_relocations"] == "-"
+        assert not row["insert_after"] and not row["insert_after_relocations"]
+        assert raw[404:408] == bytes.fromhex("8fa20060")
+        assert raw[:404] + raw[408:] == fitted
+        branch = 95
+
+    # IDO advances weights before the branch and copies nextIndex in its delay slot.
+    advance, loop, copy = struct.unpack_from(">3I", raw, 4 * (branch - 1))
+    assert (advance, loop >> 26, copy) == (0x26100008, 5, 0x00409825)
 
 
 if __name__ == "__main__":

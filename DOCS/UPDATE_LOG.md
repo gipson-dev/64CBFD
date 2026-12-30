@@ -1,5 +1,11 @@
 # Update Log
 
+## Triangle centroid and sound - 2026-12-30
+
+[Note 5146](WORKING_NOTES/5146-game-triangle-centroid-direct-20261230.md) removes all 75 guards from `emitTriangleCentroidAndPlaySound`.
+Game now has 4,493 guard-free matches and 63,153 rows across 753 guarded
+functions. Overall 5,117 match without guards and 802 use 70,039 rows.
+
 ## Vertex cursor scheduling - 2026-12-30
 
 [Note 5145](WORKING_NOTES/5145-game-vertex-cursor-scheduling-20261230.md) removes 94 more Game rows. The interpolated vertex
