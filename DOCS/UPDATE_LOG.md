@@ -1,5 +1,9 @@
 # Update Log
 
+## Game paired emitter registers - 2026-12-29
+
+[Note 4976](WORKING_NOTES/4976-game-paired-emitter-registers-20261229.md) reduces emitPairedActorEffect from 335 guards to 280. Game uses 67,984 rows and the project uses 75,029. All 5,919 converted functions match retail at link time.
+
 ## Game player action registers - 2026-12-29
 
 [Note 4975](WORKING_NOTES/4975-game-player-action-registers-20261229.md) reduces selectPlayerAction from 159 guards to 98. Game uses 68,039 rows and the project uses 75,084. All 5,919 converted functions match retail at link time.

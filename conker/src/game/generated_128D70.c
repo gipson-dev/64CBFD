@@ -63,7 +63,7 @@ void func_150FB8C0(struct127 *actor, u8 side, f32 age, u8 mode, u8 slot, s32 con
     u32 opacityRoll, burstKindRoll, burstOpacityRoll;
 #endif
 
-    if (!actor || side < 0 || side >= 2) {
+    if (!actor || (side < 0) != 0 || side >= 2) {
         return;
     }
     if (mode) {
