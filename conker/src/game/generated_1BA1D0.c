@@ -1377,6 +1377,9 @@ s32 func_1518F1A0(u8 *record) {
         }
     }
     targets = &((RandomTargetState1518F1A0 *)record)->targets;
+    /* IDO folds this boundary and schedules the following loads together. */
+    goto blendSplitTarget;
+blendSplitTarget:
     ((RandomTargetState1518F1A0 *)record)->splitValue = ((RandomTargetState1518F1A0 *)record)->splitValue + (targets->splitTarget - ((RandomTargetState1518F1A0 *)record)->splitValue) * D_800A7B68;
     targets->firstTimer -= (u32)D_800BE9E4;
     if (targets->firstTimer < 0) {

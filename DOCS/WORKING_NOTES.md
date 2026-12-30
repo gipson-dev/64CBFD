@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game random target loads - 2026-12-30
+
+[Note 5056](WORKING_NOTES/5056-game-random-target-loads-20261230.md) removes 12 guards from the random target callback. Game now has 4,463 of 5,246 converted functions guard-free (85.07%). Game uses 65,663 rows and the project uses 72,575. All 5,919 converted functions match retail at link time.
+
 ## Game menu record and node walker - 2026-12-30
 
 [Note 5055](WORKING_NOTES/5055-game-menu-record-node-walker-20261230.md) removes 45 guards across the menu submitter and node walker. Game now has 4,463 of 5,246 converted functions guard-free (85.07%). Game uses 65,675 rows and the project uses 72,587. All 5,919 converted functions match retail at link time.
