@@ -113,7 +113,7 @@ def verify():
     fitted, bindings = payload(GAME / "build" / (SOURCE + ".o"), NAME)
     assert len(raw) == len(fitted) == 244 and refs == bindings and len(refs) == 8
     sites = [i for i in range(0, 244, 4) if raw[i:i+4] != fitted[i:i+4]]
-    assert len(sites) == 13 and sites == [int(row["offset"], 0) for row in guards]
+    assert len(sites) == 8 and sites == [int(row["offset"], 0) for row in guards]
     for offset, row in zip(sites, guards):
         assert int(row["expected"], 0) == struct.unpack_from(">I", raw, offset)[0]
         assert int(row["replacement"], 0) == struct.unpack_from(">I", fitted, offset)[0]

@@ -655,6 +655,10 @@ void func_1507FEA0(u8 *actor) {
     }
     /* The child may be absent. Form the state address only after the guard. */
     state = child + 0x58;
+    /* IDO folds both jumps. The first keeps the countdown load ahead of
+     * state address calculation, the second preserves the count register. */
+    goto updateCountdown;
+updateCountdown:
     tick = actor[0x13A];
     if (tick != 0) {
         actor[0x13A] = tick - 1;
@@ -664,6 +668,8 @@ void func_1507FEA0(u8 *actor) {
         count = *(u16 *)(state + 2);
         /* The machine wraps subtraction before the signed comparison. */
         if (count < (s32)(0xFFFFU - tick)) {
+            goto storeCount;
+storeCount:
             *(u16 *)(state + 2) = count + (u32)tick;
         }
     } else {

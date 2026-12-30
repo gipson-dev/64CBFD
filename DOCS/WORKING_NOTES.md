@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game actor child state schedule - 2026-12-30
+
+[Note 5065](WORKING_NOTES/5065-game-actor-child-state-schedule-20261230.md) removes five modifying guards from finishActorChildState. Game now uses 65,518 rows and the project uses 72,408. All 5,919 converted functions match retail at link time.
+
 ## Game surface and timed effect schedules - 2026-12-30
 
 [Note 5064](WORKING_NOTES/5064-game-surface-timed-effect-schedules-20261230.md) removes 16 modifying guards from two effects. Game now uses 65,523 rows and the project uses 72,413. All 5,919 converted functions match retail at link time.
