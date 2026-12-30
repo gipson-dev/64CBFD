@@ -8,6 +8,7 @@
 #define func_15177A94 processVertexJobs
 #define func_1504ADD0 updateActiveActorContexts
 #define func_151E966C drawPlayerStatusRows
+#define func_151E89A0 drawHudStatus
 #define func_150039E0 loadScenePlacements
 #define func_151B2690 setupOwnerCompanionEffects
 #define func_15108120 dispatchPositionBurst

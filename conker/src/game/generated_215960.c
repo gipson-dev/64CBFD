@@ -288,11 +288,10 @@ Gfx *func_151E89A0(Gfx *display_list, s32 unused, s32 alpha) {
                 divisor = 10000;
                 do {
                     digit = score / divisor;
-                    v = digit >> 2;
                     if ((digit != 0) || (started != 0) || (divisor == 1)) {
                         started = 1;
                         u = D_8009006C[digit & 3];
-                        v = D_80090070[v];
+                        v = D_80090070[digit >> 2];
                         display_list = func_151E86E4(
                             display_list, digit_x, hud_y, digit_x + 0x14,
                             hud_y + 0x1C, 0, u << 5,
@@ -306,8 +305,8 @@ Gfx *func_151E89A0(Gfx *display_list, s32 unused, s32 alpha) {
                     divisor /= 10;
                 } while (done == 0);
 
-                index++;
                 row_x += row_step;
+                index++;
             } while (index < D_800E0BB0);
         }
     }

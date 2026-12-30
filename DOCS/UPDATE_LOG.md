@@ -1,5 +1,9 @@
 # Update Log
 
+## Game HUD status scheduling - 2026-12-29
+
+[Note 5002](WORKING_NOTES/5002-game-hud-status-scheduling-20261229.md) reduces drawHudStatus from 259 guards to 129. Game uses 67,117 rows and the project uses 74,029. All 5,919 converted functions match retail at link time.
+
 ## Game player status row scheduling - 2026-12-29
 
 [Note 5001](WORKING_NOTES/5001-game-player-status-row-scheduling-20261229.md) reduces drawPlayerStatusRows from 116 guards to five. Game uses 67,247 rows and the project uses 74,159. All 5,919 converted functions match retail at link time.
