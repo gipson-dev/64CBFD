@@ -1342,6 +1342,7 @@
 #define func_150C88D0 createRingEffect
 #define func_150B5A3C emitCompositeBurst
 #define func_150B5C38 emitLargeCompositeBurst
+#define func_150B6110 emitAttachedActorSegments
 #define func_150F0A24 emitAttachmentBurst
 #define func_150BFFE0 emitElevatedActorPreset
 #define func_150E75A0 submitPositionedEmitter

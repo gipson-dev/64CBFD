@@ -381,9 +381,9 @@ void func_150B6110(struct260 *record) {
             packet.parameters[0] = 35.0f;
             packet.parameters[1] = 35.0f;
             packet.duration = 40;
-            packet.zero16 = 0;
             packet.step = 4;
             packet.enabled = 3;
+            packet.zero16 = 0;
             packet.count = 7;
             packet.kind = 4;
             packet.mode = 3;

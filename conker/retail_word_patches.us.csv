@@ -35162,19 +35162,18 @@ generated_58F80,func_1502C408,0x198,0xA7AB0072,0x4600910D,-,-,Normalize qualifie
 generated_58F80,func_1502C408,0x19c,0xA3AD0076,0xA7AE0070,-,-,Normalize qualified sprite renderer allocation and full schedule; retail includes additional private spill accesses,,,false
 generated_58F80,func_1502C408,0x1a0,0x440E5000,0x44182000,-,-,Normalize qualified sprite renderer allocation and full schedule; retail includes additional private spill accesses,,,false
 generated_58F80,func_1502C408,0x1a8,0xA7AE0070,0xA7B8006E,-,-,Normalize qualified sprite renderer allocation and full schedule; retail includes additional private spill accesses,,,false
-generated_E2DA0,func_150B6110,0x11c,0xA7A000A2,0xE7A0008C,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
-generated_E2DA0,func_150B6110,0x120,0xA7A800A4,0xE7A00090,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
-generated_E2DA0,func_150B6110,0x124,0xA7A900A6,0xA7A000A2,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
+generated_E2DA0,func_150B6110,0x11C,0xA7A800A4,0xE7A0008C,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
+generated_E2DA0,func_150B6110,0x120,0xA7A900A6,0xE7A00090,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
 generated_E2DA0,func_150B6110,0x128,0xA7AA00A8,0xA7A800A4,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
-generated_E2DA0,func_150B6110,0x12c,0xAFAB00AC,0xA7A900A6,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
+generated_E2DA0,func_150B6110,0x12C,0xAFAB00AC,0xA7A900A6,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
 generated_E2DA0,func_150B6110,0x130,0xAFAC00B0,0xA7AA00A8,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
 generated_E2DA0,func_150B6110,0x134,0xA3AD00B4,0xAFAB00AC,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
 generated_E2DA0,func_150B6110,0x138,0xA3AE00B5,0xAFAC00B0,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
-generated_E2DA0,func_150B6110,0x13c,0xA3AF00B6,0xA3AD00B4,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
+generated_E2DA0,func_150B6110,0x13C,0xA3AF00B6,0xA3AD00B4,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
 generated_E2DA0,func_150B6110,0x140,0xA3B800B7,0xA3AE00B5,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
 generated_E2DA0,func_150B6110,0x144,0xA3B900B8,0xA3AF00B6,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
 generated_E2DA0,func_150B6110,0x148,0xE7A0008C,0xA3B800B7,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
-generated_E2DA0,func_150B6110,0x14c,0xE7A00090,0xA3B900B8,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
+generated_E2DA0,func_150B6110,0x14C,0xE7A00090,0xA3B900B8,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
 game_6D800,func_15040A78,0x20,0x3C020000,0x3C020000,R_MIPS_HI16:D_800C6860,R_MIPS_HI16:D_800C68A0,"Normalize qualified interpreter register and stack allocation, switch scheduling, and legal segment end binding",,,false
 game_6D800,func_15040A78,0x28,0x24420040,0x24420000,R_MIPS_LO16:D_800C6860,R_MIPS_LO16:D_800C68A0,"Normalize qualified interpreter register and stack allocation, switch scheduling, and legal segment end binding",,,false
 game_6D800,func_15040A78,0x30,0x2406FFFF,0x2408FFFF,-,-,"Normalize qualified interpreter register and stack allocation, switch scheduling, and legal segment end binding",,,false

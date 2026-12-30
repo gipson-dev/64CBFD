@@ -1,5 +1,9 @@
 # Update Log
 
+## Game segment emitter stores - 2026-12-29
+
+[Note 4962](WORKING_NOTES/4962-game-segment-emitter-stores-20261229.md) reduces emitAttachedActorSegments from 13 guards to 12. Game uses 68,483 rows and the project uses 75,528. All 5,919 converted functions match retail at link time.
+
 ## Game staged coordinate resets - 2026-12-29
 
 [Note 4961](WORKING_NOTES/4961-game-staged-coordinate-resets-20261229.md) reduces updateStagedCoordinates from 79 guard rows to 77. Game uses 68,484 rows and the project uses 75,529. All 5,919 converted functions match retail at link time.
