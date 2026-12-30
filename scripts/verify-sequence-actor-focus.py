@@ -1,4 +1,4 @@
-"""Check the sequence focus query against its linked and retail US slot."""
+"""Check the sequence application and focus query against its linked and retail US slot."""
 import csv
 from pathlib import Path
 import shlex
@@ -22,10 +22,10 @@ def relocations(table, offset):
     return "|".join(f"{kind}:{symbol}" for kind, symbol in table.get(offset, ())) or "-"
 
 
-def check_guards(obj, name, size, sites, count):
+def check_guards(obj, name, size, sites, final_sites, count):
     raw, refs = payload(obj, name)
     fitted, bindings = payload(GAME / OWNER, name)
-    assert len(raw) == len(fitted) == size and len(refs) == len(bindings) == sites
+    assert len(raw) == len(fitted) == size and len(refs) == sites and len(bindings) == final_sites
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [row for row in csv.DictReader(stream) if row["function"] == name]
     offsets = [i for i in range(0, size, 4) if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
@@ -46,7 +46,7 @@ def verify(tmp):
             if "/cc -c " in line and f" -o {OWNER}.compact " in line]
     obj = tmp / "focus.o"
     subprocess.run([*cmd[:-2], obj, cmd[-1]], cwd=GAME, check=True)
-    raw, refs, fitted, bindings, offsets = check_guards(obj, NAME, 620, 24, 77)
+    raw, refs, fitted, bindings, offsets = check_guards(obj, NAME, 620, 24, 24, 66)
     elf = (GAME / "build/conker.us.elf").read_bytes()
     symbols = {name: row[1] for _, name, row, _ in symbol_rows(elf) if name}
     assert symbols[NAME] == 0x15021DB8
@@ -65,10 +65,23 @@ def verify(tmp):
                    check=True)
     assert pool.read_bytes()[0x30:0x34] == bytes.fromhex("C7C34F80")
     symbols[".rodata"] = 0x800969E0
+    assert refs[55 * 4] == [("R_MIPS_HI16", "D_800C3688")]
+    apply_name = "func_15020EC4"
+    code, links, padded, targets, _ = check_guards(obj, apply_name, 2248, 72, 70, 405)
+    assert links[220 * 4] == [("R_MIPS_HI16", "D_800C3671")]
+    assert links[251 * 4] == [("R_MIPS_LO16", "D_800C3671")]
+    assert pool.read_bytes()[16:32] == bytes.fromhex("C61C3C00" + "3C23D70A" * 3)
+    assert symbols[apply_name] == 0x15020EC4
+    slot = elf_slot_offset(elf, symbols[apply_name], len(code))
+    start = symbols[apply_name] - 0x15000000 + 0x2D4B0
+    expected = rom[start:start + len(code)]
+    assert elf[slot:slot + len(code)] == expected
+    assert tuple(bound_blob(padded, targets, symbols)) == struct.unpack(">562I", expected)
+    print("562 application words verified, 405 guards, 72 raw and 70 padded relocations")
     words = tuple(bound_blob(raw, refs, symbols))
     assert words[140:] == truth[140:]
     assert all(i < 142 * 4 for i in offsets)
-    print("155 focus words verified, 77 guards, 24 relocation sites and direct loop tail checked")
+    print("155 focus words verified, 66 guards, 24 relocation sites and direct loop tail checked")
 
 
 if __name__ == "__main__":

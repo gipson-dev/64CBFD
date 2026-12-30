@@ -1356,7 +1356,7 @@ void func_15020EC4(s32 group) {
                     D_800C3600.x = value->x;
                     D_800C3600.y = value->y;
                     D_800C3600.z = value->z;
-                    if (descriptor->argument == 1) {
+                    if ((descriptor->argument == 1) != 0) {
                         D_800C3600.active = 0;
                         D_800C3600.zero20 = ((SequenceAppliedValues49D30 *)D_800C3958[group])[descriptor->reference].x;
                         D_800C3600.angle24 = value->verticalOffset +
@@ -1614,7 +1614,7 @@ s32 func_15021DB8(f32 *first, f32 *second, f32 *third,
                     rowOffset = group * 120;
                     columnOffset = index * 4;
                     header = *(u8 **)((u8 *)D_800C3960 + rowOffset + columnOffset);
-                    if (header[2] != 255) {
+                    if ((header[2] != 255) != 0) {
                         key = &((SequenceFocusKey49D30 *)*(RecordMaximum49D30 **)((u8 *)D_800C3688 + rowOffset + columnOffset))[header[2]];
                         reference = key->reference;
                         focus[0] = ((SequenceAppliedValues49D30 *)D_800C3958[group])[reference].x;

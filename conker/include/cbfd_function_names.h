@@ -8,6 +8,7 @@
 #define func_15108120 dispatchPositionBurst
 #define func_151CFA4C emitActorPiecesAndSpray
 #define func_151D09A8 emitActorParticleTrail
+#define func_15020EC4 applySequenceChannels
 #define func_15021DB8 querySequenceActorFocus
 #define func_151E43DC updateMultiplayerResultsMenu
 #define func_1517BBAC buildPositionBillboards

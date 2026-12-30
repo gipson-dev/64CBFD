@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game sequence channel scheduling - 2026-12-29
+
+[Note 4985](WORKING_NOTES/4985-game-sequence-channel-scheduling-20261229.md) removes 11 guards each from applySequenceChannels and querySequenceActorFocus. Game uses 67,767 rows and the project uses 74,812. All 5,919 converted functions match retail at link time.
+
 ## Game attachment history registers - 2026-12-29
 
 [Note 4984](WORKING_NOTES/4984-game-attachment-history-registers-20261229.md) reduces drawAttachmentHistoryStrip from 399 guards to 393. Game uses 67,789 rows and the project uses 74,834. All 5,919 converted functions match retail at link time.
