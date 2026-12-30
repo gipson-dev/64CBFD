@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game ribbon zero normals - 2026-12-30
+
+[Note 5111](WORKING_NOTES/5111-game-ribbon-zero-normals-20261230.md) removes eight guards from two ribbon renderers. The project now has 71,482 guard rows, including 64,596 in Game. All 5,103 guard-free and 816 guarded functions match at link time.
+
 ## Game camera ribbon schedule - 2026-12-30
 
 [Note 5110](WORKING_NOTES/5110-game-camera-ribbon-schedule-20261230.md) removes 62 guards from `drawCameraFacingRingRibbon`. The project now has 71,490 guard rows, including 64,604 in Game. All 5,103 guard-free and 816 guarded functions match at link time.

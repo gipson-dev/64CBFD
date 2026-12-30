@@ -434,7 +434,7 @@ startFade:
             normalY = dz * eyeX - eyeZ * dx;
             normalZ = dx * eyeY - eyeX * dy;
             lengthSquared = normalX * normalX + normalY * normalY + normalZ * normalZ;
-            if (lengthSquared == 0.0f) normalX = normalY = normalZ = 0.0f;
+            if (lengthSquared == 0.0f) normalZ = normalY = normalX = 0.0f;
             else {
                 scale = entry->value / sqrtf(lengthSquared);
                 normalX = normalX * scale;
@@ -474,7 +474,7 @@ startFade:
                 normalY = dz * eyeX - eyeZ * dx;
                 normalZ = dx * eyeY - eyeX * dy;
                 lengthSquared = normalX * normalX + normalY * normalY + normalZ * normalZ;
-                if (lengthSquared == 0.0f) normalX = normalY = normalZ = 0.0f;
+                if (lengthSquared == 0.0f) normalZ = normalY = normalX = 0.0f;
                 else {
                     scale = entries[index].value / sqrtf(lengthSquared);
                     normalX = normalX * scale;

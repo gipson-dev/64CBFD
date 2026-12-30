@@ -368,7 +368,7 @@ initializeRibbonFade:
             normalY = dz * eyeX - eyeZ * dx;
             normalZ = dx * eyeY - eyeX * dy;
             lengthSquared = normalX * normalX + normalY * normalY + normalZ * normalZ;
-            if (lengthSquared == 0.0f) normalX = normalY = normalZ = 0.0f;
+            if (lengthSquared == 0.0f) normalZ = normalY = normalX = 0.0f;
             else {
                 scale = entry->extent / sqrtf(lengthSquared);
                 normalX = normalX * scale;
@@ -410,7 +410,7 @@ initializeRibbonFade:
                 normalY = dz * eyeX - eyeZ * dx;
                 normalZ = dx * eyeY - eyeX * dy;
                 lengthSquared = normalX * normalX + normalY * normalY + normalZ * normalZ;
-                if (lengthSquared == 0.0f) normalX = normalY = normalZ = 0.0f;
+                if (lengthSquared == 0.0f) normalZ = normalY = normalX = 0.0f;
                 else {
                     scale = entry->extent / sqrtf(lengthSquared);
                     normalX = normalX * scale;
