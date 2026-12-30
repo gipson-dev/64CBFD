@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game text window measurement - 2026-12-30
+
+[Note 5031](WORKING_NOTES/5031-game-text-window-measurement-20261230.md) reduces the guard count for `func_1516A7B0` from 9 to 3. Game uses 66,107 rows and the project uses 73,019. All 5,919 converted functions match retail at link time.
+
 ## Game attachment vector stack layout - 2026-12-30
 
 [Note 5030](WORKING_NOTES/5030-game-attachment-vector-stack-20261230.md) reduces the guard count for `func_150FB324` from 22 to 15. Game uses 66,113 rows and the project uses 73,025. All 5,919 converted functions match retail at link time.

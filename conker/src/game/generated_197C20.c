@@ -60,6 +60,7 @@ TextWindow *func_1516A7B0(u32 id, s32 player, s32 mode, u32 value, TextRequest *
     TextWindow *w;
     TextRequest *r;
     s32 i;
+    u8 *line;
     f32 margin;
     s32 width, height, extra;
 
@@ -97,7 +98,8 @@ selected:
         w->height = 0;
         if (w->bank == 2) r->count = func_1516A770(r->source.value.text);
         for (i = 0; i < r->count; i++) {
-            func_150428D4(func_1516C878(&r->source, i, w->bank), &width, &height, &extra);
+            line = func_1516C878(&r->source, i, w->bank);
+            func_150428D4(line, &width, &height, &extra);
             if (w->width < width) w->width = width;
             if (w->height < height) w->height = height;
         }
