@@ -1,5 +1,11 @@
 # Update Log
 
+## Game actor command speed - 2026-12-30
+
+[Note 5119](WORKING_NOTES/5119-game-actor-command-speed-20261230.md) reduces `dispatchActorScriptCommand` from 345 guards
+to 234. Game uses 64,255 of 71,141 guard rows. All 5,109 guard-free and
+810 guarded functions match at link time.
+
 ## Game script command dispatch - 2026-12-30
 
 [Note 5118](WORKING_NOTES/5118-game-script-command-direct-20261230.md) removes all 73 guards from `dispatchScriptCommand`.

@@ -193,7 +193,7 @@ s32 func_15097A8C(s32 selector, s32 command, s32 *args) {
     f32 savedZ;
     f32 limit;
     f32 worldX;
-    f32 speed;
+    s32 spill; /* Reserve space for the original IDO spill offsets. */
     f32 radians;
     f32 worldZ;
     f32 offsetRadius;
@@ -238,7 +238,6 @@ s32 func_15097A8C(s32 selector, s32 command, s32 *args) {
     s32 positionIndex;
     s32 pointIndex;
     void *record;
-    s32 spill; /* Reserve space for the original IDO spill offsets. */
     s32 enabled;
 
     actor = func_1505EEF4(selector);
@@ -670,11 +669,12 @@ s32 func_15097A8C(s32 selector, s32 command, s32 *args) {
     case 0x39:
         actor->unk221 = (s8) args[2];
         break;
-    case 0x3A:
-        /* Use the same 16.16 speed for both parameters. */
-        speed = (f32) args[2] * 0.000015258789f;
+    case 0x3A: {
+        /* A case-local speed preserves the 16.16 conversion schedule. */
+        const f32 speed = (f32) args[2] * 0.000015258789f;
         func_15062BDC(actor, speed, speed);
         return 1;
+    }
     case 0x3B:
         (*(u16 *)((u8 *)actor->unk31C+0x32)) |= args[2];
         if (D_800D3840 == 4) {

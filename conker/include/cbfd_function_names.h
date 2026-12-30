@@ -5,6 +5,7 @@
  * build's address symbols for the linker, layout reports and guard checks.
  * These names describe recovered behavior and are not original debug names. */
 #define func_1509DFC4 dispatchScriptCommand
+#define func_15097A8C dispatchActorScriptCommand
 #define func_1501C57C dispatchEepromRequest
 #define func_1502D630 writeActorProjectedAlpha
 #define func_15190898 updateBoneAttachmentEmitter
