@@ -35438,13 +35438,10 @@ generated_1FA770,func_151D09A8,0x1C4,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R
 generated_1FA770,func_151D09A8,0x1C8,0xc424003c,0xc4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB080,Bind actor trail float literal,,,false
 generated_1FA770,func_151D09A8,0x1CC,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB084,Bind actor trail float literal,,,false
 generated_1FA770,func_151D09A8,0x1D0,0xc4260040,0xc4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB084,Bind actor trail float literal,,,false
-generated_1FA770,func_151D09A8,0x1DC,0xa7a90148,0xe7ba0140,-,-,Restore independent actor trail schedule from word 128,,,false
-generated_1FA770,func_151D09A8,0x1E0,0xa7aa014a,0xa7a90148,-,-,Restore independent actor trail schedule from word 119,,,false
-generated_1FA770,func_151D09A8,0x1E4,0xa3b90154,0xa7aa014a,-,-,Restore independent actor trail schedule from word 120,,,false
-generated_1FA770,func_151D09A8,0x1E8,0xa3a80155,0xa3b90154,-,-,Restore independent actor trail schedule from word 121,,,false
-generated_1FA770,func_151D09A8,0x1EC,0xa3ac0160,0xa3a80155,-,-,Restore independent actor trail schedule from word 122,,,false
-generated_1FA770,func_151D09A8,0x1F0,0xa3ad0161,0xa3ac0160,-,-,Restore independent actor trail schedule from word 123,,,false
-generated_1FA770,func_151D09A8,0x1F4,0xa3ab0168,0xa3ad0161,-,-,Restore independent actor trail schedule from word 124,,,false
+generated_1FA770,func_151D09A8,0x1DC,0xa7aa014a,0xe7ba0140,-,-,Restore independent actor trail schedule from word 128,,,false
+generated_1FA770,func_151D09A8,0x1E4,0xa3a80155,0xa7aa014a,-,-,Restore independent actor trail schedule from word 119,,,false
+generated_1FA770,func_151D09A8,0x1EC,0xa3ad0161,0xa3a80155,-,-,Restore independent actor trail schedule from word 121,,,false
+generated_1FA770,func_151D09A8,0x1F4,0xa3ab0168,0xa3ad0161,-,-,Restore independent actor trail schedule from word 123,,,false
 generated_1FA770,func_151D09A8,0x1F8,0xafb30010,0xe7b40164,-,-,Restore independent actor trail schedule from word 129,,,false
 generated_1FA770,func_151D09A8,0x1FC,0xe7b601a8,0xa3ab0168,-,-,Restore independent actor trail schedule from word 125,,,false
 generated_1FA770,func_151D09A8,0x200,0xe7ba0140,0xe7b4016c,-,-,Restore independent actor trail schedule from word 130,,,false

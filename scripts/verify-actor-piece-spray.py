@@ -1,4 +1,4 @@
-"""Check the actor piece spray against its linked and retail US slots."""
+"""Check the actor piece spray and trail against their linked and retail US slots."""
 import csv
 from pathlib import Path
 import shlex
@@ -22,19 +22,14 @@ def relocations(table, offset):
     return "|".join(f"{kind}:{symbol}" for kind, symbol in table.get(offset, ())) or "-"
 
 
-def verify(tmp):
-    plan = subprocess.check_output(["make", "-Bn", OWNER], cwd=GAME, text=True)
-    cmd, = [shlex.split(line) for line in plan.splitlines()
-            if "/cc -c " in line and f" -o {OWNER}.compact " in line]
-    obj = tmp / "spray.o"
-    subprocess.run([*cmd[:-2], obj, cmd[-1]], cwd=GAME, check=True)
-    raw, refs = payload(obj, NAME)
-    fitted, bindings = payload(GAME / OWNER, NAME)
-    assert len(raw) == len(fitted) == 1496 and len(refs) == len(bindings) == 40
+def check_guards(obj, name, size, sites, count):
+    raw, refs = payload(obj, name)
+    fitted, bindings = payload(GAME / OWNER, name)
+    assert len(raw) == len(fitted) == size and len(refs) == len(bindings) == sites
     with (GAME / "retail_word_patches.us.csv").open() as stream:
-        rows = [row for row in csv.DictReader(stream) if row["function"] == NAME]
-    offsets = [i for i in range(0, 1496, 4) if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert len(offsets) == 136 and offsets == [int(row["offset"], 0) for row in rows]
+        rows = [row for row in csv.DictReader(stream) if row["function"] == name]
+    offsets = [i for i in range(0, size, 4) if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
+    assert len(offsets) == count and offsets == [int(row["offset"], 0) for row in rows]
     for i, row in zip(offsets, rows):
         assert row["expected_relocations"] == relocations(refs, i)
         assert row["replacement_relocations"] == relocations(bindings, i)
@@ -42,6 +37,48 @@ def verify(tmp):
         assert int(row["expected"], 0) == struct.unpack_from(">I", raw, i)[0]
         assert int(row["replacement"], 0) == struct.unpack_from(">I", fitted, i)[0]
 
+    return raw, refs, fitted, bindings, offsets
+
+
+def verify_trail(obj, elf, rom, symbols, pool):
+    name = "func_151D09A8"
+    raw, refs, fitted, bindings, offsets = check_guards(obj, name, 1328, 48, 64)
+    assert symbols[name] == 0x151D09A8
+    at = elf_slot_offset(elf, symbols[name], 1328)
+    retail = rom[0x1FDE58:0x1FE388]
+    assert elf[at:at+1328] == retail
+    truth = struct.unpack(">332I", retail)
+    assert tuple(bound_blob(fitted, bindings, symbols)) == truth
+    caller = elf_slot_offset(elf, 0x15071A34, 48)
+    assert elf[caller:caller+48] == rom[0x9EEE4:0x9EF14]
+    assert elf[caller+24:caller+32] == bytes.fromhex("0D47426A 24060001")
+
+    # The trail's 15 literals start 40 bytes into the compact pool.
+    pos = elf_slot_offset(elf, 0x800AB06C, 60)
+    assert pool[40:100] == elf[pos:pos+60]
+    words = list(bound_blob(raw, refs, {**symbols, ".rodata": 0x800AB06C - 40}))
+    order = list(range(332))
+    order[48], order[50] = 50, 48
+    order[70], order[77] = 77, 70
+    order[98:106] = [*range(99, 106), 98]
+    # Only disjoint stack stores move in this window.
+    order[119:131] = [128, 120, 119, 122, 121, 124, 123, 129, 125, 130, 127, 126]
+    order[137:139] = [138, 137]
+    order[140:159] = [143, 140, 141, 142, 158, *range(144, 158)]
+    assert sorted(order) == list(range(332))
+    assert tuple(words[i] for i in order) == truth
+    assert sum(x == y for x, y in zip(words, truth)) == 290
+    assert all(i * 4 not in offsets for i in (120, 122, 124))
+    print("Actor trail verified, 332 words, 64 guards and 48 relocation sites")
+
+
+def verify(tmp):
+    plan = subprocess.check_output(["make", "-Bn", OWNER], cwd=GAME, text=True)
+    cmd, = [shlex.split(line) for line in plan.splitlines()
+            if "/cc -c " in line and f" -o {OWNER}.compact " in line]
+    obj = tmp / "spray.o"
+    subprocess.run([*cmd[:-2], obj, cmd[-1]], cwd=GAME, check=True)
+    raw, refs, fitted, bindings, offsets = check_guards(obj, NAME, 1496, 40, 136)
     elf = (GAME / "build/conker.us.elf").read_bytes()
     symbols = {name: row[1] for _, name, row, _ in symbol_rows(elf) if name}
     assert symbols[NAME] == 0x151CFA4C
@@ -73,6 +110,7 @@ def verify(tmp):
     assert words[306:308] == [0x24180078, 0x240F0078]
     assert words[320:322] == [0xA7B800EC, 0xA7AF00EE]
     assert 306 * 4 not in offsets and 320 * 4 not in offsets
+    verify_trail(obj, elf, rom, symbols, pool.read_bytes())
     print("374 words verified, 136 guards, 40 relocation sites, two callers and both duration stores checked")
 
 
