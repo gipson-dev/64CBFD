@@ -50114,11 +50114,8 @@ game_BC510,func_1508F0D4,0x6B4,0x460A1480,0x46006200,-,-,Allocate unrolled HUD s
 game_BC510,func_1508F0D4,0x6B8,0xE452000C,0xE448000C,-,-,Allocate unrolled HUD scale registers,,,false
 game_BC510,func_1508F0D4,0x6C0,0x4606003C,0x4606103C,-,-,Allocate unrolled HUD scale registers,,,false
 game_BC510,func_1508F0D4,0x6D0,0xE440000C,0xE442000C,-,-,Allocate unrolled HUD scale registers,,,false
-generated_13D350,func_15110CFC,0x09C,0xAFAE00D4,0xAFAE00D8,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
-generated_13D350,func_15110CFC,0x114,0xAFA000E8,0xAFA000EC,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x1B4,0xAFA20094,0xAFA20098,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x1B8,0xAFAF0090,0xAFAF009C,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
-generated_13D350,func_15110CFC,0x1D0,0xAFA000EC,0xAFA000F0,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x1D4,0x8FA40158,0xAFA00164,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x1DC,0xAFA00164,0x8FA40158,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x1E0,0x8FA2018C,0x8FB8018C,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
@@ -50214,23 +50211,21 @@ generated_13D350,func_15110CFC,0x3E8,0xAFA20130,0xAFA30128,-,-,Schedule sky quad
 generated_13D350,func_15110CFC,0x3EC,0xAFB60144,0xAFB50144,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x3F8,0xAFA30140,0xAFA20148,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x3FC,0xAFA20148,0xAFA30140,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
-generated_13D350,func_15110CFC,0x424,0xAFAC00D8,0xAFAC00DC,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
-generated_13D350,func_15110CFC,0x428,0x8FAC00D8,0x8FAC00DC,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x434,0x3C190000,0x3C180000,R_MIPS_HI16:D_800DBEAB,R_MIPS_HI16:D_800DBEAB,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x438,0x93390000,0x93180000,R_MIPS_LO16:D_800DBEAB,R_MIPS_LO16:D_800DBEAB,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x43C,0x8FAE0188,0x8FAF0188,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x444,0x17200006,0x17000006,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
-generated_13D350,func_15110CFC,0x44C,0x8FAF00E8,0x8FAE00EC,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
+generated_13D350,func_15110CFC,0x44C,0x8FAF00EC,0x8FAE00EC,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x450,0x8FB801A8,0x8FB901A8,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x454,0x01F8082A,0x01D9082A,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x460,0x8FB90190,0x8FB80190,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
-generated_13D350,func_15110CFC,0x464,0x8FAF00EC,0x8FAE00F0,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
+generated_13D350,func_15110CFC,0x464,0x8FAF00F0,0x8FAE00F0,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x468,0x8FB80178,0x8FB90178,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x46C,0x01D9001B,0x01F8001B,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x470,0x0000A812,0x0000B012,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x478,0x17200002,0x17000002,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x484,0x01F50019,0x01D60019,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
-generated_13D350,func_15110CFC,0x488,0x8FB900E8,0x8FB800EC,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
+generated_13D350,func_15110CFC,0x488,0x8FB900EC,0x8FB800EC,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x48C,0x00004812,0x00004012,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x490,0x01387021,0x01197821,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x494,0x3C180000,0x3C190000,R_MIPS_HI16:D_800DBEAC,R_MIPS_HI16:D_800DBEAC,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
@@ -50257,16 +50252,14 @@ generated_13D350,func_15110CFC,0x4F8,0x25CE0000,0x27390000,R_MIPS_LO16:D_1673,R_
 generated_13D350,func_15110CFC,0x4FC,0x270FFFF6,0x25EEFFF6,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x500,0x01EE2021,0x01D92021,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x504,0xAFA90084,0xAFA80084,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
-generated_13D350,func_15110CFC,0x50C,0xAFAC00D8,0xAFAC00DC,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x510,0x3C190000,0x3C180000,R_MIPS_HI16:D_800DBEAB,R_MIPS_HI16:D_800DBEAB,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x514,0x93390000,0x93180000,R_MIPS_LO16:D_800DBEAB,R_MIPS_LO16:D_800DBEAB,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x518,0x8FA90084,0x8FA80084,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
-generated_13D350,func_15110CFC,0x51C,0x8FAC00D8,0x8FAC00DC,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x520,0x13200006,0x13000006,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
-generated_13D350,func_15110CFC,0x528,0x8FB800E8,0x8FAF00EC,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
+generated_13D350,func_15110CFC,0x528,0x8FB800EC,0x8FAF00EC,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x52C,0x8FAF01A8,0x8FAE01A8,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x530,0x030F082A,0x01EE082A,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
-generated_13D350,func_15110CFC,0x53C,0x8FB900D4,0x8FB80190,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
+generated_13D350,func_15110CFC,0x53C,0x8FB900D8,0x8FB80190,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x540,0x8FAF016C,0x8FB9018C,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x544,0x8FAE018C,0x3C014F80,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x548,0x0019C100,0x44989000,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
@@ -50395,7 +50388,7 @@ generated_13D350,func_15110CFC,0x748,0xA486003A,0xA464003A,-,-,Schedule sky quad
 generated_13D350,func_15110CFC,0x74C,0x01D71821,0xA4740038,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x750,0xA4990034,0xA4600036,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x754,0xAC620000,0xA46F0034,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
-generated_13D350,func_15110CFC,0x758,0x8FB900E8,0x02F91821,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
+generated_13D350,func_15110CFC,0x758,0x8FB900EC,0x02F91821,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x75C,0x3C180000,0xAC620000,R_MIPS_HI16:D_800DBE80,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x760,0x8F180000,0x8FAE00EC,R_MIPS_LO16:D_800DBE80,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x764,0x01397821,0x3C190000,-,R_MIPS_HI16:D_800DBE80,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
@@ -50409,22 +50402,15 @@ generated_13D350,func_15110CFC,0x780,0x3C180101,0x15940077,-,-,Schedule sky quad
 generated_13D350,func_15110CFC,0x784,0x37180020,0xAC6F0004,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x788,0x02001025,0x3C180101,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x78C,0xAC580000,0x37180020,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
-generated_13D350,func_15110CFC,0x790,0x8FB900D4,0xAC580000,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
+generated_13D350,func_15110CFC,0x790,0x8FB900D8,0xAC580000,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x794,0x8FAE016C,0x8FB900D8,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x798,0x26100008,0x8FAF016C,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x79C,0x00197900,0x26100008,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x7A0,0x01CFC021,0x00197100,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x7A4,0xAC580004,0x01CFC021,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x7A8,0x00004825,0xAC580004,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
-generated_13D350,func_15110CFC,0x950,0x8FAF00D4,0x8FAF00D8,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
-generated_13D350,func_15110CFC,0x95C,0xAFB900D4,0xAFB900D8,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
-generated_13D350,func_15110CFC,0x968,0x8FAE00EC,0x8FAE00F0,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
-generated_13D350,func_15110CFC,0x97C,0xAFAF00EC,0xAFAF00F0,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x988,0x02C02025,0x02A02025,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x994,0x8FAF0090,0x8FAF009C,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
-generated_13D350,func_15110CFC,0x9A4,0x8FB800E8,0x8FB800EC,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
-generated_13D350,func_15110CFC,0x9B8,0xAFAE00E8,0xAFAE00EC,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
-generated_13D350,func_15110CFC,0x9D4,0x8FB800D4,0x8FB800D8,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_6CEA0,func_1503FB40,0x054,0x96310000,0x0000A825,R_MIPS_LO16:D_800BE710,-,Allocate task menu stack slots and order comparisons,,,false
 generated_6CEA0,func_1503FB40,0x058,0x0000A825,0x96310000,-,R_MIPS_LO16:D_800BE710,Allocate task menu stack slots and order comparisons,,,false
 generated_6CEA0,func_1503FB40,0x180,0x10000193,0x10000192,-,-,Allocate task menu stack slots and order comparisons,,,false

@@ -35,7 +35,7 @@ and cross-project boundaries are maintained separately in the
 
 ## Status
 
-Snapshot verified on 2026-12-29. "Converted" counts functions with C source.
+Snapshot verified on 2026-12-30. "Converted" counts functions with C source.
 "Byte-exact" counts linked matches, including guarded matches.
 The guard bar shows the share of converted functions that use at least one guard.
 Guard rows count all entries for those functions, including check-only entries. See
@@ -50,9 +50,9 @@ Guard rows count all entries for those functions, including check-only entries. 
 
 | Section | Byte-exact | Guarded / converted | Guard rows | Address drift | Still different |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Total | `[########################]` 5,919 / 5,919 (100.00%) | `[##+-------------]` 845 / 5,919 (14.28%) | 73,876 | 0 | 0 |
+| Total | `[########################]` 5,919 / 5,919 (100.00%) | `[##+-------------]` 845 / 5,919 (14.28%) | 73,862 | 0 | 0 |
 | Init | `[########################]` 492 / 492 (100.00%) | `[#+--------------]` 50 / 492 (10.16%) | 6,912 | 0 | 0 |
-| Game | `[########################]` 5,246 / 5,246 (100.00%) | `[##+-------------]` 795 / 5,246 (15.15%) | 66,964 | 0 | 0 |
+| Game | `[########################]` 5,246 / 5,246 (100.00%) | `[##+-------------]` 795 / 5,246 (15.15%) | 66,950 | 0 | 0 |
 | Debugger | `[########################]` 181 / 181 (100.00%) | `[----------------]` 0 / 181 (0.00%) | 0 | 0 | 0 |
 
 ### Matching guards
@@ -69,9 +69,9 @@ with `python scripts/verify-guard-counts.py` after generating US progress.
 
 | Section | Guard-free matches | Guard rows (% of all rows) | Modifying | Check only |
 | --- | ---: | ---: | ---: | ---: |
-| Total | `[#############+--]` 5,074 (85.72%) | `[################]` 73,876 (100.00%) | 71,025 | 2,851 |
+| Total | `[#############+--]` 5,074 (85.72%) | `[################]` 73,862 (100.00%) | 71,011 | 2,851 |
 | Init | `[##############+-]` 442 (89.84%) | `[#+--------------]` 6,912 (9.36%) | 6,881 | 31 |
-| Game | `[#############+--]` 4,451 (84.85%) | `[##############+-]` 66,964 (90.64%) | 64,144 | 2,820 |
+| Game | `[#############+--]` 4,451 (84.85%) | `[##############+-]` 66,950 (90.64%) | 64,130 | 2,820 |
 | Debugger | `[################]` 181 (100.00%) | `[----------------]` 0 (0.00%) | 0 | 0 |
 
 ### Assembly retained in the US build

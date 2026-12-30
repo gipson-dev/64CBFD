@@ -333,9 +333,9 @@ Gfx *func_15110CFC(Gfx *dl, Vtx **buffer, s32 base, s32 unused, s32 layer, u32 w
     s32 t, s;
     u16 left, top;
     s32 dxStep, dyStep, centerX, centerY;
-    u8 *image;
     s32 col, row, texel, faceOffset, last, count, first;
     SkyBatch13D350 *slot;
+    u8 *image;
 
     vertices = *buffer;
     count = *pending;

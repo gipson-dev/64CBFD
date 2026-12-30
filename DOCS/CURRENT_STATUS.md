@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game sky batch stack - 2026-12-30
+
+[Note 5009](WORKING_NOTES/5009-game-sky-batch-stack-20261230.md) reduces drawSkyTileBatch from 311 guard rows to 297. Game uses 66,950 rows and the project uses 73,862. All 5,919 converted functions match retail at link time.
+
 ## Game direction strip stack - 2026-12-29
 
 [Note 5008](WORKING_NOTES/5008-game-direction-strip-stack-20261229.md) reduces drawCameraFacingStrip from 157 guard rows to 134. Game uses 66,964 rows and the project uses 73,876. All 5,919 converted functions match retail at link time.
