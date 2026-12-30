@@ -32,16 +32,13 @@ def images(folder):
     assert len(code) == 532 and len(fitted) == 532 and refs == bindings and len(refs) == 7
     with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
-    assert [int(r["offset"], 0) for r in rows] == [0xD0, 0x1F8]
+    assert not rows and code == fitted
     # Both paths copy v0 into v1 before storing the same handle at +0x8C.
-    words = list(struct.unpack(">133I", code))
-    for row, copy, store in zip(rows, (50, 125), (52, 126)):
+    words = struct.unpack(">133I", code)
+    for copy, store in ((50, 52), (125, 126)):
         assert words[copy] == 0x00401825
-        assert words[store] == int(row["expected"], 0) == 0xA602008C
-        assert int(row["replacement"], 0) == 0xA603008C
-        assert store*4 not in refs and row["omit"] == "false" and not row["insert_after"]
-        words[store] = 0xA603008C
-    assert struct.pack(">133I", *words) == fitted
+        assert words[store] == 0xA603008C
+        assert copy * 4 not in refs and store * 4 not in refs
     elf = (GAME / "build/conker.us.elf").read_bytes()
     symbols = {name: row[1] for _, name, row, _ in symbol_rows(elf) if name}
     at = elf_slot_offset(elf, ENTRY, 532)

@@ -1110,8 +1110,6 @@ init_EB00,func_10010154,0x1DC,0x01001025,0x01001025,-,-,Preserve the retail allo
 init_8180,func_10008CE8,0x040,0xAFAE0028,0xAFAE0034,-,-,Normalize sequence replacement compiler stack allocation,,,false
 init_8180,func_10008CE8,0x0F4,0x8FAB0028,0x8FAB0034,-,-,Normalize sequence replacement compiler stack allocation,,,false
 init_8180,func_10008CE8,0x198,0x8FAF0028,0x8FAF0034,-,-,Normalize sequence replacement compiler stack allocation,,,false
-init_EB00,func_10010344,0x0D0,0xA602008C,0xA603008C,-,-,Store the secondary sound handle through its v1 copy,,,false
-init_EB00,func_10010344,0x1F8,0xA602008C,0xA603008C,-,-,Store the secondary sound handle through its v1 copy,,,false
 init_B1B0,func_1000D758,0x03C,0x3C040000,0x3C050000,R_MIPS_HI16:D_800417B0,R_MIPS_HI16:D_800417B0,Normalize audio mix coordinator compiler allocation,,,false
 init_B1B0,func_1000D758,0x040,0x3C050000,0x3C060000,R_MIPS_HI16:D_8002B074,R_MIPS_HI16:D_8002B074,Normalize audio mix coordinator compiler allocation,,,false
 init_B1B0,func_1000D758,0x044,0x24A50000,0x24C60000,R_MIPS_LO16:D_8002B074,R_MIPS_LO16:D_8002B074,Normalize audio mix coordinator compiler allocation,,,false

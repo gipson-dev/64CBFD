@@ -794,7 +794,11 @@ s32 func_10010344(u16 sound, void *input, s32 volume, s16 minimum, u16 maximum) 
         }
         flags = func_10010BE8(actor->unk8C, sound, volume, 0x40, 0,
                              packed, priority);
-        actor->unk8C = flags;
+        /* IDO folds each jump and OR with zero into the handle copy.
+         * Both halfword stores then use v1, preserving the full return value. */
+        goto storeCameraHandle;
+storeCameraHandle:
+        actor->unk8C = flags | 0;
         goto done;
     }
 
@@ -817,7 +821,9 @@ s32 func_10010344(u16 sound, void *input, s32 volume, s16 minimum, u16 maximum) 
                           (s16)actor->z_position, volume, maximum, minimum,
                           (s32)func_1000EE70, actor,
                           actor->unique_id | 0x20000, flags, 0);
-    actor->unk8C = flags;
+    goto storePositionalHandle;
+storePositionalHandle:
+    actor->unk8C = flags | 0;
 
 done:
     return flags;

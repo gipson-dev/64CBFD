@@ -1,5 +1,9 @@
 # Working Notes
 
+## Init secondary actor sound direct match - 2026-12-30
+
+[Note 5067](WORKING_NOTES/5067-init-secondary-actor-sound-direct-20261230.md) removes the last two guards from playSecondaryActorSound. Init now has 443 guard-free functions and 6,888 rows. The project has 5,087 guard-free functions and 72,398 rows. All 5,919 converted functions match retail at link time.
+
 ## Game owner record and session reset schedules - 2026-12-30
 
 [Note 5066](WORKING_NOTES/5066-game-owner-record-session-reset-schedules-20261230.md) removes eight modifying guards from two initialization routines. Game now uses 65,510 rows and the project uses 72,400. All 5,919 converted functions match retail at link time.
