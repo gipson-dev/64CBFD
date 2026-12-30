@@ -421,15 +421,15 @@ Gfx *func_151E89A0(Gfx *display_list, s32 unused, s32 alpha) {
 Gfx *func_151E966C(Gfx *display_list, s32 y, s32 selected_row,
                    s8 load_texture, volatile u8 refresh_counts) {
     s8 hidden_mask;
-    s32 icon_center;
-    s32 row_step;
-    s16 *cached_count;
     s32 first_center;
     s32 life_count;
     s32 player;
     s32 box;
     s32 box_x;
+    s32 icon_center;
+    s32 row_step;
     s32 texture;
+    u8 *color;
 
     hidden_mask = 0;
     if (load_texture != 0) {
@@ -475,27 +475,25 @@ Gfx *func_151E966C(Gfx *display_list, s32 y, s32 selected_row,
     first_center = row_step >> 1;
     icon_center = first_center;
     if (D_800E0BB0 > 0) {
-        cached_count = D_800E0AA0;
         do {
             if (refresh_counts != 0) {
                 life_count = func_150859AC((s16)player, 6);
-                *cached_count = life_count;
+                D_800E0AA0[player] = life_count;
             } else {
-                life_count = *cached_count;
+                life_count = D_800E0AA0[player];
             }
 
             if (!(hidden_mask & (1 << player))) {
                 if (player == selected_row) {
                     life_count++;
                 }
-                box = 0;
 
                 gDPPipeSync(display_list++);
-                gDPSetEnvColor(display_list++, D_800ABA90[player][0],
-                               D_800ABA90[player][1],
-                               D_800ABA90[player][2], 0xFF);
+                color = (u8 *)&D_800ABA90 + (player << 2);
+                gDPSetEnvColor(display_list++, color[0], color[1], color[2], 0xFF);
 
                 box_x = icon_center - (D_80087268 * 4);
+                box = 0;
                 if (D_80087268 > 0) {
                     do {
                         if (box == life_count) {
@@ -503,23 +501,22 @@ Gfx *func_151E966C(Gfx *display_list, s32 y, s32 selected_row,
                             gDPSetEnvColor(display_list++, 0x40, 0x40, 0x40,
                                            0x40);
                         }
-                        box++;
                         display_list = func_151E86E4(
                             display_list, box_x << 2, y, (box_x + 7) << 2,
                             y + 0x1C, 0, 0x1C0, 0x200, 0x400, 0x400);
+                        box++;
                         box_x += 8;
                     } while (box < D_80087268);
                 }
             }
 
-            player++;
-            cached_count++;
-            icon_center += row_step;
+            /* Keep these increments together for IDO loop scheduling. */
+            icon_center += row_step; player++;
         } while (player < D_800E0BB0);
     }
 
     if (hidden_mask != 0) {
-        texture = func_1510D0EC((s32)(u32)(&D_D16 + 1), 0, 3, 0);
+        texture = func_1510D0EC((s32)(u32)&D_D16 + 1, 0, 3, 0);
         if (texture == 0x80000000) {
             return display_list;
         }

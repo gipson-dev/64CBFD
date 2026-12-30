@@ -1,5 +1,9 @@
 # Update Log
 
+## Game player status row scheduling - 2026-12-29
+
+[Note 5001](WORKING_NOTES/5001-game-player-status-row-scheduling-20261229.md) reduces drawPlayerStatusRows from 116 guards to five. Game uses 67,247 rows and the project uses 74,159. All 5,919 converted functions match retail at link time.
+
 ## Game actor context scheduling - 2026-12-29
 
 [Note 5000](WORKING_NOTES/5000-game-actor-context-scheduling-20261229.md) reduces updateActiveActorContexts from 44 guards to 39. Game uses 67,358 rows and the project uses 74,270. All 5,919 converted functions match retail at link time.
