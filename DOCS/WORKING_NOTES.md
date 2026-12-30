@@ -1,5 +1,11 @@
 # Working Notes
 
+## Game object setup table - 2026-12-30
+
+[Note 5116](WORKING_NOTES/5116-game-object-setup-table-20261230.md) removes the final guard from `applyObjectSetupMode`.
+Game now uses 64,455 of 71,341 guard rows. All 5,107 guard-free and 812
+guarded functions match at link time.
+
 ## Game sliding object table - 2026-12-30
 
 [Note 5115](WORKING_NOTES/5115-game-sliding-object-table-20261230.md) removes the final two guards from `updateSlidingObjectMotionAndSound`

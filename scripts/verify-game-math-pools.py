@@ -255,6 +255,13 @@ def check_bindings(owner, args):
         if flag != "--literal-object" or symbol in bindings:
             raise ValueError("Invalid literal binding")
         bindings[symbol] = path
+    if Path(owner).name == "generated_AEB40.c.o.compact":
+        from verify_angle_table import check_table
+        setup = owner.removesuffix(".compact") + ".object_setup_mode.compact"
+        if bindings != {"jtbl_8009CD54": setup}:
+            raise ValueError("Wrong object setup table binding")
+        check_table(Path(setup), 0x15083384, 484, 0x20, 0x28, 0x241814, 30)
+        return
     if Path(owner).name == "generated_142560.c.o.compact":
         from verify_angle_table import TABLE, SLIDE_TABLE, check, check_sliding
         angle = owner.removesuffix(".compact") + ".angle_motion.compact"

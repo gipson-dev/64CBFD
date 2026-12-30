@@ -115,33 +115,128 @@ void _start(void) {
     print('native passed')
 
 
-def verify_setup_mode(obj, rows, symbols, pool, data, base):
-    # The impact switch contributes 17 extra entries before the setup table.
-    name = 'func_15083384'
-    entry = 0x15083384
-    assert symbols[name] == entry
-    row, = [r for r in rows if r[1] == name]
-    assert row[0] == 'generated_AEB40' and int(row[2], 0) == 0x28
-    assert row[3:7] == ['0x8C2F0168', '0x8C2F0124', 'R_MIPS_LO16:.rodata',
-                        'R_MIPS_LO16:D_8009CC30']
-    assert row[8:] == ['', '', 'false']
+def setup_cases():
+    masks = (0x3A, 0x38, 0x1A, 0x18, 0x36, 0x34, 0x16, 0x14,
+             0x2E, 0x2C, 0x0E, 0x0C, 0x0A, 0x0A, 0x14, 0x14)
+    for mode in (*range(256), 256, 0x1000000D, 0x7FFFFFFF, 0x80000000, 0xFFFFFFFF):
+        for flags in (0, 2, 0x80000000, 0x123456E1, 0xFFFFFFFF):
+            expected = flags | 2 if mode in (9, 15) else flags
+            if 17 <= mode <= 32:
+                expected = masks[mode - 17]
+            yield mode, flags, expected, {13: 118, 14: 120, 15: 119}.get(mode, 0)
 
+
+def replay_setup(code, table, rom, elf):
+    actor, child, stack, provider = 0x20000, 0x21000, 0x30000, 0x40000
+    cpu = Uc(UC_ARCH_MIPS, UC_MODE_BIG_ENDIAN | UC_MODE_MIPS32)
+    for addr in (actor, stack, provider, 0x9C000, 0x15083000, 0x151E8000):
+        cpu.mem_map(addr, 8192)
+    cpu.mem_write(0x9CD54, table)
+    cpu.mem_write(0x15083384, code)
+    cpu.mem_write(0x15083568, bytes.fromhex('03E0000800000000'))
+    calls = []
+
+    def animation(machine, pc, size, data):
+        calls.append(tuple(machine.reg_read(reg.UC_MIPS_REG_A0 + i) for i in range(4)))
+
+    from unicorn import UC_HOOK_CODE
+    cpu.hook_add(UC_HOOK_CODE, animation, begin=0x15083568, end=0x15083568)
+    count = 0
+    for entry, offset in ((0x15083060, 0xB0510), (0x151E81AC, 0x21565C)):
+        pos = elf_slot_offset(elf, entry, 12)
+        assert elf[pos:pos+12] == rom[offset:offset+12]
+        cpu.mem_write(entry, rom[offset:offset+12])
+        for mode, flags, expected, animation_id in setup_cases():
+            if entry == 0x151E81AC and mode > 255:
+                continue
+            for link in (0, child, actor, actor - 0x11C):
+                calls.clear()
+                memory = bytearray([0xA5] * 0x1200)
+                struct.pack_into('>I', memory, 0x94, flags)
+                struct.pack_into('>I', memory, 0x31C, link)
+                cpu.mem_write(actor, bytes(memory))
+                cpu.mem_write(provider + 6, bytes([mode & 255]))
+                for r, value in ((reg.UC_MIPS_REG_SP, stack+1024), (reg.UC_MIPS_REG_A0, actor),
+                                 (reg.UC_MIPS_REG_S0, actor), (reg.UC_MIPS_REG_V0, mode),
+                                 (reg.UC_MIPS_REG_T0, provider)):
+                    cpu.reg_write(r, value)
+                cpu.emu_start(entry, entry+12, count=150)
+                assert cpu.reg_read(reg.UC_MIPS_REG_PC) == entry+12
+                assert cpu.reg_read(reg.UC_MIPS_REG_SP) == stack+1024
+                assert calls == ([(actor, animation_id, 0, 0)] if animation_id else [])
+                struct.pack_into('>I', memory, 0x94, expected)
+                if mode in (37, 38) and link:
+                    memory[link + 0x1B2 - actor] = 1
+                assert cpu.mem_read(actor, len(memory)) == memory
+                count += 1
+    print('Setup caller executions', count)
+
+
+def native_setup(tmp, source):
+    rows = ',\n'.join(f'{{{m}U,{f}U,{e}U,{a}}}' for m, f, e, a in setup_cases())
+    harness = """
+static struct127 actor;
+static u32 child[112];
+static unsigned calls, error, animation;
+u8 *func_15083568(u8 *object, s32 id, f32 scale, s32 mode) {
+    if (object != (u8 *)&actor || id != (s32)animation || scale != 0 || mode) error = 1;
+    calls++;
+    return 0;
+}
+static const struct { u32 mode, flags, expected, animation; } cases[] = {
+""" + rows + """
+};
+void _start(void) {
+    for (unsigned i = 0; i < sizeof(cases)/sizeof(cases[0]); i++) {
+        for (unsigned linked = 0; linked <= 1; linked++) {
+            calls = 0;
+            animation = cases[i].animation;
+            actor.unk94 = cases[i].flags;
+            actor.unk31C = linked ? (struct126 *)child : 0;
+            ((u8 *)&child)[0x1B2] = 0;
+            func_15083384(&actor, (s32)cases[i].mode);
+            if ((u32)actor.unk94 != cases[i].expected || calls != !!animation ||
+                ((u8 *)&child)[0x1B2] != (linked && (cases[i].mode == 37 || cases[i].mode == 38)))
+                error = 1;
+        }
+    }
+    __asm__ volatile ("int $0x80" : : "a"(1), "b"(error));
+}
+"""
+    path, exe = tmp / 'setup.c', tmp / 'setup'
+    for opt, body, result in [('-O0', source, 0), ('-O2', source, 0), ('-O3', source, 0),
+                              ('-O2', source.replace('0x76;', '0x75;'), 1),
+                              ('-O2', source.replace('s32 setupId', 'u8 setupId'), 1)]:
+        path.write_text(body + harness)
+        subprocess.run([*native_command(opt), path, '-o', exe], cwd=ROOT, check=True)
+        assert subprocess.run([exe], timeout=10).returncode == result
+    print('Native setup cases per profile', 2 * len(list(setup_cases())))
+
+
+def verify_setup_mode(tmp, sources, rows, symbols, data, base, rom, elf, fitted):
+    name, entry = 'func_15083384', 0x15083384
+    assert symbols[name] == entry and symbols['jtbl_8009CD54'] == POOL + 0x124
+    assert not any(row[1] == name for row in rows)
+    source = (sources / 'object_setup_mode.c').read_text()
+    obj, _ = compile_owner(ROOT, tmp, source, name)
     code, refs = guest.payload(obj, name)
-    fitted, sites = guest.payload(GAME / 'build/src/game/generated_AEB40.c.o', name)
     assert len(code) == 484 and len(refs) == 3
+    assert refs[0x20] == [('R_MIPS_HI16', '.rodata')]
     assert refs[0x28] == [('R_MIPS_LO16', '.rodata')]
-    assert sites[0x28] == [('R_MIPS_LO16', 'D_8009CC30')]
-    assert code[0x28:0x2C] == bytes.fromhex('8C2F0168')
-    expected = code[:0x28] + bytes.fromhex('8C2F0124') + code[0x2C:]
-    assert expected == fitted
-    assert guest.bound_blob(expected, refs, symbols) == guest.bound_blob(fitted, sites, symbols)
-
-    start = parse_object(obj)[1][name]['value']
-    destinations = struct.unpack_from('>30I', pool, 0x124 + 17 * 4)
-    assert all(start <= pos < start + len(code) and pos % 4 == 0 for pos in destinations)
-    table = b''.join(struct.pack('>I', entry + pos - start) for pos in destinations)
-    assert table == data[POOL-base+0x124:POOL-base+0x19C]
-    print('Setup mode verified 121 words, one table offset guard and 30 switch targets')
+    assert code[0x28:0x2C] == bytes.fromhex('8C2F0000')
+    from verify_ido_slots import bind_literal_base
+    sites = bind_literal_base(refs, 'jtbl_8009CD54')
+    assert (code, sites) == guest.payload(fitted, name)
+    raw = struct.pack('>121I', *guest.bound_blob(code, sites, symbols))
+    assert raw == rom[0xB0834:0xB0834+484]
+    parts = sections(obj)
+    offsets = struct.unpack_from('>30I', parts['.rodata'][1])
+    assert parse_object(obj)[1][name]['value'] == 0
+    assert all(pos < len(code) and pos % 4 == 0 for pos in offsets)
+    table = struct.pack('>30I', *(entry + pos for pos in offsets))
+    assert table == data[POOL-base+0x124:POOL-base+0x19C] == rom[0x241814:0x24188C]
+    replay_setup(raw, table, rom, elf)
+    native_setup(tmp, source)
 
 
 def verify(tmp, sources, guards):
@@ -162,7 +257,8 @@ def verify(tmp, sources, guards):
     assert pool[:16] == data[POOL-base:POOL-base+16] == bytes.fromhex('48ce4c8049ce4c804ae6ca08469c4000')
     assert symbols[NAME] == ENTRY and symbols['D_8009CC30'] == POOL
     symbols['.rodata'] = POOL
-    verify_setup_mode(obj, rows, symbols, pool, data, base)
+    verify_setup_mode(tmp, sources, rows, symbols, data, base, rom, elf,
+                      GAME / 'build/src/game/generated_AEB40.c.o')
     raw = struct.pack('>27I', *guest.bound_blob(*guest.payload(obj, NAME), symbols))
     _, functions, _ = parse_object(obj)
     impact, refs = guest.payload(obj, 'func_15081E78')
