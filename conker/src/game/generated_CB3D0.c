@@ -59,7 +59,6 @@ s32 func_1509DFC4(s32 unused, s32 command, s32 *args) {
     s32 slot;
     f32 x, y, z;
     struct127 *actor;
-    f32 scale;
     struct108 *context;
 
     switch (command) {
@@ -129,20 +128,23 @@ s32 func_1509DFC4(s32 unused, s32 command, s32 *args) {
     case 23:
         func_1508B1D4(args[2]);
         break;
-    case 25:
-        scale = 1.0f / 65536.0f;
+    /* Case-local scales keep IDO conversion setup inside each command. */
+    case 25: {
+        const f32 scale = 1.0f / 65536.0f;
         context = D_800DBFF0;
         func_150495B0(&D_800D2FD8[args[2]], args[3] * scale,
                       &D_800D2FC0[args[2]], args[4] * scale,
                       args[5] * scale, context->unk7B4);
         return D_800D2FD8[args[2]] * 65536.0f;
-    case 26:
-        scale = 1.0f / 65536.0f;
+    }
+    case 26: {
+        const f32 scale = 1.0f / 65536.0f;
         context = D_800DBFF0;
         func_15049688(&D_800D2FD8[args[2]], args[3] * scale,
                       &D_800D2FC0[args[2]], args[4] * scale,
                       args[5] * scale, context->unk7B4);
         return D_800D2FD8[args[2]] * 65536.0f;
+    }
     case 24:
         actor = func_15083E90((u8)args[2]);
         if (actor) func_15060F28(actor, 0);

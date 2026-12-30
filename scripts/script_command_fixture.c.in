@@ -1,0 +1,79 @@
+/* Exercise the recovered dispatcher with the same argument ranges as the guest. */
+static struct108 context;
+struct108 *D_800DBFF0 = &context;
+f32 D_800D2FD8[5], D_800D2FC0[5];
+u16 D_8008FDBC;
+s32 D_800D2450;
+char D_8009F300[] = "%d";
+static s32 command, missing, value, error, calls;
+#define RESULT 0x13572468
+#define CHECK(n) do { calls++; if (command != (n)) error = 1; } while (0)
+
+void func_15181E18(s32 a) { CHECK(0); if (a) error = 1; }
+void func_1504332C(u8 a,u8 b,u8 c,u8 d) { CHECK(1); }
+void func_15042D94(s32 a,s32 b,u8 c,s32 d,...) { CHECK(1); }
+void func_15093818(s32 a) { CHECK(3); }
+s32 func_15089BC0(void) { CHECK(4); return RESULT; }
+s32 func_1508A1BC(void) { CHECK(5); return RESULT; }
+s32 func_1508A6FC(void) { CHECK(6); return RESULT; }
+s32 func_1508BF14(void) { CHECK(7); return RESULT; }
+s32 func_1508C194(s32 a) { CHECK(8); return RESULT; }
+s32 func_1508CAD8(s32 a,s32 b,s32 c,s32 d,s32 e,s32 f) { CHECK(9); return RESULT; }
+void func_1508DA1C(void) { CHECK(10); }
+void func_1508DC24(void) { CHECK(11); }
+s32 func_1508DAEC(s32 a,s32 b) { CHECK(12); return RESULT; }
+s32 func_1508B9BC(void) { CHECK(13); return RESULT; }
+s32 func_1508D850(s32 a) { CHECK(14); return RESULT; }
+s32 func_1508E89C(s32 a,s32 b) { CHECK(15); return RESULT; }
+s32 func_15086D48(s32 a) { CHECK(16); return missing ? 255 : 7; }
+s32 func_15086CBC(s32 a,f32 *x,f32 *y,f32 *z) {
+    CHECK(16); *x = 1; *y = 2; *z = 3; return 0;
+}
+void func_1508B20C(f32 x,f32 y,f32 z,f32 a) { CHECK(16); }
+void func_150870D0(s32 a,s32 b,s32 c) { CHECK(17); }
+void func_15087350(s32 a,s32 b,f32 c) { CHECK(18); }
+void func_15087DCC(s32 a,s32 b) { CHECK(19); }
+void func_15087FEC(s32 a,s32 b) { CHECK(20); }
+void func_15087FC4(s32 a,s32 b) { CHECK(21); }
+s32 func_150880F8(s32 a,s32 b) { CHECK(22); return RESULT; }
+void func_1508B1D4(s32 a) { CHECK(23); }
+struct127 *func_15083E90(s32 a) {
+    CHECK(24); if (a != (u8)value) error = 1;
+    return missing ? NULL : (struct127 *)&context;
+}
+void func_15060F28(struct127 *a,s32 b) { CHECK(24); }
+static void fixed(f32 *a,f32 x,f32 *b,f32 y,f32 z,f32 step) {
+    if (a != D_800D2FD8+value || b != D_800D2FC0+value ||
+        x != -1.5f || y != 0.5f || z != 131073.0f/65536.0f || step != 0.5f)
+        error = 1;
+    *a = missing ? -1.125f : 2.75f;
+}
+void func_150495B0(f32 *a,f32 x,f32 *b,f32 y,f32 z,f32 step) {
+    CHECK(25); fixed(a,x,b,y,z,step);
+}
+void func_15049688(f32 *a,f32 x,f32 *b,f32 y,f32 z,f32 step) {
+    CHECK(26); fixed(a,x,b,y,z,step);
+}
+static const s32 vectors[][3] = {
+VECTORS
+};
+int run(void) {
+    context.unk7B4 = 0.5f;
+    for (unsigned i = 0; i < sizeof(vectors)/sizeof(vectors[0]); ++i) {
+        command = vectors[i][0]; value = vectors[i][1]; missing = vectors[i][2];
+        s32 args[] = {0,0,value,-98304,32768,131073};
+        D_8008FDBC = 5; D_800D2450 = 42; calls = 0;
+        s32 actual = func_1509DFC4(99,command,args);
+        s32 expected = 0;
+        s32 count = command >= 0 && command <= 26 && command != 2;
+        if (command == 1 || (command == 24 && !missing)) count++;
+        if (command == 16 && !missing) count += 2;
+        if ((command >= 4 && command <= 15 && command != 10 && command != 11) ||
+            command == 22) expected = RESULT;
+        if (command == 25 || command == 26) expected = missing ? -73728 : 180224;
+        if (error || calls != count || actual != expected ||
+            D_8008FDBC != (command == 1 ? 133 : 5) ||
+            D_800D2450 != (command == 2 ? value : 42)) return 1;
+    }
+    return 0;
+}

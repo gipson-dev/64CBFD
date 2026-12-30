@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Game script command dispatch - 2026-12-30
+
+[Note 5118](WORKING_NOTES/5118-game-script-command-direct-20261230.md) removes all 73 guards from `dispatchScriptCommand`.
+Game now uses 64,366 of 71,252 guard rows. All 5,109 guard-free and 810
+guarded functions match at link time.
+
 ## Game EEPROM request dispatch - 2026-12-30
 
 [Note 5117](WORKING_NOTES/5117-game-eeprom-dispatch-direct-20261230.md) removes all 16 guards from `dispatchEepromRequest`.
