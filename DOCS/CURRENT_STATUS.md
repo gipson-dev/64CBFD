@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game actor piece spray duration - 2026-12-29
+
+[Note 4967](WORKING_NOTES/4967-game-actor-piece-spray-duration-20261229.md) reduces emitActorPiecesAndSpray from 138 guards to 136. Game uses 68,473 rows and the project uses 75,518. All 5,919 converted functions match retail at link time.
+
 ## Game position burst pitch - 2026-12-29
 
 [Note 4966](WORKING_NOTES/4966-game-position-burst-pitch-20261229.md) reduces dispatchPositionBurst from 34 guards to 33. Game uses 68,475 rows and the project uses 75,520. All 5,919 converted functions match retail at link time.

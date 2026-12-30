@@ -760,8 +760,7 @@ void func_151CFA4C(struct127 *actor, u8 channel, s32 context) {
         surface.limit = 375.0f;
         surface.scaleBase = 20.0f;
         surface.scaleRange = 40.0f;
-        surface.durationBase = 120;
-        surface.durationRange = 120;
+        surface.durationBase = surface.durationRange = 120;
         surface.kind = 2;
         func_15150D1C(&surface, channel, context);
 

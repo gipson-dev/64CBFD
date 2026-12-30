@@ -6,6 +6,7 @@
  * These names describe recovered behavior and are not original debug names. */
 #define func_151B2690 setupOwnerCompanionEffects
 #define func_15108120 dispatchPositionBurst
+#define func_151CFA4C emitActorPiecesAndSpray
 #define func_1501CE54 updateSequenceRecordMaximum
 #define func_15029BB8 handleFinalSequenceEvent
 #define func_150EBEC0 emitJointRayEffects

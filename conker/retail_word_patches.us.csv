@@ -35397,8 +35397,7 @@ generated_1FA770,func_151CFA4C,0x4B4,0x8e0b0004,0x8e0c0004,-,-,Preserve actor pi
 generated_1FA770,func_151CFA4C,0x4B8,0x240dffe3,0x240effe3,-,-,Preserve actor piece caller-saved register allocation,,,false
 generated_1FA770,func_151CFA4C,0x4BC,0x240c0028,0x240d0028,-,-,Preserve actor piece caller-saved register allocation,,,false
 generated_1FA770,func_151CFA4C,0x4C0,0xad0b0004,0xad6c0004,-,-,Preserve actor piece caller-saved register allocation,,,false
-generated_1FA770,func_151CFA4C,0x4C8,0x240f0078,0x24180078,-,-,Preserve actor piece caller-saved register allocation,,,false
-generated_1FA770,func_151CFA4C,0x4CC,0x24180078,0x24190078,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x4CC,0x240f0078,0x24190078,-,-,Preserve actor piece caller-saved register allocation,,,false
 generated_1FA770,func_151CFA4C,0x4D0,0xad010008,0xad610008,-,-,Preserve actor piece caller-saved register allocation,,,false
 generated_1FA770,func_151CFA4C,0x4D4,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB04C,Bind actor piece float pool to original literal,,,false
 generated_1FA770,func_151CFA4C,0x4D8,0xc4260024,0xc4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB04C,Bind actor piece float pool to original literal,,,false
@@ -35406,8 +35405,7 @@ generated_1FA770,func_151CFA4C,0x4EC,0x24190002,0x24080002,-,-,Preserve actor pi
 generated_1FA770,func_151CFA4C,0x4F4,0xa7ae00da,0xa7af00da,-,-,Preserve actor piece caller-saved register allocation,,,false
 generated_1FA770,func_151CFA4C,0x4F8,0xa7ad00dc,0xa7ae00dc,-,-,Preserve actor piece caller-saved register allocation,,,false
 generated_1FA770,func_151CFA4C,0x4FC,0xa7ac00de,0xa7ad00de,-,-,Preserve actor piece caller-saved register allocation,,,false
-generated_1FA770,func_151CFA4C,0x500,0xa7af00ec,0xa7b800ec,-,-,Preserve actor piece caller-saved register allocation,,,false
-generated_1FA770,func_151CFA4C,0x504,0xa7b800ee,0xa7b900ee,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x504,0xa7af00ee,0xa7b900ee,-,-,Preserve actor piece caller-saved register allocation,,,false
 generated_1FA770,func_151CFA4C,0x508,0xa3b900f0,0xa3a800f0,-,-,Preserve actor piece caller-saved register allocation,,,false
 generated_1FA770,func_151CFA4C,0x550,0x93ae024f,0x93af024f,-,-,Preserve actor piece caller-saved register allocation,,,false
 generated_1FA770,func_151CFA4C,0x554,0x8fad0250,0x8fae0250,-,-,Preserve actor piece caller-saved register allocation,,,false
