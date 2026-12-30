@@ -18,7 +18,7 @@ from tools.experiments.game_path_heading_turn_roles import bound_blob
 
 
 def previous_layout(words):
-    """Translate only the frame and local offsets to replay Note 2549's proof."""
+    """Restore the historical frame and independent store order to replay Note 2549's proof."""
     result = list(words)
     moved = 0
     for i, word in enumerate(words):
@@ -29,6 +29,11 @@ def previous_layout(words):
         if op == 9 and dest == 29:
             assert (i, offset) in ((0, (-384 & 65535)), (431, 384))
             result[i] += -8 if i == 0 else 8
+        elif offset == 104:
+            # The first random result now occupies the retail slot at sp+0x68.
+            assert (i, op) in ((216, 43), (219, 35))
+            result[i] += 24
+            moved += 1
         elif offset >= 108:
             # Descriptor addresses, field accesses and private floating spills.
             # Outgoing arguments and saved registers keep their offsets.
@@ -39,6 +44,9 @@ def previous_layout(words):
         else:
             assert offset <= 84
     assert moved == 87
+    # The field01 clear now precedes the two halfword stores and category.
+    # They touch disjoint fields and no call observes a partial descriptor.
+    result[144:148] = result[145:148] + [result[144]]
     return result
 
 
@@ -81,12 +89,12 @@ def verify(owner, ledger, image, out):
     obj = out / 'owner.o'
     subprocess.run(cmd[:-2] + [obj.relative_to(c), owner.relative_to(c)], cwd=c, check=True)
     raw, refs = payload(obj, screen.NAME)
-    assert hashlib.sha256(raw).hexdigest() == 'cd06d00bfbcdc3f73f4a2803bb3a873ca33ede538fcc1caa7473fecc62e1fd1e'
+    assert hashlib.sha256(raw).hexdigest() == 'ebaad93b5d8bb1614e18a3f4bc9cfc3097756330463d5161651b175d8b5c2835'
     old = previous_layout(struct.unpack('>434I', raw))
     match.normalizer.verify(old, refs)
     with ledger.open() as stream:
         rows = [r for r in csv.DictReader(stream) if r['function'] == screen.NAME]
-    assert len(rows) == 167 and sum(bool(r['insert_after']) for r in rows) == 4
+    assert len(rows) == 162 and sum(bool(r['insert_after']) for r in rows) == 4
     check_rows(raw, refs, rows, match.normalizer.derive(old, refs))
     rom = (c / 'conker.us.bin').read_bytes()
     gold = rom[screen.ROM:screen.ROM + screen.SIZE]

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game cached target stores - 2026-12-30
+
+[Note 5013](WORKING_NOTES/5013-game-cached-target-stores-20261230.md) reduces updateCachedTargetImpact from 167 guard rows to 162. Game uses 66,885 rows and the project uses 73,797. All 5,919 converted functions match retail at link time.
+
 ## Game cached target frame - 2026-12-30
 
 [Note 5012](WORKING_NOTES/5012-game-cached-target-frame-20261230.md) reduces updateCachedTargetImpact from 211 guard rows to 167. Game uses 66,890 rows and the project uses 73,802. All 5,919 converted functions match retail at link time.

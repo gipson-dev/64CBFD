@@ -392,7 +392,7 @@ s32 func_150B963C(u8 *actor) {
     TerminalBurstE5E90 burst;
     TerminalExtraE5E90 extra;
     TerminalSprayE5E90 spray;
-    u32 firstRandom, secondRandom, thirdRandom;
+    u32 thirdRandom, secondRandom, firstRandom;
     u8 *target = D_80088730;
     void *allocated;
 
@@ -432,10 +432,10 @@ s32 func_150B963C(u8 *actor) {
             position.z = *(f32 *)(actor + 0x40);
             if (func_15046C80(&position, 0, *(f32 *)(actor + 0x3C) - 2000.0f, actor + 0x110)) {
                 position.y = *(f32 *)(actor + 0x110);
+                burst.field01 = 0;
                 burst.field54 = 25;
                 burst.field56 = 10;
                 burst.category = 4;
-                burst.field01 = 0;
                 burst.field02 = 0x3B02;
                 burst.duration = func_150ADA20() % 31U + 40;
                 burst.field08 = 0;
