@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game effect dispatcher direct match - 2026-12-30
+
+[Note 5106](WORKING_NOTES/5106-game-effect-dispatch-direct-20261230.md) retires all 44 guards from `dispatchPooledEffect`. Game has 4,479 guard-free matches and 64,767 guard rows. Across all sections 5,103 functions match without guards, 816 use guards and 71,653 guard rows remain.
+
 ## Game scene script scheduling - 2026-12-30
 
 [Note 5105](WORKING_NOTES/5105-game-scene-script-scheduling-20261230.md) reduces `dispatchSceneScript` from 20 guards to six and eliminates its inserted instruction. Game now has 64,811 guard rows. The project has 71,697 guard rows, 5,102 guard-free matches and 817 guarded matches.

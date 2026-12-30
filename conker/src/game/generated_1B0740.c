@@ -46,7 +46,7 @@ s32 func_15183290(s32 x, s32 y, s32 z, s32 value, s32 kind, s32 unused,
     param0 = (u32)param0 << 4;
     param1 = (u32)param1 << 4;
     param2 = (u32)param2 << 4;
-    actor = *(u8 **)(D_800DBFF0 + (u32)view * 0x9A0 + 0x3D0);
+    actor = *(u8 **)(D_800DBFF0 + 0x3D0 + (u32)view * 0x9A0);
     switch (kind) {
     case 0:
         func_15177F90((u8)value, 0, 0xFE, x, y, z, 0, 0x7FFF, 0xFF, 1, 0);

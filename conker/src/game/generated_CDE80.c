@@ -640,7 +640,8 @@ void func_150A23E4(GeneratedCDE80Record *record) {
     }
 }
 
-s32 func_15183290(s32,s32,s32,u8,s32,s32,s32,s32,s32,s32,s32);
+s32 func_15183290(s32 x, s32 y, s32 z, s32 value, s32 kind, s32 unused,
+                   s32 view, s32 param0, s32 param1, s32 param2, s32 flags);
 
 /* Submit eligible records, then publish the live service result or phase floor. */
 void func_150A24C0(GeneratedCDE80Record *record, s32 selector) {
@@ -662,7 +663,7 @@ void func_150A24C0(GeneratedCDE80Record *record, s32 selector) {
             /* Pass the current mode, then recheck it after the service call. */
             result = func_15183290(record->origin0,
                 record->origin1 + (parameter1D << 4), record->origin2,
-                property & 255, record->field17,
+                (u8)(property & 255), record->field17,
                 *(s16 *)(bytes + 6), selector, parameter18,
                 parameter1A, parameter1C, parameter20);
             if (result != -1) {
