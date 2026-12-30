@@ -18,6 +18,7 @@
 #define func_15110CFC drawSkyTileBatch
 #define func_150417AC drawTextAndInlineIcons
 #define func_151A3BE4 drawCameraFacingRingRibbon
+#define func_151787AC updateTrackerMotionAndVisibility
 #define func_1501CE54 updateSequenceRecordMaximum
 #define func_15029BB8 handleFinalSequenceEvent
 #define func_150EBEC0 emitJointRayEffects

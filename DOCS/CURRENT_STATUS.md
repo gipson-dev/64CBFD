@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game tracker visibility registers - 2026-12-29
+
+[Note 4980](WORKING_NOTES/4980-game-tracker-visibility-registers-20261229.md) reduces updateTrackerMotionAndVisibility from 76 guards to 57. Game uses 67,824 rows and the project uses 74,869. All 5,919 converted functions match retail at link time.
+
 ## Game ring ribbon registers - 2026-12-29
 
 [Note 4979](WORKING_NOTES/4979-game-ring-ribbon-registers-20261229.md) reduces drawCameraFacingRingRibbon from 357 guards to 335. Game uses 67,843 rows and the project uses 74,888. All 5,919 converted functions match retail at link time.

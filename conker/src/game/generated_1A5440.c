@@ -339,7 +339,8 @@ void func_151787AC(Tracker151787AC *t) {
         t->z = origin[0] + dz * length;
     }
     mask = 0;
-    for (i = 0; i <= D_80082FA0; i++) {
+    /* The explicit visibility loop test preserves IDO temporary register allocation. */
+    for (i = 0; (i <= D_80082FA0) != 0; i++) {
         if (func_150A6360(D_800BE628 + i * 0x180, D_800D9C10[i],
                          t->x, t->y, t->z, 100.0f, 100.0f, 2500.0f)) {
             mask |= 1 << i;
