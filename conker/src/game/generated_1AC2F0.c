@@ -432,11 +432,9 @@ Gfx *func_15180580(Gfx *commands, s32 view) {
     gSPSetGeometryMode(commands++, 0x00200004);
 
     if (amount < 1.0f) {
-        s32 pad[2];
-        s16 edgeTop, edgeLeft, edgeBottom, edgeRight;
-        s16 bottom, top, right, left;
         s32 radius, pass;
-        s32 center[2];
+        s16 bottom, top, right;
+        s16 edgeTop, left, edgeBottom, edgeRight, edgeLeft;
 
         edgeTop = MASK_VIEW.top;
         edgeLeft = MASK_VIEW.left;
@@ -473,6 +471,8 @@ Gfx *func_15180580(Gfx *commands, s32 view) {
                                          right + pass, edgeBottom + pass, view);
                 /* The bracket endpoints retain their original direction on each side. */
                 if (D_800DDE1C[view] == 1) {
+                    s32 center[2];
+
                     center[0] = MASK_X;
                     center[1] = MASK_Y;
                     MASK_BRACKET(-60, -60, -30, -58);

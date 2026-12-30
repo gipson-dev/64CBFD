@@ -1,5 +1,9 @@
 # Update Log
 
+## Game viewport mask stack - 2026-12-29
+
+[Note 5007](WORKING_NOTES/5007-game-viewport-mask-stack-20261229.md) reduces drawViewportMask from 145 guard rows to 111. Game uses 66,987 rows and the project uses 73,899. All 5,919 converted functions match retail at link time.
+
 ## Game projectile trace stack - 2026-12-29
 
 [Note 5006](WORKING_NOTES/5006-game-projectile-trace-stack-20261229.md) reduces launchTracedProjectile from 143 guard rows to 98. Game uses 67,021 rows and the project uses 73,933. All 5,919 converted functions match retail at link time.

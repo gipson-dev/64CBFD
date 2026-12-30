@@ -13,6 +13,7 @@
 #define func_151EC648 drawMultiplayerMenuPanel
 #define func_15120158 updateActorViewCamera
 #define func_151C0698 launchTracedProjectile
+#define func_15180580 drawViewportMask
 #define func_150039E0 loadScenePlacements
 #define func_151B2690 setupOwnerCompanionEffects
 #define func_15108120 dispatchPositionBurst
