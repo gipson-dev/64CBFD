@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game channel preset initializer - 2026-12-29
+
+[Note 4959](WORKING_NOTES/4959-game-channel-preset-initializer-20261229.md) reduces initializeChannelPreset from 62 guard rows to 47. Game uses 68,488 rows and the project uses 75,533. All 5,919 converted functions match retail at link time.
+
 ## Game resource slot increments - 2026-12-29
 
 [Note 4958](WORKING_NOTES/4958-game-resource-slot-increments-20261229.md) reduces initializeResourceSlots from 57 guard rows to 55. Game uses 68,503 rows and the project uses 75,548. All 5,919 converted functions match retail at link time.

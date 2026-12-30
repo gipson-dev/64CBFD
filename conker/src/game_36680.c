@@ -645,18 +645,18 @@ void func_1500AC14(void) {
 }
 /* Initialize a channel from its preset and option bits. */
 void func_1500AD84(s32 slot, u32 preset, u32 options) {
+    u8 *channelValue = &D_800DDBD0[slot];
     u32 savedOptions = options;
-    u32 value;
-    u8 base;
+    s16 value;
     ChannelPreset36680 *entry;
     if (preset != 255) {
         entry = &D_80095CE0[preset];
         options = entry->flags;
         value = entry->value;
-        D_800DDBD0[slot] = value;
+        *channelValue = value;
         if (options & 0x10) {
             value--;
-            D_800DDBD0[slot] = value;
+            *channelValue = value;
             D_800DDBE0[slot] = value;
         } else {
             D_800DDBE0[slot] = 0;
@@ -670,12 +670,13 @@ void func_1500AD84(s32 slot, u32 preset, u32 options) {
         if (options & 1) D_800DDC04 |= 1U << slot;
         if (options & 8) D_800DDC08 |= 1U << slot;
     } else {
-        D_800DDBD0[slot] = 0;
+        *channelValue = 0;
     }
-    base = D_80095CC4[slot];
     D_800BE478[slot] = 0;
-    D_800DDC20[slot * 2] = base;
-    D_800DDC20[slot * 2 + 1] = base;
+    /* Reuse the preset argument for the base byte shared by both outputs. */
+    preset = D_80095CC4[slot];
+    D_800DDC20[slot * 2] = preset;
+    D_800DDC20[slot * 2 + 1] = preset;
 }
 
 typedef struct {
