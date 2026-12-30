@@ -26616,60 +26616,6 @@ generated_1C2C60,func_151987CC,0x190,0x24a5032c,0x24c6032c,-,-,"Certified leaf r
 generated_1C2C60,func_151987CC,0x194,0x54aaffac,0x54c8ffac,-,-,"Certified leaf register roles, private-frame bijection and independent quiet reads",,,false
 generated_1C2C60,func_151987CC,0x198,0x8cae0000,0x8cce0000,-,-,"Certified leaf register roles, private-frame bijection and independent quiet reads",,,false
 generated_1C2C60,func_151987CC,0x1ac,0x27bd0050,0x27bd0060,-,-,"Certified leaf register roles, private-frame bijection and independent quiet reads",,,false
-game_36680,func_1500AC14,0x30,0x3C130000,0x3C150000,R_MIPS_HI16:D_800BE4A0,R_MIPS_HI16:D_800BE4A0,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x38,0x26100000,0x26F70000,R_MIPS_LO16:D_800DDA90,R_MIPS_LO16:D_800BE478,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x3c,0x26730000,0x26B50000,R_MIPS_LO16:D_800BE4A0,R_MIPS_LO16:D_800BE4A0,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x40,0x26F70000,0x26100000,R_MIPS_LO16:D_800BE478,R_MIPS_LO16:D_800DDA90,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x50,0x2416000F,0x241600FF,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x54,0x241500FF,0x96A20000,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x58,0x96710000,0xAE000000,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x5c,0xAE000000,0xAE000008,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x60,0xAE000008,0xAE000004,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x64,0xAE000004,0xA200000C,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x68,0x12350030,0x1056002F,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x6c,0xA200000C,0x00408825,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x84,0x17000003,0x17000002,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x8c,0x563E0028,0x17C20026,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x90,0x26520001,0x3C190000,-,R_MIPS_HI16:D_800DDB80,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x94,0x0C000000,0x27390000,R_MIPS_26:func_1502B020,R_MIPS_LO16:D_800DDB80,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x98,0x02203825,0x02999821,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x9c,0x8FA3005C,0x0C000000,-,R_MIPS_26:func_1502B020,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0xa0,0x00115080,0x02203825,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0xa4,0x2401FFF0,0x8FA5005C,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0xa8,0x01515021,0x00115080,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0xac,0x3C0B0000,0x01515021,R_MIPS_HI16:D_80095CE0,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0xb0,0x2468000F,0x3C0B0000,-,R_MIPS_HI16:D_80095CE0,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0xb4,0x01014824,0x2401FFF0,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0xc0,0xAE020000,0x24A8000F,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0xc4,0xAE090004,0x01014824,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0xc8,0x014B2821,0x014B2021,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0xcc,0x10600003,0xAE020000,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0xd0,0x94A40002,0xAE090004,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0xd4,0x54800004,0x10A00003,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0xd8,0x90A30008,0x94830002,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0xdc,0x00002025,0x54600004,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0xe0,0xAE000000,0x90820008,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0xe4,0x90A30008,0x00001825,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0xe8,0x24010005,0xAE000000,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0xec,0x3C0C0000,0x90820008,R_MIPS_HI16:D_800DDB80,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0xf0,0x0083001B,0x24010005,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0xf4,0x00007812,0x0062001B,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0xf8,0x000FC180,0x00007012,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0xfc,0x258C0000,0x000E7980,R_MIPS_LO16:D_800DDB80,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x100,0x0301001B,0x00026140,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x104,0x028C1021,0x01E1001B,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x108,0x0000C812,0x0000C012,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x10c,0x00036940,0x258DFFFF,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x110,0x25AEFFFF,0x2719FFFF,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x114,0x2728FFFF,0xA66D0000,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x118,0xA44E0000,0xA6790002,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x11c,0xA4480002,0x14400002,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x120,0x14600002,0x00000000,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x124,0x00000000,0x0007000D,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x128,0x0007000D,0x26520001,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x12c,0x26520001,0x2401000F,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x138,0x1656FFC7,0x1641FFC6,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
-game_36680,func_1500AC14,0x13c,0x26730004,0x26B50004,-,-,Normalize resource-slot initializer closed register and control-flow layout,,,false
 generated_1228D0,func_150F6178,0x30,0x10000055,0x10000058,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
 generated_1228D0,func_150F6178,0x3c,0x5120003E,0x51200040,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
 generated_1228D0,func_150F6178,0x40,0x8D020008,0x8D030008,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false

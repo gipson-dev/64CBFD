@@ -1,5 +1,11 @@
 # Update Log
 
+## Game resource slot direct match - 2026-12-30
+
+[Note 5143](WORKING_NOTES/5143-game-resource-slot-direct-20261230.md) retires all 54 guards from `initializeResourceSlots`.
+Game now has 4,491 guard-free matches and 63,583 rows across 755 guarded
+functions. Overall 5,115 functions match without guards and 804 use 70,469 rows.
+
 ## Game channel preset initialization - 2026-12-30
 
 [Note 5142](WORKING_NOTES/5142-game-channel-preset-20261230.md) removes 11 guards from `initializeChannelPreset`.

@@ -19,10 +19,6 @@ NAME = "func_1500AC14"
 OWNER = "build/src/game_36680.c.o"
 
 
-def relocations(table, offset):
-    return "|".join(f"{kind}:{symbol}" for kind, symbol in table.get(offset, ())) or "-"
-
-
 def verify(tmp):
     plan = subprocess.check_output(["make", "-Bn", OWNER], cwd=GAME, text=True)
     cmd, = [shlex.split(line) for line in plan.splitlines()
@@ -32,19 +28,15 @@ def verify(tmp):
     raw, refs = payload(obj, NAME)
     fitted, bindings = payload(GAME / OWNER, NAME)
     assert len(raw) == len(fitted) == 368 and len(refs) == len(bindings) == 11
-    assert sorted(refs.values()) == sorted(bindings.values())
+    assert raw == fitted and refs == bindings
+    # The loader receives the size word 12 bytes below the incoming SP.
+    assert raw[:4] == bytes.fromhex('27bdff98')
+    assert raw[124:128] == bytes.fromhex('27a4005c')
     # Advance the 16-byte slot before the four-byte dimensions offset.
     assert unpack_from(">II", raw, 76 * 4) == (0x26100010, 0x26940004)
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [row for row in csv.DictReader(stream) if row["function"] == NAME]
-    offsets = [i for i in range(0, 368, 4) if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert len(offsets) == 54 and offsets == [int(row["offset"], 0) for row in rows]
-    for i, row in zip(offsets, rows):
-        assert row["expected_relocations"] == relocations(refs, i)
-        assert row["replacement_relocations"] == relocations(bindings, i)
-        assert row["omit"] == "false" and not row["insert_after"] and not row["insert_after_relocations"]
-        assert int(row["expected"], 0) == struct.unpack_from(">I", raw, i)[0]
-        assert int(row["replacement"], 0) == struct.unpack_from(">I", fitted, i)[0]
+    assert not rows, "Resource slot initialization must compile without guards"
 
     elf = (GAME / "build/conker.us.elf").read_bytes()
     symbols = {name: row[1] for _, name, row, _ in symbol_rows(elf) if name}
@@ -60,7 +52,7 @@ def verify(tmp):
     from tools.tests import game_resource_slot_initializer_1500ac14_native as native
     normal, traps, forced = guest.compare_streams(truth, words)
     assert normal + traps == 384 and forced == 150
-    print("92 words verified, 54 guards, startup call and 534 ordered access comparisons")
+    print("92 words verified, no guards, startup call and 534 ordered access comparisons")
     native.main((GAME / "src/game_36680.c").read_text(), tmp)
 
 

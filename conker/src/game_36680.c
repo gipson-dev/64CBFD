@@ -607,40 +607,31 @@ u32 func_1502B020(u32 *, u32, ...);
 /* Initialize resource slots and derive their descriptor dimensions. */
 void func_1500AC14(void) {
     s32 index;
-    s32 outputOffset;
+    s32 id;
     u32 size;
-    u32 id;
-    u32 value;
+    u32 span;
     u32 divisor;
-    ResourceSlot *slot;
-    ResourcePreset *preset;
-    ResourceDimensions36680 *dimensions;
 
-    slot = D_800DDA90;
-    preset = D_800BE4A0;
-    for (index = 0, outputOffset = 0; index < 15;
-         index++, slot++, outputOffset += 4, preset++) {
-        id = preset->id;
-        slot->address = 0;
-        slot->pending = NULL;
-        slot->alignedSize = 0;
-        slot->state = 0;
-        if (id == 255) continue;
-        /* Preset 59 loads even when this slot is disabled. */
-        if (D_800BE478[index] != 0 || (id == 59) != 0) {
-            dimensions = (ResourceDimensions36680 *)((u8 *)&D_800DDB80 + outputOffset);
-            value = func_1502B020(&size, 2, 0, id);
-            divisor = size;
-            slot->address = value;
-            slot->alignedSize = (divisor + 15U) & ~15U;
-            value = D_80095CE0[id].span;
-            if (divisor == 0 || value == 0) {
-                value = 0;
-                slot->address = 0;
+    for (index = 0; index < 15; index++) {
+        D_800DDA90[index].address = 0;
+        D_800DDA90[index].pending = NULL;
+        D_800DDA90[index].alignedSize = 0;
+        D_800DDA90[index].state = 0;
+
+        id = D_800BE4A0[index].id;
+        /* Preset 59 loads even when disabled. The indexed test lets IDO
+         * keep the original ID live across the loader call. */
+        if (id != 255 && (D_800BE478[index] != 0 || D_800BE4A0[index].id == 59)) {
+            D_800DDA90[index].address = func_1502B020(&size, 2, 0, (u32)id);
+            D_800DDA90[index].alignedSize = (size + 15U) & ~15U;
+            span = D_80095CE0[id].span;
+            if (size == 0 || span == 0) {
+                span = 0;
+                D_800DDA90[index].address = 0;
             }
             divisor = D_80095CE0[id].divisor;
-            dimensions->first = (divisor << 5) - 1;
-            dimensions->second = (((value / divisor) << 6) / 5) - 1;
+            D_800DDB80[index].first = (divisor << 5) - 1;
+            D_800DDB80[index].second = (((span / divisor) << 6) / 5) - 1;
         }
     }
 }
