@@ -232,7 +232,7 @@ def check_bindings(owner, args):
                "generated_1B1600.c.o.compact": [("alternate_rotation", "D_8008D578", 0.01745329238, 0x15187D6C, 332)],
                "generated_1D92F0.c.o.compact": [("primary", "D_800A9D8C", 0.1030000076, 0x151AE984, 304),
                                                 ("reverse_effect_a", "D_800A9DD4", 0.13000001, 0x151AF388, 328)],
-               "generated_1E34C0.c.o.compact": [("primary", "D_800AA454", 6.2831855, 0x151B6254, 188)],
+               "generated_1E34C0.c.o.compact": [("primary", "D_800AA454", 6.2831855, 0x151B6254, 192)],
                "game_16DC80.c.o.compact": [("primary", "D_800A51F8", 0.0001, 0x151408A4, 2304)],
                "generated_1E73B0.c.o.compact": [("primary", "D_800AA914", 0.30100003, 0x151BF340, 1244),
                                                ("bound_quad", "D_800AA8A4", 0.650000036, 0x151BE210, 680)],

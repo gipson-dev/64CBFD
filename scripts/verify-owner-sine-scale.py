@@ -1,4 +1,4 @@
-"""Replay the owner sine-scale callback with its two remaining call-site guards."""
+"""Replay the owner sine-scale callback directly from IDO."""
 import csv
 import runpy
 import shlex
@@ -28,15 +28,13 @@ def verify(tmp):
     refs = {i: [(kind, "D_800AA454" if label == ".rodata" else label)
                 for kind, label in rows] for i, rows in refs.items()}
     fitted, bindings = payload(GAME / OWNER, NAME)
-    assert len(code) == 188 and len(fitted) == 192 and len(refs) == len(bindings) == 10
+    assert len(code) == len(fitted) == 192 and len(refs) == len(bindings) == 10
     with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
-    assert [int(r["offset"], 0) for r in rows] == [164, 168]
-    assert code[164:172] == struct.pack(">II", 0x0C000000, 0xE4820018)
-    assert fitted == code[:164] + code[168:172] + code[164:168] + bytes(4) + code[172:]
-    relocated = refs.copy()
-    relocated[168] = relocated.pop(164)
-    assert relocated == bindings
+    assert not rows
+    assert code[164:176] == struct.pack(">III", 0xE4820018, 0x0C000000, 0)
+    assert refs[168] == [("R_MIPS_26", "func_15133894")]
+    assert code == fitted and refs == bindings
 
     test = model.OwnerSineScaleTests()
     test.receipt = {}
@@ -54,7 +52,7 @@ def verify(tmp):
     test.truth = list(struct.unpack_from(">48I", test.rom, 0x1E3704))
     test.words = bound_blob(fitted, bindings, model.oracle.symbols())
     test.raw = bound_blob(code, refs, model.oracle.symbols())
-    assert test.words == test.truth
+    assert test.raw == test.words == test.truth
     test.test_02_guest_phase_boundaries_and_post_call_reloads()
     test.test_03_original_callback_and_connected_helpers()
     test.test_05_direct_and_caller_fault_prefixes()

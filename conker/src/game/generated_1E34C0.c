@@ -118,5 +118,8 @@ s32 func_151B6254(u8 *owner) {
     result = sinf(*state);
     result = (result * (D_800AA45C * state[1])) + state[1];
     *(f32 *)(owner + 0x18) = *(f32 *)(owner + 0x1C) = result;
+    /* Keep both scale stores before the call and its empty delay slot. */
+    goto update;
+update:
     return func_15133894(owner);
 }

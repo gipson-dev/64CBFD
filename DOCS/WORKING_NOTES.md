@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game owner sine scale - 2026-12-30
+
+[Note 5033](WORKING_NOTES/5033-game-owner-sine-scale-20261230.md) removes the last two guards from `updateOwnerSineScale` (`func_151B6254`). Game uses 66,066 rows and the project uses 72,978. All 5,919 converted functions match retail at link time.
+
 ## Game text window tick - 2026-12-30
 
 [Note 5032](WORKING_NOTES/5032-game-text-window-tick-20261230.md) removes all 39 guards from `func_1516AA70`. Game uses 66,068 rows and the project uses 72,980. All 5,919 converted functions match retail at link time.
