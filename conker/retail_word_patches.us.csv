@@ -67115,31 +67115,12 @@ game_77AD0,func_1504CB98,0x4624,0xB9A10003,0xB9C10003,-,-,Restore actor update r
 game_77AD0,func_1504CB98,0x462C,0xA5A10004,0xA5C10004,-,-,Restore actor update register allocation,,,false
 game_77AD0,func_1504CB98,0x4634,0x8FAE0188,0x8FB80188,-,-,Restore actor update register allocation,,,false
 game_77AD0,func_1504CB98,0x4638,0xA50E0088,0xA5180088,-,-,Restore actor update register allocation,,,false
-generated_1ED0F0,func_151C1180,0x108,0x100000B1,0x100000B4,-,-,Retarget early callback exit past trace scheduling slots,,,false
-generated_1ED0F0,func_151C1180,0x114,0xC7B200D4,0x00000000,-,-,Restore zero comparison latency and move delta load into trace block,0x46100032,-,false
-generated_1ED0F0,func_151C1180,0x118,0x27B90064,0x00000000,-,-,Restore compare latency and forward zero-length branch likely,0x45030038,-,false
-generated_1ED0F0,func_151C1180,0x11C,0x46100032,0xC6280044,-,-,Prefetch velocity only on zero-length path and begin trace arguments,0x8E04006C,-,false
-generated_1ED0F0,func_151C1180,0x120,0x24080001,0x8E250038,-,-,Schedule swept trace arguments after the zero-length check,,,false
-generated_1ED0F0,func_151C1180,0x124,0x24090001,0x8E26003C,-,-,Schedule swept trace arguments after the zero-length check,,,false
-generated_1ED0F0,func_151C1180,0x128,0x240A0003,0x8E270040,-,-,Schedule swept trace arguments after the zero-length check,,,false
-generated_1ED0F0,func_151C1180,0x12C,0x45010031,0xC7B200D4,-,-,Schedule swept trace arguments after the zero-length check,,,false
-generated_1ED0F0,func_151C1180,0x130,0x260B0070,0xC7A400D8,-,-,Schedule swept trace arguments after the zero-length check,,,false
-generated_1ED0F0,func_151C1180,0x134,0x8E04006C,0xC7A600DC,-,-,Schedule swept trace arguments after the zero-length check,,,false
-generated_1ED0F0,func_151C1180,0x138,0x8E250038,0x27B90064,-,-,Schedule swept trace arguments after the zero-length check,,,false
-generated_1ED0F0,func_151C1180,0x13C,0x8E26003C,0x24080001,-,-,Schedule swept trace arguments after the zero-length check,,,false
-generated_1ED0F0,func_151C1180,0x140,0x8E270040,0x24090001,-,-,Schedule swept trace arguments after the zero-length check,,,false
-generated_1ED0F0,func_151C1180,0x144,0xC7A400D8,0x240A0003,-,-,Schedule swept trace arguments after the zero-length check,,,false
-generated_1ED0F0,func_151C1180,0x148,0xC7A600DC,0x260B0070,-,-,Schedule swept trace arguments after the zero-length check,,,false
-generated_1ED0F0,func_151C1180,0x158,0xAFA00028,0xAFA80024,-,-,Schedule swept trace arguments after the zero-length check,,,false
-generated_1ED0F0,func_151C1180,0x15C,0xAFA80024,0xAFB9001C,-,-,Schedule swept trace arguments after the zero-length check,,,false
-generated_1ED0F0,func_151C1180,0x160,0xE7A00020,0xAFA00028,-,-,Schedule swept trace arguments after the zero-length check,,,false
-generated_1ED0F0,func_151C1180,0x164,0xAFB9001C,0xE7A00020,-,-,Schedule swept trace arguments after the zero-length check,,,false
-generated_1ED0F0,func_151C1180,0x2CC,0x8E020080,0x8E030080,-,-,Keep attachment pointer in v1 through coordinate stores,,,false
-generated_1ED0F0,func_151C1180,0x354,0x8E020080,0x8E030080,-,-,Keep attachment pointer in v1 through coordinate stores,,,false
-generated_1ED0F0,func_151C1180,0x358,0x50400014,0x50600014,-,-,Keep attachment pointer in v1 through coordinate stores,,,false
-generated_1ED0F0,func_151C1180,0x364,0x8C590014,0x8C790014,-,-,Keep attachment pointer in v1 through coordinate stores,,,false
-generated_1ED0F0,func_151C1180,0x37C,0x8C4A0014,0x8C6A0014,-,-,Keep attachment pointer in v1 through coordinate stores,,,false
-generated_1ED0F0,func_151C1180,0x394,0x8C4D0014,0x8C6D0014,-,-,Keep attachment pointer in v1 through coordinate stores,,,false
+generated_1ED0F0,func_151C1180,0x2D8,0x8E020080,0x8E030080,-,-,Keep attachment pointer in v1 through coordinate stores,,,false
+generated_1ED0F0,func_151C1180,0x360,0x8E020080,0x8E030080,-,-,Keep attachment pointer in v1 through coordinate stores,,,false
+generated_1ED0F0,func_151C1180,0x364,0x50400014,0x50600014,-,-,Keep attachment pointer in v1 through coordinate stores,,,false
+generated_1ED0F0,func_151C1180,0x370,0x8C590014,0x8C790014,-,-,Keep attachment pointer in v1 through coordinate stores,,,false
+generated_1ED0F0,func_151C1180,0x388,0x8C4A0014,0x8C6A0014,-,-,Keep attachment pointer in v1 through coordinate stores,,,false
+generated_1ED0F0,func_151C1180,0x3A0,0x8C4D0014,0x8C6D0014,-,-,Keep attachment pointer in v1 through coordinate stores,,,false
 generated_12C1E0,func_150FF2D4,0x060,0x14600039,0x1460003A,-,-,Keep the successful descriptor branch targeting the projection call,,,false
 generated_12C1E0,func_150FF2D4,0x068,0x8FA6004C,0x3C010000,-,R_MIPS_HI16:D_800A2120,Load the axis threshold before the pointer,,,false
 generated_12C1E0,func_150FF2D4,0x06C,0x3C010000,0xC4220000,R_MIPS_HI16:D_800A2120,R_MIPS_LO16:D_800A2120,Keep the relocated threshold pair together,,,false

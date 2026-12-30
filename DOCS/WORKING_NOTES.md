@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game projectile lifetime scheduling - 2026-12-30
+
+[Note 5095](WORKING_NOTES/5095-game-projectile-lifetime-schedule-20261230.md) removes 19 of 25 guard rows and all three insertions from `advanceProjectileLifetime`. Six register guards remain. Game now uses 64,922 guard rows and the project uses 71,810. The guard-free count stays at 5,097 and all 5,919 converted functions match at link time.
+
 ## Game actor reference point direct match - 2026-12-30
 
 [Note 5094](WORKING_NOTES/5094-game-actor-point-direct-20261230.md) removes eight guards and one instruction insertion from `transformActorReferencePoint`. Game has 4,473 guard-free matches and 64,941 guard rows. Overall, 5,097 functions match without guards and 71,829 guard rows remain. All 5,919 converted functions match at link time.

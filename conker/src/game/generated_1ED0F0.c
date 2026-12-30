@@ -635,6 +635,9 @@ s32 func_151C1180(u8 *actor) {
         return 0;
     }
     if (length) {
+        /* Keep trace arguments on the nonzero-length path in the IDO schedule. */
+        goto traceSegment;
+traceSegment:
         func_15081690(state->owner, PROJECTILE_MOTION.position.unk0, PROJECTILE_MOTION.position.unk4,
                       PROJECTILE_MOTION.position.unk8,
                       delta.unk0, delta.unk4, delta.unk8, &result, length, 1, 0, 1, 3,
