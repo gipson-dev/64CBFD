@@ -1493,6 +1493,9 @@ void func_1503A678(void) {
     u8 *actor;
 
     actor = D_800CC2D0 + (u32)D_800C3E78 * 0x32CU;
+    /* IDO folds both jumps and keeps the actor and zero registers live. */
+    goto checkPlayerType;
+checkPlayerType:
     if (actor[4] == 0x22) {
         factor = (f32)(u32)actor[0x20A];
         factor = factor * 0.015625f + 1.0f;
@@ -1512,6 +1515,8 @@ void func_1503A678(void) {
         matrix[0][3] = 0.0f;
         matrix[1][3] = 0.0f;
         matrix[2][3] = 0.0f;
+        goto saveTranslation;
+saveTranslation:
         translation[0] = savedX;
         translation[1] = matrix[3][1];
         translation[2] = matrix[3][2];

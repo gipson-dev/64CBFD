@@ -25208,22 +25208,10 @@ game_14FF90,func_151277B0,0x1C8,0x15E00005,0x17000005,-,-,Normalize proven camer
 game_14FF90,func_151277B0,0x1D0,0x8CD90010,0x8CCF0010,-,-,Normalize proven camera sound callback GPR allocation,,,false
 game_14FF90,func_151277B0,0x1D8,0x03216024,0x01E1C824,-,-,Normalize proven camera sound callback GPR allocation,,,false
 game_14FF90,func_151277B0,0x1DC,0xACCC0010,0xACD90010,-,-,Normalize proven camera sound callback GPR allocation,,,false
-generated_64120,func_1503A678,0x40,0x01F81021,0x01F81821,-,-,Normalize closed planar-scale register lifetimes,,,false
-generated_64120,func_1503A678,0x44,0x90590004,0x90790004,-,-,Normalize closed planar-scale register lifetimes,,,false
-generated_64120,func_1503A678,0x58,0x9048020A,0x9068020A,-,-,Normalize closed planar-scale register lifetimes,,,false
-generated_64120,func_1503A678,0x88,0x3C030000,0x3C020000,R_MIPS_HI16:D_800C3FFA,R_MIPS_HI16:D_800C3FFA,Normalize closed planar-scale register lifetimes,,,false
-generated_64120,func_1503A678,0x8c,0x90630000,0x90420000,R_MIPS_LO16:D_800C3FFA,R_MIPS_LO16:D_800C3FFA,Normalize closed planar-scale register lifetimes,,,false
 generated_64120,func_1503A678,0x90,0x46080282,0x46080002,-,-,Normalize closed planar-scale register lifetimes,,,false
-generated_64120,func_1503A678,0x94,0x01234821,0x01224821,-,-,Normalize closed planar-scale register lifetimes,,,false
-generated_64120,func_1503A678,0x98,0x14600005,0x14400005,-,-,Normalize closed planar-scale register lifetimes,,,false
 generated_64120,func_1503A678,0x9c,0x460C5000,0x460C0000,-,-,Normalize closed planar-scale register lifetimes,,,false
-generated_64120,func_1503A678,0xc4,0x8C4B01D4,0x8C6B01D4,-,-,Normalize closed planar-scale register lifetimes,,,false
-generated_64120,func_1503A678,0xc8,0x44801000,0x44800000,-,-,Normalize closed planar-scale register lifetimes,,,false
-generated_64120,func_1503A678,0xd4,0xC6000030,0xC60A0030,-,-,Normalize closed planar-scale register lifetimes,,,false
-generated_64120,func_1503A678,0xdc,0xE602000C,0xE600000C,-,-,Normalize closed planar-scale register lifetimes,,,false
-generated_64120,func_1503A678,0xe0,0xE602001C,0xE600001C,-,-,Normalize closed planar-scale register lifetimes,,,false
-generated_64120,func_1503A678,0xe4,0xE602002C,0xE600002C,-,-,Normalize closed planar-scale register lifetimes,,,false
-generated_64120,func_1503A678,0xe8,0xE7A00030,0xE7AA0030,-,-,Normalize closed planar-scale register lifetimes,,,false
+generated_64120,func_1503A678,0xd4,0xC6020030,0xC60A0030,-,-,Normalize closed planar-scale register lifetimes,,,false
+generated_64120,func_1503A678,0xe8,0xE7A20030,0xE7AA0030,-,-,Normalize closed planar-scale register lifetimes,,,false
 generated_1199D0,func_150EC6B0,0x0C8,0x27B7009C,0x46044280,-,-,Normalize independent emitter packet-address and floating-zero setup schedule,,,false
 generated_1199D0,func_150EC6B0,0x0CC,0x46044280,0xE62A000C,-,-,Normalize independent emitter packet-address and floating-zero setup schedule,,,false
 generated_1199D0,func_150EC6B0,0x0D0,0xE62A000C,0xC630000C,-,-,Normalize independent emitter packet-address and floating-zero setup schedule,,,false
