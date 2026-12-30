@@ -996,8 +996,8 @@ Gfx *func_15197148(u8 *owner, Gfx *output, s16 view) {
     if (*(s8 *)(owner + 0x2C) >= 2) {
         func_151D5D60(owner + 0x84, view, (owner[0x25] << 5) + 160, &cursor, NULL);
         if (cursor) {
-            eye = (f32 *)&D_800DBFF0[view].unk2F8;
             sync = 1;
+            eye = (f32 *)&D_800DBFF0[view].unk2F8;
             profile = *(EffectPayload15196438 **)(owner + 0x98);
             /* The material points to a local copy of the texture word. */
             material.width = D_800915B0.width;

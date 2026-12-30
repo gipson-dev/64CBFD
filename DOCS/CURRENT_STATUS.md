@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game attachment strip sync setup - 2026-12-30
+
+[Note 5027](WORKING_NOTES/5027-game-attachment-strip-sync-20261230.md) reduces drawAttachmentHistoryStrip from 371 guard rows to 370. Game uses 66,203 rows and the project uses 73,115. All 5,919 converted functions match retail at link time.
+
 ## Game trail child scan - 2026-12-30
 
 [Note 5026](WORKING_NOTES/5026-game-trail-child-scan-20261230.md) reduces updateTrailSegmentsAndEmitChildren from 316 guard rows to 306. Game uses 66,204 rows and the project uses 73,116. All 5,919 converted functions match retail at link time.

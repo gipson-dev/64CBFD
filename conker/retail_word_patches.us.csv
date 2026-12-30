@@ -45542,19 +45542,18 @@ generated_1C2C60,func_15197148,0x080,0x0006C940,0x00195140,-,-,Align attachment 
 generated_1C2C60,func_15197148,0x084,0x272600A0,0x254600A0,-,-,Align attachment material loads and helper temporaries,,,false
 generated_1C2C60,func_15197148,0x090,0x8FA40134,0x8FAB0134,-,-,Align attachment material loads and helper temporaries,,,false
 generated_1C2C60,func_15197148,0x09C,0x108001F1,0x116001F1,-,-,Align attachment material loads and helper temporaries,,,false
-generated_1C2C60,func_15197148,0x0A4,0x00115080,0x00116080,-,-,Align attachment strip vertex and wrap scheduling,,,false
-generated_1C2C60,func_15197148,0x0A8,0x01515021,0x01916021,-,-,Align attachment strip vertex and wrap scheduling,,,false
-generated_1C2C60,func_15197148,0x0AC,0x000A5080,0x000C6080,-,-,Align attachment strip vertex and wrap scheduling,,,false
-generated_1C2C60,func_15197148,0x0B0,0x01515023,0x01916023,-,-,Align attachment strip vertex and wrap scheduling,,,false
-generated_1C2C60,func_15197148,0x0B4,0x3C0B0000,0x3C0D0000,R_MIPS_HI16:D_800DBFF0,R_MIPS_HI16:D_800DBFF0,Align attachment strip vertex and wrap scheduling,,,false
-generated_1C2C60,func_15197148,0x0B8,0x240C0001,0x8DAD0000,-,R_MIPS_LO16:D_800DBFF0,Align attachment strip vertex and wrap scheduling,,,false
-generated_1C2C60,func_15197148,0x0BC,0x8D6B0000,0x000C6080,R_MIPS_LO16:D_800DBFF0,-,Align attachment strip vertex and wrap scheduling,,,false
-generated_1C2C60,func_15197148,0x0C0,0x000A5080,0x01916021,-,-,Align attachment strip vertex and wrap scheduling,,,false
-generated_1C2C60,func_15197148,0x0C4,0xA3AC00DD,0x000C6140,-,-,Align attachment strip vertex and wrap scheduling,,,false
-generated_1C2C60,func_15197148,0x0C8,0x01515021,0x8EDE0098,-,-,Align attachment strip vertex and wrap scheduling,,,false
-generated_1C2C60,func_15197148,0x0CC,0x8EDE0098,0x8ED70094,-,-,Align attachment strip vertex and wrap scheduling,,,false
-generated_1C2C60,func_15197148,0x0D0,0x000A5140,0x240E0001,-,-,Align attachment strip vertex and wrap scheduling,,,false
-generated_1C2C60,func_15197148,0x0D4,0x014BA821,0x018DA821,-,-,Align attachment strip vertex and wrap scheduling,,,false
+generated_1C2C60,func_15197148,0x0A4,0x00115880,0x00116080,-,-,Align attachment strip sync byte and camera address setup,,,false
+generated_1C2C60,func_15197148,0x0A8,0x01715821,0x01916021,-,-,Align attachment strip sync byte and camera address setup,,,false
+generated_1C2C60,func_15197148,0x0AC,0x240A0001,0x000C6080,-,-,Align attachment strip sync byte and camera address setup,,,false
+generated_1C2C60,func_15197148,0x0B0,0x000B5880,0x01916023,-,-,Align attachment strip sync byte and camera address setup,,,false
+generated_1C2C60,func_15197148,0x0B4,0xA3AA00DD,0x3C0D0000,-,R_MIPS_HI16:D_800DBFF0,Align attachment strip sync byte and camera address setup,,,false
+generated_1C2C60,func_15197148,0x0B8,0x01715823,0x8DAD0000,-,R_MIPS_LO16:D_800DBFF0,Align attachment strip sync byte and camera address setup,,,false
+generated_1C2C60,func_15197148,0x0BC,0x3C0C0000,0x000C6080,R_MIPS_HI16:D_800DBFF0,-,Align attachment strip sync byte and camera address setup,,,false
+generated_1C2C60,func_15197148,0x0C0,0x8D8C0000,0x01916021,R_MIPS_LO16:D_800DBFF0,-,Align attachment strip sync byte and camera address setup,,,false
+generated_1C2C60,func_15197148,0x0C4,0x000B5880,0x000C6140,-,-,Align attachment strip sync byte and camera address setup,,,false
+generated_1C2C60,func_15197148,0x0CC,0x01715821,0x8ED70094,-,-,Align attachment strip sync byte and camera address setup,,,false
+generated_1C2C60,func_15197148,0x0D0,0x000B5940,0x240E0001,-,-,Align attachment strip sync byte and camera address setup,,,false
+generated_1C2C60,func_15197148,0x0D4,0x016CA821,0x018DA821,-,-,Align attachment strip sync byte and camera address setup,,,false
 generated_1C2C60,func_15197148,0x0D8,0x944D0004,0x26B502F8,-,-,Align attachment strip material dimensions and texture stores,,,false
 generated_1C2C60,func_15197148,0x0DC,0x944E0006,0xA3AE00DD,-,-,Align attachment strip material dimensions and texture stores,,,false
 generated_1C2C60,func_15197148,0x0E8,0x904A0008,0x27B800C4,-,-,Align attachment strip vertex and wrap scheduling,,,false
