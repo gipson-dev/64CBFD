@@ -1532,14 +1532,12 @@ Gfx *func_151EC648(Gfx *commands) {
     s32 alpha, fade, y;
     s32 width, height;
     f32 scale;
+    s32 i, index;
     s8 slots;
-    s32 i, index, previous, next, center;
+    s32 previous, next, center;
     f32 angle;
     s32 pulse, x, player, direction, remaining;
-    s32 highlight;
-    s32 slotY, cursor;
-    s32 suggestions[3];
-    s32 slot, scan, iconAlpha;
+    s32 scan, iconAlpha;
     u32 *entry;
     s32 span;
 
@@ -1622,7 +1620,12 @@ Gfx *func_151EC648(Gfx *commands) {
             }
         }
         break;
-    case 4:
+    case 4: {
+        s32 highlight;
+        s32 slotY, cursor;
+        s32 suggestions[3];
+        s32 slot;
+
         /* Fade each empty slot in and retire its preview once fully visible. */
         highlight = (D_800E0A95 * (s32)((sinf((D_800BE9AC & 63) * D_800ABAF8 + D_800ABAFC) + 1.0f) * 127.0f)) >> 8;
         if (HUD_PANEL->style == 7) {
@@ -1685,6 +1688,7 @@ Gfx *func_151EC648(Gfx *commands) {
             }
             x += 72;
         }
+    }
         break;
     case 3:
         commands = func_151EA15C(commands, 106, 255, 0);

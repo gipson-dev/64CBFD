@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game menu panel stack - 2026-12-29
+
+[Note 5004](WORKING_NOTES/5004-game-menu-panel-stack-20261229.md) reduces drawMultiplayerMenuPanel from 271 guard rows to 266. Game uses 67,079 rows and the project uses 73,991. All 5,919 converted functions match retail at link time.
+
 ## Game record HUD scheduling - 2026-12-29
 
 [Note 5003](WORKING_NOTES/5003-game-record-hud-scheduling-20261229.md) reduces drawSelectedRecordHud from 74 guard rows to 41. Game uses 67,084 rows and the project uses 73,996. All 5,919 converted functions match retail at link time.
