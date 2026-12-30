@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game scene script scheduling - 2026-12-30
+
+[Note 5105](WORKING_NOTES/5105-game-scene-script-scheduling-20261230.md) reduces `dispatchSceneScript` from 20 guards to six and eliminates its inserted instruction. Game now has 64,811 guard rows. The project has 71,697 guard rows, 5,102 guard-free matches and 817 guarded matches.
+
 ## Game double-quad initializer scheduling - 2026-12-30
 
 [Note 5104](WORKING_NOTES/5104-game-double-quad-scheduling-20261230.md) reduces `spawnDoubleQuadEffect` from 30 guards to six. Game has 64,825 guard rows and the project has 71,711. The 5,102 guard-free and 817 guarded functions all match at link time.

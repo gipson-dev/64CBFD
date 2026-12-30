@@ -74,6 +74,10 @@ s32 func_1509C440(s32 sequence, s32 selector, s32 *record) {
             key = record[2];
             if ((key & 0xF000) == 0x2000) func_1509C8FC(key, 1);
             else D_800C35C3 = key;
+            /* Keep the tagged call and the scene override on separate exits. */
+            goto sceneQueued;
+sceneQueued:
+            ;
         }
         break;
     case 5:
