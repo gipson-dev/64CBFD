@@ -1442,5 +1442,6 @@
 #define func_151CB110 drawFramebufferLens
 #define func_15126378 updateAimCamera
 #define func_150B4710 drawParticleRingRibbon
+#define func_15186794 drawActorShadows
 
 #endif

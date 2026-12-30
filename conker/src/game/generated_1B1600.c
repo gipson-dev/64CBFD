@@ -834,7 +834,7 @@ Gfx *func_15186794(Gfx *dl, s32 view) {
         if ((actor->unk31C && (((u8 *)actor->unk31C)[0x95] ||
                                          ((u8 *)actor->unk31C)[0x98])) ||
             (D_800DF0E0 & (1 << index))) continue;
-        if (actor->unk65 && actor->id != 0x62) continue;
+        if (actor->unk65 && ((actor->id != 0x62) != 0)) continue;
         if (actor->pad288[0x40]) {
             identity = func_150849CC((u8 *)actor, &channel);
             func_1503DA9C((u8 *)actor, identity, channel, 0);
@@ -844,6 +844,9 @@ Gfx *func_15186794(Gfx *dl, s32 view) {
         }
         if (!D_800C48F0[identity]) continue;
         if (!func_15184DF0(index, view, &width, &height, &depth)) continue;
+        /* IDO folds this jump before initializing the projection loop. */
+        goto projectShadow;
+projectShadow:
         previous = 0.0f;
         for (pass = 0; pass < (u32)D_800DE038 && slot < 8 && total < (u32)D_8008D3E0; pass++) {
             previous = func_15184368(index, slot, width, height, depth, previous);
@@ -870,7 +873,7 @@ Gfx *func_15186794(Gfx *dl, s32 view) {
                                     G_TX_CLAMP, G_TX_CLAMP, 0, 0, 0, 0);
                 pending = 0;
                 batch = dl++;
-                for (vertex = 0; (u32)vertex < count && total < (u32)D_8008D3E0; vertex++) {
+                for (vertex = 0; (u32)vertex < count && ((total < (u32)D_8008D3E0) != 0); vertex++) {
                     if (vertex % 3 == 2) {
                         func_15185F24((ClipInput *)(geometry + vertex - 2), 3, 26, vertices, offsets, split);
                         for (run = 0; run < 4; run++) {
