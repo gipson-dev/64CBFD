@@ -334,7 +334,8 @@ void func_1500DE88(u8 *region, f32 density) {
             u8 *child;
             sample = EFFECT_SAMPLE();
 
-            tmp.size = tmp.sizeX = tmp.sizeY = (sample * (1.0f / 65535.0f) * 600.0f) + 200.0f;
+            sample = (sample * (1.0f / 65535.0f) * 600.0f) + 200.0f;
+            tmp.size = tmp.sizeX = tmp.sizeY = sample;
 
             tmp.unk5B = REGION_PRODUCT() % 0x47U + 0x32;
             tmp.variantX = REGION_PRODUCT() % 3U;
@@ -368,6 +369,9 @@ void func_1500DE88(u8 *region, f32 density) {
             span = lower < upper ? lower : upper;
             sample = EFFECT_SAMPLE();
             tmp.radius = (sample * (1.0f / 65535.0f) * 0.75f + 0.25f) * span;
+            /* Store the radius before sampling the clock for the angle. */
+            goto sampleAngle;
+sampleAngle:
             sample = EFFECT_SAMPLE();
             tmp.angle = (sample * (1.0f / 65535.0f) + sample * (1.0f / 65535.0f)) * 3.1415927f;
             sample = EFFECT_SAMPLE();
