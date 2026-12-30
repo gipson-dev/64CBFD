@@ -580,6 +580,9 @@ void func_150F64DC(struct260 *record) {
         func_10010F88(0x679, 0x18CE, 0, 0, 0, (s32)owner->x_position, (s32)owner->y_position,
                       (s32)owner->z_position, 31000, 32000);
         count = (func_150ADA20() & 1) + 2;
+        /* IDO folds this jump and finishes the signed count before reloading the owner. */
+        goto prepareAttachment;
+prepareAttachment:
         func_15143134(&D_800A1B30.x, point, (u8 *)owner->unk1D4);
         header.unk0 = 3;
         header.unk1 = -1;

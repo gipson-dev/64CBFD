@@ -1,5 +1,11 @@
 # Update Log
 
+## Game timed attachment trails - 2026-12-30
+
+[Note 5129](WORKING_NOTES/5129-game-timed-attachment-trails-direct-20261230.md) removes the last five guards from `updateTimedAttachmentTrails`.
+Game uses 63,847 rows across 759 functions. Across all sections, 808 functions
+use 70,733 rows and 5,111 match without guards.
+
 ## Game particle ribbon - 2026-12-30
 
 [Note 5128](WORKING_NOTES/5128-game-particle-ribbon-vertex-20261230.md) reduces `drawParticleRingRibbon` from 242 to 214 guard rows.

@@ -36334,11 +36334,6 @@ generated_11C2B0,func_150F1170,0x26C,0xE7AA00E0,0x46149102,-,-,Separate consecut
 generated_11C2B0,func_150F1170,0x368,0x01826825,0x00506825,-,-,Reassociate the same three flag operands across the two OR instructions,,,false
 generated_11C2B0,func_150F1170,0x36C,0x01B0C025,0x018DC025,-,-,Reassociate the same three flag operands across the two OR instructions,,,false
 generated_11C2B0,func_150F1170,0x430,0x4501FF7E,0x4501FF7C,-,-,Retarget branch across two multiply hazard nops,,,false
-generated_1228D0,func_150F64DC,0x118,0x8FAF00C0,0x26730002,-,-,Schedule the owner reload after the signed trail count adjustment,,,false
-generated_1228D0,func_150F64DC,0x11C,0x26730002,0x00136E00,-,-,Schedule the owner reload after the signed trail count adjustment,,,false
-generated_1228D0,func_150F64DC,0x120,0x00136E00,0x000D9E03,-,-,Schedule the owner reload after the signed trail count adjustment,,,false
-generated_1228D0,func_150F64DC,0x124,0x3C040000,0x8FAF00C0,R_MIPS_HI16:D_800A1B30,-,Schedule the owner reload after the signed trail count adjustment,,,false
-generated_1228D0,func_150F64DC,0x128,0x000D9E03,0x3C040000,-,R_MIPS_HI16:D_800A1B30,Schedule the owner reload after the signed trail count adjustment,,,false
 generated_FFBA0,func_150D2924,0x00C,0xAFB20070,0xAFB30074,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
 generated_FFBA0,func_150D2924,0x01C,0x00809025,0x00809825,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
 generated_FFBA0,func_150D2924,0x038,0xAFB30074,0xAFB20070,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
