@@ -285,7 +285,8 @@ void func_150039E0(s32 scene, s32 unused) {
             continue;
         }
         {
-            if ((record->transform & 1) == 1) {
+            /* Keep the flag comparison explicit for IDO temporary allocation. */
+            if (((record->transform & 1) == 1) != 0) {
                 record->current = (Vtx *)allocate_memory(record->count * sizeof(Vtx), 1, 2, 0);
                 record->other = (Vtx *)allocate_memory(record->count * sizeof(Vtx), 1, 2, 0);
             } else record->current = record->other = record->original;

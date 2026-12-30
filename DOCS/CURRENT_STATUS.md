@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game scene loader scheduling - 2026-12-29
+
+[Note 4996](WORKING_NOTES/4996-game-scene-loader-scheduling-20261229.md) reduces loadScenePlacements from 232 guards to 178. Game uses 67,546 rows and the project uses 74,458. All 5,919 converted functions match retail at link time.
+
 ## Game matrix reflection scheduling - 2026-12-29
 
 [Note 4995](WORKING_NOTES/4995-game-matrix-reflection-scheduling-20261229.md) reduces reflectMatricesAndFade from 230 guards to 153. Game uses 67,600 rows and the project uses 74,512. All 5,919 converted functions match retail at link time.
