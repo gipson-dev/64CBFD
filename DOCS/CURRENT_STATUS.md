@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Game actor alpha - 2026-12-30
+
+[Note 5113](WORKING_NOTES/5113-game-actor-alpha-direct-20261230.md) removes all 121 guards from `writeActorProjectedAlpha`.
+Game uses 64,465 of 71,351 guard rows. All 5,104 guard-free and 815 guarded
+functions match at link time.
+
 ## Game endpoint burst literals - 2026-12-30
 
 [Note 5112](WORKING_NOTES/5112-game-endpoint-burst-literals-20261230.md) removes ten guards from `emitEndpointImpactBurst`. The project now has 71,472 guard rows, including 64,586 in Game. All 5,103 guard-free and 816 guarded functions match at link time.

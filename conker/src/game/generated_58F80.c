@@ -887,10 +887,11 @@ void func_1502D630(u8 *actor, s32 *parameters, s32 view) {
     } else {
         w = D_80096DF4;
     }
-    if (w < 0.0f) {
-        factor = 0.0f;
+    /* Integer zeros keep IDO from sharing the reciprocal comparison register. */
+    if (w < 0) {
+        factor = 0;
     } else if (end <= w) {
-        factor = 0.0f;
+        factor = 0;
     } else if (w <= start) {
         factor = 1.0f;
     } else {
