@@ -46,7 +46,8 @@ void func_150B67E0(struct108 *actor) {
         if (D_80088710 != 999) {
             func_1509BFB0(5, 0x4000, 4, 2, 0, D_80088710 & 0xFFF, 0, 0);
         }
-        for (i = 0; i < 3; i++) {
+        /* Explicit loop test keeps IDO register allocation across the script probes. */
+        for (i = 0; (i < 3) != 0; i++) {
             if (func_1509BE40(1, 0x400C + i, 6, 0x2000) || func_1509BE40(1, 0x4014, 6, 0x2000)) {
                 func_1509BFB0(1, 0x2000, 0x3B, 2);
             }

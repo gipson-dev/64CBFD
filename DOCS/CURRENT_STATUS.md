@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game script target scheduling - 2026-12-29
+
+[Note 4988](WORKING_NOTES/4988-game-script-target-scheduling-20261229.md) reduces selectScriptTargetAndUpdateSlotThree from 27 guards to 7. Game uses 67,725 rows and the project uses 74,697. All 5,919 converted functions match retail at link time.
+
 ## Game scene gate scheduling - 2026-12-29
 
 [Note 4987](WORKING_NOTES/4987-game-scene-gate-scheduling-20261229.md) reduces initializeRequestedScene from 49 guards to 27. Game uses 67,745 rows and the project uses 74,717. All 5,919 converted functions match retail at link time.

@@ -221,6 +221,7 @@
 #define func_151592B8 classifyActorEffectState
 
 #define func_1514563C projectPointOntoLine
+#define func_150B67E0 selectScriptTargetAndUpdateSlotThree
 #define func_150BE850 updateScriptControlledCamera
 
 #define func_15189EBC handleBelowHeightEffect
