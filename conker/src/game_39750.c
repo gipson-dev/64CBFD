@@ -83,6 +83,9 @@ void func_1500D3AC(u8 *region, f32 density) {
             sample = EFFECT_SAMPLE();
             tmp.unk54 = ((sample * (1.0f / 65535.0f) * 0.75f) + 0.25f) * span;
 
+            /* Finish the vertical scale store before sampling the clock. */
+            goto sampleAngle;
+sampleAngle:
             sample = EFFECT_SAMPLE();
             tmp.unk3C = ((sample * (1.0f / 65535.0f)) + (sample * (1.0f / 65535.0f))) * 3.1415927f;
 
@@ -171,6 +174,9 @@ void func_1500D8C8(u8 *region, f32 density) {
             sample = EFFECT_SAMPLE();
             tmp.unk54 = ((sample * (1.0f / 65535.0f) * 0.75f) + 0.25f) * span;
 
+            /* Finish the vertical scale store before sampling the clock. */
+            goto sampleAngle;
+sampleAngle:
             sample = EFFECT_SAMPLE();
             tmp.unk3C = ((sample * (1.0f / 65535.0f)) + (sample * (1.0f / 65535.0f))) * 3.1415927f;
 
