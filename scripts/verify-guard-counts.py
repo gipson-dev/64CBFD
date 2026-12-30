@@ -90,10 +90,10 @@ def conversion(lines, stats):
 
 
 def details(stats):
-    yield "| Section | Guard-free matches | Modifying | Check only |"
+    yield "| Section | Guard-free matches | Modifying / guard rows | Check only |"
     yield "| --- | ---: | ---: | ---: |"
     for name, count, guarded, total, changed in stats:
-        yield f"| {name} | {share(count-guarded, count)} | {changed:,} | {total-changed:,} |"
+        yield f"| {name} | {share(count-guarded, count)} | {share(changed, total, show_count=True)} | {total-changed:,} |"
 
 
 if __name__ == "__main__":

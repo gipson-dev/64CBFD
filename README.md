@@ -58,19 +58,20 @@ that use at least one guard. See
 
 ### Matching guards
 
-The bars below show the share of converted functions that match without guards.
+The first bar shows how many converted functions match without guards.
+The second shows how many guard rows modify compiler output within each section.
 Each `#` in a guard bar represents 6.25 percentage points and `+` marks a partial segment.
 The [US word patch table](conker/retail_word_patches.us.csv) can contain multiple rows per function.
 Modifying rows replace a word or relocation, insert a word, or omit one.
 Check-only rows validate the existing output. [Verify the counts](scripts/verify-guard-counts.py)
 with `python scripts/verify-guard-counts.py` after generating US progress.
 
-| Section | Guard-free matches | Modifying | Check only |
+| Section | Guard-free matches | Modifying / guard rows | Check only |
 | --- | ---: | ---: | ---: |
-| Total | `[#############+--]` 5,080 (85.83%) | 69,969 | 2,851 |
-| Init | `[##############+-]` 442 (89.84%) | 6,881 | 31 |
-| Game | `[#############+--]` 4,457 (84.96%) | 63,088 | 2,820 |
-| Debugger | `[################]` 181 (100.00%) | 0 | 0 |
+| Total | `[#############+--]` 5,080 (85.83%) | `[###############+]` 69,969 / 72,820 (96.08%) | 2,851 |
+| Init | `[##############+-]` 442 (89.84%) | `[###############+]` 6,881 / 6,912 (99.55%) | 31 |
+| Game | `[#############+--]` 4,457 (84.96%) | `[###############+]` 63,088 / 65,908 (95.72%) | 2,820 |
+| Debugger | `[################]` 181 (100.00%) | `[----------------]` 0 / 0 (0.00%) | 0 |
 
 ### Assembly retained in the US build
 
