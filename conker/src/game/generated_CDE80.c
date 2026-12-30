@@ -137,6 +137,9 @@ void func_150A09D0(s32 unused) {
             if (record->field17 == 12 && record->disabled == 0) {
                 for (viewer = 0, viewOffset = 0; viewer <= D_80082FA0; viewer++, viewOffset += 0x9A0) {
                     view = (GeneratedCDE80ViewUpdate *)((u32)D_800DBFF0 + viewOffset);
+                    /* IDO folds this boundary and keeps the record index in s6. */
+                    goto publishView;
+publishView:
                     view->x = ((GeneratedCDE80Record *)((u32)D_800D3098 + offset))->origin0;
                     view->y = ((GeneratedCDE80Record *)((u32)D_800D3098 + offset))->origin1;
                     view->z = ((GeneratedCDE80Record *)((u32)D_800D3098 + offset))->origin2;
