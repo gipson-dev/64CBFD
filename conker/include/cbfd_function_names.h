@@ -19,6 +19,7 @@
 #define func_15110CFC drawSkyTileBatch
 #define func_150417AC drawTextAndInlineIcons
 #define func_151A3BE4 drawCameraFacingRingRibbon
+#define func_1518A094 updateAttachmentPoints
 #define func_151787AC updateTrackerMotionAndVisibility
 #define func_10001550 formatInitFloatingPoint
 #define func_15197148 drawAttachmentHistoryStrip

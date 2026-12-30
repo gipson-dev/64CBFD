@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game attachment points scheduling - 2026-12-29
+
+[Note 4989](WORKING_NOTES/4989-game-attachment-points-scheduling-20261229.md) reduces updateAttachmentPoints from 42 guards to 19. Game uses 67,702 rows and the project uses 74,674. All 5,919 converted functions match retail at link time.
+
 ## Game script target scheduling - 2026-12-29
 
 [Note 4988](WORKING_NOTES/4988-game-script-target-scheduling-20261229.md) reduces selectScriptTargetAndUpdateSlotThree from 27 guards to 7. Game uses 67,725 rows and the project uses 74,697. All 5,919 converted functions match retail at link time.

@@ -32,10 +32,11 @@ return_null:
 
 /* Update attached points and honor the selected subtype callback. */
 s32 func_1518A094(u8 *object) {
-    u8 *context = object + 0x170;
     u8 *resource;
+    u8 enabled;
     u8 *matrix;
-    u8 enabled[8];
+    u8 *context = object + 0x170;
+    u8 *matrixTable;
     s8 subtype;
     if (*(u8 **)(object + 0x188) == 0) {
         resource = func_15083E90(context[0x1D]);
@@ -46,13 +47,14 @@ s32 func_1518A094(u8 *object) {
     if (*(u32 *)resource == 0 || context[0x1D] != resource[0x3B]) goto invalid;
     subtype = *(s8 *)(context + 0x1E);
     if (subtype != -1) {
-      if (!D_8008D5A0[subtype](object, &enabled[7], subtype)) return 0;
-      if (!enabled[7]) return 1;
-      resource = *(u8 **)(context + 0x18);
+        if (!D_8008D5A0[subtype](object, &enabled, subtype)) return 0;
+        if (!enabled) return 1;
+        /* The subtype callback may replace the attachment resource. */
+        resource = *(u8 **)(context + 0x18);
     }
-    matrix = *(u8 **)(resource + 0x1D4);
-    if (matrix != 0) {
-        matrix += context[0x1C] * 64;
+    matrixTable = *(u8 **)(resource + 0x1D4);
+    if (matrixTable != 0) {
+        matrix = matrixTable + context[0x1C] * 64;
         func_150A7960((f32 *)matrix, *(f32 *)(context + 0), *(f32 *)(context + 4), *(f32 *)(context + 8), (f32 *)(object + 0x34), (f32 *)(object + 0x38), (f32 *)(object + 0x3C));
         func_150A7960((f32 *)matrix, *(f32 *)(context + 0xC), *(f32 *)(context + 0x10), *(f32 *)(context + 0x14), (f32 *)(object + 0x40), (f32 *)(object + 0x44), (f32 *)(object + 0x48));
         *(u32 *)(object + 0x58) |= 2;
