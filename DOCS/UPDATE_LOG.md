@@ -1,5 +1,11 @@
 # Update Log
 
+## Game ring trail - 2026-12-30
+
+[Note 5127](WORKING_NOTES/5127-game-ring-trail-registers-20261230.md) reduces `drawRingTrail` from 230 to 189 guard rows.
+Game uses 63,880 rows. Across all sections, 809 functions use 70,766 rows
+and 5,110 match without guards.
+
 ## Game environment color scan - 2026-12-30
 
 [Note 5126](WORKING_NOTES/5126-game-environment-color-scan-20261230.md) reduces `collectEnvironmentColors` from 40 to 39 guard rows.

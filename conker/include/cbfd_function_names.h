@@ -399,6 +399,7 @@
 
 #define func_1512BB10 resolveCameraCollision
 #define func_150BE494 emitActorEffectBursts
+#define func_1515C6F4 drawRingTrail
 #define func_1515C534 updateRingParameterDecay
 
 #define func_1512B730 updateHorizontalCameraOffset

@@ -297,12 +297,13 @@ Gfx *func_1515C6F4(RingMotionOwner *owner, Gfx *out, s16 view) {
         v->v.ob[0] = next.x + cx;
         v->v.ob[1] = next.y + cy;
         v->v.ob[2] = next.z + cz;
-        v->v.tc[0] = u;
+        /* Pack the low halfword of U and low byte of alpha for this edge. */
+        v->v.tc[0] = u & 0xFFFF;
         v->v.tc[1] = 1023;
         v->v.cn[0] = 255;
         v->v.cn[1] = 255;
         v->v.cn[2] = 255;
-        v->v.cn[3] = alpha;
+        v->v.cn[3] = alpha & 0xFF;
         v->v.flag = 0;
         v++;
         v->v.ob[0] = next.x - cx;
