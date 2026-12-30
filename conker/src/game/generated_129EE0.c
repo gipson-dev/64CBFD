@@ -286,6 +286,9 @@ void func_150FCFD4(struct127 *actor, u8 slot, s32 context) {
         point[1] = origin.y;
         point[2] = origin.z;
         stored->objects[0] = func_1516284C(&child, point, 255, 0, 0, 255, 0, 0, 23, slot, context);
+        /* IDO folds this jump and preserves the retail instruction order. */
+        goto checkGround;
+checkGround:
         if (grounded) {
             decal.kind = 3;
             decal.mode = 0;

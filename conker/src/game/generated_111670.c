@@ -81,6 +81,9 @@ void func_150E4CBC(TimedEffect111670 *effect) {
         if (step < effect->intensity) {
             effect->intensity = (u32)effect->intensity - (u32)step;
         } else {
+            /* IDO folds this jump and preserves the retail instruction order. */
+            goto expireEffect;
+expireEffect:
             effect->state = -1;
         }
         age = effect->age;
