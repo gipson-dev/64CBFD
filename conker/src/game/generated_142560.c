@@ -2722,6 +2722,9 @@ void func_1511B51C(u8 *actor) {
     angle = *(f32 *)(actor + 8);
     velocity = *(f32 *)(actor + 0x84);
     if (phaseOrChannel == 0 || phaseOrChannel == 1) {
+        /* IDO folds this jump and preserves the retail instruction order. */
+        goto targetStart;
+targetStart:
         target = 0.0f;
     }
     if (phaseOrChannel == 0 || phaseOrChannel == 3) {

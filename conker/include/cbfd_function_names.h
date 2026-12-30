@@ -1435,5 +1435,6 @@
 #define func_15000940 initializePaletteStateRows
 #define func_1000C7E8 updateChannel62DistanceVolume
 #define func_15123A54 resolveCameraOrbit
+#define func_1511B51C updateActorAngularChannel
 
 #endif
