@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game point emitter angles - 2026-12-30
+
+[Note 5028](WORKING_NOTES/5028-game-point-emitter-angles-20261230.md) reduces the guard count for `func_150FA520` from 113 to 32. Game uses 66,122 rows and the project uses 73,034. All 5,919 converted functions match retail at link time.
+
 ## Game attachment strip sync setup - 2026-12-30
 
 [Note 5027](WORKING_NOTES/5027-game-attachment-strip-sync-20261230.md) reduces drawAttachmentHistoryStrip from 371 guard rows to 370. Game uses 66,203 rows and the project uses 73,115. All 5,919 converted functions match retail at link time.

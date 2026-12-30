@@ -481,7 +481,7 @@ void func_150FA520(struct127 *owner, u8 index, u8 channel, s32 context) {
         func_15143134((f32 *)&D_800A1CFC[index], (f32 *)&point, (u8 *)owner->unk1D4 + 0x140);
         func_1504715C(&height, (HeightActor71820 *)owner);
 
-        trail.angles[3] = 50;
+        trail.angles[0] = 0;
         trail.point = point;
         trail.timeBase = 4.0f;
         trail.timeRange = D_800A1D98;
@@ -493,7 +493,7 @@ void func_150FA520(struct127 *owner, u8 index, u8 channel, s32 context) {
         trail.countRange = 6;
         trail.angles[1] = 255;
         trail.angles[2] = -40;
-        trail.angles[0] = 0;
+        trail.angles[3] = 50;
         trail.requestSelectorBase = 3;
         trail.requestSelectorRange = 1;
         trail.durationBase = 30;
@@ -507,13 +507,13 @@ void func_150FA520(struct127 *owner, u8 index, u8 channel, s32 context) {
         trail.chance = 1.0f;
         func_15153F18(&trail, &trail.point, (s32)&height, channel, context);
 
-        burst.angles[1] = 255;
+        burst.angles[0] = 0;
         burst.point = point;
         burst.countBase = 7;
         burst.countRange = 6;
         burst.radiusBase = 8;
         burst.radiusRange = 10;
-        burst.angles[0] = 0;
+        burst.angles[1] = 255;
         burst.angles[2] = -63;
         burst.angles[3] = 24;
         burst.durationBase = 35;
