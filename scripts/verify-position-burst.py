@@ -41,13 +41,15 @@ int run(void) {
 """
     src = tmp / "burst.c"
     exe = tmp / "burst"
-    for opt, speed in [("-O0", 8), ("-O2", 8), ("-O3", 8), ("-O2", 9)]:
+    for opt, speed, pitch in [("-O0", 8, -64), ("-O2", 8, -64), ("-O3", 8, -64),
+                              ("-O2", 9, -64), ("-O2", 8, -63)]:
         variant = body.replace("packet.speed = 8.0f;", f"packet.speed = {speed}.0f;")
+        variant = variant.replace("packet.pitch = -64;", f"packet.pitch = {pitch};")
         src.write_text("\n".join([native.fixture(), variant, harness, native.START]))
         subprocess.run(native.native_command(opt) + [
             "-fstrict-aliasing", "-fno-inline", "-fno-builtin", "-Wno-unused-variable",
             "-o", exe, src], cwd=GAME.parent, check=True)
-        assert subprocess.run([exe]).returncode == (0 if speed == 8 else 1)
+        assert subprocess.run([exe]).returncode == (0 if speed == 8 and pitch == -64 else 1)
 
 
 def verify(raw, fitted, ledger, source, tmp):
@@ -66,7 +68,8 @@ def verify(raw, fitted, ledger, source, tmp):
     start, end = block.BEGIN, block.END
     before, after = (struct.unpack(">105I", data) for data in (code, target))
     changes = [i for i in range(105) if before[i] != after[i] or refs.get(i*4) != bindings.get(i*4)]
-    assert len(changes) == 34 and min(changes) >= start and max(changes) < end
+    assert len(changes) == 33 and min(changes) >= start and max(changes) < end
+    assert before[69] == after[69] == 0xA7AE004C and 69 not in changes
     with ledger.open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
     assert [int(row["offset"], 0) for row in rows] == [4*i for i in changes]
@@ -118,7 +121,7 @@ def verify(raw, fitted, ledger, source, tmp):
         guest.pair(truth, candidate, case, helpers, caller, 47)
     guest.pair(truth, candidate, guest.Case(channel=255, context=1), helpers, caller, 47, True)
     run_native(native, text[text.index("void " + NAME + "("):], tmp)
-    print("346 paired MIPS scenarios, three native profiles and speed mutation passed")
+    print("346 paired MIPS scenarios, three native profiles and speed and pitch mutations passed")
 
 
 if __name__ == "__main__":

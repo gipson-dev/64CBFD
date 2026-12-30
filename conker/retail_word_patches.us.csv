@@ -28732,9 +28732,8 @@ generated_1355D0,func_15108120,0x104,0x8FAA0090,0x3C050000,-,R_MIPS_HI16:D_800A2
 generated_1355D0,func_15108120,0x108,0x93AB008F,0x3C060000,-,R_MIPS_HI16:D_800A2434,Schedule burst packet stores and bind floating-point constants,,,false
 generated_1355D0,func_15108120,0x10C,0x3C050000,0xA7A00048,R_MIPS_HI16:D_800A2430,-,Schedule burst packet stores and bind floating-point constants,,,false
 generated_1355D0,func_15108120,0x110,0x3C060000,0xA7AD004A,R_MIPS_HI16:D_800A2434,-,Schedule burst packet stores and bind floating-point constants,,,false
-generated_1355D0,func_15108120,0x114,0xA7A00048,0xA7AE004C,-,-,Schedule burst packet stores and bind floating-point constants,,,false
 generated_1355D0,func_15108120,0x118,0xA7AD004A,0xA7AF004E,-,-,Schedule burst packet stores and bind floating-point constants,,,false
-generated_1355D0,func_15108120,0x11C,0xA7AE004C,0xA7B80060,-,-,Schedule burst packet stores and bind floating-point constants,,,false
+generated_1355D0,func_15108120,0x11C,0xA7A00048,0xA7B80060,-,-,Schedule burst packet stores and bind floating-point constants,,,false
 generated_1355D0,func_15108120,0x120,0xA7AF004E,0xA7B90062,-,-,Schedule burst packet stores and bind floating-point constants,,,false
 generated_1355D0,func_15108120,0x124,0xA7B80060,0xE7A00064,-,-,Schedule burst packet stores and bind floating-point constants,,,false
 generated_1355D0,func_15108120,0x128,0xA7B90062,0xE7A00068,-,-,Schedule burst packet stores and bind floating-point constants,,,false

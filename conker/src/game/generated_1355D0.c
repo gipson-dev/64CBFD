@@ -33,9 +33,7 @@ void func_15108120(struct127 *source, u8 channel, s32 context) {
     packet.count = 15;
     packet.countRange = 8;
     packet.position = raised;
-    packet.angle = 0;
-    packet.angleRange = 255;
-    packet.pitch = -64;
+    packet.angle = 0; packet.angleRange = 255; packet.pitch = -64;
     packet.pitchRange = 41;
     packet.speedRange = 10.0f;
     packet.vertical = D_800A243C;

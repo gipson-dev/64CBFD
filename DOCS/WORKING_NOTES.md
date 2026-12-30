@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game position burst pitch - 2026-12-29
+
+[Note 4966](WORKING_NOTES/4966-game-position-burst-pitch-20261229.md) reduces dispatchPositionBurst from 34 guards to 33. Game uses 68,475 rows and the project uses 75,520. All 5,919 converted functions match retail at link time.
+
 ## Game transition particle pairs - 2026-12-29
 
 [Note 4965](WORKING_NOTES/4965-game-transition-particle-pairs-20261229.md) reduces emitTransitionEffects from 58 guards to 55. Game uses 68,476 rows and the project uses 75,521. All 5,919 converted functions match retail at link time.
