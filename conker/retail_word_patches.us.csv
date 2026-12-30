@@ -15725,26 +15725,6 @@ generated_76A60,func_150495B0,0x0D0,0xE4C60000,0xE4C40000,-,-,"Normalize scalar 
 generated_76A60,func_150495B0,0x0D8,0x27BD0010,0x27BD0018,-,-,"Normalize scalar smoother frame, floating-register and local schedule allocation",,,false
 generated_10CD70,func_150DFCA8,0x070,0xC4200000,0xC42E0000,R_MIPS_LO16:D_800A0FA4,R_MIPS_LO16:D_800A0FA4,Normalize motion-target clamp floating-register allocation,,,false
 generated_10CD70,func_150DFCA8,0x078,0x46000007,0x46007007,-,-,Normalize motion-target clamp floating-register allocation,,,false
-generated_20AE20,func_151E2404,0x004,0x3C030000,0x3C040000,R_MIPS_HI16:D_800E0BE0,R_MIPS_HI16:D_800E0BE0,Normalize complete menu source/index a0-v1 allocation cycle,,,false
-generated_20AE20,func_151E2404,0x008,0x24630000,0x24840000,R_MIPS_LO16:D_800E0BE0,R_MIPS_LO16:D_800E0BE0,Normalize complete menu source/index a0-v1 allocation cycle,,,false
-generated_20AE20,func_151E2404,0x01C,0x3C040000,0x3C030000,R_MIPS_HI16:D_800AB690,R_MIPS_HI16:D_800AB690,Normalize complete menu source/index a0-v1 allocation cycle,,,false
-generated_20AE20,func_151E2404,0x034,0x00982021,0x00781821,-,-,Normalize complete menu source/index a0-v1 allocation cycle,,,false
-generated_20AE20,func_151E2404,0x038,0x80840000,0x80630000,R_MIPS_LO16:D_800AB690,R_MIPS_LO16:D_800AB690,Normalize complete menu source/index a0-v1 allocation cycle,,,false
-generated_20AE20,func_151E2404,0x03C,0x00850019,0x00650019,-,-,Normalize complete menu source/index a0-v1 allocation cycle,,,false
-generated_20AE20,func_151E2404,0x040,0x2C81000A,0x2C61000A,-,-,Normalize complete menu source/index a0-v1 allocation cycle,,,false
-generated_20AE20,func_151E2404,0x044,0x00046880,0x00036880,-,-,Normalize complete menu source/index a0-v1 allocation cycle,,,false
-generated_20AE20,func_151E2404,0x054,0x80690002,0x80890002,-,-,Normalize complete menu source/index a0-v1 allocation cycle,,,false
-generated_20AE20,func_151E2404,0x05C,0x806A0003,0x808A0003,-,-,Normalize complete menu source/index a0-v1 allocation cycle,,,false
-generated_20AE20,func_151E2404,0x064,0x806B0010,0x808B0010,-,-,Normalize complete menu source/index a0-v1 allocation cycle,,,false
-generated_20AE20,func_151E2404,0x06C,0x806C0011,0x808C0011,-,-,Normalize complete menu source/index a0-v1 allocation cycle,,,false
-generated_20AE20,func_151E2404,0x08C,0x806E0004,0x808E0004,-,-,Normalize complete menu source/index a0-v1 allocation cycle,,,false
-generated_20AE20,func_151E2404,0x098,0x806F000D,0x808F000D,-,-,Normalize complete menu source/index a0-v1 allocation cycle,,,false
-generated_20AE20,func_151E2404,0x0A0,0x8078000E,0x8098000E,-,-,Normalize complete menu source/index a0-v1 allocation cycle,,,false
-generated_20AE20,func_151E2404,0x0AC,0x80790012,0x80990012,-,-,Normalize complete menu source/index a0-v1 allocation cycle,,,false
-generated_20AE20,func_151E2404,0x0B8,0x80680007,0x80880007,-,-,Normalize complete menu source/index a0-v1 allocation cycle,,,false
-generated_20AE20,func_151E2404,0x0C0,0x80690013,0x80890013,-,-,Normalize complete menu source/index a0-v1 allocation cycle,,,false
-generated_20AE20,func_151E2404,0x0C8,0x806A0016,0x808A0016,-,-,Normalize complete menu source/index a0-v1 allocation cycle,,,false
-generated_20AE20,func_151E2404,0x0D0,0x806B0006,0x808B0006,-,-,Normalize complete menu source/index a0-v1 allocation cycle,,,false
 generated_AC030,func_1507FEA0,0x020,0x24A20058,0x51C10031,-,-,Schedule state address after the marker branch and countdown load,,,false
 generated_AC030,func_1507FEA0,0x024,0x51C10030,0x8FBF0014,-,-,Schedule state address after the marker branch and countdown load,,,false
 generated_AC030,func_1507FEA0,0x028,0x8FBF0014,0x90C3013A,-,-,Schedule state address after the marker branch and countdown load,,,false
@@ -17054,41 +17034,16 @@ game_77AD0,func_1504AF10,0x1BC,0x03240019,0x01E40019,-,-,Normalize closed attach
 game_77AD0,func_1504AF10,0x1C4,0x440B5000,0x440C5000,-,-,Normalize closed attachment register roles and two retail copies; reorder existing mask and argument setup,,,false
 game_77AD0,func_1504AF10,0x1CC,0x01F86021,0x03385821,-,-,Normalize closed attachment register roles and two retail copies; reorder existing mask and argument setup,,,false
 game_77AD0,func_1504AF10,0x1D0,0xA58B0014,0xA56C0014,-,-,Normalize closed attachment register roles and two retail copies; reorder existing mask and argument setup,,,false
-game_1944C0,func_15169070,0x004,0xAFB40028,0xAFB30024,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x008,0xAFB30024,0xAFB20020,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x00C,0x00C09825,0x00C09025,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x010,0x30F400FF,0x30F300FF,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x028,0xAFB20020,0xAFB40028,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
 game_1944C0,func_15169070,0x054,0x8FA20058,0x8FA30058,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
 game_1944C0,func_15169070,0x060,0x00027880,0x00037880,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
 game_1944C0,func_15169070,0x064,0x004E082A,0x006E082A,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
 game_1944C0,func_15169070,0x06C,0x01E27823,0x01E37823,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
 game_1944C0,func_15169070,0x074,0x01E27821,0x01E37821,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
 game_1944C0,func_15169070,0x080,0x0002C880,0x0003C880,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x088,0x3C120000,0x3C140000,R_MIPS_HI16:D_800DD190,R_MIPS_HI16:D_800DD190,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
 game_1944C0,func_15169070,0x08C,0x01F8B021,0x26940000,-,R_MIPS_LO16:D_800DD190,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
 game_1944C0,func_15169070,0x090,0xAFB90040,0x26B50000,-,R_MIPS_LO16:D_800DD198,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x094,0x26520000,0xAFB90040,R_MIPS_LO16:D_800DD190,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
+game_1944C0,func_15169070,0x094,0x26940000,0xAFB90040,R_MIPS_LO16:D_800DD190,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
 game_1944C0,func_15169070,0x098,0x26B50000,0x01F8B021,R_MIPS_LO16:D_800DD198,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x0B4,0x824B0000,0x828B0000,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x0B8,0x824B0000,0x828B0000,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x0C8,0xA24C0000,0xA28C0000,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x0CC,0x824D0000,0x828D0000,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x0E0,0x02602825,0x02402825,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x0E4,0x328600FF,0x326600FF,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x0F8,0x02602825,0x02402825,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x100,0x328600FF,0x326600FF,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x104,0x82580000,0x82980000,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x11C,0x82480000,0x82880000,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x128,0xA24A0000,0xA28A0000,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x12C,0x824B0000,0x828B0000,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x13C,0xA24C0000,0xA28C0000,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x140,0x824D0000,0x828D0000,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x154,0x02602825,0x02402825,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x158,0x328600FF,0x326600FF,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x164,0x82590000,0x82990000,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x17C,0x82490000,0x82890000,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x184,0xA2480000,0xA2880000,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
 game_1944C0,func_15169070,0x188,0x3C0A0000,0x3C0A0000,R_MIPS_HI16:D_800DCE50,R_MIPS_HI16:D_800DD190,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
 game_1944C0,func_15169070,0x18C,0x254A0000,0x254A0000,R_MIPS_LO16:D_800DCE50,R_MIPS_LO16:D_800DD190,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
 game_1944C0,func_15169070,0x194,0x254B0340,0x17CAFFC5,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false

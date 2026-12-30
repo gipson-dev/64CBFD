@@ -1687,6 +1687,9 @@ void func_151E2404(void) {
     record[4] = source[0x11];
     switch (index) {
         case 0:
+            /* IDO folds this jump and preserves the retail instruction order. */
+            goto copyFirstMenuValue;
+copyFirstMenuValue:
             record[5] = source[4];
             break;
         case 1:

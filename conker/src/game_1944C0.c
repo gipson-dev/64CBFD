@@ -1034,6 +1034,9 @@ void func_15169070(s32 first, s32 last, s32 payload, u8 opcode) {
         descriptor = &D_8008B4A8[first];
         column = first * 4;
         do {
+            /* IDO folds this jump and preserves the retail instruction order. */
+            goto scanColumnRows;
+scanColumnRows:
             row = D_800DCE50;
             head = D_800DCE50 + column;
             do {
