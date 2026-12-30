@@ -2134,9 +2134,12 @@ s32 func_15199C34(u8 *owner) {
     u8 *actor;
     KinematicVector start, end, burst, sprite;
     struct17 *inputs[4], *outputs[4];
+    KinematicVector forward, lateral;
+    /* The ring update saves elapsed time before the burst loop reuses this slot. */
+    f32 elapsedOrSpeed;
     points = *(RingPoint15199A10 **)(owner + 148);
     actor = feed->source;
-    if (*(s32 *)actor == 0 || feed->identity != actor[59]) return 0;
+    if (!*(s32 *)actor || feed->identity != actor[59]) return 0;
     if ((actor[116] & 15) == 15) feed->flags |= 16;
     else feed->flags &= ~16;
     if (*(u8 **)(actor + 468)) {
@@ -2151,8 +2154,7 @@ s32 func_15199C34(u8 *owner) {
         func_15145EA4(inputs, outputs, *(u8 **)(actor + 468) + feed->matrix * 64, 4);
         feed->flags &= ~1;
     } else {
-        KinematicVector forward, side;
-        func_15145740(actor, &forward, &side, NULL, 0.0f);
+        func_15145740(actor, &forward, &lateral, NULL, 0.0f);
         start.x = *(f32 *)(actor + 20);
         start.y = *(f32 *)(actor + 24) + 33.0f;
         start.z = *(f32 *)(actor + 28);
@@ -2164,12 +2166,12 @@ s32 func_15199C34(u8 *owner) {
     *(KinematicVector *)(owner + 16) = start;
     feed->pending += feed->rate * D_800BE9A4;
     if (feed->pending > 1) {
-        f32 elapsed, step, inverse;
+        f32 step, inverse;
         KinematicVector delta, endDelta, current, currentEnd, advance, endAdvance;
         RingPoint15199A10 *point;
         inverse = 1 / feed->pending;
-        elapsed = feed->elapsed + D_800BE9A4;
-        step = elapsed * inverse;
+        elapsedOrSpeed = feed->elapsed + D_800BE9A4;
+        step = elapsedOrSpeed * inverse;
         current = feed->previous;
         currentEnd = feed->previousEnd;
         delta.x = start.x - feed->previous.x;
@@ -2194,8 +2196,8 @@ s32 func_15199C34(u8 *owner) {
             point->length = 0.0f;
             point->opacity = feed->opacity;
             point->textureU = feed->textureU;
-            func_1519BE1C(&point->position, &point->velocity, feed->acceleration, elapsed);
-            point->width += feed->growth * elapsed;
+            func_1519BE1C(&point->position, &point->velocity, feed->acceleration, elapsedOrSpeed);
+            point->width += feed->growth * elapsedOrSpeed;
             if (++*(s8 *)(owner + 46) == owner[37]) owner[46] = 0;
             ++*(s8 *)(owner + 44);
             if (*(s8 *)(owner + 45) == *(s8 *)(owner + 46)) {
@@ -2208,12 +2210,12 @@ s32 func_15199C34(u8 *owner) {
             currentEnd.x += endAdvance.x;
             currentEnd.y += endAdvance.y;
             currentEnd.z += endAdvance.z;
-            elapsed -= step;
+            elapsedOrSpeed -= step;
             feed->pending -= 1.0f;
         } while (feed->pending > 1.0f);
         feed->previous = current;
         feed->previousEnd = currentEnd;
-        feed->elapsed = elapsed;
+        feed->elapsed = elapsedOrSpeed;
     }
     if (*(u8 **)(actor + 468) && (actor[116] & 15) != 15) {
         feed->bursts += (feed->burstRate + func_150ADA68() * feed->burstRange) * D_800BE9A4;
@@ -2222,7 +2224,7 @@ s32 func_15199C34(u8 *owner) {
             BurstMotion15199C34 motion;
             ChildRender15198D88 render;
             KinematicVector direction, side, up;
-            f32 v, u, speed;
+            f32 v, u;
             s32 angle;
             /* The last two bytes of the 32-byte render record are padding. */
             render.field00 = 0;
@@ -2253,12 +2255,12 @@ s32 func_15199C34(u8 *owner) {
                 direction.y -= request.point.axis[1];
                 direction.z -= request.point.axis[2];
                 if (func_15146078(&direction, &side, &up)) {
-                    speed = func_150ADA68() * feed->speedRange + feed->speed;
+                    elapsedOrSpeed = func_150ADA68() * feed->speedRange + feed->speed;
                     angle = func_150ADA20();
                     func_15143874(angle & 255, func_150ADA68() * feed->spread, &u, &v);
-                    motion.velocity.x = (side.x * u + up.x * v + direction.x) * speed;
-                    motion.velocity.y = (side.y * u + up.y * v + direction.y) * speed;
-                    motion.velocity.z = (side.z * u + up.z * v + direction.z) * speed;
+                    motion.velocity.x = (side.x * u + up.x * v + direction.x) * elapsedOrSpeed;
+                    motion.velocity.y = (side.y * u + up.y * v + direction.y) * elapsedOrSpeed;
+                    motion.velocity.z = (side.z * u + up.z * v + direction.z) * elapsedOrSpeed;
                     motion.threshold = func_150ADA68() * feed->thresholdRange + feed->threshold;
                     motion.alpha = func_150ADA68() * feed->alphaRange + feed->alpha;
                     func_15147DA0(&request, &motion, 0, 1, 0, 0, 0, 0, 0, 0, 0,
@@ -2279,9 +2281,9 @@ s32 func_15199C34(u8 *owner) {
              * +0x66..6F untouched in the packet. */
             packet.palette = 40;
             packet.code = 0x2203;
-            packet.settings = 0x1F0600;
             packet.flags = 0x200005;
-            packet.field0C = packet.field10 = 0;
+            packet.settings = 0x1F0600;
+            packet.field10 = packet.field0C = 0;
             packet.color[0] = 255;
             packet.color[1] = 255;
             packet.color[2] = 255;
@@ -2337,6 +2339,7 @@ s32 func_15199C34(u8 *owner) {
             struct { u8 type, pad; s16 duration; u8 intensity, mask, index, reserved; } event;
             u32 durationRoll;
             u32 intensityRoll;
+            u32 countdownRoll;
             event.type = 1;
             durationRoll = func_150ADA20();
             event.duration = durationRoll % 21 + 20;
@@ -2345,7 +2348,8 @@ s32 func_15199C34(u8 *owner) {
             event.intensity = intensityRoll % 7 + 2;
             event.index = 255;
             func_151D8868((u8 *)&event, 0, owner[12], owner[1]);
-            feed->countdown = (u32)func_150ADA20() % 21 + 120;
+            countdownRoll = func_150ADA20();
+            feed->countdown = countdownRoll % 21 + 120;
         }
     }
     return 1;

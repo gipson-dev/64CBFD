@@ -1,5 +1,9 @@
 # Update Log
 
+## Game trail sprite layout - 2026-12-30
+
+[Note 5015](WORKING_NOTES/5015-game-trail-sprite-layout-20261230.md) reduces updateAttachedTrailFeed from 468 guard rows to 424. Game uses 66,785 rows and the project uses 73,697. All 5,919 converted functions match retail at link time.
+
 ## Game trail feed stack - 2026-12-30
 
 [Note 5014](WORKING_NOTES/5014-game-trail-feed-stack-20261230.md) reduces updateAttachedTrailFeed from 524 guard rows to 468. Game uses 66,829 rows and the project uses 73,741. All 5,919 converted functions match retail at link time.
