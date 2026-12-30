@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game attachment subtype exits - 2026-12-30
+
+[Note 5051](WORKING_NOTES/5051-game-attachment-subtype-exits-20261230.md) removes thirteen guards from `func_1518A094`. Game uses 65,779 rows and the project uses 72,691. All 5,919 converted functions match retail at link time.
+
 ## Game trail and ribbon returns - 2026-12-30
 
 [Note 5050](WORKING_NOTES/5050-game-trail-ribbon-returns-20261230.md) removes 92 guards from `func_151D15D0` and `func_151CEC54`. Game uses 65,792 rows and the project uses 72,704. All 5,919 converted functions match retail at link time.

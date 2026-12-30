@@ -17373,25 +17373,12 @@ generated_176A00,func_1514C2F0,0x120,0x000B8C03,0x00098C03,-,-,Normalize radial 
 generated_176A00,func_1514C2F0,0x124,0x02498021,0x024B8021,-,-,Normalize radial callback saved-float and loop temporary register roles,,,false
 generated_176A00,func_1514C2F0,0x128,0x320A00FF,0x320C00FF,-,-,Normalize radial callback saved-float and loop temporary register roles,,,false
 generated_176A00,func_1514C2F0,0x134,0x01408025,0x01808025,-,-,Normalize radial callback saved-float and loop temporary register roles,,,false
-generated_1B74A0,func_1518A094,0x028,0xAFA30034,0xAFA3003C,-,-,Match attachment context spills and matrix addition and return scheduling,,,false
-generated_1B74A0,func_1518A094,0x02C,0x8FA30034,0x8FA3003C,-,-,Match attachment context spills and matrix addition and return scheduling,,,false
-generated_1B74A0,func_1518A094,0x08C,0xAFA30034,0xAFA3003C,-,-,Match attachment context spills and matrix addition and return scheduling,,,false
-generated_1B74A0,func_1518A094,0x090,0x14400003,0x10400006,-,-,Match attachment context spills and matrix addition and return scheduling,,,false
-generated_1B74A0,func_1518A094,0x094,0x8FA30034,0x8FA3003C,-,-,Match attachment context spills and matrix addition and return scheduling,,,false
-generated_1B74A0,func_1518A094,0x098,0x10000034,0x93AA004B,-,-,Match attachment context spills and matrix addition and return scheduling,,,false
-generated_1B74A0,func_1518A094,0x09C,0x00001025,0x55400006,-,-,Match attachment context spills and matrix addition and return scheduling,,,false
-generated_1B74A0,func_1518A094,0x0A0,0x93AA004B,0x8C620018,-,-,Match attachment context spills and matrix addition and return scheduling,,,false
-generated_1B74A0,func_1518A094,0x0A4,0x55400004,0x10000031,-,-,Match attachment context spills and matrix addition and return scheduling,,,false
-generated_1B74A0,func_1518A094,0x0A8,0x8C620018,0x24020001,-,-,Match attachment context spills and matrix addition and return scheduling,,,false
-generated_1B74A0,func_1518A094,0x0B0,0x24020001,0x00001025,-,-,Match attachment context spills and matrix addition and return scheduling,,,false
-generated_1B74A0,func_1518A094,0x0E0,0x01882021,0x010C2021,-,-,Match attachment context spills and matrix addition and return scheduling,,,false
-generated_1B74A0,func_1518A094,0x0E8,0xAFA30034,0xAFA3003C,-,-,Match attachment context spills and matrix addition and return scheduling,,,false
-generated_1B74A0,func_1518A094,0x0FC,0x8FA30034,0x8FA3003C,-,-,Match attachment context spills and matrix addition and return scheduling,,,false
-generated_1B74A0,func_1518A094,0x134,0x24020001,0x354B0002,-,-,Match attachment context spills and matrix addition and return scheduling,,,false
-generated_1B74A0,func_1518A094,0x138,0x354B0002,0xAE0B0058,-,-,Match attachment context spills and matrix addition and return scheduling,,,false
-generated_1B74A0,func_1518A094,0x13C,0xAE0B0058,0x01616824,-,-,Match attachment context spills and matrix addition and return scheduling,,,false
-generated_1B74A0,func_1518A094,0x140,0x01616824,0xAE0D0058,-,-,Match attachment context spills and matrix addition and return scheduling,,,false
-generated_1B74A0,func_1518A094,0x148,0xAE0D0058,0x24020001,-,-,Match attachment context spills and matrix addition and return scheduling,,,false
+generated_1B74A0,func_1518A094,0x028,0xAFA30038,0xAFA3003C,-,-,Move attachment context saves and reloads from sp+0x38 to sp+0x3C,,,false
+generated_1B74A0,func_1518A094,0x02C,0x8FA30038,0x8FA3003C,-,-,Move attachment context saves and reloads from sp+0x38 to sp+0x3C,,,false
+generated_1B74A0,func_1518A094,0x08C,0xAFA30038,0xAFA3003C,-,-,Move attachment context saves and reloads from sp+0x38 to sp+0x3C,,,false
+generated_1B74A0,func_1518A094,0x094,0x8FA30038,0x8FA3003C,-,-,Move attachment context saves and reloads from sp+0x38 to sp+0x3C,,,false
+generated_1B74A0,func_1518A094,0x0E8,0xAFA30038,0xAFA3003C,-,-,Move attachment context saves and reloads from sp+0x38 to sp+0x3C,,,false
+generated_1B74A0,func_1518A094,0x0FC,0x8FA30038,0x8FA3003C,-,-,Move attachment context saves and reloads from sp+0x38 to sp+0x3C,,,false
 generated_EC420,func_150BF0F4,0x20,0x8CCF0000,0x8CCE0000,-,-,Normalize effect callback register scheduling and restore the retail branch,,,false
 generated_EC420,func_150BF0F4,0x24,0x908E0027,0x908F0027,-,-,Normalize effect callback register scheduling and restore the retail branch,,,false
 generated_EC420,func_150BF0F4,0x30,0x03021021,0x00581021,-,-,Normalize effect callback register scheduling and restore the retail branch,,,false

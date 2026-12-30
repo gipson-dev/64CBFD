@@ -36,7 +36,13 @@ def verify(tmp):
     original = struct.unpack(">96I", retail)
     with (game / "retail_word_patches.us.csv").open() as ledger:
         offsets = [int(r["offset"], 0) for r in csv.DictReader(ledger) if r["function"] == owner.NAME]
-    assert len(offsets) == 19
+    # Only the context pointer spill differs. Verify its register, stack
+    # base and both offsets before accepting any scheduling change.
+    assert offsets == [4*i for i in (10, 11, 35, 37, 58, 63)]
+    for offset in offsets:
+        i = offset // 4
+        op = 0xAFA30000 if i in (10, 35, 58) else 0x8FA30000
+        assert candidate[i] == op + 0x38 and original[i] == op + 0x3C
     assert offsets == [4*i for i in range(96) if candidate[i] != original[i]]
 
     binary = (0, 1)
