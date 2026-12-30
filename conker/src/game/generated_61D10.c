@@ -198,7 +198,8 @@ s32 func_15034860(u8 *output, u8 *actor, s32 first, s32 second) {
             } else {
                 value = *(s16 *)(actor + 0x204);
                 if (sign > 0) {
-                    if (value < 0 && delta < 0) {
+                    /* Separate sign tests keep IDO temporaries across the reversal checks. */
+                    if ((value < 0) != 0 && (delta < 0) != 0) {
                         reverse = 1;
                     } else if (value == 0 && delta < 0) {
                         choose = 1;

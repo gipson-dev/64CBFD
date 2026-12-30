@@ -315,7 +315,8 @@ void func_151787AC(Tracker151787AC *t) {
     t->oldX = y;
     t->oldY = x;
     t->oldZ = z;
-    if (t->targetZ == -32768) {
+    /* Repeat the sentinel test after callbacks because the target may change. */
+    if ((t->targetZ == -32768) != 0) {
         f32 *point = t->target.point;
         tx = point[0];
         ty = point[1];
@@ -354,7 +355,7 @@ void func_151787AC(Tracker151787AC *t) {
             func_1000F91C(t->sound, 10000, 0, 0, 0, t->x, t->y, t->z, 100, 800);
         }
     }
-    if (t->targetZ == -32768) {
+    if ((t->targetZ == -32768) != 0) {
         f32 *point = t->target.point;
         x = point[0];
         y = point[1];

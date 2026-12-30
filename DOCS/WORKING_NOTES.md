@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game finalizer and tracker scheduling - 2026-12-29
+
+[Note 4990](WORKING_NOTES/4990-game-finalizer-tracker-scheduling-20261229.md) removes eight actor finalizer guards and thirteen tracker guards. Game uses 67,681 rows and the project uses 74,653. All 5,919 converted functions match retail at link time.
+
 ## Game attachment points scheduling - 2026-12-29
 
 [Note 4989](WORKING_NOTES/4989-game-attachment-points-scheduling-20261229.md) reduces updateAttachmentPoints from 42 guards to 19. Game uses 67,702 rows and the project uses 74,674. All 5,919 converted functions match retail at link time.
