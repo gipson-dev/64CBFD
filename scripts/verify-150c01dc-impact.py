@@ -144,10 +144,8 @@ def verify(entry, source, words, relocations, limit, recovered, owner=None):
         assert struct.unpack_from(">II", elf, caller+16) == (
             0x0C000000 | ((entry >> 2) & 0x03FFFFFF), 0x24070001)
     if entry == 0x150C01DC:
-        # IDO writes the flags and five bytes before the two shared scales.
-        # Retail writes the scales first. No other movement is needed.
-        assert linked == raw[:163] + raw[169:171] + raw[163:169] + raw[171:]
-        assert raw[169:171] == [(bytes.fromhex(op), ()) for op in ("E7A00088", "E7A0008C")]
+        assert raw == linked
+        assert raw[163:165] == [(bytes.fromhex(op), ()) for op in ("E7A00088", "E7A0008C")]
     if entry == 0x151C2F48:
         # Six manifest rows move three instructions, shifting the intervening
         # offsets. Check the permutation and the scale spill independently.
@@ -176,7 +174,7 @@ if __name__ == "__main__":
     verify(0x151BC370, "src/game/generated_1E73B0.c", 132, 22, 0, set())
     verify(0x151BA518, "src/game/generated_1E73B0.c", 715, 99, 8, range(0, 0x2DC, 4))
     verify(0x150DECC0, "src/game/generated_10C170.c", 413, 57, 0, set())
-    verify(0x150C01DC, "src/game/generated_EC420.c", 185, 24, 8, range(0, 0x28C, 4))
+    verify(0x150C01DC, "src/game/generated_EC420.c", 185, 24, 0, set())
     verify(0x150F802C, "src/game/owner_position_effect.c", 100, 6, 0, set(),
            owner="src/game/generated_124920.c")
     verify(0x151AABC4, "src/game/generated_1D6E80.c", 126, 18, 15,

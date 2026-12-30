@@ -24895,16 +24895,6 @@ generated_61D10,func_15036148,0x158,0xE7BE0024,0xE7B40014,-,-,Bind verified proj
 generated_61D10,func_15036148,0x15C,0xE7BC0020,0xE7B40018,-,-,Bind verified projection sentinel pool and normalize proved independent submit argument scheduling,,,false
 generated_61D10,func_15036148,0x164,0xE7B40018,0xE7BC0020,-,-,Bind verified projection sentinel pool and normalize proved independent submit argument scheduling,,,false
 generated_61D10,func_15036148,0x168,0xE7B40014,0xE7BE0024,-,-,Bind verified projection sentinel pool and normalize proved independent submit argument scheduling,,,false
-generated_61D10,func_15035D6C,0x004,0xAFB10008,0xAFB2000C,-,-,Rotate projection red green and opaque segment registers to retail s1 s2 and s0,,,false
-generated_61D10,func_15035D6C,0x008,0xAFB00004,0xAFB10008,-,-,Rotate projection red green and opaque segment registers to retail s1 s2 and s0,,,false
-generated_61D10,func_15035D6C,0x014,0x00C08025,0x00C08825,-,-,Rotate projection red green and opaque segment registers to retail s1 s2 and s0,,,false
-generated_61D10,func_15035D6C,0x018,0x00E08825,0x00E09025,-,-,Rotate projection red green and opaque segment registers to retail s1 s2 and s0,,,false
-generated_61D10,func_15035D6C,0x02C,0xAFB2000C,0xAFB00004,-,-,Rotate projection red green and opaque segment registers to retail s1 s2 and s0,,,false
-generated_61D10,func_15035D6C,0x06C,0x3C120000,0x3C100000,R_MIPS_HI16:D_80083140,R_MIPS_HI16:D_80083140,Rotate projection red green and opaque segment registers to retail s1 s2 and s0,,,false
-generated_61D10,func_15035D6C,0x088,0x26520000,0x26100000,R_MIPS_LO16:D_80083140,R_MIPS_LO16:D_80083140,Rotate projection red green and opaque segment registers to retail s1 s2 and s0,,,false
-generated_61D10,func_15035D6C,0x12C,0x0010CE00,0x0011CE00,-,-,Rotate projection red green and opaque segment registers to retail s1 s2 and s0,,,false
-generated_61D10,func_15035D6C,0x158,0x322E00FF,0x324E00FF,-,-,Rotate projection red green and opaque segment registers to retail s1 s2 and s0,,,false
-generated_61D10,func_15035D6C,0x1B0,0xAE720004,0xAE700004,-,-,Rotate projection red green and opaque segment registers to retail s1 s2 and s0,,,false
 generated_61D10,func_15035808,0x030,0xAFA500DC,0xAFA600E0,-,-,"Normalize proved projection submission register lifetimes, index/alpha homes, independent packet schedules and boolean continuation",,,false
 generated_61D10,func_15035808,0x034,0xAFA600E0,0xAFA700E4,-,-,"Normalize proved projection submission register lifetimes, index/alpha homes, independent packet schedules and boolean continuation",,,false
 generated_61D10,func_15035808,0x038,0xAFA700E4,0x2402000F,-,-,"Normalize proved projection submission register lifetimes, index/alpha homes, independent packet schedules and boolean continuation",,,false
@@ -25784,14 +25774,6 @@ game_1944C0,func_151674F8,0x528,0x3739FFFF,0x35CEFFFF,-,-,Normalize render-list 
 game_1944C0,func_151674F8,0x52C,0x240B0001,0x24190001,-,-,Normalize render-list parent closed GPR roles and four independent setup words,,,false
 game_1944C0,func_151674F8,0x530,0xAC6B0004,0xAC790004,-,-,Normalize render-list parent closed GPR roles and four independent setup words,,,false
 game_1944C0,func_151674F8,0x534,0xAC790000,0xAC6E0000,-,-,Normalize render-list parent closed GPR roles and four independent setup words,,,false
-generated_EC420,func_150C01DC,0x28C,0xAFAE0090,0xE7A00088,-,-,Normalize dual impact preset independent instruction schedule,,,false
-generated_EC420,func_150C01DC,0x290,0xA3B80094,0xE7A0008C,-,-,Normalize dual impact preset independent instruction schedule,,,false
-generated_EC420,func_150C01DC,0x294,0xA3A80095,0xAFAE0090,-,-,Normalize dual impact preset independent instruction schedule,,,false
-generated_EC420,func_150C01DC,0x298,0xA3A90096,0xA3B80094,-,-,Normalize dual impact preset independent instruction schedule,,,false
-generated_EC420,func_150C01DC,0x29C,0xA3AF0097,0xA3A80095,-,-,Normalize dual impact preset independent instruction schedule,,,false
-generated_EC420,func_150C01DC,0x2A0,0xA3AA0098,0xA3A90096,-,-,Normalize dual impact preset independent instruction schedule,,,false
-generated_EC420,func_150C01DC,0x2A4,0xE7A00088,0xA3AF0097,-,-,Normalize dual impact preset independent instruction schedule,,,false
-generated_EC420,func_150C01DC,0x2A8,0xE7A0008C,0xA3AA0098,-,-,Normalize dual impact preset independent instruction schedule,,,false
 generated_49D30,func_15022024,0x0,0x27bdfff8,0x27bdfff0,-,-,"Closed pair lookup saved roles, count exit and independent address schedule",0xafb2000c,-,false
 generated_49D30,func_15022024,0x4,0xafb00004,0xafb10008,-,-,"Closed pair lookup saved roles, count exit and independent address schedule",0xafb00004,-,false
 generated_49D30,func_15022024,0x8,0xc08025,0xc08025,-,-,"Closed pair lookup saved roles, count exit and independent address schedule",0x808825,-,false

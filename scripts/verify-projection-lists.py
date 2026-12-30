@@ -1,4 +1,4 @@
-"""Check the projection draw register rotation, caller and emitted display lists."""
+"""Check the projection draw direct match, caller and emitted display lists."""
 import csv
 from pathlib import Path
 import shlex
@@ -28,22 +28,9 @@ def verify(tmp):
     padded, final_refs = payload(GAME / OBJ, NAME)
     assert refs == final_refs and len(refs) == 18 and len(code) == len(padded) == 636
 
-    # Each changed field moves red, green or the opaque segment address.
-    # The prologue saves the same three registers at their original stack slots.
-    words = list(struct.unpack(">159I", code))
-    for i, old, new in [(1, 17, 18), (2, 16, 17), (11, 18, 16)]:
-        assert words[i] == 0xAFA00000 | old << 16 | (old - 15) * 4
-        words[i] = 0xAFA00000 | new << 16 | (new - 15) * 4
-    for i, fields in [(5, (11,)), (6, (11,)), (27, (16,)), (34, (16, 21)),
-                      (75, (16,)), (86, (21,)), (108, (16,))]:
-        for shift in fields:
-            old = (words[i] >> shift) & 31
-            new = {16: 17, 17: 18, 18: 16}[old]
-            words[i] ^= (old ^ new) << shift
-    assert struct.pack(">159I", *words) == padded
+    assert code == padded
     with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
-        rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
-    assert len(rows) == 10 and all(r["omit"] == "false" and not r["insert_after"] for r in rows)
+        assert not any(row["function"] == NAME for row in csv.DictReader(stream))
 
     elf = (GAME / "build/conker.us.elf").read_bytes()
     rom = (GAME / "conker.us.bin").read_bytes()

@@ -538,6 +538,9 @@ s32 func_150C01DC(u8 *owner, f32 unusedX, f32 unusedY, f32 unusedZ,
             owner[0xC], owner[1]);
 
         sharedScale = D_800A0160;
+        /* IDO folds this jump and preserves the retail instruction order. */
+        goto configureSecondEmission;
+configureSecondEmission:
         emission.field2C = D_800A0164;
         emission.field30 = 218.0f;
         emission.count = 5;

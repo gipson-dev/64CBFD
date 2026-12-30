@@ -611,6 +611,9 @@ Gfx *func_15035D6C(Gfx *commands, ProjectionDisplayDescriptor61D10 *descriptor,
     gSPSetGeometryMode(commands++, G_CULL_FRONT);
     record = D_800C3F08;
     if (D_800C3F00 > 0) {
+        /* IDO folds this jump and preserves the retail instruction order. */
+        goto scanProjectionRecords;
+scanProjectionRecords:
         for (;;) {
             if (record->renderMode != 1) goto next_record;
             if (record->descriptorId != descriptor->id) goto next_record;
