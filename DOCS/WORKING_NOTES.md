@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game type 91 emitter direct match - 2026-12-30
+
+[Note 5083](WORKING_NOTES/5083-game-type91-emitter-direct-20261230.md) removes all 30 guards from `emitPointPaletteParticles`. This raises the guard-free count to 4,468 in Game and 5,092 overall. Game now uses 65,281 guard rows and the project uses 72,169. All 5,919 converted functions match retail at link time.
+
 ## Game owner trail direct match - 2026-12-30
 
 [Note 5082](WORKING_NOTES/5082-game-owner-trail-direct-20261230.md) removes all 19 guards from `emitOwnerTrailParticles`. This raises the guard-free count to 4,467 in Game and 5,091 overall. Game now uses 65,311 guard rows and the project uses 72,199. All 5,919 converted functions match retail at link time.

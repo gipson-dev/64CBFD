@@ -193,7 +193,7 @@ void func_151DC97C(struct260 *record) {
             definition.secondary[3] = func_150ADA20() % 56U + 200;
             definition.lifetime = func_150ADA20() % 36U + 110;
             definition.extentX = definition.extentY = func_150ADA68() * 370.0f + 403.0f;
-            if (emitter->flag) {
+            if (emitter->flag != 0) {
                 PointPalette209B50 primary = D_800AB500;
                 PointPalette209B50 secondary = D_800AB50C;
 

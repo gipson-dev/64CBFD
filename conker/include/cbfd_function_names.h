@@ -1445,5 +1445,6 @@
 #define func_15186794 drawActorShadows
 #define func_150B0D20 emitOwnerEdgeParticles
 #define func_150D54C8 emitOwnerTrailParticles
+#define func_151DC97C emitPointPaletteParticles
 
 #endif
