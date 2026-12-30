@@ -1450,5 +1450,6 @@
 #define func_1511A838 updateMeshRipple
 #define func_1510DA84 projectGroundQuad
 #define func_15096D78 dispatchCameraScriptCommand
+#define func_150B12FC updateActorTurnMotion
 
 #endif

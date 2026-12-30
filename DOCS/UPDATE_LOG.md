@@ -1,5 +1,9 @@
 # Update Log
 
+## Game actor turn motion - 2026-12-30
+
+[Note 5089](WORKING_NOTES/5089-game-actor-turn-motion-20261230.md) reduces `updateActorTurnMotion` from 98 guard rows to 14. Game now uses 65,089 rows and the project uses 71,977. Guard-free counts remain at 4,469 in Game and 5,093 overall. All 5,919 converted functions match at link time.
+
 ## Game camera command direct match - 2026-12-30
 
 [Note 5088](WORKING_NOTES/5088-game-camera-command-direct-20261230.md) removes all 31 guards from `dispatchCameraScriptCommand`. Guard-free counts rise to 4,469 in Game and 5,093 overall. Game now uses 65,173 rows and the project uses 72,061. All 5,919 converted functions still match at link time.

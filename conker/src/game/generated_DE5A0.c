@@ -66,23 +66,26 @@ void func_1502178C(void *, s32, s32);
 /* Apply vertical limits, then smooth the wrapped movement-angle correction. */
 void func_150B12FC(struct127 *actor) {
     s16 oldAngle;
-    s16 angleChange;
     f32 height;
     f32 correction;
-    f32 previous;
 
     oldAngle = (s16)actor->unk76;
     actor->unk80 = 10;
+    /* IDO folds these jumps at the height lookup and facing update. */
+    goto lookupHeight;
+lookupHeight:
     height = (f32)((s16 *)D_800D2104[actor->unk13F])[1];
     func_15058EA4(actor, height, 1.0f, height, D_8009F8BC, 12.0f, -16.0f);
     func_15056B08((s32)actor);
-    angleChange = (oldAngle - actor->unk76) * 6;
-    previous = actor->unkC4;
-    correction = angleChange * (1.0f / 256.0f) - previous;
+    /* Wrap the scaled turn to a signed halfword before converting to float. */
+    oldAngle = (oldAngle - actor->unk76) * 6;
+    correction = oldAngle * (1.0f / 256.0f) - actor->unkC4;
     if (correction > 6.0f) correction = 6.0f;
     else if (correction < -6.0f) correction = -6.0f;
     actor->unk148 += (correction - actor->unk148) * D_8009F8C0;
     actor->unkC4 += actor->unk148;
+    goto updateFacing;
+updateFacing:
     actor->unk40 = (s16)(actor->unk7A + 0x4000) * 0.0054931640625f;
     func_15059140(actor);
     if (!func_150535F4(actor)) func_1502178C(actor, 0, -1);
