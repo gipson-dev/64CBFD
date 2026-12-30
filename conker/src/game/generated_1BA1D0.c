@@ -1103,6 +1103,9 @@ Vtx *func_1518E73C(u8 *actor, s16 view) {
         projection = -projection;
         reverse = 0;
     }
+    /* IDO folds both jumps. Keep the tilt and vertex calculations in separate blocks. */
+    goto computeTilt;
+computeTilt:
     angle = *(f32 *)(actor + 0x160) * sqrtf(projection);
     limit = D_800A7B60;
     if (limit < angle) {
@@ -1123,6 +1126,8 @@ Vtx *func_1518E73C(u8 *actor, s16 view) {
 #endif
     sine = func_15048A40(phase);
     cosine = func_150489B0(phase);
+    goto projectVertices;
+projectVertices:
     across = *(f32 *)(actor + 0x2C) * cosine;
     rise = *(f32 *)(actor + 0x2C) * sine;
     along = *(f32 *)(actor + 0x30) * sine;
