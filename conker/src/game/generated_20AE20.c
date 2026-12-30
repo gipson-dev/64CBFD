@@ -764,6 +764,9 @@ void func_151DF574(void) {
             sound = 0x4FF;
         }
     }
+    /* IDO folds this jump and preserves the saved registers across cursor clamping. */
+    goto clampCursor;
+clampCursor:
     if (D_8008FDB0 < 0) {
         D_8008FDB0 = 0;
         scrollOffset = 0;

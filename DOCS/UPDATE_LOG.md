@@ -1,5 +1,9 @@
 # Update Log
 
+## Game chapter selector registers - 2026-12-30
+
+[Note 5090](WORKING_NOTES/5090-game-chapter-selector-registers-20261230.md) removes all 28 register changes from `updateChapterSelector`. Its 44 state relocations still require binding. Game now uses 65,061 guard rows and the project uses 71,949. Guard-free counts remain at 4,469 in Game and 5,093 overall. All 5,919 converted functions match at link time.
+
 ## Game actor turn motion - 2026-12-30
 
 [Note 5089](WORKING_NOTES/5089-game-actor-turn-motion-20261230.md) reduces `updateActorTurnMotion` from 98 guard rows to 14. Game now uses 65,089 rows and the project uses 71,977. Guard-free counts remain at 4,469 in Game and 5,093 overall. All 5,919 converted functions match at link time.
