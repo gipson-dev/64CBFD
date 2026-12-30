@@ -30807,12 +30807,9 @@ generated_215960,func_151EDF4C,0x164,0xA040000C,0xA0400000,-,R_MIPS_LO16:D_80000
 generated_215960,func_151EDF4C,0x168,0xA040000D,0xA0400000,-,R_MIPS_LO16:D_8000000D,Bind fixed KSEG0 vertex addresses,,,false
 generated_215960,func_151EDF4C,0x16c,0xA040000E,0xA0400000,-,R_MIPS_LO16:D_8000000E,Bind fixed KSEG0 vertex addresses,,,false
 generated_215960,func_151EDF4C,0x170,0xA050000F,0xA0500000,-,R_MIPS_LO16:D_8000000F,Bind fixed KSEG0 vertex addresses,,,false
-generated_215960,func_151EDF4C,0x1a8,0x031E1025,0x031EC825,-,-,Normalize closed command and menu header temporary registers,,,false
-generated_215960,func_151EDF4C,0x1ac,0xAC620000,0xAC790000,-,-,Normalize closed command and menu header temporary registers,,,false
-generated_215960,func_151EDF4C,0x1f0,0x8C590000,0x8C4E0000,-,-,Normalize closed command and menu header temporary registers,,,false
-generated_215960,func_151EDF4C,0x1f8,0xA3200000,0xA1C00000,-,-,Normalize closed command and menu header temporary registers,,,false
-generated_215960,func_151EDF4C,0x1fc,0x8C4E0000,0x8C4D0000,-,-,Normalize closed command and menu header temporary registers,,,false
-generated_215960,func_151EDF4C,0x200,0xA1C00020,0xA1A00020,-,-,Normalize closed command and menu header temporary registers,,,false
+generated_215960,func_151EDF4C,0x1a0,0x8C790000,0x8C780000,-,-,Normalize temporary registers for the menu command flag update,,,false
+generated_215960,func_151EDF4C,0x1a8,0x033E1025,0x031EC825,-,-,Normalize temporary registers for the menu command flag update,,,false
+generated_215960,func_151EDF4C,0x1ac,0xAC620000,0xAC790000,-,-,Normalize temporary registers for the menu command flag update,,,false
 generated_215960,func_151EDBDC,0x264,0x922A0014,0x922D0014,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
 generated_215960,func_151EDBDC,0x268,0x92220015,0x92380015,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
 generated_215960,func_151EDBDC,0x26c,0x2442FFFF,0x2709FFFF,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false

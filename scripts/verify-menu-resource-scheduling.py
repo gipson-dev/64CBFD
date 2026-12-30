@@ -44,7 +44,7 @@ def verify(out):
 
     with (C / "retail_word_patches.us.csv").open() as f:
         guards = [r for r in csv.DictReader(f) if r["function"] == packet.FN]
-    indices = [35, 41, 89, 90, 91, 92, 106, 107, 124, 126, 127, 128]
+    indices = [35, 41, 89, 90, 91, 92, 104, 106, 107]
     assert [int(r["offset"], 0) for r in guards] == [4 * i for i in indices]
     before, after = [packet.payload(o, packet.FN) for o in (raw, fitted)]
     assert len(before[0]) == len(after[0]) == 568
@@ -57,7 +57,11 @@ def verify(out):
     retail, direct, linked = models.streams()
     assert retail == linked
     # KSEG0 high/low bindings resolve to the same fixed address components.
-    assert [i for i in range(142) if direct[i] != retail[i]] == [41, 106, 107, 124, 126, 127, 128]
+    assert [i for i in range(142) if direct[i] != retail[i]] == [41, 104, 106, 107]
+    # The command word is read through t9, updated in v0 and stored through v1.
+    # Both header pointers must now use the retail registers directly.
+    assert tuple(direct[104:108:2]) == (0x8C790000, 0x033E1025)
+    assert before[0][124*4:129*4] == after[0][124*4:129*4]
     for suite in (models, caller, faults, native):
         suite.main()
 

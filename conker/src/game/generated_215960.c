@@ -2056,8 +2056,7 @@ void func_151EDF4C(void) {
                     command[1] += (u32)resource;
                     /* Retail reads the relocated word back before vertex writes. */
                     vertices = (u8 *)(command[1] | 0x80000000);
-                    vertices[12] = 0;
-                    vertices[13] = 0;
+                    vertices[13] = vertices[12] = 0;
                     vertices[14] = 0;
                     vertices[15] = 0xFF;
                     vertices += 0x10;
