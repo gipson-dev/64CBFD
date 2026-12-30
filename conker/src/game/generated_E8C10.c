@@ -26,6 +26,7 @@ s32 func_150BB760(u8 *actor) {
     f32 velocityX;
     f32 velocityZ;
     f32 firstSize;
+    s32 draw;
 
     /* This type read deliberately precedes the retail null check. */
     if (actor[4] != 32) return 1;
@@ -59,14 +60,17 @@ s32 func_150BB760(u8 *actor) {
         descriptor.field70 = actor[0x3B];
         descriptor.field72 = 32;
         descriptor.field74 = 7;
+        /* Keep the last descriptor store before the first random draw. */
+        goto drawAngle;
+drawAngle:
         angle = func_150ADA20();
         radialSine = func_151423D8(angle);
         radialCosine = func_151423D8((u8)(angle - 64));
         radius = func_150ADA68() * width;
         offsetX = radialSine * radius;
         offsetZ = -radialCosine * radius;
-        angle = func_150ADA20();
-        spreadAngle = (*(u16 *)(actor + 0x76) >> 8) - (angle & 63U) - 32U;
+        draw = func_150ADA20();
+        spreadAngle = (*(u16 *)(actor + 0x76) >> 8) - (draw & 63U) - 32U;
         spreadSine = func_151423D8(spreadAngle);
         spreadCosine = func_151423D8((u8)(spreadAngle - 64));
         speed = func_150ADA68() * 5.0f + 3.0f;
@@ -82,8 +86,13 @@ s32 func_150BB760(u8 *actor) {
         descriptor.rotation[1] = func_150ADA68() * 360.0f;
         descriptor.rotation[2] = func_150ADA68() * 360.0f;
         descriptor.position[0] = *(f32 *)(actor + 0x14) + offsetX;
+        /* IDO reloads actor Y after the draw. Make that order explicit elsewhere. */
+#if defined(__sgi) && !defined(__GNUC__)
+        descriptor.position[1] = (*(f32 *)(actor + 0x18) + func_150ADA68() * height) + 4.0f;
+#else
         radius = func_150ADA68();
         descriptor.position[1] = (radius * height + *(f32 *)(actor + 0x18)) + 4.0f;
+#endif
         descriptor.position[2] = *(f32 *)(actor + 0x1C) + offsetZ;
         descriptor.velocity[0] = velocityX + driftX;
         descriptor.velocity[1] = func_150ADA68() * 5.0f + 3.0f;

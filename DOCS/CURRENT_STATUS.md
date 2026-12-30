@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game attached emitter scheduling - 2026-12-30
+
+[Note 5041](WORKING_NOTES/5041-game-attached-emitter-scheduling-20261230.md) removes all 38 guards from `func_150BB760`. Game uses 65,975 rows and the project uses 72,887. All 5,919 converted functions match retail at link time.
+
 ## Game effect handle scheduling - 2026-12-30
 
 [Note 5040](WORKING_NOTES/5040-game-effect-handle-scheduling-20261230.md) removes six guards from `func_1502C1A4`. Game uses 66,013 rows and the project uses 72,925. All 5,919 converted functions match retail at link time.
