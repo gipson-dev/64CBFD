@@ -714,24 +714,10 @@ init_B1B0,func_1000C7E8,0x118,0x4600828D,0x4600120D,-,-,Normalize the recovered 
 init_B1B0,func_1000C7E8,0x11C,0x46006406,0x46009086,-,-,Normalize the recovered spatial-volume callback to retail register allocation and instruction schedule,,,false
 init_B1B0,func_1000C7E8,0x120,0x4600828D,0x4600120D,-,-,Normalize the recovered spatial-volume callback to retail register allocation and instruction schedule,,,false
 init_B1B0,func_1000C7E8,0x12C,0x44055000,0x44054000,-,-,Normalize the recovered spatial-volume callback to retail register allocation and instruction schedule,,,false
-init_B1B0,func_1000E934,0x078,0xAC500004,0x24840004,-,-,Normalize recovered initializer to retail scheduler order,,,false
-init_B1B0,func_1000E934,0x07C,0xAC710004,0xAC500004,-,-,Normalize recovered initializer to retail scheduler order,,,false
-init_B1B0,func_1000E934,0x080,0xAC500008,0xAC710004,-,-,Normalize recovered initializer to retail scheduler order,,,false
-init_B1B0,func_1000E934,0x084,0xAC710008,0xAC500008,-,-,Normalize recovered initializer to retail scheduler order,,,false
-init_B1B0,func_1000E934,0x088,0xAC50000C,0xAC710008,-,-,Normalize recovered initializer to retail scheduler order,,,false
-init_B1B0,func_1000E934,0x08C,0xAC71000C,0xAC50000C,-,-,Normalize recovered initializer to retail scheduler order,,,false
-init_B1B0,func_1000E934,0x090,0x24840004,0xAC71000C,-,-,Normalize recovered initializer to retail scheduler order,,,false
-init_B1B0,func_1000E934,0x094,0xAC500000,0x24420010,-,-,Normalize recovered initializer to retail scheduler order,,,false
-init_B1B0,func_1000E934,0x09C,0x24420010,0xAC50FFF0,-,-,Normalize recovered initializer to retail scheduler order,,,false
-init_B1B0,func_1000E934,0x0B8,0xAEC00000,0x26730001,-,-,Normalize recovered initializer to retail scheduler order,,,false
-init_B1B0,func_1000E934,0x0BC,0x26730001,0x2E610003,-,-,Normalize recovered initializer to retail scheduler order,,,false
-init_B1B0,func_1000E934,0x0C0,0xAEE00000,0x26940040,-,-,Normalize recovered initializer to retail scheduler order,,,false
-init_B1B0,func_1000E934,0x0C4,0xAFC00000,0x26B50040,-,-,Normalize recovered initializer to retail scheduler order,,,false
-init_B1B0,func_1000E934,0x0C8,0x2E610003,0x26D60004,-,-,Normalize recovered initializer to retail scheduler order,,,false
-init_B1B0,func_1000E934,0x0CC,0x26D60004,0x26F70004,-,-,Normalize recovered initializer to retail scheduler order,,,false
-init_B1B0,func_1000E934,0x0D4,0x26F70004,0xAEC0FFFC,-,-,Normalize recovered initializer to retail scheduler order,,,false
-init_B1B0,func_1000E934,0x0D8,0x26940040,0xAEE0FFFC,-,-,Normalize recovered initializer to retail scheduler order,,,false
-init_B1B0,func_1000E934,0x0DC,0x26B50040,0xAFC0FFFC,-,-,Normalize recovered initializer to retail scheduler order,,,false
+init_B1B0,func_1000E934,0x094,0xAC500000,0x24420010,-,-,Preserve channel cursor and store order,,,false
+init_B1B0,func_1000E934,0x09C,0x24420010,0xAC50FFF0,-,-,Preserve channel cursor and store order,,,false
+init_B1B0,func_1000E934,0x0BC,0x24A50004,0x2E610003,-,-,Preserve channel comparison and state cursor order,,,false
+init_B1B0,func_1000E934,0x0E0,0x2E610003,0x24A50004,-,-,Preserve channel comparison and state cursor order,,,false
 init_EB00,func_10011310,0x000,0x27BDFFC0,0x27BDFFC0,-,-,Normalize retail record compaction and anchor one compiler-elided scheduling word,0xAFBF003C,-,false
 init_EB00,func_10011310,0x008,0x3C1E0000,0xAFB70034,R_MIPS_HI16:D_80041F50,-,Normalize compiler allocation and scheduling to the retail record-compaction sequence,,,false
 init_EB00,func_10011310,0x00C,0x27DE0000,0xAFB60030,R_MIPS_LO16:D_80041F50,-,Normalize compiler allocation and scheduling to the retail record-compaction sequence,,,false
@@ -908,14 +894,6 @@ init_EB00,func_1000FA64,0x15C,0x8CB90000,0xA6000028,-,-,Normalize Init sound req
 init_EB00,func_1000FA64,0x160,0x3C040000,0x24840000,R_MIPS_HI16:D_80041FE0,R_MIPS_LO16:D_80041FE0,Normalize Init sound request field stores and return scheduling,,,false
 init_EB00,func_1000FA64,0x164,0x24840000,0x24C70001,R_MIPS_LO16:D_80041FE0,-,Normalize Init sound request field stores and return scheduling,,,false
 init_EB00,func_1000FA64,0x168,0x24C70001,0xA6180020,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x180,0x00001025,0x55090007,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x184,0x15090006,0x00001025,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x188,0x00000000,0x8E0A0010,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x18C,0x8E0A0010,0x96020024,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x190,0x96020024,0x354B1000,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x194,0x354B1000,0x10000002,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x198,0x10000001,0xAE0B0010,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x19C,0xAE0B0010,0x00001025,-,-,Normalize Init sound request field stores and return scheduling,,,false
 init_3C40,func_10004074,0x000,0x27BDFFC8,0x27BDFFD0,-,-,Normalize Init allocator free coalescing compiler allocation,,,false
 init_3C40,func_10004074,0x008,0x00803825,0x00803025,-,-,Normalize Init allocator free coalescing compiler allocation,,,false
 init_3C40,func_10004074,0x00C,0x10E0006F,0x10C0006F,-,-,Normalize Init allocator free coalescing compiler allocation,,,false

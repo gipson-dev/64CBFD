@@ -1774,6 +1774,9 @@ void func_1000E934(void) {
         cursor100 = table100;
         do {
             slot += 4;
+            /* IDO folds these boundaries to preserve the unrolled store order. */
+            goto fillChannelSlots;
+fillChannelSlots:
             cursor8000[1] = value8000;
             cursor100[1] = value100;
             cursor8000[2] = value8000;
@@ -1789,12 +1792,16 @@ void func_1000E934(void) {
         /* Stop the player before clearing its root and three state words. */
         func_10008F24(channel);
         channel++;
-        roots++;
-        state90++;
-        stateA0++;
+        goto advanceChannel;
+advanceChannel:
         state80++;
         table8000 += 16;
         table100 += 16;
+        roots++;
+        stateA0++;
+        state90++;
+        goto clearChannel;
+clearChannel:
         roots[-1] = NULL;
         stateA0[-1] = 0;
         state90[-1] = 0;

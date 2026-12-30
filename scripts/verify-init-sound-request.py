@@ -34,7 +34,7 @@ def images(tmp):
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
     changed = [i for i in range(0, 436, 4) if code[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert len(rows) == 43 and changed == [int(r["offset"], 0) for r in rows]
+    assert len(rows) == 35 and changed == [int(r["offset"], 0) for r in rows]
     for row, i in zip(rows, changed):
         for field, data, rel in [("expected", code, refs), ("replacement", fitted, bindings)]:
             assert int(row[field], 0) == struct.unpack_from(">I", data, i)[0]

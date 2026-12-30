@@ -553,6 +553,9 @@ u16 func_1000FA64(u16 sound, s16 x, s16 y, s16 z, s32 volume,
         entry->unk10 |= 0x1000;
         return entry->unk24;
     }
+    /* IDO folds this jump and separates the discarded request return. */
+    goto discarded;
+discarded:
     return 0;
 }
 /* Non-matching C placeholders for asm/nonmatchings/init_EB00/func_1000FC18.s. */
