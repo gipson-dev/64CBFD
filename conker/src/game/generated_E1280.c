@@ -287,7 +287,8 @@ Gfx *func_150B4710(ParticleRingOwner150B40E8 *owner, Gfx *output, s16 view) {
     ParticlePosition150B3F5C *eye;
     u8 phase, previousPhase;
     s16 alpha, previousAlpha;
-    u8 sync, factor;
+    u8 sync, forwardFactor;
+    u8 backwardFactor;
     f32 lengthSquared, scale;
     ParticleRingRecord150B40E8 *entries;
     s16 textureBase;
@@ -295,22 +296,22 @@ Gfx *func_150B4710(ParticleRingOwner150B40E8 *owner, Gfx *output, s16 view) {
     if (owner->count >= 2) {
         func_151D5D60((u8 *)owner + 0x84, view, (owner->capacity << 5) + 0xA0, &cursor, NULL);
         if (cursor != NULL) {
-            eye = (ParticlePosition150B3F5C *)(D_800DBFF0 + view * 0x9A0 + 0x2F8);
+            eye = (ParticlePosition150B3F5C *)(D_800DBFF0 + 0x2F8 + view * 0x9A0);
             profile = owner->aux;
             entries = owner->records;
             sync = 1;
             /* IDO folds this jump and preserves the retail instruction order. */
             goto initializeRibbonFade;
 initializeRibbonFade:
-            factor = 0;
             if (profile->flags & 2) {
                 s32 forwardIndex;
+                forwardFactor = 0;
                 remaining = profile->fadeInCount;
                 forwardIndex = owner->tail;
                 /* Retail enters once even when the fade count initially equals zero. */
                 do {
-                    entries[forwardIndex].opacity = factor;
-                    factor += profile->fadeInStep;
+                    entries[forwardIndex].opacity = forwardFactor;
+                    forwardFactor += profile->fadeInStep;
                     forwardIndex++;
                     if (forwardIndex == owner->capacity) forwardIndex = 0;
                     remaining = (s16)(remaining - 1);
@@ -319,12 +320,12 @@ initializeRibbonFade:
             /* The backward fade overwrites marks where the two passes overlap. */
             if (profile->flags & 4) {
                 index = owner->head - 1;
+                backwardFactor = 0;
                 remaining = profile->fadeOutCount;
-                factor = 0;
                 if (index < 0) index = owner->capacity - 1;
                 do {
-                    entries[index].opacity = factor;
-                    factor += profile->fadeOutStep;
+                    entries[index].opacity = backwardFactor;
+                    backwardFactor += profile->fadeOutStep;
                     index--;
                     if (index < 0) index = owner->capacity - 1;
                     remaining = (s16)(remaining - 1);

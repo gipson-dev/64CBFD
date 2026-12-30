@@ -1,5 +1,9 @@
 # Update Log
 
+## Game ribbon fades - 2026-12-30
+
+[Note 5108](WORKING_NOTES/5108-game-ribbon-fades-20261230.md) removes 22 guards from `drawParticleRingRibbon`. The project now has 71,607 guard rows, including 64,721 in Game. All 5,103 guard-free and 816 guarded functions match at link time.
+
 ## Game particle view address - 2026-12-30
 
 [Note 5107](WORKING_NOTES/5107-game-particle-view-address-20261230.md) removes 24 guards from `spawnConfigurableParticles`. The project now has 71,629 guard rows, including 64,743 in Game. All 5,103 guard-free and 816 guarded functions match at link time.
