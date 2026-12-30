@@ -6,6 +6,7 @@
  * These names describe recovered behavior and are not original debug names. */
 #define func_1509DFC4 dispatchScriptCommand
 #define func_1501474C spawnQuadEffectFromDispatchRecord
+#define func_15012ED8 collectEnvironmentColors
 #define func_150130B4 spawnActorFromDispatchRecord
 #define func_1508CAD8 steerActorTowardTarget
 #define func_15097A8C dispatchActorScriptCommand

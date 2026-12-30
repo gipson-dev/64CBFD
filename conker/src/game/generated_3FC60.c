@@ -158,7 +158,7 @@ s32 func_15012ED8(u32 *displayList) {
             D_800BE530[slot].green = cursor[1] >> 16;
             payload = cursor[1];
             D_800BE564 = slot + 1;
-            D_800BE530[slot].blue = payload >> 8;
+            D_800BE530[slot].blue = (payload >> 8) & 0xFF;
         }
         index++;
         cursor += 2;

@@ -1,5 +1,11 @@
 # Working Notes
 
+## Game environment color scan - 2026-12-30
+
+[Note 5126](WORKING_NOTES/5126-game-environment-color-scan-20261230.md) reduces `collectEnvironmentColors` from 40 to 39 guard rows.
+Game uses 63,921 rows. Across all sections, 809 functions use 70,807 rows
+and 5,110 match without guards.
+
 ## Game dialogue window - 2026-12-30
 
 [Note 5125](WORKING_NOTES/5125-game-dialogue-window-scheduling-20261230.md) reduces `drawDialogueWindow` from 461 to 357 guard rows.
