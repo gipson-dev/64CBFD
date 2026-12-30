@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game camera ribbon schedule - 2026-12-30
+
+[Note 5110](WORKING_NOTES/5110-game-camera-ribbon-schedule-20261230.md) removes 62 guards from `drawCameraFacingRingRibbon`. The project now has 71,490 guard rows, including 64,604 in Game. All 5,103 guard-free and 816 guarded functions match at link time.
+
 ## Game ribbon index and allocation - 2026-12-30
 
 [Note 5109](WORKING_NOTES/5109-game-ribbon-index-and-allocation-20261230.md) removes 55 guards from `drawParticleRingRibbon`. The project now has 71,552 guard rows, including 64,666 in Game. All 5,103 guard-free and 816 guarded functions match at link time.

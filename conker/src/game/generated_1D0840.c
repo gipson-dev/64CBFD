@@ -353,20 +353,24 @@ Gfx *func_151A3BE4(u8 *owner, Gfx *output, s16 view) {
     RingPosition151A361C position, previousPosition;
     s32 index, previous;
     u8 phase, previousPhase, alpha, previousAlpha;
-    u8 sync, factor;
+    u8 sync, factor, backwardFactor;
     s16 remaining;
+    s32 backwardIndex;
     f32 lengthSquared, scale;
 
     if (*(s8 *)(owner + 0x2C) >= 2) {
-        func_151D5D60(owner + 0x84, view, owner[0x25] * 32 + 0xA0, &cursor, NULL);
+        func_151D5D60(owner + 0x84, view, (owner[0x25] * 2) * sizeof(Vtx) + 0xA0, &cursor, NULL);
         if (cursor != NULL) {
+            eye = (RingPosition151A361C *)(view * 0x9A0 + D_800DBFF0 + 0x2F8);
             profile = *(RibbonProfile151A3BE4 **)(owner + 0x98);
             entries = *(RingSample151A37C0 **)(owner + 0x94);
-            eye = (RingPosition151A361C *)(D_800DBFF0 + view * 0x9A0 + 0x2F8);
             sync = 1;
-            factor = 0;
+            /* IDO folds this jump and preserves the fade setup order. */
+            goto startFade;
+startFade:
             if (profile->flags & 2) {
                 s32 forwardIndex;
+                factor = 0;
                 remaining = profile->fadeInCount;
                 forwardIndex = *(s8 *)(owner + 0x2D);
                 /* Retail enters once even when the fade count initially equals zero. */
@@ -379,11 +383,9 @@ Gfx *func_151A3BE4(u8 *owner, Gfx *output, s16 view) {
                 } while (remaining != 0 && forwardIndex != *(s8 *)(owner + 0x2E));
             }
             if (profile->flags & 4) {
-                s32 backwardIndex;
                 s16 backwardRemaining;
-                u8 backwardFactor;
-                backwardIndex = *(s8 *)(owner + 0x2E) - 1;
                 backwardFactor = 0;
+                backwardIndex = *(s8 *)(owner + 0x2E) - 1;
                 backwardRemaining = profile->fadeOutCount;
                 if (backwardIndex < 0) backwardIndex = owner[0x25] - 1;
                 do {
