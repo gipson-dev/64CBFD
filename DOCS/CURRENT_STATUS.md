@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game timed scale direct match - 2026-12-30
+
+[Note 5101](WORKING_NOTES/5101-game-timed-scale-direct-20261230.md) removes all seven guards from `updateTimedScale`. Game has 4,477 guard-free matches and 64,858 guard rows. Overall, 5,101 functions match without guards and 71,746 guard rows remain. All 5,919 converted functions match at link time.
+
 ## Game attached effect direct match - 2026-12-30
 
 [Note 5100](WORKING_NOTES/5100-game-attached-effect-direct-20261230.md) removes all 16 guards from `updateAttachedEffect`. Game has 4,476 guard-free matches and 64,865 guard rows. Overall, 5,100 functions match without guards and 71,753 guard rows remain. All 5,919 converted functions match at link time.

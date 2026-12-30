@@ -1452,6 +1452,7 @@
 #define func_15096D78 dispatchCameraScriptCommand
 #define func_150B12FC updateActorTurnMotion
 #define func_151DF574 updateChapterSelector
+#define func_151B5E94 updateTimedScale
 #define func_1515589C updateAttachedEffect
 #define func_15112A80 updateGroupedVisibility
 #define func_15083384 applyObjectSetupMode

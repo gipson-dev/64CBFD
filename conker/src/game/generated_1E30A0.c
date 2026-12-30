@@ -127,6 +127,7 @@ void *func_151B5BF0(const PulseModelVector3 *position,
 s32 func_151B5E94(u8 *owner) {
     f32 *state = (f32 *)(owner + 0x170);
     f32 result;
+    f32 wave;
 
     *(f32 *)(owner + 0x170) += D_800AA434 * D_800BE9A4;
     if (*(f32 *)(owner + 0x170) > D_800AA438) {
@@ -137,11 +138,16 @@ s32 func_151B5E94(u8 *owner) {
                       (s32)*(f32 *)(owner + 0x40), 100, 500);
     }
     if (state[0] < D_800AA43C) {
-        result = sinf(state[0]);
-        result = (result * (D_800AA440 * state[1])) + state[1];
+        wave = sinf(state[0]);
+        result = (wave * (D_800AA440 * state[1])) + state[1];
         *(f32 *)(owner + 0x18) = *(f32 *)(owner + 0x1C) = result;
+        /* Keep both scale stores before the branch to the movement update. */
+        goto scaleStored;
+scaleStored:
+        ;
     } else {
-        *(f32 *)(owner + 0x18) = *(f32 *)(owner + 0x1C) = state[1];
+        result = state[1];
+        *(f32 *)(owner + 0x18) = *(f32 *)(owner + 0x1C) = result;
     }
     return func_15133894(owner);
 }
