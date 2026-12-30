@@ -78,11 +78,17 @@ def main():
     if refs != match.BINDINGS:
         raise ValueError("Unexpected timestep bindings")
     delta = {i for i in range(0, SIZE, 4) if raw[i:i+4] != fitted[i:i+4]}
-    if (not delta <= {39*4, 40*4, 51*4, 57*4, 61*4} or len(delta) != len(rows)
+    if (not delta <= {51*4, 57*4, 61*4} or len(delta) != len(rows)
             or delta != {int(row["offset"], 0) for row in rows}):
         raise ValueError("Unexpected motion guard coverage")
     for row in rows:
         offset = int(row["offset"], 0)
+        # Only reversal of the two add.s input registers is permitted.
+        word, = struct.unpack_from(">I", raw, offset)
+        swap = ((word >> 11) ^ (word >> 16)) & 31
+        if word & 0xFFE0003F != 0x46000000 or not swap or (
+                word ^ (swap << 11) ^ (swap << 16)) != struct.unpack_from(">I", fitted, offset)[0]:
+            raise ValueError(f"Unexpected blend addition at {offset:#x}")
         if (row["filename"] != "generated_1BA1D0" or row["omit"] != "false"
                 or row["insert_after"] or row["insert_after_relocations"]
                 or row["expected_relocations"] != "-" or row["replacement_relocations"] != "-"

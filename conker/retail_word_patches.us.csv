@@ -15851,11 +15851,9 @@ generated_1BA1D0,func_15191980,0x09C,0x8FA8002C,0x00000000,-,-,Restore timer and
 generated_1BA1D0,func_15191980,0x0C8,0x27A90030,0x8FA4002C,-,-,Restore timer and release branch scheduling and argument registers,,,false
 generated_1BA1D0,func_15191980,0x0DC,0x91250003,0x93A50033,-,-,Restore timer and release branch scheduling and argument registers,,,false
 generated_1BA1D0,func_15191980,0x0E4,0x24C70004,0x26070014,-,-,Restore timer and release branch scheduling and argument registers,,,false
-generated_1BA1D0,func_1518EF54,0x09C,0xC4920034,0xC4860040,-,-,Restore independent X loads and commutative blend addition order,,,false
-generated_1BA1D0,func_1518EF54,0x0A0,0xC4860040,0xC4920034,-,-,Restore independent X loads and commutative blend addition order,,,false
-generated_1BA1D0,func_1518EF54,0x0CC,0x46125180,0x460A9180,-,-,Restore independent X loads and commutative blend addition order,,,false
-generated_1BA1D0,func_1518EF54,0x0E4,0x46003100,0x46060100,-,-,Restore independent X loads and commutative blend addition order,,,false
-generated_1BA1D0,func_1518EF54,0x0F4,0x46022200,0x46041200,-,-,Restore independent X loads and commutative blend addition order,,,false
+generated_1BA1D0,func_1518EF54,0x0CC,0x46125180,0x460A9180,-,-,Restore the operand order of the final blend addition,,,false
+generated_1BA1D0,func_1518EF54,0x0E4,0x46003100,0x46060100,-,-,Restore the operand order of the final blend addition,,,false
+generated_1BA1D0,func_1518EF54,0x0F4,0x46022200,0x46041200,-,-,Restore the operand order of the final blend addition,,,false
 generated_1BA1D0,func_15191A84,0x020,0x10410005,0x8FAF002C,-,-,Restore owner event address calculations and branch delay scheduling,,,false
 generated_1BA1D0,func_15191A84,0x024,0x2401000E,0x10410004,-,-,Restore owner event address calculations and branch delay scheduling,,,false
 generated_1BA1D0,func_15191A84,0x028,0x10410003,0x2401000E,-,-,Restore owner event address calculations and branch delay scheduling,,,false

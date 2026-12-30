@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game blended endpoint loads - 2026-12-30
+
+[Note 5081](WORKING_NOTES/5081-game-blended-endpoint-loads-20261230.md) removes two load-order guards from `advanceBlendedEndpoints`. Game now uses 65,330 guard rows and the project uses 72,218. All 5,919 converted functions match retail at link time.
+
 ## Game motion and EEPROM direct matches - 2026-12-30
 
 [Note 5080](WORKING_NOTES/5080-game-motion-eeprom-direct-20261230.md) removes all 13 guards from `emitMotionGatedEffects` and `readEepromSavePage`. This raises the guard-free count to 4,466 in Game and 5,090 overall. Game now uses 65,332 guard rows and the project uses 72,220. All 5,919 converted functions match retail at link time.

@@ -1275,8 +1275,9 @@ s32 func_1518EF54(BlendedDualPointMotion1518EF54 *motion) {
     /* Blend from the advanced position. Y and Z first recover the retail FPR allocation. */
     y = motion->position[1];
     z = motion->position[2];
-    x = motion->position[0];
-    motion->endPoint[0] = x + (motion->endPoint[0] - x) * motion->blend;
+    /* Keep the X read and blend together for the retail load order. */
+    x = motion->position[0],
+        motion->endPoint[0] = x + (motion->endPoint[0] - x) * motion->blend;
     motion->endPoint[1] = y + (motion->endPoint[1] - y) * payload->blend;
     motion->endPoint[2] = z + (motion->endPoint[2] - z) * payload->blend;
     return 1;
