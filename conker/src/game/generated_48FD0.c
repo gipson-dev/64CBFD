@@ -279,12 +279,21 @@ void func_1501C57C(void) {
                 case 6: break;
                 case 7: break;
             }
-            delay = 19; while (1) { if (delay <= 0) break; delay--; }
-            switch (D_80082BB4) {
-                case 1: func_150064E0(); break;
-                case 4: func_15007168(); break;
+            delay = 19;
+            while (1) {
+                if (delay <= 0) break;
+                delay--;
+            }
+            if (D_80082BB4 == 1) {
+                func_150064E0();
+            } else if (D_80082BB4 == 4) {
+                func_15007168();
             }
             D_80082BB4 = 0;
+            /* Keep the fallback exit separate so IDO restores ra in the branch delay slot. */
+            goto fallbackDone;
+fallbackDone:
+            return;
         } else {
             switch (D_80082BB4) {
                 case 1: func_15006590(D_800BE3EC); break;

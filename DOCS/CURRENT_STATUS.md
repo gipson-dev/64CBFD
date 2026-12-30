@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Game EEPROM request dispatch - 2026-12-30
+
+[Note 5117](WORKING_NOTES/5117-game-eeprom-dispatch-direct-20261230.md) removes all 16 guards from `dispatchEepromRequest`.
+Game now uses 64,439 of 71,325 guard rows. All 5,108 guard-free and 811
+guarded functions match at link time.
+
 ## Game object setup table - 2026-12-30
 
 [Note 5116](WORKING_NOTES/5116-game-object-setup-table-20261230.md) removes the final guard from `applyObjectSetupMode`.

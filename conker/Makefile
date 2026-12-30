@@ -198,6 +198,9 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_6CEA0.c.o: RETAIL_PAIR_FLAGS :=
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_21D420.c.o: OPT_FLAGS := -O2
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_21C4F0.c.o: OPT_FLAGS := -O2
 # The query switch follows the 27-entry command table in this owner.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_48FD0.c.o: private RETAIL_RODATA_SYMBOL := jtbl_80096964
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_48FD0.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-eeprom-request.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_48FD0.c.o: ../scripts/verify-eeprom-request.py Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_CB3D0.c.o: private RETAIL_RODATA_SYMBOL := jtbl_8009F304
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_CB3D0.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-script-query-table.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_CB3D0.c.o: ../scripts/verify-script-query-table.py
