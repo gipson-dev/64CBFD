@@ -1077,6 +1077,9 @@ Gfx *func_15197148(u8 *owner, Gfx *output, s16 view) {
             cursor->v.cn[1] = 255;
             cursor->v.cn[2] = 255;
             cursor->v.cn[3] = alpha;
+            /* IDO folds this jump and preserves the retail instruction order. */
+            goto finishStripVertex;
+finishStripVertex:
             cursor->v.flag = 0;
             cursor++;
             do {

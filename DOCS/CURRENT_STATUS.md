@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game attachment strip schedule - 2026-12-30
+
+[Note 5076](WORKING_NOTES/5076-game-attachment-strip-schedule-20261230.md) removes 13 modifying guards from `drawAttachmentHistoryStrip`. Game now uses 65,368 guard rows and the project uses 72,256. All 5,919 converted functions match retail at link time.
+
 ## Game aim camera schedule - 2026-12-30
 
 [Note 5075](WORKING_NOTES/5075-game-aim-camera-schedule-20261230.md) removes 17 modifying guards from `updateAimCamera`. Game now uses 65,381 guard rows and the project uses 72,269. All 5,919 converted functions match retail at link time.
