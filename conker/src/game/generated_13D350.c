@@ -365,8 +365,7 @@ Gfx *func_15110CFC(Gfx *dl, Vtx **buffer, s32 base, s32 unused, s32 layer, u32 w
     v = originV - dyStep;
     for (py = 0; py < height; py += stepY, v -= dyStep, row++) {
         col = 0;
-        u = originU;
-        for (px = 0; px < width; px += stepX, u += (s32)stepX * 8, col++) {
+        for (px = 0, u = originU; px < width; px += stepX, u += (s32)stepX * 8, col++) {
             dxStep = (s32)stepX * 8;
             switch (axis) {
             case 'X':
