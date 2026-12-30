@@ -3230,7 +3230,7 @@ s32 func_1508CAD8(s32 slot, s32 key, s32 started, s32 expired, s32 lateral, s32 
     u8 *target;
     f32 dy, dx, dz;
     f32 lead, weight;
-    f32 heading, current, turn, pitch;
+    f32 heading, current, turn, angleDelta;
     f32 demand, distance, offset;
     f32 stickX;
     f32 *drive;
@@ -3335,13 +3335,13 @@ s32 func_1508CAD8(s32 slot, s32 key, s32 started, s32 expired, s32 lateral, s32 
                 if (!lateral)
                     lateral = 50;
             }
-            pitch = lateral;
+            angleDelta = lateral;
             if (type == 9)
-                pitch *= 1.25f;
-            pitch /= distance;
+                angleDelta *= 1.25f;
+            angleDelta /= distance;
             heading = dx;
-            dx -= dz * pitch;
-            dz += heading * pitch;
+            dx -= dz * angleDelta;
+            dz += heading * angleDelta;
         }
         heading = func_1505A630(dx, -dz, 0) * TO_DEGREES;
         if (type != 3)
@@ -3349,11 +3349,13 @@ s32 func_1508CAD8(s32 slot, s32 key, s32 started, s32 expired, s32 lateral, s32 
         else
             current = AIM(f32, actor, 0x40) - 90.0f;
         heading = func_15144BC8(heading);
-        turn = func_15144BC8(func_15144BC8(current) - heading);
-        if (turn > 180)
-            turn = -360.0f + turn;
-        if (turn > 45 || turn < -45)
+        angleDelta = func_15144BC8(func_15144BC8(current) - heading);
+        if (angleDelta > 180)
+            angleDelta = -360.0f + angleDelta;
+        if (angleDelta > 45 || angleDelta < -45)
             reset = 1;
+        /* Save the yaw correction before reusing angleDelta for pitch. */
+        turn = angleDelta;
         if (!expired)
             dy = AIM(f32, target, 0x18) + height - vertical - TRACK(f32, 0x17E8);
         else
@@ -3365,11 +3367,11 @@ s32 func_1508CAD8(s32 slot, s32 key, s32 started, s32 expired, s32 lateral, s32 
             heading -= 360;
         while (current > 180)
             current -= 360;
-        pitch = func_15144BC8(current - heading);
-        while (pitch > 180)
-            pitch -= 360;
+        angleDelta = func_15144BC8(current - heading);
+        while (angleDelta > 180)
+            angleDelta -= 360;
         stickX = turn * 8;
-        stickY = pitch * 8;
+        stickY = angleDelta * 8;
         if (stickX < -90)
             stickX = -90;
         if (stickX > 90)
