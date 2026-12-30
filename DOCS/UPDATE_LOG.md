@@ -1,5 +1,9 @@
 # Update Log
 
+## Game player action registers - 2026-12-29
+
+[Note 4975](WORKING_NOTES/4975-game-player-action-registers-20261229.md) reduces selectPlayerAction from 159 guards to 98. Game uses 68,039 rows and the project uses 75,084. All 5,919 converted functions match retail at link time.
+
 ## Game effect trail registers - 2026-12-29
 
 [Note 4974](WORKING_NOTES/4974-game-effect-trail-registers-20261229.md) reduces drawEffectTrail from 292 guards to 212. Game uses 68,100 rows and the project uses 75,145. All 5,919 converted functions match retail at link time.

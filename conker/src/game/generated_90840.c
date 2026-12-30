@@ -388,7 +388,7 @@ void func_150642AC(struct127 *actor, u32 flags, f32 height, s32 force, s32 resul
                 actor->unk1CC = actor->y_position;
                 other->unk2E4 = 100;
             }
-            if (other->unk2E4 >= 100 && other->unk1D4) {
+            if ((other->unk2E4 >= 100) != 0 && other->unk1D4) {
                 bone = (u8 *)other->unk1D4 + 0x140;
                 actor->y_position = *(s16 *)(bone + 0x1A) + 20;
             }
