@@ -1,5 +1,5 @@
 {
-  "raw_text_sha256": "455e0a8f892a556f6a8ccdca6891db9f6255a51b2716a3f2acac11730ad4beff",
+  "raw_text_sha256": "6d1f87001efa182d7ef60155abcd7e165c4b472a7c80fa498bcb41bcc3fd157b",
   "raw_owner_functions": {
     "func_151957B0": {
       "value": 0,
@@ -244,7 +244,7 @@
     "func_1519A9A4": {
       "value": 19816,
       "size": 2836,
-      "sha256": "d7f62e72877ab66ec3a7d13b26385ae9499b64490eeaa8349a346d787628761f"
+      "sha256": "32543c040631f8f7889f9660cfb8d4e8789f4d5de74a9aa31911c4ab2286cee7"
     },
     "func_1519B4B8": {
       "value": 22652,
@@ -2094,25 +2094,25 @@
         "D_800BE9A4"
       ]
     ],
-    "21620": [
+    "21608": [
       [
         "R_MIPS_HI16",
         "D_800A8AEC"
       ]
     ],
-    "21624": [
+    "21628": [
       [
         "R_MIPS_LO16",
         "D_800A8AEC"
       ]
     ],
-    "21664": [
+    "21668": [
       [
         "R_MIPS_HI16",
         "D_800A4AA0"
       ]
     ],
-    "21680": [
+    "21684": [
       [
         "R_MIPS_LO16",
         "D_800A4AA0"

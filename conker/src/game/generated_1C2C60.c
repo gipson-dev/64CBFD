@@ -2428,8 +2428,8 @@ s32 func_1519A9A4(u8 *owner) {
         if (*(u16 *)(owner + 30) & 2) {
             end = (KinematicVector *)(owner + 16);
         } else {
-            index = *(s8 *)(owner + 46) - 1;
-            if (index < 0) index = owner[37] - 1;
+            index = *(s8 *)(owner + 46);
+            if (--index < 0) index = owner[37] - 1;
             end = &points[index].position;
         }
         x = *(f32 *)(origin + 20);
@@ -2564,6 +2564,8 @@ s32 func_1519A9A4(u8 *owner) {
                 }
                 previous = point;
             } while (index != *(s8 *)(owner + 45) && !found);
+            widthScale = D_800A8AEC;
+            request.field01 = 0;
             request.field08 = 0;
             request.field0C = 0;
             motion.damping = profile->damping;
@@ -2572,7 +2574,6 @@ s32 func_1519A9A4(u8 *owner) {
             motion.field28 = profile->field80;
             motion.field2A = profile->field82;
             request.flags = 0x2203;
-            request.field01 = 0;
             request.color[0] = 255;
             request.color[1] = 255;
             request.color[2] = 255;
@@ -2585,7 +2586,6 @@ s32 func_1519A9A4(u8 *owner) {
             request.field46 = 0;
             request.field47 = 7;
             request.field48 = 0;
-            widthScale = D_800A8AEC;
             do {
                 f32 w, h, speed;
                 void *child;

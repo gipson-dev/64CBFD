@@ -46524,17 +46524,6 @@ generated_1C2C60,func_1519B4B8,0x918,0xE7A400CC,0xC50A0024,-,-,Align view strip 
 generated_1C2C60,func_1519B4B8,0x91C,0x824B002D,0xE7AA00D0,-,-,Align view strip history and texture wrap registers,,,false
 generated_1C2C60,func_1519B4B8,0x920,0x91040020,0x824F002D,-,-,Align view strip history and texture wrap registers,,,false
 generated_1C2C60,func_1519B4B8,0x924,0x546BFF28,0x546FFF28,-,-,Align view strip history and texture wrap registers,,,false
-generated_1C2C60,func_1519A9A4,0x084,0x26020010,0x26030010,-,-,Align trail trace and segment registers,,,false
-generated_1C2C60,func_1519A9A4,0x088,0x8203002E,0x8202002E,-,-,Align trail trace and segment registers,,,false
-generated_1C2C60,func_1519A9A4,0x090,0x2463FFFF,0x2442FFFF,-,-,Align trail trace and segment registers,,,false
-generated_1C2C60,func_1519A9A4,0x094,0x04610003,0x04410003,-,-,Align trail trace and segment registers,,,false
-generated_1C2C60,func_1519A9A4,0x09C,0x92030025,0x92020025,-,-,Align trail trace and segment registers,,,false
-generated_1C2C60,func_1519A9A4,0x0A0,0x2463FFFF,0x2442FFFF,-,-,Align trail trace and segment registers,,,false
-generated_1C2C60,func_1519A9A4,0x0A4,0x00750019,0x00550019,-,-,Align trail trace and segment registers,,,false
-generated_1C2C60,func_1519A9A4,0x0AC,0x01741021,0x01741821,-,-,Align trail trace and segment registers,,,false
-generated_1C2C60,func_1519A9A4,0x0C8,0xC4480000,0xC4680000,-,-,Align trail trace and segment registers,,,false
-generated_1C2C60,func_1519A9A4,0x0CC,0xC44A0004,0xC46A0004,-,-,Align trail trace and segment registers,,,false
-generated_1C2C60,func_1519A9A4,0x0D0,0xC4440008,0xC4640008,-,-,Align trail trace and segment registers,,,false
 generated_1C2C60,func_1519A9A4,0x214,0xC62C014C,0xC630014C,-,-,Schedule trail clipping and fade conversion,,,false
 generated_1C2C60,func_1519A9A4,0x218,0x460CB03C,0x4610B03C,-,-,Schedule trail clipping and fade conversion,,,false
 generated_1C2C60,func_1519A9A4,0x224,0x8218002D,0x00601025,-,-,Schedule trail clipping and fade conversion,,,false
@@ -46647,33 +46636,25 @@ generated_1C2C60,func_1519A9A4,0x6C0,0x10A20003,0x00602025,-,-,Schedule trail in
 generated_1C2C60,func_1519A9A4,0x6C4,0x00602025,0x50A20004,-,-,Schedule trail interpolation and child setup,,,false
 generated_1C2C60,func_1519A9A4,0x6C8,0x50C0FFB5,0xAFA0013C,-,-,Align segment search and child request setup,,,false
 generated_1C2C60,func_1519A9A4,0x6CC,0x24A5FFFF,0x50C0FFB4,-,-,Schedule trail interpolation and child setup,,,false
-generated_1C2C60,func_1519A9A4,0x6D0,0xAFA0013C,0x24A5FFFF,-,-,Align segment search and child request setup,,,false
-generated_1C2C60,func_1519A9A4,0x6D4,0xAFA00140,0xAFA0013C,-,-,Align segment search and child request setup,,,false
-generated_1C2C60,func_1519A9A4,0x6D8,0xC6280078,0xAFA00140,-,-,Align segment search and child request setup,,,false
-generated_1C2C60,func_1519A9A4,0x6DC,0x240D00FF,0xC6280078,-,-,Schedule trail interpolation and child setup,,,false
-generated_1C2C60,func_1519A9A4,0x6E0,0x240E00FF,0x240C2203,-,-,Schedule trail interpolation and child setup,,,false
-generated_1C2C60,func_1519A9A4,0x6E4,0xE7A80124,0x240D00FF,-,-,Align segment search and child request setup,,,false
-generated_1C2C60,func_1519A9A4,0x6E8,0xC624007C,0xE7A80124,-,-,Schedule trail interpolation and child setup,,,false
-generated_1C2C60,func_1519A9A4,0x6EC,0x44803000,0xC624007C,-,-,Schedule trail interpolation and child setup,,,false
-generated_1C2C60,func_1519A9A4,0x6F4,0xE7A40128,0x240E00FF,-,-,Schedule trail interpolation and child setup,,,false
-generated_1C2C60,func_1519A9A4,0x6F8,0xC62A008C,0xE7A40128,-,-,Align segment search and child request setup,,,false
-generated_1C2C60,func_1519A9A4,0x6FC,0x240F00FF,0xC62A008C,-,-,Schedule trail interpolation and child setup,,,false
-generated_1C2C60,func_1519A9A4,0x700,0x373905E1,0x241800FF,-,-,Schedule trail interpolation and child setup,,,false
-generated_1C2C60,func_1519A9A4,0x704,0xE7AA012C,0x240F00FF,-,-,Align segment search and child request setup,,,false
-generated_1C2C60,func_1519A9A4,0x708,0x862A0080,0xE7AA012C,-,-,Schedule trail interpolation and child setup,,,false
-generated_1C2C60,func_1519A9A4,0x70C,0x3C010000,0x862A0080,R_MIPS_HI16:D_800A8AEC,-,Schedule trail interpolation and child setup,,,false
-generated_1C2C60,func_1519A9A4,0x710,0xC4380000,0x373905E1,R_MIPS_LO16:D_800A8AEC,-,Schedule trail interpolation and child setup,,,false
-generated_1C2C60,func_1519A9A4,0x714,0xA7AA0130,0x3C010000,-,R_MIPS_HI16:D_800A8AEC,Schedule trail interpolation and child setup,,,false
-generated_1C2C60,func_1519A9A4,0x718,0x862B0082,0xA7AA0130,-,-,Schedule trail interpolation and child setup,,,false
-generated_1C2C60,func_1519A9A4,0x71C,0xA7AC0136,0x862B0082,-,-,Schedule trail interpolation and child setup,,,false
-generated_1C2C60,func_1519A9A4,0x720,0xA3AD0144,0xA7AC0136,-,-,Schedule trail interpolation and child setup,,,false
-generated_1C2C60,func_1519A9A4,0x724,0xA3AE0145,0xA3AD0144,-,-,Schedule trail interpolation and child setup,,,false
-generated_1C2C60,func_1519A9A4,0x738,0x3C0E0000,0xA7AB0132,R_MIPS_HI16:D_800A4AA0,-,Schedule trail interpolation and child setup,,,false
-generated_1C2C60,func_1519A9A4,0x73C,0xA7AB0132,0xE7B8016C,-,-,Schedule trail interpolation and child setup,,,false
-generated_1C2C60,func_1519A9A4,0x748,0x25CE0000,0x000D68C0,R_MIPS_LO16:D_800A4AA0,-,Schedule trail interpolation and child setup,,,false
-generated_1C2C60,func_1519A9A4,0x74C,0x000D68C0,0x000C60C0,-,-,Schedule trail interpolation and child setup,,,false
-generated_1C2C60,func_1519A9A4,0x750,0x000C60C0,0xA3A00135,-,-,Schedule trail interpolation and child setup,,,false
-generated_1C2C60,func_1519A9A4,0x754,0xA3A00135,0xA3AE0145,-,-,Schedule trail interpolation and child setup,,,false
+generated_1C2C60,func_1519A9A4,0x6D0,0xA3A00135,0x24A5FFFF,-,-,Schedule child flags and width scale with ring address setup,,,false
+generated_1C2C60,func_1519A9A4,0x6E0,0x240D00FF,0x240C2203,-,-,Schedule child flags and width scale with ring address setup,,,false
+generated_1C2C60,func_1519A9A4,0x6E4,0x240E00FF,0x240D00FF,-,-,Schedule child flags and width scale with ring address setup,,,false
+generated_1C2C60,func_1519A9A4,0x6F0,0x44803000,0x3C1940CC,-,-,Schedule child flags and width scale with ring address setup,,,false
+generated_1C2C60,func_1519A9A4,0x6F4,0x3C1940CC,0x240E00FF,-,-,Schedule child flags and width scale with ring address setup,,,false
+generated_1C2C60,func_1519A9A4,0x700,0x3C010000,0x241800FF,R_MIPS_HI16:D_800A8AEC,-,Schedule child flags and width scale with ring address setup,,,false
+generated_1C2C60,func_1519A9A4,0x714,0xC4380000,0x3C010000,R_MIPS_LO16:D_800A8AEC,R_MIPS_HI16:D_800A8AEC,Schedule child flags and width scale with ring address setup,,,false
+generated_1C2C60,func_1519A9A4,0x728,0xA3AE0145,0x00096880,-,-,Schedule child flags and width scale with ring address setup,,,false
+generated_1C2C60,func_1519A9A4,0x72C,0x00096880,0x00086080,-,-,Schedule child flags and width scale with ring address setup,,,false
+generated_1C2C60,func_1519A9A4,0x730,0x00086080,0x01886021,-,-,Schedule child flags and width scale with ring address setup,,,false
+generated_1C2C60,func_1519A9A4,0x734,0x01886021,0x01A96821,-,-,Schedule child flags and width scale with ring address setup,,,false
+generated_1C2C60,func_1519A9A4,0x738,0x01A96821,0xA7AB0132,-,-,Schedule child flags and width scale with ring address setup,,,false
+generated_1C2C60,func_1519A9A4,0x73C,0x3C0E0000,0xE7B8016C,R_MIPS_HI16:D_800A4AA0,-,Schedule child flags and width scale with ring address setup,,,false
+generated_1C2C60,func_1519A9A4,0x740,0xA7AB0132,0x240A00FF,-,-,Schedule child flags and width scale with ring address setup,,,false
+generated_1C2C60,func_1519A9A4,0x744,0x240A00FF,0x240B0007,-,-,Schedule child flags and width scale with ring address setup,,,false
+generated_1C2C60,func_1519A9A4,0x748,0x240B0007,0x000D68C0,-,-,Schedule child flags and width scale with ring address setup,,,false
+generated_1C2C60,func_1519A9A4,0x74C,0x25CE0000,0x000C60C0,R_MIPS_LO16:D_800A4AA0,-,Schedule child flags and width scale with ring address setup,,,false
+generated_1C2C60,func_1519A9A4,0x750,0x000D68C0,0xA3A00135,-,-,Schedule child flags and width scale with ring address setup,,,false
+generated_1C2C60,func_1519A9A4,0x754,0x000C60C0,0xA3AE0145,-,-,Schedule child flags and width scale with ring address setup,,,false
 generated_1C2C60,func_1519A9A4,0x784,0xAFAE0080,0xC4380000,-,R_MIPS_LO16:D_800A8AEC,Schedule trail interpolation and child setup,,,false
 generated_1C2C60,func_1519A9A4,0x788,0xE7A6016C,0x0C000000,-,R_MIPS_26:func_150ADA68,Align trail emission calls and allocator arguments,,,false
 generated_1C2C60,func_1519A9A4,0x78C,0x0C000000,0x00000000,R_MIPS_26:func_150ADA68,-,Align trail emission calls and allocator arguments,,,false
