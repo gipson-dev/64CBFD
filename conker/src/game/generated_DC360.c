@@ -32,13 +32,13 @@ u8 *func_15147DA0(void *, void *, s32, s32, s32, s32, s32, s32,
 void func_150AEEB0(u8 *actor, u8 flags) {
     ActorBurstRequest150AEEB0 request;
     ActorBurstPayload150AEEB0 payload;
-    f32 pitchSin, pitchCos, yawSin, yawCos, speed, horizontalSpeed;
+    f32 pitchSin, pitchCos;
     ActorBurstRender150AEEB0 render;
-    s16 yaw;
-    u8 pitch;
+    f32 yawSin, yawCos, speed, rise;
     s32 remaining = 30;
-    s32 keepGoing = 1;
-    u8 *result;
+    s16 yaw;
+    u8 keepGoing = 1;
+    u8 pitch;
 
     if (actor != NULL) {
         /* These packet defaults persist across factory calls. */
@@ -69,23 +69,21 @@ void func_150AEEB0(u8 *actor, u8 flags) {
             yawCos = func_151423D8((u8)(yaw - 64));
             speed = func_150ADA68() * 5.0f + 10.0f;
             request.position.x = *(f32 *)(actor + 0x14) + 100.0f * yawCos;
-            request.position.y = func_150ADA68() * 15.0f + *(f32 *)(actor + 0x18);
+            rise = func_150ADA68() * 15.0f;
+            request.position.y = *(f32 *)(actor + 0x18) + rise;
             request.position.z = *(f32 *)(actor + 0x1C) + 100.0f * yawSin;
             request.count = (u32)func_150ADA20() % 7U + 3;
             request.lifetime = (u32)func_150ADA20() % 26U + 35;
             payload.field00 = func_150ADA68() * 6.0f + 2.0f;
             payload.field10 = func_150ADA68() + 1.0f;
-            horizontalSpeed = speed * pitchSin;
-            payload.velocity.x = horizontalSpeed * yawCos;
+            payload.velocity.x = (speed * pitchSin) * yawCos;
             payload.velocity.y = -speed * pitchCos;
-            payload.velocity.z = horizontalSpeed * yawSin;
-            result = func_15147DA0(&request, &payload, 0, 1, 3, 0, 0, 0,
-                             0, 0, 0, &render, 0, flags, 0);
-            remaining--;
-            if (result == NULL) {
+            payload.velocity.z = (speed * pitchSin) * yawSin;
+            if (func_15147DA0(&request, &payload, 0, 1, 3, 0, 0, 0,
+                               0, 0, 0, &render, 0, flags, 0) == NULL) {
                 keepGoing = 0;
             }
-        } while (keepGoing && remaining != 0);
+        } while (keepGoing && --remaining);
     }
 }
 

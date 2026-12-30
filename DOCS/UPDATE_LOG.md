@@ -1,5 +1,11 @@
 # Update Log
 
+## Game radial actor burst - 2026-12-30
+
+[Note 5138](WORKING_NOTES/5138-game-radial-actor-burst-20261230.md) removes 13 guards from `emitRadialActorBurst`.
+Game has 63,707 rows across 756 guarded functions. Overall 5,114 functions
+match without guards and 805 use 70,593 rows.
+
 ## Game spatial query direct match - 2026-12-30
 
 [Note 5137](WORKING_NOTES/5137-game-spatial-query-direct-20261230.md) removes all 52 guards from `querySpatialCategory`.

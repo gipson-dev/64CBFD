@@ -48,10 +48,11 @@ def verify():
     fitted, bindings = payload(GAME / "build" / (source + ".o"), NAME)
     assert len(raw) == len(fitted) == 784
     assert len(refs) == len(bindings) == 13 and sorted(refs.values()) == sorted(bindings.values())
-    # Different frame sizes, but the same nine stores relative to the new SP.
-    assert raw[:4] == bytes.fromhex("27bdFED0")
+    # The compiler now emits the entire 288-byte frame and packet setup.
+    assert raw[:46*4] == fitted[:46*4]
+    assert raw[172*4:] == fitted[172*4:]
     assert fitted[:4] == bytes.fromhex("27bdFEE0")
-    assert raw[33*4:42*4] == fitted[33*4:42*4]
+    assert raw[-4:] == bytes.fromhex("27BD0120")
     # Both calls pass sp + 0xBC in the twelfth argument slot at sp + 0x2C.
     assert raw[148*4:150*4] == bytes.fromhex("27AD00BC AFAD002C")
     assert fitted[148*4:150*4] == bytes.fromhex("27AC00BC AFAC002C")
@@ -59,7 +60,7 @@ def verify():
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
     changes = {i for i in range(0, 784, 4)
                if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)}
-    assert len(changes) == len(rows) == 63
+    assert len(changes) == len(rows) == 50
     assert changes == {int(row["offset"], 0) for row in rows}
     for row in rows:
         i = int(row["offset"], 0)
@@ -68,7 +69,7 @@ def verify():
         for mapping, field in ((refs, "expected_relocations"), (bindings, "replacement_relocations")):
             assert mapping.get(i, []) == ([] if row[field] == "-" else [tuple(row[field].split(":"))])
     assert b"".join(w.to_bytes(4, "big") for w in bound_blob(fitted, bindings, symbols)) == slot
-    print("Actor burst passed both caller checks, 63 guards, relocations and linked US bytes.")
+    print("Actor burst passed both caller checks, 50 guards, relocations and linked US bytes.")
 
 
 if __name__ == "__main__":
