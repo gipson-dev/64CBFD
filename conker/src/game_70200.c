@@ -332,7 +332,7 @@ Gfx *func_15043384(Gfx *commands) {
                     commands = func_151ED430(commands, (u8 *)&D_80090060, entry->x, entry->y,
                                              icon[-1].columns, icon[-1].rows, scale, 0);
                     pulse = ((u32)D_800BE9AC << 1) & 127;
-                    if (pulse >= 64) {
+                    if ((pulse >= 64) != 0) {
                         pulse = 127 - pulse;
                     }
                     pulse = (entry->alpha * (pulse + pulse + pulse + 63)) >> 8;

@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game sky and text registers - 2026-12-29
+
+[Note 4977](WORKING_NOTES/4977-game-sky-and-text-registers-20261229.md) removes 50 guard rows from drawSkyTileBatch and 47 from drawQueuedTextAndIcons. Game uses 67,887 rows and the project uses 74,932. All 5,919 converted functions match retail at link time.
+
 ## Game paired emitter registers - 2026-12-29
 
 [Note 4976](WORKING_NOTES/4976-game-paired-emitter-registers-20261229.md) reduces emitPairedActorEffect from 335 guards to 280. Game uses 67,984 rows and the project uses 75,029. All 5,919 converted functions match retail at link time.

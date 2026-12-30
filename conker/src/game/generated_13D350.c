@@ -403,7 +403,7 @@ Gfx *func_15110CFC(Gfx *dl, Vtx **buffer, s32 base, s32 unused, s32 layer, u32 w
                     continue;
                 rows = height / stepY;
                 id = col * rows + base + row;
-                if (D_800DBEAC && D_800B0DF0[9] == 1 && face == 2 && row >= 4 && row < 7 && col >= 2 &&
+                if (D_800DBEAC && D_800B0DF0[9] == 1 && (face == 2) != 0 && row >= 4 && row < 7 && col >= 2 &&
                     col < 4) {
                     id = (col * 3 + row - 10) + (s32)D_1673;
                 }

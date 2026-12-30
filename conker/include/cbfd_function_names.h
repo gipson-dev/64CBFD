@@ -15,6 +15,7 @@
 #define func_150DD640 drawEffectTrail
 #define func_150642AC selectPlayerAction
 #define func_150FB8C0 emitPairedActorEffect
+#define func_15110CFC drawSkyTileBatch
 #define func_1501CE54 updateSequenceRecordMaximum
 #define func_15029BB8 handleFinalSequenceEvent
 #define func_150EBEC0 emitJointRayEffects
