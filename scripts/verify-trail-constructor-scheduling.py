@@ -1,4 +1,4 @@
-"""Check the current trail constructor, its packet ABI and remaining schedule."""
+"""Check the current trail constructor, its packet ABI and direct retail match."""
 import csv
 import shlex
 import struct
@@ -34,14 +34,7 @@ def verify(folder):
     assert refs == fitted_refs and len(refs) == 10
     with (C / "retail_word_patches.us.csv").open() as file:
         guards = [r for r in csv.DictReader(file) if r["function"] == NAME]
-    changed = list(range(130, 135))
-    assert [int(r["offset"], 0) for r in guards] == [i * 4 for i in changed]
-    rebuilt = bytearray(before)
-    for i, row in zip(changed, guards):
-        assert i * 4 not in refs
-        assert struct.unpack_from(">I", before, i * 4)[0] == int(row["expected"], 0)
-        struct.pack_into(">I", rebuilt, i * 4, int(row["replacement"], 0))
-    assert bytes(rebuilt) == after
+    assert not guards and before == after
 
     elf = (C / "build/conker.us.elf").read_bytes()
     symbols = {n: r[1] for _, n, r, _ in symbol_rows(elf) if n}
@@ -52,7 +45,7 @@ def verify(folder):
     assert original == struct.unpack_from(">144I", elf, pos)
     assert original == tuple(bound_blob(after, refs, symbols, elf_order=True))
     natural = list(bound_blob(before, refs, symbols, elf_order=True))
-    assert [i for i, w in enumerate(original) if natural[i] != w] == changed
+    assert tuple(natural) == original
 
     owner = (C / SOURCE).read_text()
     start = owner.index("u8 *" + NAME + "(void *position")

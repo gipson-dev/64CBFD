@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game direct trail, blit and window matches - 2026-12-30
+
+[Note 5052](WORKING_NOTES/5052-game-direct-trail-blit-window-20261230.md) removes the last ten guards across three Game functions. Game now has 4,460 of 5,246 converted functions guard-free (85.02%). Game uses 65,769 rows and the project uses 72,681. All 5,919 converted functions match retail at link time.
+
 ## Game attachment subtype exits - 2026-12-30
 
 [Note 5051](WORKING_NOTES/5051-game-attachment-subtype-exits-20261230.md) removes thirteen guards from `func_1518A094`. Game uses 65,779 rows and the project uses 72,691. All 5,919 converted functions match retail at link time.

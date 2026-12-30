@@ -67,6 +67,9 @@ TextWindow *func_1516A7B0(u32 id, s32 player, s32 mode, u32 value, TextRequest *
     w = func_15167A68(0x51, 0, 0x74, 0, owner, 2);
     if (w != NULL) {
         if (!direct) {
+            /* IDO folds this jump and preserves the retail instruction order. */
+            goto selectTextBank;
+selectTextBank:
             if (id >= 256) r = (TextRequest *)D_800DD258[id - 256].text;
             else {
                 r = (TextRequest *)D_800DD254[id].text;

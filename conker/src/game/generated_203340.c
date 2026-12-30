@@ -26,6 +26,9 @@ Gfx *func_151D5E90(Gfx *gfx, u32 texture_address, u32 unused0, u32 unused1) {
     u32 columns;
 
     gDPPipeSync(gfx++);
+    /* IDO folds this jump and preserves the retail instruction order. */
+    goto configureTileBlit;
+configureTileBlit:
     gDPSetCombineMode(gfx++, G_CC_DECALRGBA, G_CC_DECALRGBA);
     gDPSetOtherMode(gfx++, G_PM_NPRIMITIVE | G_CYC_1CYCLE | G_TP_NONE |
         G_TD_CLAMP | G_TL_TILE | G_TT_NONE | G_TF_POINT | G_TC_FILT |

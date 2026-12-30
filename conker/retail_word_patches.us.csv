@@ -15790,11 +15790,6 @@ game_14FF90,func_15123070,0x088,0x46105001,0x46128001,-,-,Normalize camera headi
 game_14FF90,func_15123070,0x0E0,0x46020480,0x46020100,-,-,Normalize camera heading float-register scheduling,,,false
 game_14FF90,func_15123070,0x0E4,0xE4F20390,0xE4E40390,-,-,Normalize camera heading float-register scheduling,,,false
 game_14FF90,func_15123070,0x0F8,0x46020480,0x46020100,-,-,Normalize camera heading float-register scheduling,,,false
-game_2062D0,func_151DA6F8,0x208,0x10400008,0x00401825,-,-,Normalize constructor result and payload-copy schedule,,,false
-game_2062D0,func_151DA6F8,0x20C,0x00401825,0x10400007,-,-,Normalize constructor result and payload-copy schedule,,,false
-game_2062D0,func_151DA6F8,0x210,0x8C440098,0x27A50084,-,-,Normalize constructor result and payload-copy schedule,,,false
-game_2062D0,func_151DA6F8,0x214,0xAFA200CC,0x8C640098,-,-,Normalize constructor result and payload-copy schedule,,,false
-game_2062D0,func_151DA6F8,0x218,0x27A50084,0xAFA300CC,-,-,Normalize constructor result and payload-copy schedule,,,false
 game_77AD0,func_1504A620,0x000,0x44807000,0x44800000,-,-,Normalize logarithm approximation compiler allocation and schedule,,,false
 game_77AD0,func_1504A620,0x008,0x460E603C,0x4600603C,-,-,Normalize logarithm approximation compiler allocation and schedule,,,false
 game_77AD0,func_1504A620,0x010,0x45020004,0x45020005,-,-,Normalize logarithm approximation compiler allocation and schedule,,,false
@@ -29638,8 +29633,6 @@ generated_1A0E60,func_151739B0,0x25c,0x8e380008,0x8e180008,-,-,Normalize proved 
 generated_1A0E60,func_151739B0,0x260,0x178082a,0x138082a,-,-,Normalize proved two-sided independent schedules and register allocation,,,false
 generated_1A0E60,func_151739B0,0x274,0x2631000c,0x2610000c,-,-,Normalize proved two-sided independent schedules and register allocation,,,false
 generated_1A0E60,func_151739B0,0x27c,0x8e380008,0x8e180008,-,-,Normalize proved two-sided independent schedules and register allocation,,,false
-generated_203340,func_151D5E90,0x144,0xAFA3008C,0xAFA50084,-,-,Normalize independent framebuffer-tile row and height stack spills,,,false
-generated_203340,func_151D5E90,0x148,0xAFA50084,0xAFA3008C,-,-,Normalize independent framebuffer-tile row and height stack spills,,,false
 generated_18A8F0,func_1515D6D0,0x138,0x8C6E0000,0x8C790000,-,-,Normalize closed coefficient-packing temporary register allocation,,,false
 generated_18A8F0,func_1515D6D0,0x13c,0x8C6A0004,0x8C6C0004,-,-,Normalize closed coefficient-packing temporary register allocation,,,false
 generated_18A8F0,func_1515D6D0,0x144,0x000ECC00,0x00194C00,-,-,Normalize closed coefficient-packing temporary register allocation,,,false
@@ -38170,9 +38163,6 @@ generated_1E0560,func_151B3FDC,0x278,0xC7A40108,0x46045200,-,-,Advance point poi
 generated_1E0560,func_151B3FDC,0x27C,0x46045200,0xE6080008,-,-,Advance point pointer after writing coordinates and schedule angle constant,,,false
 generated_1E0560,func_151B3FDC,0x280,0xE6080008,0xC4260004,-,R_MIPS_LO16:.rodata,Advance point pointer after writing coordinates and schedule angle constant,,,false
 generated_1E0560,func_151B3FDC,0x284,0xC4260004,0x26520018,R_MIPS_LO16:.rodata,-,Advance point pointer after writing coordinates and schedule angle constant,,,false
-generated_197C20,func_1516A7B0,0x054,0x2E010100,0x1460000F,-,-,Schedule bank comparison after direct-request branch,,,false
-generated_197C20,func_1516A7B0,0x058,0x1460000E,0x00609025,-,-,Schedule bank comparison after direct-request branch,,,false
-generated_197C20,func_1516A7B0,0x05C,0x00609025,0x2E010100,-,-,Schedule bank comparison after direct-request branch,,,false
 generated_176A00,func_1514B364,0x02C,0x27A40188,0xADC10000,-,-,Schedule probe arguments and flash initialization with f0 and f2 exchanged,,,false
 generated_176A00,func_1514B364,0x030,0xADC10000,0x8E190004,-,-,Schedule probe arguments and flash initialization with f0 and f2 exchanged,,,false
 generated_176A00,func_1514B364,0x034,0x8E190004,0xADD90004,-,-,Schedule probe arguments and flash initialization with f0 and f2 exchanged,,,false

@@ -809,6 +809,9 @@ u8 *func_151DA6F8(void *position, void *velocity, f32 scale, s16 duration,
     created = func_15147DA0(&request, &descriptor, 16, 1, 0, 0,
         firstFlag, secondFlag, 0, fadeFlag, fadeAlpha, &render,
         extraBytes, channel, context);
+    /* IDO folds this jump and preserves the retail instruction order. */
+    goto checkTrailAllocation;
+checkTrailAllocation:
     if (created != NULL) {
         memcpy(*(u8 **)(created + 0x98) + 0x48, packet.bytes, sizeof(packet.bytes));
     }
