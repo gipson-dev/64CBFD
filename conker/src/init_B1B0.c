@@ -119,26 +119,27 @@ struct137 *func_1000B2F4(s32 arg0) {
     return NULL;
 }
 
-void func_1000B3D4(struct00 *arg0, struct151 *volatile arg1) {
+void func_1000B3D4(struct00 *incoming, struct151 *volatile channel) {
     s32 i;
     struct00 *child;
     struct151 *parent;
     struct151 **slot;
     struct151 *allocated;
 
-    parent = arg1;
+    parent = channel;
     allocated = NULL;
     i = 0;
     if (parent != NULL) {
         child = parent->unk60;
-        if ((child != NULL) && (arg0 != child)) {
-            if (arg0->unk4 == child->unk4) {
-                arg0->unk4 = -1;
+        /* A duplicate ID rejects the incoming child. A different ID replaces the old one. */
+        if (child && ((incoming != child) != 0)) {
+            if (child->unk4 == incoming->unk4) {
+                incoming->unk4 = -1;
                 return;
             }
             child->unk4 = -1;
         }
-        arg1->unk60 = arg0;
+        channel->unk60 = incoming;
         return;
     }
 
@@ -149,11 +150,11 @@ void func_1000B3D4(struct00 *arg0, struct151 *volatile arg1) {
             allocated = (struct151 *)func_1000B2F4(0);
             if (allocated != NULL) {
                 allocated->unk0 = i;
-                allocated->unk60 = arg0;
+                allocated->unk60 = incoming;
                 *slot = allocated;
                 goto next;
             } else {
-                arg0->unk4 = -1;
+                incoming->unk4 = -1;
                 return;
             }
         }
@@ -166,7 +167,7 @@ void func_1000B3D4(struct00 *arg0, struct151 *volatile arg1) {
                 func_1000B294(&(*slot)->unk60->unk0);
                 (*slot)->unk60->unk4 = -1;
                 (*slot)->unk60->unk0 = -1;
-                (*slot)->unk60 = arg0;
+                (*slot)->unk60 = incoming;
             }
         }
 next:

@@ -1,5 +1,9 @@
 # Update Log
 
+## Init channel attachment scheduling - 2026-12-29
+
+[Note 4991](WORKING_NOTES/4991-init-channel-attachment-scheduling-20261229.md) reduces attachAudioChannelChild from 28 guards to 3. Init uses 6,947 rows and the project uses 74,628. All 5,919 converted functions match retail at link time.
+
 ## Game finalizer and tracker scheduling - 2026-12-29
 
 [Note 4990](WORKING_NOTES/4990-game-finalizer-tracker-scheduling-20261229.md) removes eight actor finalizer guards and thirteen tracker guards. Game uses 67,681 rows and the project uses 74,653. All 5,919 converted functions match retail at link time.
