@@ -2535,6 +2535,7 @@ void func_15191980(OwnerEventRecord15191980 *record,
 void func_15191A84(OwnerEventRecord15191A84 *record,
                    OwnerEvent15191980 *volatile event, s32 rawCommand) {
     OwnerEvent15191980 *forwarded;
+    u8 **ownerSlot = &record->owner;
 
     if (((u8 *)&rawCommand)[3] == 0x0C ||
         ((u8 *)&rawCommand)[3] == 0x0E ||
@@ -2559,12 +2560,16 @@ void func_15191A84(OwnerEventRecord15191A84 *record,
             u8 flags = record->flags;
 
             record->timer = 100;
+            /* Finish the timer store before enabling the timed state. */
+            goto enableTimer;
+enableTimer:
             record->flags = flags | 1;
         }
         return;
     }
+    /* The owner ID immediately follows the owner pointer in this record. */
     func_15169850((s32)forwarded, ((volatile u8 *)&rawCommand)[3],
-                  (s32)&record->owner, (s32)&record->ownerId, (s32)record);
+                  (s32)ownerSlot, (s32)(ownerSlot + 1), (s32)record);
 }
 
 void func_15191B8C(s32 arg0, u8 arg1) {

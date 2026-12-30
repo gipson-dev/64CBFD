@@ -40,13 +40,21 @@ def replay(words, linked, body):
             cls.raw = list(words)
             cls.fitted = list(struct.unpack(">66I", linked))
             # The original mutation templates refer to the old comparison order.
-            # Keep their negative bodies frozen and replace only the positive case.
+            # Retain those controls and test the current forwarding and timer expressions too.
             negative = suite.controls()
             cls.addClassCleanup(setattr, suite, "controls", suite.controls)
             cls.addClassCleanup(setattr, suite.candidate, "SELECTED", suite.candidate.SELECTED)
-            suite.controls = lambda: negative
             # The fixture's release stub takes the concrete record pointer.
             suite.candidate.SELECTED = "typedef OwnerEventRecord15191A84 struct102;\n" + body
+            for label, original, mutation in (
+                ("wrong-id-slot", "ownerSlot + 1", "ownerSlot + 0"),
+                ("current-timer", "record->timer = 100", "record->timer = 99"),
+                ("clear-enable", "flags | 1", "flags & ~1"),
+            ):
+                if body.count(original) != 1 or label in negative:
+                    raise ValueError(f"Review owner release control {label}")
+                negative[label] = suite.candidate.SELECTED.replace(original, mutation)
+            suite.controls = lambda: negative
 
         def receipt(self, name, value):
             print(name, value)
@@ -78,10 +86,10 @@ def main():
         raise ValueError("Unexpected compiler extent or relocation count")
     if refs != match.BINDINGS:
         raise ValueError("Unexpected release or forward bindings")
-    if hashlib.sha256(raw).hexdigest() != "8489d967533952035a1261ad87316acb747348637c7b63cb0393c9a53e603ffe":
+    if hashlib.sha256(raw).hexdigest() != "90d2b6adce19ab786a7b5f7384269da68a1a4ef943d22ccee3fa24bfb86de77e":
         raise ValueError("Requalify the changed compiler schedule")
     delta = {i for i in range(0, SIZE, 4) if raw[i:i+4] != fitted[i:i+4]}
-    if (len(delta) != 34 or len(delta) != len(rows)
+    if (len(delta) != 29 or len(delta) != len(rows)
             or delta != {int(row["offset"], 0) for row in rows}):
         raise ValueError("Unexpected owner event guard coverage")
     for row in rows:

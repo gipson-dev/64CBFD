@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game owner release scheduling - 2026-12-30
+
+[Note 5046](WORKING_NOTES/5046-game-owner-release-scheduling-20261230.md) removes five guards from `func_15191A84`. Game uses 65,911 rows and the project uses 72,823. All 5,919 converted functions match retail at link time.
+
 ## Game region particles direct match - 2026-12-30
 
 [Note 5045](WORKING_NOTES/5045-game-region-particles-direct-20261230.md) removes all 33 guards from `func_151A5660`. Game uses 65,916 rows and the project uses 72,828. All 5,919 converted functions match retail at link time.
