@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game transition particle pairs - 2026-12-29
+
+[Note 4965](WORKING_NOTES/4965-game-transition-particle-pairs-20261229.md) reduces emitTransitionEffects from 58 guards to 55. Game uses 68,476 rows and the project uses 75,521. All 5,919 converted functions match retail at link time.
+
 ## Game bone hit trail pairs - 2026-12-29
 
 [Note 4964](WORKING_NOTES/4964-game-bone-hit-trail-pairs-20261229.md) reduces emitBoneGroundHitAndTrail from 18 guards to 15. Game uses 68,479 rows and the project uses 75,524. All 5,919 converted functions match retail at link time.

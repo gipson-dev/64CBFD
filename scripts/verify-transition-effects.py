@@ -59,8 +59,12 @@ def verify():
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
     changes = {i for i in range(0, 1908, 4)
                if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)}
-    assert len(changes) == len(rows) == 58
+    assert len(changes) == len(rows) == 55
     assert raw[1480:1492] == fitted[1480:1492] == bytes.fromhex('A3AE00D0 A3AD00D1 A3AF00B0')
+    # Paired particle fields keep these three instructions direct under IDO.
+    for index, expected in ((366, "240A0055"), (374, "A7AC00D6"), (376, "A3B900D2")):
+        offset = 4 * index
+        assert offset not in changes and raw[offset:offset+4] == bytes.fromhex(expected)
     assert changes == {int(row["offset"], 0) for row in rows}
     for row in rows:
         i = int(row["offset"], 0)
@@ -69,7 +73,7 @@ def verify():
         for mapping, field in ((refs, "expected_relocations"), (bindings, "replacement_relocations")):
             assert mapping.get(i, []) == ([] if row[field] == "-" else [tuple(row[field].split(":"))])
     assert b"".join(w.to_bytes(4, "big") for w in bound_blob(fitted, bindings, symbols)) == slot
-    print("Transition effects passed caller check, 58 guards, relocations and linked US bytes.")
+    print("Transition effects passed caller check, 55 guards, relocations and linked US bytes.")
 
 
 if __name__ == "__main__":

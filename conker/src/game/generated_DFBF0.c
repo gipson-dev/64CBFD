@@ -259,12 +259,9 @@ void func_150B2740(u8 index, u8 slot) {
     packet.fields.field30 = 2;
     packet.fields.field31 = 5;
     packet.fields.field10 = 4;
-    packet.fields.field36 = 30;
-    packet.fields.field1C = 6;
-    packet.fields.field32 = 5;
-    packet.fields.field33 = 51;
-    packet.fields.field34 = 3;
-    packet.fields.field35 = 85;
+    packet.fields.field36 = 30; packet.fields.field1C = 6;
+    packet.fields.field32 = 5; packet.fields.field33 = 51;
+    packet.fields.field34 = 3; packet.fields.field35 = 85;
     packet.fields.field20 = D_8009FB78;
     packet.fields.field2C = 47.0f;
     packet.fields.field28 = D_8009FB7C;
