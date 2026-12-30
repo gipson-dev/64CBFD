@@ -294,7 +294,8 @@ void func_15034F30(u8 *actor, u8 *record, volatile s32 mode, Mtx *input,
     firstMode = mode;
     if (firstMode == 1) goto primary;
     offset = mode;
-    if (firstMode != 0) goto secondary_check;
+    /* Explicit mode test keeps IDO temporary register allocation. */
+    if ((firstMode != 0) != 0) goto secondary_check;
 primary:
     {
         reflection[1][1] = -1.0f;
