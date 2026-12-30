@@ -1439,5 +1439,6 @@
 #define func_1506BF5C dispatchAnimationSound
 #define func_1519D9F4 drawHorizontalAttachmentStrip
 #define func_15003570 scanResourceHeaderExtents
+#define func_151CB110 drawFramebufferLens
 
 #endif

@@ -1596,6 +1596,9 @@ void func_151CB110(FrameEffectNode1515FDA0 *node, void *framebuffer) {
     i = 0;
     source = lens->column + lens->rowOffset;
     for (offset = 0; i < 24; i++, offset += 24) {
+        /* IDO folds this jump and preserves the retail instruction order. */
+        goto copyTileRow;
+copyTileRow:
         memcpy(lens->tile + offset, (u16 *)framebuffer + source, 48);
         source += D_800BE620;
     }

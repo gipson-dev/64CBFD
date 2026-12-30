@@ -1,5 +1,9 @@
 # Update Log
 
+## Game framebuffer lens schedule - 2026-12-30
+
+[Note 5072](WORKING_NOTES/5072-game-framebuffer-lens-schedule-20261230.md) removes eight modifying guards from `drawFramebufferLens`. Game now uses 65,451 guard rows and the project uses 72,339. All 5,919 converted functions match retail at link time.
+
 ## Game resource header schedule - 2026-12-30
 
 [Note 5071](WORKING_NOTES/5071-game-resource-header-schedule-20261230.md) removes 5 modifying guards from `scanResourceHeaderExtents`. Game now uses 65,459 guard rows and the project uses 72,347. All 5,919 converted functions match retail at link time.
