@@ -714,8 +714,6 @@ init_B1B0,func_1000C7E8,0x118,0x4600828D,0x4600120D,-,-,Normalize the recovered 
 init_B1B0,func_1000C7E8,0x11C,0x46006406,0x46009086,-,-,Normalize the recovered spatial-volume callback to retail register allocation and instruction schedule,,,false
 init_B1B0,func_1000C7E8,0x120,0x4600828D,0x4600120D,-,-,Normalize the recovered spatial-volume callback to retail register allocation and instruction schedule,,,false
 init_B1B0,func_1000C7E8,0x12C,0x44055000,0x44054000,-,-,Normalize the recovered spatial-volume callback to retail register allocation and instruction schedule,,,false
-init_B1B0,func_1000E934,0x094,0xAC500000,0x24420010,-,-,Preserve channel cursor and store order,,,false
-init_B1B0,func_1000E934,0x09C,0x24420010,0xAC50FFF0,-,-,Preserve channel cursor and store order,,,false
 init_B1B0,func_1000E934,0x0BC,0x24A50004,0x2E610003,-,-,Preserve channel comparison and state cursor order,,,false
 init_B1B0,func_1000E934,0x0E0,0x2E610003,0x24A50004,-,-,Preserve channel comparison and state cursor order,,,false
 init_EB00,func_10011310,0x000,0x27BDFFC0,0x27BDFFC0,-,-,Normalize retail record compaction and anchor one compiler-elided scheduling word,0xAFBF003C,-,false

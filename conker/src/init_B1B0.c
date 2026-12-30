@@ -1783,8 +1783,12 @@ fillChannelSlots:
             cursor100[2] = value100;
             cursor8000[3] = value8000;
             cursor100[3] = value100;
-            cursor100 += 4;
+
             cursor8000 += 4;
+            cursor100 += 4;
+            /* Advance both cursors before filling the first pair. */
+            goto fillFirstPair;
+fillFirstPair:
             cursor8000[-4] = value8000;
             cursor100[-4] = value100;
         } while (slot != bound);

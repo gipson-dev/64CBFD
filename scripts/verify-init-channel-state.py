@@ -35,18 +35,17 @@ def images(tmp):
     assert code[176:184] == fitted[176:184] == bytes.fromhex('afa500448fa50044')
     with (GAME / 'retail_word_patches.us.csv').open(newline='') as stream:
         guards = {int(r['offset'], 16) for r in csv.DictReader(stream) if r['function'] == NAME}
-    # Only the first slot store and the loop comparison exchange places
-    # with independent cursor increments.
-    assert guards == {0x94, 0x9C, 0xBC, 0xE0}
-    for offset, word in [(0x94, 0xAC500000), (0x9C, 0x24420010),
-                         (0xBC, 0x24A50004), (0xE0, 0x2E610003)]:
+    # Only the comparison and independent state cursor increment swap.
+    assert guards == {0xBC, 0xE0}
+    for offset, word in [(0xBC, 0x24A50004), (0xE0, 0x2E610003)]:
         assert code[offset:offset+4] == struct.pack('>I', word)
     # All six table addresses and the channel reset must now match before fitting.
     assert refs == sites
     assert code[:0x60] == fitted[:0x60]
     assert not guards.intersection(refs)
-    # The bound and two cursor increments must come directly from IDO.
-    for offset, word in [(0x60, 0x24120010), (0x98, 0x24630010), (0xD0, 0x27DE0004)]:
+    # The bound, slot store and cursor increments must come directly from IDO.
+    for offset, word in [(0x60, 0x24120010), (0x94, 0x24420010), (0x98, 0x24630010),
+                         (0x9C, 0xAC50FFF0), (0xD0, 0x27DE0004)]:
         assert code[offset:offset+4] == fitted[offset:offset+4] == struct.pack('>I', word)
     assert guards == {i for i in range(0, 352, 4)
                       if code[i:i+4] != fitted[i:i+4] or refs.get(i) != sites.get(i)}

@@ -1,5 +1,9 @@
 # Update Log
 
+## Init channel slot order - 2026-12-30
+
+[Note 5102](WORKING_NOTES/5102-init-channel-slot-order-20261230.md) removes two guards from `initializeAudioChannelState`. Init now has 6,886 guard rows. Across all sections 71,744 rows remain, with 5,101 guard-free matches and 818 guarded matches.
+
 ## Game timed scale direct match - 2026-12-30
 
 [Note 5101](WORKING_NOTES/5101-game-timed-scale-direct-20261230.md) removes all seven guards from `updateTimedScale`. Game has 4,477 guard-free matches and 64,858 guard rows. Overall, 5,101 functions match without guards and 71,746 guard rows remain. All 5,919 converted functions match at link time.
