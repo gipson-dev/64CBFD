@@ -1443,5 +1443,6 @@
 #define func_15126378 updateAimCamera
 #define func_150B4710 drawParticleRingRibbon
 #define func_15186794 drawActorShadows
+#define func_150B0D20 emitOwnerEdgeParticles
 
 #endif

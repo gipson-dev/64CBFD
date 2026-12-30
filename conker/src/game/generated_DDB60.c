@@ -271,9 +271,12 @@ void func_150B0D20(u8 *record) {
     }
     if (active) {
         draw = func_150ADA68();
+        /* IDO folds the jump and keeps the payload base in s4. */
+        goto updateAccumulator;
+updateAccumulator:
         state->value += (D_8009F860[active] + draw * D_8009F868[active]) * D_800BE9A4;
         /* Retail reloads the accumulator before the first emission. */
-        if (((OwnerPayload *)(record + 0x28))->value > 1.0f) {
+        if (state->value > 1.0f) {
             if (!func_1515C0F8(owner, &motion)) motion = D_800A5480;
             func_1514373C(*(f32 *)(owner + 0x40) * 0.01745329238f, 1.0f, &forward[0], &forward[1]);
             side[0] = forward[1];

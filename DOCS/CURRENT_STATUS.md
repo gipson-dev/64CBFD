@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game edge emitter direct match - 2026-12-30
+
+[Note 5079](WORKING_NOTES/5079-game-edge-emitter-direct-20261230.md) removes the last guard from `emitOwnerEdgeParticles`. This raises the guard-free count to 4,464 in Game and 5,088 overall. Game now uses 65,345 guard rows and the project uses 72,233. All 5,919 converted functions match retail at link time.
+
 ## Game actor shadow schedule - 2026-12-30
 
 [Note 5078](WORKING_NOTES/5078-game-actor-shadow-schedule-20261230.md) removes 16 modifying guards from `drawActorShadows`. Game now uses 65,346 guard rows and the project uses 72,234. All 5,919 converted functions match retail at link time.
