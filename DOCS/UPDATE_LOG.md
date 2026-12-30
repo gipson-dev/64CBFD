@@ -1,5 +1,9 @@
 # Update Log
 
+## Game bone hit trail pairs - 2026-12-29
+
+[Note 4964](WORKING_NOTES/4964-game-bone-hit-trail-pairs-20261229.md) reduces emitBoneGroundHitAndTrail from 18 guards to 15. Game uses 68,479 rows and the project uses 75,524. All 5,919 converted functions match retail at link time.
+
 ## Game actor hit angle store - 2026-12-29
 
 [Note 4963](WORKING_NOTES/4963-game-actor-hit-angle-store-20261229.md) reduces createActorHitEffect from ten guards to nine. Game uses 68,482 rows and the project uses 75,527. All 5,919 converted functions match retail at link time.

@@ -594,14 +594,11 @@ void func_151AABC4(u8 *actor, u8 bone) {
             trail.radiusBase = D_800A8FD8;
             trail.radiusRange = D_800A8FDC;
             trail.requestSelectorRange = 1;
-            trail.durationBase = 30;
-            trail.durationRange = 20;
-            trail.modeBase = 155;
-            trail.modeRange = 100;
+            trail.durationBase = 30; trail.durationRange = 20;
+            trail.modeBase = 155; trail.modeRange = 100;
             trail.selector = selector;
             trail.opaqueChance = 0.0f;
-            trail.firstValue = 16;
-            trail.secondValue = 15;
+            trail.firstValue = 16; trail.secondValue = 15;
             trail.requestValue = 0;
             func_15153F18(&angles, &trail, (s32)&surface, 255, 1);
         }

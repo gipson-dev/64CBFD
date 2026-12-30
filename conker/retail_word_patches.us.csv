@@ -22746,12 +22746,9 @@ generated_1D6E80,func_151AABC4,0x148,0xA7AE005A,0x3C010000,-,R_MIPS_HI16:D_800A8
 generated_1D6E80,func_151AABC4,0x14C,0x3C010000,0xA7AE005A,R_MIPS_HI16:D_800A8FDC,-,Normalize proved private bone-hit descriptor initialization schedule,,,false
 generated_1D6E80,func_151AABC4,0x170,0x24080003,0x240B0001,-,-,Normalize proved private bone-hit descriptor initialization schedule,,,false
 generated_1D6E80,func_151AABC4,0x174,0x240B0001,0x240A001E,-,-,Normalize proved private bone-hit descriptor initialization schedule,,,false
-generated_1D6E80,func_151AABC4,0x178,0x240A001E,0x24090014,-,-,Normalize proved private bone-hit descriptor initialization schedule,,,false
-generated_1D6E80,func_151AABC4,0x17C,0x24090014,0x240C009B,-,-,Normalize proved private bone-hit descriptor initialization schedule,,,false
-generated_1D6E80,func_151AABC4,0x180,0x240C009B,0x240D0064,-,-,Normalize proved private bone-hit descriptor initialization schedule,,,false
-generated_1D6E80,func_151AABC4,0x184,0x240D0064,0x240F0010,-,-,Normalize proved private bone-hit descriptor initialization schedule,,,false
-generated_1D6E80,func_151AABC4,0x188,0x240F0010,0x2418000F,-,-,Normalize proved private bone-hit descriptor initialization schedule,,,false
-generated_1D6E80,func_151AABC4,0x18C,0x2418000F,0x24190001,-,-,Normalize proved private bone-hit descriptor initialization schedule,,,false
+generated_1D6E80,func_151AABC4,0x17C,0x240A001E,0x240C009B,-,-,Normalize proved private bone-hit descriptor initialization schedule,,,false
+generated_1D6E80,func_151AABC4,0x184,0x240C009B,0x240F0010,-,-,Normalize proved private bone-hit descriptor initialization schedule,,,false
+generated_1D6E80,func_151AABC4,0x18C,0x240F0010,0x24190001,-,-,Normalize proved private bone-hit descriptor initialization schedule,,,false
 generated_1D6E80,func_151AABC4,0x190,0x24190001,0xA7A0002C,-,-,Normalize proved private bone-hit descriptor initialization schedule,,,false
 generated_1D6E80,func_151AADF8,0x018,0x51C00007,0x51C00008,-,-,"Normalize proved ground-link early return, private homes and initialization schedule",,,false
 generated_1D6E80,func_151AADF8,0x02C,0x10000094,0xA04F0004,-,-,"Normalize proved ground-link early return, private homes and initialization schedule",,,false
