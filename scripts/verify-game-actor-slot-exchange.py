@@ -32,35 +32,9 @@ def verify(tmp):
         rows = [r for r in csv.DictReader(stream) if r["function"] == name]
 
     before = struct.unpack(">177I", code)
-    after = struct.unpack(">177I", padded)
-    # Camera byte offset and slot data use V0 and V1 in opposite roles.
-    fields = {28: (11,), 30: (21, 11), 33: (16, 11), 38: (21, 11),
-              40: (16, 11), 41: (21, 11), 42: (16, 11), 43: (21,),
-              52: (16,), 63: (16,), 75: (16,)}
-    ids = {81, 82, 89, 91, 94, 96, 99, 100, 107, 109, 112, 113, 118, 120, 125, 126}
-    expected = ids | fields.keys() | {128, 129, 134, 151}
-    assert [int(row["offset"], 0)//4 for row in rows] == sorted(expected)
-    for row in rows:
-        pos = int(row["offset"], 0)
-        i = pos // 4
-        word = before[i]
-        assert pos not in refs and word == int(row["expected"], 0)
-        if i in fields:
-            for shift in fields[i]:
-                assert (word >> shift) & 31 in (2, 3)
-                word ^= 1 << shift
-        elif i in ids:
-            assert word >> 26 in (35, 43) and (word >> 21) & 31 == 29
-            assert ((word >> 16) & 31, word & 65535) in ((10, 36), (9, 40))
-            word -= 4
-        else:
-            # T0 and A1 hold the stride and limit. Reverse the two initial loads.
-            if i in (128, 129):
-                word = before[257-i]
-            assert (word >> 16) & 31 in (5, 8)
-            word ^= (5 ^ 8) << 16
-        assert word == after[i] == int(row["replacement"], 0)
-    assert {i for i in range(177) if before[i] != after[i]} == expected
+    # Both camera/slot-data registers, the saved IDs and the loop
+    # constants must now come directly from the unpadded IDO object.
+    assert not rows and code == padded
     # The zero-based slot numbers now use retail offsets across every helper.
     for reg, offset in ((6, 48), (7, 44)):
         accesses = [w for w in before if w >> 26 in (35, 43) and (w >> 21) & 31 == 29
@@ -72,6 +46,7 @@ def verify(tmp):
     symbols = {n: row[1] for _, n, row, _ in symbol_rows(elf) if n}
     linked = struct.pack(">177I", *bound_blob(padded, bindings, symbols))
     pos = elf_slot_offset(elf, 0x15062800, len(code))
+    assert linked == struct.pack(">177I", *bound_blob(code, refs, symbols))
     assert linked == rom[0x8FCB0:0x8FF74] == elf[pos:pos+len(code)]
     caller = 0x1508EA84
     off = caller - 0x15000000 + 0x2D4B0

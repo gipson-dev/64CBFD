@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game direct actor slot exchange - 2026-12-30
+
+[Note 5054](WORKING_NOTES/5054-game-direct-actor-slot-exchange-20261230.md) removes the last 31 guards from `exchangeActorSlots`. Game now has 4,463 of 5,246 converted functions guard-free (85.07%). Game uses 65,720 rows and the project uses 72,632. All 5,919 converted functions match retail at link time.
+
 ## Game direct impact and projection matches - 2026-12-30
 
 [Note 5053](WORKING_NOTES/5053-game-direct-impact-projection-20261230.md) removes the last 18 guards across two Game functions. Game now has 4,462 of 5,246 converted functions guard-free (85.06%). Game uses 65,751 rows and the project uses 72,663. All 5,919 converted functions match retail at link time.

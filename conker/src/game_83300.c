@@ -4428,6 +4428,9 @@ void func_15062800(struct127 *src, struct127 *dst) {
     /* Restore both physical slot identities after exchanging the records. */
     srcSlot = src - D_800CC2D0;
     dstSlot = dst - D_800CC2D0;
+    /* IDO folds this boundary after computing both physical slots. */
+    goto restoreSlotIdentity;
+restoreSlotIdentity:
     dst->unk127 = dstSlot;
     dst->unique_id = dstSlot + 1;
     dst->unk13F = dstSlot;
@@ -4453,7 +4456,10 @@ void func_15062800(struct127 *src, struct127 *dst) {
     }
     func_150615DC(dst);
     for (i = 0; i < 25; i++) {
-        if ((u32)i != dstSlot && (u32)i != srcSlot && D_800CC2D0[i].interaction_state) {
+        if ((u32)i == dstSlot || (u32)i == srcSlot) {
+            continue;
+        }
+        if (D_800CC2D0[i].interaction_state) {
             s32 target = D_800CC2D0[i].unk65;
             if (target) {
                 target--;
