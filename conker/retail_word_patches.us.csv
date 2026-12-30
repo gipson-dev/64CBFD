@@ -29487,12 +29487,6 @@ generated_58F80,func_1502C1A4,0x3c,0x26310000,0x26730000,R_MIPS_LO16:D_800CC2D0,
 generated_58F80,func_1502C1A4,0x40,0x26730000,0x26F70000,R_MIPS_LO16:D_80082FA0,R_MIPS_LO16:D_800C3638,Preserve proved independent address order and result-store branch-delay schedule,,,false
 generated_58F80,func_1502C1A4,0x44,0x26F70000,0x27DE0000,R_MIPS_LO16:D_800C3638,R_MIPS_LO16:D_800C3656,Preserve proved independent address order and result-store branch-delay schedule,,,false
 generated_58F80,func_1502C1A4,0x48,0x27DE0000,0x26310000,R_MIPS_LO16:D_800C3656,R_MIPS_LO16:D_800CC2D0,Preserve proved independent address order and result-store branch-delay schedule,,,false
-generated_58F80,func_1502C1A4,0x5c,0x1040004D,0x1040004E,-,-,Preserve proved independent address order and result-store branch-delay schedule,,,false
-generated_58F80,func_1502C1A4,0x130,0x52400013,0x52400014,-,-,Preserve proved independent address order and result-store branch-delay schedule,,,false
-generated_58F80,func_1502C1A4,0x144,0x17000013,0x17000014,-,-,Preserve proved independent address order and result-store branch-delay schedule,,,false
-generated_58F80,func_1502C1A4,0x174,0x10000007,0xAE2202D4,-,-,Preserve proved independent address order and result-store branch-delay schedule,,,false
-generated_58F80,func_1502C1A4,0x178,0xAE2202D4,0x10000007,-,-,Preserve proved independent address order and result-store branch-delay schedule,0x00000000,-,false
-generated_58F80,func_1502C1A4,0x1a0,0x5628FFAE,0x5628FFAD,-,-,Preserve proved independent address order and result-store branch-delay schedule,,,false
 generated_1A89B0,func_1517DE5C,0x10,0x3C080000,0x3C020000,R_MIPS_HI16:D_800DDA90,R_MIPS_HI16:D_800DDA90,"Normalize proved register roles, pure address schedule and fixed record-field aliases",,,false
 generated_1A89B0,func_1517DE5C,0x14,0x25020000,0x24420000,R_MIPS_LO16:D_800DDA90,R_MIPS_LO16:D_800DDA90,"Normalize proved register roles, pure address schedule and fixed record-field aliases",,,false
 generated_1A89B0,func_1517DE5C,0x78,0x440A4000,0x44094000,-,-,"Normalize proved register roles, pure address schedule and fixed record-field aliases",,,false

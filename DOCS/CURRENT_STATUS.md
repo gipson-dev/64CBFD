@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game effect handle scheduling - 2026-12-30
+
+[Note 5040](WORKING_NOTES/5040-game-effect-handle-scheduling-20261230.md) removes six guards from `func_1502C1A4`. Game uses 66,013 rows and the project uses 72,925. All 5,919 converted functions match retail at link time.
+
 ## Game burst velocity scheduling - 2026-12-30
 
 [Note 5039](WORKING_NOTES/5039-game-burst-velocity-scheduling-20261230.md) removes all ten guards from `func_151A6F00`. Game uses 66,019 rows and the project uses 72,931. All 5,919 converted functions match retail at link time.

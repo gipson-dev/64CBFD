@@ -354,6 +354,10 @@ void func_1502C1A4(void) {
                         variant = 0;
                     }
                     actor->effect = func_1510D970(0, actor, mode, 0, variant);
+                    /* Keep the handle store before the branch past disposal. */
+                    goto finishCreation;
+finishCreation:
+                    ;
                 }
             } else if (actor->effect != NULL) {
                 func_1516972C(actor->effect);
