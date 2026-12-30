@@ -9,6 +9,7 @@
 #define func_151CFA4C emitActorPiecesAndSpray
 #define func_151D09A8 emitActorParticleTrail
 #define func_15021DB8 querySequenceActorFocus
+#define func_151E43DC updateMultiplayerResultsMenu
 #define func_1501CE54 updateSequenceRecordMaximum
 #define func_15029BB8 handleFinalSequenceEvent
 #define func_150EBEC0 emitJointRayEffects

@@ -1,5 +1,9 @@
 # Update Log
 
+## Game results replay loop - 2026-12-29
+
+[Note 4971](WORKING_NOTES/4971-game-results-replay-loop-20261229.md) reduces updateMultiplayerResultsMenu from 106 guards to 83. Game uses 68,391 rows and the project uses 75,436. All 5,919 converted functions match retail at link time.
+
 ## Game sequence actor focus - 2026-12-29
 
 [Note 4970](WORKING_NOTES/4970-game-sequence-actor-focus-20261229.md) reduces querySequenceActorFocus from 130 guards to 77. Game uses 68,414 rows and the project uses 75,459. All 5,919 converted functions match retail at link time.

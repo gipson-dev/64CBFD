@@ -2275,7 +2275,7 @@ void func_151E43DC(void) {
                         selection = 16 - destination;
                         characters = D_8008FE44;
                         index = destination + destination;
-                        for (; destination < selection; index++, destination++) {
+                        for (; (destination < selection) != 0; index++, destination++) {
                             D_8008FE44[destination] = characters[index];
                             D_800E0C00[destination] = teams[index];
                         }
