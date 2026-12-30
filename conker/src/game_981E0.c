@@ -776,7 +776,8 @@ struct127 *func_1506C460(f32 yaw, f32 horizontal, f32 vertical, f32 offset,
     /* Slot 25 is the fallback and does not count against the five-projectile limit. */
     count = 0;
     for (scan = D_800CC2D0; scan < &D_800CC2D0[25]; scan++) {
-        if (scan->interaction_state == 4) {
+        /* Keep the state test explicit for IDO register allocation. */
+        if ((scan->interaction_state == 4) != 0) {
             count++;
         }
     }

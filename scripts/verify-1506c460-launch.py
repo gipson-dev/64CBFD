@@ -289,5 +289,7 @@ if __name__ == "__main__":
     assert verify(retail, snapshots=expected) == len(expected) == 984
     assert verify(retail, compile_launch(), actual) == len(actual) == 984
     assert actual == expected
-    assert verify((GAME / "build/conker.us.bin").read_bytes()) == 984
+    production = []
+    assert verify((GAME / "build/conker.us.bin").read_bytes(), snapshots=production) == 984
+    assert production == expected
     print("984 launch cases passed for retail, raw IDO and production")
