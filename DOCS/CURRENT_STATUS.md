@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Game actor descriptor colors - 2026-12-30
+
+[Note 5121](WORKING_NOTES/5121-game-record-color-20261230.md) reduces `spawnActorFromDispatchRecord` from 211
+guard rows to 141. Game uses 64,092 of 70,978 rows. All 5,109 guard-free
+and 810 guarded functions match at link time.
+
 ## Game target steering - 2026-12-30
 
 [Note 5120](WORKING_NOTES/5120-game-steering-yaw-20261230.md) reduces `steerActorTowardTarget` from 152 guard rows

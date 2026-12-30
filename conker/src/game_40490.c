@@ -283,9 +283,10 @@ s32 func_150130B4(DispatchRecord40490 *record) {
     descriptor.zero08 = 0;
     descriptor.zero0C = 0;
     descriptor.model = D_8009658C[selector];
-    descriptor.color[0] = *(u32 *)((u8 *)record + 0x18);
-    descriptor.color[1] = *(u32 *)((u8 *)record + 0x18) >> 8;
-    descriptor.color[2] = *(u32 *)((u8 *)record + 0x18) >> 16;
+    /* Unpack the low three bytes in low-to-high order. */
+    descriptor.color[0] = (*(u32 *)((u8 *)record + 0x18)) & 0xFF;
+    descriptor.color[1] = (*(u32 *)((u8 *)record + 0x18) >> 8) & 0xFF;
+    descriptor.color[2] = (*(u32 *)((u8 *)record + 0x18) >> 16) & 0xFF;
     descriptor.color[3] = 255;
     descriptor.zero14 = descriptor.zero18 = 0.0f;
     descriptor.scale[0] = 1.0f;
