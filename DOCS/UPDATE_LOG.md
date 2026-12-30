@@ -1,5 +1,9 @@
 # Update Log
 
+## Game particle view address - 2026-12-30
+
+[Note 5107](WORKING_NOTES/5107-game-particle-view-address-20261230.md) removes 24 guards from `spawnConfigurableParticles`. The project now has 71,629 guard rows, including 64,743 in Game. All 5,103 guard-free and 816 guarded functions match at link time.
+
 ## Game effect dispatcher direct match - 2026-12-30
 
 [Note 5106](WORKING_NOTES/5106-game-effect-dispatch-direct-20261230.md) retires all 44 guards from `dispatchPooledEffect`. Game has 4,479 guard-free matches and 64,767 guard rows. Across all sections 5,103 functions match without guards, 816 use guards and 71,653 guard rows remain.

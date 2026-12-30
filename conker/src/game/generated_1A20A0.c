@@ -300,9 +300,9 @@ void func_15175390(s32 count, s32 slot, s32 x, s32 y, s32 z,
     }
     towardView = flags & 0x10000;
     if (towardView) {
-        relative.unk0 = (f32)x - *(f32 *)(D_800DBFF0 + (u32)view * 0x9A0 + 0x2F8);
-        relative.unk4 = (f32)y - *(f32 *)(D_800DBFF0 + (u32)view * 0x9A0 + 0x2FC);
-        relative.unk8 = (f32)z - *(f32 *)(D_800DBFF0 + (u32)view * 0x9A0 + 0x300);
+        relative.unk0 = (f32)x - *(f32 *)(D_800DBFF0 + 0x2F8 + (u32)view * 0x9A0);
+        relative.unk4 = (f32)y - *(f32 *)(D_800DBFF0 + 0x2FC + (u32)view * 0x9A0);
+        relative.unk8 = (f32)z - *(f32 *)(D_800DBFF0 + 0x300 + (u32)view * 0x9A0);
         heading = (s32)func_15048FC8(&relative);
     }
     i = 0;
