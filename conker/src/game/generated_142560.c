@@ -3955,8 +3955,8 @@ void func_1511F4D0(u8 *record) {
             second = 13;
             existing = packed;
         } else {
-            first = 0;
             second = 0;
+            first = 0;
             existing = *(s32 *)(record + 0x7C);
         }
     }

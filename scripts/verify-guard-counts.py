@@ -58,18 +58,19 @@ def summary(lines, stats):
     column = "Guarded / converted"
     if not lines[0].startswith(heading) or len(lines) != len(stats) + 2:
         raise ValueError("Unexpected byte-exact table")
-    existing = lines[0].split("|")[3].strip() == column
-    cells = [("Section", column), ("---", "---:")]
-    cells.extend((name, share(guarded, count, show_count=True))
-                 for name, count, guarded, _, _ in stats)
-    for line, (name, cell) in zip(lines, cells):
+    headers = [cell.strip() for cell in lines[0].split("|")]
+    if headers[-3:] != ["Address drift", "Still different", ""] or headers[3:-3] not in (
+        [], [column], [column, "Guard rows"]
+    ):
+        raise ValueError("Unexpected guard columns")
+    cells = [("Section", column, "Guard rows"), ("---", "---:", "---:")]
+    cells.extend((name, share(guarded, count, show_count=True), f"{rows:,}")
+                 for name, count, guarded, rows, _ in stats)
+    for line, (name, cell, rows) in zip(lines, cells):
         parts = line.split("|")
-        if len(parts) != (7 if existing else 6) or parts[1].strip() != name:
+        if len(parts) != len(headers) or parts[1].strip() != name:
             raise ValueError(f"Unexpected byte-exact row for {name}")
-        if existing:
-            parts[3] = f" {cell} "
-        else:
-            parts.insert(3, f" {cell} ")
+        parts[3:-3] = [f" {cell} ", f" {rows} "]
         yield "|".join(parts)
 
 
@@ -84,7 +85,7 @@ def details(stats):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write", action="store_true", help="update the guard column and guard table")
+    parser.add_argument("--write", action="store_true", help="update the guard columns and guard table")
     args = parser.parse_args()
     path = ROOT / "README.md"
     data = path.read_bytes()
