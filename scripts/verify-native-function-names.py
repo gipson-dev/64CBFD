@@ -41,11 +41,19 @@ def verify(tmp):
 
     assert compile_symbols(probe) == set(names.values())
     owners = {'generated_1A7260': ('15179DB0', '1517A1EC', '1517A3A0', '1517AB7C'),
+              'generated_1C2C60': ('15199C34', '1519A9A4'),
               'generated_1CA420': ('1519D240', '1519D454'),
               'generated_197120': ('1516A3F4',), 'ground_contact_effect': ('15192358',)}
     for unit, keys in owners.items():
         # Unrelated legacy callbacks in 1CA420 lack declarations or explicit returns.
         extra = ('-Wno-error=implicit-function-declaration', '-Wno-error=return-type') if unit == 'generated_1CA420' else ()
+        if unit == 'generated_1C2C60':
+            # Check symbols for this mixed owner. Its legacy routines still
+            # have implicit calls, unused padding and missing returns.
+            # Trail misses preserve unwritten vectors (notes 3503 and 3504).
+            extra = ('-Wno-error=implicit-function-declaration', '-Wno-error=return-type',
+                     '-Wno-error=maybe-uninitialized',
+                     '-Wno-error=unused-variable', '-fno-strict-aliasing')
         symbols = compile_symbols(GAME/'src/game'/(unit+'.c'), extra)
         for key in keys:
             assert names['func_'+key] in symbols and 'func_'+key not in symbols

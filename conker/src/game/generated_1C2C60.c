@@ -2471,7 +2471,7 @@ s32 func_1519A9A4(u8 *owner) {
                     point->length *= 1.0f - fraction;
                 }
                 while (*(s8 *)(owner + 45) != index) {
-                    if (++*(s8 *)(owner + 45) == owner[37]) owner[45] = 0;
+                    if (owner[37] == ++*(s8 *)(owner + 45)) owner[45] = 0;
                     --*(s8 *)(owner + 44);
                 }
                 profile->length = limit;
@@ -2484,7 +2484,7 @@ s32 func_1519A9A4(u8 *owner) {
         s32 index;
         threshold = profile->length * profile->fadeStart;
         range = profile->length - threshold;
-        inverse = 1 / range;
+        inverse = 1.0f / range;
         distance = 0.0f;
         index = *(s8 *)(owner + 46);
         do {
@@ -2547,7 +2547,7 @@ s32 func_1519A9A4(u8 *owner) {
                 distance += point->length;
                 if (distance >= target) {
                     found = 1;
-                    if (previous && 0.0f != point->length) {
+                    if (previous && 0 != point->length) {
                         fraction = (distance - target) / point->length;
                         position.x = point->position.x + (previous->position.x - point->position.x) * fraction;
                         position.y = point->position.y + (previous->position.y - point->position.y) * fraction;
@@ -2564,7 +2564,8 @@ s32 func_1519A9A4(u8 *owner) {
                 }
                 previous = point;
             } while (index != *(s8 *)(owner + 45) && !found);
-            request.field08 = request.field0C = 0;
+            request.field08 = 0;
+            request.field0C = 0;
             motion.damping = profile->damping;
             motion.endDamping = profile->endDamping;
             motion.field24 = profile->field8C;

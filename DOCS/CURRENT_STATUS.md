@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game trail opacity - 2026-12-30
+
+[Note 5018](WORKING_NOTES/5018-game-trail-opacity-20261230.md) reduces updateTrailSegmentsAndEmitChildren from 396 guard rows to 335. Game uses 66,384 rows and the project uses 73,296. All 5,919 converted functions match retail at link time.
+
 ## Game trail signed fields - 2026-12-30
 
 [Note 5017](WORKING_NOTES/5017-game-trail-signed-fields-20261230.md) reduces updateAttachedTrailFeed from 88 guard rows to 84. Game uses 66,445 rows and the project uses 73,357. All 5,919 converted functions match retail at link time.
