@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game category boundaries direct match - 2026-12-30
+
+[Note 5092](WORKING_NOTES/5092-game-category-boundaries-direct-20261230.md) removes all six guards from `buildCategoryHeightBoundaries`. Guard-free counts rise to 4,471 in Game and 5,095 overall. Game now uses 64,953 rows and the project uses 71,841. All 5,919 converted functions match at link time.
+
 ## Game menu orbit direct match - 2026-12-30
 
 [Note 5091](WORKING_NOTES/5091-game-menu-orbit-direct-20261230.md) removes all 102 guards from `updateMenuOrbitCamera`. Guard-free counts rise to 4,470 in Game and 5,094 overall. Game now uses 64,959 rows and the project uses 71,847. All 5,919 converted functions match at link time.

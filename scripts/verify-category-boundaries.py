@@ -60,14 +60,8 @@ def verify(out):
     assert len(code) == len(expected) == 448 and refs == bindings and len(refs) == 20
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [row for row in csv.DictReader(stream) if row["function"] == source.FUNCTION]
-    offsets = [i for i in range(0, 448, 4) if code[i:i+4] != expected[i:i+4]]
-    assert offsets == [4*i for i in (87, 88, 89, 90, 91, 92)]
-    assert offsets == [int(row["offset"], 0) for row in rows]
-    for at, row in zip(offsets, rows):
-        assert row["omit"] == "false" and not row["insert_after"]
-        for key, data in (("expected", code), ("replacement", expected)):
-            assert int(row[key], 0) == struct.unpack_from(">I", data, at)[0]
-            assert row[key + "_relocations"] == (":".join(refs[at][0]) if at in refs else "-")
+    assert not rows, "Category height boundaries must be guard-free"
+    assert code == expected
 
     test = CategoryBoundaryMatchTests()
     test.root, test.out = ROOT, out

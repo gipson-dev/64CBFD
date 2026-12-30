@@ -50,9 +50,10 @@ s32 func_15085BE8(void) {
     /* The compact list can skip empty categories between adjacent ranges. */
     for (i = 0; i < D_800D2358 - 1; i++) {
         current = D_800D237C[i];
-        next = D_800D237C[i + 1];
-        upper = maximum[current];
-        lower = minimum[next];
+        /* Sequence both bounds before storing their midpoint. */
+        next = D_800D237C[i + 1],
+        lower = minimum[next],
+        upper = maximum[current],
         D_800D2360[i] = (lower + upper) * 0.5f;
         if (lower < upper) {
             overlap = 1;
