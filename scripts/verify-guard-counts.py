@@ -74,13 +74,26 @@ def summary(lines, stats):
         yield "|".join(parts)
 
 
+def conversion(lines, stats):
+    heading = "| Section | Converted functions | Converted bytes |"
+    column = " Guard rows (% of all rows) |"
+    if len(lines) != len(stats) + 2 or lines[0] not in (heading, heading + column):
+        raise ValueError("Unexpected conversion table")
+    cells = [("Section", column), ("---", " ---: |")]
+    cells.extend((name, f" {share(total, stats[0][3])} |")
+                 for name, _, _, total, _ in stats)
+    for line, (name, value) in zip(lines, cells):
+        parts = line.split("|")
+        if len(parts) != len(lines[0].split("|")) or parts[1].strip() != name:
+            raise ValueError(f"Unexpected conversion row for {name}")
+        yield "|".join(parts[:4]) + "|" + value
+
+
 def details(stats):
-    yield "| Section | Guard-free matches | Guard rows (% of all rows) | Modifying | Check only |"
-    yield "| --- | ---: | ---: | ---: | ---: |"
-    all_rows = stats[0][3]
+    yield "| Section | Guard-free matches | Modifying | Check only |"
+    yield "| --- | ---: | ---: | ---: |"
     for name, count, guarded, total, changed in stats:
-        yield (f"| {name} | {share(count-guarded, count)} "
-               f"| {share(total, all_rows)} | {changed:,} | {total-changed:,} |")
+        yield f"| {name} | {share(count-guarded, count)} | {changed:,} | {total-changed:,} |"
 
 
 if __name__ == "__main__":
@@ -95,11 +108,16 @@ if __name__ == "__main__":
     first = data.index(b"| Section | Byte-exact |", data.index(b"## Status"))
     last = data.index(newline * 2, first)
     stats = list(counts())
+    begin = data.index(b"| Section | Converted functions |", data.index(b"## Status"))
+    end_conversion = data.index(newline * 2, begin)
+    rows = newline.join(line.encode() for line in conversion(data[begin:end_conversion].decode().splitlines(), stats))
+    print(rows.decode())
     top = newline.join(line.encode() for line in summary(data[first:last].decode().splitlines(), stats))
     bottom = newline.join(line.encode() for line in details(stats))
     print(top.decode())
     print(bottom.decode())
-    if top != data[first:last] or bottom != data[start:end]:
+    if rows != data[begin:end_conversion] or top != data[first:last] or bottom != data[start:end]:
         if not args.write:
             sys.exit("README guard counts differ. Review the tables and rerun with --write.")
-        path.write_bytes(data[:first] + top + data[last:start] + bottom + data[end:])
+        path.write_bytes(data[:begin] + rows + data[end_conversion:first] + top
+                         + data[last:start] + bottom + data[end:])

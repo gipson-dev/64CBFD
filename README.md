@@ -37,16 +37,17 @@ and cross-project boundaries are maintained separately in the
 
 Snapshot verified on 2026-12-30. "Converted" counts functions with C source.
 "Byte-exact" counts linked matches, including guarded matches.
-The guard bar shows the share of converted functions that use at least one guard.
-Guard rows count all entries for those functions, including check-only entries. See
+The first table shows each section's share of all guard rows, including check-only
+entries. The second shows the percentage of converted functions in each section
+that use at least one guard. See
 [Current Decomp Status](DOCS/CURRENT_STATUS.md) for the detailed handoff.
 
-| Section | Converted functions | Converted bytes |
-| --- | ---: | ---: |
-| Total | 5,919 / 6,051 (97.82%) | 96.92% |
-| Init | 492 / 539 (91.28%) | 92.53% |
-| Game | 5,246 / 5,330 (98.42%) | 97.24% |
-| Debugger | 181 / 182 (99.45%) | 99.19% |
+| Section | Converted functions | Converted bytes | Guard rows (% of all rows) |
+| --- | ---: | ---: | ---: |
+| Total | 5,919 / 6,051 (97.82%) | 96.92% | `[################]` 73,201 (100.00%) |
+| Init | 492 / 539 (91.28%) | 92.53% | `[#+--------------]` 6,912 (9.44%) |
+| Game | 5,246 / 5,330 (98.42%) | 97.24% | `[##############+-]` 66,289 (90.56%) |
+| Debugger | 181 / 182 (99.45%) | 99.19% | `[----------------]` 0 (0.00%) |
 
 | Section | Byte-exact | Guarded / converted | Guard rows | Address drift | Still different |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -57,22 +58,19 @@ Guard rows count all entries for those functions, including check-only entries. 
 
 ### Matching guards
 
-The bars below show the share of converted functions without guards in each
-section and the share of all guard rows that belong to that section.
-Each `#` represents 6.25 percentage points and
-`+` marks a partial segment.
-Each guarded function counts once, even when it has multiple entries in the
-[US word patch table](conker/retail_word_patches.us.csv).
+The bars below show the share of converted functions that match without guards.
+Each `#` in a guard bar represents 6.25 percentage points and `+` marks a partial segment.
+The [US word patch table](conker/retail_word_patches.us.csv) can contain multiple rows per function.
 Modifying rows replace a word or relocation, insert a word, or omit one.
 Check-only rows validate the existing output. [Verify the counts](scripts/verify-guard-counts.py)
 with `python scripts/verify-guard-counts.py` after generating US progress.
 
-| Section | Guard-free matches | Guard rows (% of all rows) | Modifying | Check only |
-| --- | ---: | ---: | ---: | ---: |
-| Total | `[#############+--]` 5,074 (85.72%) | `[################]` 73,201 (100.00%) | 70,350 | 2,851 |
-| Init | `[##############+-]` 442 (89.84%) | `[#+--------------]` 6,912 (9.44%) | 6,881 | 31 |
-| Game | `[#############+--]` 4,451 (84.85%) | `[##############+-]` 66,289 (90.56%) | 63,469 | 2,820 |
-| Debugger | `[################]` 181 (100.00%) | `[----------------]` 0 (0.00%) | 0 | 0 |
+| Section | Guard-free matches | Modifying | Check only |
+| --- | ---: | ---: | ---: |
+| Total | `[#############+--]` 5,074 (85.72%) | 70,350 | 2,851 |
+| Init | `[##############+-]` 442 (89.84%) | 6,881 | 31 |
+| Game | `[#############+--]` 4,451 (84.85%) | 63,469 | 2,820 |
+| Debugger | `[################]` 181 (100.00%) | 0 | 0 |
 
 ### Assembly retained in the US build
 
