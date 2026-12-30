@@ -1,4 +1,4 @@
-"""Check the weighted channel callbacks against its linked and retail US slots."""
+"""Check the weighted channel callbacks against their linked and retail US slots."""
 import csv
 from pathlib import Path
 import shlex
@@ -14,7 +14,7 @@ from tools.experiments.game_paired_ground_constructor_match import payload
 from tools.experiments.game_path_heading_turn_roles import bound_blob
 
 GAME = ROOT / "conker"
-NAMES = ("func_1500B8F4", "func_1500BAB8", "func_1500BC7C")
+NAMES = ("func_1500B1F4", "func_1500B8F4", "func_1500BAB8", "func_1500BC7C")
 OWNER = "build/src/game_36680.c.o"
 
 
@@ -34,30 +34,36 @@ def verify(tmp):
     for name in NAMES:
         raw, refs = payload(obj, name)
         fitted, bindings = payload(GAME / OWNER, name)
-        assert len(raw) == 456 and len(fitted) == 452
-        assert len(refs) == 5 and 404 not in refs
-        assert {(i - 4 if i > 404 else i): v for i, v in refs.items()} == bindings
-        words = list(struct.unpack(">114I", raw))
-        # Exchange the vertex cursor copy and weight increment around the branch.
-        assert (words[94], words[96], words[101]) == (0x00409825, 0x26100008, 0x8FA20060)
         rows = [row for row in guards if row["function"] == name]
-        assert [int(row["offset"], 0) for row in rows] == [376, 384, 404]
-        for row, index, replacement in zip(rows, (94, 96, 101), (96, 94, 101)):
-            assert int(row["expected"], 0) == words[index]
-            assert int(row["replacement"], 0) == words[replacement]
-            assert row["omit"] == ("true" if index == 101 else "false")
+        if name == "func_1500B1F4":
+            assert not rows and raw == fitted and len(raw) == 444
+            assert refs == bindings and len(refs) == 3
+            branch = 96
+        else:
+            assert len(raw) == 456 and len(fitted) == 452
+            assert len(refs) == 5 and 404 not in refs
+            assert {(i - 4 if i > 404 else i): v for i, v in refs.items()} == bindings
+            # Only C defines the zero-count return for the state callbacks.
+            row, = rows
+            assert int(row["offset"], 0) == 404 and row["omit"] == "true"
+            assert int(row["expected"], 0) == int(row["replacement"], 0) == 0x8FA20060
             assert row["expected_relocations"] == row["replacement_relocations"] == "-"
             assert not row["insert_after"] and not row["insert_after_relocations"]
-        words[94], words[96] = words[96], words[94]
-        del words[101]  # C defines the unused zero-count return.
-        assert struct.pack(">113I", *words) == fitted
+            assert raw[404:408] == bytes.fromhex("8fa20060")
+            assert raw[:404] + raw[408:] == fitted
+            branch = 95
+
+        # IDO advances weights before the branch and copies nextIndex in its delay slot.
+        advance, loop, copy = struct.unpack_from(">3I", raw, 4 * (branch - 1))
+        assert (advance, loop >> 26, copy) == (0x26100008, 5, 0x00409825)
+        size = len(fitted)
         address = int(name[5:], 16)
         assert symbols[name] == address
-        slot = elf_slot_offset(elf, address, 452)
+        slot = elf_slot_offset(elf, address, size)
         offset = 0x2D4B0 + address - 0x15000000
-        linked = struct.pack(">113I", *bound_blob(fitted, bindings, symbols))
-        assert linked == elf[slot:slot+452] == image[offset:offset+452]
-        print(name, "113 retail words, 2 replacements, 1 omission")
+        linked = struct.pack(f">{size // 4}I", *bound_blob(fitted, bindings, symbols))
+        assert linked == elf[slot:slot+size] == image[offset:offset+size]
+        print(name, size // 4, "retail words,", len(rows), "guards")
 
 
 if __name__ == "__main__":

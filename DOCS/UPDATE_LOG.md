@@ -1,5 +1,12 @@
 # Update Log
 
+## Vertex cursor scheduling - 2026-12-30
+
+[Note 5145](WORKING_NOTES/5145-game-vertex-cursor-scheduling-20261230.md) removes 94 more Game rows. The interpolated vertex
+emitter now matches directly. Three state callbacks retain one omission
+each. Game has 4,492 guard-free matches and 63,228 rows across 754 guarded
+functions. Overall 5,116 match without guards and 803 use 70,114 rows.
+
 ## Weighted channel callbacks - 2026-12-30
 
 [Note 5144](WORKING_NOTES/5144-game-weighted-channel-states-20261230.md) removes 261 Game guard rows. Each of the three

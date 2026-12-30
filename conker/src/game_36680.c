@@ -735,6 +735,14 @@ s32 sequence;
     return index + 1;
 }
 
+/* Interpolate along the first edge, then toward the third point.
+ * IDO shares the repeated edge expression within each coordinate.
+ * Use only stable point and weight pointers during a single submission. */
+#define CHANNEL_EDGE(axis) \
+    ((f32)first[axis] + (*weights)[0] * (f32)(second[axis] - first[axis]))
+#define CHANNEL_COORD(axis) \
+    (CHANNEL_EDGE(axis) + (*weights)[1] * ((f32)third[axis] - CHANNEL_EDGE(axis)))
+
 /* Emit weighted vertices from three points, advancing the vertex index.
  * The callback descriptor supplies count (0..12) and three signed xyz points.
  * Preserve the retail nonzero/equality loop and reload points after each emit.
@@ -743,35 +751,31 @@ s32 sequence;
  */
 s32 func_1500B1F4(s16 count, u8 flags, s32 channel, s32 texture,
                    s32 vertexIndex, const s16 *const points[3]) {
+    s32 nextIndex;
     u32 index = 0;
+    s32 activeChannel = channel;
+    u32 limit = count;
+    s32 material = texture;
+    u32 mode = flags;
     const f32 (*weights)[2];
     const s16 *first;
     const s16 *second;
     const s16 *third;
-    f32 edge, blend;
-    f32 baseX, baseY, baseZ;
-    s16 x;
-    s32 y, z;
 
     if (count != 0) {
         weights = D_80095C64;
         do {
-            first = points[0];
-            second = points[1];
+            /* The publisher may change the points before the next submission. */
             third = points[2];
-            edge = (*weights)[0];
-            blend = (*weights)[1];
-            baseX = (f32)(second[0] - first[0]) * edge + (f32)first[0];
-            baseY = (f32)(second[1] - first[1]) * edge + (f32)first[1];
-            x = (s32)(((f32)third[0] - baseX) * blend + baseX);
-            y = (s32)(((f32)third[1] - baseY) * blend + baseY);
-            baseZ = (f32)(second[2] - first[2]) * edge + (f32)first[2];
-            z = (s32)(((f32)third[2] - baseZ) * blend + baseZ);
-            vertexIndex = func_1500AF08(vertexIndex, channel, texture,
-                                      x, y, z, 128, flags, vertexIndex);
-            index++;
+            second = points[1];
+            first = points[0];
+            nextIndex = func_1500AF08(vertexIndex, activeChannel, material,
+                                      (s16)(s32)CHANNEL_COORD(0),
+                                      (s32)CHANNEL_COORD(1),
+                                      (s32)CHANNEL_COORD(2), 128, mode, vertexIndex);
             weights++;
-        } while (index != (u32)(s32)count);
+            vertexIndex = nextIndex;
+        } while (++index != limit);
     }
     return vertexIndex;
 }
@@ -840,20 +844,13 @@ s32 func_1500B714(s16 amount, u8 flags, s32 channel, s32 texture,
                   0, 0, 0, 0, 0);
     return vertexIndex;
 }
-/* Interpolate along the first edge, then toward the third point.
- * IDO shares the repeated edge expression within each coordinate.
- * Use only stable point and weight pointers during a single submission. */
-#define CHANNEL_EDGE(axis) \
-    ((f32)first[axis] + (*weights)[0] * (f32)(second[axis] - first[axis]))
-#define CHANNEL_COORD(axis) \
-    (CHANNEL_EDGE(axis) + (*weights)[1] * ((f32)third[axis] - CHANNEL_EDGE(axis)))
-
 /* Emit weighted vertices, then mark the channel state 0x57.
  * Retail dispatch uses positive counts 1..7; the zero-count path does not
  * establish a retail return value. Matching qualification excludes zero.
  */
 s32 func_1500B8F4(s16 count, u8 flags, s32 channel, s32 texture,
                    s32 vertexIndex, const s16 *const points[3]) {
+    s32 nextIndex;
     u32 index = 0;
     s32 activeChannel = channel;
     u32 limit = count;
@@ -871,13 +868,13 @@ s32 func_1500B8F4(s16 count, u8 flags, s32 channel, s32 texture,
             third = points[2];
             second = points[1];
             first = points[0];
-            vertexIndex = func_1500AF08(vertexIndex, activeChannel, material,
-                                        (s16)(s32)CHANNEL_COORD(0),
-                                        (s32)CHANNEL_COORD(1),
-                                        (s32)CHANNEL_COORD(2), 0, mode, vertexIndex);
-            index++;
+            nextIndex = func_1500AF08(vertexIndex, activeChannel, material,
+                                      (s16)(s32)CHANNEL_COORD(0),
+                                      (s32)CHANNEL_COORD(1),
+                                      (s32)CHANNEL_COORD(2), 0, mode, vertexIndex);
             weights++;
-        } while (index != limit);
+            vertexIndex = nextIndex;
+        } while (++index != limit);
     }
     D_800DDBD0[activeChannel] = 0x57;
     return vertexIndex;
@@ -888,6 +885,7 @@ s32 func_1500B8F4(s16 count, u8 flags, s32 channel, s32 texture,
  */
 s32 func_1500BAB8(s16 count, u8 flags, s32 channel, s32 texture,
                    s32 vertexIndex, const s16 *const points[3]) {
+    s32 nextIndex;
     u32 index = 0;
     s32 activeChannel = channel;
     u32 limit = count;
@@ -905,13 +903,13 @@ s32 func_1500BAB8(s16 count, u8 flags, s32 channel, s32 texture,
             third = points[2];
             second = points[1];
             first = points[0];
-            vertexIndex = func_1500AF08(vertexIndex, activeChannel, material,
-                                        (s16)(s32)CHANNEL_COORD(0),
-                                        (s32)CHANNEL_COORD(1),
-                                        (s32)CHANNEL_COORD(2), 0, mode, vertexIndex);
-            index++;
+            nextIndex = func_1500AF08(vertexIndex, activeChannel, material,
+                                      (s16)(s32)CHANNEL_COORD(0),
+                                      (s32)CHANNEL_COORD(1),
+                                      (s32)CHANNEL_COORD(2), 0, mode, vertexIndex);
             weights++;
-        } while (index != limit);
+            vertexIndex = nextIndex;
+        } while (++index != limit);
     }
     D_800DDBD0[activeChannel] = 0x08;
     return vertexIndex;
@@ -922,6 +920,7 @@ s32 func_1500BAB8(s16 count, u8 flags, s32 channel, s32 texture,
  */
 s32 func_1500BC7C(s16 count, u8 flags, s32 channel, s32 texture,
                    s32 vertexIndex, const s16 *const points[3]) {
+    s32 nextIndex;
     u32 index = 0;
     s32 activeChannel = channel;
     u32 limit = count;
@@ -939,13 +938,13 @@ s32 func_1500BC7C(s16 count, u8 flags, s32 channel, s32 texture,
             third = points[2];
             second = points[1];
             first = points[0];
-            vertexIndex = func_1500AF08(vertexIndex, activeChannel, material,
-                                        (s16)(s32)CHANNEL_COORD(0),
-                                        (s32)CHANNEL_COORD(1),
-                                        (s32)CHANNEL_COORD(2), 0, mode, vertexIndex);
-            index++;
+            nextIndex = func_1500AF08(vertexIndex, activeChannel, material,
+                                      (s16)(s32)CHANNEL_COORD(0),
+                                      (s32)CHANNEL_COORD(1),
+                                      (s32)CHANNEL_COORD(2), 0, mode, vertexIndex);
             weights++;
-        } while (index != limit);
+            vertexIndex = nextIndex;
+        } while (++index != limit);
     }
     D_800DDBD0[activeChannel] = 0x21;
     return vertexIndex;
