@@ -71,8 +71,10 @@ def check_objects(private, scratch):
         pool = sections(raw)
         rel = list(struct.iter_unpack('>II', pool['.rel.rodata'][1]))
         assert rel == [(i, 0x102) for i in range(0, offset+size*4, 4)]
-        # The preceding command handler still uses guards. Its inserted load
-        # shifts the two scene dispatch labels beyond offset 0x2F4 by a word.
+        # Only the scene handler has an inserted load. Camera command
+        # destinations must match the compiler table without adjustment.
+        if unit == 'C3E20':
+            assert 'func_15096D78' not in guards
         previous = 0x1509C440 if unit == 'C98F0' else 0x15096D78
         prior = parse_object(raw)[1][f'func_{previous:08X}']
         before = elf_slot_offset(elf, address, offset)

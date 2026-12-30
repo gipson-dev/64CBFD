@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game camera command direct match - 2026-12-30
+
+[Note 5088](WORKING_NOTES/5088-game-camera-command-direct-20261230.md) removes all 31 guards from `dispatchCameraScriptCommand`. Guard-free counts rise to 4,469 in Game and 5,093 overall. Game now uses 65,173 rows and the project uses 72,061. All 5,919 converted functions still match at link time.
+
 ## Game ground quad scheduling - 2026-12-30
 
 [Note 5087](WORKING_NOTES/5087-game-ground-quad-schedule-20261230.md) reduces `projectGroundQuad` from 70 guards to 56. Game now uses 65,204 rows and the project uses 72,092. Guard-free counts stay at 4,468 in Game and 5,092 overall. All 5,919 converted functions still match at link time.

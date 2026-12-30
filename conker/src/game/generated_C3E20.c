@@ -227,25 +227,30 @@ s32 func_15096D78(s32 view, s32 command, s32 *p) {
     case 9:
         CAMERA_FIELD(s32, 0x134) = p[2];
         return 1;
-    case 10:
+    case 10: {
+        CameraEventSetupC3E20 *setup = &D_800C3600;
         point = D_800DC020;
         point = (p[2] & 0xFFF) + point;
         D_800D2DB4 = 1;
         D_800DBFF4[view] = 3;
-        D_800C3600.active = 1;
-        D_800C3600.word04 = 0;
-        D_800C3600.x = point->x;
-        D_800C3600.y = point->y;
-        D_800C3600.z = point->z;
-        D_800C3600.value20 = point->value14;
-        D_800C3600.value24 = point->value0C;
-        D_800C3600.value28 = point->value10;
-        D_800C3600.zero08 = 0.0f;
+        setup->active = 1;
+        setup->word04 = 0;
+        setup->x = point->x;
+        setup->y = point->y;
+        setup->z = point->z;
+        setup->value20 = point->value14;
+        setup->value24 = point->value0C;
+        setup->value28 = point->value10;
+        setup->zero08 = 0.0f;
         D_800C365C = 0;
         func_1512D560((u8 *)camera, 5, NULL);
-        func_1512D560((u8 *)camera, 7, &D_800C3600);
+        func_1512D560((u8 *)camera, 7, setup);
         D_800CC2D0[0].unk25C |= 0x200;
+        /* IDO folds both point-command jumps and keeps the following cases independent. */
+        goto finishPointSetup;
+finishPointSetup:
         return 0;
+    }
     case 11:
         func_1512D560((u8 *)camera, 6, NULL);
         D_800D2DB4 = 0;
@@ -314,6 +319,8 @@ s32 func_15096D78(s32 view, s32 command, s32 *p) {
         dest->x = p[3];
         dest->y = p[4];
         dest->z = p[5];
+        goto finishPointWrite;
+finishPointWrite:
         return 0;
     case 22:
         CAMERA_FIELD(u8, 0x23C) = 1;
