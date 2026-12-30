@@ -1,5 +1,9 @@
 # Update Log
 
+## Game view strip visibility - 2026-12-30
+
+[Note 5020](WORKING_NOTES/5020-game-view-strip-visibility-20261230.md) reduces drawViewFacingTrailStrip from 378 guard rows to 324. Game uses 66,311 rows and the project uses 73,223. All 5,919 converted functions match retail at link time.
+
 ## Game trail collision setup - 2026-12-30
 
 [Note 5019](WORKING_NOTES/5019-game-trail-collision-setup-20261230.md) reduces updateTrailSegmentsAndEmitChildren from 335 guard rows to 316. Game uses 66,365 rows and the project uses 73,277. All 5,919 converted functions match retail at link time.

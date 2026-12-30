@@ -2664,13 +2664,15 @@ Gfx *func_1519B4B8(u8 *owner, Gfx *output, s16 view) {
     RingPoint15199A10 *entries, *entry, *prior;
     f32 *eye;
     f32 dx, dy, dz, eyeX, eyeY, eyeZ;
-    f32 normalX, normalY, normalZ;
-    f32 lengthSquared;
+    f32 normalX, normalY;
+    /* Keep the cursor, sync byte and strip attributes in their retail stack slots. */
     u8 sync, alpha, previousAlpha;
     f32 width, previousWidth;
+    f32 normalZ;
     f32 textureU, previousU;
     Vtx *cursor;
     f32 sideX;
+    f32 lengthSquared;
     f32 scale;
 
     if (*(s8 *)(owner + 0x2C) < 2) return output;
@@ -2683,17 +2685,16 @@ Gfx *func_1519B4B8(u8 *owner, Gfx *output, s16 view) {
         last = *(s8 *)(owner + 0x2E) - 1;
         first = *(s8 *)(owner + 0x2D);
         if (last < 0) last = owner[0x25] - 1;
-        entry = &entries[last];
         prior = &entries[first];
+        entry = &entries[last];
         dx = entry->position.x - prior->position.x;
-        dz = entry->position.z - prior->position.z;
         dy = entry->position.y - prior->position.y;
-        width = *(f32 *)(profile + 0x2C);
+        dz = entry->position.z - prior->position.z;
         if (!func_150A6360(D_800BE628 + view * 0x180, D_800D9C10 + view * 64,
                 (prior->position.x + entry->position.x) * 0.5f,
                 (prior->position.y + entry->position.y) * 0.5f,
                 (prior->position.z + entry->position.z) * 0.5f,
-                sqrtf(dx * dx + dz * dz), fabsf(dy) + (width + width), D_800A8AF4)) return output;
+                sqrtf(dx * dx + dz * dz), 2.0f * *(f32 *)(profile + 0x2C) + fabsf(dy), D_800A8AF4)) return output;
     }
     func_151D5D60(owner + 0x84, view, owner[0x25] * 32 + 160, &cursor, NULL);
     if (cursor == NULL) return output;

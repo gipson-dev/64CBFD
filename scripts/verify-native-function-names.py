@@ -41,7 +41,7 @@ def verify(tmp):
 
     assert compile_symbols(probe) == set(names.values())
     owners = {'generated_1A7260': ('15179DB0', '1517A1EC', '1517A3A0', '1517AB7C'),
-              'generated_1C2C60': ('15199C34', '1519A9A4'),
+              'generated_1C2C60': ('15199C34', '1519A9A4', '1519B4B8'),
               'generated_1CA420': ('1519D240', '1519D454'),
               'generated_197120': ('1516A3F4',), 'ground_contact_effect': ('15192358',)}
     for unit, keys in owners.items():
