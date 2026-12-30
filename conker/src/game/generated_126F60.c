@@ -867,14 +867,14 @@ void func_151D4408(struct17 *, struct17 *, void *, u8 *, f32, u8, s32);
 /* Transform three attachment vectors and submit the paired effects. */
 void func_150FB324(struct127 *owner, u8 selector, s32 context) {
     struct17 point, origin, direction;
+    u8 *matrix;
+    struct127 *activeOwner;
     struct17 first = D_800A1D30;
     struct17 second = D_800A1D3C;
     struct17 third = D_800A1D48;
     struct17 fourth = D_800A1D54;
-    struct127 *activeOwner;
 
     if (owner->unk1D4 != NULL) {
-        u8 *matrix;
         struct17 *input[3];
         struct17 *output[3];
         input[0] = &first;

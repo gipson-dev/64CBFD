@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game attachment vector stack layout - 2026-12-30
+
+[Note 5030](WORKING_NOTES/5030-game-attachment-vector-stack-20261230.md) reduces the guard count for `func_150FB324` from 22 to 15. Game uses 66,113 rows and the project uses 73,025. All 5,919 converted functions match retail at link time.
+
 ## Game point emitter flips - 2026-12-30
 
 [Note 5029](WORKING_NOTES/5029-game-point-emitter-flips-20261230.md) reduces the guard count for `func_150FA520` from 32 to 30. Game uses 66,120 rows and the project uses 73,032. All 5,919 converted functions match retail at link time.

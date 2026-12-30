@@ -27430,28 +27430,21 @@ generated_1A6360,func_151797B0,0x150,0x31E400FF,0x31C400FF,-,-,Normalize two equ
 generated_1A6360,func_151797B0,0x1E4,0x00627821,0x00437821,-,-,Normalize two equivalent byte argument preparations and three commutative integer additions; no FP or memory order changes,,,false
 generated_1A6360,func_151797B0,0x22C,0x00447021,0x00827021,-,-,Normalize two equivalent byte argument preparations and three commutative integer additions; no FP or memory order changes,,,false
 generated_1A6360,func_151797B0,0x274,0x00486821,0x01026821,-,-,Normalize two equivalent byte argument preparations and three commutative integer additions; no FP or memory order changes,,,false
-generated_126F60,func_150FB324,0x14,0x27a20070,0x27a20068,-,-,"Derived attachment-effect private home bijection, stable owner-home reload, closed GPR roles and independent argument schedule; COP1 order literal",,,false
-generated_126F60,func_150FB324,0x18,0x27a30058,0x27a30050,-,-,"Derived attachment-effect private home bijection, stable owner-home reload, closed GPR roles and independent argument schedule; COP1 order literal",,,false
-generated_126F60,func_150FB324,0x1c,0x27a8004c,0x27a80044,-,-,"Derived attachment-effect private home bijection, stable owner-home reload, closed GPR roles and independent argument schedule; COP1 order literal",,,false
-generated_126F60,func_150FB324,0x3c,0x27a90064,0x27a9005c,-,-,"Derived attachment-effect private home bijection, stable owner-home reload, closed GPR roles and independent argument schedule; COP1 order literal",,,false
-generated_126F60,func_150FB324,0xbc,0x51c00031,0x51c00032,-,-,"Derived attachment-effect private home bijection, stable owner-home reload, closed GPR roles and independent argument schedule; COP1 order literal",,,false
-generated_126F60,func_150FB324,0xc0,0x8fbf0024,0x8fbf0024,-,-,"Derived attachment-effect private home bijection, stable owner-home reload, closed GPR roles and independent argument schedule; COP1 order literal",0x8fa900a0,-,false
-generated_126F60,func_150FB324,0xdc,0x8da601d4,0x8d2601d4,-,-,"Derived attachment-effect private home bijection, stable owner-home reload, closed GPR roles and independent argument schedule; COP1 order literal",,,false
-generated_126F60,func_150FB324,0xf0,0xafa60044,0xafa60078,-,-,"Derived attachment-effect private home bijection, stable owner-home reload, closed GPR roles and independent argument schedule; COP1 order literal",,,false
-generated_126F60,func_150FB324,0x118,0x93ab00a7,0x8fa400a0,-,-,"Derived attachment-effect private home bijection, stable owner-home reload, closed GPR roles and independent argument schedule; COP1 order literal",,,false
-generated_126F60,func_150FB324,0x120,0x8fac00a8,0xe7b20080,-,-,"Derived attachment-effect private home bijection, stable owner-home reload, closed GPR roles and independent argument schedule; COP1 order literal",,,false
-generated_126F60,func_150FB324,0x124,0x27a90094,0x2405000e,-,-,"Derived attachment-effect private home bijection, stable owner-home reload, closed GPR roles and independent argument schedule; COP1 order literal",,,false
-generated_126F60,func_150FB324,0x128,0xe7b20080,0x27a60068,-,-,"Derived attachment-effect private home bijection, stable owner-home reload, closed GPR roles and independent argument schedule; COP1 order literal",,,false
-generated_126F60,func_150FB324,0x130,0xafa90010,0x93ac00a7,-,-,"Derived attachment-effect private home bijection, stable owner-home reload, closed GPR roles and independent argument schedule; COP1 order literal",,,false
-generated_126F60,func_150FB324,0x134,0x8fa400a0,0x8faa00a8,-,-,"Derived attachment-effect private home bijection, stable owner-home reload, closed GPR roles and independent argument schedule; COP1 order literal",,,false
-generated_126F60,func_150FB324,0x138,0x2405000e,0x27ab0094,-,-,"Derived attachment-effect private home bijection, stable owner-home reload, closed GPR roles and independent argument schedule; COP1 order literal",,,false
-generated_126F60,func_150FB324,0x13c,0x27a60070,0xafab0010,-,-,"Derived attachment-effect private home bijection, stable owner-home reload, closed GPR roles and independent argument schedule; COP1 order literal",,,false
-generated_126F60,func_150FB324,0x140,0x27a70064,0x27a7005c,-,-,"Derived attachment-effect private home bijection, stable owner-home reload, closed GPR roles and independent argument schedule; COP1 order literal",,,false
-generated_126F60,func_150FB324,0x144,0xafab0014,0xafac0014,-,-,"Derived attachment-effect private home bijection, stable owner-home reload, closed GPR roles and independent argument schedule; COP1 order literal",,,false
-generated_126F60,func_150FB324,0x14c,0xafac0018,0xafaa0018,-,-,"Derived attachment-effect private home bijection, stable owner-home reload, closed GPR roles and independent argument schedule; COP1 order literal",,,false
-generated_126F60,func_150FB324,0x158,0x93aa00a7,0x93ad00a7,-,-,"Derived attachment-effect private home bijection, stable owner-home reload, closed GPR roles and independent argument schedule; COP1 order literal",,,false
-generated_126F60,func_150FB324,0x168,0x8fa60044,0x8fa60078,-,-,"Derived attachment-effect private home bijection, stable owner-home reload, closed GPR roles and independent argument schedule; COP1 order literal",,,false
-generated_126F60,func_150FB324,0x170,0xafaa0014,0xafad0014,-,-,"Derived attachment-effect private home bijection, stable owner-home reload, closed GPR roles and independent argument schedule; COP1 order literal",,,false
+generated_126F60,func_150FB324,0xbc,0x51c00031,0x51c00032,-,-,"Preserve owner reload and independent attachment argument schedule with retail stack offsets",,,false
+generated_126F60,func_150FB324,0xc0,0x8fbf0024,0x8fbf0024,-,-,"Preserve owner reload and independent attachment argument schedule with retail stack offsets",0x8fa900a0,-,false
+generated_126F60,func_150FB324,0xdc,0x8da601d4,0x8d2601d4,-,-,"Preserve owner reload and independent attachment argument schedule with retail stack offsets",,,false
+generated_126F60,func_150FB324,0x118,0x93ab00a7,0x8fa400a0,-,-,"Preserve owner reload and independent attachment argument schedule with retail stack offsets",,,false
+generated_126F60,func_150FB324,0x120,0x8fac00a8,0xe7b20080,-,-,"Preserve owner reload and independent attachment argument schedule with retail stack offsets",,,false
+generated_126F60,func_150FB324,0x124,0x27a90094,0x2405000e,-,-,"Preserve owner reload and independent attachment argument schedule with retail stack offsets",,,false
+generated_126F60,func_150FB324,0x128,0xe7b20080,0x27a60068,-,-,"Preserve owner reload and independent attachment argument schedule with retail stack offsets",,,false
+generated_126F60,func_150FB324,0x130,0xafa90010,0x93ac00a7,-,-,"Preserve owner reload and independent attachment argument schedule with retail stack offsets",,,false
+generated_126F60,func_150FB324,0x134,0x8fa400a0,0x8faa00a8,-,-,"Preserve owner reload and independent attachment argument schedule with retail stack offsets",,,false
+generated_126F60,func_150FB324,0x138,0x2405000e,0x27ab0094,-,-,"Preserve owner reload and independent attachment argument schedule with retail stack offsets",,,false
+generated_126F60,func_150FB324,0x13c,0x27a60068,0xafab0010,-,-,"Preserve owner reload and independent attachment argument schedule with retail stack offsets",,,false
+generated_126F60,func_150FB324,0x144,0xafab0014,0xafac0014,-,-,"Preserve owner reload and independent attachment argument schedule with retail stack offsets",,,false
+generated_126F60,func_150FB324,0x14c,0xafac0018,0xafaa0018,-,-,"Preserve owner reload and independent attachment argument schedule with retail stack offsets",,,false
+generated_126F60,func_150FB324,0x158,0x93aa00a7,0x93ad00a7,-,-,"Preserve owner reload and independent attachment argument schedule with retail stack offsets",,,false
+generated_126F60,func_150FB324,0x170,0xafaa0014,0xafad0014,-,-,"Preserve owner reload and independent attachment argument schedule with retail stack offsets",,,false
 generated_48FD0,func_1501C57C,0x0A0,0x10810005,0x54810006,-,-,Normalize the closed equivalent EEPROM fallback branch graph,,,false
 generated_48FD0,func_1501C57C,0x0A8,0x10810007,0x0C000000,-,R_MIPS_26:func_150064E0,Normalize the closed equivalent EEPROM fallback branch graph,,,false
 generated_48FD0,func_1501C57C,0x0B0,0x10000007,0x10000006,-,-,Normalize the closed equivalent EEPROM fallback branch graph,,,false
