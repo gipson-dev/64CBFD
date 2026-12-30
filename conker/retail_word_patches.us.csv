@@ -19687,15 +19687,6 @@ game_44A90,func_15017640,0x7C,0x24420000,0x24630018,R_MIPS_LO16:D_800D2410,R_MIP
 game_44A90,func_15017640,0x80,0x24630018,0x24420000,R_MIPS_LO16:D_800D2410,R_MIPS_LO16:D_800D2410,Preserve proved motion-vector register and independent address schedule,,,false
 game_EF410,func_150C29F0,0x09C,0xAFA30084,0xAFA30020,-,-,Normalize radial effect isolated private pointer home,,,false
 game_EF410,func_150C29F0,0x0D0,0x8FA30084,0x8FA30020,-,-,Normalize radial effect isolated private pointer home,,,false
-game_EF410,func_150C2C00,0x004,0xAFB20054,0xAFB30058,-,-,Normalize motion effect closed owner-motion roles,,,false
-game_EF410,func_150C2C00,0x008,0x00809025,0x00809825,-,-,Normalize motion effect closed owner-motion roles,,,false
-game_EF410,func_150C2C00,0x020,0xAFB30058,0xAFB20054,-,-,Normalize motion effect closed owner-motion roles,,,false
-game_EF410,func_150C2C00,0x078,0x26500028,0x26700028,-,-,Normalize motion effect closed owner-motion roles,,,false
-game_EF410,func_150C2C00,0x0CC,0x00409825,0x00409025,-,-,Normalize motion effect closed owner-motion roles,,,false
-game_EF410,func_150C2C00,0x1A8,0xC66E0008,0xC64E0008,-,-,Normalize motion effect closed owner-motion roles,,,false
-game_EF410,func_150C2C00,0x1B0,0xC66C0000,0xC64C0000,-,-,Normalize motion effect closed owner-motion roles,,,false
-game_EF410,func_150C2C00,0x2FC,0x9259000C,0x9279000C,-,-,Normalize motion effect closed owner-motion roles,,,false
-game_EF410,func_150C2C00,0x310,0x92480001,0x92680001,-,-,Normalize motion effect closed owner-motion roles,,,false
 generated_F15D0,func_150C4120,0x0DC,0xAFA40038,0xAFA40030,-,-,Normalize actor binding closed temporary roles and pointer cache,,,false
 generated_F15D0,func_150C4120,0x13C,0x00005810,0x00006810,-,-,Normalize actor binding closed temporary roles and pointer cache,,,false
 generated_F15D0,func_150C4120,0x140,0x256C0005,0x25AE0005,-,-,Normalize actor binding closed temporary roles and pointer cache,,,false
@@ -44416,10 +44407,6 @@ generated_B21B0,func_15084D70,0x3A0,0x8FB9009C,0xAFB8009C,-,-,Schedule independe
 generated_B21B0,func_15084D70,0x3A4,0xAFA000A0,0x8FB9009C,-,-,Schedule independent spawn setup and multiplayer address reload around unchanged branch delays,,,false
 generated_B21B0,func_15084D70,0x3A8,0x25290000,0xA0D901B0,R_MIPS_LO16:D_800BE616,-,Schedule independent spawn setup and multiplayer address reload around unchanged branch delays,,,false
 generated_B21B0,func_15084D70,0x3AC,0xA0D901B0,0xAFA000A0,-,-,Schedule independent spawn setup and multiplayer address reload around unchanged branch delays,,,false
-game_33990,func_15006590,0x0CC,0x240400CC,0x240200CC,-,-,Preserve the retail v0 checksum accumulator instead of a0,,,false
-game_33990,func_15006590,0x0E8,0x008E2021,0x004E1021,-,-,Preserve the retail v0 checksum accumulator instead of a0,,,false
-game_33990,func_15006590,0x0EC,0x308FFFFF,0x304FFFFF,-,-,Preserve the retail v0 checksum accumulator instead of a0,,,false
-game_33990,func_15006590,0x0F8,0x01E02025,0x01E01025,-,-,Preserve the retail v0 checksum accumulator instead of a0,,,false
 generated_1CA420,func_1519D454,0x4A4,0x4503FF93,0x4501FF92,-,-,Restore ordinary loop backedge with the same cursor load at loop entry instead of its taken-only delay slot,,,false
 generated_1CA420,func_1519D454,0x4A8,0x8238002E,0x00000000,-,-,Restore ordinary loop backedge with the same cursor load at loop entry instead of its taken-only delay slot,,,false
 generated_142560,func_1511BEBC,0x0B0,0x44989000,0x44982000,-,-,Normalize floating register allocation and independent scheduling in pre-step coordinates,,,false

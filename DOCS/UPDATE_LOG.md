@@ -1,5 +1,9 @@
 # Update Log
 
+## Game motion and EEPROM direct matches - 2026-12-30
+
+[Note 5080](WORKING_NOTES/5080-game-motion-eeprom-direct-20261230.md) removes all 13 guards from `emitMotionGatedEffects` and `readEepromSavePage`. This raises the guard-free count to 4,466 in Game and 5,090 overall. Game now uses 65,332 guard rows and the project uses 72,220. All 5,919 converted functions match retail at link time.
+
 ## Game edge emitter direct match - 2026-12-30
 
 [Note 5079](WORKING_NOTES/5079-game-edge-emitter-direct-20261230.md) removes the last guard from `emitOwnerEdgeParticles`. This raises the guard-free count to 4,464 in Game and 5,088 overall. Game now uses 65,345 guard rows and the project uses 72,233. All 5,919 converted functions match retail at link time.

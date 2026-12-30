@@ -87,6 +87,9 @@ void func_15006590(s32 page) {
     osInvalDCache(D_800BE358, 128);
     block = (page << 4) + 4;
     func_151DD3A0(&D_800BE900, block, D_800BE358, 128);
+    /* IDO folds this jump and keeps the checksum in v0. */
+    goto verifyPageChecksum;
+verifyPageChecksum:
     in = D_800BE358;
     checksum = 204;
     i = 2;

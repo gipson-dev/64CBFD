@@ -617,6 +617,9 @@ void func_150C2C00(u8 *owner) {
                         memcpy((u8 *)created + 0x160, &heading, sizeof(heading));
                     }
                 }
+                /* IDO folds this jump and keeps the owner in s3 and motion in s2. */
+                goto consumeEmission;
+consumeEmission:
                 *accumulator -= 1.0f;
             } while (1.0f < *accumulator);
         } else {

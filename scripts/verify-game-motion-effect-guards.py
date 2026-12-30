@@ -1,4 +1,4 @@
-"""Verify the nine remaining owner/motion register substitutions in game_EF410."""
+"""Verify direct owner and motion pointer allocation in game_EF410."""
 import csv
 import json
 import shlex
@@ -14,17 +14,9 @@ from tools.experiments.game_actor_classifier_candidates import sections
 from tools.experiments.game_actor_state_tick_integration import elf_slot_offset, symbol_rows
 from tools.experiments.game_path_heading_turn_roles import bound_blob
 from tools.tests import game_motion_effect_150c2c00_qualification as suite
-from tools.tests.game_motion_effect_150c2c00_guards import gpr_fields
 
 UNIT = 'src/game_EF410.c'
 source = suite.s
-
-
-def swap_saved(word):
-    for shift in gpr_fields(word):
-        if (word >> shift) & 31 in (18, 19):
-            word ^= 1 << shift
-    return word
 
 
 def verify(tmp):
@@ -35,7 +27,13 @@ def verify(tmp):
     subprocess.run(cmd[:-2] + [tmp / 'raw.o', UNIT], cwd=GAME, check=True)
     owner = (GAME / UNIT).read_text()
     raw = tmp / 'raw.o'
-    check_pool(raw, motion_xz=True)
+    check_pool(raw, direct=True)
+    try:
+        check_pool(raw, motion_xz=True)
+    except ValueError as error:
+        assert 'body changed' in str(error)
+    else:
+        raise AssertionError('previous schedule accepted the direct body')
     code, refs = payload(raw, source.NAME)
     fitted, bindings = payload(GAME / obj, source.NAME)
     assert len(code) == len(fitted) == 972 and len(refs) == len(bindings) == 58
@@ -53,21 +51,9 @@ def verify(tmp):
     linked = list(bound_blob(fitted, bindings, symbols))
     offset = elf_slot_offset(elf, source.ENTRY, 972)
     assert truth == linked == list(struct.unpack_from('>243I', elf, offset))
-    # Only the live pointers trade registers. Saves keep their ABI homes.
-    normalized = actual.copy()
-    assert actual[1] == 0xAFB20054 and actual[8] == 0xAFB30058
-    normalized[1], normalized[8] = actual[8], actual[1]
-    for i in range(2, 227):
-        if i != 8:
-            normalized[i] = swap_saved(actual[i])
-    assert normalized == truth
-    changes = {4*i: (x, y) for i, (x, y) in enumerate(zip(actual, truth)) if x != y}
+    assert code == fitted and actual == truth
     with (GAME / 'retail_word_patches.us.csv').open() as stream:
-        rows = [r for r in csv.DictReader(stream) if r['function'] == source.NAME]
-    assert len(rows) == len(changes) == 9
-    assert {int(r['offset'], 16): (int(r['expected'], 16), int(r['replacement'], 16))
-            for r in rows} == changes
-    assert changes.keys().isdisjoint(refs)
+        assert not any(r['function'] == source.NAME for r in csv.DictReader(stream))
 
     # Check that a changed body or literal pool cannot pass the production check.
     data = raw.read_bytes()
@@ -77,7 +63,7 @@ def verify(tmp):
         pos = data.index(part)
         bad.write_bytes(data[:pos] + bytes([data[pos] ^ 1]) + data[pos+1:])
         try:
-            check_pool(bad, motion_xz=True)
+            check_pool(bad, direct=True)
         except ValueError:
             continue
         raise AssertionError('changed compiler output accepted')
@@ -91,7 +77,7 @@ def verify(tmp):
     pos = data.index(records) + index
     bad.write_bytes(data[:pos] + struct.pack('>I', start + min(refs) + 4) + data[pos+4:])
     try:
-        check_pool(bad, motion_xz=True)
+        check_pool(bad, direct=True)
     except ValueError as error:
         assert 'relocation' in str(error)
     else:

@@ -161,8 +161,7 @@ void _start(void) {
 def verify(tmp):
     with (GAME / 'retail_word_patches.us.csv').open() as stream:
         rows = [r for r in csv.DictReader(stream) if r['function'] == NAME]
-    assert len(rows) == 4
-    assert {int(row['offset'], 0) for row in rows} == {0xCC, 0xE8, 0xEC, 0xF8}
+    assert rows == []
     plan = subprocess.check_output(['make', '-Bn', OWNER], cwd=GAME, text=True)
     cmd, = [shlex.split(line) for line in plan.splitlines() if f' -o {OWNER}.compact ' in line]
     obj = tmp / 'reader.o'
@@ -170,8 +169,7 @@ def verify(tmp):
     raw, refs = payload(obj, NAME)
     fit, bindings = payload(GAME / OWNER, NAME)
     assert len(raw) == len(fit) == 1628 and refs == bindings and len(refs) == 60
-    assert {i for i in range(0, 1628, 4) if raw[i:i+4] != fit[i:i+4]} == {
-        int(row['offset'], 0) for row in rows}
+    assert raw == fit
     elf = (GAME / 'build/conker.us.elf').read_bytes()
     symbols = {n: r[1] for _, n, r, _ in symbol_rows(elf) if n}
     rom = (GAME / 'conker.us.bin').read_bytes()
@@ -182,6 +180,7 @@ def verify(tmp):
     padded = struct.pack('>407I', *bound_blob(fit, bindings, symbols))
     assert retail == padded
     compiled = struct.pack('>407I', *bound_blob(raw, refs, symbols))
+    assert compiled == retail
     assert guest(compiled, caller) == guest(retail, caller) == guest(padded, caller)
     print('40 caller cases each for raw, retail and fitted code')
     native(tmp, (GAME / cmd[-1]).read_text())
