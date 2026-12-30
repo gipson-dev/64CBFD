@@ -30,8 +30,8 @@ def verify(tmp):
     raw, refs = payload(obj, NAME)
     fitted, bindings = payload(GAME / OWNER, NAME)
     assert len(raw) == len(fitted) == 460 and refs == bindings and len(refs) == 6
-    indices = [60, 61, 62, 63, 64, 65, 75, 76]
-    sources = [61, 64, 60, 65, 76, 63, 62, 75]
+    indices = [60, 61, 62, 63, 65]
+    sources = [61, 63, 60, 65, 62]
     assert sorted(sources) == indices
     with (GAME / "retail_word_patches.us.csv").open() as table:
         rows = [r for r in csv.DictReader(table) if r["function"] == NAME]

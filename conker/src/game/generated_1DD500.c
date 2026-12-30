@@ -263,6 +263,9 @@ u8 *func_151B09BC(u8 *owner, u8 *source, s16 duration, u8 channel, s32 context) 
     record.owner = owner;
     record.zero90 = 0.0f;
     record.identity = owner[0x3B];
+    /* IDO folds this jump and preserves the retail instruction order. */
+    goto clearRecordFields;
+clearRecordFields:
     record.zeroed[0] = 0;
     record.zeroed[1] = 0;
     record.zeroed[2] = 0;

@@ -36,7 +36,7 @@ def verify(tmp):
                if code[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
     assert [int(row["offset"], 0) for row in rows] == offsets
     assert [i//4 for i in offsets] == [9, 10, *range(31, 36), *range(47, 53),
-                                     *range(63, 68), 69, *range(71, 75)]
+                                     69, *range(71, 75)]
     for row, i in zip(rows, offsets):
         for data, relocs, key in ((code, refs, "expected"), (fitted, bindings, "replacement")):
             assert int(row[key], 0) == struct.unpack_from(">I", data, i)[0]
@@ -58,7 +58,7 @@ def verify(tmp):
     body = source[start:source.index("\n}", start)+2]
     with patch.object(suite.match, "OUT", tmp), patch.dict(suite.match.MANIFEST, body=body):
         native.main()
-    print("83 words, 23 guards, 24 guest cases, 882 prefixes and caller checked")
+    print("83 words, 18 guards, 24 guest cases, 882 prefixes and caller checked")
 
 
 if __name__ == "__main__":

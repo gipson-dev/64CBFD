@@ -1,5 +1,9 @@
 # Update Log
 
+## Game owner record and session reset schedules - 2026-12-30
+
+[Note 5066](WORKING_NOTES/5066-game-owner-record-session-reset-schedules-20261230.md) removes eight modifying guards from two initialization routines. Game now uses 65,510 rows and the project uses 72,400. All 5,919 converted functions match retail at link time.
+
 ## Game actor child state schedule - 2026-12-30
 
 [Note 5065](WORKING_NOTES/5065-game-actor-child-state-schedule-20261230.md) removes five modifying guards from finishActorChildState. Game now uses 65,518 rows and the project uses 72,408. All 5,919 converted functions match retail at link time.

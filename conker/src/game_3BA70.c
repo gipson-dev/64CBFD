@@ -51,6 +51,9 @@ void func_1500E5C0(void) {
     D_80088870 = NULL;
     bzero(D_800BE500, 5);
     D_800D9950[2] = 0;
+    /* IDO folds this jump and preserves the retail instruction order. */
+    goto clearSessionFlags;
+clearSessionFlags:
     D_800D9950[1] = 0;
     D_800D9950[0] = 0;
     D_80088980 = 0;

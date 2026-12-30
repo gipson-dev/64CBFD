@@ -17891,16 +17891,11 @@ game_3BA70,func_1500E5C0,0xC4,0x3C010000,0x3C010000,R_MIPS_HI16:D_800D9894,R_MIP
 game_3BA70,func_1500E5C0,0xC8,0x3C020000,0xA0200000,R_MIPS_HI16:D_800D98D0,R_MIPS_LO16:D_800D9890,Schedule the pointer table base around the two scalar resets,,,false
 game_3BA70,func_1500E5C0,0xCC,0xAC200000,0x3C010000,R_MIPS_LO16:D_800D9894,R_MIPS_HI16:D_800D9894,Schedule the pointer table base around the two scalar resets,,,false
 game_3BA70,func_1500E5C0,0xD0,0x24420000,0xAC200000,R_MIPS_LO16:D_800D98D0,R_MIPS_LO16:D_800D9894,Schedule the pointer table base around the two scalar resets,,,false
-game_3BA70,func_1500E5C0,0xFC,0x3C020000,0x3C030000,R_MIPS_HI16:D_800D9950,R_MIPS_HI16:D_800D9950,Normalize the two post-call array base registers,,,false
-game_3BA70,func_1500E5C0,0x100,0x24420000,0x24630000,R_MIPS_LO16:D_800D9950,R_MIPS_LO16:D_800D9950,Normalize the two post-call array base registers,,,false
-game_3BA70,func_1500E5C0,0x104,0xA0400002,0xA0600002,-,-,Normalize the two post-call array base registers,,,false
-game_3BA70,func_1500E5C0,0x108,0xA0400001,0xA0600001,-,-,Normalize the two post-call array base registers,,,false
-game_3BA70,func_1500E5C0,0x10C,0xA0400000,0xA0600000,-,-,Normalize the two post-call array base registers,,,false
-game_3BA70,func_1500E5C0,0x114,0x3C030000,0x3C040000,R_MIPS_HI16:D_800D9AA0,R_MIPS_HI16:D_800D9AA0,Normalize the two post-call array base registers,,,false
-game_3BA70,func_1500E5C0,0x11C,0x24630000,0x24840000,R_MIPS_LO16:D_800D9AA0,R_MIPS_LO16:D_800D9AA0,Normalize the two post-call array base registers,,,false
-game_3BA70,func_1500E5C0,0x120,0xAC600000,0xAC800000,-,-,Normalize the two post-call array base registers,,,false
-game_3BA70,func_1500E5C0,0x124,0xAC600004,0xAC800004,-,-,Normalize the two post-call array base registers,,,false
-game_3BA70,func_1500E5C0,0x128,0xAC600008,0xAC800008,-,-,Normalize the two post-call array base registers,,,false
+game_3BA70,func_1500E5C0,0x114,0x3C020000,0x3C040000,R_MIPS_HI16:D_800D9AA0,R_MIPS_HI16:D_800D9AA0,Normalize the post-call D_800D9AA0 base register,,,false
+game_3BA70,func_1500E5C0,0x11C,0x24420000,0x24840000,R_MIPS_LO16:D_800D9AA0,R_MIPS_LO16:D_800D9AA0,Normalize the post-call D_800D9AA0 base register,,,false
+game_3BA70,func_1500E5C0,0x120,0xAC400000,0xAC800000,-,-,Normalize the post-call D_800D9AA0 base register,,,false
+game_3BA70,func_1500E5C0,0x124,0xAC400004,0xAC800004,-,-,Normalize the post-call D_800D9AA0 base register,,,false
+game_3BA70,func_1500E5C0,0x128,0xAC400008,0xAC800008,-,-,Normalize the post-call D_800D9AA0 base register,,,false
 generated_131620,func_151041E4,0x14,0x5040000B,0x5040000C,-,-,Normalize type-0x64 timer callback register and instruction schedule,,,false
 generated_131620,func_151041E4,0x18,0x8CC30010,0x8CCE0010,-,-,Normalize type-0x64 timer callback register and instruction schedule,,,false
 generated_131620,func_151041E4,0x1C,0x10410052,0x10410053,-,-,Normalize type-0x64 timer callback register and instruction schedule,,,false
@@ -23477,12 +23472,9 @@ generated_1D92F0,func_151AEAB4,0x1C4,0xAFAB0040,0xAFAA0040,-,-,"Normalize proved
 generated_1D92F0,func_151AEAB4,0x1CC,0xAFA8001C,0xAFB9001C,-,-,"Normalize proved random trail captures, byte arguments and scheduling",,,false
 generated_1DD500,func_151B09BC,0x0F0,0x44802000,0xAFAA0044,-,-,Schedule owner record initialization and clear cursor setup,,,false
 generated_1DD500,func_151B09BC,0x0F4,0xAFAA0044,0x914B003B,-,-,Schedule owner record initialization and clear cursor setup,,,false
-generated_1DD500,func_151B09BC,0x0F8,0x27A20068,0x44802000,-,-,Schedule owner record initialization and clear cursor setup,,,false
-generated_1DD500,func_151B09BC,0x0FC,0xE7A400D4,0xAFA0004C,-,-,Schedule owner record initialization and clear cursor setup,,,false
-generated_1DD500,func_151B09BC,0x100,0x914B003B,0xA3AB0048,-,-,Schedule owner record initialization and clear cursor setup,,,false
+generated_1DD500,func_151B09BC,0x0F8,0xE7A400D4,0x44802000,-,-,Schedule owner record initialization and clear cursor setup,,,false
+generated_1DD500,func_151B09BC,0x0FC,0x914B003B,0xAFA0004C,-,-,Schedule owner record initialization and clear cursor setup,,,false
 generated_1DD500,func_151B09BC,0x104,0xAFA0004C,0xE7A400D4,-,-,Schedule owner record initialization and clear cursor setup,,,false
-generated_1DD500,func_151B09BC,0x12C,0x27A300C8,0x27A20068,-,-,Schedule owner record initialization and clear cursor setup,,,false
-generated_1DD500,func_151B09BC,0x130,0xA3AB0048,0x27A300C8,-,-,Schedule owner record initialization and clear cursor setup,,,false
 generated_E4070,func_150B7B40,0x48,0x528001C2,0x528001C3,-,-,Normalize proved actor burst instruction schedule and closed register roles,,,false
 generated_E4070,func_150B7B40,0x50,0x8E8401D4,0x8E8201D4,-,-,Normalize proved actor burst instruction schedule and closed register roles,,,false
 generated_E4070,func_150B7B40,0x54,0x1080000D,0x1040000E,-,-,Normalize proved actor burst instruction schedule and closed register roles,0x00402025,-,false
