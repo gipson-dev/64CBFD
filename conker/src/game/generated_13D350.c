@@ -872,7 +872,7 @@ extern f32 D_800D9B1C;
 extern ViewDrawItem151135C4 **D_80089240[];
 s32 func_150859AC(s16, s16);
 s32 func_15022B08(s32, s32);
-s32 func_1503F800(void *, s32, s32, s32, s32);
+s32 func_1503F800(void *, s16, s16, s32, s32);
 s32 func_150A6360(Record13D350 *, void *, f32, f32, f32, f32, f32, f32);
 void func_15112A80(s32 mode) {
     /* Retail reuses this scratch space. A skipped member of a visible group

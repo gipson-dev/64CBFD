@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Game spatial query direct match - 2026-12-30
+
+[Note 5137](WORKING_NOTES/5137-game-spatial-query-direct-20261230.md) removes all 52 guards from `querySpatialCategory`.
+Game now has 4,490 guard-free functions and 63,720 rows across 756 guarded
+functions. Overall 5,114 functions match without guards and 805 use 70,606 rows.
+
 ## Game record state and viewer updates - 2026-12-30
 
 [Note 5136](WORKING_NOTES/5136-game-record-state-views-20261230.md) reduces `advanceRecordStatesAndUpdateViews` from 60 guards to 55.

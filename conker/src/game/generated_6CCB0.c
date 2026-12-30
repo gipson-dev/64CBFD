@@ -30,31 +30,25 @@ extern u8 D_800C67F0;
 extern u8 D_800C67F1;
 
 /* Return zero only when the coordinate reaches a selected leaf. */
-s32 func_1503F800(void *unusedQuery, s32 x, s32 z, s32 category, s32 unusedMode) {
+s32 func_1503F800(void *unusedQuery, s16 x, s16 z, s32 category, s32 unusedMode) {
     s16 centerX;
     s16 centerZ;
     s16 childOffset;
-    s16 queryX;
-    s16 queryZ;
-    s16 offset;
-    u16 radius;
+    s32 offset;
+    s32 radius;
     SpatialMembershipNode1503F800 *node;
 
-    queryZ = z;
-    queryX = x;
-    x = queryX;
-    z = queryZ;
+    /* The initializer can replace the root. Load it after the call. */
     func_1510F800(0);
     node = (SpatialMembershipNode1503F800 *)D_800DBE48;
-    if (node != NULL) {
-loop:
+    while (node != NULL) {
         centerX = node->centerX;
         radius = node->radius;
         if (((centerX + radius) >= x) && (x >= (centerX - radius))) {
             centerZ = node->centerZ;
             if (((centerZ + radius) >= z) && (z >= (centerZ - radius))) {
                 if (!(node->categoryMask & (1 << category))) {
-                    goto miss;
+                    return 1;
                 }
                 childOffset = node->childOffset;
                 if (childOffset != 0) {
@@ -71,12 +65,7 @@ advance:
         } else {
             node = NULL;
         }
-        if (node == NULL) {
-            goto miss;
-        }
-        goto loop;
     }
-miss:
     return 1;
 }
 
