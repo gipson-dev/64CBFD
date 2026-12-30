@@ -1000,11 +1000,11 @@ Gfx *func_15197148(u8 *owner, Gfx *output, s16 view) {
             sync = 1;
             profile = *(EffectPayload15196438 **)(owner + 0x98);
             /* The material points to a local copy of the texture word. */
+            material.width = D_800915B0.width;
+            material.height = D_800915B0.height;
             texture = D_800915B0.texture;
             material.texture = &texture;
             material.field4 = D_800915B0.fieldA;
-            material.width = D_800915B0.width;
-            material.height = D_800915B0.height;
             material.fieldA = D_800915B0.field8;
             material.fieldB = D_800915B0.field9;
             entries = *(EffectRecord15196748 **)(owner + 0x94);

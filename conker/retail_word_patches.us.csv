@@ -45555,29 +45555,25 @@ generated_1C2C60,func_15197148,0x0C8,0x01515021,0x8EDE0098,-,-,Align attachment 
 generated_1C2C60,func_15197148,0x0CC,0x8EDE0098,0x8ED70094,-,-,Align attachment strip vertex and wrap scheduling,,,false
 generated_1C2C60,func_15197148,0x0D0,0x000A5140,0x240E0001,-,-,Align attachment strip vertex and wrap scheduling,,,false
 generated_1C2C60,func_15197148,0x0D4,0x014BA821,0x018DA821,-,-,Align attachment strip vertex and wrap scheduling,,,false
-generated_1C2C60,func_15197148,0x0D8,0x8C4D0000,0x26B502F8,-,-,Align attachment strip vertex and wrap scheduling,,,false
-generated_1C2C60,func_15197148,0x0DC,0x904F000A,0xA3AE00DD,-,-,Align attachment strip vertex and wrap scheduling,,,false
-generated_1C2C60,func_15197148,0x0E0,0x94580004,0x8C4F0000,-,-,Align attachment strip vertex and wrap scheduling,,,false
-generated_1C2C60,func_15197148,0x0E4,0x94590006,0x9059000A,-,-,Align attachment strip vertex and wrap scheduling,,,false
+generated_1C2C60,func_15197148,0x0D8,0x944D0004,0x26B502F8,-,-,Align attachment strip material dimensions and texture stores,,,false
+generated_1C2C60,func_15197148,0x0DC,0x944E0006,0xA3AE00DD,-,-,Align attachment strip material dimensions and texture stores,,,false
 generated_1C2C60,func_15197148,0x0E8,0x904A0008,0x27B800C4,-,-,Align attachment strip vertex and wrap scheduling,,,false
 generated_1C2C60,func_15197148,0x0EC,0x904B0009,0x944A0004,-,-,Align attachment strip vertex and wrap scheduling,,,false
-generated_1C2C60,func_15197148,0x0F0,0x27AE00C4,0x944B0006,-,-,Align attachment strip vertex and wrap scheduling,,,false
-generated_1C2C60,func_15197148,0x0F4,0xAFAE00C8,0x904C0008,-,-,Align attachment strip vertex and wrap scheduling,,,false
-generated_1C2C60,func_15197148,0x0F8,0xAFAD00C4,0x904D0009,-,-,Align attachment strip vertex and wrap scheduling,,,false
-generated_1C2C60,func_15197148,0x0FC,0xA3AF00CC,0xAFB800C8,-,-,Align attachment strip vertex and wrap scheduling,,,false
-generated_1C2C60,func_15197148,0x100,0xA7B800CE,0xAFAF00C4,-,-,Align attachment strip vertex and wrap scheduling,,,false
-generated_1C2C60,func_15197148,0x104,0xA7B900D0,0xA3B900CC,-,-,Align attachment strip vertex and wrap scheduling,,,false
+generated_1C2C60,func_15197148,0x0F0,0x27B800C4,0x944B0006,-,-,Align attachment strip material dimensions and texture stores,,,false
+generated_1C2C60,func_15197148,0x0F4,0xAFB800C8,0x904C0008,-,-,Align attachment strip material dimensions and texture stores,,,false
+generated_1C2C60,func_15197148,0x0F8,0xA7AD00CE,0x904D0009,-,-,Align attachment strip material dimensions and texture stores,,,false
+generated_1C2C60,func_15197148,0x0FC,0xA7AE00D0,0xAFB800C8,-,-,Align attachment strip material dimensions and texture stores,,,false
 generated_1C2C60,func_15197148,0x108,0xA3AA00D2,0x24190003,-,-,Align attachment strip vertex and wrap scheduling,,,false
 generated_1C2C60,func_15197148,0x10C,0xA3AB00D3,0x240F0100,-,-,Align attachment strip vertex and wrap scheduling,,,false
 generated_1C2C60,func_15197148,0x110,0x8ED70094,0x24180004,-,-,Align attachment material loads and helper temporaries,,,false
 generated_1C2C60,func_15197148,0x114,0x240F0003,0x240E0100,-,-,Align attachment strip vertex and wrap scheduling,,,false
-generated_1C2C60,func_15197148,0x118,0x240D0100,0xAFAE0010,-,-,Align attachment strip vertex and wrap scheduling,,,false
-generated_1C2C60,func_15197148,0x11C,0x240E0004,0xAFB8001C,-,-,Align attachment strip vertex and wrap scheduling,,,false
+generated_1C2C60,func_15197148,0x118,0x240E0004,0xAFAE0010,-,-,Align attachment strip material dimensions and texture stores,,,false
+generated_1C2C60,func_15197148,0x11C,0x240D0100,0xAFB8001C,-,-,Align attachment strip material dimensions and texture stores,,,false
 generated_1C2C60,func_15197148,0x120,0x240C0100,0xAFAF0014,-,-,Align attachment strip vertex and wrap scheduling,,,false
 generated_1C2C60,func_15197148,0x124,0x26B502F8,0xAFB90028,-,-,Align attachment material loads and helper temporaries,,,false
 generated_1C2C60,func_15197148,0x128,0xAFAC0010,0x02402025,-,-,Align attachment strip vertex and wrap scheduling,,,false
-generated_1C2C60,func_15197148,0x12C,0xAFAE001C,0x27A500C8,-,-,Align attachment strip vertex and wrap scheduling,,,false
-generated_1C2C60,func_15197148,0x130,0xAFAD0014,0x00003025,-,-,Align attachment strip vertex and wrap scheduling,,,false
+generated_1C2C60,func_15197148,0x12C,0xAFAD0014,0x27A500C8,-,-,Align attachment strip material dimensions and texture stores,,,false
+generated_1C2C60,func_15197148,0x130,0xAFAE001C,0x00003025,-,-,Align attachment strip material dimensions and texture stores,,,false
 generated_1C2C60,func_15197148,0x134,0xAFAF0028,0x00003825,-,-,Align attachment strip vertex and wrap scheduling,,,false
 generated_1C2C60,func_15197148,0x138,0xAFB00024,0xAFA00018,-,-,Align attachment material loads and helper temporaries,,,false
 generated_1C2C60,func_15197148,0x140,0xAFA00018,0xAFB00024,-,-,Align attachment material loads and helper temporaries,,,false
