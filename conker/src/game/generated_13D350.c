@@ -892,10 +892,11 @@ void func_15112A80(s32 mode) {
             offset = VIS_RECORDS[index].group;
             visibleMask = 0;
             first = index;
-            last = index + (offset >> 4);
+            last = index;
+            last += offset >> 4;
             for (; index <= last; index++) {
                 offset = index - first;
-                record = &VIS_RECORDS[index];
+                record = index + VIS_RECORDS;
                 record->views &= ~(1 << view);
                 if (record->mode == 1 || record->group & 8 || !(record->flags & 1) || !record->active) {
                     continue;
@@ -952,6 +953,10 @@ void func_15112A80(s32 mode) {
                         }
                     } else {
                         record->alpha[view] = 255;
+                        /* Keep the mask reload after the opaque alpha store. */
+                        goto alphaStored;
+alphaStored:
+                        ;
                     }
                 } else {
                     fade = (limit - distances[offset]) * 255 / 200;

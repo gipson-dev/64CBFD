@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game grouped visibility scheduling - 2026-12-30
+
+[Note 5099](WORKING_NOTES/5099-game-grouped-visibility-schedule-20261230.md) removes 22 of 26 guards from `updateGroupedVisibility`. Game now uses 64,881 guard rows and the project uses 71,769. The guard-free count stays at 5,099. All 5,919 converted functions match at link time.
+
 ## Game object setup scheduling - 2026-12-30
 
 [Note 5098](WORKING_NOTES/5098-game-setup-mode-schedule-20261230.md) removes ten scheduling guards from `applyObjectSetupMode`. One jump-table offset guard remains. Game uses 64,903 guard rows and the project uses 71,791. The guard-free count stays at 5,099. All 5,919 converted functions match at link time.
