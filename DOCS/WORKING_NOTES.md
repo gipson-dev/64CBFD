@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game effect dispatch scheduling - 2026-12-30
+
+[Note 5044](WORKING_NOTES/5044-game-effect-dispatch-scheduling-20261230.md) removes six guards from `func_15141A7C`. Game uses 65,949 rows and the project uses 72,861. All 5,919 converted functions match retail at link time.
+
 ## Game motion proximity scheduling - 2026-12-30
 
 [Note 5043](WORKING_NOTES/5043-game-motion-proximity-scheduling-20261230.md) removes 16 guards from `func_15189A00`. Game uses 65,955 rows and the project uses 72,867. All 5,919 converted functions match retail at link time.

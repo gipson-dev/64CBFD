@@ -236,6 +236,9 @@ void func_15141A7C(u8 *actor, s32 context) {
                 }
             }
         }
+        /* Read the list head after all selected-effect callbacks. */
+        goto scanEffects;
+scanEffects:
         node = *(u8 **)(actor + 0x2F4);
         while (func_1514ECE0(node, 0x1A, &node)) {
             record = *(u8 **)(node + 0x10);
