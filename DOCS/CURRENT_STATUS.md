@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game menu action scheduling - 2026-12-29
+
+[Note 4960](WORKING_NOTES/4960-game-menu-action-schedule-20261229.md) reduces dispatchSelectedMenuAction from 42 guard rows to 40. Game uses 68,486 rows and the project uses 75,531. All 5,919 converted functions match retail at link time.
+
 ## Game channel preset initializer - 2026-12-29
 
 [Note 4959](WORKING_NOTES/4959-game-channel-preset-initializer-20261229.md) reduces initializeChannelPreset from 62 guard rows to 47. Game uses 68,488 rows and the project uses 75,533. All 5,919 converted functions match retail at link time.

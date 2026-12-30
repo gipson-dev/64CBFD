@@ -2344,8 +2344,8 @@ void func_151E4BD8(void) {
             D_8008FD80 = 4;
         }
     } else {
-        D_800E0B94 = 6;
         sequence = D_800AB7BC[action * 2];
+        D_800E0B94 = 6;
         D_8008FD80 = 1;
     }
     D_800D2E40 = 0;

@@ -29970,13 +29970,11 @@ generated_20AE20,func_151E4BD8,0xfc,0x286E0002,0x284E0002,-,-,Restore proved men
 generated_20AE20,func_151E4BD8,0x108,0x000F1E03,0x000F1603,-,-,Restore proved menu-action register carriers and independent address/constant schedule,,,false
 generated_20AE20,func_151E4BD8,0x110,0x24020001,0x24030001,-,-,Restore proved menu-action register carriers and independent address/constant schedule,,,false
 generated_20AE20,func_151E4BD8,0x114,0x1060001A,0x1040001A,-,-,Restore proved menu-action register carriers and independent address/constant schedule,,,false
-generated_20AE20,func_151E4BD8,0x118,0x240D0006,0x00066880,-,-,Restore proved menu-action register carriers and independent address/constant schedule,,,false
+generated_20AE20,func_151E4BD8,0x118,0x00067080,0x00066880,-,-,Restore proved menu-action register carriers and independent address/constant schedule,,,false
 generated_20AE20,func_151E4BD8,0x14c,0x14600005,0x14400005,-,-,Restore proved menu-action register carriers and independent address/constant schedule,,,false
-generated_20AE20,func_151E4BD8,0x180,0x3C010000,0x240E0006,R_MIPS_HI16:D_800E0B94,-,Restore proved menu-action register carriers and independent address/constant schedule,,,false
-generated_20AE20,func_151E4BD8,0x184,0xA02D0000,0x3C010000,R_MIPS_LO16:D_800E0B94,R_MIPS_HI16:D_800E0B94,Restore proved menu-action register carriers and independent address/constant schedule,,,false
-generated_20AE20,func_151E4BD8,0x188,0x00067880,0x3C050000,-,R_MIPS_HI16:D_800AB7BC,Restore proved menu-action register carriers and independent address/constant schedule,,,false
-generated_20AE20,func_151E4BD8,0x18c,0x3C050000,0xA02E0000,R_MIPS_HI16:D_800AB7BC,R_MIPS_LO16:D_800E0B94,Restore proved menu-action register carriers and independent address/constant schedule,,,false
-generated_20AE20,func_151E4BD8,0x190,0x00AF2821,0x00AD2821,-,-,Restore proved menu-action register carriers and independent address/constant schedule,,,false
+generated_20AE20,func_151E4BD8,0x180,0x240F0006,0x240E0006,-,-,Restore proved menu-action register carriers and independent address/constant schedule,,,false
+generated_20AE20,func_151E4BD8,0x18c,0xA02F0000,0xA02E0000,R_MIPS_LO16:D_800E0B94,R_MIPS_LO16:D_800E0B94,Restore proved menu-action register carriers and independent address/constant schedule,,,false
+generated_20AE20,func_151E4BD8,0x190,0x00AE2821,0x00AD2821,-,-,Restore proved menu-action register carriers and independent address/constant schedule,,,false
 generated_20AE20,func_151E4BD8,0x198,0x24180001,0x240F0001,-,-,Restore proved menu-action register carriers and independent address/constant schedule,,,false
 generated_20AE20,func_151E4BD8,0x1a0,0xA0380000,0xA02F0000,R_MIPS_LO16:D_8008FD80,R_MIPS_LO16:D_8008FD80,Restore proved menu-action register carriers and independent address/constant schedule,,,false
 generated_20AE20,func_151E4BD8,0x1bc,0xAFA20010,0xAFA30010,-,-,Restore proved menu-action register carriers and independent address/constant schedule,,,false

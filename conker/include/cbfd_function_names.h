@@ -1353,6 +1353,7 @@
 #define func_151A5660 emitHeightSampledRegionParticles
 #define func_1500AC14 initializeResourceSlots
 #define func_1500AD84 initializeChannelPreset
+#define func_151E4BD8 dispatchSelectedMenuAction
 #define func_15006590 readEepromSavePage
 #define func_15006BEC writeEepromSaveSlot
 #define func_1510E388 solveTrianglePlaneSlopes
