@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game burst velocity scheduling - 2026-12-30
+
+[Note 5039](WORKING_NOTES/5039-game-burst-velocity-scheduling-20261230.md) removes all ten guards from `func_151A6F00`. Game uses 66,019 rows and the project uses 72,931. All 5,919 converted functions match retail at link time.
+
 ## Game motion emitter scheduling - 2026-12-30
 
 [Note 5038](WORKING_NOTES/5038-game-motion-emitter-scheduling-20261230.md) removes 15 guards from `func_15189A00`. Game uses 66,029 rows and the project uses 72,941. All 5,919 converted functions match retail at link time.

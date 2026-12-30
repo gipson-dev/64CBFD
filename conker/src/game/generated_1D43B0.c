@@ -74,7 +74,7 @@ s32 func_151A26EC(vertex *, vertex *, vertex *, f32, f32, f32, s16, u8, s16, s16
 
 extern s32 D_800BE9E4;
 
-/* Non-matching placeholders for the text-only asm slice asm/1D43B0.s. */
+/* Spawn a burst from the packet and select the velocity calculation by kind. */
 
 void func_151A6F00(ActorBurstPacket97AA0 *params, u8 kind, u8 slot, s32 context) {
     u32 angle0, angle1;
@@ -136,6 +136,7 @@ void func_151A6F00(ActorBurstPacket97AA0 *params, u8 kind, u8 slot, s32 context)
         descriptor.position.x = params->position[0] + horizontal * cosine0;
         descriptor.position.y = params->position[1] - radius * cosine1;
         descriptor.position.z = params->position[2] + horizontal * sine0;
+        /* Keep each computed Z velocity store before the case exit. */
         switch (kind) {
             case 0:
                 speed = func_150ADA68() * params->speedRange + params->speed;
@@ -143,6 +144,8 @@ void func_151A6F00(ActorBurstPacket97AA0 *params, u8 kind, u8 slot, s32 context)
                 descriptor.velocity.x = speed * cosine0;
                 descriptor.velocity.y = verticalSpeed;
                 descriptor.velocity.z = speed * sine0;
+                goto finishPlanarVelocity;
+finishPlanarVelocity:
                 break;
             case 1:
                 radius = func_150ADA68() * params->speedRange + params->speed;
@@ -150,6 +153,8 @@ void func_151A6F00(ActorBurstPacket97AA0 *params, u8 kind, u8 slot, s32 context)
                 descriptor.velocity.x = horizontalSpeed * cosine0;
                 descriptor.velocity.y = -radius * cosine1;
                 descriptor.velocity.z = horizontalSpeed * sine0;
+                goto finishRadialVelocity;
+finishRadialVelocity:
                 break;
             case 2:
                 descriptor.velocity = *(BurstVector1D43B0 *)params->direction;
