@@ -4,6 +4,7 @@
 /* Opt in before compiling native C definitions and callers. Keep the retail
  * build's address symbols for the linker, layout reports and guard checks.
  * These names describe recovered behavior and are not original debug names. */
+#define func_15145CD0 transformPointList
 #define func_1509DFC4 dispatchScriptCommand
 #define func_1501474C spawnQuadEffectFromDispatchRecord
 #define func_15012ED8 collectEnvironmentColors

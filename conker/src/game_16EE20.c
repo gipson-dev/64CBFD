@@ -1775,6 +1775,9 @@ void func_15145CD0(u8 *cursor, struct17 **input, struct17 **destinations, s32 co
     struct17 *dst;
 
     func_150A8050(matrix, *(f32 *)(cursor + 0), *(f32 *)(cursor + 4), *(f32 *)(cursor + 8));
+    /* IDO folds this boundary and keeps the descriptor in the input register. */
+    goto translate;
+translate:
     output = destinations;
     matrix[3][0] = *(s16 *)(cursor + 0x10);
     matrix[3][1] = *(s16 *)(cursor + 0x12);

@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Game point-list transform - 2026-12-30
+
+[Note 5132](WORKING_NOTES/5132-game-point-list-transform-20261230.md) reduces `transformPointList` from 19 guards to 11.
+Game uses 63,821 rows across 757 functions. Across all sections,
+806 functions use 70,707 rows and 5,113 match without guards.
+
 ## Game EEPROM erase registers - 2026-12-30
 
 [Note 5131](WORKING_NOTES/5131-game-eeprom-erase-registers-20261230.md) reduces `eraseEepromSaveSlot` from ten guards to two.
