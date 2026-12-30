@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game sequence completion schedule - 2026-12-30
+
+[Note 5063](WORKING_NOTES/5063-game-sequence-completion-schedule-20261230.md) removes 26 modifying guards from sequence completion. Game now uses 65,539 rows and the project uses 72,429. All 5,919 converted functions match retail at link time.
+
 ## Init sound and channel schedules - 2026-12-30
 
 [Note 5062](WORKING_NOTES/5062-init-sound-channel-schedules-20261230.md) removes 22 modifying guards from the sound request and channel initializer. Init now uses 6,890 rows, with 442 of 492 converted functions guard-free. The project has 72,455 rows. All 5,919 converted functions match retail at link time.

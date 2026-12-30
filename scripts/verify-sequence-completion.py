@@ -1,4 +1,5 @@
 """Verify the US sequence completion guard set from the Make compiler command."""
+import argparse
 import csv
 import hashlib
 import json
@@ -25,6 +26,12 @@ SIZE = 127 * 4
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dataflow", action="store_true",
+                        help="Replay all 26 paths using the private sequence completion baseline")
+    options = parser.parse_args()
+    if options.dataflow and not __debug__:
+        raise RuntimeError("The sequence dataflow proof requires assertions")
     with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
         rows = [row for row in csv.DictReader(stream) if row["function"] == NAME]
     plan = subprocess.check_output(["make", "-Bn", OBJECT], cwd=GAME, text=True)
@@ -43,7 +50,7 @@ def main():
              if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)}
     # Pin the raw instructions and bindings covered by the 26-path proof.
     digest = hashlib.sha256(raw + json.dumps(refs, sort_keys=True).encode()).hexdigest()
-    if digest != "867efcf6790571c49dd3c3bcd681fc357d6af5506fad014dd2ec4d1bd139dcea" or len(delta) != 38:
+    if digest != "18003f9a28dcd2d9ddf1c8a28cf9a64e27da5a216e782d69f850858e82785ffd" or len(delta) != 12:
         raise ValueError("Sequence completion needs a new dataflow proof")
     if delta != {int(row["offset"], 0) for row in rows} or len(rows) != len(delta):
         raise ValueError("Sequence completion guards must cover each compiler difference exactly once")
@@ -65,6 +72,15 @@ def main():
         retail = stream.read(SIZE)
     if symbols[NAME] != ENTRY or struct.pack(">127I", *bound_blob(fitted, bindings, symbols)) != linked or linked != retail:
         raise ValueError("Bound fitted code, linked slot or retail image differ")
+    if options.dataflow:
+        # This historical harness loads its frozen ELF at import time.
+        from tools.tests.game_sequence_completion_1501e81c_match_proof import compare
+        paths, raw_words, retail_words = compare(
+            tuple(bound_blob(raw, refs, symbols)), struct.unpack(">127I", retail), symbols
+        )
+        if len(paths) != 26 or raw_words != set(range(127)) or raw_words != retail_words:
+            raise ValueError("Incomplete sequence completion path or instruction coverage")
+        print(f"{len(paths)} dataflow paths verified")
     print(f"{NAME} matches 127 words with {len(rows)} guards and 62 relocation sites")
 
 
