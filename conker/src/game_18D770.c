@@ -263,23 +263,26 @@ s32 func_15160684(struct225 *arg0) {
     return 1;
 }
 /* Transform the shared point through the linked actor rotation. */
-s32 func_151606A8(struct225 *arg0) {
+s32 func_151606A8(struct225 *actor) {
     struct227 *transform;
     struct227 **transformRef;
     f32 matrix[4][4];
     struct17 point;
 
-    transform = arg0->unk18;
+    transform = actor->unk18;
     func_150A8050(matrix, transform->unk0, transform->unk4, transform->unk8);
-    transformRef = &arg0->unk18;
+    transformRef = &actor->unk18;
+    /* Keep the transform slot live across all three translation reads. */
+    goto readTranslation;
+readTranslation:
     matrix[3][0] = (*transformRef)->unk10;
     matrix[3][1] = *(s16 *)&(*transformRef)->pad12[0];
     matrix[3][2] = *(s16 *)&(*transformRef)->pad12[2];
     func_150A7960(matrix, D_800A66B4[0], D_800A66B4[1], D_800A66B4[2],
                   &point.unk0, &point.unk4, &point.unk8);
-    arg0->unk14->unkE = point.unk0;
-    arg0->unk14->unk10 = point.unk4;
-    arg0->unk14->unk12 = point.unk8;
+    actor->unk14->unkE = point.unk0;
+    actor->unk14->unk10 = point.unk4;
+    actor->unk14->unk12 = point.unk8;
     return 1;
 }
 

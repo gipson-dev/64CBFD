@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game actor reference point direct match - 2026-12-30
+
+[Note 5094](WORKING_NOTES/5094-game-actor-point-direct-20261230.md) removes eight guards and one instruction insertion from `transformActorReferencePoint`. Game has 4,473 guard-free matches and 64,941 guard rows. Overall, 5,097 functions match without guards and 71,829 guard rows remain. All 5,919 converted functions match at link time.
+
 ## Game ground contact direct match - 2026-12-30
 
 [Note 5093](WORKING_NOTES/5093-game-ground-contact-direct-20261230.md) removes four scheduling guards from `resolveEffectGroundContact`. Game has 4,472 guard-free matches and 64,949 guard rows. Overall, 5,096 functions match without guards and 71,837 guard rows remain. All 5,919 converted functions match at link time.

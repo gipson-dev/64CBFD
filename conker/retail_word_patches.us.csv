@@ -15698,14 +15698,6 @@ generated_AC030,func_1507FEA0,0x0BC,0x00435823,0x00435023,-,-,Normalize actor ch
 generated_AC030,func_1507FEA0,0x0C4,0xA4AB0066,0xA4AA0066,-,-,Normalize actor child-state finisher compiler allocation and schedule,,,false
 generated_AC030,func_1507FEA0,0x0D4,0x8CC5031C,0x8CCB031C,-,-,Normalize actor child-state finisher compiler allocation and schedule,,,false
 generated_AC030,func_1507FEA0,0x0D8,0xA4A00066,0xA5600066,-,-,Normalize actor child-state finisher compiler allocation and schedule,,,false
-game_18D770,func_151606A8,0x028,0x8E0E0018,0x26020018,-,-,Normalize actor point transform pointer/global register cycle,0x8C4E0000,-,false
-game_18D770,func_151606A8,0x02C,0x3C020000,0x3C030000,R_MIPS_HI16:D_800A66B4,R_MIPS_HI16:D_800A66B4,Normalize actor point transform pointer/global register cycle,,,false
-game_18D770,func_151606A8,0x030,0x24420000,0x24630000,R_MIPS_LO16:D_800A66B4,R_MIPS_LO16:D_800A66B4,Normalize actor point transform pointer/global register cycle,,,false
-game_18D770,func_151606A8,0x048,0x8C450000,0x8C650000,-,-,Normalize actor point transform pointer/global register cycle,,,false
-game_18D770,func_151606A8,0x050,0x8C460004,0x8C660004,-,-,Normalize actor point transform pointer/global register cycle,,,false
-game_18D770,func_151606A8,0x054,0x8C470008,0x8C670008,-,-,Normalize actor point transform pointer/global register cycle,,,false
-game_18D770,func_151606A8,0x060,0x8E180018,0x8C580000,-,-,Normalize actor point transform pointer/global register cycle,,,false
-game_18D770,func_151606A8,0x078,0x8E080018,0x8C480000,-,-,Normalize actor point transform pointer/global register cycle,,,false
 game_16EE20,func_1514654C,0x044,0x1000005D,0x1000005E,-,-,Retarget early failure branch across the inserted primary preload,,,false
 game_16EE20,func_1514654C,0x054,0x9605001E,0x9602001E,-,-,Keep lookup key in retail V0 during attachment fallthrough,,,false
 game_16EE20,func_1514654C,0x068,0x10000054,0x10000055,-,-,Retarget attachment failure branch across the inserted primary preload,,,false
