@@ -1005,6 +1005,9 @@ void func_151A175C(EffectCurve1CC440 *effect) {
         vz = (s32)((u32)(s32)curve[12] | ((u32)(s32)curve[9] << 8));
         pz = (s32)((u32)pz + (u32)vz * (u32)D_800BE9E4);
         effect->z = pz >> 8;
+        /* IDO folds this jump and keeps the age reload after the position stores. */
+        goto writeZ;
+writeZ:
         effect->fractionZ = pz;
         age = effect->age;
     }

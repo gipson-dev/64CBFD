@@ -1,5 +1,11 @@
 # Update Log
 
+## Game effect curve age reload - 2026-12-30
+
+[Note 5141](WORKING_NOTES/5141-game-effect-curve-age-20261230.md) removes two more guards from `updateEffectCurve`.
+Game has 63,648 rows across 756 guarded functions. Overall 5,114 functions
+match without guards and 805 use 70,534 rows.
+
 ## Game effect ramps - 2026-12-30
 
 [Note 5140](WORKING_NOTES/5140-game-effect-ramps-20261230.md) removes 52 guards from two lifetime callbacks.

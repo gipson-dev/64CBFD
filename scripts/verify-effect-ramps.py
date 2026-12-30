@@ -70,6 +70,64 @@ def check(module, suite, words, slots, raw, temp, rom, elf):
     print(name, "passed with two operand swaps", flush=True)
 
 
+
+def check_curve(raw, temp, rom, elf):
+    from tools.tests import game_effect_curve_callback_151a175c_oracle as guest
+    from tools.tests import game_effect_curve_callback_151a175c_callers as callers
+    from tools.tests import game_effect_curve_callback_151a175c_native as native
+
+    name = "func_151A175C"
+    before, refs = payload(raw, name)
+    after, fitted_refs = payload(GAME / "build" / (str(SOURCE) + ".o"), name)
+    assert refs == fitted_refs and len(before) == len(after) == 384
+    assert before[58*4:59*4] == after[58*4:59*4]
+    assert before[75*4:76*4] == after[75*4:76*4] == bytes.fromhex("84830038")
+    changes = {i for i in range(0, 384, 4) if before[i:i+4] != after[i:i+4]}
+    with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
+        rows = [r for r in csv.DictReader(stream) if r["function"] == name]
+    assert len(rows) == len(changes) == 35
+    for row in rows:
+        offset = int(row["offset"], 0)
+        changes.remove(offset)
+        assert int(row["expected"], 0) == struct.unpack_from(">I", before, offset)[0]
+        assert int(row["replacement"], 0) == struct.unpack_from(">I", after, offset)[0]
+        assert row["expected_relocations"] == row["replacement_relocations"] == "-"
+        assert row["omit"] == "false" and not row["insert_after"]
+
+    symbols = {"D_800BE9E4": 0x800BE9E4}
+    candidate = list(bound_blob(before, refs, symbols))
+    fitted = list(bound_blob(after, fitted_refs, symbols))
+    retail = list(struct.unpack_from(">96I", rom, 0x1CEC0C))
+    offset = elf_slot_offset(elf, guest.ENTRY, 384)
+    assert fitted == retail == list(struct.unpack_from(">96I", elf, offset))
+    seen = set()
+    cases = guest.cases()
+    assert len(cases) == 392
+    for case in cases:
+        machines = []
+        for words in (retail, candidate, fitted):
+            m = guest.Oracle(words, case)
+            m.run()
+            assert guest.public(m.memory) == guest.public(guest.reference(case, m.initial))
+            assert m.r[16:24] == m.before[16:24] and m.r[28:] == m.before[28:]
+            assert m.f[20:] == m.before_f[20:]
+            machines.append(m)
+        original, _, linked = machines
+        assert (original.memory, original.r, original.f, original.trace) == (
+            linked.memory, linked.r, linked.f, linked.trace)
+        seen.update(original.visits)
+    assert set(range(guest.ENTRY, guest.ENTRY + 384, 4)) <= seen
+    (temp / "selected-source.c").write_bytes((GAME / SOURCE).read_bytes())
+    (temp / "independent-selected.o").write_bytes(raw.read_bytes())
+    with patch.object(guest, "out", temp), patch.object(native, "out", temp):
+        dispatch = callers.main()
+        assert dispatch["cases"] == 784
+        profiles = native.main()["profiles"]
+        assert set(profiles) == {"-O0", "-O2", "-O3"}
+        assert all(p["cases"] == 392 and p["negative_controls"] == 13
+                   and p["UBSan"] for p in profiles.values())
+
+
 def main():
     rom = (GAME / "conker.us.bin").read_bytes()
     elf = (GAME / "build/conker.us.elf").read_bytes()
@@ -85,6 +143,7 @@ def main():
         raw = temp / "effects.o"
         subprocess.run(["../ido/ido5.3_recomp/cc", *flags, "-o", raw, SOURCE],
                        cwd=GAME, check=True)
+        check_curve(raw, temp, rom, elf)
         check(colour, colour.ThresholdRecordTests, 78, (31, 62), raw, temp, rom, elf)
         check(growth, growth.GameEffectLifetimeGrowthMatchTests, 67, (31, 60), raw, temp, rom, elf)
 
