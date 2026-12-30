@@ -1,5 +1,11 @@
 # Working Notes
 
+## Game quad effect - 2026-12-30
+
+[Note 5124](WORKING_NOTES/5124-game-quad-effect-direct-20261230.md) retires all 21 guards from `spawnQuadEffectFromDispatchRecord`.
+Game now has 4,486 guard-free matches and 64,026 guard rows. Across all
+sections, 5,110 functions match without guards and 809 use 70,912 rows.
+
 ## Game EEPROM erase - 2026-12-30
 
 [Note 5123](WORKING_NOTES/5123-game-eeprom-erase-20261230.md) reduces `eraseEepromSaveSlot` from 29 guard rows

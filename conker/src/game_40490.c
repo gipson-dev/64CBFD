@@ -819,10 +819,11 @@ s32 func_1501474C(DispatchRecord40490 *record) {
     packet.zero = 0.0f;
     packet.value0 = (f32)((*(u32 *)((u8 *)record + 0x1C) >> 16) & 0xFF) * (1.0f / 256.0f) * 250.0f;
     packet.value1 = (f32)((*(u32 *)((u8 *)record + 0x1C) >> 24) & 0xFF) * (1.0f / 256.0f) * 250.0f;
-    packet.codes[0] = *(u32 *)((u8 *)record + 0x18);
-    packet.codes[1] = *(u32 *)((u8 *)record + 0x18) >> 8;
-    packet.codes[2] = *(u32 *)((u8 *)record + 0x18) >> 16;
-    packet.codes[3] = *(u32 *)((u8 *)record + 0x18) >> 24;
+    /* Store the four packed effect codes least significant byte first. */
+    packet.codes[0] = *(u32 *)((u8 *)record + 0x18) & 0xFF;
+    packet.codes[1] = (*(u32 *)((u8 *)record + 0x18) >> 8) & 0xFF;
+    packet.codes[2] = (*(u32 *)((u8 *)record + 0x18) >> 16) & 0xFF;
+    packet.codes[3] = (*(u32 *)((u8 *)record + 0x18) >> 24) & 0xFF;
     /* The existing factory ABI carries payload size in a pointer word. */
     effect = (u8 *)func_15149130(300, -1, 0x2C, -1, 0, 0,
                                (struct37 *)sizeof(packet), 0xFF, 0);
