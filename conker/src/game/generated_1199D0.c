@@ -238,30 +238,33 @@ void func_150ECC70(struct108 *view) {
             view->unk190 = 0.0f;
             return;
         }
-        if (selector != 0) {
-            view->unk134 = 1;
-            value = func_1509BE40(1, selector, 0x9C, 0x2000);
-            func_1509BFB0(1, 0x9000, 0x17, value);
-            value = func_1509BE40(1, selector, 0x9A, 0x2000);
-            /* Both limits use the original query, including the signed half. */
-            range = value;
-            radius = range >> 1;
-            halfValue = radius;
-            if (range < 900) {
-                range = 900;
-            } else if (range >= 1191) {
-                range = 1190;
-            }
-            if (halfValue < 180) {
-                radius = 180;
-            } else if (halfValue >= 232) {
-                radius = 231;
-            }
-            func_1509BFB0(2, 0x9000, 8, range, radius);
-            view->unk190 = 220.0f;
-        } else {
+        if (selector == 0) {
             return;
         }
+        view->unk134 = 1;
+        value = func_1509BE40(1, selector, 0x9C, 0x2000);
+        func_1509BFB0(1, 0x9000, 0x17, value);
+        value = func_1509BE40(1, selector, 0x9A, 0x2000);
+        /* Both limits use the original query, including the signed half. */
+        range = value;
+        radius = range >> 1;
+        halfValue = radius;
+        if (range < 900) {
+            range = 900;
+        } else if (range >= 1191) {
+            range = 1190;
+        }
+        if (halfValue < 180) {
+            radius = 180;
+        } else if (halfValue >= 232) {
+            radius = 231;
+        }
+        func_1509BFB0(2, 0x9000, 8, range, radius);
+        view->unk190 = 220.0f;
+        /* Keep the height store before the branch to the shared light update. */
+        goto heightStored;
+heightStored:
+        ;
     } else {
         D_80088ADC = 255.0f;
         D_80088AE0 = 255.0f;

@@ -1,4 +1,4 @@
-"""Check the signed view-light clamps before and after branch scheduling."""
+"""Check the signed view-light clamps and direct IDO output against retail."""
 import csv
 import io
 from contextlib import redirect_stdout
@@ -32,12 +32,11 @@ def verify(tmp):
     subprocess.run([*command[:-2], raw, command[-1]], cwd=GAME, check=True)
     code, refs = payload(raw, NAME)
     fitted, sites = payload(GAME / OBJ, NAME)
-    assert len(code) == 339 * 4 and len(fitted) == 341 * 4
-    assert len(refs) == 76 and {i + (8 if i >= 596 else 0): r for i, r in refs.items()} == sites
+    assert len(code) == 341 * 4 and code == fitted
+    assert len(refs) == 76 and refs == sites
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
-    assert [int(r["offset"], 0) // 4 for r in rows] == [9, 102, 104, 147, 148]
-    assert [bool(r["insert_after"]) for r in rows] == [False] * 3 + [True] * 2
+    assert not rows
     elf = (GAME / "build/conker.us.elf").read_bytes()
     symbols = {n: row[1] for _, n, row, _ in symbol_rows(elf) if n}
     assert symbols[NAME] == ENTRY
@@ -49,12 +48,8 @@ def verify(tmp):
     assert retail == elf[offset:offset+1376]
     direct = list(bound_blob(code, refs, symbols))
     original = list(struct.unpack_from(">341I", retail))
-    for i in (9, 102, 104):
-        assert direct[i] + 2 == original[i]
-    assert all(direct[i] == original[i] for i in range(147) if i not in (9, 102, 104))
-    assert direct[147:149] == [0x1000001B, 0xE6100190]
-    assert original[147:151] == [0, 0xE6100190, 0x1000001C, 0x3C0140C0]
-    assert direct[149:] == original[151:]
+    assert direct == original
+    assert direct[147:151] == [0, 0xE6100190, 0x1000001C, 0x3C0140C0]
     (tmp / "baseline").symlink_to(GAME.parent, target_is_directory=True)
     return direct, original
 
