@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Weighted channel callbacks - 2026-12-30
+
+[Note 5144](WORKING_NOTES/5144-game-weighted-channel-states-20261230.md) removes 261 Game guard rows. Each of the three
+callbacks retains two replacements and one omission. Game uses 63,322 rows
+across 755 guarded functions. Overall 804 functions use 70,208 rows and
+5,115 match without guards.
+
 ## Game resource slot direct match - 2026-12-30
 
 [Note 5143](WORKING_NOTES/5143-game-resource-slot-direct-20261230.md) retires all 54 guards from `initializeResourceSlots`.
