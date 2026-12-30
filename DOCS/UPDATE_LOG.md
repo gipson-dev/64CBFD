@@ -1,5 +1,11 @@
 # Update Log
 
+## Actor context dispatch - 2026-12-30
+
+[Note 5148](WORKING_NOTES/5148-game-actor-kind-schedule-20261230.md) removes one guard from `updateActiveActorContexts`.
+Game now uses 63,151 rows across 753 guarded functions. Overall 802
+functions use 70,037 rows. The guard-free count remains 5,117.
+
 ## Record route snapshots - 2026-12-30
 
 [Note 5147](WORKING_NOTES/5147-game-route-snapshots-20261230.md) removes the tag-table address guard in

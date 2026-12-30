@@ -293,6 +293,7 @@ void func_150ED578(struct127 *actor);
 void func_1504ADD0(void) {
     s32 slot;
     struct127 *actor;
+    /* Slots beyond the four input records share this six-byte buffer. */
     u8 fallback[6];
 
     if (D_800C35EA != 1) {
@@ -309,40 +310,12 @@ void func_1504ADD0(void) {
                         D_800CC284 = (s32)fallback;
                     }
                 }
-                if (actor->id == 0x28 || actor->id == 0x77) func_150ED578(actor);
+                if (actor->id == 0x77 || actor->id == 0x28) func_150ED578(actor);
             }
             slot++;
         } while (slot != 25);
     }
 }
-// NON-MATCHING: whats up with sp48
-// void func_1504ADD0(void) {
-//     struct127 *tmp;
-//     s32 i;
-//     u8 *ptr;
-//     u8 *sp48;
-//
-//     if (D_800C35EA != 1) {
-//         for (i = 0; i < 25; i++) {
-//             tmp = &D_800CC2D0[i];
-//             if (tmp->unk0 != 0) {
-//                 D_800C3E78 = i;
-//                 D_800D154C = tmp;
-//                 if (i < D_8008FD8C) {
-//                     if (i < 4) {
-//                         D_800CC284 = D_800BE728[i];
-//                     } else {
-//                         bzero(sp48, 6);
-//                         D_800CC284 = sp48;
-//                     }
-//                 }
-//                 if ((tmp->id == 0x28) || (tmp->id == 0x77)) {
-//                     func_150ED578(tmp);
-//                 }
-//             }
-//         }
-//     }
-// }
 
 s32 func_1504AEF4(s32 arg0, s32 arg1) {
     if (arg0 == 0) {

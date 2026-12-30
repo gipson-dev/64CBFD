@@ -22,7 +22,14 @@ def verify(raw, fitted, ledger, source, folder):
     code, refs = payload(raw, NAME)
     output, bindings = payload(fitted, NAME)
     assert len(code) == len(output) == 292 and len(refs) == len(bindings) == 16
-    assert hashlib.sha256(code).hexdigest() == "b2c4c7da3b050d617dd75be9ebeee2491bfc34bce884d539b1f75ecfe5070656"
+    assert hashlib.sha256(code).hexdigest() == "e161ec29720a22e67ca23ce57109225d31695be40a5b154f4286e049336a9ee1"
+
+    # Preserve the 88-byte frame and the direct load of actor ID 0x28.
+    assert code[:4] == output[:4] == bytes.fromhex("27bdffa8")
+    assert code[104:108] == output[104:108] == bytes.fromhex("241e0028")
+    # Both streams place the six-byte input at the caller's sp - 16.
+    assert code[156:160] == bytes.fromhex("27b20048")
+    assert output[112:116] == bytes.fromhex("27b30048")
 
     def ref(entries, pos):
         return ";".join(":".join(pair) for pair in entries.get(pos, [])) or "-"
@@ -31,7 +38,7 @@ def verify(raw, fitted, ledger, source, folder):
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
     changed = [i for i in range(0, len(code), 4)
                if code[i:i+4] != output[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert len(rows) == 39 and [int(r["offset"], 0) for r in rows] == changed
+    assert len(rows) == 38 and [int(r["offset"], 0) for r in rows] == changed
     for pos, row in zip(changed, rows):
         assert not row["insert_after_relocations"] and not row["insert_after"] and row["omit"] == "false"
         for key, data, entries in (("expected", code, refs), ("replacement", output, bindings)):
