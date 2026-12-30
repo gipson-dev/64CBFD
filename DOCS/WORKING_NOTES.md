@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game attachment strip vertex setup - 2026-12-30
+
+[Note 5024](WORKING_NOTES/5024-game-attachment-strip-vertex-20261230.md) reduces drawAttachmentHistoryStrip from 388 guard rows to 375. Game uses 66,218 rows and the project uses 73,130. All 5,919 converted functions match retail at link time.
+
 ## Game view strip history - 2026-12-30
 
 [Note 5023](WORKING_NOTES/5023-game-view-strip-history-20261230.md) reduces drawViewFacingTrailStrip from 302 guard rows to 249. Game uses 66,231 rows and the project uses 73,143. All 5,919 converted functions match retail at link time.

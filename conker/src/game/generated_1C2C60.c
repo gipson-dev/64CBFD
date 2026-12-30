@@ -1053,8 +1053,10 @@ Gfx *func_15197148(u8 *owner, Gfx *output, s16 view) {
                 normalZ = normalZ * scale;
             }
             textureVHigh = 0x47C0;
-            alpha = (entry->mark * entry->lifetime) >> 8;
-            u = (previousPhase + 256) << 6;
+            alpha = entry->mark;
+            alpha = (alpha * entry->lifetime) >> 8;
+            u = previousPhase + 256;
+            u <<= 6;
             cursor->v.ob[0] = (s32)(previousPosition.axis[0] + normalX);
             cursor->v.ob[1] = (s32)(previousPosition.axis[1] + normalY);
             cursor->v.ob[2] = (s32)(previousPosition.axis[2] + normalZ);
@@ -1096,8 +1098,7 @@ Gfx *func_15197148(u8 *owner, Gfx *output, s16 view) {
                     dy = crossY * scale;
                     dz = crossZ * scale;
                 }
-                alpha = entry->mark;
-                alpha = (alpha * entry->lifetime) >> 8;
+                alpha = (entry->mark * entry->lifetime) >> 8;
                 u = (phase + 256) << 6;
                 cursor->v.ob[0] = (s32)(position.axis[0] + normalX);
                 cursor->v.ob[1] = (s32)(position.axis[1] + dy);
@@ -1133,7 +1134,7 @@ Gfx *func_15197148(u8 *owner, Gfx *output, s16 view) {
                     cursor++;
                 }
                 previous = index--;
-                if (index < 0) {
+                if ((index < 0) != 0) {
                     index = owner[0x25] - 1;
                 }
                 entry = &entries[index];
