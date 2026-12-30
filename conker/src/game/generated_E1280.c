@@ -380,7 +380,8 @@ initializeRibbonFade:
             cursor->v.ob[1] = (s32)(previousPosition.y + normalY);
             cursor->v.ob[2] = (s32)(previousPosition.z + normalZ);
             /* The first pair also takes its U from the current sample. */
-            cursor->v.tc[0] = entry->angle << 6;
+            /* Pack the starting U coordinate into the vertex halfword. */
+            cursor->v.tc[0] = (entry->angle << 6) & 0xFFFF;
             cursor->v.tc[1] = textureBase + 0x3C0;
             cursor->v.cn[0] = 255;
             cursor->v.cn[1] = 255;
