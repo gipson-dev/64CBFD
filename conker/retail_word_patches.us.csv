@@ -43199,25 +43199,9 @@ generated_1B81D0,func_1518AD20,0x090,0xE7A000FC,0xA7AE012E,-,-,Preserve fragment
 generated_1B81D0,func_1518AD20,0x448,0x10000001,0x10000002,-,-,Normalize fragment callback boolean return and delay slots,,,false
 generated_1B81D0,func_1518AD20,0x44C,0x00001825,0x00001025,-,-,Normalize fragment callback boolean return and delay slots,,,false
 generated_1B81D0,func_1518AD20,0x450,0x00601025,0x24020001,-,-,Normalize fragment callback boolean return and delay slots,,,false
-generated_1B6DB0,func_15189A00,0x050,0x3C040000,0x3C020000,R_MIPS_HI16:D_80082FA0,R_MIPS_HI16:D_80082FA0,Normalize emitter registers and scheduling around three empty call delay slots,,,false
-generated_1B6DB0,func_15189A00,0x05C,0x86020060,0x86030060,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
-generated_1B6DB0,func_15189A00,0x060,0x0441002F,0x0461002F,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
-generated_1B6DB0,func_15189A00,0x064,0x24590032,0x24790032,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
-generated_1B6DB0,func_15189A00,0x06C,0x8C840000,0x8C420000,R_MIPS_LO16:D_80082FA0,R_MIPS_LO16:D_80082FA0,Normalize emitter registers and scheduling around three empty call delay slots,,,false
-generated_1B6DB0,func_15189A00,0x074,0x00004025,0x00002025,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
-generated_1B6DB0,func_15189A00,0x078,0x04800027,0x04400027,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
-generated_1B6DB0,func_15189A00,0x084,0x01091821,0x3C060000,-,R_MIPS_HI16:D_800DBFF0,Normalize emitter registers and scheduling around three empty call delay slots,,,false
-generated_1B6DB0,func_15189A00,0x088,0x3C060000,0x3C010000,R_MIPS_HI16:D_800DBFF0,R_MIPS_HI16:D_800A73A0,Normalize emitter registers and scheduling around three empty call delay slots,,,false
-generated_1B6DB0,func_15189A00,0x08C,0x3C010000,0xC4340000,R_MIPS_HI16:D_800A73A0,R_MIPS_LO16:D_800A73A0,Normalize emitter registers and scheduling around three empty call delay slots,,,false
-generated_1B6DB0,func_15189A00,0x090,0xC4340000,0x8CC60000,R_MIPS_LO16:D_800A73A0,R_MIPS_LO16:D_800DBFF0,Normalize emitter registers and scheduling around three empty call delay slots,,,false
-generated_1B6DB0,func_15189A00,0x094,0x8CC60000,0x00891821,R_MIPS_LO16:D_800DBFF0,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
-generated_1B6DB0,func_15189A00,0x098,0x240809A0,0x00493821,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
-generated_1B6DB0,func_15189A00,0x09C,0x00893821,0xC60E0018,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
-generated_1B6DB0,func_15189A00,0x0A0,0xC60E0018,0xC610001C,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
-generated_1B6DB0,func_15189A00,0x0A4,0xC610001C,0xC6120020,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
-generated_1B6DB0,func_15189A00,0x0A8,0xC6120020,0x240809A0,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
-generated_1B6DB0,func_15189A00,0x460,0x8C440098,0x8C420098,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
-generated_1B6DB0,func_15189A00,0x46C,0x24840048,0x24440048,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x05C,0x86050060,0x86030060,-,-,Normalize the countdown register from a1 to v1 through the sign test and delay slot,,,false
+generated_1B6DB0,func_15189A00,0x060,0x04A1002F,0x0461002F,-,-,Normalize the countdown register from a1 to v1 through the sign test and delay slot,,,false
+generated_1B6DB0,func_15189A00,0x064,0x24B90032,0x24790032,-,-,Normalize the countdown register from a1 to v1 through the sign test and delay slot,,,false
 generated_142560,func_1511B07C,0x12C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A3198_game,Bind sliding object dispatch to eight retail cases,,,false
 generated_142560,func_1511B07C,0x134,0x8C2D0104,0x8C2D0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A3198_game,Bind sliding object dispatch to eight retail cases,,,false
 game_161520,func_15134E48,0x188,0x46082280,0x27B200D4,-,-,Schedule trail point addresses before the emission threshold test,,,false

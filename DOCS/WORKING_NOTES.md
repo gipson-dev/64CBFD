@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game motion proximity scheduling - 2026-12-30
+
+[Note 5043](WORKING_NOTES/5043-game-motion-proximity-scheduling-20261230.md) removes 16 guards from `func_15189A00`. Game uses 65,955 rows and the project uses 72,867. All 5,919 converted functions match retail at link time.
+
 ## Game motion count scheduling - 2026-12-30
 
 [Note 5042](WORKING_NOTES/5042-game-motion-count-scheduling-20261230.md) removes four count-store guards from `func_15189A00`. Game uses 65,971 rows and the project uses 72,883. All 5,919 converted functions match retail at link time.

@@ -113,29 +113,31 @@ void func_15189A00(MotionEffect15189900 *effect) {
     MotionPayload payload;
     f32 baseline;
     MotionRender render;
-    s32 i, near;
+    s32 i, proximity;
     MotionPosition *view;
     f32 dx, dy, dz;
-    u8 *child;
+    u8 *child, *childPayload;
 
     if (effect->spatialHandle && func_151464B8(effect->spatialHandle)) {
         return;
     }
     effect->age -= D_800BE9E4;
-    if (effect->age < 0) {
-        effect->age += 50;
-        near = 0;
-        for (i = 0; i <= D_80082FA0 && !near; i++) {
+    /* Reuse the expired countdown as the nearby-player flag. */
+    proximity = effect->age;
+    if (proximity < 0) {
+        effect->age = proximity + 50;
+        proximity = 0;
+        for (i = 0; i <= D_80082FA0 && !proximity; i++) {
             player = D_800BE630[i];
             view = &D_800DBFF0[player].position;
             dx = view->x - effect->descriptor.positionX;
             dy = view->y - effect->descriptor.positionY;
             dz = view->z - effect->descriptor.positionZ;
             if (dx * dx + dy * dy + dz * dz < D_800A73A0) {
-                near = 1;
+                proximity = 1;
             }
         }
-        if (!near) return;
+        if (!proximity) return;
     }
     effect->elapsed += (effect->descriptor.rate + func_150ADA68() * effect->descriptor.rateRange) * D_800BE9A4;
     if (effect->elapsed > 1.0f) {
@@ -190,7 +192,8 @@ drawThreshold:
             child = func_15147DA0(&request, &payload, 8, 1, (effect->enabled & 1) ? 10 : 0,
                                   0, 0, 0, 0, 0, 0, &render, 0, effect->slot, effect->context);
             if (child) {
-                memcpy(*(u8 **)(child + 0x98) + 0x48, &baseline, sizeof(baseline));
+                childPayload = *(u8 **)(child + 0x98);
+                memcpy(childPayload + 0x48, &baseline, sizeof(baseline));
             }
             effect->elapsed -= 1.0f;
         } while (effect->elapsed > 1.0f);
