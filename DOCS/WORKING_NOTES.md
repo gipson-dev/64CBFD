@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game record HUD scheduling - 2026-12-29
+
+[Note 5003](WORKING_NOTES/5003-game-record-hud-scheduling-20261229.md) reduces drawSelectedRecordHud from 74 guard rows to 41. Game uses 67,084 rows and the project uses 73,996. All 5,919 converted functions match retail at link time.
+
 ## Game HUD status scheduling - 2026-12-29
 
 [Note 5002](WORKING_NOTES/5002-game-hud-status-scheduling-20261229.md) reduces drawHudStatus from 259 guards to 129. Game uses 67,117 rows and the project uses 74,029. All 5,919 converted functions match retail at link time.

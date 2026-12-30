@@ -1466,7 +1466,7 @@ Gfx *func_151EC3E8(Gfx *commands) {
 
     if (D_800C35EA == 1) {
         D_800900D4 = 0;
-        return commands;
+        goto done;
     }
     alpha = (s32)((u32)D_800900D4 + ((u32)D_800BE9E4 << 2));
     if (alpha >= 256) alpha = 255;
@@ -1507,6 +1507,8 @@ Gfx *func_151EC3E8(Gfx *commands) {
             }
         }
     }
+
+done:
     return commands;
 }
 

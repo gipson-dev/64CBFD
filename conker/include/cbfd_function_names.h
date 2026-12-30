@@ -9,6 +9,7 @@
 #define func_1504ADD0 updateActiveActorContexts
 #define func_151E966C drawPlayerStatusRows
 #define func_151E89A0 drawHudStatus
+#define func_151EC3E8 drawSelectedRecordHud
 #define func_150039E0 loadScenePlacements
 #define func_151B2690 setupOwnerCompanionEffects
 #define func_15108120 dispatchPositionBurst
