@@ -166,6 +166,9 @@ void func_150D54C8(u8 *record) {
                 flag = (func_150ADA20() & 1) ? 0x80 : 0;
                 p.renderFlags |= ((func_150ADA20() & 1) ? 0x40 : 0) | flag;
                 func_15130280(&p, 1, NULL, 0, record[12], record[1]);
+                /* IDO folds this jump and keeps the payload in s1 and owner in s2. */
+                goto consumeEmission;
+consumeEmission:
                 state->value -= 1.0f;
             } while (state->value > 1.0f);
         }

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game owner trail direct match - 2026-12-30
+
+[Note 5082](WORKING_NOTES/5082-game-owner-trail-direct-20261230.md) removes all 19 guards from `emitOwnerTrailParticles`. This raises the guard-free count to 4,467 in Game and 5,091 overall. Game now uses 65,311 guard rows and the project uses 72,199. All 5,919 converted functions match retail at link time.
+
 ## Game blended endpoint loads - 2026-12-30
 
 [Note 5081](WORKING_NOTES/5081-game-blended-endpoint-loads-20261230.md) removes two load-order guards from `advanceBlendedEndpoints`. Game now uses 65,330 guard rows and the project uses 72,218. All 5,919 converted functions match retail at link time.
