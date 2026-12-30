@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game trail signed fields - 2026-12-30
+
+[Note 5017](WORKING_NOTES/5017-game-trail-signed-fields-20261230.md) reduces updateAttachedTrailFeed from 88 guard rows to 84. Game uses 66,445 rows and the project uses 73,357. All 5,919 converted functions match retail at link time.
+
 ## Game trail feed interpolation - 2026-12-30
 
 [Note 5016](WORKING_NOTES/5016-game-trail-feed-interpolation-20261230.md) reduces updateAttachedTrailFeed from 424 guard rows to 88. Game uses 66,449 rows and the project uses 73,361. All 5,919 converted functions match retail at link time.

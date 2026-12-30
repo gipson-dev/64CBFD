@@ -581,7 +581,8 @@ typedef struct {
     s16 lifetime;
     u16 flags;
     s32 kind;
-    u8 gap14, count, gap16[2];
+    s8 field14;
+    u8 count, gap16[2];
     s32 gap18;
 } EffectRequest15196438;
 extern EffectPreset15196438 D_800A87A0[];
@@ -1876,7 +1877,7 @@ u8 *func_151994B8(s32 extraBytes, EffectInput151994B8 *input, u8 priority, s32 c
     request.lifetime = 300;
     request.flags = 18;
     request.kind = 14;
-    request.gap14 = 0;
+    request.field14 = 0;
     effect.header = input->header;
     sources[0] = (struct17 *)&effect.header.localPoint;
     sources[1] = (struct17 *)&effect.header.localEnd;
@@ -2238,7 +2239,7 @@ s32 func_15199C34(u8 *owner) {
             render.field1D = 7;
             request.flags = 21;
             request.kind = 1;
-            request.gap14 = -1;
+            request.field14 = -1;
             motion.flags = 104;
             motion.kind = 10;
             motion.channel = 255;
@@ -2302,7 +2303,9 @@ s32 func_15199C34(u8 *owner) {
             packet.mode = 0xC207;
             packet.field60 = 6;
             packet.field61 = 8;
-            packet.field62 = packet.field63 = packet.field64 = -1;
+            packet.field62 = -1;
+            packet.field63 = -1;
+            packet.field64 = -1;
             packet.field65 = 0;
             do {
                 packet.duration = (u32)func_150ADA20() % (feed->durationRange + 1) + feed->duration;
@@ -2336,14 +2339,14 @@ s32 func_15199C34(u8 *owner) {
     if ((feed->flags & 8) && *(u8 **)(actor + 792)) {
         feed->countdown -= D_800BE9E4;
         if (feed->countdown < 0) {
-            struct { u8 type, pad; s16 duration; u8 intensity, mask, index, reserved; } event;
+            struct { u8 type, pad; s16 duration; u8 intensity, mask; s8 index; u8 reserved; } event;
             u32 durationRoll;
             event.type = 1;
             durationRoll = func_150ADA20();
             event.duration = durationRoll % 21 + 20;
             event.mask = 1 << (*(u8 **)(actor + 792))[573];
             event.intensity = (u32)func_150ADA20() % 7 + 2;
-            event.index = 255;
+            event.index = -1;
             func_151D8868((u8 *)&event, 0, owner[12], owner[1]);
             feed->countdown = (u32)func_150ADA20() % 21 + 120;
         }

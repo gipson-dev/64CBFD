@@ -46970,7 +46970,6 @@ generated_1C2C60,func_15199C34,0x40C,0xA220002D,0xA240002D,-,-,Align trail owner
 generated_1C2C60,func_15199C34,0x410,0x822C002C,0x824C002C,-,-,Align trail owner and source registers,,,false
 generated_1C2C60,func_15199C34,0x418,0xA22A002C,0xA24A002C,-,-,Align trail owner and source registers,,,false
 generated_1C2C60,func_15199C34,0x48C,0x8229002E,0x27A2020C,-,-,Schedule ring cursor and position pointer across loop entry and back edge,,,false
-generated_1C2C60,func_15199C34,0x580,0x240900FF,0x2409FFFF,-,-,Use signed immediate for low byte 255,,,false
 generated_1C2C60,func_15199C34,0x640,0x27AE0298,0x27A4017C,-,-,Schedule emitter vector pointers and independent field copies,,,false
 generated_1C2C60,func_15199C34,0x648,0x27AD01C8,0x27AE0298,-,-,Schedule emitter vector pointers and independent field copies,,,false
 generated_1C2C60,func_15199C34,0x64C,0x27AB0280,0x46043200,-,-,Schedule emitter vector pointers and independent field copies,,,false
@@ -46986,8 +46985,6 @@ generated_1C2C60,func_15199C34,0x6F0,0x00409025,0x00408825,-,-,Align trail owner
 generated_1C2C60,func_15199C34,0x6F8,0x324400FF,0x322400FF,-,-,Align trail owner and source registers,,,false
 generated_1C2C60,func_15199C34,0x884,0x922B000C,0x924B000C,-,-,Align trail owner and source registers,,,false
 generated_1C2C60,func_15199C34,0x894,0x922A0001,0x924A0001,-,-,Align trail owner and source registers,,,false
-generated_1C2C60,func_15199C34,0xA08,0xA3AF014A,0xA3AC014A,-,-,Exchange halfword load temporaries for sprite parameters,,,false
-generated_1C2C60,func_15199C34,0xA10,0xA3AC014C,0xA3AF014C,-,-,Exchange halfword load temporaries for sprite parameters,,,false
 generated_1C2C60,func_15199C34,0xA8C,0x27AD0274,0x27A400DC,-,-,Schedule emitter vector pointers and independent field copies,,,false
 generated_1C2C60,func_15199C34,0xA94,0x27A400DC,0x27AD0274,-,-,Schedule emitter vector pointers and independent field copies,,,false
 generated_1C2C60,func_15199C34,0xA98,0x27A500D0,0x46062280,-,-,Schedule emitter vector pointers and independent field copies,,,false
@@ -47003,7 +47000,6 @@ generated_1C2C60,func_15199C34,0xBF4,0x922F0001,0x924F0001,-,-,Align trail owner
 generated_1C2C60,func_15199C34,0xCB8,0x24120015,0x24110015,-,-,Align trail owner and source registers,,,false
 generated_1C2C60,func_15199C34,0xCBC,0x0052001B,0x0051001B,-,-,Align trail owner and source registers,,,false
 generated_1C2C60,func_15199C34,0xCD8,0x16400002,0x16200002,-,-,Align trail owner and source registers,,,false
-generated_1C2C60,func_15199C34,0xD04,0x240B00FF,0x240BFFFF,-,-,Use signed immediate for low byte 255,,,false
 generated_1C2C60,func_15199C34,0xD10,0x92270001,0x92470001,-,-,Align trail owner and source registers,,,false
 generated_1C2C60,func_15199C34,0xD14,0x9226000C,0x9246000C,-,-,Align trail owner and source registers,,,false
 generated_1C2C60,func_15199C34,0xD2C,0x0052001B,0x0051001B,-,-,Align trail owner and source registers,,,false
