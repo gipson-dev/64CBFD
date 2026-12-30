@@ -385,8 +385,8 @@ s32 func_15046C80(void *, s32, f32, void *);
 
 /* Steer toward cached targets, bounce on a close fast target, or submit terminal effects. */
 s32 func_150B963C(u8 *actor) {
-    f32 distance;
     f32 targetZ;
+    f32 dx, dy, dz;
     f32 sine, cosine;
     TerminalPointE5E90 position;
     TerminalBurstE5E90 burst;
@@ -395,7 +395,6 @@ s32 func_150B963C(u8 *actor) {
     u32 firstRandom, secondRandom, thirdRandom;
     u8 *target = D_80088730;
     void *allocated;
-    f32 dx, dy, dz;
 
     if (target == NULL || *(u32 *)target == 0 || target[0x3B] != 1) {
         D_80088730 = func_15083E90(1);
@@ -406,8 +405,8 @@ s32 func_150B963C(u8 *actor) {
         dx = *(f32 *)(actor + 0x38) - *(f32 *)(target + 0x14);
         dy = *(f32 *)(actor + 0x3C) - *(f32 *)(target + 0x18);
         dz = *(f32 *)(actor + 0x40) - targetZ;
-        distance = (dx * dx + dy * dy) + dz * dz;
-        if (distance < *(f32 *)(actor + 0x10) * *(f32 *)(actor + 0x10) + D_8009FDE0) {
+        if ((dx * dx + dy * dy) + dz * dz <
+            *(f32 *)(actor + 0x10) * *(f32 *)(actor + 0x10) + D_8009FDE0) {
             if (*(f32 *)(target + 0x3C) > 15.0f) {
                 if (func_150ADA20() & 1) {
                     sine = func_151423D8((u16)*(u16 *)(D_80088730 + 0x76) >> 8);
@@ -530,14 +529,14 @@ s32 func_150B963C(u8 *actor) {
         D_80088724.z = *(f32 *)(target + 0x1C);
     }
     {
-    f32 steeringFactor = D_8009FE00;
-    dx = *(f32 *)(actor + 0x20);
-    dy = *(f32 *)(actor + 0x24);
-    dz = *(f32 *)(actor + 0x28);
-    *(f32 *)(actor + 0x20) = dx + steeringFactor * (D_80088724.x - dx);
-    *(f32 *)(actor + 0x24) = dy + steeringFactor * (D_80088724.y - dy);
-    *(f32 *)(actor + 0x28) = dz + steeringFactor * (D_80088724.z - dz);
-    return 1;
+        f32 steeringFactor = D_8009FE00;
+        dx = *(f32 *)(actor + 0x20);
+        dy = *(f32 *)(actor + 0x24);
+        dz = *(f32 *)(actor + 0x28);
+        *(f32 *)(actor + 0x20) = dx + steeringFactor * (D_80088724.x - dx);
+        *(f32 *)(actor + 0x24) = dy + steeringFactor * (D_80088724.y - dy);
+        *(f32 *)(actor + 0x28) = dz + steeringFactor * (D_80088724.z - dz);
+        return 1;
     }
 }
 

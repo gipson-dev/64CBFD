@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game cached target frame - 2026-12-30
+
+[Note 5012](WORKING_NOTES/5012-game-cached-target-frame-20261230.md) reduces updateCachedTargetImpact from 211 guard rows to 167. Game uses 66,890 rows and the project uses 73,802. All 5,919 converted functions match retail at link time.
+
 ## Game sky batch loop - 2026-12-30
 
 [Note 5011](WORKING_NOTES/5011-game-sky-batch-loop-20261230.md) reduces drawSkyTileBatch from 283 guard rows to 281. Game uses 66,934 rows and the project uses 73,846. All 5,919 converted functions match retail at link time.

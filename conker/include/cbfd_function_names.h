@@ -15,6 +15,7 @@
 #define func_151C0698 launchTracedProjectile
 #define func_15180580 drawViewportMask
 #define func_151A7D6C drawCameraFacingStrip
+#define func_150B963C updateCachedTargetImpact
 #define func_150039E0 loadScenePlacements
 #define func_151B2690 setupOwnerCompanionEffects
 #define func_15108120 dispatchPositionBurst
