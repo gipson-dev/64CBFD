@@ -2092,13 +2092,14 @@ void func_15190898(AttachmentEmitter15190898 *self) {
             freeCount = 0;
             setup = &D_8008FA70[self->setup];
 
+            /* Explicit expiry and empty-tail tests preserve IDO register allocation. */
             for (i = 0, slot = self->slots; i < setup->count; i++, slot++) {
                 if (slot->child) {
                     slot->child->prev = slot->child->pos;
                     func_15143134(&setup->anchors[i].pos.x, &slot->child->pos.x,
                                   self->actor->bones + setup->anchors[i].bone * 64);
                     slot->ticks -= D_800BE9E4;
-                    if (slot->ticks < 0) {
+                    if ((slot->ticks < 0) != 0) {
                         f32 dx;
                         child = slot->child;
                         dx = (child->pos.x - child->prev.x);
@@ -2124,7 +2125,7 @@ void func_15190898(AttachmentEmitter15190898 *self) {
                 }
                 if (available != 0) {
                     freeCount++;
-                    if (!tail) {
+                    if ((tail == NULL) != 0) {
                         tail = slot;
                     }
                     slot->next = head;

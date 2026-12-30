@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game attachment emitter scheduling - 2026-12-29
+
+[Note 4998](WORKING_NOTES/4998-game-attachment-emitter-scheduling-20261229.md) reduces updateBoneAttachmentEmitter from 230 guards to 218. Game uses 67,520 rows and the project uses 74,432. All 5,919 converted functions match retail at link time.
+
 ## Game save writer scheduling - 2026-12-29
 
 [Note 4997](WORKING_NOTES/4997-game-save-writer-scheduling-20261229.md) reduces writeEepromSaveSlot from 165 guards to 151. Game uses 67,532 rows and the project uses 74,444. All 5,919 converted functions match retail at link time.
