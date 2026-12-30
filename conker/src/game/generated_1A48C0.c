@@ -156,16 +156,17 @@ void func_15177410(u8 flags, u8 id, s16 x, s16 y, s16 z, f32 angle, u16 range,
 
 /* Dispatch all deformation jobs before transforming the non-in-place results. */
 void func_15177A94(void) {
-    f32 matrix[4][4];
-    f32 x, y, z;
     s32 i, j;
-    /* Keep the job cursor on the stack across both passes. */
-    VertexJob15177A94 **volatile cursor, *job;
     VertexObject15177A94 *object;
     Vtx *source;
+    f32 matrix[4][4];
+    f32 x, y, z;
+    VertexJob15177A94 *job;
+    VertexJob15177A94 *transformJob;
+    VertexJob15177A94 **cursor;
 
-    i = 0;
     if (0 < D_800DD418) {
+        i = 0;
         cursor = D_800DD410;
         do {
             job = *cursor;
@@ -201,17 +202,17 @@ void func_15177A94(void) {
     if (0 < D_800DD418) {
         cursor = D_800DD410;
         do {
-            job = *cursor;
-            if ((func_151149AC(job->id)->flags & 15) && !job->inPlace) {
-                object = func_151149AC(job->id);
+            transformJob = *cursor;
+            if ((func_151149AC(transformJob->id)->flags & 15) && !transformJob->inPlace) {
+                object = func_151149AC(transformJob->id);
                 /* Only Y comes from the deformed buffer. */
                 if (object->rotation[0] == 0.0f && object->rotation[1] == 0.0f &&
                     object->rotation[2] == 0.0f && object->scale[0] == 1.0f &&
                     object->scale[1] == 1.0f && object->scale[2] == 1.0f) {
                     for (j = 0; j < object->count; j++) {
-                        object->buffer[D_800BE9C0][j].v.ob[0] = object->original[j].v.ob[0] + object->offset[0];
+                        object->buffer[D_800BE9C0][j].v.ob[0] = object->offset[0] + object->original[j].v.ob[0];
                         object->buffer[D_800BE9C0][j].v.ob[1] += object->offset[1];
-                        object->buffer[D_800BE9C0][j].v.ob[2] = object->original[j].v.ob[2] + object->offset[2];
+                        object->buffer[D_800BE9C0][j].v.ob[2] = object->offset[2] + object->original[j].v.ob[2];
                     }
                 } else {
                     func_1511490C(matrix, object);

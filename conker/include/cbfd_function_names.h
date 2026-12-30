@@ -5,6 +5,7 @@
  * build's address symbols for the linker, layout reports and guard checks.
  * These names describe recovered behavior and are not original debug names. */
 #define func_15190898 updateBoneAttachmentEmitter
+#define func_15177A94 processVertexJobs
 #define func_150039E0 loadScenePlacements
 #define func_151B2690 setupOwnerCompanionEffects
 #define func_15108120 dispatchPositionBurst
