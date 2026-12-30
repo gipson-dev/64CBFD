@@ -1495,6 +1495,9 @@ void func_1502178C(void *expectedActor, s32 group, s32 index) {
     }
     activeCounts = &D_800C35C8[group];
     for (; cursor < limit; cursor++) {
+        /* IDO folds this jump and preserves the retail instruction order. */
+        goto checkActiveChannel;
+checkActiveChannel:
         if ((*activeCounts)[cursor] == 0) continue;
         if (((SequenceApplyDescriptor49D30 *)D_800C35F0[group])[cursor].kind != 2) continue;
         actor = (struct127 *)func_15083E90(((SequenceApplyDescriptor49D30 *)D_800C35F0[group])[cursor].argument);

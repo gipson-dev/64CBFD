@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game actor channel schedule - 2026-12-30
+
+[Note 5074](WORKING_NOTES/5074-game-actor-channel-schedule-20261230.md) removes 25 modifying guards from `applyActorGroupChannels`. Game now uses 65,398 guard rows and the project uses 72,286. All 5,919 converted functions match retail at link time.
+
 ## Game paired emitter schedule - 2026-12-30
 
 [Note 5073](WORKING_NOTES/5073-game-paired-emitter-schedule-20261230.md) removes 28 modifying guards from `emitPairedActorEffect`. Game now uses 65,423 guard rows and the project uses 72,311. All 5,919 converted functions match retail at link time.
