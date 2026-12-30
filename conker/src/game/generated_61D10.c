@@ -152,7 +152,8 @@ s32 func_15034860(u8 *output, u8 *actor, s32 first, s32 second) {
             }
         }
         value = actor[0x1FE] + *(s8 *)(actor + 0x203);
-        if (value < 0) {
+        /* The explicit sign test keeps the secondary channel register schedule. */
+        if ((value < 0) != 0) {
             value = 0;
         } else {
             current = value >= 256 ? limit : value;

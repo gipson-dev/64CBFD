@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game finalizer sign registers - 2026-12-29
+
+[Note 4982](WORKING_NOTES/4982-game-finalizer-sign-registers-20261229.md) reduces finalizeActorCommands from 70 guards to 61. Game uses 67,803 rows and the project uses 74,848. All 5,919 converted functions match retail at link time.
+
 ## Game projectile state registers - 2026-12-29
 
 [Note 4981](WORKING_NOTES/4981-game-projectile-state-registers-20261229.md) reduces createAimedProjectile from 300 guards to 288. Game uses 67,812 rows and the project uses 74,857. All 5,919 converted functions match retail at link time.
