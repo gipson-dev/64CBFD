@@ -1,5 +1,9 @@
 # Update Log
 
+## Game point emitter flips - 2026-12-30
+
+[Note 5029](WORKING_NOTES/5029-game-point-emitter-flips-20261230.md) reduces the guard count for `func_150FA520` from 32 to 30. Game uses 66,120 rows and the project uses 73,032. All 5,919 converted functions match retail at link time.
+
 ## Game point emitter angles - 2026-12-30
 
 [Note 5028](WORKING_NOTES/5028-game-point-emitter-angles-20261230.md) reduces the guard count for `func_150FA520` from 113 to 32. Game uses 66,122 rows and the project uses 73,034. All 5,919 converted functions match retail at link time.

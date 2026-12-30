@@ -37295,8 +37295,6 @@ generated_126F60,func_150FA520,0x1F8,0x24190064,0x24080001,-,-,Schedule burst an
 generated_126F60,func_150FA520,0x1FC,0x24080001,0x240B0001,-,-,Schedule burst angle clear after packet constants,,,false
 generated_126F60,func_150FA520,0x200,0x240B0001,0x240C0001,-,-,Schedule burst angle clear after packet constants,,,false
 generated_126F60,func_150FA520,0x204,0x240C0001,0xA7A000B4,-,-,Schedule burst angle clear after packet constants,,,false
-generated_126F60,func_150FA520,0x424,0xAFA30028,0xAFA30024,-,-,Restore first flip spill slot,,,false
-generated_126F60,func_150FA520,0x430,0x8FA30028,0x8FA30024,-,-,Restore first flip spill slot,,,false
 generated_1BF090,func_1519203C,0x168,0x93AF00F3,0x93AD00F3,-,-,Normalize surface effect temporary register allocation,,,false
 generated_1BF090,func_1519203C,0x174,0x000F7080,0x000DC080,-,-,Normalize surface effect temporary register allocation,,,false
 generated_1BF090,func_1519203C,0x178,0x032EC821,0x0338C821,-,-,Normalize surface effect temporary register allocation,,,false

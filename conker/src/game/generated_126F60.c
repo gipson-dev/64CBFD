@@ -475,7 +475,7 @@ void func_150FA520(struct127 *owner, u8 index, u8 channel, s32 context) {
     ParticleA520 effect;
     ParticleStateA520 state;
     void *created;
-    u32 flip;
+    u32 secondFlip, firstFlip;
 
     if (owner->unk1D4 != NULL) {
         func_15143134((f32 *)&D_800A1CFC[index], (f32 *)&point, (u8 *)owner->unk1D4 + 0x140);
@@ -558,8 +558,9 @@ void func_150FA520(struct127 *owner, u8 index, u8 channel, s32 context) {
         effect.opacity20 = 255;
         effect.enabled22 = 1;
         effect.scale = 1.0f;
-        flip = (func_150ADA20() & 1) ? 0x40 : 0;
-        effect.renderFlags = flip | (((func_150ADA20() & 1) ? 0x80 : 0) | 0x4C000);
+        firstFlip = (func_150ADA20() & 1) ? 0x40 : 0;
+        secondFlip = (func_150ADA20() & 1) ? 0x80 : 0;
+        effect.renderFlags = firstFlip | (secondFlip | 0x4C000);
         effect.startCallback = 6;
         effect.transformCallback = 6;
         effect.updateCallback = 39;
