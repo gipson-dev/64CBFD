@@ -41,7 +41,8 @@ s32 func_151D9450(struct PulseOwner151D9450 *, void *);
 struct BounceOwner;
 s32 func_151D9534(struct BounceOwner *, struct17 *);
 void func_151D9EB0(u8 *owner);
-s32 func_151DA368(u8 *);
+struct SurfaceEffect;
+s32 func_151DA368(struct SurfaceEffect *);
 u8 *func_151DA6F8(void *, void *, f32, s16, u8, f32, s32, u8,
     f32, f32, volatile u8, u8, s32, s16, s16, s32, u8, s32);
 void func_151DAB58(u8, f32, u8, void *, u8, u8, s32);
@@ -660,7 +661,7 @@ u8 *func_151DA08C(u8 selector, f32 size, f32 multiplier, u8 alpha, s16 lifetime,
     return created;
 }
 
-typedef struct {
+typedef struct SurfaceEffect {
     u8 pad00, context, pad02[10], channel, pad0D[0x1F];
     f32 width, height;
     struct17 position;
@@ -671,9 +672,9 @@ typedef struct {
 extern f32 D_800AB480, D_800AB484;
 
 /* Update both surface phases and emit one particle per accumulated unit above one. */
-s32 func_151DA368(u8 *record) {
-    SurfaceEffect *effect = (SurfaceEffect *)record;
+s32 func_151DA368(SurfaceEffect *effect) {
     SurfacePayload *state = &effect->animation;
+    f32 offsetX;
     struct17 point, velocity;
     s16 angle, lifetime;
     f32 radius, cosine, size;
@@ -682,13 +683,17 @@ s32 func_151DA368(u8 *record) {
     state->phaseY += state->rateY * (u32)D_800BE9E4;
     effect->width = func_151423D8((u8)(state->phaseX - 64)) * state->horizontal + state->size;
     effect->height = func_151423D8((u8)(state->phaseY - 64)) * state->vertical + state->size;
+    /* Keep the height store before the random draw and its empty delay slot. */
+    goto advanceTime;
+advanceTime:
     state->elapsed += (D_800AB480 + func_150ADA68() * D_800AB484) * D_800BE9A4;
     size = (effect->width + effect->height) * 0.5f;
     while (state->elapsed > 1.0f) {
         angle = func_150ADA20() & 255;
         radius = func_150ADA68() * (size * 500.0f);
         cosine = func_151423D8((u8)(angle - 64));
-        point.unk0 = effect->position.unk0 + func_151423D8((u8)angle) * radius;
+        offsetX = func_151423D8((u8)angle) * radius;
+        point.unk0 = effect->position.unk0 + offsetX;
         point.unk4 = effect->position.unk4 + -3.5f;
         point.unk8 = effect->position.unk8 + cosine * radius;
         velocity.unk0 = 0.0f;

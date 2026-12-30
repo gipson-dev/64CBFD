@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game surface animation scheduling - 2026-12-30
+
+[Note 5035](WORKING_NOTES/5035-game-surface-animation-scheduling-20261230.md) removes four of nine guards from `func_151DA368`. Game uses 66,054 rows and the project uses 72,966. All 5,919 converted functions match retail at link time.
+
 ## Game region clock scheduling - 2026-12-30
 
 [Note 5034](WORKING_NOTES/5034-game-region-clock-scheduling-20261230.md) removes four guards each from `func_1500D3AC` and `func_1500D8C8`. Game uses 66,058 rows and the project uses 72,970. All 5,919 converted functions match retail at link time.
