@@ -1,5 +1,9 @@
 # Update Log
 
+## Game ground quad scheduling - 2026-12-30
+
+[Note 5087](WORKING_NOTES/5087-game-ground-quad-schedule-20261230.md) reduces `projectGroundQuad` from 70 guards to 56. Game now uses 65,204 rows and the project uses 72,092. Guard-free counts stay at 4,468 in Game and 5,092 overall. All 5,919 converted functions still match at link time.
+
 ## Game mesh ripple scheduling - 2026-12-30
 
 [Note 5086](WORKING_NOTES/5086-game-mesh-ripple-schedule-20261230.md) reduces `updateMeshRipple` from 65 guards to 45. Game now uses 65,218 rows and the project uses 72,106. Guard-free counts stay at 4,468 in Game and 5,092 overall. All 5,919 converted functions still match at link time.

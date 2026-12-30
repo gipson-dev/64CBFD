@@ -1448,5 +1448,6 @@
 #define func_151DC97C emitPointPaletteParticles
 #define func_15128030 advanceCameraBlend
 #define func_1511A838 updateMeshRipple
+#define func_1510DA84 projectGroundQuad
 
 #endif

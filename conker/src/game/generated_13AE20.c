@@ -111,6 +111,9 @@ void func_1510DA84(u8 *record) {
     QUAD_FIELD(f32, record, 0x118) = z;
     QUAD_FIELD(f32, record, 0x11C) = ground;
     if (y < ground) return;
+    /* IDO folds this jump and keeps the slope arguments after the height check. */
+    goto querySlope;
+querySlope:
     if (!func_1510E388(triangle, vertices, &slopeX, &slopeZ)) return;
     i = angle;
     if (radius == 0) radius = 1.0f;

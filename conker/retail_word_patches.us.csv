@@ -47275,20 +47275,6 @@ generated_13AE20,func_1510DA84,0x06C,0x2478018C,0x2458018C,-,-,Restore actor poi
 generated_13AE20,func_1510DA84,0x078,0x94790160,0x94590160,-,-,Restore actor pointer register,,,false
 generated_13AE20,func_1510DA84,0x098,0x9468007A,0x9448007A,-,-,Restore actor pointer register,,,false
 generated_13AE20,func_1510DA84,0x09C,0xC468014C,0xC448014C,-,-,Restore actor pointer register,,,false
-generated_13AE20,func_1510DA84,0x1E0,0x27A60098,0xE60A0114,-,-,Schedule slope arguments after height rejection,,,false
-generated_13AE20,func_1510DA84,0x1E4,0x27A7009C,0xC7A6007C,-,-,Schedule slope arguments after height rejection,,,false
-generated_13AE20,func_1510DA84,0x1E8,0xE60A0114,0xE6060118,-,-,Schedule slope arguments after height rejection,,,false
-generated_13AE20,func_1510DA84,0x1EC,0xC7A6007C,0xC7A40078,-,-,Schedule slope arguments after height rejection,,,false
-generated_13AE20,func_1510DA84,0x1F0,0xE6060118,0xE604011C,-,-,Schedule slope arguments after height rejection,,,false
-generated_13AE20,func_1510DA84,0x1F4,0xC7A40078,0xC7A80078,-,-,Schedule slope arguments after height rejection,,,false
-generated_13AE20,func_1510DA84,0x1F8,0xE604011C,0x4608603C,-,-,Schedule slope arguments after height rejection,,,false
-generated_13AE20,func_1510DA84,0x1FC,0xC7A80078,0x00000000,-,-,Schedule slope arguments after height rejection,,,false
-generated_13AE20,func_1510DA84,0x200,0x8FA5006C,0x45030122,-,-,Schedule slope arguments after height rejection,,,false
-generated_13AE20,func_1510DA84,0x204,0x8FA40070,0x8FBF0044,-,-,Schedule slope arguments after height rejection,,,false
-generated_13AE20,func_1510DA84,0x208,0x4608603C,0x8FA40070,-,-,Schedule slope arguments after height rejection,,,false
-generated_13AE20,func_1510DA84,0x20C,0x00000000,0x8FA5006C,-,-,Schedule slope arguments after height rejection,,,false
-generated_13AE20,func_1510DA84,0x210,0x4503011E,0x27A60098,-,-,Schedule slope arguments after height rejection,,,false
-generated_13AE20,func_1510DA84,0x214,0x8FBF0044,0x27A7009C,-,-,Schedule slope arguments after height rejection,,,false
 generated_13AE20,func_1510DA84,0x234,0xC7AA0078,0xC7A60078,-,-,Restore floating register allocation and addition order,,,false
 generated_13AE20,func_1510DA84,0x240,0x460A6181,0x46066101,-,-,Restore floating register allocation and addition order,,,false
 generated_13AE20,func_1510DA84,0x260,0x44812000,0x44815000,-,-,Restore floating register allocation and addition order,,,false
