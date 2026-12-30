@@ -754,6 +754,9 @@ void func_15077404(void) {
         }
         D_800D154C->unk246 = (u8)((value >> 8) | 0x80);
         D_800D154C->unk249 = (u8)value;
+        /* Keep the low byte store before the return and its empty delay slot. */
+        goto finishRate;
+finishRate:
         return;
     }
     D_800D154C->unk246 = (u8)D_800D1890;

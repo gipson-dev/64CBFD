@@ -581,9 +581,6 @@ game_A28B0,func_1507A4D4,0x048,0xAC6E0094,0xAC780094,-,-,Store the updated actor
 generated_1E37D0,func_151B70B4,0x018,0x8C430000,0x8C470000,-,-,Preserve endpoint register copy and second comparison operand order,,,false
 generated_1E37D0,func_151B70B4,0x020,0x00603825,0x00E01825,-,-,Preserve endpoint register copy and second comparison operand order,,,false
 generated_1E37D0,func_151B70B4,0x074,0x14EB0004,0x15670004,-,-,Preserve endpoint register copy and second comparison operand order,,,false
-game_A28B0,func_15077404,0x010,0x11C00021,0x11C00022,-,-,Extend the zero-mode branch across the restored return-delay nop,,,false
-game_A28B0,func_15077404,0x090,0x03E00008,0xA1820249,-,-,Store the packed low byte before returning,0x03E00008,-,false
-game_A28B0,func_15077404,0x094,0xA1820249,0x00000000,-,-,Restore retail's empty active-path return delay slot,,,false
 generated_11F780,func_150F2518,0x01C,0x8DCF0050,0x8DD80050,-,-,Load the entry offset through retail's address register,,,false
 generated_11F780,func_150F2518,0x020,0x01EE1021,0x01D81021,-,-,Add the entry offset through retail's address register,,,false
 generated_11F780,func_150F2518,0x03C,0x3C180000,0x3C080000,R_MIPS_HI16:D_800BE9C0,R_MIPS_HI16:D_800BE9C0,Materialize the matrix-index global through retail's register,,,false

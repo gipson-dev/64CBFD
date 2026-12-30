@@ -1,5 +1,9 @@
 # Update Log
 
+## Game actor packed rate - 2026-12-30
+
+[Note 5036](WORKING_NOTES/5036-game-actor-packed-rate-20261230.md) removes all three remaining guards from `updateActorPackedRate` (`func_15077404`). Game uses 66,051 rows and the project uses 72,963. All 5,919 converted functions match retail at link time.
+
 ## Game surface animation scheduling - 2026-12-30
 
 [Note 5035](WORKING_NOTES/5035-game-surface-animation-scheduling-20261230.md) removes four of nine guards from `func_151DA368`. Game uses 66,054 rows and the project uses 72,966. All 5,919 converted functions match retail at link time.

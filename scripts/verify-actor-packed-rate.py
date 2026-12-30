@@ -91,24 +91,14 @@ def guest(raw):
     retail = linked(ENTRY, 0xA48B4, 176)
     code, refs = payload(raw, NAME)
     fitted, bindings = payload(GAME / "build" / (SOURCE + ".o"), NAME)
-    assert len(code) == 172 and len(fitted) == 176 and len(refs) == len(bindings) == 14
-    assert refs == {i - (4 if i >= 156 else 0): r for i, r in bindings.items()}
+    assert len(code) == len(fitted) == 176 and len(refs) == len(bindings) == 14
+    assert (code, refs) == (fitted, bindings)
+    assert code[144:156] == struct.pack(">III", 0xA1820249, 0x03E00008, 0)
     with (GAME / "retail_word_patches.us.csv").open() as f:
-        rows = [row for row in csv.DictReader(f) if row["function"] == NAME]
-    assert [int(r["offset"], 0) for r in rows] == [16, 144, 148]
-    patched = bytearray(code)
-    for row in reversed(rows):
-        at = int(row["offset"], 0)
-        assert at not in refs and row["omit"] == "false"
-        assert struct.unpack_from(">I", code, at)[0] == int(row["expected"], 0)
-        struct.pack_into(">I", patched, at, int(row["replacement"], 0))
-        if row["insert_after"]:
-            patched[at+4:at+4] = struct.pack(">I", int(row["insert_after"], 0))
-    assert patched == fitted
+        assert not any(row["function"] == NAME for row in csv.DictReader(f))
     for body, symbols in ((code, refs), (fitted, bindings)):
         data = b"".join(struct.pack(">I", word) for word in bound_blob(body, symbols, elf_order=True))
-        if body == fitted:
-            assert data == retail
+        assert data == retail
         cpu = Uc(UC_ARCH_MIPS, UC_MODE_BIG_ENDIAN | UC_MODE_MIPS32)
         cpu.mem_map(0, 0x200000)
         cpu.mem_map(0x15000000, 0x100000)
