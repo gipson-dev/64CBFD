@@ -256,11 +256,15 @@ def check_bindings(owner, args):
             raise ValueError("Invalid literal binding")
         bindings[symbol] = path
     if Path(owner).name == "generated_142560.c.o.compact":
-        from verify_angle_table import TABLE, check
+        from verify_angle_table import TABLE, SLIDE_TABLE, check, check_sliding
         angle = owner.removesuffix(".compact") + ".angle_motion.compact"
         if bindings.get(TABLE) != angle:
             raise ValueError("Wrong angle motion table binding")
         check(Path(angle))
+        sliding = owner.removesuffix(".compact") + ".sliding_object.compact"
+        if bindings.get(SLIDE_TABLE) != sliding:
+            raise ValueError("Wrong sliding object table binding")
+        check_sliding(Path(sliding))
     for unit, symbol, value, entry, size in targets[Path(owner).name]:
         if unit == "primary":
             check_pool(Path(owner), value, entry, size)

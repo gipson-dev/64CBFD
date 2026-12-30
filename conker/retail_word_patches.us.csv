@@ -42199,8 +42199,6 @@ generated_1B81D0,func_1518AD20,0x450,0x00601025,0x24020001,-,-,Normalize fragmen
 generated_1B6DB0,func_15189A00,0x05C,0x86050060,0x86030060,-,-,Normalize the countdown register from a1 to v1 through the sign test and delay slot,,,false
 generated_1B6DB0,func_15189A00,0x060,0x04A1002F,0x0461002F,-,-,Normalize the countdown register from a1 to v1 through the sign test and delay slot,,,false
 generated_1B6DB0,func_15189A00,0x064,0x24B90032,0x24790032,-,-,Normalize the countdown register from a1 to v1 through the sign test and delay slot,,,false
-generated_142560,func_1511B07C,0x12C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A3198_game,Bind sliding object dispatch to eight retail cases,,,false
-generated_142560,func_1511B07C,0x134,0x8C2D0104,0x8C2D0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A3198_game,Bind sliding object dispatch to eight retail cases,,,false
 game_161520,func_15134E48,0x188,0x46082280,0x27B200D4,-,-,Schedule trail point addresses before the emission threshold test,,,false
 game_161520,func_15134E48,0x18C,0xE60A0070,0x27B300C8,-,-,Schedule trail point addresses before the emission threshold test,,,false
 game_161520,func_15134E48,0x190,0xC6000070,0x46082280,-,-,Schedule trail point addresses before the emission threshold test,,,false
@@ -46475,8 +46473,6 @@ generated_142560,func_1511A838,0x6B0,0x27050020,0x27250020,-,-,Normalize ripple 
 generated_142560,func_1511A838,0x6B8,0x27060024,0x27260024,-,-,Normalize ripple state registers and response loop delay slot scheduling,,,false
 generated_142560,func_15117F3C,0x020,0x44811000,0x44816000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
 generated_142560,func_15117F3C,0x028,0xC4320000,0xC4220000,R_MIPS_LO16:D_800A3000,R_MIPS_LO16:D_800A3000,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
-generated_142560,func_15117F3C,0x04C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A3004_game,Bind pivot lift dispatch to the 65 retail category entries,,,false
-generated_142560,func_15117F3C,0x054,0x8C2F0000,0x8C2F0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A3004_game,Bind pivot lift dispatch to the 65 retail category entries,,,false
 generated_142560,func_15117F3C,0x064,0x44816000,0x44817000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
 generated_142560,func_15117F3C,0x06C,0x44817000,0x44818000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
 generated_142560,func_15117F3C,0x074,0x44818000,0x44819000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false

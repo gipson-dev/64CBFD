@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Game sliding object table - 2026-12-30
+
+[Note 5115](WORKING_NOTES/5115-game-sliding-object-table-20261230.md) removes the final two guards from `updateSlidingObjectMotionAndSound`
+and two from the pivot lift. Game accounts for 64,456 of 71,342 guard rows.
+All 5,106 guard-free and 813 guarded functions match at link time.
+
 ## Game chapter settings save - 2026-12-30
 
 [Note 5114](WORKING_NOTES/5114-game-chapter-settings-save-20261230.md) removes the last guard from `saveSelectedChapterSettings`
