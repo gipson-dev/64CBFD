@@ -1,5 +1,11 @@
 # Update Log
 
+## Game mode 1 point generation - 2026-12-30
+
+[Note 5133](WORKING_NOTES/5133-game-mode-one-points-20261230.md) reduces `buildModeOnePoints` from ten guards to three.
+Game uses 63,814 rows across 757 functions. Across all sections,
+806 functions use 70,700 rows and 5,113 match without guards.
+
 ## Game point-list transform - 2026-12-30
 
 [Note 5132](WORKING_NOTES/5132-game-point-list-transform-20261230.md) reduces `transformPointList` from 19 guards to 11.

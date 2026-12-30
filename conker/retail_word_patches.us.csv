@@ -35743,13 +35743,6 @@ generated_139FC0,func_1510CE60,0x268,0x14A6FFF1,0x14B0FFF1,-,-,Compare written p
 generated_13D350,func_15111858,0x058,0x3C030000,0x3C040000,R_MIPS_HI16:D_800DBE80,R_MIPS_HI16:D_800DBE80,Use a0 for the published mode 1 point buffer address,,,false
 generated_13D350,func_15111858,0x060,0x24630000,0x24840000,R_MIPS_LO16:D_800DBE80,R_MIPS_LO16:D_800DBE80,Use a0 for the published mode 1 point buffer address,,,false
 generated_13D350,func_15111858,0x068,0xAC620000,0xAC820000,-,-,Use a0 for the published mode 1 point buffer address,,,false
-generated_13D350,func_15111858,0x230,0x24011F40,0x00004810,-,-,Schedule the point kind store before the constant divisor check and loop increment,,,false
-generated_13D350,func_15111858,0x234,0x00004810,0xA2090006,-,-,Schedule the point kind store before the constant divisor check and loop increment,,,false
-generated_13D350,func_15111858,0x238,0x26310001,0x17C00002,-,-,Schedule the point kind store before the constant divisor check and loop increment,,,false
-generated_13D350,func_15111858,0x23C,0x17C00002,0x00000000,-,-,Schedule the point kind store before the constant divisor check and loop increment,,,false
-generated_13D350,func_15111858,0x240,0x00000000,0x0007000D,-,-,Schedule the point kind store before the constant divisor check and loop increment,,,false
-generated_13D350,func_15111858,0x244,0x0007000D,0x26310001,-,-,Schedule the point kind store before the constant divisor check and loop increment,,,false
-generated_13D350,func_15111858,0x248,0xA2090006,0x24011F40,-,-,Schedule the point kind store before the constant divisor check and loop increment,,,false
 generated_C3E20,func_15096A68,0x44,0x10410058,0x10410059,-,-,Move camera event success to the branch delay slot and retain the MFC1 interlock,,,false
 generated_C3E20,func_15096A68,0x4C,0x1000008F,0x10000090,-,-,Move camera event success to the branch delay slot and retain the MFC1 interlock,,,false
 generated_C3E20,func_15096A68,0x5C,0x906B0002,0x906C0002,-,-,Keep camera event point index in t4 and byte offset in t5 with base in v0,,,false

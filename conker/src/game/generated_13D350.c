@@ -562,6 +562,9 @@ void func_15111858(void) {
         p->brightness = (u32)func_150ADA20() % 191 + 64;
         p->kind = (u32)func_150ADA20() % 5;
         i++;
+        /* IDO folds this boundary and finishes the kind store before the loop test. */
+        goto advancePoint;
+advancePoint:
         p++;
     }
 }
