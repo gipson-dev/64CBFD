@@ -325,13 +325,11 @@ void func_1500707C(s32 slot) {
     osWritebackDCacheAll();
     if (D_8002AC5C == 0) {
         entry = (s8 *)&D_800BE3D8;
-        for (i = 0; i != 4; i++) {
-            if (slot == *entry) {
-                block = i * 16 + 4;
-                func_151DD4E0(&D_800BE900, block, D_800BE358);
-                func_151DD4E0(&D_800BE900, ++block, D_800BE358);
-            }
-            entry++;
+        for (i = 0; i != 4; i++, entry++) {
+            if (slot != *entry) continue;
+            block = i * 16 + 4;
+            func_151DD4E0(&D_800BE900, block, D_800BE358);
+            func_151DD4E0(&D_800BE900, ++block, D_800BE358);
         }
     }
 }

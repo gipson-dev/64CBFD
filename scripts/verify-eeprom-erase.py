@@ -20,15 +20,11 @@ OWNER = 'build/src/game_33990.c.o'
 
 
 def normalize(raw):
-    # The queue and scratch buffer occupy opposite saved registers.
     words = list(struct.unpack('>59I', raw))
-    for i in (11, 12, 28, 29):
-        words[i] ^= 1 << 16
-    for i in (12, 15, 29, 35, 37, 44):
-        words[i] ^= 1 << 21
-    # IDO saves the next block number. Retail saves the ignored return value.
-    assert words[40:42] == [0x02802025, 0x02608825]
-    words[40:42] = [0x00408825, words[40] ^ (1 << 21)]
+    # The second write always runs. Retail saves the ignored return in s1
+    # before moving the queue into a0. IDO copies the next block into s1.
+    assert words[40:42] == [0x02A02025, 0x02608825]
+    words[40:42] = [0x00408825, words[40]]
     return struct.pack('>59I', *words)
 
 
@@ -45,7 +41,7 @@ def verify(tmp):
     with (GAME / 'retail_word_patches.us.csv').open() as stream:
         rows = [r for r in csv.DictReader(stream) if r['function'] == oracle.F]
     offsets = [i for i in range(0, 236, 4) if raw[i:i+4] != fitted[i:i+4]]
-    assert len(rows) == 10 and [int(r['offset'], 0) for r in rows] == offsets
+    assert offsets == [160, 164] and [int(r['offset'], 0) for r in rows] == offsets
     for row, i in zip(rows, offsets):
         assert row['omit'] == 'false' and not row['insert_after']
         for field, code in [('expected', raw), ('replacement', fitted)]:

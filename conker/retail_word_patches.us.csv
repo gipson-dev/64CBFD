@@ -15283,16 +15283,8 @@ game_A28B0,func_1507BB28,0x084,0x3C020000,0x25430000,R_MIPS_HI16:D_80086A88,R_MI
 game_A28B0,func_1507BB28,0x088,0x24420000,0x00601025,R_MIPS_LO16:D_80086A88,-,Schedule the second fallback address and its script pointer load,,,false
 game_A28B0,func_1507BB28,0x08C,0x8C6A0000,0x8C6B0000,-,-,Schedule the second fallback address and its script pointer load,,,false
 game_A28B0,func_1507BB28,0x090,0x55400004,0x55600004,-,-,Schedule the second fallback address and its script pointer load,,,false
-game_33990,func_1500707C,0x02C,0x3C150000,0x3C140000,R_MIPS_HI16:D_800BE358,R_MIPS_HI16:D_800BE358,Swap queue and buffer registers and retain the first EEPROM write status,,,false
-game_33990,func_1500707C,0x030,0x26B50000,0x26940000,R_MIPS_LO16:D_800BE358,R_MIPS_LO16:D_800BE358,Swap queue and buffer registers and retain the first EEPROM write status,,,false
-game_33990,func_1500707C,0x03C,0x02B07021,0x02907021,-,-,Swap queue and buffer registers and retain the first EEPROM write status,,,false
-game_33990,func_1500707C,0x070,0x3C140000,0x3C150000,R_MIPS_HI16:D_800BE900,R_MIPS_HI16:D_800BE900,Swap queue and buffer registers and retain the first EEPROM write status,,,false
-game_33990,func_1500707C,0x074,0x26940000,0x26B50000,R_MIPS_LO16:D_800BE900,R_MIPS_LO16:D_800BE900,Swap queue and buffer registers and retain the first EEPROM write status,,,false
-game_33990,func_1500707C,0x08C,0x02802025,0x02A02025,-,-,Swap queue and buffer registers and retain the first EEPROM write status,,,false
-game_33990,func_1500707C,0x094,0x02A03025,0x02803025,-,-,Swap queue and buffer registers and retain the first EEPROM write status,,,false
-game_33990,func_1500707C,0x0A0,0x02802025,0x00408825,-,-,Swap queue and buffer registers and retain the first EEPROM write status,,,false
-game_33990,func_1500707C,0x0A4,0x02608825,0x02A02025,-,-,Swap queue and buffer registers and retain the first EEPROM write status,,,false
-game_33990,func_1500707C,0x0B0,0x02A03025,0x02803025,-,-,Swap queue and buffer registers and retain the first EEPROM write status,,,false
+game_33990,func_1500707C,0x0A0,0x02A02025,0x00408825,-,-,Preserve the ignored first EEPROM write status before setting up the second queue argument,,,false
+game_33990,func_1500707C,0x0A4,0x02608825,0x02A02025,-,-,Preserve the ignored first EEPROM write status before setting up the second queue argument,,,false
 game_33990,func_15007558,0x01C,0x24420002,0x24420000,R_MIPS_LO16:D_800BE358,R_MIPS_LO16:D_800BE358,Pair settings packet base with the retail payload store displacement,,,false
 game_33990,func_15007558,0x034,0xA04EFFFF,0xA04E0001,-,-,Pair settings packet base with the retail payload store displacement,,,false
 generated_193430,func_15166118,0x08C,0x24190001,0x8FA20038,-,-,Schedule lifetime and coordinate loads before the effect flag store,,,false

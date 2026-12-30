@@ -1,5 +1,11 @@
 # Working Notes
 
+## Game EEPROM erase registers - 2026-12-30
+
+[Note 5131](WORKING_NOTES/5131-game-eeprom-erase-registers-20261230.md) reduces `eraseEepromSaveSlot` from ten guards to two.
+Game uses 63,829 rows across 757 functions. Across all sections,
+806 functions use 70,715 rows and 5,113 match without guards.
+
 ## Game context-2 entity heights - 2026-12-30
 
 [Note 5130](WORKING_NOTES/5130-game-context2-entity-heights-direct-20261230.md) removes all ten guards from the lowest and highest
