@@ -2932,7 +2932,7 @@ void func_15051558(struct127 *actor, f32 x, f32 z, u16 angle) {
             } else {
                 actor->xz_velocity = speed;
                 if (actor->xz_velocity < 22.0f) actor->xz_velocity = 22.0f;
-                if (actor->unk110 == 3) {
+                if ((actor->unk110 == 3) != 0) {
                     actor->unk110 = 0;
                     if (actor->disable_run != 254) actor->disable_run = 0;
                     actor->xz_velocity = D_8009930C;

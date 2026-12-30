@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game actor movement latch - 2026-12-29
+
+[Note 4973](WORKING_NOTES/4973-game-actor-movement-latch-20261229.md) reduces updateActorMovementAndTilt from 204 guards to 109. Game uses 68,180 rows and the project uses 75,225. All 5,919 converted functions match retail at link time.
+
 ## Game position billboard schedule - 2026-12-29
 
 [Note 4972](WORKING_NOTES/4972-game-position-billboard-schedule-20261229.md) reduces buildPositionBillboards from 993 guards to 877. Game uses 68,275 rows and the project uses 75,320. All 5,919 converted functions match retail at link time.
