@@ -43216,10 +43216,6 @@ generated_1B6DB0,func_15189A00,0x09C,0x00893821,0xC60E0018,-,-,Normalize emitter
 generated_1B6DB0,func_15189A00,0x0A0,0xC60E0018,0xC610001C,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
 generated_1B6DB0,func_15189A00,0x0A4,0xC610001C,0xC6120020,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
 generated_1B6DB0,func_15189A00,0x0A8,0xC6120020,0x240809A0,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
-generated_1B6DB0,func_15189A00,0x21C,0x17200002,0xA3AB0121,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
-generated_1B6DB0,func_15189A00,0x220,0x00000000,0x17200002,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
-generated_1B6DB0,func_15189A00,0x224,0x0007000D,0x00000000,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
-generated_1B6DB0,func_15189A00,0x228,0xA3AB0121,0x0007000D,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
 generated_1B6DB0,func_15189A00,0x460,0x8C440098,0x8C420098,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
 generated_1B6DB0,func_15189A00,0x46C,0x24840048,0x24440048,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
 generated_142560,func_1511B07C,0x12C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A3198_game,Bind sliding object dispatch to eight retail cases,,,false

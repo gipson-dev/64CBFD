@@ -159,6 +159,9 @@ void func_15189A00(MotionEffect15189900 *effect) {
         render.mode = 7;
         do {
             request.count = (u32)func_150ADA20() % (effect->descriptor.countRange + 1) + effect->descriptor.count;
+            /* Finish the count store before drawing the position fraction. */
+            goto drawFraction;
+drawFraction:
             fraction = func_150ADA68();
             request.x = effect->descriptor.positionX + fraction * effect->descriptor.velocityX;
             request.y = effect->descriptor.positionY + fraction * effect->descriptor.velocityY;
