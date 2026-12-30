@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Record route snapshots - 2026-12-30
+
+[Note 5147](WORKING_NOTES/5147-game-route-snapshots-20261230.md) removes the tag-table address guard in
+`updateRoutedRecordStatus`. The routine retains 27 guards. Game now uses
+63,152 rows across 753 guarded functions. Overall 802 use 70,038 rows.
+
 ## Triangle centroid and sound - 2026-12-30
 
 [Note 5146](WORKING_NOTES/5146-game-triangle-centroid-direct-20261230.md) removes all 75 guards from `emitTriangleCentroidAndPlaySound`.

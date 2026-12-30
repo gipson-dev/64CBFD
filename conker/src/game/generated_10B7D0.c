@@ -64,10 +64,11 @@ void func_150A2864(u32, s32);
 /* Query eight snapshotted record IDs and update their actor/resource status. */
 void func_150DE32C(s32 x, s32 y, s32 z) {
     RouteBytes10B7D0 indices;
-    RouteBytes10B7D0 tags;
     s32 i;
     u8 *entry;
+    RouteBytes10B7D0 tags;
     u8 *object;
+    /* Helpers may change the route tables. Use the same eight pairs throughout. */
     indices = D_80088950;
     tags = D_80088958;
     for (i = 0, entry = (u8 *)&indices; i < 8; i++, entry++) {

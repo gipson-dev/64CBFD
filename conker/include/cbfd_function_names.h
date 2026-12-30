@@ -1414,6 +1414,7 @@
 #define func_1500B8F4 emitWeightedVerticesState57
 #define func_1500BAB8 emitWeightedVerticesState08
 #define func_1500BC7C emitWeightedVerticesState21
+#define func_150DE32C updateRoutedRecordStatus
 #define func_151E4BD8 dispatchSelectedMenuAction
 #define func_15006590 readEepromSavePage
 #define func_1500707C eraseEepromSaveSlot
