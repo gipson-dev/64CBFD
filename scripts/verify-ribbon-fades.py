@@ -6,8 +6,9 @@ import tempfile
 SOURCE = Path(__file__).resolve().parents[1] / "conker/src/game/generated_E1280.c"
 text = SOURCE.read_text().split("Gfx *func_150B4710(", 1)[1].split("\n}", 1)[0]
 loops = text[text.index("initializeRibbonFade:"):text.index("output = func_15142E24")]
-factors = "\n".join(line for line in text.splitlines()
-                    if "Factor;" in line and "=" not in line)
+locals_c = "\n".join(line for line in text.splitlines()
+                    if line.strip().startswith(("u8 ", "s32 "))
+                    and ("Factor;" in line or "backwardIndex;" in line))
 program = """
 #include <stdint.h>
 typedef uint8_t u8;
@@ -18,8 +19,7 @@ struct ring { u8 capacity; int8_t tail, head; };
 struct fade { u8 flags, fadeInCount, fadeInStep, fadeOutCount, fadeOutStep; };
 static void apply(struct ring *owner, struct fade *profile, struct record *entries) {
     s16 remaining;
-    s32 index;
-""" + factors + loops + """
+""" + locals_c + loops + """
 }
 int main(void) {
     u8 values[] = {0, 1, 3, 8, 255};

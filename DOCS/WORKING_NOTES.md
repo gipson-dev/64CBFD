@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game ribbon index and allocation - 2026-12-30
+
+[Note 5109](WORKING_NOTES/5109-game-ribbon-index-and-allocation-20261230.md) removes 55 guards from `drawParticleRingRibbon`. The project now has 71,552 guard rows, including 64,666 in Game. All 5,103 guard-free and 816 guarded functions match at link time.
+
 ## Game ribbon fades - 2026-12-30
 
 [Note 5108](WORKING_NOTES/5108-game-ribbon-fades-20261230.md) removes 22 guards from `drawParticleRingRibbon`. The project now has 71,607 guard rows, including 64,721 in Game. All 5,103 guard-free and 816 guarded functions match at link time.

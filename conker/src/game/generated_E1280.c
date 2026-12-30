@@ -288,15 +288,16 @@ Gfx *func_150B4710(ParticleRingOwner150B40E8 *owner, Gfx *output, s16 view) {
     u8 phase, previousPhase;
     s16 alpha, previousAlpha;
     u8 sync, forwardFactor;
-    u8 backwardFactor;
     f32 lengthSquared, scale;
     ParticleRingRecord150B40E8 *entries;
     s16 textureBase;
+    u8 backwardFactor;
+    s32 backwardIndex;
 
     if (owner->count >= 2) {
-        func_151D5D60((u8 *)owner + 0x84, view, (owner->capacity << 5) + 0xA0, &cursor, NULL);
+        func_151D5D60((u8 *)owner + 0x84, view, (owner->capacity * 2) * sizeof(Vtx) + 0xA0, &cursor, NULL);
         if (cursor != NULL) {
-            eye = (ParticlePosition150B3F5C *)(D_800DBFF0 + 0x2F8 + view * 0x9A0);
+            eye = (ParticlePosition150B3F5C *)(view * 0x9A0 + D_800DBFF0 + 0x2F8);
             profile = owner->aux;
             entries = owner->records;
             sync = 1;
@@ -312,24 +313,24 @@ initializeRibbonFade:
                 do {
                     entries[forwardIndex].opacity = forwardFactor;
                     forwardFactor += profile->fadeInStep;
+                    remaining = (s16)(remaining - 1);
                     forwardIndex++;
                     if (forwardIndex == owner->capacity) forwardIndex = 0;
-                    remaining = (s16)(remaining - 1);
                 } while (remaining != 0 && forwardIndex != owner->head);
             }
             /* The backward fade overwrites marks where the two passes overlap. */
             if (profile->flags & 4) {
-                index = owner->head - 1;
                 backwardFactor = 0;
+                backwardIndex = owner->head - 1;
                 remaining = profile->fadeOutCount;
-                if (index < 0) index = owner->capacity - 1;
+                if (backwardIndex < 0) backwardIndex = owner->capacity - 1;
                 do {
-                    entries[index].opacity = backwardFactor;
+                    entries[backwardIndex].opacity = backwardFactor;
                     backwardFactor += profile->fadeOutStep;
-                    index--;
-                    if (index < 0) index = owner->capacity - 1;
                     remaining = (s16)(remaining - 1);
-                } while (remaining != 0 && index != owner->head);
+                    backwardIndex--;
+                    if (backwardIndex < 0) backwardIndex = owner->capacity - 1;
+                } while (remaining != 0 && backwardIndex != owner->head);
             }
             output = func_15142E24(output, D_80091238, 0, 0, 0, 0, 146, 0, NULL, &sync, 3);
             output = func_15142B7C(output, 1, 0x160600);
