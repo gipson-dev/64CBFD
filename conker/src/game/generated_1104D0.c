@@ -337,6 +337,9 @@ void func_150E3738(struct102 *actor) {
         probe.x = fraction * travel.x + old.x + dx;
         probe.y = fraction * travel.y + old.y + 200.0f;
         probe.z = fraction * travel.z + old.z + dz;
+        /* IDO folds this jump and finishes all three coordinates before the copy. */
+        goto copyProbe;
+copyProbe:
         hit = probe;
         if (func_15046C80(&probe, 0, probe.y - 1000.0f, &effect->field54)) hit.y = effect->field54;
         direction.x = hit.x - start.x;
