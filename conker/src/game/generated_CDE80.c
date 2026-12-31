@@ -1054,16 +1054,20 @@ f32 sqrtf(f32);
  * Retail rejects motion parallel to the cylinder axis. */
 s32 func_150A3504(u8 *record, f32 *start, f32 *end, f32 *output) {
     GeneratedCDE80Record *r = (GeneratedCDE80Record *)record;
-    f32 bottom, top, temp;
+    f32 temp, bottom, top;
     f32 local[6];
     f32 sine, cosine, angle;
     f32 x, y, z;
     f32 delta[3], origin[3];
     f32 discriminant, inverse, near, far;
+    f32 *point;
     struct { f32 x, y, z; } hit;
     f32 a, b, c;
-    f32 *point;
 
+    /* These IDO-only labels control scheduling without changing the intersection math. */
+#if defined(__sgi) && !defined(__GNUC__)
+transformEndpoints:
+#endif
     x = start[0] - r->origin0;
     y = start[1] - r->origin1;
     z = start[2] - r->origin2;
@@ -1082,12 +1086,13 @@ s32 func_150A3504(u8 *record, f32 *start, f32 *end, f32 *output) {
             z = end[2] - r->origin2;
         }
     }
+    /* Preserve the assignment order for IDO register allocation. */
     origin[0] = local[0];
-    origin[1] = local[1];
-    origin[2] = local[2];
     delta[0] = local[3] - local[0];
     delta[1] = local[4] - local[1];
     delta[2] = local[5] - local[2];
+    origin[1] = local[1];
+    origin[2] = local[2];
     if (delta[1] != 0.0f) {
         inverse = 1.0f / delta[1];
         bottom = -local[1] * inverse;
@@ -1116,6 +1121,9 @@ s32 func_150A3504(u8 *record, f32 *start, f32 *end, f32 *output) {
     inverse = 0.5f / a;
     near = (-b + discriminant) * inverse;
     far = (-b - discriminant) * inverse;
+#if defined(__sgi) && !defined(__GNUC__)
+orderRadialRoots:
+#endif
     if (far < near) {
         temp = near;
         near = far;
@@ -1127,6 +1135,9 @@ s32 func_150A3504(u8 *record, f32 *start, f32 *end, f32 *output) {
     if (far < bottom || top < near) return 0;
     temp = near < bottom ? bottom : near;
     hit.x = delta[0] * temp + origin[0];
+#if defined(__sgi) && !defined(__GNUC__)
+finishLocalHit:
+#endif
     hit.y = delta[1] * temp + origin[1];
     hit.z = delta[2] * temp + origin[2];
     angle = -(r->angle0 * D_8009F674);

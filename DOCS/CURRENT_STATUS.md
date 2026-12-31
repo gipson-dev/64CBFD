@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game cylinder intersection - 2026-12-31
+
+[Note 5206](WORKING_NOTES/5206-game-cylinder-intersection-20261231.md) removes 32 modifying guards from func_150A3504.
+Game has 4,501 direct matches and 61,960 rows across 745 guarded
+functions. The US total is 68,635 rows across 792 guarded functions,
+with 5,127 direct matches.
+
 ## Game text queue - 2026-12-31
 
 [Note 5205](WORKING_NOTES/5205-game-text-queue-20261231.md) removes eleven modifying guards from func_15043384.
