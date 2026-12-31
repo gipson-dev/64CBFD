@@ -26912,8 +26912,8 @@ generated_188440,func_1515B21C,0x38C,0x4604f03c,0x4608e03c,-,-,Bind verified emi
 generated_188440,func_1515B21C,0x394,0x4501ff8d,0x4501ff90,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
 generated_13D350,func_15114188,0x2c,0x3C020000,0x3C030000,R_MIPS_HI16:D_800DBEF0,R_MIPS_HI16:D_800DBEF0,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
 generated_13D350,func_15114188,0x30,0x8C420000,0x8C630000,R_MIPS_LO16:D_800DBEF0,R_MIPS_LO16:D_800DBEF0,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
-generated_13D350,func_15114188,0x34,0x0000A825,0x00009825,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
-generated_13D350,func_15114188,0x38,0x0000A025,0x00009025,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
+generated_13D350,func_15114188,0x34,0x0000A025,0x00009825,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
+generated_13D350,func_15114188,0x38,0x0000A825,0x00009025,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
 generated_13D350,func_15114188,0x3c,0x18400054,0x18600054,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
 generated_13D350,func_15114188,0x40,0x241E00FF,0x3C1E0000,-,R_MIPS_HI16:D_800CC2D0,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
 generated_13D350,func_15114188,0x44,0x3C170000,0x3C150000,R_MIPS_HI16:D_800DBEF4,R_MIPS_HI16:D_800DBEF4,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
@@ -26923,15 +26923,13 @@ generated_13D350,func_15114188,0x50,0x26520000,0x26B50000,R_MIPS_LO16:D_800CC2D0
 generated_13D350,func_15114188,0x54,0x26D60000,0x27DE0000,R_MIPS_LO16:D_800DBF94,R_MIPS_LO16:D_800CC2D0,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
 generated_13D350,func_15114188,0x58,0x26F70000,0x24170004,R_MIPS_LO16:D_800DBEF4,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
 generated_13D350,func_15114188,0x5c,0x8ECE0000,0x241600FF,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
-generated_13D350,func_15114188,0x60,0x00159880,0x8E8E0000,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
-generated_13D350,func_15114188,0x64,0x02759821,0x00138880,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
-generated_13D350,func_15114188,0x68,0x01D42821,0x02338821,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
+generated_13D350,func_15114188,0x60,0x00149880,0x8E8E0000,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
+generated_13D350,func_15114188,0x64,0x02749821,0x00138880,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
+generated_13D350,func_15114188,0x68,0x01D52821,0x02338821,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
 generated_13D350,func_15114188,0x6c,0x8CA40000,0x01D22821,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
-generated_13D350,func_15114188,0x70,0x00008825,0x8CA40000,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
-generated_13D350,func_15114188,0x74,0x50800043,0x00008025,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
-generated_13D350,func_15114188,0x78,0x26B50001,0x50800042,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
-generated_13D350,func_15114188,0x7c,0x10800039,0x26730001,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
-generated_13D350,func_15114188,0x80,0x00139940,0x10800038,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
+generated_13D350,func_15114188,0x70,0x00139940,0x8CA40000,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
+generated_13D350,func_15114188,0x74,0x00008825,0x00008025,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
+generated_13D350,func_15114188,0x7c,0x26940001,0x26730001,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
 generated_13D350,func_15114188,0x84,0x240F0001,0x00118940,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
 generated_13D350,func_15114188,0x88,0x022F1804,0x240F0001,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
 generated_13D350,func_15114188,0x8c,0x0083C024,0x020F1804,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
@@ -26972,12 +26970,12 @@ generated_13D350,func_15114188,0x11c,0x01D17021,0x01D07021,-,-,Restore proved ef
 generated_13D350,func_15114188,0x124,0x01D17023,0x01D07023,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
 generated_13D350,func_15114188,0x12c,0x01D17023,0x01D07023,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
 generated_13D350,func_15114188,0x134,0x024E2021,0x03CE2021,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
-generated_13D350,func_15114188,0x13c,0x02A02825,0x02602825,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
+generated_13D350,func_15114188,0x13c,0x02802825,0x02602825,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
 generated_13D350,func_15114188,0x140,0x26310001,0x26100001,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
 generated_13D350,func_15114188,0x144,0x2A210019,0x2A010019,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
 generated_13D350,func_15114188,0x14c,0x8EF80000,0x8EB80000,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
 generated_13D350,func_15114188,0x150,0x8ECF0000,0x8E8F0000,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
-generated_13D350,func_15114188,0x154,0x01F42821,0x01F22821,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
+generated_13D350,func_15114188,0x154,0x01F52821,0x01F22821,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
 generated_13D350,func_15114188,0x15c,0x5480FFCA,0x5480FFCB,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
 generated_13D350,func_15114188,0x164,0x8EF80000,0x8EB80000,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
 generated_13D350,func_15114188,0x168,0x3C020000,0x3C030000,R_MIPS_HI16:D_800DBEF0,R_MIPS_HI16:D_800DBEF0,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
@@ -26985,10 +26983,10 @@ generated_13D350,func_15114188,0x16c,0x02788021,0x03111021,-,-,Restore proved ef
 generated_13D350,func_15114188,0x170,0x9219004F,0x9059004F,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
 generated_13D350,func_15114188,0x178,0xA208004F,0xA048004F,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
 generated_13D350,func_15114188,0x17c,0x8C420000,0x8C630000,R_MIPS_LO16:D_800DBEF0,R_MIPS_LO16:D_800DBEF0,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
-generated_13D350,func_15114188,0x180,0x26B50001,0x26730001,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
-generated_13D350,func_15114188,0x184,0x02A2082A,0x0263082A,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
+generated_13D350,func_15114188,0x180,0x26940001,0x26730001,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
+generated_13D350,func_15114188,0x184,0x0282082A,0x0263082A,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
 generated_13D350,func_15114188,0x188,0x1420FFB4,0x1420FFB5,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
-generated_13D350,func_15114188,0x18c,0x26940004,0x26520004,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
+generated_13D350,func_15114188,0x18c,0x26B50004,0x26520004,-,-,Restore proved effect-record actor-loop register roles and branch-delay schedule,,,false
 generated_1B5CC0,func_151895F4,0x004,0xAFB7003C,0xAFB60038,-,-,Normalize matrix history draw register allocation and scheduling,,,false
 generated_1B5CC0,func_151895F4,0x010,0x0080B825,0x0080B025,-,-,Normalize matrix history draw register allocation and scheduling,,,false
 generated_1B5CC0,func_151895F4,0x01C,0xAFB60038,0xAFB7003C,-,-,Normalize matrix history draw register allocation and scheduling,,,false

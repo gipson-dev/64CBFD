@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game record actor mask - 2026-12-31
+
+[Note 5254](WORKING_NOTES/5254-game-record-actor-mask-20261231.md) removes two guards from dispatchPendingRecordActors.
+Game has 61,427 guard rows across 741 functions. The US total is
+68,102 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game results menu - 2026-12-31
 
 [Note 5253](WORKING_NOTES/5253-game-results-menu-20261231.md) removes eight guards from updateMultiplayerResultsMenu.

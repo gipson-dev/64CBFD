@@ -10,6 +10,7 @@
 #define func_1503F800 querySpatialCategory
 #define func_1518AD20 scatterFragmentsOnFloorImpact
 #define func_15113C88 updateRecordResources
+#define func_15114188 dispatchPendingRecordActors
 #define func_150A00F0 resetTimerRecords
 #define func_150A09D0 advanceRecordStatesAndUpdateViews
 #define func_15111858 buildModeOnePoints

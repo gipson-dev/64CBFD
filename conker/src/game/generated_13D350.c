@@ -1382,6 +1382,9 @@ void func_15114188(void) {
     if (D_800DBEF0 > 0) {
         do {
             if (D_800DBF94[recordIndex] != 0) {
+                /* Start the actor scan after testing the live record mask. */
+                goto scanActors;
+scanActors:
                 for (actorIndex = 0;
                      actorIndex < 25 && D_800DBF94[recordIndex] != 0;
                      actorIndex++) {
