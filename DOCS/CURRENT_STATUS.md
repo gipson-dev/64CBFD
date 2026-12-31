@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Actor command payload - 2026-12-31
+
+[Note 5158](WORKING_NOTES/5158-game-actor-command-payload-20261231.md) removes all eight guards from `applyActorPayloadCommand`.
+Game now has 63,080 rows across 750 functions. The US total is 69,964
+across 799 functions, with 5,120 guard-free C matches.
+
 ## Matrix pair return - 2026-12-31
 
 [Note 5157](WORKING_NOTES/5157-game-matrix-pair-return-20261231.md) removes three guards from `resolveNodeMatrixPair`.

@@ -85,12 +85,19 @@ void func_150D1F6C(struct260 *actor, s32 payloadAddress, u8 command) {
     if (command == 0x32) {
         state->position = ((ActorCommandPayload *)payload)->position;
         state->value = ((ActorCommandPayload *)payload)->value;
+        /* Separate exits leave the return-address reloads in the branch delay slots. */
+        goto positionCopied;
+positionCopied:
+        return;
     } else if (command == 0x30 || command == 0x31) {
         if (payload == state->owner) {
             if (command == 0x30) {
                 state->flags |= 1;
             } else {
                 state->flags &= ~1;
+                goto flagCleared;
+flagCleared:
+                return;
             }
         }
     } else if (command == 0x4E) {
