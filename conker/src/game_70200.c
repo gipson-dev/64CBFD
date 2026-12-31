@@ -264,6 +264,10 @@ Gfx *func_15043384(Gfx *commands) {
     s32 pulse;
     f32 scale;
 
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Keep the tick address calculation after the saved-register stores. */
+beginTextQueue:
+#endif
     entry = (TextLine *)D_800CBD64;
     D_80085CD0 = (s32)((u32)D_80085CD0 + 1);
     if (entry) {

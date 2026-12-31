@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game text queue - 2026-12-31
+
+[Note 5205](WORKING_NOTES/5205-game-text-queue-20261231.md) removes eleven modifying guards from func_15043384.
+Game has 4,501 direct matches and 61,992 rows across 745 guarded
+functions. The US total is 68,667 rows across 792 guarded functions,
+with 5,127 direct matches.
+
 ## Game sequence fades - 2026-12-31
 
 [Note 5204](WORKING_NOTES/5204-game-sequence-fade-20261231.md) removes 58 modifying guards from func_15029BB8.

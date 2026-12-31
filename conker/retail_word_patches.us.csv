@@ -45341,19 +45341,8 @@ generated_5D2C0,func_15030468,0x634,0x24010002,0x270C0001,-,-,Test the signed pa
 generated_5D2C0,func_15030468,0x638,0x256D0001,0x29810002,-,-,Test the signed pass limit and spill cached pointers,0x1420FE8A,-,false
 generated_5D2C0,func_15030468,0x63C,0x15A1FE8A,0xAFAC01A4,-,-,Test the signed pass limit and spill cached pointers,,,false
 generated_5D2C0,func_15030468,0x640,0xAFAD01A8,0xAFB501EC,-,-,Test the signed pass limit and spill cached pointers,0xAFB401F0,-,false
-game_70200,func_15043384,0x008,0x3C050000,0x00809025,R_MIPS_HI16:D_80085CD0,-,Schedule queue tick and empty-list delay slot,,,false
-game_70200,func_15043384,0x00C,0x24A50000,0xAFBF0064,R_MIPS_LO16:D_80085CD0,-,Schedule queue tick and empty-list delay slot,,,false
-game_70200,func_15043384,0x010,0x00809025,0xAFBE0060,-,-,Schedule queue tick and empty-list delay slot,,,false
-game_70200,func_15043384,0x014,0xAFBF0064,0xAFB7005C,-,-,Schedule queue tick and empty-list delay slot,,,false
-game_70200,func_15043384,0x018,0xAFBE0060,0xAFB60058,-,-,Schedule queue tick and empty-list delay slot,,,false
-game_70200,func_15043384,0x01C,0xAFB7005C,0xAFB50054,-,-,Schedule queue tick and empty-list delay slot,,,false
-game_70200,func_15043384,0x020,0xAFB60058,0xAFB40050,-,-,Schedule queue tick and empty-list delay slot,,,false
-game_70200,func_15043384,0x024,0xAFB50054,0xAFB3004C,-,-,Schedule queue tick and empty-list delay slot,,,false
-game_70200,func_15043384,0x028,0xAFB40050,0xAFB10044,-,-,Schedule queue tick and empty-list delay slot,,,false
-game_70200,func_15043384,0x02C,0xAFB3004C,0xAFB00040,-,-,Schedule queue tick and empty-list delay slot,,,false
-game_70200,func_15043384,0x030,0xAFB10044,0xF7B40038,-,-,Schedule queue tick and empty-list delay slot,,,false
-game_70200,func_15043384,0x034,0xAFB00040,0x3C0E0000,-,R_MIPS_HI16:D_80085CD0,Schedule queue tick and empty-list delay slot,,,false
-game_70200,func_15043384,0x038,0xF7B40038,0x8DCE0000,-,R_MIPS_LO16:D_80085CD0,Schedule queue tick and empty-list delay slot,,,false
+game_70200,func_15043384,0x034,0x3C050000,0x3C0E0000,R_MIPS_HI16:D_80085CD0,R_MIPS_HI16:D_80085CD0,Schedule queue tick and empty-list delay slot,,,false
+game_70200,func_15043384,0x038,0x24A50000,0x8DCE0000,R_MIPS_LO16:D_80085CD0,R_MIPS_LO16:D_80085CD0,Schedule queue tick and empty-list delay slot,,,false
 game_70200,func_15043384,0x03C,0x8CAE0000,0x3C100000,-,R_MIPS_HI16:D_800CBD64,Schedule queue tick and empty-list delay slot,,,false
 game_70200,func_15043384,0x040,0x3C100000,0x8E100000,R_MIPS_HI16:D_800CBD64,R_MIPS_LO16:D_800CBD64,Schedule queue tick and empty-list delay slot,,,false
 game_70200,func_15043384,0x044,0x8E100000,0x3C010000,R_MIPS_LO16:D_800CBD64,R_MIPS_HI16:D_80085CD0,Schedule queue tick and empty-list delay slot,,,false
