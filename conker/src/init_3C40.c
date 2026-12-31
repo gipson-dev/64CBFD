@@ -54,9 +54,9 @@ s32 func_10003C6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (roundedSize < 8) {
         roundedSize = 8;
     }
+    alignmentMask = alignmentMasks.values[arg2];
     roundedSize = (roundedSize + 3) & ~3;
     alignmentOffset = alignmentOffsets.values[arg2];
-    alignmentMask = alignmentMasks.values[arg2];
     if ((arg4 == 1) && (D_8002AC30 < 0x7800)) {
         return 0;
     }

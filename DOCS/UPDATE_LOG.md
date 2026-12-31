@@ -1,5 +1,12 @@
 # Update Log
 
+## Init heap allocator - 2026-12-31
+
+[Note 5278](WORKING_NOTES/5278-init-heap-allocator-20261231.md) removes three guards from allocateHeapBlock.
+Init has 6,649 guard rows across 47 functions. The US total is
+67,846 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Init floating-point formatter - 2026-12-31
 
 [Note 5277](WORKING_NOTES/5277-init-float-formatter-20261231.md) removes two guards from formatInitFloatingPoint.

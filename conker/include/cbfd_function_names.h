@@ -1557,5 +1557,6 @@
 #define func_151D1C98 drawTexturedTrail
 #define func_151408A4 buildViewFacingBillboard
 #define func_1000D758 coordinateAudioChannelMix
+#define func_10003C6C allocateHeapBlock
 
 #endif
