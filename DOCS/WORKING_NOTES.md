@@ -1,5 +1,11 @@
 # Working Notes
 
+## Init float formatter - 2026-12-31
+
+[Note 5198](WORKING_NOTES/5198-init-float-formatter-schedule-20261231.md) removes 28 modifying guards from func_10001550.
+Init has 6,682 rows across 47 guarded functions. The US total is
+68,966 rows across 793 guarded functions, with 5,126 direct matches.
+
 ## Game ground impact effects - 2026-12-31
 
 [Note 5197](WORKING_NOTES/5197-game-ground-impact-effects-20261231.md) removes two modifying guards from func_1514B364.

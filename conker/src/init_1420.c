@@ -66,6 +66,10 @@ void func_10001550(struct246 *arg0, u8 arg1) {
     ptr = buf;
     val = arg0->unk0;
     zero = 0;
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Split constant setup so IDO keeps the original 216-byte frame. */
+initializeFormatConstants:
+#endif
     one = 1;
     zero2 = zero;
     /* Explicit sign test preserves IDO scheduling for default precision. */
