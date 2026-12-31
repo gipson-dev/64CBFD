@@ -68,12 +68,15 @@ def verify(tmp):
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == name]
     assert [int(r["offset"], 0)//4 for r in rows] == [
-        254, 256, 275, 277, 284, 285, 292, 300, 301, 303, 323, 325, 390, 392, 405, 408,
+        254, 256, 275, 277, 284, 285, 292, 323, 325, 390, 392, 405, 408,
     ]
     before = struct.unpack(">479I", code)
     after = struct.unpack(">479I", padded)
-    # Move independent argument loads and the rule spill across the call delay slot.
-    schedule = {254: 256, 256: 254, 300: 301, 301: 303, 303: 300, 323: 325, 325: 323}
+    # IDO now emits the base sound arguments and delay-slot spill directly.
+    assert before[300:302] == (0x02002025, 0x00003025)
+    assert before[303] == 0xAFA90030
+    assert refs[302 * 4] == [("R_MIPS_26", "func_1506E46C")]
+    schedule = {254: 256, 256: 254, 323: 325, 325: 323}
     patched = bytearray(code)
     for row in rows:
         pos = int(row["offset"], 0)
@@ -106,7 +109,7 @@ def verify(tmp):
     pos = elf_slot_offset(elf, 0x1505B9C4, len(code))
     data = struct.pack(">479I", *bound_blob(padded, bindings))
     assert data == rom[0x88E74:0x895F0] == elf[pos:pos+len(data)]
-    print("All 479 words, 54 relocation sites and 16 hit response guards verified.")
+    print("All 479 words, 54 relocation sites and 13 hit response guards verified.")
 
 
 if __name__ == "__main__":

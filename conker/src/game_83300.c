@@ -2291,6 +2291,10 @@ void func_1505B9C4(struct127 *source, struct127 *target, HitResponse *base, HitR
     hitValue = (s32)&D_800D1580;
     if (HIT_RULE->sound) {
         *(s32 *)hitValue = HIT_RULE->sound;
+#if defined(__sgi) && !defined(__GNUC__)
+        /* Keep the base-rule spill in the sound check's call delay slot. */
+checkBaseHitSound:
+#endif
         if (func_1506E46C((s32)target, hitValue, 0))
             func_10010630(D_800D1582, target, 28000, 300, 1800);
     } else if (hit->sound) {

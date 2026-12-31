@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Game hit sound scheduling - 2026-12-31
+
+[Note 5184](WORKING_NOTES/5184-game-hit-sound-scheduling-20261231.md) removes three modifying guards from func_1505B9C4.
+Game has 62,419 rows across 747 functions. The US total is 69,233
+across 795 functions, with 5,124 guard-free matches.
+
 ## Init spatial channel levels - 2026-12-31
 
 [Note 5183](WORKING_NOTES/5183-init-spatial-levels-20261231.md) removes all 70 modifying guards from func_1000BCBC.
