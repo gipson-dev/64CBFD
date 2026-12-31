@@ -45,6 +45,9 @@ void func_1500E5C0(void) {
     D_800D9890 = 0;
     D_800D9894 = NULL;
     D_800D98D0[0] = NULL;
+    /* IDO folds this jump and schedules the scalar clear before the slot stores. */
+    goto clearRemainingSlots;
+clearRemainingSlots:
     D_800D98D0[1] = NULL;
     D_800D98D0[2] = NULL;
     D_800D98D0[3] = NULL;

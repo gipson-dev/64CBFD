@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game session reset - 2026-12-31
+
+[Note 5281](WORKING_NOTES/5281-game-session-reset-20261231.md) removes one guard from resetGameSessionState.
+Game has 61,174 rows across 740 functions. The US total is 67,823 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game scene loader - 2026-12-31
 
 [Note 5280](WORKING_NOTES/5280-game-scene-loader-20261231.md) removes one guard from loadScenePlacements.

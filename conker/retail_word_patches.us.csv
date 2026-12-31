@@ -17030,10 +17030,9 @@ game_3BA70,func_1500E5C0,0x88,0x24420000,0x24630000,R_MIPS_LO16:D_800D993A,R_MIP
 game_3BA70,func_1500E5C0,0x8C,0x24630000,0xA0200000,R_MIPS_LO16:D_800D992A,R_MIPS_LO16:D_800D9939,Schedule the paired clear and bind its end,,,false
 game_3BA70,func_1500E5C0,0xBC,0x3C010000,0x3C020000,R_MIPS_HI16:D_800D9890,R_MIPS_HI16:D_800D98D0,Schedule the pointer table base around the two scalar resets,,,false
 game_3BA70,func_1500E5C0,0xC0,0xA0200000,0x24420000,R_MIPS_LO16:D_800D9890,R_MIPS_LO16:D_800D98D0,Schedule the pointer table base around the two scalar resets,,,false
-game_3BA70,func_1500E5C0,0xC4,0x3C010000,0x3C010000,R_MIPS_HI16:D_800D9894,R_MIPS_HI16:D_800D9890,Schedule the pointer table base around the two scalar resets,,,false
-game_3BA70,func_1500E5C0,0xC8,0x3C020000,0xA0200000,R_MIPS_HI16:D_800D98D0,R_MIPS_LO16:D_800D9890,Schedule the pointer table base around the two scalar resets,,,false
-game_3BA70,func_1500E5C0,0xCC,0xAC200000,0x3C010000,R_MIPS_LO16:D_800D9894,R_MIPS_HI16:D_800D9894,Schedule the pointer table base around the two scalar resets,,,false
-game_3BA70,func_1500E5C0,0xD0,0x24420000,0xAC200000,R_MIPS_LO16:D_800D98D0,R_MIPS_LO16:D_800D9894,Schedule the pointer table base around the two scalar resets,,,false
+game_3BA70,func_1500E5C0,0xC4,0x3C020000,0x3C010000,R_MIPS_HI16:D_800D98D0,R_MIPS_HI16:D_800D9890,Schedule the pointer table base around the two scalar resets,,,false
+game_3BA70,func_1500E5C0,0xC8,0x3C010000,0xA0200000,R_MIPS_HI16:D_800D9894,R_MIPS_LO16:D_800D9890,Schedule the pointer table base around the two scalar resets,,,false
+game_3BA70,func_1500E5C0,0xCC,0x24420000,0x3C010000,R_MIPS_LO16:D_800D98D0,R_MIPS_HI16:D_800D9894,Schedule the pointer table base around the two scalar resets,,,false
 game_3BA70,func_1500E5C0,0x114,0x3C020000,0x3C040000,R_MIPS_HI16:D_800D9AA0,R_MIPS_HI16:D_800D9AA0,Normalize the post-call D_800D9AA0 base register,,,false
 game_3BA70,func_1500E5C0,0x11C,0x24420000,0x24840000,R_MIPS_LO16:D_800D9AA0,R_MIPS_LO16:D_800D9AA0,Normalize the post-call D_800D9AA0 base register,,,false
 game_3BA70,func_1500E5C0,0x120,0xAC400000,0xAC800000,-,-,Normalize the post-call D_800D9AA0 base register,,,false
