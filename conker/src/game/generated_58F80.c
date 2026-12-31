@@ -1070,6 +1070,10 @@ void func_1502DB84(void *matrix, s32 slot) {
             actor->matrices = 0;
             return;
         }
+        /* Keep the animation check after the model request and retry. */
+        goto modelReady;
+modelReady:
+        ;
     }
     if (!actor->animation && func_150838EC((u8 *)actor, 0, 0, 1.0f)) return;
     if (D_800C4ED0[id] > 1 && !actor->animation) return;
@@ -1085,6 +1089,8 @@ void func_1502DB84(void *matrix, s32 slot) {
         D_800C3FFA = 0;
         bzero(indices, D_800C4ED0[id]);
         pair = D_8008422C[D_800D1C90[id][0x29]];
+        goto scanPairs;
+scanPairs:
         if (*pair != 255) {
             do {
                 indices[pair[0]] = pair[1];

@@ -1,5 +1,12 @@
 # Update Log
 
+## Game actor pose - 2026-12-31
+
+[Note 5249](WORKING_NOTES/5249-game-actor-pose-20261231.md) removes seven guards from buildActorPoseMatrices.
+Game has 61,484 guard rows across 741 functions. The US total is
+68,159 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game height interpolation - 2026-12-31
 
 [Note 5248](WORKING_NOTES/5248-game-height-interpolation-20261231.md) removes 22 guards from interpolateHeightWithHold.
