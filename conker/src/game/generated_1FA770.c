@@ -443,7 +443,7 @@ s32 func_151CF120(u8 *base) {
     f32 accumulated, limit, length, fraction;
     f32 currentX, currentY, currentZ;
     f32 previousX, previousY, previousZ;
-    f32 amplitude, phase, phaseScale, amplitudeScale;
+    f32 waveSegmentLength, amplitude, phase, phaseScale, amplitudeScale;
 
     if ((*(s8 *)(base + 0x2C)) >= 2) {
         index = (*(s8 *)(base + 0x2E)) - 1;
@@ -499,9 +499,9 @@ shortenClippedSegment:
             if (waveIndex < 0) waveIndex = base[0x25] - 1;
             current = &records[waveIndex];
             current->waveOffset = sinf(phase) * amplitude;
-            length = current->segmentLength;
-            amplitude += length * amplitudeScale;
-            phase += length * phaseScale;
+            waveSegmentLength = current->segmentLength;
+            amplitude += waveSegmentLength * amplitudeScale;
+            phase += waveSegmentLength * phaseScale;
         } while (waveIndex != (*(s8 *)(base + 0x2D)));
     }
     state->wavePhase += D_800AB01C * D_800BE9A4;

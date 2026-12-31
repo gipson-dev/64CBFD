@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game path history and wave update - 2026-12-31
+
+[Note 5227](WORKING_NOTES/5227-game-path-wave-segment-length-20261231.md) removes six guards from clipPathHistoryAndUpdateWave.
+Game has 61,672 guard rows across 743 functions. The US total is
+68,347 rows across 790 functions. All 5,919 converted functions match,
+including 5,129 that need no guards.
+
 ## Game sequence actor focus - 2026-12-31
 
 [Note 5226](WORKING_NOTES/5226-game-actor-focus-offsets-20261231.md) removes four guards from querySequenceActorFocus.
