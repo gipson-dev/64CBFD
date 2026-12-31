@@ -3472,7 +3472,11 @@ void func_15073FA0(void) {
     s16 angle;
     struct127 *owner;
     f32 distance;
-    s32 firstDraw;
+    /* The transform finishes before the first random draw reuses this stack slot. */
+    union {
+        u8 *jointMatrix;
+        s32 firstDraw;
+    } launch;
 
     command = D_800D1580 & 0xFFFF;
     slot = func_15083E0C(command);
@@ -3507,7 +3511,12 @@ void func_15073FA0(void) {
             break;
         }
         if (!fallback) {
-            func_15143134(NULL, &shot->x_position, (u8 *)owner->unk1D4 + joint * 64);
+            launch.jointMatrix = (u8 *)owner->unk1D4 + joint * 64;
+            func_15143134(NULL, &shot->x_position, launch.jointMatrix);
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Keep the owner reload after the joint transform in IDO's schedule. */
+reloadProjectileOwner:
+#endif
             owner = D_800D154C;
         }
     }
@@ -3569,9 +3578,9 @@ void func_15073FA0(void) {
             shot->unique_id = 255 - index;
             func_1506AC8C(shot, 12, NULL);
             /* Keep the two random draws in retail order. */
-            firstDraw = func_150ADA20();
+            launch.firstDraw = func_150ADA20();
             slot = func_150ADA20();
-            func_150F16DC(D_800D154C, firstDraw & 1, slot & 3, 255, 1);
+            func_150F16DC(D_800D154C, launch.firstDraw & 1, slot & 3, 255, 1);
         } else if (command == 10) {
             mode = 14;
             shot->y_position = owner->y_position;

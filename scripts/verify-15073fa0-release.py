@@ -205,8 +205,8 @@ if __name__ == "__main__":
     end = start + 425*4
     assert linked[start:end] == retail[start:end]
     raw = compile_raw(GAME / "src/game_981E0.c", "func_15073FA0", 425*4)
-    # Only transform scheduling and the command register still need guards.
-    pending = [87, 88, 89, 90, 91, 92, 95, 96, 97, 122, 131, 140, 178, 179]
+    # Only the speed and owner reload order and the command register still need guards.
+    pending = [122, 131, 140, 178, 179]
     with (GAME / "retail_word_patches.us.csv").open() as fp:
         offsets = [int(row["offset"], 0) for row in csv.DictReader(fp)
                    if row["function"] == "func_15073FA0"]

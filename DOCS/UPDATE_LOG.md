@@ -1,5 +1,11 @@
 # Update Log
 
+## Game projectile joint transform - 2026-12-31
+
+[Note 5192](WORKING_NOTES/5192-game-projectile-joint-transform-20261231.md) removes nine modifying guards from func_15073FA0.
+Game has 62,344 rows across 747 guarded functions. The US total is
+69,054 rows across 794 guarded functions. The direct count stays at 5,125.
+
 ## Init actor sound dispatch - 2026-12-31
 
 [Note 5191](WORKING_NOTES/5191-init-actor-sound-dispatch-20261231.md) removes all 104 modifying guards from func_10010FFC.
