@@ -42786,26 +42786,25 @@ generated_1C2C60,func_1519B4B8,0x87C,0x85CFFFE8,0x85D8FFE8,-,-,Align view strip 
 generated_1C2C60,func_1519B4B8,0x880,0x01E16021,0x03016021,-,-,Align view strip history and loop registers,,,false
 generated_1C2C60,func_1519B4B8,0x88C,0x25AB0010,0x25B90010,-,-,Align view strip history and loop registers,,,false
 generated_1C2C60,func_1519B4B8,0x890,0xAFAB00C8,0xAFB900C8,-,-,Align view strip history and loop registers,,,false
-generated_1C2C60,func_1519B4B8,0x8AC,0x0009C880,0x00095880,-,-,Align view strip history and loop registers,,,false
-generated_1C2C60,func_1519B4B8,0x8B0,0x0329C821,0x01695821,-,-,Align view strip history and loop registers,,,false
-generated_1C2C60,func_1519B4B8,0x8B4,0x0019C8C0,0x000B58C0,-,-,Align view strip history and loop registers,,,false
-generated_1C2C60,func_1519B4B8,0x8B8,0x03334021,0x026B4021,-,-,Align view strip history and loop registers,,,false
-generated_1C2C60,func_1519B4B8,0x8BC,0x0003C080,0x00037880,-,-,Align view strip history and loop registers,,,false
-generated_1C2C60,func_1519B4B8,0x8C0,0x0303C021,0x01E37821,-,-,Align view strip history and loop registers,,,false
-generated_1C2C60,func_1519B4B8,0x8C4,0x0018C0C0,0x000F78C0,-,-,Align view strip history and loop registers,,,false
-generated_1C2C60,func_1519B4B8,0x8C8,0x03131021,0x026F1021,-,-,Align view strip history and loop registers,,,false
-generated_1C2C60,func_1519B4B8,0x8D0,0x27AF011C,0x27B8011C,-,-,Align view strip history and loop registers,,,false
-generated_1C2C60,func_1519B4B8,0x8D8,0xADE10000,0xAF010000,-,-,Align view strip history and loop registers,,,false
-generated_1C2C60,func_1519B4B8,0x8E0,0xADEE0004,0xAF0E0004,-,-,Align view strip history and loop registers,,,false
-generated_1C2C60,func_1519B4B8,0x8E8,0xADE10008,0xAF010008,-,-,Align view strip history and loop registers,,,false
-generated_1C2C60,func_1519B4B8,0x8F4,0x8D190004,0x8D0B0004,-,-,Align view strip history and loop registers,,,false
-generated_1C2C60,func_1519B4B8,0x8F8,0xADB90004,0xADAB0004,-,-,Align view strip history and loop registers,,,false
+generated_1C2C60,func_1519B4B8,0x8AC,0x0009C080,0x00095880,-,-,Align view strip history and loop registers,,,false
+generated_1C2C60,func_1519B4B8,0x8B0,0x0309C021,0x01695821,-,-,Align view strip history and loop registers,,,false
+generated_1C2C60,func_1519B4B8,0x8B4,0x0018C0C0,0x000B58C0,-,-,Align view strip history and loop registers,,,false
+generated_1C2C60,func_1519B4B8,0x8B8,0x03134021,0x026B4021,-,-,Align view strip history and loop registers,,,false
+generated_1C2C60,func_1519B4B8,0x8C8,0x01F31021,0x026F1021,-,-,Align view strip history and loop registers,,,false
+generated_1C2C60,func_1519B4B8,0x8D0,0x27AC011C,0x27B8011C,-,-,Align view strip history and loop registers,,,false
+generated_1C2C60,func_1519B4B8,0x8D4,0x27AB0128,0x27AD0128,-,-,Align view strip history and loop registers,,,false
+generated_1C2C60,func_1519B4B8,0x8D8,0xAD810000,0xAF010000,-,-,Align view strip history and loop registers,,,false
+generated_1C2C60,func_1519B4B8,0x8DC,0x8C4D0004,0x8C4E0004,-,-,Align view strip history and loop registers,,,false
+generated_1C2C60,func_1519B4B8,0x8E0,0xAD8D0004,0xAF0E0004,-,-,Align view strip history and loop registers,,,false
+generated_1C2C60,func_1519B4B8,0x8E8,0xAD810008,0xAF010008,-,-,Align view strip history and loop registers,,,false
+generated_1C2C60,func_1519B4B8,0x8F0,0xAD610000,0xADA10000,-,-,Align view strip history and loop registers,,,false
+generated_1C2C60,func_1519B4B8,0x8F4,0x8D180004,0x8D0B0004,-,-,Align view strip history and loop registers,,,false
+generated_1C2C60,func_1519B4B8,0x8F8,0xAD780004,0xADAB0004,-,-,Align view strip history and loop registers,,,false
+generated_1C2C60,func_1519B4B8,0x900,0xAD610008,0xADA10008,-,-,Align view strip history and loop registers,,,false
 generated_1C2C60,func_1519B4B8,0x90C,0xC44A0024,0xC4440024,-,-,Schedule strip width and camera vector inputs,,,false
 generated_1C2C60,func_1519B4B8,0x914,0xE7AA00CC,0xE7A400CC,-,-,Schedule strip width and camera vector inputs,,,false
 generated_1C2C60,func_1519B4B8,0x918,0xC5040024,0xC50A0024,-,-,Align view strip registers and local access scheduling,,,false
 generated_1C2C60,func_1519B4B8,0x91C,0xE7A400D0,0xE7AA00D0,-,-,Align view strip registers and local access scheduling,,,false
-generated_1C2C60,func_1519B4B8,0x920,0x8258002D,0x824F002D,-,-,Align view strip history and loop registers,,,false
-generated_1C2C60,func_1519B4B8,0x924,0x5478FF28,0x546FFF28,-,-,Align view strip history and loop registers,,,false
 generated_1C2C60,func_1519A9A4,0x214,0xC62C014C,0xC630014C,-,-,Schedule trail clipping and fade conversion,,,false
 generated_1C2C60,func_1519A9A4,0x218,0x460CB03C,0x4610B03C,-,-,Schedule trail clipping and fade conversion,,,false
 generated_1C2C60,func_1519A9A4,0x224,0x8218002D,0x00601025,-,-,Schedule trail clipping and fade conversion,,,false

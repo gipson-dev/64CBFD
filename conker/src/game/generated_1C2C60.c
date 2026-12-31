@@ -2838,7 +2838,7 @@ Gfx *func_1519B4B8(u8 *owner, Gfx *output, s16 view) {
             cursor++;
         }
         previous = index--;
-        if (index < 0) index = owner[0x25] - 1;
+        if ((index < 0) != 0) index = owner[0x25] - 1;
         prior = entries + previous;
         entry = entries + index;
         previousPosition = prior->position;
