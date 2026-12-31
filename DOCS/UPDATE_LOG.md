@@ -1,5 +1,11 @@
 # Update Log
 
+## Game main loader cleanup - 2026-12-31
+
+[Note 5172](WORKING_NOTES/5172-game-main-loader-cleanup-20261231.md) reduces loadMainResource from six guards to five.
+Game has 62,753 rows across 748 functions. The US total is 69,637
+across 797 functions, with 5,122 guard-free matches.
+
 ## Game actor burst - 2026-12-31
 
 [Note 5171](WORKING_NOTES/5171-game-actor-bound-burst-profile-20261231.md) removes three guards and one associated insertion.

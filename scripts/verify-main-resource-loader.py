@@ -3,6 +3,7 @@
 import csv
 import json
 from pathlib import Path
+import shlex
 import struct
 import subprocess
 import sys
@@ -38,26 +39,41 @@ def verify():
         assert struct.unpack_from(">I", call)[0] == 0x0D40F3C8
     with (GAME / "retail_word_patches.us.csv").open(newline="") as f:
         guards = [row for row in csv.DictReader(f) if row["function"] == NAME]
-    flags = """
-        -c -32 -G 0 -Xfullwarn -Xcpluscomm -signed -nostdinc -non_shared
-        -Wab,-r4300_mul -D_LANGUAGE_C -D_FINALROM -DF3DEX_GBI_2 -D_MIPS_SZLONG=32
-        -woff 649,838 -I . -I include -I include/2.0L -I include/2.0L/PR
-        -I include/libc -I src/libultra/os -I src/libultra/audio -I src/libultra/io
-        -O2 -g3 -Wo,-loopunroll,0 -mips2 -o32
-    """.split()
+    target = "build/" + SOURCE + ".o"
+    plan = subprocess.check_output(["make", "-n", "-W", SOURCE, target], cwd=GAME, text=True)
+    selected = target + ".loader.compact"
+    assert f"--function-object {NAME}={selected}" in plan
     with tempfile.TemporaryDirectory(dir=GAME / "build") as temp:
-        obj = Path(temp).relative_to(GAME) / "scan.o"
-        subprocess.run(["../ido/ido5.3_recomp/cc", *flags, "-o", obj, SOURCE], cwd=GAME, check=True)
-        raw, refs = payload(GAME / obj, NAME)
+        def compile_profile(output):
+            cmd, = [shlex.split(line) for line in plan.splitlines()
+                    if "/cc -c " in line and f" -o {output} " in line]
+            assert ("-Wo,-noprecolor" in cmd) == (output == selected)
+            assert cmd[-2:] == [output, SOURCE]
+            obj = Path(temp).relative_to(GAME) / Path(output).name
+            subprocess.run([*cmd[:-2], obj, SOURCE], cwd=GAME, check=True)
+            return payload(GAME / obj, NAME)
+
+        primary, primary_refs = compile_profile(target + ".compact")
+        raw, refs = compile_profile(selected)
 
     fitted, bindings = payload(GAME / "build" / (SOURCE + ".o"), NAME)
     assert len(raw) == len(fitted) == 1096 and refs == bindings and len(refs) == 47
     assert raw[:4] == fitted[:4] == bytes.fromhex("27bdff88")
     changes = {i for i in range(0, len(raw), 4) if raw[i:i+4] != fitted[i:i+4]}
-    assert len(guards) == 6
+    assert len(primary) == len(raw) and primary_refs == refs
+    assert {i for i in range(0, len(raw), 4) if primary[i:i+4] != fitted[i:i+4]} == {
+        0x3BC, 0x3C0, 0x3CC, 0x3E4, 0x3E8, 0x3F4}
     assert struct.unpack_from(">2I", raw, 44 * 4) == (0x100000DB, 0x24020001)
-    assert changes == {int(row["offset"], 0) for row in guards}
-    assert changes == {4*i for i in (239, 240, 243, 249, 250, 253)}
+    # Only the first cleanup call still needs a v0 to a0 register change.
+    assert changes == {0x388, 0x38C, 0x390, 0x394, 0x3A0}
+    assert [int(row["offset"], 0) for row in guards] == sorted(changes)
+    for row in guards:
+        offset = int(row["offset"], 0)
+        assert not row["insert_after"] and row["omit"] == "false"
+        assert int(row["expected"], 0) == struct.unpack_from(">I", raw, offset)[0]
+        assert int(row["replacement"], 0) == struct.unpack_from(">I", fitted, offset)[0]
+        reloc = "|".join(f"{kind}:{name}" for kind, name in refs.get(offset, ())) or "-"
+        assert row["expected_relocations"] == row["replacement_relocations"] == reloc
     truth = list(struct.unpack(">274I", slot))
     assert list(bound_blob(fitted, bindings)) == truth
     checks = loader.GameMainResourceLoaderTests()

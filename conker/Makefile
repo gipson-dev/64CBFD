@@ -1102,16 +1102,18 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_10CD70.c.o: \
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $@.motion.compact $@.padded.s
 
-# Preserve this slice's no-unroll neighbors; select only the complete
-# vertex-coordinate copy from its retail unrolled object.
+# Unroll only the vertex copy. Disable argument precoloring for the main
+# loader so both cleanup paths load into v0 and pass the pointer in a0.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_6A3D0.c.o: \
 		$(SRC_DIR)/game/generated_6A3D0.c $$(call generated_slice_asm,6A3D0) ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<
 	$(CC) -c -32 $(CFLAGS) -O2 -g3 $(MIPSBIT) -o $@.unrolled.compact $<
+	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) -Wo,-noprecolor $(MIPSBIT) -o $@.loader.compact $<
 	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,6A3D0) $@.padded.s \
-		--function-object func_1503D804=$@.unrolled.compact --word-patches retail_word_patches.us.csv --filename generated_6A3D0
+		--function-object func_1503D804=$@.unrolled.compact \
+		--function-object func_1503CF20=$@.loader.compact --word-patches retail_word_patches.us.csv --filename generated_6A3D0
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
-	rm -f $@.compact $@.unrolled.compact $@.padded.s
+	rm -f $@.compact $@.unrolled.compact $@.loader.compact $@.padded.s
 
 # Use the higher optimization limit only for the actor command dispatcher.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_90840.c.o: \
