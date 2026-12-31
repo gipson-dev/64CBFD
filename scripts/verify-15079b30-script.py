@@ -200,7 +200,7 @@ def compiler_image(retail, linked):
     assert len(refs) == len(bindings) == 72
     differences = [i for i in range(0, 1012, 4)
                    if code[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert differences == [4*i for i in (4, 5, 6, 7, 8, 10, 27, 29, 52, 54)]
+    assert differences == [4*i for i in (4, 5, 6, 27, 29, 52, 54)]
     with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
         guards = [r for r in csv.DictReader(stream) if r["function"] == name]
     assert sorted(int(row["offset"], 0) for row in guards) == differences
@@ -219,7 +219,10 @@ def compiler_image(retail, linked):
     pos = elf_slot_offset(elf, ENTRY, len(original))
     offset = 0x2D4B0 + ENTRY - 0x15000000
     assert original == elf[pos:pos+1012] == linked[offset:offset+1012] == retail[offset:offset+1012]
-    assert compiler[44:] == original[44:]
+    # Only the selector constant, zero branch and delay slot still move.
+    assert struct.unpack_from(">3I", compiler, 16) == (0x24010001, 0x10600002, 0x00601025)
+    assert struct.unpack_from(">3I", original, 16) == (0x10600003, 0x00601025, 0x24010001)
+    assert compiler[:16] == original[:16] and compiler[28:] == original[28:]
     return retail[:offset] + compiler + retail[offset+1012:]
 
 

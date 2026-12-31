@@ -2299,6 +2299,10 @@ void func_15079B30(void) {
     switch (D_800D1891) {
     case 0:
     case 1:
+#if defined(__sgi) && !defined(__GNUC__)
+        /* Keep the current index address load in the selector branch delay slot. */
+useCurrentActor:
+#endif
         index = D_800C3E78;
         break;
     default:
@@ -2306,6 +2310,11 @@ void func_15079B30(void) {
         if (index == -1) {
             return;
         }
+#if defined(__sgi) && !defined(__GNUC__)
+        /* Let the current actor path skip the lookup path's address reload. */
+actorResolved:
+#endif
+        break;
     }
 
     {

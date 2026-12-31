@@ -1,5 +1,11 @@
 # Working Notes
 
+## Game actor script selector - 2026-12-31
+
+[Note 5186](WORKING_NOTES/5186-game-script-selector-scheduling-20261231.md) removes three modifying guards from func_15079B30.
+Game has 62,391 rows across 747 functions. The US total is 69,205
+across 795 functions, with 5,124 guard-free matches.
+
 ## Game side ring emitter - 2026-12-31
 
 [Note 5185](WORKING_NOTES/5185-game-side-ring-scheduling-20261231.md) removes 25 modifying guards from func_1519F7F0.
