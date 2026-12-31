@@ -59,13 +59,13 @@ Gfx *func_150D1810(Gfx *dl, f32 unused1, f32 unused2, f32 unused3, f32 scroll, f
 
     func_151102CC(rotation, 0.0f, 0.0f, angle);
     func_150A7A48(rotation, D_800BE628[D_80082FA4].matrix, combined);
+    /* Convert the scroll to a signed texture offset once for all four vertices. */
+    offset = scroll * 81.0f;
     guMtxF2L(combined, &D_800DBEB0[D_80082FA4 * 2 + D_800BE9C0]);
     gSPMatrix(dl++, &D_800DBEB0[D_80082FA4 * 2 + D_800BE9C0], G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
     gSPMatrix(dl++, &D_80089470, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
     gSPPerspNormalize(dl++, D_800BE628[D_80082FA4].norm);
 
-    scroll *= 81.0f;
-    offset = scroll;
     v = D_800DBE88[D_80082FA4][D_800BE9C0];
     v[0].v.tc[1] = v[1].v.tc[1] = ((top + 256) << 5) + offset;
     v[2].v.tc[1] = v[3].v.tc[1] = ((bottom + 511) << 5) + offset;

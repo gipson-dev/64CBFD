@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game scrolling texture quad - 2026-12-31
+
+[Note 5201](WORKING_NOTES/5201-game-scrolling-quad-20261231.md) removes all 43 guards from func_150D1810.
+Game has 4,501 direct matches and 62,241 rows across 745 guarded
+functions. The US total is 68,916 rows across 792 guarded functions,
+with 5,127 direct matches.
+
 ## Init channel event timers - 2026-12-31
 
 [Note 5200](WORKING_NOTES/5200-init-channel-event-timers-20261231.md) restores signed timestamp decoding in func_1000CEAC
