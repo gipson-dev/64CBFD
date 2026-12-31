@@ -1,5 +1,12 @@
 # Update Log
 
+## Game oscillating particle - 2026-12-31
+
+[Note 5263](WORKING_NOTES/5263-game-oscillating-particle-20261231.md) removes eight guards from spawnOscillatingParticle.
+Game has 61,293 guard rows across 741 functions. The US total is
+67,968 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game record fades - 2026-12-31
 
 [Note 5262](WORKING_NOTES/5262-game-record-fades-20261231.md) removes 12 guards from two animation updates.

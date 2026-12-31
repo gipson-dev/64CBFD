@@ -1553,5 +1553,6 @@
 #define func_1508F0D4 updateHudPiecesAndFragments
 #define func_1513C060 updateRecordAnimation
 #define func_1513CFE4 updateDualCallbackAnimation
+#define func_151DB5D0 spawnOscillatingParticle
 
 #endif

@@ -1102,12 +1102,12 @@ void *func_151DB5D0(u8 selector, const struct17 *point, const struct17 *velocity
     u8 *created;
     OscillationParams2062D0 extra;
 
-    u8 motionBit, dampingBit, second, timed;
+    u8 motionBit, flagBit, second;
     s32 first;
 
     motionBit = oscillate ? 1 : 0;
-    dampingBit = damping == 1.0f ? 0 : 2;
-    extra.flags = dampingBit | motionBit;
+    flagBit = damping == 1.0f ? 0 : 2;
+    extra.flags = flagBit | motionBit;
     extra.damping = damping;
     extra.phaseX = 0;
     extra.phaseY = 0;
@@ -1175,11 +1175,11 @@ void *func_151DB5D0(u8 selector, const struct17 *point, const struct17 *velocity
     p.scale = scale;
     first = (func_150ADA20() & 1) ? 0x80 : 0;
     second = (func_150ADA20() & 1) ? 0x40 : 0;
-    timed = lifetime == -1 ? 0 : 1;
+    flagBit = lifetime == -1 ? 0 : 1;
     /* Preserve IDO's individual flag operations and draw order. */
     p.renderFlags = 0x800000 | (0x40000 | (0x8000 | (0x4000 | (0x800 | (0x400 | (0x200 |
                     (first |
-                    (second | (2 | (4 | (timed |
+                    (second | (2 | (4 | (flagBit |
                     (oscillate ? 0x1000 : 0))))))))))));
     p.callbacks[0] = 8;
     p.callbacks[1] = 6;

@@ -63862,21 +63862,13 @@ game_2062D0,func_151DA368,0x1E0,0xE7B800BC,0xE7A800CC,-,-,Schedule the last coor
 game_2062D0,func_151DA368,0x1E4,0x46065200,0xE7B800B8,-,-,Schedule the last coordinate before clearing the velocity vector,,,false
 game_2062D0,func_151DA368,0x1E8,0xE7B800C0,0xE7B800BC,-,-,Schedule the last coordinate before clearing the velocity vector,,,false
 game_2062D0,func_151DA368,0x1F0,0xE7A800CC,0xE7B800C0,-,-,Schedule the last coordinate before clearing the velocity vector,,,false
-game_2062D0,func_151DB5D0,0x174,0x87A400DE,0x87A300DE,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
-game_2062D0,func_151DB5D0,0x1A0,0x14820004,0x14620004,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
-game_2062D0,func_151DB5D0,0x1B4,0xA7A4005A,0xA7A3005A,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
-game_2062D0,func_151DB5D0,0x25C,0x14820004,0x14620004,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
-game_2062D0,func_151DB5D0,0x270,0xA7A40072,0xA7A30072,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
 game_2062D0,func_151DB5D0,0x298,0xAFA90028,0xAFA90020,-,-,Preserve paired random flag spill and reload at retail stack offset,,,false
-game_2062D0,func_151DB5D0,0x2A0,0x87A400DE,0x87A300DE,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
 game_2062D0,func_151DB5D0,0x2A8,0x8FA90028,0x8FA90020,-,-,Preserve paired random flag spill and reload at retail stack offset,,,false
-game_2062D0,func_151DB5D0,0x2B0,0x24030040,0x24080040,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
-game_2062D0,func_151DB5D0,0x2B4,0x00001825,0x00004025,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
-game_2062D0,func_151DB5D0,0x2BC,0x14810003,0x14610003,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
-game_2062D0,func_151DB5D0,0x2C8,0x00004025,0x00001825,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
-game_2062D0,func_151DB5D0,0x2CC,0x24080001,0x24030001,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
-game_2062D0,func_151DB5D0,0x2E4,0x0048C825,0x0043C825,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
-game_2062D0,func_151DB5D0,0x2EC,0x01836825,0x01886825,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
+game_2062D0,func_151DB5D0,0x2C8,0x00001025,0x00001825,-,-,Exchange lifetime and oscillation flag registers through their shared OR,,,false
+game_2062D0,func_151DB5D0,0x2CC,0x24020001,0x24030001,-,-,Exchange lifetime and oscillation flag registers through their shared OR,,,false
+game_2062D0,func_151DB5D0,0x2DC,0x24031000,0x24021000,-,-,Exchange lifetime and oscillation flag registers through their shared OR,,,false
+game_2062D0,func_151DB5D0,0x2E0,0x00001825,0x00001025,-,-,Exchange lifetime and oscillation flag registers through their shared OR,,,false
+game_2062D0,func_151DB5D0,0x2E4,0x0062C825,0x0043C825,-,-,Exchange lifetime and oscillation flag registers through their shared OR,,,false
 game_161520,func_15136404,0x6C,0x460C3582,0x460C3502,-,-,Normalize splash area temporary from f22 to f20,,,false
 game_161520,func_15136404,0xA8,0x46163582,0x46143582,-,-,Normalize splash area temporary from f22 to f20,,,false
 generated_1E73B0,func_151BD828,0x088,0x24440028,0x24500028,-,-,Use s0 to address the record payload,,,false
