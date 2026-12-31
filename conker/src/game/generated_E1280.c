@@ -384,8 +384,8 @@ computeRibbonDepth:
             /* The first pair also takes its U from the current sample. */
             /* Pack the starting U coordinate into the vertex halfword. */
             cursor->v.tc[0] = (entry->angle << 6) & 0xFFFF;
-            cursor->v.tc[1] = textureBase + 0x3C0;
             cursor->v.cn[0] = 255;
+            cursor->v.tc[1] = textureBase + 0x3C0;
             cursor->v.cn[1] = 255;
             cursor->v.cn[2] = 255;
             cursor->v.cn[3] = previousAlpha;

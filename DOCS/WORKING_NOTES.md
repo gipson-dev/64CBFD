@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game particle ribbon vertex stores - 2026-12-31
+
+[Note 5237](WORKING_NOTES/5237-game-particle-ribbon-color-20261231.md) removes seven guards from drawParticleRingRibbon.
+Game has 61,605 guard rows across 743 functions. The US total is
+68,280 rows across 790 functions. All 5,919 converted functions match,
+including 5,129 that need no guards.
+
 ## Game height interpolation - 2026-12-31
 
 [Note 5236](WORKING_NOTES/5236-game-height-interpolation-20261231.md) removes five guards from interpolateHeightWithHold.
