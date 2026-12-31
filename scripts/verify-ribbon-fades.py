@@ -8,7 +8,7 @@ text = SOURCE.read_text().split("Gfx *func_150B4710(", 1)[1].split("\n}", 1)[0]
 loops = text[text.index("initializeRibbonFade:"):text.index("output = func_15142E24")]
 locals_c = "\n".join(line for line in text.splitlines()
                     if line.strip().startswith(("u8 ", "s32 "))
-                    and ("Factor;" in line or "backwardIndex;" in line))
+                    and ("Factor;" in line or line.strip() == "s32 index, previous;"))
 program = """
 #include <stdint.h>
 typedef uint8_t u8;

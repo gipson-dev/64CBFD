@@ -1,5 +1,12 @@
 # Update Log
 
+## Game ribbon fade index - 2026-12-31
+
+[Note 5229](WORKING_NOTES/5229-game-ribbon-fade-index-20261231.md) removes two guards from drawParticleRingRibbon.
+Game has 61,664 guard rows across 743 functions. The US total is
+68,339 rows across 790 functions. All 5,919 converted functions match,
+including 5,129 that need no guards.
+
 ## Game attachment slot walk - 2026-12-31
 
 [Note 5228](WORKING_NOTES/5228-game-attachment-slot-walk-20261231.md) removes six guards from updateBoneAttachmentEmitter.

@@ -292,7 +292,6 @@ Gfx *func_150B4710(ParticleRingOwner150B40E8 *owner, Gfx *output, s16 view) {
     ParticleRingRecord150B40E8 *entries;
     s16 textureBase;
     u8 backwardFactor;
-    s32 backwardIndex;
 
     if (owner->count >= 2) {
         func_151D5D60((u8 *)owner + 0x84, view, (owner->capacity * 2) * sizeof(Vtx) + 0xA0, &cursor, NULL);
@@ -321,16 +320,16 @@ initializeRibbonFade:
             /* The backward fade overwrites marks where the two passes overlap. */
             if (profile->flags & 4) {
                 backwardFactor = 0;
-                backwardIndex = owner->head - 1;
+                previous = owner->head - 1;
                 remaining = profile->fadeOutCount;
-                if (backwardIndex < 0) backwardIndex = owner->capacity - 1;
+                if (previous < 0) previous = owner->capacity - 1;
                 do {
-                    entries[backwardIndex].opacity = backwardFactor;
+                    entries[previous].opacity = backwardFactor;
                     backwardFactor += profile->fadeOutStep;
                     remaining = (s16)(remaining - 1);
-                    backwardIndex--;
-                    if (backwardIndex < 0) backwardIndex = owner->capacity - 1;
-                } while (remaining != 0 && backwardIndex != owner->head);
+                    previous--;
+                    if (previous < 0) previous = owner->capacity - 1;
+                } while (remaining != 0 && previous != owner->head);
             }
             output = func_15142E24(output, D_80091238, 0, 0, 0, 0, 146, 0, NULL, &sync, 3);
             output = func_15142B7C(output, 1, 0x160600);

@@ -42077,9 +42077,7 @@ generated_E1280,func_150B4710,0x7E0,0xAFAE011C,0xAFAF011C,-,-,Rotate ribbon temp
 generated_E1280,func_150B4710,0x7E4,0xAC580000,0xAC590000,-,-,Rotate ribbon temporaries and align independent endpoint operations,,,false
 generated_E1280,func_150B4710,0x800,0xAC6F0000,0xAC6C0000,-,-,Rotate ribbon temporaries and align independent endpoint operations,,,false
 generated_E1280,func_150B4710,0x80C,0xAC8C0000,0xAC980000,-,-,Rotate ribbon temporaries and align independent endpoint operations,,,false
-generated_E1280,func_150B4710,0x824,0xAFA70098,0xAFA7009C,-,-,Align saved ribbon argument stack slot across helper call,,,false
 generated_E1280,func_150B4710,0x834,0x8FB9011C,0x8FAE011C,-,-,Rotate ribbon temporaries and align independent endpoint operations,,,false
-generated_E1280,func_150B4710,0x838,0x8FA70098,0x8FA7009C,-,-,Align saved ribbon argument stack slot across helper call,,,false
 generated_E1280,func_150B4710,0x840,0x872EFFE8,0x85CFFFE8,-,-,Rotate ribbon temporaries and align independent endpoint operations,,,false
 generated_E1280,func_150B4710,0x84C,0x25D8C000,0x25F9C000,-,-,Rotate ribbon temporaries and align independent endpoint operations,,,false
 generated_E1280,func_150B4710,0x850,0xA738FFE8,0xA5D9FFE8,-,-,Rotate ribbon temporaries and align independent endpoint operations,,,false
