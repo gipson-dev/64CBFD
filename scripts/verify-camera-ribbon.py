@@ -22,7 +22,7 @@ def verify(raw, fitted, ledger):
     code, refs = payload(raw, NAME)
     output, bindings = payload(fitted, NAME)
     assert len(code) == len(output) == 2476 and len(refs) == len(bindings) == 14
-    assert hashlib.sha256(code).hexdigest() == "0431a40d091621670f28eedfcff18a33a7c06248f1e94bc158c34daa894f7218"
+    assert hashlib.sha256(code).hexdigest() == "2748e676e6fb9b91bb02a6484a5d47e21674c34e8ddd23a2b5537b1cf8798741"
 
     def ref(entries, pos):
         return ";".join(":".join(pair) for pair in entries.get(pos, [])) or "-"
@@ -31,9 +31,13 @@ def verify(raw, fitted, ledger):
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
     changed = [i for i in range(0, len(code), 4)
                if code[i:i+4] != output[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert len(rows) == 213 and [int(r["offset"], 0) for r in rows] == changed
+    assert len(rows) == 169 and [int(r["offset"], 0) for r in rows] == changed
     # The wrap checks recover the mark load and three late draw instructions.
     assert all(i * 4 not in changed for i in (188, 595, 596, 597))
+    # Direction before eye vector recovers these two sets of geometry words.
+    direct = (247, 250, 254, 258, 262, 263, 266, 268, 272, 274, 276, 278,
+              386, 389, 393, 397, 400, 401, 403, 404, 406, 408, 410, 412)
+    assert set(changed).isdisjoint(i * 4 for i in direct)
     for pos, row in zip(changed, rows):
         assert not row["insert_after_relocations"] and not row["insert_after"] and row["omit"] == "false"
         for key, data, entries in (("expected", code, refs), ("replacement", output, bindings)):

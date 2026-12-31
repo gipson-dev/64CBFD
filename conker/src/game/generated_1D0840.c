@@ -424,12 +424,12 @@ startFade:
             position = entry->position;
             phase = entry->phase + profile->phaseOffset;
             alpha = (entry->mark * entry->lifetime) >> 8;
+            dx = previousPosition.x - position.x;
+            dy = previousPosition.y - position.y;
+            dz = previousPosition.z - position.z;
             eyeX = previousPosition.x - eye->x;
             eyeY = previousPosition.y - eye->y;
             eyeZ = previousPosition.z - eye->z;
-            dy = previousPosition.y - position.y;
-            dz = previousPosition.z - position.z;
-            dx = previousPosition.x - position.x;
             normalX = dy * eyeZ - eyeY * dz;
             normalY = dz * eyeX - eyeZ * dx;
             normalZ = dx * eyeY - eyeX * dy;

@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game camera ribbon vectors - 2026-12-31
+
+[Note 5269](WORKING_NOTES/5269-game-camera-ribbon-vectors-20261231.md) removes 24 guards from drawCameraFacingRingRibbon.
+Game has 61,230 guard rows across 741 functions. The US total is
+67,905 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game trail shaping - 2026-12-31
 
 [Note 5268](WORKING_NOTES/5268-game-trail-shaping-20261231.md) removes ten guards from shapeActorTrail.
