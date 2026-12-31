@@ -65,6 +65,7 @@
 #define func_16000F8C drawDebuggerFloat
 #define func_15045714 queryContextTwoHeights
 #define func_1503A830 updateActorYawAndPitch
+#define func_15096A68 stepQueuedCameraEvent
 #define func_1503D774 loadIndexedResourceIfMissing
 #define func_1503D804 copyVertexTextureCoordinates
 #define func_1507F454 advancePlayerSequence

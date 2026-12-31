@@ -1,5 +1,11 @@
 # Working Notes
 
+## Queued camera event return - 2026-12-31
+
+[Note 5156](WORKING_NOTES/5156-game-camera-event-return-20261231.md) removes five guards and the inserted success
+return from `stepQueuedCameraEvent`. Game now uses 63,091 guard rows.
+The US total is 69,975 across 800 functions.
+
 ## Weighted target returns - 2026-12-31
 
 [Note 5155](WORKING_NOTES/5155-game-weighted-target-returns-20261231.md) removes four guard rows and both inserted words

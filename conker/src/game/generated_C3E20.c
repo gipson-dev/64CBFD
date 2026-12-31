@@ -119,6 +119,9 @@ s32 func_15096A68(s32 index) {
             }
             D_800D2E30[index] = (s32)event->scale;
             event->state = 2;
+            /* Keep the success return in the delay slot after the state store. */
+            goto started;
+started:
             return 1;
         case 2:
             endCamera = &D_800DBFF0[D_800D2DC0[index].view];
