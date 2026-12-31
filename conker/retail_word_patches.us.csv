@@ -23243,14 +23243,13 @@ game_131F30,func_15104A80,0x14C,0x3C0D0000,0x27A20028,R_MIPS_HI16:D_800A2398,-,N
 game_131F30,func_15104A80,0x150,0x25AD0000,0x3C0D0000,R_MIPS_LO16:D_800A2398,R_MIPS_HI16:D_800A2398,Normalize proved sequence address-copy and branch schedule,,,false
 game_131F30,func_15104A80,0x154,0x8DA10000,0x25AD0000,-,R_MIPS_LO16:D_800A2398,Normalize proved sequence address-copy and branch schedule,,,false
 game_131F30,func_15104A80,0x158,0x27A20028,0x8DA10000,-,-,Normalize proved sequence address-copy and branch schedule,,,false
-game_131F30,func_15104C44,0x100,0xC62A0010,0x4481D000,-,-,Preserve independent map particle initialization order,,,false
+game_131F30,func_15104C44,0x100,0xA3A9008E,0x4481D000,-,-,Preserve independent map particle initialization order,,,false
 game_131F30,func_15104C44,0x104,0xC630001C,0x3C014234,-,-,Preserve independent map particle initialization order,,,false
-game_131F30,func_15104C44,0x108,0x4481D000,0xC62A0010,-,-,Preserve independent map particle initialization order,,,false
-game_131F30,func_15104C44,0x10C,0x3C014234,0xC630001C,-,-,Preserve independent map particle initialization order,,,false
-game_131F30,func_15104C44,0x114,0x46105180,0x3C0141C8,-,-,Preserve independent map particle initialization order,,,false
-game_131F30,func_15104C44,0x118,0x3C0141C8,0x46105180,-,-,Preserve independent map particle initialization order,,,false
-game_131F30,func_15104C44,0x124,0xE7A60084,0xA3AA00C0,-,-,Preserve independent map particle initialization order,,,false
-game_131F30,func_15104C44,0x128,0xA3AA00C0,0xE7A60084,-,-,Preserve independent map particle initialization order,,,false
+game_131F30,func_15104C44,0x10C,0x4481D000,0xC630001C,-,-,Preserve independent map particle initialization order,,,false
+game_131F30,func_15104C44,0x110,0x3C014234,0x44819000,-,-,Preserve independent map particle initialization order,,,false
+game_131F30,func_15104C44,0x114,0x44819000,0x3C0141C8,-,-,Preserve independent map particle initialization order,,,false
+game_131F30,func_15104C44,0x11C,0x3C0141C8,0x44812000,-,-,Preserve independent map particle initialization order,,,false
+game_131F30,func_15104C44,0x120,0x44812000,0xA3A9008E,-,-,Preserve independent map particle initialization order,,,false
 game_131F30,func_151050B0,0x004,0xAFB40054,0xAFB4005C,-,-,Normalize CFG-proven map-edge saved FP roles and independent private/register schedule,,,false
 game_131F30,func_151050B0,0x00C,0xAFBF0064,0xAFBF006C,-,-,Normalize CFG-proven map-edge saved FP roles and independent private/register schedule,,,false
 game_131F30,func_151050B0,0x010,0xAFB70060,0xAFB70068,-,-,Normalize CFG-proven map-edge saved FP roles and independent private/register schedule,,,false

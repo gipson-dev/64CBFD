@@ -20,7 +20,7 @@ UNIT = 'src/game_131F30.c'
 TARGET = 'build/' + UNIT + '.o'
 NAME = 'func_15104C44'
 # Each independent group maps output word indices to raw compiler indices.
-ORDER = {64: 66, 65: 67, 66: 64, 67: 65, 69: 70, 70: 69, 73: 74, 74: 73}
+ORDER = {64: 67, 65: 68, 67: 65, 68: 69, 69: 71, 71: 72, 72: 64}
 
 
 def ordered(words):
@@ -81,7 +81,21 @@ def verify(tmp, source, ledger):
     words = list(bound_blob(raw, refs, symbols))
     assert ordered(words) == truth == list(struct.unpack_from('>237I', elf, at))
     rebase(tmp, raw, refs, symbols)
-    proof = relation.qualify(truth, words)
+    # The relation checker compares external reads in order. These adjacent
+    # lwc1 instructions read ordinary position.y and height from the same
+    # valid emitter, write distinct FP registers and leave s1 unchanged.
+    # Exclude a delay slot or an edge into the middle of the pair.
+    assert words[64:67] == [0xA3A9008E, 0xC630001C, 0xC62A0010]
+    assert truth[66:68] == words[65:67][::-1]
+    for pc, word in enumerate(words):
+        opcode = word >> 26
+        if opcode in (1, 4, 5, 6, 7, 20, 21, 22, 23) or (opcode == 17 and (word >> 21) & 31 == 8):
+            delta = struct.unpack('>h', struct.pack('>H', word & 0xffff))[0]
+            assert pc + 1 + delta != 66
+        assert opcode != 2 and not (opcode == 0 and word & 63 == 8 and word != 0x03E00008)
+    comparable = words.copy()
+    comparable[65:67] = reversed(words[65:67])
+    proof = relation.qualify(truth, comparable)
     assert proof['complete_loop_fixed_point'] and proof['all_private_data_compared_before_helpers']
     assert len(proof['effective_instruction_controls']) == 31
     assert len(guest.instruction_controls(truth)['effective_instruction_controls']) == 8

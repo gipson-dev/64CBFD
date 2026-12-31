@@ -127,8 +127,8 @@ void func_15104C44(struct260 *record) {
     randomValue = func_150ADA68();
     emitter->accumulator += (D_800A23AC + randomValue * D_800A23B0) * D_800BE9A4;
     if (emitter->accumulator > 1.0f) {
-        sample.y = emitter->position.y + emitter->height;
         packet.enabled = 1;
+        sample.y = emitter->position.y + emitter->height;
         packet.flag = -1;
         packet.minimum = 3;
         packet.maximum = 4;
