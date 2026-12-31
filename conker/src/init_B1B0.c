@@ -847,7 +847,7 @@ s32 func_1000CDA0(u8 mask, struct137 *record) {
     }
     return mask == 0;
 }
-void func_1000CEAC(s32 arg0) {
+void func_1000CEAC(s32 channel) {
     struct151 *entry;
     OSMesg message;
     OSMesgQueue *queue;
@@ -857,38 +857,41 @@ void func_1000CEAC(s32 arg0) {
     s32 *steps;
     u8 *flags;
     u32 eventMask;
+    /* Retail seeds this only on selector 0 or 1. Other selectors
+     * need a prior seed in this drain if their mode uses the period. */
     s32 period;
     s32 i;
 
-    entry = D_800417B0[arg0];
+    entry = D_800417B0[channel];
     if (entry == NULL) {
         return;
     }
 
     eventModes = (s32 *)entry->unk8;
     eventMasks = (u16 *)entry->unkC;
-    queue = &D_80041E58[arg0];
-    timers = &D_800418B0[arg0 * 16];
-    steps = &D_800417C0[arg0 * 16];
-    flags = &D_80041970[arg0 * 16];
-    D_800418AC[arg0] = 0;
+    queue = &D_80041E58[channel];
+    timers = &D_800418B0[channel * 16];
+    steps = &D_800417C0[channel * 16];
+    flags = &D_80041970[channel * 16];
+    D_800418AC[channel] = 0;
 
     while (osRecvMesg(queue, &message, OS_MESG_NOBLOCK) == 0) {
         i = (u32)message & 7;
         if (((u32)message & 0x10) != 0) {
             if ((u32)i < 2U) {
-                message = (OSMesg)((u32)message >> 5);
-                if (D_80041890[arg0] != 0) {
-                    D_800418A0[arg0] = (u32)message - D_80041890[arg0];
+                /* Retail sign-extends the packed sample counter. */
+                message = (OSMesg)((s32)message >> 5);
+                if (D_80041890[channel] != 0) {
+                    D_800418A0[channel] = (u32)message - D_80041890[channel];
                 }
-                D_80041890[arg0] = (u32)message;
-                D_80041880[arg0] = (u32)message;
+                D_80041890[channel] = (u32)message;
+                D_80041880[channel] = (u32)message;
                 period = 0x514;
             }
 
             eventMask = eventMasks[i];
             if (eventMask != 0) {
-                D_800418AC[arg0] |= eventMask & 0x7F;
+                D_800418AC[channel] |= eventMask & 0x7F;
                 if (eventMask != 0) {
                     i = 0;
                     do {
@@ -926,26 +929,30 @@ void func_1000CEAC(s32 arg0) {
                     } while ((i < 16) && (eventMask != 0));
                 }
             }
-            D_800419A0 = arg0;
+            D_800419A0 = channel;
         } else if ((D_80041F04 & 1) != 0) {
             func_1507E7E4(D_800CC2D0, 0x44, 1, 0x12, 5);
         }
     }
 
-    entry = D_800417B0[arg0];
+    entry = D_800417B0[channel];
     if (entry->unk30 == 0) {
-        D_800418AC[arg0] |= 0x80;
+        D_800418AC[channel] |= 0x80;
         if (entry->unk15 == 0) {
-            func_10008F58(arg0 & 0xFF);
+            func_10008F58(channel & 0xFF);
             entry->unk15 = 1;
         }
     } else if (entry->unk15 == 1) {
-        func_100084D8(arg0 & 0xFF);
+        func_100084D8(channel & 0xFF);
         entry->unk15 = 0;
     }
 
     for (i = 0; i < 16; i += 2) {
         if (timers[i] != 0) {
+#if defined(__sgi) && !defined(__GNUC__)
+            /* Keep the first countdown update in its own IDO block. */
+advanceEvenTimer:
+#endif
             timers[i] -= steps[i] * D_800BE9E4;
             if (timers[i] < 0) {
                 timers[i] = 0;

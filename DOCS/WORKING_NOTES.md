@@ -1,5 +1,12 @@
 # Working Notes
 
+## Init channel event timers - 2026-12-31
+
+[Note 5200](WORKING_NOTES/5200-init-channel-event-timers-20261231.md) restores signed timestamp decoding in func_1000CEAC
+and removes five modifying guards. Init has 6,675 rows across 47 guarded
+functions. The US total is 68,959 rows across 793 guarded functions,
+with 5,126 direct matches.
+
 ## Init distance volume - 2026-12-31
 
 [Note 5199](WORKING_NOTES/5199-init-distance-volume-20261231.md) removes two modifying guards from func_1000C7E8.
