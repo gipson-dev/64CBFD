@@ -2081,6 +2081,7 @@ void func_15190898(AttachmentEmitter15190898 *self) {
     AttachmentSpawn15190898 spawn;
     AttachmentMotion15190898 data;
     s32 choice;
+    s32 anchorIndex;
     u8 *other;
     if (self->flags & 1) {
         self->timer -= D_800BE9E4;
@@ -2185,7 +2186,7 @@ scaleDetachedVelocity:
                             head = tail->next;
                         }
                         {
-                            choice = head - self->slots;
+                            anchorIndex = head - self->slots;
                             spawn.opacity = ((u32)func_150ADA20() % (101)) + 100;
                             spawn.p = 0;
                             spawn.q = 0;
@@ -2193,23 +2194,22 @@ scaleDetachedVelocity:
                             data.b = preset->b;
                             data.dx = ((u32)func_150ADA20() % (5)) + 4;
                             data.dy = ((u32)func_150ADA20() % (5)) + 4;
-                            func_15143134(&setup->anchors[choice].pos.x, &spawn.pos.x,
-                                          self->actor->bones + setup->anchors[choice].bone * 64);
+                            func_15143134(&setup->anchors[anchorIndex].pos.x, &spawn.pos.x,
+                                          self->actor->bones + setup->anchors[anchorIndex].bone * 64);
                         }
                         spawn.prev = spawn.pos;
                         if (spawn.pos.y - data.a.y - data.b.y > self->actor->height) {
-                            AttachmentChild15190898 *created;
                             flags = ((u32)func_150ADA20() % (1)); /* Retail consumes this draw even
                                                                      though the flag is always zero. */
-                            created =
+                            child =
                                 func_1513D524(&spawn, 12, 0, 0, 13,
                                               (D_800AB404[self->mode] ? 0 : 2) | flags, 96, 255, 0);
-                            head->child = created;
-                            if (!created) {
+                            head->child = child;
+                            if (!child) {
                                 goto advance;
                             }
                             {
-                                memcpy(&created->motion, &data, 96);
+                                memcpy(&child->motion, &data, 96);
                                 head->ticks = ((u32)func_150ADA20() % (setup->range + 1)) + setup->base;
                                 freeCount--;
                                 head = head->next;

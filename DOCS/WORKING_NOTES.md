@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game attachment slot walk - 2026-12-31
+
+[Note 5228](WORKING_NOTES/5228-game-attachment-slot-walk-20261231.md) removes six guards from updateBoneAttachmentEmitter.
+Game has 61,666 guard rows across 743 functions. The US total is
+68,341 rows across 790 functions. All 5,919 converted functions match,
+including 5,129 that need no guards.
+
 ## Game path history and wave update - 2026-12-31
 
 [Note 5227](WORKING_NOTES/5227-game-path-wave-segment-length-20261231.md) removes six guards from clipPathHistoryAndUpdateWave.
