@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game height interpolation - 2026-12-31
+
+[Note 5248](WORKING_NOTES/5248-game-height-interpolation-20261231.md) removes 22 guards from interpolateHeightWithHold.
+Game has 61,491 guard rows across 741 functions. The US total is
+68,166 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game beam collision - 2026-12-31
 
 [Note 5247](WORKING_NOTES/5247-game-beam-collision-20261231.md) removes five guards from updateBoneBeamAndImpact.

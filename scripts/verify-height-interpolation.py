@@ -20,7 +20,7 @@ def verify(raw, fitted, ledger):
     code, refs = payload(raw, NAME)
     output, bindings = payload(fitted, NAME)
     assert len(code) == len(output) == 412 and len(refs) == len(bindings) == 0
-    assert hashlib.sha256(code).hexdigest() == "90e487e02819c793f8c70816f216bb6bbc475826923c2af20cdd62c852f0c494"
+    assert hashlib.sha256(code).hexdigest() == "0768db165a511d427890f3c6f9c86af171d52dce0f321f34bfa893167140ad07"
 
     def ref(entries, pos):
         return ";".join(":".join(pair) for pair in entries.get(pos, [])) or "-"
@@ -29,7 +29,7 @@ def verify(raw, fitted, ledger):
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
     changed = [i for i in range(0, len(code), 4)
                if code[i:i+4] != output[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert len(rows) == 71 and [int(r["offset"], 0) for r in rows] == changed
+    assert len(rows) == 49 and [int(r["offset"], 0) for r in rows] == changed
     for pos, row in zip(changed, rows):
         assert not row["insert_after_relocations"] and not row["insert_after"] and row["omit"] == "false"
         for key, data, entries in (("expected", code, refs), ("replacement", output, bindings)):
@@ -50,7 +50,7 @@ def verify(raw, fitted, ledger):
                 padded=list(bound_blob(output, bindings, symbols)))
 
 
-def prove(streams, folder, source):
+def prove(streams, folder, source, source_digest):
     from unittest.mock import patch
     from tools.tests import game_height_interpolation_151155c0_symbolic as proof
     from tools.tests import game_height_interpolation_151155c0_native as native
@@ -67,9 +67,14 @@ def prove(streams, folder, source):
         candidate = guest.check(raw, case)
         assert not case.divisor or original.r[2] == candidate.r[2]
     print(len(cases), "height cases per stream and both symbolic proofs passed")
-    with patch.dict(native.p.MANIFEST, selected_source=source.read_text()), \
+    # Bind the native replay to the same owner compiled by IDO in this run.
+    snapshot = source.read_bytes()
+    assert hashlib.sha256(snapshot).hexdigest() == source_digest
+    with patch.dict(native.p.MANIFEST, selected_source=snapshot.decode(),
+                    selected_sha256=source_digest), \
             patch.object(native.p, "OUT", folder):
         result = native.main()
+        assert result["source_installed"] and source.read_bytes() == snapshot
         assert len(result["effective_controls"]) == 7
         assert set(result["profiles"]) == {"O0", "O2", "O3"}
 
@@ -80,7 +85,8 @@ if __name__ == "__main__":
     plan = subprocess.check_output(["make", "-Bn", OBJECT], cwd=GAME, text=True).splitlines()
     cmd, = [shlex.split(line) for line in plan if f" -o {OBJECT}.compact " in line]
     with tempfile.TemporaryDirectory(dir="/tmp") as folder:
+        source_digest = hashlib.sha256((GAME / SOURCE).read_bytes()).hexdigest()
         raw = Path(folder) / "height.o"
         subprocess.run([*cmd[:-2], raw, SOURCE], cwd=GAME, check=True)
         streams = verify(raw, GAME / OBJECT, GAME / "retail_word_patches.us.csv")
-        prove(streams, Path(folder), GAME / SOURCE)
+        prove(streams, Path(folder), GAME / SOURCE, source_digest)

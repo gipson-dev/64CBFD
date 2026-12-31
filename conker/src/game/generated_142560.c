@@ -200,9 +200,9 @@ struct HeightState151155C0 {
 };
 /* Interpolate signed height between the saved origin and packed target, with end holds. */
 s32 func_151155C0(HeightState151155C0 *record) {
-    s32 origin;
     s32 holdLength = ((record->packed >> 24) & 255) + 1;
     s32 candidate = (record->packed >> 16) & 255;
+    s32 origin;
     s32 target = (s16)record->packed;
     s32 startForward = 0;
     s32 inside = 0;
@@ -216,16 +216,17 @@ s32 func_151155C0(HeightState151155C0 *record) {
     }
     origin = record->origin;
     if (origin == 0) {
-        record->origin = current;
+        record->origin = record->height;
         origin = current;
     }
     step = (s32)((u32)target - (u32)origin) / candidate;
     hold = record->hold;
     if (hold == 0) {
-        candidate = (s32)((u32)current - (u32)step);
-        if (origin == current) {
+        candidate = (s32)((u32)record->height - (u32)step);
+        if (origin == record->height) {
             if (startForward) {
-                record->hold = hold = holdLength;
+                record->hold = holdLength;
+                hold = holdLength;
             }
         } else {
             candidate = (s16)candidate;
@@ -241,7 +242,8 @@ s32 func_151155C0(HeightState151155C0 *record) {
                 hold = *(volatile s32 *)&record->hold;
             } else {
                 record->height = origin;
-                record->hold = hold = -holdLength;
+                hold = -holdLength;
+                record->hold = hold;
             }
         }
     }
@@ -257,8 +259,8 @@ s32 func_151155C0(HeightState151155C0 *record) {
         hold--;
         if (inside) {
             record->height = candidate;
-            record->hold = holdLength;
             hold = holdLength;
+            record->hold = hold;
         } else {
             record->height = target;
             record->hold = hold;
