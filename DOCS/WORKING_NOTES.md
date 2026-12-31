@@ -1,5 +1,11 @@
 # Working Notes
 
+## Game actor response - 2026-12-31
+
+[Note 5164](WORKING_NOTES/5164-game-actor-response-schedule-20261231.md) removes 49 guards from `updateActorResponseAndCountdown`.
+Game now has 62,938 rows across 748 functions. The US total is 69,822
+across 797 functions, with 5,122 guard-free matches.
+
 ## Game ground oscillator - 2026-12-31
 
 [Note 5163](WORKING_NOTES/5163-game-ground-oscillator-schedule-20261231.md) removes 40 guards from `notifyOrCreateGroundOscillator`.

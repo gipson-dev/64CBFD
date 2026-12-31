@@ -3800,15 +3800,22 @@ void func_15054F74(struct127 *actor) {
             /* Pack the projected X and Z coordinates into the high and low halves. */
             actor->unk2EC = (((u32)(s32) ((f32) (s16) (s32) x + offsetX) << 0x10) |
                               ((s32) ((f32) (s16) (s32) z + offsetZ) & 0xFFFF));
-            if (actor->unk84.uh != 0xF) {
+            if ((actor->unk84.uh & 0xFFFF) != 0xF) {
                 heading = func_1505A630(D_800CC2D0->x_position - x, z - D_800CC2D0->z_position, 0);
             } else {
                 heading = (s16) (actor->unk7A - 0x800);
             }
-            actor->unk7A += (s16) (heading - actor->unk7A) / 3;
+            /* Wrap the heading error to a signed halfword before dividing. */
+            heading = (s16)(heading - actor->unk7A);
+            heading /= 3;
+            actor->unk7A += heading;
             actor->xz_scale = 2.0f;
             actor->y_scale = 2.0f;
             actor->unk40 = 90.0f;
+            /* IDO restores ra in the branch delay slot. */
+            goto projectionComplete;
+projectionComplete:
+            return;
         } else if (((actor->id == 0x1B) || ((actor->id == 0x7E))) && (actor->unk2E4 != 0)) {
             if (D_800BE616 != 0) {
                 func_1508B20C(actor->x_position, actor->y_position, actor->z_position, 900.0f);
