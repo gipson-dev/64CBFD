@@ -230,6 +230,10 @@ void func_1503E5F8(f32 input[4][4], f32 *x, f32 *y, f32 *z,
     f32 angleY;
     f32 angleZ;
 
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Keep the IDO register allocation boundary before the input copy. */
+copyTransform:
+#endif
     bcopy(input, matrix, sizeof(matrix));
     *x = matrix[3][0];
     *y = matrix[3][1];
@@ -255,7 +259,7 @@ void func_1503E5F8(f32 input[4][4], f32 *x, f32 *y, f32 *z,
         *sx = -*sx;
         *sy = -*sy;
         *sz = -*sz;
-        for (row = matrix; row != matrix + 3; row++) {
+        for (row = matrix; row < matrix + 3; row++) {
             (*row)[0] = -(*row)[0];
             (*row)[1] = -(*row)[1];
             (*row)[2] = -(*row)[2];

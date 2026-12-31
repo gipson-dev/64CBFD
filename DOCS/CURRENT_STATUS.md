@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game matrix decomposition - 2026-12-31
+
+[Note 5208](WORKING_NOTES/5208-game-matrix-decomposition-20261231.md) removes 19 modifying guards from func_1503E5F8.
+Game has 61,933 guard rows across 745 functions. The US total is
+68,608 rows across 792 functions. All 5,919 converted functions match,
+including 5,127 that need no guards.
+
 ## Game path history - 2026-12-31
 
 [Note 5207](WORKING_NOTES/5207-game-path-history-wave-20261231.md) removes eight modifying guards from func_151CF120.
