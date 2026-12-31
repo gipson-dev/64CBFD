@@ -471,6 +471,10 @@ s32 func_151CF120(u8 *base) {
                         previous->x = previousX - (previousX - currentX) * fraction;
                         previous->y = previousY - (previousY - currentY) * fraction;
                         previous->z = previousZ - (previousZ - currentZ) * fraction;
+#if defined(__sgi) && !defined(__GNUC__)
+                        /* Keep IDO's length reload after the three endpoint stores. */
+shortenClippedSegment:
+#endif
                         current->segmentLength *= 1.0f - fraction;
                     }
                     while (index != (*(s8 *)(base + 0x2D))) {

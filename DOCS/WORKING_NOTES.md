@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game path history - 2026-12-31
+
+[Note 5207](WORKING_NOTES/5207-game-path-history-wave-20261231.md) removes eight modifying guards from func_151CF120.
+Game has 61,952 guard rows across 745 functions. The US total is
+68,627 rows across 792 functions. All 5,919 converted functions match,
+including 5,127 that need no guards.
+
 ## Game cylinder intersection - 2026-12-31
 
 [Note 5206](WORKING_NOTES/5206-game-cylinder-intersection-20261231.md) removes 32 modifying guards from func_150A3504.
