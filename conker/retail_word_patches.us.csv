@@ -39699,23 +39699,19 @@ game_A28B0,func_15077508,0x294,0x016C6821,0x03284821,-,-,Align route lookup and 
 game_A28B0,func_15077508,0x298,0x91AE0008,0x912A0008,-,-,Align route lookup and destination temporary registers and scheduling,,,false
 game_A28B0,func_15077508,0x29C,0x448E2000,0x448A2000,-,-,Align route lookup and destination temporary registers and scheduling,,,false
 game_A28B0,func_15077508,0x2A0,0x05C10004,0x05410004,-,-,Align route lookup and destination temporary registers and scheduling,,,false
-game_A28B0,func_15077508,0x2CC,0x460A4301,0x460A4381,-,-,Rotate float registers and schedule distance spills across random draw,,,false
-game_A28B0,func_15077508,0x2D0,0x46062381,0x46062401,-,-,Rotate float registers and schedule distance spills across random draw,,,false
-game_A28B0,func_15077508,0x2D4,0x460C6202,0x460E7202,-,-,Rotate float registers and schedule distance spills across random draw,,,false
-game_A28B0,func_15077508,0x2E0,0x460E7282,0x46108282,-,-,Rotate float registers and schedule distance spills across random draw,,,false
+game_A28B0,func_15077508,0x2D0,0x46062301,0x46062401,-,-,Rotate float registers and schedule distance spills across random draw,,,false
+game_A28B0,func_15077508,0x2E0,0x460C6282,0x46108282,-,-,Rotate float registers and schedule distance spills across random draw,,,false
 game_A28B0,func_15077508,0x2E8,0x46000404,0x46000304,-,-,Rotate float registers and schedule distance spills across random draw,,,false
 game_A28B0,func_15077508,0x2EC,0x4610203C,0x460C203C,-,-,Rotate float registers and schedule distance spills across random draw,,,false
 game_A28B0,func_15077508,0x2F4,0x45020016,0x45000015,-,-,Merge duplicate X reloads after both distance paths and restore normal branch,,,false
 game_A28B0,func_15077508,0x2F8,0xC7A40080,0x00000000,-,-,Merge duplicate X reloads after both distance paths and restore normal branch,,,false
-game_A28B0,func_15077508,0x2FC,0xE7AC0048,0xE7AC0040,-,-,Rotate float registers and schedule distance spills across random draw,,,false
-game_A28B0,func_15077508,0x300,0xE7AE0044,0xE7AE0048,-,-,Rotate float registers and schedule distance spills across random draw,,,false
+game_A28B0,func_15077508,0x2FC,0xE7AC0044,0xE7AC0040,-,-,Rotate float registers and schedule distance spills across random draw,,,false
 game_A28B0,func_15077508,0x304,0xE7B00040,0xE7B00044,-,-,Rotate float registers and schedule distance spills across random draw,,,false
 game_A28B0,func_15077508,0x314,0xC7B00040,0xC7AC0040,-,-,Rotate float registers and schedule distance spills across random draw,,,false
-game_A28B0,func_15077508,0x318,0xC7AE0044,0xC7B00044,-,-,Rotate float registers and schedule distance spills across random draw,,,false
-game_A28B0,func_15077508,0x324,0xC7AC0048,0xC7AE0048,-,-,Rotate float registers and schedule distance spills across random draw,,,false
+game_A28B0,func_15077508,0x318,0xC7AC0044,0xC7B00044,-,-,Rotate float registers and schedule distance spills across random draw,,,false
 game_A28B0,func_15077508,0x32C,0x46103083,0x460C3303,-,-,Rotate float registers and schedule distance spills across random draw,,,false
-game_A28B0,func_15077508,0x334,0x46027282,0x460C8282,-,-,Rotate float registers and schedule distance spills across random draw,,,false
-game_A28B0,func_15077508,0x33C,0x46026202,0x460C7202,-,-,Rotate float registers and schedule distance spills across random draw,,,false
+game_A28B0,func_15077508,0x334,0x46026282,0x460C8282,-,-,Rotate float registers and schedule distance spills across random draw,,,false
+game_A28B0,func_15077508,0x33C,0x46027202,0x460C7202,-,-,Rotate float registers and schedule distance spills across random draw,,,false
 game_A28B0,func_15077508,0x34C,0xC7A40080,0x3C030000,-,R_MIPS_HI16:D_800D2104,Merge duplicate X reloads after both distance paths and restore normal branch,,,false
 game_A28B0,func_15077508,0x350,0x3C030000,0x24630000,R_MIPS_HI16:D_800D2104,R_MIPS_LO16:D_800D2104,Merge duplicate X reloads after both distance paths and restore normal branch,,,false
 game_A28B0,func_15077508,0x354,0x9048013F,0xC7A40080,-,-,Merge duplicate X reloads after both distance paths and restore normal branch,,,false

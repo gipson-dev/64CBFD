@@ -786,8 +786,8 @@ void func_15077508(void) {
     s32 choice, current;
     u8 *node;
     f32 reserved[2]; /* Preserve the original local layout. */
-    f32 best, score;
-    f32 radius, width, dx, dz, distance;
+    f32 best, squaredDistance;
+    f32 radius, width, dx, scoreOrDz, distance;
     s32 result;
 
     next = 0xFF;
@@ -835,9 +835,9 @@ void func_15077508(void) {
             best = 10.0f;
             for (i = 0; i < 5; i++) {
                 if (node[9 + i] != 0xFF && node[9 + i] != D_800D154C->pad210) {
-                    score = func_150ADA68();
-                    if (score < best) {
-                        best = score;
+                    scoreOrDz = func_150ADA68();
+                    if (scoreOrDz < best) {
+                        best = scoreOrDz;
                         choice = node[9 + i];
                     }
                 }
@@ -861,12 +861,13 @@ void func_15077508(void) {
             D_800D154C->unk20F = next;
             radius = (u32)(D_800D2350 + next * 16)[8];
             dx = x - D_800D154C->x_position;
-            dz = z - D_800D154C->z_position;
-            distance = sqrtf(dx * dx + dz * dz);
+            scoreOrDz = z - D_800D154C->z_position;
+            squaredDistance = dx * dx + scoreOrDz * scoreOrDz;
+            distance = sqrtf(squaredDistance);
             width = radius + radius;
             if (distance > 1.0f) {
                 radius = (func_150ADA68() * width) / distance;
-                x -= dz * radius;
+                x -= scoreOrDz * radius;
                 z += dx * radius;
             }
             ((PathNode8 **)D_800D2104)[D_800D154C->unk13F][1].x = x;

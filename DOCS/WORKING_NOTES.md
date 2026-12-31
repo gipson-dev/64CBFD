@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game route selection - 2026-12-31
+
+[Note 5265](WORKING_NOTES/5265-game-route-selection-20261231.md) removes four guards from selectActorRouteDestination.
+Game has 61,283 guard rows across 741 functions. The US total is
+67,958 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game ring trail - 2026-12-31
 
 [Note 5264](WORKING_NOTES/5264-game-ring-trail-20261231.md) removes six guards from drawRingTrail.
