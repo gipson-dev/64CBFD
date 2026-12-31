@@ -42,7 +42,9 @@ def verify(tmp):
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [row for row in csv.DictReader(stream) if row["function"] == NAME]
     offsets = [i for i in range(0, 664, 4) if raw[i:i+4] != fitted[i:i+4]]
-    assert len(offsets) == 77 and offsets == [int(row["offset"], 0) for row in rows]
+    # IDO now places the multiply gap and quotient read at the retail offsets.
+    assert all(i * 4 not in offsets for i in (116, 119))
+    assert len(offsets) == 75 and offsets == [int(row["offset"], 0) for row in rows]
     for i, row in zip(offsets, rows):
         assert i not in refs and row["expected_relocations"] == row["replacement_relocations"] == "-"
         assert row["omit"] == "false" and not row["insert_after"] and not row["insert_after_relocations"]
@@ -58,7 +60,7 @@ def verify(tmp):
     for path in ("conker.us.bin", "build/conker.us.bin"):
         image = (GAME / path).read_bytes()
         assert image[0x22DA50:0x22DA54] == struct.pack(">I", symbols[NAME])
-    print("166 words verified, 77 guards, 32 symbolic paths, callback slot 64")
+    print("166 words verified, 75 guards, 32 symbolic paths, callback slot 64")
 
 
 if __name__ == "__main__":

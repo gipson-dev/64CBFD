@@ -3862,6 +3862,10 @@ void func_1511F4D0(u8 *record) {
     quotient = (s32)(((u32)span + 1) * (u32)first) / divisor;
     *(s16 *)(record + 0xB2) = (s32)((u32)base[1] - (u32)quotient);
     quotient = (s32)((u32)second * (u32)span) / divisor;
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Finish the division before IDO schedules the horizontal coordinate stores. */
+writeHorizontalCoordinates:
+#endif
     *(s16 *)(record + 0x150) = (s32)((u32)base[0] - (u32)quotient);
     record[0x73] &= ~3;
     *(s16 *)(record + 0x1F0) = (s32)((u32)base[0] + (u32)quotient);
