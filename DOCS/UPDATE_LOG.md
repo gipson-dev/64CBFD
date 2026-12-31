@@ -1,5 +1,12 @@
 # Update Log
 
+## Game palette phase loop - 2026-12-31
+
+[Note 5243](WORKING_NOTES/5243-game-palette-phase-loop-20261231.md) removes 24 guards from updateActorTexturesAndPalettes.
+Game has 61,537 guard rows across 741 functions. The US total is
+68,212 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game row release routines - 2026-12-31
 
 [Note 5242](WORKING_NOTES/5242-game-row-release-direct-20261231.md) removes the last five guards from both row release routines.

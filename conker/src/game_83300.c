@@ -4299,12 +4299,19 @@ void func_15061B4C(void) {
             rates = D_800860F0;
 
             if (actor->unk1D4) {
+                /* Keep the phase setup after the model check in IDO. */
+                goto updatePalette;
+updatePalette:
                 for (paletteIndex = 0; paletteIndex < 4; paletteIndex++) {
                     weights[paletteIndex] = (func_150489B0(FX.phase[paletteIndex]) + 1.0f) * 0.5f;
                     FX.phase[paletteIndex] += rates.rate[paletteIndex];
                 }
                 func_1501B660(actor, weights, 1);
                 updated[4] = 1;
+                /* Complete the flag store before leaving this case. */
+                goto paletteDone;
+paletteDone:
+                ;
             }
         } else if (id == 0x3F && !updated[5]) {
             func_15062D10(id, 4, 0, -4, 0, 0);
