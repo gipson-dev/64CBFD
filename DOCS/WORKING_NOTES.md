@@ -1,5 +1,11 @@
 # Working Notes
 
+## Game swimming and actor input - 2026-12-31
+
+[Note 5173](WORKING_NOTES/5173-game-swimming-and-actor-input-20261231.md) removes 82 modifying guards and one associated
+insertion. Game has 62,671 rows across 748 functions. The US total
+is 69,555 across 797 functions, with 5,122 guard-free matches.
+
 ## Game main loader cleanup - 2026-12-31
 
 [Note 5172](WORKING_NOTES/5172-game-main-loader-cleanup-20261231.md) reduces loadMainResource from six guards to five.

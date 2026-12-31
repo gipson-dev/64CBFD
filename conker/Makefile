@@ -895,10 +895,16 @@ $(BUILD_DIR)/$(SRC_DIR)/game_77AD0.c.o: \
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -Olimit 5000 -o $@.actor.compact $(BUILD_DIR)/$<
 	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< --post-process $@.actor.compact \
 		--assembler "$(AS) $(ASFLAGS)" --asm-prelude include/asm_processor_prelude.inc
+	# Keep the input and swimming schedules separate from the actor dispatcher.
+	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(LOOP_UNROLL) -Wo,-noprecolor,-nordstore $(MIPSBIT) -o $@.input.compact $(BUILD_DIR)/$<
+	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< --post-process $@.input.compact \
+		--assembler "$(AS) $(ASFLAGS)" --asm-prelude include/asm_processor_prelude.inc
 	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) game_77AD0 $@.padded.s \
-		--word-patches retail_word_patches.us.csv --function-object func_1504CB98=$@.actor.compact
+		--word-patches retail_word_patches.us.csv --function-object func_1504B0FC=$@.input.compact \
+		--function-object func_1504BE2C=$@.input.compact \
+		--function-object func_1504CB98=$@.actor.compact
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
-	rm -f $@.compact $@.actor.compact $@.padded.s
+	rm -f $@.compact $@.actor.compact $@.input.compact $@.padded.s
 
 $(RETAIL_PAD_GLOBAL_ASM_O_FILES): $(BUILD_DIR)/%.c.o: %.c $(RETAIL_LAYOUT) ../tools/pad_c_object.py ../tools/pad_generated_object.py retail_word_patches.us.csv include/variables.h include/structs.h include/functions.h
 	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< > $(BUILD_DIR)/$<

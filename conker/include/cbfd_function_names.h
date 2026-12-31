@@ -21,6 +21,8 @@
 #define func_1502D630 writeActorProjectedAlpha
 #define func_15190898 updateBoneAttachmentEmitter
 #define func_15177A94 processVertexJobs
+#define func_1504B0FC updateSwimmingMotion
+#define func_1504BE2C updateActorInputPhase
 #define func_1504ADD0 updateActiveActorContexts
 #define func_151E966C drawPlayerStatusRows
 #define func_151E89A0 drawHudStatus

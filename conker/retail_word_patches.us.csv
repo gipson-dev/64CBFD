@@ -16612,107 +16612,61 @@ game_1944C0,func_15169070,0x1B4,0x01AF082A,0xAFAD0040,-,-,Normalize closed walke
 game_1944C0,func_15169070,0x1BC,0xAFAD0040,0x26D60034,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
 game_A28B0,func_15075650,0x144,0x8D020000,0x8D030000,-,-,Normalize one closed FE actor-reset pointer role from v0 to retail v1,,,false
 game_A28B0,func_15075650,0x14C,0xA0400223,0xA0600223,-,-,Normalize one closed FE actor-reset pointer role from v0 to retail v1,,,false
-game_77AD0,func_1504BE2C,0x008,0xAFA5002C,0xAFA60030,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x00C,0xAFA60030,0xAFA70034,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x010,0xAFA70034,0x8C8E031C,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x014,0x8C8E031C,0x3C014F80,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x018,0x3C014F80,0x91CF000B,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x01C,0x91C3000B,0x448F2000,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x020,0x44832000,0x05E10004,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x024,0x04610004,0x468021A0,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x028,0x468021A0,0x44814000,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x02C,0x44814000,0x00000000,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x030,0x00000000,0x46083180,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x034,0x46083180,0x3C010000,-,R_MIPS_HI16:D_800991D8,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x038,0x3C010000,0xC42A0000,R_MIPS_HI16:D_800991D8,R_MIPS_LO16:D_800991D8,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x03C,0xC42A0000,0x3C014180,R_MIPS_LO16:D_800991D8,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x040,0x3C014180,0x44818000,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x044,0x44818000,0x3C010000,-,R_MIPS_HI16:D_800CC2B4,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x048,0x3C010000,0x460A3302,R_MIPS_HI16:D_800CC2B4,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x04C,0x460A3302,0xE4300000,-,R_MIPS_LO16:D_800CC2B4,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x050,0xE4300000,0x8C82031C,R_MIPS_LO16:D_800CC2B4,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x054,0x8C82031C,0x90430016,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x058,0x90480016,0x5060000E,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x05C,0x5100000C,0x9459000E,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x060,0x9458000E,0x5460000C,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x064,0x5500000A,0x9459000E,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x068,0x9458000E,0xAFA40028,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x06C,0xAFA40028,0xAFA5002C,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x07C,0xC7AC001C,0x8FA5002C,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x080,0x8C8F031C,0xC7AC001C,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x084,0xA5E00008,0x8C98031C,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x088,0x8C82031C,0xA7000008,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x08C,0x9458000E,0x8C82031C,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x090,0x241900A6,0x9459000E,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x094,0x240A0005,0x240800A6,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x098,0x57000004,0x24090005,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x09C,0xA04A003C,0x57200004,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x0A0,0xA459000E,0xA049003C,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x0A4,0x8C82031C,0xA448000E,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x0A8,0xA04A003C,0x8C82031C,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x0AC,0x8FAB0030,0xA049003C,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x0B0,0x3C014080,0x8FAA0030,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x0B4,0x44819000,0x3C014080,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x0B8,0xC5640000,0x44819000,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x0BC,0x4604903C,0xC5440000,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x0C0,0x00000000,0x4604903C,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x0C4,0x4500000C,0x00000000,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x0C8,0x00000000,0x4502000C,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x0CC,0x948C0084,0xAFA40028,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x0D0,0x240100AA,0x948B0084,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x0D4,0x15810008,0x240100AA,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x0D8,0x00000000,0x55610008,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x0DC,0x8C8E031C,0xAFA40028,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x0E0,0x240D0001,0x8C8D031C,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x0E4,0xA1CD003C,0x240C0001,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x0E8,0x8FAF002C,0xA1AC003C,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x0EC,0x8C99031C,0x8C8F031C,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x0F0,0x95F80000,0x94AE0000,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x0F4,0xA7380010,0xA5EE0010,-,-,Close actor-state register roles and exclusive argument-home saves,0xAFA40028,,false
-game_77AD0,func_1504BE2C,0x0FC,0xAFA40028,0xAFA5002C,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x104,0x240E0019,0x240A0019,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x108,0x8C82031C,0x3C0E0000,-,R_MIPS_HI16:D_800CC284,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x10C,0x904A000B,0x8C82031C,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x110,0x254B0002,0x9058000B,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x114,0xA04B000B,0x27190002,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x118,0x8C8C031C,0xA059000B,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x11C,0x3C0A0000,0x8C88031C,R_MIPS_HI16:D_800CC284,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x120,0x918D0016,0x91090016,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x124,0x51A00004,0x51200004,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x128,0x948F0084,0x948B0084,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x130,0xA08E00AA,0xA08A00AA,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x134,0x948F0084,0x948B0084,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x13C,0x24180032,0x240C0032,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x140,0x15E10003,0x15610003,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x144,0x24190020,0x240D0020,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x14C,0xA09800AA,0xA08C00AA,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x150,0xA09900AA,0xA08D00AA,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x180,0x8D4A0000,0x8DCE0000,R_MIPS_LO16:D_800CC284,R_MIPS_LO16:D_800CC284,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x184,0x8FAD0034,0x8FB90034,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x188,0x814B0003,0x81CF0003,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x18C,0x000B6043,0x000FC043,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x194,0xA1AC0000,0xA3380000,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x1A0,0x304E003F,0x3048003F,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x1A4,0x15C0000A,0x1500000A,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x1C0,0x00007810,0x00004810,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x1C4,0x25F8CF2C,0x252ACF2C,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x1C8,0x8C99031C,0x8C8B031C,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x1CC,0xA7380014,0xA56A0014,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x1D0,0x8C8A031C,0x8C8C031C,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x1DC,0x954B0014,0x958D0014,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x1E0,0xA44B0000,0xA44D0000,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x1E4,0x8C8C031C,0x8C8E031C,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x1E8,0x918D0016,0x91CF0016,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x1EC,0x11A00007,0x11E00007,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x1F4,0x844E0000,0x84580000,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x1FC,0x01C1001A,0x0301001A,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x200,0x00007812,0x0000C812,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x204,0xA44F0000,0xA4590000,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x20C,0x3C180000,0x3C080000,R_MIPS_HI16:D_800C35EA,R_MIPS_HI16:D_800C35EA,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x210,0x93180000,0x91080000,R_MIPS_LO16:D_800C35EA,R_MIPS_LO16:D_800C35EA,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x214,0x57000009,0x55000009,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x21C,0x8C99031C,0x8C89031C,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
-game_77AD0,func_1504BE2C,0x224,0x932A0016,0x912A0016,-,-,Close actor-state register roles and exclusive argument-home saves,,,false
+game_77AD0,func_1504BE2C,0x008,0xAFA5002C,0xAFA60030,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x00C,0xAFA60030,0xAFA70034,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x010,0xAFA70034,0x8C8E031C,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x014,0x8C8E031C,0x3C014F80,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x018,0x3C014F80,0x91CF000B,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x01C,0x91C3000B,0x448F2000,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x020,0x44832000,0x05E10004,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x024,0x04610004,0x468021A0,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x028,0x468021A0,0x44814000,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x02C,0x44814000,0x00000000,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x030,0x00000000,0x46083180,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x034,0x46083180,0x3C010000,-,R_MIPS_HI16:D_800991D8,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x038,0x3C010000,0xC42A0000,R_MIPS_HI16:D_800991D8,R_MIPS_LO16:D_800991D8,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x03C,0xC42A0000,0x3C014180,R_MIPS_LO16:D_800991D8,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x040,0x3C014180,0x44818000,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x044,0x44818000,0x3C010000,-,R_MIPS_HI16:D_800CC2B4,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x048,0x3C010000,0x460A3302,R_MIPS_HI16:D_800CC2B4,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x04C,0x460A3002,0xE4300000,-,R_MIPS_LO16:D_800CC2B4,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x050,0xE4300000,0x8C82031C,R_MIPS_LO16:D_800CC2B4,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x054,0x8C82031C,0x90430016,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x058,0x90450016,0x5060000E,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x05C,0x50A0000D,0x9459000E,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x060,0x9458000E,0x5460000C,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x064,0x54A0000B,0x9459000E,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x068,0x9458000E,0xAFA40028,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x06C,0x46000306,0xAFA5002C,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x070,0xAFA40028,0x0C000000,-,R_MIPS_26:func_1507EB2C,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x074,0x0C000000,0xE7AC001C,R_MIPS_26:func_1507EB2C,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x078,0xE7A0001C,0x8FA40028,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x07C,0x8FA40028,0x8FA5002C,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x080,0xC7A0001C,0xC7AC001C,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x084,0x8C8F031C,0x8C98031C,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x088,0xA5E00008,0xA7000008,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x090,0x9458000E,0x9459000E,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x094,0x241900A6,0x240800A6,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x098,0x24080005,0x24090005,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x09C,0x17000003,0x57200004,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x0A0,0x46000306,0xA049003C,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x0A4,0xA459000E,0xA448000E,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x0AC,0xA048003C,0xA049003C,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x0B0,0x8FA90030,0x8FAA0030,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x0BC,0xC5240000,0xC5440000,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x0C8,0x4500000C,0x4502000C,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x0CC,0x00000000,0xAFA40028,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x0D0,0x948A0084,0x948B0084,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x0D8,0x15410008,0x55610008,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x0DC,0x00000000,0xAFA40028,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x0E0,0x8C8C031C,0x8C8D031C,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x0E4,0x240B0001,0x240C0001,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x0E8,0xA18B003C,0xA1AC003C,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x0EC,0x8FAD002C,0x8C8F031C,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x0F0,0x8C8F031C,0x94AE0000,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x0F4,0x95AE0000,0xA5EE0010,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x0F8,0xA5EE0010,0xAFA40028,-,-,Schedule actor input updates and argument saves,,,false
+game_77AD0,func_1504BE2C,0x100,0xAFA40028,0xAFA5002C,-,-,Schedule actor input updates and argument saves,,,false
 game_A28B0,func_1507AA48,0x030,0x10200088,0x10200089,-,-,Close heading-selector unsigned conversion schedule and register roles,,,false
 game_A28B0,func_1507AA48,0x064,0x1000007B,0x1000007C,-,-,Close heading-selector unsigned conversion schedule and register roles,,,false
 game_A28B0,func_1507AA48,0x080,0x10000074,0x10000075,-,-,Close heading-selector unsigned conversion schedule and register roles,,,false
@@ -46894,82 +46848,46 @@ generated_6CEA0,func_1503FB40,0x7B4,0xAFB900D4,0x304800FF,-,-,Schedule task menu
 generated_6CEA0,func_1503FB40,0x7B8,0xAFA900D8,0x010E082A,-,-,Schedule task menu loop and assign temporaries,,,false
 generated_6CEA0,func_1503FB40,0x7BC,0x01001025,0x01001025,-,-,Omit dead line counter copy before loop branch,,,true
 generated_6CEA0,func_1503FB40,0x7C0,0x1420FF19,0x1420FF1A,-,-,Schedule task menu loop and assign temporaries,,,false
-game_77AD0,func_1504B0FC,0x020,0x00002825,0x00002025,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x068,0x80650003,0x80640003,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x084,0x24050050,0x24040050,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x0BC,0x46000380,0x46000300,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x0D4,0x3C010000,0x3C014100,R_MIPS_HI16:D_800D1550,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x0D8,0x4602703C,0x4602603C,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x0E8,0xC4260000,0x44813000,R_MIPS_LO16:D_800D1550,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x0EC,0x3C014100,0x3C010000,-,R_MIPS_HI16:D_800D1550,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x0F0,0x44814000,0xC4280000,-,R_MIPS_LO16:D_800D1550,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x0F4,0x28A1000B,0x2881000B,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x100,0x46007280,0x46006280,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x104,0x2405000A,0x2404000A,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x108,0x46007280,0x46006280,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x11C,0x460E1001,0x460C1001,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x150,0x02002025,0x46023032,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x154,0x46023032,0x00000000,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x158,0x00000000,0x45000006,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x15C,0x45000006,0x00000000,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x160,0x00000000,0x0C000000,-,R_MIPS_26:func_15052408,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x164,0x0C000000,0x02002025,R_MIPS_26:func_15052408,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x168,0x02002025,0x44800000,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x16C,0x44800000,0x100001EF,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x170,0x100001EE,0x8FBF002C,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x174,0x8FBF002C,0x1480000A,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x178,0x14A0000A,0x3C014270,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x17C,0x3C014270,0x44814000,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x180,0x44814000,0x3C01432F,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x184,0x3C01432F,0x44812000,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x188,0x44812000,0x46081281,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x18C,0x46081281,0x46045481,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x190,0x46045481,0x4600903C,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x194,0x4600903C,0x00000000,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x198,0x00000000,0x45020009,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x19C,0x45020009,0xC61200B8,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x1A0,0xC61200B8,0x44843000,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x1A4,0x44853000,0x3C014010,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x1A8,0x3C014010,0x44815000,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x1AC,0x44815000,0x46803220,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x1B0,0x46803220,0x460A4102,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x1B4,0x460A4102,0x10000003,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x1B8,0x10000003,0xE7A40070,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x1BC,0xE7A40070,0xC61200B8,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x1C0,0xC61200B8,0xE7B20070,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x1C4,0xE7B20070,0x8E0D031C,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x1C8,0x8E0D031C,0x02002025,-,-,Schedule water level check and pitch input,,,false
-game_77AD0,func_1504B0FC,0x1E0,0xE7AE006C,0xE7AC006C,-,-,Allocate swimming height and buoyancy registers,,,false
-game_77AD0,func_1504B0FC,0x1F4,0xC7AE006C,0xC7AC006C,-,-,Allocate swimming height and buoyancy registers,,,false
-game_77AD0,func_1504B0FC,0x230,0x460E803C,0x460C803C,-,-,Allocate swimming height and buoyancy registers,,,false
-game_77AD0,func_1504B0FC,0x23C,0x460E803C,0x460C803C,-,-,Allocate swimming height and buoyancy registers,,,false
-game_77AD0,func_1504B0FC,0x260,0x460E003C,0x460C003C,-,-,Allocate swimming height and buoyancy registers,,,false
-game_77AD0,func_1504B0FC,0x270,0x46000386,0x46000306,-,-,Allocate swimming height and buoyancy registers,,,false
-game_77AD0,func_1504B0FC,0x274,0x460A7102,0x460A6102,-,-,Allocate swimming height and buoyancy registers,,,false
-game_77AD0,func_1504B0FC,0x400,0x920301CA,0x920401CA,-,-,Allocate swimming height and buoyancy registers,,,false
-game_77AD0,func_1504B0FC,0x408,0x14600024,0x14800024,-,-,Allocate swimming height and buoyancy registers,,,false
-game_77AD0,func_1504B0FC,0x4AC,0x28610004,0x28810004,-,-,Allocate swimming height and buoyancy registers,,,false
-game_77AD0,func_1504B0FC,0x534,0x46065301,0x46065381,-,-,Allocate swimming height and buoyancy registers,,,false
-game_77AD0,func_1504B0FC,0x540,0x46046481,0x46047481,-,-,Allocate swimming height and buoyancy registers,,,false
-game_77AD0,func_1504B0FC,0x5A0,0x46122301,0x46122381,-,-,Allocate swimming height and buoyancy registers,,,false
-game_77AD0,func_1504B0FC,0x5C4,0x460A4301,0x460A4381,-,-,Allocate swimming height and buoyancy registers,,,false
-game_77AD0,func_1504B0FC,0x5E4,0x46086280,0x46087280,-,-,Allocate swimming height and buoyancy registers,,,false
-game_77AD0,func_1504B0FC,0x5F4,0x460A0381,0x460A0301,-,-,Allocate swimming height and buoyancy registers,,,false
-game_77AD0,func_1504B0FC,0x5F8,0x460E803C,0x460C803C,-,-,Allocate swimming height and buoyancy registers,,,false
-game_77AD0,func_1504B0FC,0x614,0x46067382,0x46066302,-,-,Allocate swimming height and buoyancy registers,,,false
-game_77AD0,func_1504B0FC,0x618,0x460E0101,0x460C0101,-,-,Allocate swimming height and buoyancy registers,,,false
-game_77AD0,func_1504B0FC,0x62C,0x46089301,0x46089381,-,-,Allocate swimming height and buoyancy registers,,,false
-game_77AD0,func_1504B0FC,0x640,0x460A6181,0x460A7181,-,-,Allocate swimming height and buoyancy registers,,,false
-game_77AD0,func_1504B0FC,0x734,0x46089081,0xC42C0000,-,R_MIPS_LO16:D_800991C8,Schedule pitch clamp and movement angle,,,false
-game_77AD0,func_1504B0FC,0x738,0xE60200BC,0x46089081,-,-,Schedule pitch clamp and movement angle,,,false
-game_77AD0,func_1504B0FC,0x73C,0xC42C0000,0x3C010000,R_MIPS_LO16:D_800991C8,R_MIPS_HI16:D_800D1550,Schedule pitch clamp and movement angle,,,false
-game_77AD0,func_1504B0FC,0x740,0x3C010000,0xE60200BC,R_MIPS_HI16:D_800D1550,-,Schedule pitch clamp and movement angle,,,false
-game_77AD0,func_1504B0FC,0x750,0x460C5182,0x460A6182,-,-,Schedule pitch clamp and movement angle,,,false
-game_77AD0,func_1504B0FC,0x808,0x83A30067,0x83A20067,-,-,Schedule pitch clamp and movement angle,,,false
-game_77AD0,func_1504B0FC,0x818,0x24630008,0x24420008,-,-,Schedule pitch clamp and movement angle,,,false
-game_77AD0,func_1504B0FC,0x824,0x0061001A,0x0041001A,-,-,Schedule pitch clamp and movement angle,,,false
-game_77AD0,func_1504B0FC,0x8D0,0x00001025,0x3C014270,-,-,Schedule pitch clamp and movement angle,,,false
-game_77AD0,func_1504B0FC,0x8D4,0x3C014270,0x00001025,-,-,Schedule pitch clamp and movement angle,,,false
+game_77AD0,func_1504B0FC,0x0BC,0x46000380,0x46000300,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x0D4,0x3C010000,0x3C014100,R_MIPS_HI16:D_800D1550,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x0D8,0x4602703C,0x4602603C,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x0E8,0xC4260000,0x44813000,R_MIPS_LO16:D_800D1550,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x0EC,0x3C014100,0x3C010000,-,R_MIPS_HI16:D_800D1550,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x0F0,0x44814000,0xC4280000,-,R_MIPS_LO16:D_800D1550,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x100,0x46007280,0x46006280,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x108,0x46007280,0x46006280,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x11C,0x460E1001,0x460C1001,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x1E0,0xE7AE006C,0xE7AC006C,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x1F4,0xC7AE006C,0xC7AC006C,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x230,0x460E803C,0x460C803C,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x23C,0x460E803C,0x460C803C,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x260,0x460E003C,0x460C003C,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x270,0x46000386,0x46000306,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x274,0x460A7102,0x460A6102,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x400,0x920301CA,0x920401CA,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x408,0x14600024,0x14800024,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x4AC,0x28610004,0x28810004,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x534,0x46065301,0x46065381,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x540,0x46046481,0x46047481,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x5A0,0x46122301,0x46122381,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x5C4,0x460A4301,0x460A4381,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x5E4,0x46086280,0x46087280,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x5F4,0x460A0381,0x460A0301,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x5F8,0x460E803C,0x460C803C,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x614,0x46067382,0x46066302,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x618,0x460E0101,0x460C0101,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x62C,0x46089301,0x46089381,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x640,0x460A6181,0x460A7181,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x734,0x46089081,0xC42C0000,-,R_MIPS_LO16:D_800991C8,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x738,0xE60200BC,0x46089081,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x73C,0xC42C0000,0x3C010000,R_MIPS_LO16:D_800991C8,R_MIPS_HI16:D_800D1550,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x740,0x3C010000,0xE60200BC,R_MIPS_HI16:D_800D1550,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x750,0x460C5182,0x460A6182,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x808,0x83A30067,0x83A20067,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x818,0x24630008,0x24420008,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x824,0x0061001A,0x0041001A,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x8D0,0x00001025,0x3C014270,-,-,Schedule swimming control and buoyancy calculations,,,false
+game_77AD0,func_1504B0FC,0x8D4,0x3C014270,0x00001025,-,-,Schedule swimming control and buoyancy calculations,,,false
 game_83300,func_15061B4C,0x05C,0x26730000,0x26940000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC298,Schedule texture animation frame and phase counters,,,false
 game_83300,func_15061B4C,0x060,0x26940000,0x26F70000,R_MIPS_LO16:D_800CC298,R_MIPS_LO16:D_8009942C,Schedule texture animation frame and phase counters,,,false
 game_83300,func_15061B4C,0x064,0x26F70000,0x26730000,R_MIPS_LO16:D_8009942C,R_MIPS_LO16:D_800CC2D0,Schedule texture animation frame and phase counters,,,false
