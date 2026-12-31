@@ -46,7 +46,7 @@ def verify(tmp):
             if "/cc -c " in line and f" -o {OWNER}.compact " in line]
     obj = tmp / "focus.o"
     subprocess.run([*cmd[:-2], obj, cmd[-1]], cwd=GAME, check=True)
-    raw, refs, fitted, bindings, offsets = check_guards(obj, NAME, 620, 24, 24, 66)
+    raw, refs, fitted, bindings, offsets = check_guards(obj, NAME, 620, 24, 24, 62)
     elf = (GAME / "build/conker.us.elf").read_bytes()
     symbols = {name: row[1] for _, name, row, _ in symbol_rows(elf) if name}
     assert symbols[NAME] == 0x15021DB8
@@ -90,9 +90,12 @@ def verify(tmp):
     assert linked == elf[slot:slot+1580] == rom[start:start+1580]
     print("395 actor channel words verified, 235 guards and 34 relocation sites")
     words = tuple(bound_blob(raw, refs, symbols))
+    # Computing the column offset first recovers these four register choices.
+    for i in (46, 51, 88, 96):
+        assert i * 4 not in offsets and words[i] == truth[i]
     assert words[140:] == truth[140:]
     assert all(i < 142 * 4 for i in offsets)
-    print("155 focus words verified, 66 guards, 24 relocation sites and direct loop tail checked")
+    print("155 focus words verified, 62 guards, 24 relocation sites and direct loop tail checked")
 
 
 if __name__ == "__main__":

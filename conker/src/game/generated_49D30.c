@@ -1643,8 +1643,8 @@ s32 func_15021DB8(f32 *first, f32 *second, f32 *third,
             if (*active != 0) {
                 descriptor = &((SequenceApplyDescriptor49D30 *)D_800C35F0[group])[index];
                 if (descriptor->kind == 2 && D_800CC2D0[actorIndex].unique_id == descriptor->argument) {
-                    rowOffset = group * 120;
                     columnOffset = index * 4;
+                    rowOffset = group * 120;
                     header = *(u8 **)((u8 *)D_800C3960 + rowOffset + columnOffset);
                     if ((header[2] != 255) != 0) {
                         key = &((SequenceFocusKey49D30 *)*(RecordMaximum49D30 **)((u8 *)D_800C3688 + rowOffset + columnOffset))[header[2]];

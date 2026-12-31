@@ -1,5 +1,12 @@
 # Update Log
 
+## Game sequence actor focus - 2026-12-31
+
+[Note 5226](WORKING_NOTES/5226-game-actor-focus-offsets-20261231.md) removes four guards from querySequenceActorFocus.
+Game has 61,678 guard rows across 743 functions. The US total is
+68,353 rows across 790 functions. All 5,919 converted functions match,
+including 5,129 that need no guards.
+
 ## Game animation vertex - 2026-12-31
 
 [Note 5225](WORKING_NOTES/5225-game-animation-vertex-20261231.md) removes the last nine guards from updateAnimationVertex.
