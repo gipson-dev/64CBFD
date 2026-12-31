@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game scene loader - 2026-12-31
+
+[Note 5280](WORKING_NOTES/5280-game-scene-loader-20261231.md) removes one guard from loadScenePlacements.
+Game has 61,175 rows across 740 functions. The US total is 67,824 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game ring motion - 2026-12-31
 
 [Note 5279](WORKING_NOTES/5279-game-ring-motion-20261231.md) removes all 21 guards from updateRingMotionPoints.

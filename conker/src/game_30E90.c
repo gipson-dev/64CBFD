@@ -125,8 +125,8 @@ void func_150039E0(s32 scene, s32 unused) {
         ScenePlacement *src;
         s32 isSpecial;
         ScenePlacement *volatile boundsPlacement;
-        shared = 0;
         special = 0;
+        shared = 0;
         /* Supplemental indices continue from the end of the primary list. */
         if (i == D_800DBF00) placements = (ScenePlacement *)((-i * (s32)sizeof(*supplement)) + (u32)supplement);
         active = placements;
