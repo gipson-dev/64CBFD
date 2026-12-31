@@ -1627,6 +1627,8 @@ endif
 
 # Region particle parameter constants (-0.91f and 0.284f).
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1D2B10.c.o: RETAIL_RODATA_SYMBOL := D_800A8DA8
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E73B0.c.o: private RETAIL_PAIRED_FUNCTION := func_151BE850
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E73B0.c.o: private RETAIL_PAIR_FLAGS := -Wo,-rege,5
 # The bound quad reads pool offset +4 at D_800AA8A4. The impact scale
 # at offset zero has its own relocation to D_800AA7F4 in the patch table.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E73B0.c.o: private RETAIL_LITERAL_UNITS := impact_spread bound_quad
@@ -1657,6 +1659,8 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1F4650.c.o: RETAIL_RODATA_SYMBOL := jtbl_
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_200930.c.o: RETAIL_RODATA_SYMBOL := D_800AB20C
 # Callback 83 subtracts 0.6f of the horizontal motion.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_F15D0.c.o: RETAIL_RODATA_SYMBOL := D_800A03CC
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_19F150.c.o: private RETAIL_PAIRED_FUNCTION := func_15171D4C
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_19F150.c.o: private RETAIL_PAIR_FLAGS := -Wo,-no_const_in_reg
 # Sound-record dispatch retains its original five-entry switch table.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_19F150.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A7000_game
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_CBDB0.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009F480_game

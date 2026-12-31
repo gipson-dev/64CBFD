@@ -79,6 +79,8 @@
 #define func_15054F74 updateActorResponseAndCountdown
 #define func_1503CB98 buildChainSegmentMatrices
 #define func_150E4CBC updateTimedEffectFade
+#define func_151BE850 createSurfaceLaunchEffect
+#define func_15171D4C placeAnimatedQuad
 #define func_1510E120 drawDoubleBufferedQuad
 #define func_151041E4 updateType64TimerFade
 #define func_1503D804 copyVertexTextureCoordinates

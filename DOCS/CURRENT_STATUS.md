@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Game surface effect and animated quad - 2026-12-31
+
+[Note 5170](WORKING_NOTES/5170-game-surface-effect-and-quad-profiles-20261231.md) removes 22 guards. Game has 62,757 rows across
+748 functions. The US total is 69,641 across 797 functions, with
+5,122 guard-free matches and 5,919 byte-exact linked functions.
+
 ## Game actor trail - 2026-12-31
 
 [Note 5169](WORKING_NOTES/5169-game-actor-trail-register-profile-20261231.md) reduces `sampleActorTrail` from 34 to 28 guards.
