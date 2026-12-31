@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Game angular channel - 2026-12-31
+
+[Note 5166](WORKING_NOTES/5166-game-angular-channel-profile-20261231.md) reduces the guards on `updateActorAngularChannel` from 124 to 108.
+Game now has 62,853 rows across 748 functions. The US total is 69,737
+across 797 functions, with 5,122 guard-free matches.
+
 ## Game type 0x64 timer - 2026-12-31
 
 [Note 5165](WORKING_NOTES/5165-game-type64-timer-schedule-20261231.md) removes 69 guards from `updateType64TimerFade`.

@@ -243,6 +243,9 @@ $(BUILD_DIR)/$(SRC_DIR)/game_30E90.c.o: RETAIL_RODATA_SYMBOL := D_800959D0
 $(BUILD_DIR)/$(SRC_DIR)/game_30E90.c.o: OPT_FLAGS := -O2 -g3 -Wo,-noheurAB
 $(BUILD_DIR)/$(SRC_DIR)/game_70200.c.o: RETAIL_RODATA_SYMBOL := jtbl_80098B98_game
 $(BUILD_DIR)/$(SRC_DIR)/game_40490.c.o: RETAIL_RODATA_SYMBOL := jtbl_800965E4_game
+# Keep the angular channel register schedule local to this callback.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_142560.c.o: private RETAIL_PAIRED_FUNCTION := func_1511B51C
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_142560.c.o: private RETAIL_PAIR_FLAGS := -Wo,-nordstore
 # Vertical motion reuses the two adjacent retail 0.05f literal slots.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_142560.c.o: private RETAIL_LITERAL_UNITS := scene_sound wave_surface angle_motion sliding_object
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_142560.c.o: private RETAIL_LITERAL_sliding_object := jtbl_800A3198_game
