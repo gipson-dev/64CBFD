@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game actor axis blend - 2026-12-31
+
+[Note 5245](WORKING_NOTES/5245-game-actor-axis-blend-20261231.md) removes 11 guards from updateActorAxisResponse.
+Game has 61,521 guard rows across 741 functions. The US total is
+68,196 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game proximity cone - 2026-12-31
 
 [Note 5244](WORKING_NOTES/5244-game-proximity-cone-20261231.md) removes five guards from selectNearestActorInCone.

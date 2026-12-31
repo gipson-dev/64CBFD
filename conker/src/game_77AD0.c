@@ -2767,6 +2767,10 @@ void func_150511E8(struct127 *actor) {
             secondary *= turnScale;
             actor->unkB8 += (secondary - actor->unkB8) * blend;
             actor->unkC4 += (primary * turnScale - actor->unkC4) * blend;
+            /* Keep both blend stores together before IDO reloads the step flags. */
+            goto blendComplete;
+blendComplete:
+            ;
         }
         if (!(actor->unkF8 & 0x80000)) return;
         if (actor->unk226) scale = (u32)actor->unk226;

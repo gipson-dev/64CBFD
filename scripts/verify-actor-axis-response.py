@@ -59,7 +59,10 @@ def verify():
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
     changes = {i for i in range(0, 880, 4)
                if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)}
-    assert len(changes) == len(rows) == 88
+    assert len(changes) == len(rows) == 77
+    # Both blend stores and the step flag reload must come directly from IDO.
+    assert raw[81*4:92*4] == slot[81*4:92*4]
+    assert changes.isdisjoint(range(81*4, 92*4, 4))
     assert changes == {int(row["offset"], 0) for row in rows}
     for row in rows:
         i = int(row["offset"], 0)
@@ -67,7 +70,7 @@ def verify():
         assert fitted[i:i+4] == bytes.fromhex(row["replacement"][2:])
     assert b"".join(w.to_bytes(4, "big") for w in bound_blob(fitted, bindings, symbols)) == slot
     ActorAxisResponse("test_actor_axis_response").test_actor_axis_response()
-    print("Actor axis caller, 88 guards, linked body and native traces passed.")
+    print("Actor axis caller, 77 guards, linked body and native traces passed.")
 
 
 if __name__ == "__main__":

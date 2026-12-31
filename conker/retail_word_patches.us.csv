@@ -37232,17 +37232,6 @@ game_3E890,func_150113E0,0x2BC,0xE7A00078,0xE7A20078,-,-,Preserve four-effect se
 game_3E890,func_150113E0,0x2C0,0xE7A00084,0xE7A20084,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
 game_77AD0,func_150511E8,0x100,0xC7A20068,0xC7AC0068,-,-,Preserve axis clamp register allocation stack spills and branch delay scheduling,,,false
 game_77AD0,func_150511E8,0x110,0x44061000,0x44066000,-,-,Preserve axis clamp register allocation stack spills and branch delay scheduling,,,false
-game_77AD0,func_150511E8,0x144,0x8E0200F8,0x46025101,-,-,Preserve axis clamp register allocation stack spills and branch delay scheduling,,,false
-game_77AD0,func_150511E8,0x148,0x46025101,0x46102182,-,-,Preserve axis clamp register allocation stack spills and branch delay scheduling,,,false
-game_77AD0,func_150511E8,0x14C,0x46102182,0x00000000,-,-,Preserve axis clamp register allocation stack spills and branch delay scheduling,,,false
-game_77AD0,func_150511E8,0x150,0x00000000,0x460E0282,-,-,Preserve axis clamp register allocation stack spills and branch delay scheduling,,,false
-game_77AD0,func_150511E8,0x154,0x460E0282,0x46061200,-,-,Preserve axis clamp register allocation stack spills and branch delay scheduling,,,false
-game_77AD0,func_150511E8,0x158,0x46061200,0x460C5101,-,-,Preserve axis clamp register allocation stack spills and branch delay scheduling,,,false
-game_77AD0,func_150511E8,0x15C,0x460C5101,0xE60800B8,-,-,Preserve axis clamp register allocation stack spills and branch delay scheduling,,,false
-game_77AD0,func_150511E8,0x160,0xE60800B8,0x46102182,-,-,Preserve axis clamp register allocation stack spills and branch delay scheduling,,,false
-game_77AD0,func_150511E8,0x164,0x46102182,0x46066200,-,-,Preserve axis clamp register allocation stack spills and branch delay scheduling,,,false
-game_77AD0,func_150511E8,0x168,0x46066200,0xE60800C4,-,-,Preserve axis clamp register allocation stack spills and branch delay scheduling,,,false
-game_77AD0,func_150511E8,0x16C,0xE60800C4,0x8E0200F8,-,-,Preserve axis clamp register allocation stack spills and branch delay scheduling,,,false
 game_77AD0,func_150511E8,0x1B4,0x46009305,0x46009085,-,-,Preserve axis clamp register allocation stack spills and branch delay scheduling,,,false
 game_77AD0,func_150511E8,0x1B8,0xC7A20068,0xC7AC0068,-,-,Preserve axis clamp register allocation stack spills and branch delay scheduling,,,false
 game_77AD0,func_150511E8,0x1BC,0x460E603C,0x460E103C,-,-,Preserve axis clamp register allocation stack spills and branch delay scheduling,,,false
