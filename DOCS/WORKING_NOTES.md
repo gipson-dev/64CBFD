@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game attachment velocity - 2026-12-31
+
+[Note 5203](WORKING_NOTES/5203-game-attachment-velocity-20261231.md) removes 122 modifying guards from func_15190898.
+Game has 4,501 direct matches and 62,061 rows across 745 guarded
+functions. The US total is 68,736 rows across 792 guarded functions,
+with 5,127 direct matches.
+
 ## Game jump and swim input - 2026-12-31
 
 [Note 5202](WORKING_NOTES/5202-game-jump-schedule-20261231.md) removes 58 modifying guards from func_1505F298.

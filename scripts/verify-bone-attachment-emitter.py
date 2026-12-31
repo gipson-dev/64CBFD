@@ -20,7 +20,7 @@ def verify(raw, fitted, ledger):
     code, refs = payload(raw, NAME)
     output, bindings = payload(fitted, NAME)
     assert len(code) == len(output) == 1796 and len(refs) == len(bindings) == 36
-    assert hashlib.sha256(code).hexdigest() == "8dbdfdcd2237896abaf6b0e545af64a7833216eabc5c5412ad7f4d447a6fbd2f"
+    assert hashlib.sha256(code).hexdigest() == "3ecbc898889f7f822cb501c45bb79c44986c5a8950ef757a85c6a9b0d9184dfe"
 
     def ref(entries, pos):
         return ";".join(":".join(pair) for pair in entries.get(pos, [])) or "-"
@@ -29,7 +29,7 @@ def verify(raw, fitted, ledger):
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
     changed = [i for i in range(0, len(code), 4)
                if code[i:i+4] != output[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert len(rows) == 218 and [int(r["offset"], 0) for r in rows] == changed
+    assert len(rows) == 96 and [int(r["offset"], 0) for r in rows] == changed
     for pos, row in zip(changed, rows):
         assert not row["insert_after_relocations"] and not row["insert_after"] and row["omit"] == "false"
         for key, data, entries in (("expected", code, refs), ("replacement", output, bindings)):
@@ -55,7 +55,7 @@ def verify(raw, fitted, ledger):
         assert candidate(case) == expected, case
         seen.update(pc for pc in expected[0] if isinstance(pc, int))
     assert seen == set(HELPERS), seen
-    print("449 words, 218 guards, 1024 paired attachment emitter cases passed")
+    print("449 words, 96 guards, 1024 paired attachment emitter cases passed")
 
 
 HELPERS = (0x1513D524, 0x15143134, 0x1513F680, 0x150ADA20, 0x1504715C,
@@ -146,6 +146,103 @@ def runner(code):
     return tick
 
 
+def native(folder, source, reference):
+    """Check native free-list links and detached velocities against guest memory."""
+    from tools.tests.test_game_projected_packet_draw import native_command
+
+    code = source.read_text()
+    start = code.index("typedef struct {\n    f32 x, y, z;\n} AttachmentPoint15190898;")
+    end = code.index("\n}", code.index("void func_15190898(", start)) + 2
+    rows = []
+    for case in range(1024):
+        calls, state, children = reference(case)
+        values = [*struct.unpack_from(">fi", state, 28), struct.unpack_from(">h", state, 22)[0],
+                  calls.count(0x1516972C), calls.count(0x1513F680), calls.count(0x1513D524)]
+        for j in range(6):
+            child, ticks, link = struct.unpack_from(">IiI", state, 8192+12*j)
+            values.extend([(child-0x80120000)//512 if child else -1, ticks,
+                           (link-0x80102000)//12 if link else -1])
+            values.extend(struct.unpack_from(">fff", children, 4096+512*j+272))
+        rows.append("{" + ",".join(map(str, values)) + "}")
+    split = code.index("extern f32 D_800A8014;", start)
+    harness = r"""
+#include <ultra64.h>
+#include "structs.h"
+""" + code[start:split] + r"""
+static s32 D_800BE9E4=1;
+static f32 D_800BE9A4=1, D_800BE9A8=0.5f;
+static AttachmentPreset15190898 D_800A9D40[1];
+static u32 seed;
+static int success, born, released, disposed, attempts;
+static u8 fallback[64];
+static AttachmentChild15190898 pool[16];
+AttachmentSetup15190898 D_8008FA70[1];
+f32 D_800A8014;
+u8 D_800AB310[1], D_800AB404[1];
+void *memcpy(void *dst, const void *src, unsigned n) {
+    for (unsigned i=0; i<n; ++i) ((u8*)dst)[i]=((const u8*)src)[i];
+    return dst;
+}
+static u32 func_150ADA20(void) { return seed=seed*1664525u+1013904223u; }
+static void func_15143134(f32 *src,f32 *dst,u8 *bone) { memcpy(dst,src,12); }
+static void func_1513F680(struct171 *p,u8 a,u8 b,u8 c,u8 d) { ++released; }
+static void func_1516972C(struct102 *p) { ++disposed; }
+void func_1504715C(void *out,void *parent) {
+    for(int j=0;j<36;j++) ((u8*)out)[j]=j;
+}
+void *func_1513D524(void *p,u8 a,u8 b,u8 c,u8 d,u8 e,s32 f,u8 g,s32 h) {
+    ++attempts;
+    return success ? &pool[born++] : NULL;
+}
+u8 *func_151491F4(s16 a,s8 b,s8 c,u8 d,u8 e,s32 f,u8 g,s32 h) {
+    return success ? fallback : NULL;
+}
+""" + code[split:end]
+    harness += "\nstatic const f32 expected[][42]={\n" + ",\n".join(rows) + r"""
+};
+static u8 bones[64];
+static AttachmentAnchor15190898 anchors[6];
+static AttachmentSlot15190898 slots[6];
+static AttachmentParent15190898 parent;
+static AttachmentEmitter15190898 self;
+static int test(void) {
+    for(int n=0;n<1024;n++) {
+        const f32 *r=expected[n];
+        int count=1+n/2%6, live=n/6%(count+1), mode=n/128;
+        seed=n; success=n&1; born=released=disposed=attempts=0;
+        for(unsigned j=0;j<sizeof(pool);j++) ((u8*)pool)[j]=0;
+        for(int j=0;j<6;j++){
+            slots[j]=(AttachmentSlot15190898){0};
+            anchors[j].pos=(AttachmentPoint15190898){j+3,12,j+5};
+            if(j<live){ slots[j].child=&pool[8+j]; slots[j].ticks=(n+j)%3; }
+        }
+        D_8008FA70[0]=(AttachmentSetup15190898){0,{0},count,anchors,1,count,20,5};
+        parent.active=mode!=7; parent.height=mode==3?15:0; parent.bones=mode==4?NULL:bones;
+        self.actor=&parent; self.tag=mode==5; self.timer=0; self.flags=mode==6;
+        self.amount=1+n%4; self.used=live; self.slots=slots;
+        func_15190898(&self);
+        if(self.amount!=r[0] || self.used!=r[1] || self.timer!=r[2] ||
+           disposed!=r[3] || released!=r[4] || attempts!=r[5]) return 1;
+        r+=6;
+        for(int j=0;j<6;j++,r+=6){
+            AttachmentPoint15190898 v=pool[8+j].motion.velocity;
+            if((slots[j].child?slots[j].child-pool:-1)!=r[0] || slots[j].ticks!=r[1] ||
+               (slots[j].next?slots[j].next-slots:-1)!=r[2] ||
+               v.x!=r[3] || v.y!=r[4] || v.z!=r[5]) return 2;
+        }
+    }
+    return 0;
+}
+void _start(void) { int result=test(); __asm__ volatile("int $0x80" :: "a"(1), "b"(result)); }
+"""
+    src, exe = folder / "emitter.c", folder / "emitter"
+    src.write_text(harness)
+    for opt in ("-O0", "-O2", "-O3"):
+        subprocess.run([*native_command(opt), "-mstackrealign", src, "-o", exe], cwd=GAME.parent, check=True)
+        subprocess.run([exe], check=True, timeout=10)
+        print(opt, "1024 native cases passed")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Assertions required")
@@ -155,3 +252,5 @@ if __name__ == "__main__":
         raw = Path(folder) / "emitter.o"
         subprocess.run([*cmd[:-2], raw, SOURCE], cwd=GAME, check=True)
         verify(raw, GAME / OBJECT, GAME / "retail_word_patches.us.csv")
+        retail = (GAME / "conker.us.bin").read_bytes()[0x1BDD48:0x1BE44C]
+        native(Path(folder), GAME / SOURCE, runner(retail))
