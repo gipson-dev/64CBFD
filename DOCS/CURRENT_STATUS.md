@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Matrix to quaternion - 2026-12-31
+
+[Note 5159](WORKING_NOTES/5159-game-matrix-quaternion-direct-20261231.md) removes all seven guards from `matrixToQuaternion`.
+Game now has 63,073 rows across 749 functions. The US total is 69,957
+across 798 functions, with 5,121 guard-free C matches.
+
 ## Actor command payload - 2026-12-31
 
 [Note 5158](WORKING_NOTES/5158-game-actor-command-payload-20261231.md) removes all eight guards from `applyActorPayloadCommand`.

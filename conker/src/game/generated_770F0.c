@@ -29,7 +29,6 @@ void func_15049CB8(f32 matrix[4][4], f32 *quaternion) {
     s32 i;
     s32 j;
     QuaternionNext770F0 next;
-    s32 k;
 
     trace = (matrix[0][0] + matrix[1][1]) + matrix[2][2] + 1.0f;
     if (trace > D_80099090) {
@@ -39,8 +38,12 @@ void func_15049CB8(f32 matrix[4][4], f32 *quaternion) {
         quaternion[1] = (matrix[1][2] - matrix[2][1]) * scale;
         quaternion[2] = (matrix[2][0] - matrix[0][2]) * scale;
         quaternion[3] = (matrix[0][1] - matrix[1][0]) * scale;
+        /* Keep the return-address reload in the trace branch delay slot. */
+        goto traceComplete;
+traceComplete:
+        return;
     } else {
-        f32 diagonal;
+        s32 k;
 
         next = D_80085FF0;
         /* On a tie, retain the earlier axis. The table cycles X, Y, Z. */
@@ -48,14 +51,12 @@ void func_15049CB8(f32 matrix[4][4], f32 *quaternion) {
         if (matrix[0][0] < matrix[1][1]) {
             i = 1;
         }
-        diagonal = matrix[i][i];
-        if (diagonal < matrix[2][2]) {
+        if (matrix[i][i] < matrix[2][2]) {
             i = 2;
         }
-        diagonal = matrix[i][i];
         j = next.v[i];
         k = next.v[j];
-        root = sqrtf((diagonal - matrix[j][j]) - matrix[k][k] + 1.0f);
+        root = sqrtf((matrix[i][i] - matrix[j][j]) - matrix[k][k] + 1.0f);
         scale = 0.5f / root;
         quaternion[i + 1] = root * 0.5f;
         quaternion[0] = (matrix[j][k] - matrix[k][j]) * scale;

@@ -36102,13 +36102,6 @@ generated_14F8F0,func_15122440,0x314,0xE60802F8,0xE60C02F8,-,-,Orbit vector stor
 generated_14F8F0,func_15122440,0x318,0xE60602FC,0xE60E02FC,-,-,Orbit vector store forwarding and spring branch delay,,,false
 generated_14F8F0,func_15122440,0x33C,0xC4220000,0xC4280000,R_MIPS_LO16:D_800A3490,R_MIPS_LO16:D_800A3490,Orbit damping register,,,false
 generated_14F8F0,func_15122440,0x354,0x46041080,0x46044080,-,-,Orbit damping register,,,false
-generated_770F0,func_15049CB8,0x4C,0x45000019,0x4500001A,-,-,Move the final quaternion store before the exit branch and restore RA in its delay slot,,,false
-generated_770F0,func_15049CB8,0xAC,0x10000057,0xE604000C,-,-,Move the final quaternion store before the exit branch and restore RA in its delay slot,,,false
-generated_770F0,func_15049CB8,0xB0,0xE604000C,0x10000058,-,-,Move the final quaternion store before the exit branch and restore RA in its delay slot,0x8FBF001C,,false
-generated_770F0,func_15049CB8,0x170,0xAFA30034,0xAFA30038,-,-,Move paired row and column spills up one word in the same frame,,,false
-generated_770F0,func_15049CB8,0x17C,0xAFA20030,0xAFA20034,-,-,Move paired row and column spills up one word in the same frame,,,false
-generated_770F0,func_15049CB8,0x188,0x8FA20030,0x8FA20034,-,-,Move paired row and column spills up one word in the same frame,,,false
-generated_770F0,func_15049CB8,0x1A4,0x8FA30034,0x8FA30038,-,-,Move paired row and column spills up one word in the same frame,,,false
 generated_15ABA0,func_1512D980,0xA4,0xC4280000,0xC4260000,R_MIPS_LO16:D_800A36F0,R_MIPS_LO16:D_800A36F0,Normalize oscillator float register allocation and multiply operand order,,,false
 generated_15ABA0,func_1512D980,0xA8,0xC6060000,0xC60A0000,-,-,Normalize oscillator float register allocation and multiply operand order,,,false
 generated_15ABA0,func_1512D980,0xB0,0x46081282,0x46061202,-,-,Normalize oscillator float register allocation and multiply operand order,,,false
