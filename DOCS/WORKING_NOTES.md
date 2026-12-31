@@ -1,5 +1,11 @@
 # Working Notes
 
+## Game companion packet setup - 2026-12-31
+
+[Note 5196](WORKING_NOTES/5196-game-companion-packet-schedule-20261231.md) removes six modifying guards from func_151B2690.
+Game has 62,286 rows across 746 guarded functions. The US total is
+68,996 rows across 793 guarded functions, with 5,126 direct matches.
+
 ## Game player storage setup - 2026-12-31
 
 [Note 5195](WORKING_NOTES/5195-game-player-storage-setup-20261231.md) removes ten modifying guards from func_15005290.

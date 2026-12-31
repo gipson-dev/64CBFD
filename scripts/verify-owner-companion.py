@@ -31,17 +31,17 @@ def verify(raw, fitted, ledger, source, tmp):
     before, after = (list(struct.unpack(">176I", body)) for body in (code, target))
     with ledger.open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == match.FUNCTION]
-    assert len(rows) == 15
+    assert len(rows) == 9
     assert [(int(r["offset"], 0), int(r["expected"], 0), int(r["replacement"], 0))
             for r in rows] == [(4*i, a, b) for i, (a, b) in enumerate(zip(before, after)) if a != b]
     # Retail keeps the actor in s1 and delays the argument home store.
     # Every other change moves an existing instruction with its operands intact.
     assert before[4:6] == [0xAFA400D8, 0x8FB100D8]
     assert after[2] == 0x00808825 and after[70] == 0xAFB100D8
-    order = [0, 2, 5, 1, 3, 8, 6, 10, 9, 74, 11, 7, *range(12, 70), 4, *range(70, 74)]
-    assert sorted(order) == list(range(75))
+    order = [0, 2, 5, 1, 3, 7, 6, 9, 8, 69, *range(10, 69), 70, 4]
+    assert sorted(order) == list(range(71))
     assert all(after[i] == before[j] for i, j in enumerate(order) if i not in (2, 70))
-    assert before[75:] == after[75:]
+    assert before[71:] == after[71:]
     left, right = prefix(before), prefix(after)
     assert (left.home_reads, right.home_reads) == (1, 0)
     assert (left.r, left.f, left.memory, left.public_reads) == (

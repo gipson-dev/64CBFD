@@ -7607,16 +7607,10 @@ generated_1DF510,func_151B2690,0x008,0xAFB10030,0x00808825,-,-,Schedule companio
 generated_1DF510,func_151B2690,0x00C,0xAFB0002C,0xAFBF0034,-,-,Schedule companion packet stores and forward the private actor argument,,,false
 generated_1DF510,func_151B2690,0x010,0xAFA400D8,0xAFB0002C,-,-,Schedule companion packet stores and forward the private actor argument,,,false
 generated_1DF510,func_151B2690,0x014,0x8FB100D8,0x8E300028,-,-,Schedule companion packet stores and forward the private actor argument,,,false
-generated_1DF510,func_151B2690,0x01C,0x24180005,0xAFB10090,-,-,Schedule companion packet stores and forward the private actor argument,,,false
-generated_1DF510,func_151B2690,0x020,0x8E300028,0xA3AE0094,-,-,Schedule companion packet stores and forward the private actor argument,,,false
-generated_1DF510,func_151B2690,0x024,0xA3AE0094,0xAFB00068,-,-,Schedule companion packet stores and forward the private actor argument,,,false
-generated_1DF510,func_151B2690,0x028,0xAFB10090,0x920F003B,-,-,Schedule companion packet stores and forward the private actor argument,,,false
-generated_1DF510,func_151B2690,0x02C,0x920F003B,0x24180005,-,-,Schedule companion packet stores and forward the private actor argument,,,false
-generated_1DF510,func_151B2690,0x118,0xAFA00010,0xAFB100D8,-,-,Schedule companion packet stores and forward the private actor argument,,,false
-generated_1DF510,func_151B2690,0x11C,0x27A40098,0xAFA00010,-,-,Schedule companion packet stores and forward the private actor argument,,,false
-generated_1DF510,func_151B2690,0x120,0x24060030,0x27A40098,-,-,Schedule companion packet stores and forward the private actor argument,,,false
-generated_1DF510,func_151B2690,0x124,0x240700FF,0x24060030,-,-,Schedule companion packet stores and forward the private actor argument,,,false
-generated_1DF510,func_151B2690,0x128,0xAFB00068,0x240700FF,-,-,Schedule companion packet stores and forward the private actor argument,,,false
+generated_1DF510,func_151B2690,0x01C,0x8E300028,0xAFB10090,-,-,Schedule companion packet stores and forward the private actor argument,,,false
+generated_1DF510,func_151B2690,0x024,0xAFB10090,0xAFB00068,-,-,Schedule companion packet stores and forward the private actor argument,,,false
+generated_1DF510,func_151B2690,0x114,0xAFB00068,0x34A59BA6,-,-,Schedule companion packet stores and forward the private actor argument,,,false
+generated_1DF510,func_151B2690,0x118,0x34A59BA6,0xAFB100D8,-,-,Schedule companion packet stores and forward the private actor argument,,,false
 generated_1DF510,func_151B2974,0x80,0x93AB00B3,0x93AC00B3,-,-,Normalize certified endpoint quad closed GPR allocation lifetimes,,,false
 generated_1DF510,func_151B2974,0x1D8,0x8C6C002C,0x8C79002C,-,-,Normalize certified endpoint quad closed GPR allocation lifetimes,,,false
 generated_1DF510,func_151B2974,0x1DC,0x8C780028,0x8C680028,-,-,Normalize certified endpoint quad closed GPR allocation lifetimes,,,false
