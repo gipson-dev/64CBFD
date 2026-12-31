@@ -690,6 +690,9 @@ s32 func_15031070(u8 *node, u8 *actor, Mtx **primary, Mtx **secondary) {
             return 0;
         }
         *primary += *(u16 *)(node + 0x20);
+        /* Give recursive success its own delay slot after advancing the matrix. */
+        goto resolvedParent;
+resolvedParent:
         return 1;
     } else {
         *primary = *(Mtx **)(actor + 0x1D4);

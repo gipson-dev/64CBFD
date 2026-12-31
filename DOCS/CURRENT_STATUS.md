@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Matrix pair return - 2026-12-31
+
+[Note 5157](WORKING_NOTES/5157-game-matrix-pair-return-20261231.md) removes three guards from `resolveNodeMatrixPair`.
+The Game total is 63,088 rows across 751 functions. The US total is
+69,972 across 800 functions.
+
 ## Queued camera event return - 2026-12-31
 
 [Note 5156](WORKING_NOTES/5156-game-camera-event-return-20261231.md) removes five guards and the inserted success
