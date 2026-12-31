@@ -1,5 +1,11 @@
 # Working Notes
 
+## Init spatial channel levels - 2026-12-31
+
+[Note 5183](WORKING_NOTES/5183-init-spatial-levels-20261231.md) removes all 70 modifying guards from func_1000BCBC.
+Init has 6,814 rows across 48 functions. The US total is 69,236
+across 795 functions, with 5,124 guard-free matches.
+
 ## Game joint and stage callbacks - 2026-12-31
 
 [Note 5182](WORKING_NOTES/5182-game-joint-and-stage-scheduling-20261231.md) removes four modifying guards across two callbacks.

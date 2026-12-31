@@ -793,6 +793,7 @@
 #define func_10008CE8 replacePlayerSequence
 #define func_1000E17C cleanAndDispatchAudioRecords
 #define func_1000E934 initializeAudioChannelState
+#define func_1000BCBC updateSpatialChannelLevels
 #define func_1000C934 updateSpatialChannelVolume
 #define func_1518CCA8 applyPackedSpriteOffsets
 #define func_151163C0 updatePackedCosineMotion
