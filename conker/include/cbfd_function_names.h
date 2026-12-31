@@ -1542,5 +1542,6 @@
 #define func_151155C0 interpolateHeightWithHold
 #define func_15101378 updateBoneBeamAndImpact
 #define func_1502DB84 buildActorPoseMatrices
+#define func_150198FC drawSharedFrameOverlays
 
 #endif

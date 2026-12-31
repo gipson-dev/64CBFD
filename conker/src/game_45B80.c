@@ -539,11 +539,19 @@ s32 func_150198FC(Gfx *commands) {
     commands = (Gfx *)func_1501A490((s32)commands, 0xFF, 0, 0, 0, 0);
     if (D_800BEAC0 != 0) {
         if (D_80082F90 == 0) {
+            /* Keep setup, capture and phase publication in distinct IDO blocks. */
+            goto setupCapture;
+setupCapture:
             gDPSetColorImage(commands++, G_IM_FMT_RGBA, G_IM_SIZ_16b, D_800BE620, D_800BE9C4);
             gDPSetScissor(commands++, G_SC_NON_INTERLACE, 0, 0, D_800BE620, D_800BE624);
+            goto capturePage;
+capturePage:
             commands = func_151D5E90(commands, (u32)(&D_8002AAEC)[-(s32)D_800BE9C0], 0, 1);
             commands = (Gfx *)func_1501A680((s32)commands);
             D_80082F90 = 1;
+            goto captureReady;
+captureReady:
+            ;
         } else if (D_80082F90 < 5) {
             D_80082F90++;
             func_151D61B0(D_800BE9C4);

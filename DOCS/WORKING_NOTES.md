@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game shared overlay - 2026-12-31
+
+[Note 5250](WORKING_NOTES/5250-game-shared-overlay-20261231.md) removes 35 guards from drawSharedFrameOverlays.
+Game has 61,449 guard rows across 741 functions. The US total is
+68,124 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game actor pose - 2026-12-31
 
 [Note 5249](WORKING_NOTES/5249-game-actor-pose-20261231.md) removes seven guards from buildActorPoseMatrices.
