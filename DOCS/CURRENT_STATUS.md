@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Init floating-point formatter - 2026-12-31
+
+[Note 5277](WORKING_NOTES/5277-init-float-formatter-20261231.md) removes two guards from formatInitFloatingPoint.
+Init has 6,652 guard rows across 47 functions. The US total is
+67,849 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game billboard bounds - 2026-12-31
 
 [Note 5276](WORKING_NOTES/5276-game-billboard-bounds-20261231.md) removes four guards from buildPositionBillboards.

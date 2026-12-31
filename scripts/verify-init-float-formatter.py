@@ -142,7 +142,7 @@ def verify(tmp, raw, fitted, ledger, source):
         guards = [r for r in csv.DictReader(stream) if r["function"] == NAME]
     changed = [i for i in range(0, 1184, 4)
                if code[i:i+4] != target[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert len(guards) == 75 and changed == [int(r["offset"], 0) for r in guards]
+    assert len(guards) == 73 and changed == [int(r["offset"], 0) for r in guards]
     for i, row in zip(changed, guards):
         assert row["omit"] == "false" and not row["insert_after"] and not row["insert_after_relocations"]
         for field, data, links in (("expected", code, refs), ("replacement", target, bindings)):
