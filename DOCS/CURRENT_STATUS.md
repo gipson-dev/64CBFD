@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game HUD warning icons - 2026-12-31
+
+[Note 5219](WORKING_NOTES/5219-game-hud-warning-20261231.md) removes seven modifying guards from drawHudStatus.
+Game has 61,714 guard rows across 745 functions. The US total is
+68,389 rows across 792 functions. All 5,919 converted functions match,
+including 5,127 that need no guards.
+
 ## Game menu slot selection - 2026-12-31
 
 [Note 5218](WORKING_NOTES/5218-game-menu-slots-20261231.md) removes six modifying guards from listOrInsertAvailableMenuSlots.

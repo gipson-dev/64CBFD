@@ -369,6 +369,10 @@ Gfx *func_151E89A0(Gfx *display_list, s32 unused, s32 alpha) {
     icon_width = 0x20;
     icon_flag = status_flags & 4;
     if (status_flags != 0) {
+#if defined(__sgi) && !defined(__GNUC__)
+        /* Keep IDO's texture selection separate from the warning flag test. */
+selectWarningTexture:
+#endif
         if (icon_flag != 0) {
             index = (s32)(u32)&D_D10 + 1;
             icon_width = 0x10;
