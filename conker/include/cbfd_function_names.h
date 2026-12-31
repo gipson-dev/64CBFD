@@ -512,6 +512,7 @@
 #define func_150882B0 getRouteLapCount
 #define func_150597FC requestActorInteraction
 
+#define func_150242F8 queueCrossedSequenceEvents
 #define func_15023DE0 findSequenceEventBracket
 
 #define func_1507B884 dispatchScriptCommandByte

@@ -369,9 +369,10 @@ void func_150242F8(s32 pass, s32 group) {
             base = *streamCell;
             if (base != NULL) {
                 now = D_800C35B0[group];
-                if (D_800C35B8[group] != now) {
-                    event = base + 4;
+                /* Keep the clock comparison explicit for IDO register allocation. */
+                if ((D_800C35B8[group] != now) != 0) {
                     count = D_800C35D8[group][channel];
+                    event = base + 4;
                     offset = (s32)((u8 *)event - (u8 *)base);
                     indexOrDelta = offset >> 3;
                     /* Markers are signed halfwords; accumulated event time is 32 bits. */
@@ -381,6 +382,10 @@ void func_150242F8(s32 pass, s32 group) {
                             if (event->delta == 0 && event->tag == 0) {
                                 time = event->value;
                             } else {
+#if defined(__sgi) && !defined(__GNUC__)
+                                /* Keep the marker path separate from the time-window test. */
+checkEventWindow:
+#endif
                                 if (now >= time && D_800C35B8[group] < time) {
                                     while ((u32)indexOrDelta < count) {
                                         if ((pass == 0 && event->tag != 0x11) ||

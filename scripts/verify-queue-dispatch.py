@@ -108,13 +108,33 @@ def verify(tmp, source, guards):
     for addr, words in ((sequence.FLUSH, raw), (sequence.INSERT, slot(sequence.INSERT, 81))):
         helpers.update({addr + 4*i: word for i, word in enumerate(words)})
     parent = slot(sequence.ENTRY, 197)
+    name = 'func_150242F8'
+    code, links = payload(obj, name)
+    fitted, targets = payload(GAME / 'build/src/game/generated_50D80.c.o', name)
+    assert len(code) == len(fitted) == 788 and len(links) == len(targets) == 26
+    assert code[:4] == fitted[:4] == bytes.fromhex('27bdff68')
+    assert list(bound_blob(fitted, targets, symbols)) == parent
+    offsets = [i for i in range(0, len(code), 4)
+               if code[i:i+4] != fitted[i:i+4] or links.get(i) != targets.get(i)]
+    with guards.open() as stream:
+        rows = [r for r in csv.DictReader(stream) if r['function'] == name]
+    assert len(rows) == len(offsets) == 132
+    for i, row in zip(offsets, rows):
+        assert int(row['offset'], 0) == i and row['omit'] == 'false'
+        assert not row['insert_after'] and not row['insert_after_relocations']
+        for key, data, relocations in (('expected', code, links), ('replacement', fitted, targets)):
+            assert int(row[key], 0) == struct.unpack_from('>I', data, i)[0]
+            spec = '|'.join(f'{kind}:{symbol}' for kind, symbol in relocations.get(i, ()))
+            assert row[key + '_relocations'] == (spec or '-')
+    compiler = list(bound_blob(code, links, symbols))
     visits = set()
     with patch.object(sequence, 'helper_code', return_value=helpers):
         for i, (cap, pattern, mutation, phase) in enumerate(itertools.product((1, 3, 20), range(4), range(8), (0, 8))):
             c = sequence.Case(capacity=cap, pattern=pattern, mutation=mutation, phase=phase, seed=i, group=phase//8)
             visits.update(sequence.compare(parent, c).visits)
+            sequence.compare(compiler, c)
     assert set(sites) <= visits
-    print('192 sequence cases covering both original call sites passed')
+    print('192 sequence cases each for retail and raw IDO passed, 132 guards verified')
 
 
 if __name__ == '__main__':

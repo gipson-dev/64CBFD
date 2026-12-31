@@ -1,5 +1,11 @@
 # Working Notes
 
+## Game sequence event window - 2026-12-31
+
+[Note 5189](WORKING_NOTES/5189-game-sequence-event-window-20261231.md) removes five modifying guards from func_150242F8.
+Game has 62,354 rows across 747 functions. The US total is 69,168
+across 795 functions, with 5,124 guard-free matches.
+
 ## Game projectile launch - 2026-12-31
 
 [Note 5188](WORKING_NOTES/5188-game-projectile-launch-scheduling-20261231.md) removes 21 modifying guards from func_1506C460.
