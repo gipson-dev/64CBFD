@@ -670,6 +670,10 @@ s32 func_1000C7E8(s32 state, u8 unused, f32 z, f32 unusedY, f32 x) {
 
     maximum = D_8002C238;
     offset -= -4000.0f;
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Keep the Z coordinate in an FPU register through the state checks. */
+computeDistanceVolume:
+#endif
     value = maximum - sqrtf((offset * offset) + (x * x)) * 10.0f;
     clamped = value;
     if (value < 100.0f) {

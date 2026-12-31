@@ -1,5 +1,11 @@
 # Update Log
 
+## Init distance volume - 2026-12-31
+
+[Note 5199](WORKING_NOTES/5199-init-distance-volume-20261231.md) removes two modifying guards from func_1000C7E8.
+Init has 6,680 rows across 47 guarded functions. The US total is
+68,964 rows across 793 guarded functions, with 5,126 direct matches.
+
 ## Init float formatter - 2026-12-31
 
 [Note 5198](WORKING_NOTES/5198-init-float-formatter-schedule-20261231.md) removes 28 modifying guards from func_10001550.

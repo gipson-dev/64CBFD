@@ -31,7 +31,7 @@ def images(raw, fitted, elf):
     with LEDGER.open(newline="") as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
     changes = [i for i in range(0, 332, 4) if code[i:i+4] != output[i:i+4]]
-    assert len(rows) == 22 and changes == [int(r["offset"], 0) for r in rows]
+    assert len(rows) == 20 and changes == [int(r["offset"], 0) for r in rows]
     for i, row in zip(changes, rows):
         assert row["omit"] == "false" and not row["insert_after"]
         for field, buf in (("expected", code), ("replacement", output)):
