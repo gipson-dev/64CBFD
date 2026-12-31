@@ -2489,9 +2489,16 @@ sampleWave:
             state->displacement = 0.0f;
             state->active = 0;
         }
-        for (i = 0; i < mesh->count; i++, response++) {
-            delta = state->displacement - height[i];
-            height[i] += delta * *response;
+        i = 0;
+        if (mesh->count > 0) {
+            do {
+                delta = state->displacement - height[i];
+                height[i] += delta * response[i];
+                /* Keep the height store ahead of the loop increments in IDO. */
+                goto advanceRippleVertex;
+advanceRippleVertex:
+                i++;
+            } while (i < mesh->count);
         }
     }
     func_1511490C(matrix, (u8 *)mesh);
