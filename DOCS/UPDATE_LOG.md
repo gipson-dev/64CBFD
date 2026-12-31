@@ -1,5 +1,11 @@
 # Update Log
 
+## Actor switch exits - 2026-12-31
+
+[Note 5160](WORKING_NOTES/5160-game-actor-switch-exits-20261231.md) removes 17 scheduling guards from two Game switches.
+Eight bindings to retained jump tables remain. Game now has 63,056 rows
+across 749 functions. The US total is 69,940 across 798 functions.
+
 ## Matrix to quaternion - 2026-12-31
 
 [Note 5159](WORKING_NOTES/5159-game-matrix-quaternion-direct-20261231.md) removes all seven guards from `matrixToQuaternion`.

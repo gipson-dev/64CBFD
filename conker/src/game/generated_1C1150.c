@@ -349,6 +349,10 @@ void func_15194BF0(void *context, struct127 *actor, u8 *state) {
                 linked->unk232 = 10;
                 linked->unk218 = NULL;
                 actor->unk65 = 0;
+                /* IDO reloads ra in the exit branch delay slot. */
+                goto detached;
+detached:
+                return;
             }
             break;
         case 0:
@@ -516,6 +520,10 @@ void func_15194FF4(struct127 *source, struct127 *target, u8 attach) {
                     memcpy(created + 0x90, &payload, sizeof(payload));
                     if (target->unk31C != NULL) {
                         ((u8 *)target->unk31C)[0x1AC] = 1;
+                        /* IDO reloads ra in the exit branch delay slot. */
+                        goto attached;
+attached:
+                        return;
                     }
                 }
             } else {
