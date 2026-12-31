@@ -1722,8 +1722,8 @@ checkAimInput:
     /* Preserve the stick sign after squaring its scaled magnitude. */
     inv = 1.0f / ((maxStick - minStick) * zoom + minStick);
     inv *= inv;
-    dx = ((s8 *)camera->unk36C)[2];
     dy = ((s8 *)camera->unk36C)[3];
+    dx = ((s8 *)camera->unk36C)[2];
     dx = (((s8 *)camera->unk36C)[2] < 0 ? -1 : 1) * (dx * dx * inv);
     dy = (((s8 *)camera->unk36C)[3] < 0 ? -1 : 1) * (dy * dy * inv);
     if (slow) {
