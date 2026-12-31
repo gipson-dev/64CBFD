@@ -1,5 +1,11 @@
 # Update Log
 
+## Game projectile launch - 2026-12-31
+
+[Note 5188](WORKING_NOTES/5188-game-projectile-launch-scheduling-20261231.md) removes 21 modifying guards from func_1506C460.
+Game has 62,359 rows across 747 functions. The US total is 69,173
+across 795 functions, with 5,124 guard-free matches.
+
 ## Game sequence and actor channels - 2026-12-31
 
 [Note 5187](WORKING_NOTES/5187-game-sequence-channel-pair-20261231.md) removes 11 modifying guards across two routines.

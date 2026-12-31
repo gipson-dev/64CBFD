@@ -765,15 +765,15 @@ struct127 *func_1506C460(f32 yaw, f32 horizontal, f32 vertical, f32 offset,
     f32 converted[4][4];
     s32 model;
     s32 selected;
-    struct127 *target;
+    s16 pitchAngle;
     f32 targetY;
     f32 leadX, leadZ, leadY;
-    f32 dx, dy, dz;
     f32 vx, vz, vy;
+    f32 dx, dy, dz;
     f32 pitch;
     f32 unused;
     LaunchAttachment *attachment;
-    s16 pitchAngle;
+    struct127 *target;
     s32 pad[2]; /* Keep the retail 0x100-byte frame. */
 
     /* Slot 25 is the fallback and does not count against the five-projectile limit. */
@@ -784,7 +784,7 @@ struct127 *func_1506C460(f32 yaw, f32 horizontal, f32 vertical, f32 offset,
             count++;
         }
     }
-    if (count >= 5) {
+    if ((count >= 5) != 0) {
         actor = func_1505EEB0(4, &index);
         func_15060F28(actor, 0);
     } else {
@@ -797,8 +797,8 @@ struct127 *func_1506C460(f32 yaw, f32 horizontal, f32 vertical, f32 offset,
 
     actor->pad134[2] = 11;
     actor->interaction_state = 4;
-    actor->health = 1;
     actor->unk7A = D_800D154C->unk7A;
+    actor->health = 1;
     if (origin) {
         actor->x_position = origin->unk0;
         actor->y_position = origin->unk4;
@@ -834,6 +834,10 @@ struct127 *func_1506C460(f32 yaw, f32 horizontal, f32 vertical, f32 offset,
         for (i = 0; i <= D_80082FA0; i++) {
             *(u8 **)((u8 *)actor + 0x304 + i * 4) = func_1515D480(1);
         }
+#if defined(__sgi) && !defined(__GNUC__)
+        /* Complete the allocation loop before IDO loads the final attachment. */
+checkLastAttachment:
+#endif
         if (*(u8 **)((u8 *)actor + 0x300 + i * 4)) {
             actor->unk301[0] = 1;
         }
@@ -912,10 +916,10 @@ struct127 *func_1506C460(f32 yaw, f32 horizontal, f32 vertical, f32 offset,
     actor->gravity = offset;
     actor->y_velocity = vertical;
     actor->xz_velocity = horizontal;
-    actor->unk81 = 0;
     actor->unk7F = 0;
-    actor->unk80 = 255;
+    actor->unk81 = 0;
     actor->unk83 = duration;
+    actor->unk80 = 255;
     actor->unk82 = 38;
     if (variant & 0x20) {
         actor->pad126 = actor->unk80 = D_800D154C->unk222;
@@ -928,11 +932,11 @@ struct127 *func_1506C460(f32 yaw, f32 horizontal, f32 vertical, f32 offset,
     actor->unkE4 = 5;
     actor->unkE6 = 5;
     actor->unkE0 = actor->unkDC = actor->unkF0 = actor->unkEC = 1.0f;
-    actor->unk124 = D_800C3E78 + 1;
-    actor->unk122 = 17;
     actor->unk232 = 0;
     actor->immune = 255;
     actor->unkF8 = 0x100E;
+    actor->unk124 = D_800C3E78 + 1;
+    actor->unk122 = 17;
     if (flags) {
         actor->unkF8 |= 0x8000;
         actor->unk31C = allocate_memory(0x1C0, 1, 0, 0);
@@ -941,8 +945,8 @@ struct127 *func_1506C460(f32 yaw, f32 horizontal, f32 vertical, f32 offset,
     }
     actor->y_scale = actor->xz_scale = scale;
     actor->pad66 = D_800D154C->pad66 & 0xC;
-    actor->unk284 = flags;
     actor->unk278 = command;
+    actor->unk284 = flags;
     if (command == 2 || command == 18) {
         actor->unk282 = 60;
     }

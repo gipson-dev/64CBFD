@@ -22,13 +22,14 @@ FREE, REUSE, RELEASE = 0x1505ED34, 0x1505EEB0, 0x15060F28
 
 
 def compile_launch():
+    import csv
     import shlex
     import subprocess
     import tempfile
     from verify_ido_slots import payload
     from tools.pad_generated_object import parse_object
     from tools.experiments.game_actor_classifier_candidates import sections
-    from tools.experiments.game_actor_state_tick_integration import symbol_rows
+    from tools.experiments.game_actor_state_tick_integration import elf_slot_offset, symbol_rows
     from tools.experiments.game_path_heading_turn_roles import bound_blob
 
     owner = "src/game_981E0.c"
@@ -45,6 +46,26 @@ def compile_launch():
     elf = (GAME / "build/conker.us.elf").read_bytes()
     symbols = {n: row[1] for _, n, row, _ in symbol_rows(elf) if n}
     assert symbols[name] == ENTRY and len(code) == 643 * 4
+    fitted, bindings = payload(GAME / obj, name)
+    assert len(fitted) == len(code) and len(refs) == len(bindings) == 95
+    assert code[:4] == fitted[:4] == bytes.fromhex("27bdff00")
+    differences = [i for i in range(0, len(code), 4)
+                   if code[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
+    with (GAME / "retail_word_patches.us.csv").open() as stream:
+        rows = [row for row in csv.DictReader(stream) if row["function"] == name]
+    assert len(rows) == len(differences) == 267
+    for i, row in zip(differences, rows):
+        assert int(row["offset"], 0) == i and row["omit"] == "false"
+        assert not row["insert_after"] and not row["insert_after_relocations"]
+        for key, data, sites in (("expected", code, refs), ("replacement", fitted, bindings)):
+            assert int(row[key], 0) == struct.unpack_from(">I", data, i)[0]
+            spec = "|".join(f"{kind}:{symbol}" for kind, symbol in sites.get(i, ()))
+            assert row[key + "_relocations"] == (spec or "-")
+    rom = (GAME / "conker.us.bin").read_bytes()
+    offset = 0x2D4B0 + ENTRY - 0x15000000
+    pos = elf_slot_offset(elf, ENTRY, len(code))
+    linked = struct.pack(">643I", *bound_blob(fitted, bindings, symbols))
+    assert linked == elf[pos:pos+len(code)] == rom[offset:offset+len(code)]
     # The two compiler switch tables contain offsets into the owner's text.
     offsets = sorted(struct.unpack_from(">H", code, i + 2)[0] for i, entries in refs.items()
                      if entries == [("R_MIPS_LO16", ".rodata")])
@@ -52,6 +73,11 @@ def compile_launch():
     targets = struct.unpack_from(">33I", pool, offsets[0])
     assert all(start <= target < start + len(code) and target % 4 == 0 for target in targets)
     tables = struct.pack(">33I", *(ENTRY + target - start for target in targets))
+    # The 17 model and 16 effect entries are contiguous only in the raw object.
+    for addr, data in [(0x80099C4C, tables[:68]), (0x80099C98, tables[68:])]:
+        offset = 0x2275E0 + addr - 0x80082B20
+        pos = elf_slot_offset(elf, addr, len(data))
+        assert data == rom[offset:offset+len(data)] == elf[pos:pos+len(data)]
     words = bound_blob(code, refs, {**symbols, ".rodata": 0x80170000 - offsets[0]})
     return struct.pack(">643I", *words), tables
 
