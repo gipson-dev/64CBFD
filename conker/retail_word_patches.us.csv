@@ -7495,40 +7495,34 @@ generated_204660,func_151D792C,0xC4,0x8C610008,0xAE2A0058,-,-,Normalize closed f
 generated_204660,func_151D792C,0xC8,0xAE21005C,0x8D010008,-,-,Normalize closed final XYZ copy registers and branch-likely zero delay schedule,,,false
 generated_204660,func_151D792C,0xCC,0x10000007,0x10000006,-,-,Normalize closed final XYZ copy registers and branch-likely zero delay schedule,,,false
 generated_204660,func_151D792C,0xD0,0x24020001,0xAE21005C,-,-,Normalize closed final XYZ copy registers and branch-likely zero delay schedule,,,false
-generated_204660,func_151D7A38,0x74,0x8C590034,0x8C480034,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x80,0xAC790004,0xAC680004,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x94,0x8C690004,0x8C6B0004,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x98,0xAE090014,0xAE0B0014,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0xEC,0x8C4B0004,0x8C4D0004,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0xF8,0xAE8B0004,0xAE8D0004,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x148,0x820C002E,0x820E002E,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x154,0x01920019,0x01D20019,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x158,0x00006812,0x00007812,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x15C,0x01B32021,0x01F32021,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x164,0x8E980004,0x8E880004,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x16C,0xAC980004,0xAC880004,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x190,0x8219002E,0x820A002E,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x198,0x92090025,0x920B0025,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x19C,0x27280001,0x25490001,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x1A0,0xA208002E,0xA209002E,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x1AC,0x54490004,0x55620004,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x1B0,0x820A002C,0x820C002C,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x1BC,0x820A002C,0x820C002C,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x1C4,0x254B0001,0x258D0001,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x1CC,0xA20B002C,0xA20D002C,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x1D0,0x246C0001,0x246E0001,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x1D4,0xA20C002D,0xA20E002D,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x1D8,0x820D002D,0x8218002D,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x1E0,0x55AF0003,0x55F80003,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x1E4,0x820E002C,0x8219002C,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x1EC,0x820E002C,0x8219002C,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x1F0,0x25D8FFFF,0x2728FFFF,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x1F4,0xA218002C,0xA208002C,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x23C,0x8FB90070,0x8FAA0070,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x244,0xAF210000,0xAD410000,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x248,0x8E890004,0x8E8B0004,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x24C,0xAF290004,0xAD4B0004,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
-generated_204660,func_151D7A38,0x254,0xAF210008,0xAD410008,-,-,Normalize sampling registers and symmetric ring wrap comparisons,,,false
+generated_204660,func_151D7A38,0x06C,0x3C080000,0x3C040000,R_MIPS_HI16:D_800BE9A4,R_MIPS_HI16:D_800BE9A4,Allocate actor trail sample and signed ring cursor registers,,,false
+generated_204660,func_151D7A38,0x074,0x8C590034,0x8C480034,-,-,Allocate actor trail sample and signed ring cursor registers,,,false
+generated_204660,func_151D7A38,0x078,0x25080000,0x24840000,R_MIPS_LO16:D_800BE9A4,R_MIPS_LO16:D_800BE9A4,Allocate actor trail sample and signed ring cursor registers,,,false
+generated_204660,func_151D7A38,0x080,0xAC790004,0xAC680004,-,-,Allocate actor trail sample and signed ring cursor registers,,,false
+generated_204660,func_151D7A38,0x094,0x8C6A0004,0x8C6B0004,-,-,Allocate actor trail sample and signed ring cursor registers,,,false
+generated_204660,func_151D7A38,0x098,0xAE0A0014,0xAE0B0014,-,-,Allocate actor trail sample and signed ring cursor registers,,,false
+generated_204660,func_151D7A38,0x0AC,0xC5060000,0xC4860000,-,-,Allocate actor trail sample and signed ring cursor registers,,,false
+generated_204660,func_151D7A38,0x0D8,0x26230004,0x26220004,-,-,Allocate actor trail sample and signed ring cursor registers,,,false
+generated_204660,func_151D7A38,0x0DC,0x8C610000,0x8C410000,-,-,Allocate actor trail sample and signed ring cursor registers,,,false
+generated_204660,func_151D7A38,0x0E4,0xC50A0000,0xC48A0000,-,-,Allocate actor trail sample and signed ring cursor registers,,,false
+generated_204660,func_151D7A38,0x0EC,0x8C6C0004,0x8C4D0004,-,-,Allocate actor trail sample and signed ring cursor registers,,,false
+generated_204660,func_151D7A38,0x0F8,0xAE8C0004,0xAE8D0004,-,-,Allocate actor trail sample and signed ring cursor registers,,,false
+generated_204660,func_151D7A38,0x0FC,0x8C610008,0x8C410008,-,-,Allocate actor trail sample and signed ring cursor registers,,,false
+generated_204660,func_151D7A38,0x130,0xAFA30070,0xAFA20070,-,-,Allocate actor trail sample and signed ring cursor registers,,,false
+generated_204660,func_151D7A38,0x148,0x820D002E,0x820E002E,-,-,Allocate actor trail sample and signed ring cursor registers,,,false
+generated_204660,func_151D7A38,0x154,0x01B20019,0x01D20019,-,-,Allocate actor trail sample and signed ring cursor registers,,,false
+generated_204660,func_151D7A38,0x158,0x00007012,0x00007812,-,-,Allocate actor trail sample and signed ring cursor registers,,,false
+generated_204660,func_151D7A38,0x15C,0x01D32021,0x01F32021,-,-,Allocate actor trail sample and signed ring cursor registers,,,false
+generated_204660,func_151D7A38,0x164,0x8E990004,0x8E880004,-,-,Allocate actor trail sample and signed ring cursor registers,,,false
+generated_204660,func_151D7A38,0x16C,0xAC990004,0xAC880004,-,-,Allocate actor trail sample and signed ring cursor registers,,,false
+generated_204660,func_151D7A38,0x190,0x8209002E,0x820A002E,-,-,Allocate actor trail sample and signed ring cursor registers,,,false
+generated_204660,func_151D7A38,0x19C,0x252A0001,0x25490001,-,-,Allocate actor trail sample and signed ring cursor registers,,,false
+generated_204660,func_151D7A38,0x1A0,0xA20A002E,0xA209002E,-,-,Allocate actor trail sample and signed ring cursor registers,,,false
+generated_204660,func_151D7A38,0x1E0,0x570F0003,0x55F80003,-,-,Allocate actor trail sample and signed ring cursor registers,,,false
+generated_204660,func_151D7A38,0x1F0,0x2729FFFF,0x2728FFFF,-,-,Allocate actor trail sample and signed ring cursor registers,,,false
+generated_204660,func_151D7A38,0x1F4,0xA209002C,0xA208002C,-,-,Allocate actor trail sample and signed ring cursor registers,,,false
+generated_204660,func_151D7A38,0x248,0x8E8C0004,0x8E8B0004,-,-,Allocate actor trail sample and signed ring cursor registers,,,false
+generated_204660,func_151D7A38,0x24C,0xAD4C0004,0xAD4B0004,-,-,Allocate actor trail sample and signed ring cursor registers,,,false
 generated_204660,func_151D7CD0,0x10C,0x820C002D,0x02201025,-,-,Normalize closed previous point goal read schedule and branch operand order,,,false
 generated_204660,func_151D7CD0,0x110,0xC6220010,0xC62C0010,-,-,Normalize closed trim FP allocation and independent retained length schedule,,,false
 generated_204660,func_151D7CD0,0x11C,0x46061032,0x460C3032,-,-,Normalize closed trim FP allocation and independent retained length schedule,,,false

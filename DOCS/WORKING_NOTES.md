@@ -1,5 +1,11 @@
 # Working Notes
 
+## Game actor trail - 2026-12-31
+
+[Note 5169](WORKING_NOTES/5169-game-actor-trail-register-profile-20261231.md) reduces `sampleActorTrail` from 34 to 28 guards.
+Game now has 62,779 rows across 748 functions. The US total is
+69,663 across 797 functions, with 5,122 guard-free matches.
+
 ## Game chain matrices and timed fade - 2026-12-31
 
 [Note 5168](WORKING_NOTES/5168-game-chain-matrices-and-timed-fade-20261231.md) removes 17 guards from `buildChainSegmentMatrices`

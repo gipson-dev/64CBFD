@@ -419,6 +419,9 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_E4070.c.o: RETAIL_RODATA_SYMBOL := jtbl_8
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_13AE20.c.o: private RETAIL_PAIRED_FUNCTION := func_1510E120
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_13AE20.c.o: private RETAIL_PAIR_FLAGS := -Wo,-no_const_in_reg,-nordstore
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_13AE20.c.o: RETAIL_RODATA_SYMBOL := D_800A2D20
+# Keep the actor trail schedule local to this callback.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_204660.c.o: private RETAIL_PAIRED_FUNCTION := func_151D7A38
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_204660.c.o: private RETAIL_PAIR_FLAGS := -Wo,-rege,5
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_68C70.c.o: private RETAIL_PAIRED_FUNCTION := func_1503CB98
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_68C70.c.o: private RETAIL_PAIR_FLAGS := -Wo,-nordstore
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1570E0.c.o: RETAIL_RODATA_SYMBOL := D_800A3620

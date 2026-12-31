@@ -404,7 +404,7 @@ s32 func_151D7A38(u8 *owner) {
             func_151D8718((f32 *)record, (f32 *)(record + 0xC), time);
             owner[0x2E] = *(s8 *)(owner + 0x2E) + 1;
             time -= timeStep;
-            if (*(s8 *)(owner + 0x2E) == owner[0x25]) {
+            if (owner[0x25] == *(s8 *)(owner + 0x2E)) {
                 owner[0x2E] = 0;
             }
             owner[0x2C] = *(s8 *)(owner + 0x2C) + 1;

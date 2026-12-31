@@ -28,8 +28,13 @@ def main():
     with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
         rows = [row for row in csv.DictReader(stream) if row["function"] == NAME]
     plan = subprocess.check_output(["make", "-Bn", OBJECT], cwd=GAME, text=True)
+    paired = OBJECT + ".paired.compact"
+    if f"--function-object {NAME}={paired}" not in plan:
+        raise ValueError("Trail sampler is not using the paired object")
     command, = [shlex.split(line) for line in plan.splitlines()
-                if "/cc -c " in line and line.endswith(" -o " + OBJECT + ".compact " + SOURCE)]
+                if "/cc -c " in line and line.endswith(" -o " + paired + " " + SOURCE)]
+    if "-Wo,-rege,5" not in command:
+        raise ValueError("Unexpected trail register profile")
     with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
         target = Path(tmp) / "trail.o"
         command[-2] = str(target)
@@ -41,28 +46,46 @@ def main():
         raise ValueError("Unexpected compiler extent or relocation count")
     if raw[:4] != bytes.fromhex("27bdff38"):
         raise ValueError("Expected a 200-byte frame")
-    allowed = {29, 32, 37, 38, 59, 62, 82, 85, 86, 87, 89, 91, 100, 102, 103, 104,
-               107, 108, 111, 113, 115, 116, 117, 118, 120, 121, 123, 124, 125,
-               143, 145, 146, 147, 149}
-    delta = {i for i in range(0, SIZE, 4) if raw[i:i+4] != fitted[i:i+4]}
-    if (not delta <= {4*i for i in allowed} or len(delta) != len(rows)
-            or delta != {int(row["offset"], 0) for row in rows}):
+    # Follow each temporary from its definition through the last use.
+    # Only the indicated register fields may change. Word 120 exchanges
+    # the two inputs of a branch on inequality.
+    rs, rt, rd = 21, 16, 11
+    changes = {}
+
+    def rename(old, new, *sites):
+        for word, shift in sites:
+            changes.setdefault(word, []).append((shift, old, new))
+
+    rename(8, 4, (27, rt), (30, rs), (30, rt), (43, rs), (57, rs))
+    rename(25, 8, (29, rt), (32, rt), (89, rt), (91, rt))
+    rename(10, 11, (37, rt), (38, rt))
+    rename(3, 2, (54, rt), (55, rs), (59, rs), (63, rs), (76, rt))
+    rename(12, 13, (59, rt), (62, rt))
+    rename(13, 14, (82, rt), (85, rs))
+    rename(14, 15, (86, rd), (87, rs))
+    rename(9, 10, (100, rt), (103, rs))
+    rename(10, 9, (103, rt), (104, rt))
+    rename(24, 15, (120, rs))
+    rename(15, 24, (120, rt))
+    rename(9, 8, (124, rt), (125, rt))
+    rename(12, 11, (146, rt), (147, rt))
+
+    if [int(row["offset"], 0) for row in rows] != [4*i for i in sorted(changes)]:
         raise ValueError("Unexpected sampler guard coverage")
+    expected = list(struct.unpack(">166I", raw))
     for row in rows:
-        offset = int(row["offset"], 0)
-        word = offset // 4
-        before = struct.unpack_from(">I", raw, offset)[0]
-        after = struct.unpack_from(">I", fitted, offset)[0]
-        mask = 31 << 16  # rt
-        if word in {85, 87, 145, 149}:
-            mask = 31 << 21  # rs
-        elif word == 86:
-            mask = 31 << 11  # rd
-        elif word in {103, 107, 113, 116, 120, 124, 147}:
-            mask |= 31 << 21
-        if ((before ^ after) & ~mask or before != int(row["expected"], 0)
-                or after != int(row["replacement"], 0)):
-            raise ValueError(f"Unexpected register change at word {word}")
+        word = int(row["offset"], 0) // 4
+        if (expected[word] != int(row["expected"], 0) or row["insert_after"]
+                or row["omit"] != "false" or row["expected_relocations"] != row["replacement_relocations"]):
+            raise ValueError(f"Unexpected sampler guard at word {word}")
+        for shift, old, new in changes[word]:
+            if (expected[word] >> shift) & 31 != old:
+                raise ValueError(f"Unexpected compiler register at word {word}")
+            expected[word] ^= (old ^ new) << shift
+        if expected[word] != int(row["replacement"], 0):
+            raise ValueError(f"Unexpected replacement at word {word}")
+    if struct.pack(">166I", *expected) != fitted:
+        raise ValueError("Register changes do not reproduce the fitted sampler")
     elf = GAME / "build/conker.us.elf"
     symbols = {name: row[1] for _, name, row, _ in symbol_rows(elf.read_bytes()) if name}
     image = sections(elf)
