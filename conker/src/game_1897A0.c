@@ -88,12 +88,13 @@ s32 func_1515C388(u8 *actor) {
     parameters = RING_MOTION_OWNER(actor)->parameters;
     rejected = 0;
     points = RING_MOTION_OWNER(actor)->points;
-    if (RING_MOTION_OWNER(actor)->count != 0) {
+    if (RING_MOTION_OWNER(actor)->count) {
         /* Retain the original pre-integration tail-position snapshot. */
         previousPosition = points[RING_MOTION_OWNER(actor)->tail].position;
         index = RING_MOTION_OWNER(actor)->tail;
         while (index != RING_MOTION_OWNER(actor)->head) {
-            point = &points[index];
+            /* Keep the signed ring index and advance by one complete point. */
+            point = (RingMotionPoint *)((u8 *)points + index * (s32)sizeof(*points));
             point->position.x += parameters->velocityX * D_800BE9A4;
             point->position.y += point->velocityY * D_800BE9A4 +
                 parameters->accelerationY * D_800BE9A4 * D_800BE9A4 * 0.5f;

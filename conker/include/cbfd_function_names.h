@@ -1558,5 +1558,6 @@
 #define func_151408A4 buildViewFacingBillboard
 #define func_1000D758 coordinateAudioChannelMix
 #define func_10003C6C allocateHeapBlock
+#define func_1515C388 updateRingMotionPoints
 
 #endif

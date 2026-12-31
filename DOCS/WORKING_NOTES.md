@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game ring motion - 2026-12-31
+
+[Note 5279](WORKING_NOTES/5279-game-ring-motion-20261231.md) removes all 21 guards from updateRingMotionPoints.
+Game has 61,176 guard rows across 740 functions. The US total is
+67,825 rows across 787 functions. All 5,919 converted functions match,
+including 5,132 that need no guards.
+
 ## Init heap allocator - 2026-12-31
 
 [Note 5278](WORKING_NOTES/5278-init-heap-allocator-20261231.md) removes three guards from allocateHeapBlock.
