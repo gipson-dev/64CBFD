@@ -432,9 +432,9 @@ s32 func_151D7CD0(u8 *owner) {
     u8 *records;
     f32 total;
     f32 *previous;
-    f32 xTrim;
+    f32 remainingFraction;
     f32 vector[3];
-    f32 yTrim;
+    f32 alpha;
     f32 zTrim;
     f32 excess;
     f32 reciprocal;
@@ -479,13 +479,12 @@ s32 func_151D7CD0(u8 *owner) {
                     reciprocal = 1.0f / length;
                     excess = total - 80.0f;
                     fraction = excess * reciprocal;
-                    xTrim = vector[0] * fraction;
-                    record[0] -= xTrim;
-                    yTrim = vector[1] * fraction;
-                    record[1] -= yTrim;
+                    record[0] -= vector[0] * fraction;
+                    record[1] -= vector[1] * fraction;
                     zTrim = vector[2] * fraction;
                     record[2] -= zTrim;
-                    record[4] = length * (1.0f - fraction);
+                    remainingFraction = 1.0f - fraction;
+                    record[4] = length * remainingFraction;
                 }
                 total = 80.0f;
                 while (index != *(s8 *)(owner + 0x2D)) {
@@ -540,7 +539,8 @@ s32 func_151D7CD0(u8 *owner) {
                 if (width < fraction) {
                     fraction = width;
                 }
-                ((u8 *)record)[0x14] = (u32)((width - fraction) * inverse * 60.0f);
+                alpha = (width - fraction) * inverse;
+                ((u8 *)record)[0x14] = (u32)(alpha * 60.0f);
                 distance += record[4];
             } else {
                 ((u8 *)record)[0x14] = 60;

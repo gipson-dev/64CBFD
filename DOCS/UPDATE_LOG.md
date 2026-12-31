@@ -1,5 +1,12 @@
 # Update Log
 
+## Game trail shaping - 2026-12-31
+
+[Note 5268](WORKING_NOTES/5268-game-trail-shaping-20261231.md) removes ten guards from shapeActorTrail.
+Game has 61,254 guard rows across 741 functions. The US total is
+67,929 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game textured trail - 2026-12-31
 
 [Note 5267](WORKING_NOTES/5267-game-textured-trail-20261231.md) removes 12 guards from drawTexturedTrail.
