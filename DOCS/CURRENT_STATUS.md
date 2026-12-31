@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Game actor visibility - 2026-12-31
+
+[Note 5194](WORKING_NOTES/5194-game-actor-view-visibility-20261231.md) removes nine modifying guards from func_1502E4C4.
+Game now has 62,302 rows across 746 guarded functions. The US total is
+69,012 rows across 793 guarded functions, with 5,126 direct matches.
+
 ## Game particle emitter - 2026-12-31
 
 [Note 5193](WORKING_NOTES/5193-game-particle-emitter-direct-20261231.md) removes all 33 modifying guards from func_1516DB90.

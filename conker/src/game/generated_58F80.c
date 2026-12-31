@@ -1329,6 +1329,10 @@ void func_1502E4C4(s32 slot) {
     else nearLimit = *(u16 *)(D_800D1C90[id] + 62) * actor->scale;
     /* A zero projection rejects the actor. Otherwise use absolute depth for the range checks. */
     for (view = 0; view <= D_80082FA0; mask <<= 1, view++) {
+#if defined(__sgi) && !defined(__GNUC__)
+        /* Keep the projection argument loads together in IDO. */
+prepareViewProjection:
+#endif
         camera = D_800BE628 + view * 0x180;
         matrix = D_800D9C10[view];
         hidden = 0;
