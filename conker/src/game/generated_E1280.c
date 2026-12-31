@@ -351,8 +351,8 @@ initializeRibbonFade:
                 if (index < 0) index = owner->capacity - 1;
                 entry = &entries[previous];
                 previousPosition = entry->position;
-                previousAlpha = (entry->opacity * profile->alpha) >> 8;
                 previousPhase = entry->angle;
+                previousAlpha = (entry->opacity * profile->alpha) >> 8;
             }
             entry = &entries[index];
             position = entry->position;
@@ -360,6 +360,9 @@ initializeRibbonFade:
             phase = entry->angle;
             dx = previousPosition.x - position.x;
             dy = previousPosition.y - position.y;
+#if defined(__sgi) && !defined(__GNUC__)
+computeRibbonDepth:
+#endif
             dz = previousPosition.z - position.z;
             eyeX = previousPosition.x - eye->x;
             eyeY = previousPosition.y - eye->y;

@@ -1,5 +1,12 @@
 # Update Log
 
+## Game particle ribbon scheduling - 2026-12-31
+
+[Note 5216](WORKING_NOTES/5216-game-ribbon-depth-20261231.md) removes six modifying guards from drawParticleRingRibbon.
+Game has 61,750 guard rows across 745 functions. The US total is
+68,425 rows across 792 functions. All 5,919 converted functions match,
+including 5,127 that need no guards.
+
 ## Game strip renderers - 2026-12-31
 
 [Note 5215](WORKING_NOTES/5215-game-strip-renderers-20261231.md) removes 12 modifying guards from the attachment and view strip renderers.
