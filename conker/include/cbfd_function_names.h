@@ -118,6 +118,7 @@
 #define func_151AFC88 submitRadialEffect
 #define func_1509CCF4 activateListedDependencies
 #define func_15147740 dispatchActorEffectCallbacks
+#define func_1516DB90 updateParticleEmitter
 #define func_1516C934 drawMultilineWindowText
 #define func_1516B6BC drawDialogueWindow
 #define func_1516A538 spawnThresholdEffect

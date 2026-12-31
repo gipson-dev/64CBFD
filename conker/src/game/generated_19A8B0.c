@@ -329,8 +329,8 @@ void func_15170034(s32, f32 *, f32 *, f32 *);
 #define EMITTER_LO 3
 #endif
 
-/* Catch up missed bursts, then age once per tick. Two scheduled stack
- * address calculations account for the 33 guarded instruction positions. */
+/* Catch up missed bursts, then age once per tick. The two IDO labels keep
+ * packed velocity setup in the delay slots after each position read. */
 void func_1516DB90(ParticleEmitter1516 *self) {
     ParticleEmitter1516 *owner = self;
     s32 i, life, velocityY, delta;
@@ -385,11 +385,17 @@ void func_1516DB90(ParticleEmitter1516 *self) {
                         x = pos[0];
                         y = pos[1] + self->z;
                         z = pos[2];
+#if defined(__sgi) && !defined(__GNUC__)
+emitterShortPositionReady: ;
+#endif
                     } else if (self->flags & 0x20) {
                         point = (f32 *)((u16)self->y | ((u32)self->x << 16));
                         x = (s32)point[0];
                         y = (s32)(point[1] + self->z);
                         z = (s32)point[2];
+#if defined(__sgi) && !defined(__GNUC__)
+emitterFloatPositionReady: ;
+#endif
                     } else {
                         x = self->x;
                         y = self->y;

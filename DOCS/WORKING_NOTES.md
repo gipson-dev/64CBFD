@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game particle emitter - 2026-12-31
+
+[Note 5193](WORKING_NOTES/5193-game-particle-emitter-direct-20261231.md) removes all 33 modifying guards from func_1516DB90.
+Game now has 4,500 direct matches and 62,311 rows across 746 guarded
+functions. The US total is 5,126 direct matches and 69,021 rows across
+793 guarded functions.
+
 ## Game projectile joint transform - 2026-12-31
 
 [Note 5192](WORKING_NOTES/5192-game-projectile-joint-transform-20261231.md) removes nine modifying guards from func_15073FA0.
