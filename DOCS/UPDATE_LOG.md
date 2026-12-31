@@ -1,5 +1,12 @@
 # Update Log
 
+## Game record fades - 2026-12-31
+
+[Note 5262](WORKING_NOTES/5262-game-record-fades-20261231.md) removes 12 guards from two animation updates.
+Game has 61,301 guard rows across 741 functions. The US total is
+67,976 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game actor ribbon - 2026-12-31
 
 [Note 5261](WORKING_NOTES/5261-game-actor-ribbon-20261231.md) removes 11 guards from drawActorRibbon.

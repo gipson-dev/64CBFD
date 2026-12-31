@@ -55,8 +55,7 @@ void func_1513C060(u8 *record) {
     }
     callback = record[0x80];
     if (callback != 0 && D_80089C70[callback](record) == 0) remove = 1;
-    flags = *(u32 *)(record + 0x18);
-    if ((flags & 0x8000) != 0 && remove == 0 &&
+    if ((*(u32 *)(record + 0x18) & 0x8000) != 0 && remove == 0 &&
         *(s16 *)(record + 0x1C) < *(s16 *)(record + 0x3A)) {
         adjusted = *(s16 *)(record + 0x3C) * *(s16 *)(record + 0x1C);
         if (adjusted < record[0x28]) record[0x28] = adjusted;
@@ -421,8 +420,7 @@ void func_1513CFE4(u8 *record) {
     if (callback != 0 && D_80089CB8[callback](record) == 0) remove = 1;
     callback = record[0x71];
     if (callback != 0 && D_80089D60[callback](record) == 0) remove = 1;
-    flags = *(u32 *)(record + 0x58);
-    if ((s32)((u32)flags << 4) < 0 && remove == 0 &&
+    if ((s32)(*(u32 *)(record + 0x58) << 4) < 0 && remove == 0 &&
         *(s16 *)(record + 0x1C) < *(s16 *)(record + 0x6C)) {
         adjusted = *(s16 *)(record + 0x6E) * *(s16 *)(record + 0x1C);
         if (adjusted < record[0x5C]) record[0x5C] = adjusted;
