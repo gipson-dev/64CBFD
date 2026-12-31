@@ -20,7 +20,7 @@ def verify(raw, fitted, ledger):
     code, refs = payload(raw, NAME)
     output, bindings = payload(fitted, NAME)
     assert len(code) == len(output) == 1620 and len(refs) == len(bindings) == 16
-    assert hashlib.sha256(code).hexdigest() == "1c3e1f67e0de65487fe65c6f891d6ffbfebb6edc897c52f763752228af84ae86"
+    assert hashlib.sha256(code).hexdigest() == "d230879fee974ebbfa58143c7d20fc49f9cde49a55028d95905507b488f9e9fd"
 
     def ref(entries, pos):
         return ";".join(":".join(pair) for pair in entries.get(pos, [])) or "-"
@@ -29,8 +29,10 @@ def verify(raw, fitted, ledger):
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
     changed = [i for i in range(0, len(code), 4)
                if code[i:i+4] != output[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert len(rows) == 183 and [int(r["offset"], 0) for r in rows] == changed
-    assert 0x604 not in changed and 0x610 not in changed
+    assert len(rows) == 165 and [int(r["offset"], 0) for r in rows] == changed
+    assert not {0x14, 0x34, 0x604}.intersection(changed)
+    assert struct.unpack_from(">I", code, 0x610)[0] == 0x148BFF74
+    assert struct.unpack_from(">I", output, 0x610)[0] == 0x146BFF74
     for pos, row in zip(changed, rows):
         assert not row["insert_after_relocations"] and not row["insert_after"] and row["omit"] == "false"
         for key, data, entries in (("expected", code, refs), ("replacement", output, bindings)):
@@ -59,8 +61,19 @@ def prove(streams):
     assert report["reachable_nodes"] == 383 and report["checked_words"] == 404
     assert report["call_sites"] == 6 and report["obligations"] == 560
     assert report["missing_words"] == [0x1A8]
-    assert raw[0x1A8 // 4] == retail[0x1A8 // 4]
-    print("Record ring ribbon verified across 405 words and 183 guards")
+    assert raw[106] == raw[89] == 0x8284002E
+    assert retail[106] == retail[89] == 0x8283002E
+    # Reject stale save registers, head loads, factor arms and loop targets.
+    for offset, mask in ((0x14, 1 << 16), (0x164, 1), (0x1A8, 1 << 16),
+                         (0x284, 1 << 16), (0x610, 1)):
+        stale = raw.copy()
+        stale[offset // 4] ^= mask
+        try:
+            Proof(stale, retail).run()
+        except ValueError:
+            continue
+        raise AssertionError(f"Accepted stale word at {offset:#x}")
+    print("Record ring ribbon verified across 405 words and 165 guards")
 
 
 if __name__ == "__main__":

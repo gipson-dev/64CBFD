@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game record ring - 2026-12-31
+
+[Note 5258](WORKING_NOTES/5258-game-record-ring-20261231.md) removes 18 guards from drawRecordRingRibbon.
+Game has 61,356 guard rows across 741 functions. The US total is
+68,031 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game ring ribbon - 2026-12-31
 
 [Note 5257](WORKING_NOTES/5257-game-ring-ribbon-20261231.md) removes 20 guards from drawCameraFacingRingRibbon.

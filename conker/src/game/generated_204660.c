@@ -679,8 +679,10 @@ Gfx *func_151D80C4(u8 *owner, Gfx *output, s16 view) {
         index--;
         point -= 28;
         if ((index < 0) != 0) {
-            index = owner[0x25] - 1;
-            point = records + (index * 8 - index) * 4;
+            /* The initial alpha is dead. Carry the wrapped slot into the next iteration. */
+            previousAlpha = owner[0x25] - 1;
+            point = records + (previousAlpha * 8 - previousAlpha) * 4;
+            index = previousAlpha;
         }
         currentPosition = *(RibbonPosition151D80C4 *)point;
         currentAlpha = point[0x14];
