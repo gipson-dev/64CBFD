@@ -6,6 +6,7 @@
  * These names describe recovered behavior and are not original debug names. */
 #define func_15145CD0 transformPointList
 #define func_1503F800 querySpatialCategory
+#define func_150A00F0 resetTimerRecords
 #define func_150A09D0 advanceRecordStatesAndUpdateViews
 #define func_15111858 buildModeOnePoints
 #define func_1509DFC4 dispatchScriptCommand

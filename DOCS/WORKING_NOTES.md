@@ -1,5 +1,11 @@
 # Working Notes
 
+## Timer reset schedule - 2026-12-31
+
+[Note 5151](WORKING_NOTES/5151-game-timer-reset-schedule-20261231.md) removes three replacements from `resetTimerRecords`.
+Game now uses 63,126 guard rows. The US total is 70,010 across 802
+guarded functions. The guard-free count remains 5,117.
+
 ## X-axis point interpolation - 2026-12-30
 
 [Note 5150](WORKING_NOTES/5150-game-x-axis-point-line-20261230.md) removes 22 guards from `initializeXAxisPointLine`.
