@@ -25,8 +25,22 @@ OBJ = 'build/' + UNIT + '.o'
 
 
 def previous_allocation(code):
-    """Map only the changed temporary fields to Note 2445's certified IDO input."""
+    """Map particle scheduling and temporary fields to Note 2445's certified IDO input."""
     words = list(struct.unpack('>370I', code))
+    # The ground and fixed-height paths issue mtc1 in their taken delay
+    # slots. The randomized path issues it at word 174. Each reaches word
+    # 175 with spawnX in f18. The previous schedule loaded slot into t7
+    # instead. Neither value is used before the other is ready.
+    assert words[160:164] == [0x1000000E, 0x44939000, 0x5160000C, 0x44939000]
+    assert words[171:175] == [0x15800002, 0, 0x0007000D, 0x44939000]
+    assert words[180] == 0x8FAF00BC
+    # Map the independent conversions and non-overlapping field stores
+    # back to the certified order. Keep the RNG call at 188, moving the
+    # final coordinate store into its delay slot in place of state91.
+    order = (180, 174, 175, 176, 181, 182, 177, 184, 185, 178, 179, 189, 183, 186, 188, 187)
+    assert sorted(order) == list(range(174, 190))
+    words[161] = words[163] = words[180]
+    words[174:190] = [words[i] for i in order]
     fields = {
         16: [0x68, 0x70, 0x74, 0x78, 0x80, 0x84, 0x88, 0x8C, 0x94, 0x98,
              0x120, 0x124, 0x13C, 0x144, 0x240, 0x264, 0x304, 0x308, 0x310,
@@ -78,7 +92,7 @@ def verify(tmp):
         rows = [r for r in csv.DictReader(stream) if r['function'] == source.NAME]
     changed = [i for i in range(0, 1480, 4)
                if (code[i:i+4], refs.get(i)) != (target[i:i+4], sites.get(i))]
-    assert len(changed) == 195 and [int(row['offset'], 0) for row in rows] == changed
+    assert len(changed) == 191 and [int(row['offset'], 0) for row in rows] == changed
     for i, row in zip(changed, rows):
         assert row['omit'] == 'false' and not row['insert_after'] and not row['insert_after_relocations']
         for field, body, bindings in [('expected', code, refs), ('replacement', target, sites)]:

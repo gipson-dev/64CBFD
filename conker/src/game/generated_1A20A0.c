@@ -342,10 +342,10 @@ void func_15175390(s32 count, s32 slot, s32 x, s32 y, s32 z,
             } else if (verticalRange != 0) {
                 spawnY = (u32)y + (u32)func_150ADA20() % (u32)verticalRange;
             }
+            particle->position[0] = (f32)spawnX;
             particle->slot = slot;
             particle->flags = flags;
             particle->state91 = state;
-            particle->position[0] = (f32)spawnX;
             particle->position[1] = (f32)spawnY;
             particle->position[2] = (f32)sampleZ;
             particle->lifetime = (u32)func_150ADA20() % 15U + 10;

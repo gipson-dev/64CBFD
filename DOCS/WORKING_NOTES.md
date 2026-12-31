@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game particle position - 2026-12-31
+
+[Note 5275](WORKING_NOTES/5275-game-particle-position-20261231.md) removes four guards from spawnConfigurableParticles.
+Game has 61,201 guard rows across 741 functions. The US total is
+67,855 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game actor ribbon - 2026-12-31
 
 [Note 5274](WORKING_NOTES/5274-game-actor-ribbon-20261231.md) removes four guards from drawActorRibbon.
