@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game chain matrices and timed fade - 2026-12-31
+
+[Note 5168](WORKING_NOTES/5168-game-chain-matrices-and-timed-fade-20261231.md) removes 17 guards from `buildChainSegmentMatrices`
+and 13 from `updateTimedEffectFade`. Game now has 62,785 rows across
+748 functions. The US total is 69,669 across 797 functions, with
+5,122 guard-free matches.
+
 ## Game double-buffered quad - 2026-12-31
 
 [Note 5167](WORKING_NOTES/5167-game-double-buffered-quad-profile-20261231.md) reduces the guards on `drawDoubleBufferedQuad` from 116 to 78.

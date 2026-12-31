@@ -419,6 +419,8 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_E4070.c.o: RETAIL_RODATA_SYMBOL := jtbl_8
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_13AE20.c.o: private RETAIL_PAIRED_FUNCTION := func_1510E120
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_13AE20.c.o: private RETAIL_PAIR_FLAGS := -Wo,-no_const_in_reg,-nordstore
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_13AE20.c.o: RETAIL_RODATA_SYMBOL := D_800A2D20
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_68C70.c.o: private RETAIL_PAIRED_FUNCTION := func_1503CB98
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_68C70.c.o: private RETAIL_PAIR_FLAGS := -Wo,-nordstore
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1570E0.c.o: RETAIL_RODATA_SYMBOL := D_800A3620
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_159940.c.o: RETAIL_RODATA_SYMBOL := D_800A36A0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_15BD90.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A376C
@@ -1539,8 +1541,10 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_111670.c.o: \
         $(SRC_DIR)/game/generated_111670.c $(SRC_DIR)/game/translation_units/111670_ground_scatter.c \
         $(RETAIL_LAYOUT) ../tools/pad_c_object.py ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<
+	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) -Wo,-nordstore $(MIPSBIT) -o $@.paired.compact $<
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.scatter.compact $(SRC_DIR)/game/translation_units/111670_ground_scatter.c
 	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) generated_111670 $@.padded.s \
+		--function-object func_150E4CBC=$@.paired.compact \
 		--function-object func_150E42F8=$@.scatter.compact \
 		--function-object func_150E4550=$@.scatter.compact \
 		--function-object func_150E4928=$@.scatter.compact \
@@ -1548,7 +1552,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_111670.c.o: \
 		--function-object func_150E5558=$@.scatter.compact \
 		--function-object func_150E5810=$@.scatter.compact --word-patches retail_word_patches.us.csv
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
-	rm -f $@.compact $@.scatter.compact $@.padded.s
+	rm -f $@.compact $@.paired.compact $@.scatter.compact $@.padded.s
 endif
 
 

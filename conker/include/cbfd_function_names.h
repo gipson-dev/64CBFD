@@ -77,6 +77,8 @@
 #define func_15008340 sampleRegionBounds
 #define func_151AADF8 notifyOrCreateGroundOscillator
 #define func_15054F74 updateActorResponseAndCountdown
+#define func_1503CB98 buildChainSegmentMatrices
+#define func_150E4CBC updateTimedEffectFade
 #define func_1510E120 drawDoubleBufferedQuad
 #define func_151041E4 updateType64TimerFade
 #define func_1503D804 copyVertexTextureCoordinates

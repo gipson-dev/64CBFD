@@ -17392,49 +17392,36 @@ generated_EEE70,func_150C1E34,0xEC,0x25F8000C,0x252A000C,-,-,Normalize effect de
 generated_EEE70,func_150C1E34,0xF0,0x24190001,0x240B0001,-,-,Normalize effect descriptor register allocation and control flow,,,false
 generated_EEE70,func_150C1E34,0xF4,0xA3B8004C,0xA3AA004C,-,-,Normalize effect descriptor register allocation and control flow,,,false
 generated_EEE70,func_150C1E34,0xF8,0xA3B9004D,0xA3AB004D,-,-,Normalize effect descriptor register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0x4,0x2407005A,0x2406005A,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0x14,0x2407005A,0x2406005A,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0x18,0x00470019,0x00460019,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0x44,0x00001812,0x0000C812,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0x48,0x44832000,0x44992000,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0x5C,0x44088000,0x44098000,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0x64,0xA48800A4,0xA48900A4,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0x68,0x00470019,0x00460019,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0x70,0x848D0096,0x848E0096,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0x74,0x3C050000,0x3C030000,R_MIPS_HI16:D_800BE9E4,R_MIPS_HI16:D_800BE9E4,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0x78,0x908600B4,0x908500B4,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0x7C,0x00004812,0x00005012,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0x80,0x252AFCD6,0x254BFCD6,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0x84,0x00000000,0x240AFFFF,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0x88,0x0141001A,0x0161001A,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0x8C,0x00005812,0x00006012,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0x90,0x00EB6023,0x00CC6823,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0x98,0x018D0019,0x01AE0019,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0xA0,0x00001812,0x00007812,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0xA4,0x44839000,0x448F9000,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0xB8,0x440F5000,0x44195000,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0xC0,0xA48F00A4,0xA49900A4,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0xC4,0x8CA50000,0x8C630000,R_MIPS_LO16:D_800BE9E4,R_MIPS_LO16:D_800BE9E4,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0xC8,0x0005C100,0x00034100,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0xCC,0x0305C021,0x01034021,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0xD0,0x0306082A,0x0105082A,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0xD4,0x10200003,0x10200004,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0xD8,0x00D8C823,0x00A84823,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0xDC,0x10000003,0xA08900B4,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0xE0,0xA09900B4,0x10000003,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0xE4,0x2408FFFF,0x8C820090,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0xE8,0xA4880098,0xA48A0098,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0xF0,0x84890094,0x848B0094,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0xFC,0x44898000,0x448B8000,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0x104,0x240DFFFF,0x240FFFFF,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0x10C,0x3C0E0000,0x3C180000,R_MIPS_HI16:D_800BE9E4,R_MIPS_HI16:D_800BE9E4,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0x118,0x440B4000,0x440D4000,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0x120,0x000B6203,0x000D7203,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0x128,0xA48C00A2,0xA48E00A2,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0x12C,0xA48D0098,0xA48F0098,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0x134,0x8DCE0000,0x8F180000,R_MIPS_LO16:D_800BE9E4,R_MIPS_LO16:D_800BE9E4,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0x138,0x004E7821,0x0058C821,-,-,Normalize timed effect callback register allocation and control flow,,,false
-generated_111670,func_150E4CBC,0x13C,0xAC8F0090,0xAC990090,-,-,Normalize timed effect callback register allocation and control flow,,,false
+generated_111670,func_150E4CBC,0x004,0x2409005A,0x2406005A,-,-,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x014,0x2409005A,0x2406005A,-,-,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x018,0x00490019,0x00460019,-,-,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x020,0x848F0096,0x84980096,-,-,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x024,0x00002812,0x00007012,-,-,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x030,0x00A1001A,0x01C1001A,-,-,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x034,0x00007012,0x00007812,-,-,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x040,0x01CF0019,0x01F80019,-,-,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x044,0x00003012,0x0000C812,-,-,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x048,0x44862000,0x44992000,-,-,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x05C,0x44198000,0x44098000,-,-,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x064,0xA49900A4,0xA48900A4,-,-,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x068,0x00490019,0x00460019,-,-,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x070,0x848D0096,0x848E0096,-,-,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x074,0x3C070000,0x3C030000,R_MIPS_HI16:D_800BE9E4,R_MIPS_HI16:D_800BE9E4,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x078,0x908800B4,0x908500B4,-,-,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x090,0x012C2823,0x00CC6823,-,-,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x098,0x00AD0019,0x01AE0019,-,-,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x0A0,0x00003012,0x00007812,-,-,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x0A4,0x44869000,0x448F9000,-,-,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x0B8,0x440F5000,0x44195000,-,-,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x0C0,0xA48F00A4,0xA49900A4,-,-,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x0C4,0x8CE70000,0x8C630000,R_MIPS_LO16:D_800BE9E4,R_MIPS_LO16:D_800BE9E4,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x0C8,0x0007C100,0x00034100,-,-,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x0CC,0x0307C021,0x01034021,-,-,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x0D0,0x0308082A,0x0105082A,-,-,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x0D8,0x03003825,0x00A84823,-,-,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x0DC,0x0107C823,0xA08900B4,-,-,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x0E0,0x10000002,0x10000003,-,-,Allocate timed effect scale and fade registers,,,false
+generated_111670,func_150E4CBC,0x0E4,0xA09900B4,0x8C820090,-,-,Allocate timed effect scale and fade registers,,,false
 game_1944C0,func_15167C58,0x014,0x240E0001,0x240F0001,-,-,Match animated packet temporary registers,,,false
 game_1944C0,func_15167C58,0x018,0xAFAE0050,0xAFAF0050,-,-,Match animated packet temporary registers,,,false
 game_1944C0,func_15167C58,0x024,0x240F0100,0x24180100,-,-,Match animated packet temporary registers,,,false
@@ -36093,74 +36080,57 @@ generated_11C2B0,func_150F16DC,0x10C,0x0019C180,0xAFA30048,-,-,Preserve origin a
 generated_11C2B0,func_150F16DC,0x110,0xAFA30044,0xAFA2004C,-,-,Preserve origin and joint register allocation and paired spill slots,,,false
 generated_11C2B0,func_150F16DC,0x250,0x8FAF0054,0x8FAF0048,-,-,Preserve origin and joint register allocation and paired spill slots,,,false
 generated_11C2B0,func_150F16DC,0x2A0,0x8FA90044,0x8FA9004C,-,-,Preserve origin and joint register allocation and paired spill slots,,,false
-generated_68C70,func_1503CB98,0x060,0x00106080,0x00105880,-,-,Normalize chain matrix compiler register allocation,,,false
-generated_68C70,func_1503CB98,0x064,0x01906023,0x01705823,-,-,Normalize chain matrix compiler register allocation,,,false
-generated_68C70,func_1503CB98,0x068,0x000C6080,0x000B5880,-,-,Normalize chain matrix compiler register allocation,,,false
-generated_68C70,func_1503CB98,0x06C,0x01906021,0x01705821,-,-,Normalize chain matrix compiler register allocation,,,false
-generated_68C70,func_1503CB98,0x070,0x000C6080,0x000B5880,-,-,Normalize chain matrix compiler register allocation,,,false
-generated_68C70,func_1503CB98,0x074,0x01906023,0x01705823,-,-,Normalize chain matrix compiler register allocation,,,false
-generated_68C70,func_1503CB98,0x078,0x000C6080,0x000B5880,-,-,Normalize chain matrix compiler register allocation,,,false
-generated_68C70,func_1503CB98,0x07C,0x01906023,0x01705823,-,-,Normalize chain matrix compiler register allocation,,,false
-generated_68C70,func_1503CB98,0x080,0x3C0D0000,0x3C0C0000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Normalize chain matrix compiler register allocation,,,false
-generated_68C70,func_1503CB98,0x084,0x25AD0000,0x258C0000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Normalize chain matrix compiler register allocation,,,false
-generated_68C70,func_1503CB98,0x088,0x000C6080,0x000B5880,-,-,Normalize chain matrix compiler register allocation,,,false
-generated_68C70,func_1503CB98,0x08C,0x018D9821,0x016C9821,-,-,Normalize chain matrix compiler register allocation,,,false
-generated_68C70,func_1503CB98,0x0CC,0x8E6601D4,0x8E6301D4,-,-,Normalize chain matrix compiler register allocation,,,false
-generated_68C70,func_1503CB98,0x0D0,0x27B800C4,0x27AE00C4,-,-,Normalize chain matrix compiler register allocation,,,false
-generated_68C70,func_1503CB98,0x0D8,0x00D1A821,0x0071A821,-,-,Normalize chain matrix compiler register allocation,,,false
-generated_68C70,func_1503CB98,0x0E4,0x00D11021,0x00711021,-,-,Normalize chain matrix compiler register allocation,,,false
-generated_68C70,func_1503CB98,0x138,0x8FAF017C,0x8FAD017C,-,-,Normalize chain matrix compiler register allocation,,,false
-generated_68C70,func_1503CB98,0x160,0x8FAF017C,0x8FAD017C,-,-,Normalize chain matrix compiler register allocation,,,false
-generated_68C70,func_1503CB98,0x178,0x15F70046,0x15B70046,-,-,Normalize chain matrix compiler register allocation,,,false
-generated_68C70,func_1503CB98,0x180,0x1640002B,0x1640002C,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x184,0x24C20600,0x028E2021,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x188,0xC4440030,0x24620600,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x18C,0x24C30640,0xC4440030,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x1A0,0xE7A600CC,0x24620640,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x1A4,0xC4680030,0xE7A600CC,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x1A8,0x24C40680,0xC4480030,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x1AC,0x24C506C0,0xE7A800D0,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x1B0,0xE7A800D0,0xC4440034,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x1B4,0xC4640034,0xE7A400D4,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x1B8,0xE7A400D4,0xC44A0038,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x1BC,0xC46A0038,0x24620680,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x1C4,0xC4860030,0xC4460030,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x1CC,0xC4880034,0xC4480034,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x1D4,0xC4840038,0xC4440038,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x1D8,0xE7A400E4,0x246206C0,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x1DC,0xC4AA0030,0xE7A400E4,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x1E0,0xC7A400DC,0xC44A0030,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x1E4,0xE7AA00E8,0xC7A400DC,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x1E8,0xC7AE00E8,0xE7AA00E8,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x1EC,0xC4A60034,0xC7AE00E8,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x1F0,0x46047281,0xC4460034,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x1F4,0xE7A600EC,0x46047281,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x1F8,0xC4A80038,0xE7A600EC,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x1FC,0xC7B000EC,0xC4480038,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x200,0x460A7180,0xC7B000EC,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x204,0xE7A800F0,0x460A7180,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x208,0xC7A800E0,0xE7A800F0,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x20C,0xC7B200F0,0xC7A800E0,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x210,0xE7A600F4,0xC7B200F0,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x214,0xC7A600E4,0xE7A600F4,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x218,0x46088101,0xC7A600E4,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x21C,0x46069201,0x46088101,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x220,0x46048280,0x46069201,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x224,0x46089100,0x46048280,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x228,0xE7AA00F8,0x46089100,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x22C,0xE7A400FC,0xE7AA00F8,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x230,0x02981021,0xE7A400FC,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x234,0xC44A0000,0xC48A0000,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x238,0xC4440004,0xC4840004,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x250,0xC4480008,0xC4880008,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x25C,0xC446000C,0xC486000C,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x270,0xC44A0010,0xC48A0010,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x27C,0xC4440014,0xC4840014,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
-generated_68C70,func_1503CB98,0x328,0x8FB9017C,0x8FAF017C,-,-,Normalize chain matrix compiler register allocation,,,false
-generated_68C70,func_1503CB98,0x32C,0x8FA90184,0x8FB90184,-,-,Normalize chain matrix compiler register allocation,,,false
-generated_68C70,func_1503CB98,0x330,0x13370002,0x11F70002,-,-,Normalize chain matrix compiler register allocation,,,false
-generated_68C70,func_1503CB98,0x334,0x2408001E,0x2418001E,-,-,Normalize chain matrix compiler register allocation,,,false
-generated_68C70,func_1503CB98,0x338,0xA128004E,0xA338004E,-,-,Normalize chain matrix compiler register allocation,,,false
+generated_68C70,func_1503CB98,0x060,0x00107080,0x00105880,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x064,0x01D07023,0x01705823,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x068,0x000E7080,0x000B5880,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x06C,0x01D07021,0x01705821,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x070,0x000E7080,0x000B5880,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x074,0x01D07023,0x01705823,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x078,0x000E7080,0x000B5880,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x07C,0x01D07023,0x01705823,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x080,0x3C0F0000,0x3C0C0000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x084,0x25EF0000,0x258C0000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x088,0x000E7080,0x000B5880,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x08C,0x01CF9821,0x016C9821,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x0CC,0x8E6601D4,0x8E6301D4,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x0D0,0x27AA00C4,0x27AE00C4,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x0D8,0x00D1A821,0x0071A821,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x0E4,0x00D11021,0x00711021,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x138,0x8FB9017C,0x8FAD017C,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x160,0x8FB9017C,0x8FAD017C,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x178,0x17370046,0x15B70046,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x184,0x028A4821,0x028E2021,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x188,0x24C30600,0x24620600,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x18C,0xC4640030,0xC4440030,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x190,0x24C40640,0xE7A400C4,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x194,0xE7A400C4,0xC44A0034,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x198,0xC46A0034,0xE7AA00C8,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x19C,0xE7AA00C8,0xC4460038,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x1A0,0xC4660038,0x24620640,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x1A8,0xC4880030,0xC4480030,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x1AC,0x24C50680,0xE7A800D0,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x1B0,0x24C206C0,0xC4440034,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x1B4,0xE7A800D0,0xE7A400D4,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x1B8,0xC4840034,0xC44A0038,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x1BC,0xE7A400D4,0x24620680,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x1C0,0xC48A0038,0xE7AA00D8,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x1C4,0xE7AA00D8,0xC4460030,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x1C8,0xC4A60030,0xE7A600DC,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x1CC,0xE7A600DC,0xC4480034,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x1D0,0xC4A80034,0xE7A800E0,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x1D4,0xE7A800E0,0xC4440038,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x1D8,0xC4A40038,0x246206C0,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x234,0xC52A0000,0xC48A0000,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x238,0xC5240004,0xC4840004,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x250,0xC5280008,0xC4880008,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x25C,0xC526000C,0xC486000C,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x270,0xC52A0010,0xC48A0010,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x27C,0xC5240014,0xC4840014,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x328,0x8FAB017C,0x8FAF017C,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x32C,0x8FAD0184,0x8FB90184,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x330,0x11770002,0x11F70002,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x334,0x240C001E,0x2418001E,-,-,Allocate matrix registers and schedule translation pointers,,,false
+generated_68C70,func_1503CB98,0x338,0xA1AC004E,0xA338004E,-,-,Allocate matrix registers and schedule translation pointers,,,false
 generated_1F2730,func_151C5280,0x1C4,0xE7A000B0,0xE7A00088,-,-,Place attachment random samples at retail stack offsets,,,false
 generated_1F2730,func_151C5280,0x228,0xC7A800B0,0xC7A80088,-,-,Place attachment random samples at retail stack offsets,,,false
 generated_1F4650,func_151CB110,0x07C,0x8C990024,0x8C92001C,-,-,Normalize framebuffer lens registers and local coordinate slots,,,false

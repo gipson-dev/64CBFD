@@ -392,7 +392,7 @@ void func_1503CB98(s32 slot, s32 mode, f32 blend, ChainState1503CB98 *state) {
     struct17 up;
     struct17 *upVector = &up;
     f32 length;
-    f32 squaredLength;
+    f32 pad; /* Preserve the retail stack offsets of the matrix snapshots. */
     f32 inverse;
     f32 x, y, z, tx, ty, tz;
     ChainMatrix initial;
@@ -420,8 +420,7 @@ void func_1503CB98(s32 slot, s32 mode, f32 blend, ChainState1503CB98 *state) {
         upVector->unk0 = (*prev)[1][0];
         upVector->unk4 = (*prev)[1][1];
         upVector->unk8 = (*prev)[1][2];
-        squaredLength = up.unk8 * up.unk8 + (up.unk0 * up.unk0 + up.unk4 * up.unk4);
-        length = sqrtf(squaredLength);
+        length = sqrtf(up.unk8 * up.unk8 + (up.unk0 * up.unk0 + up.unk4 * up.unk4));
         if (length != 0.0f) {
             inverse = 1.0f / length;
             up.unk0 *= inverse;

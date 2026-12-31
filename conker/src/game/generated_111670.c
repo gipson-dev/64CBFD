@@ -79,11 +79,11 @@ void func_150E4CBC(TimedEffect111670 *effect) {
         effect->amountB = (s32)((f32)product * (1.0f / 256.0f));
         step = (s32)((u32)D_800BE9E4 * 17U);
         if (step < effect->intensity) {
+            /* IDO folds the label and keeps the intensity update in the branch delay slot. */
+            goto fadeIntensity;
+fadeIntensity:
             effect->intensity = (u32)effect->intensity - (u32)step;
         } else {
-            /* IDO folds this jump and preserves the retail instruction order. */
-            goto expireEffect;
-expireEffect:
             effect->state = -1;
         }
         age = effect->age;
