@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Game joint and stage callbacks - 2026-12-31
+
+[Note 5182](WORKING_NOTES/5182-game-joint-and-stage-scheduling-20261231.md) removes four modifying guards across two callbacks.
+Game has 62,422 rows across 747 functions. The US total is 69,306
+across 796 functions, with 5,123 guard-free matches.
+
 ## Game sequence fade - 2026-12-31
 
 [Note 5181](WORKING_NOTES/5181-game-sequence-fade-scheduling-20261231.md) removes three modifying guards from finishSequenceGroup.

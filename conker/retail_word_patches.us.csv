@@ -35862,8 +35862,6 @@ generated_487D0,func_1501B320,0x2FC,0x46024482,0xA0590001,-,-,Normalize view dir
 generated_487D0,func_1501B320,0x300,0x4600918D,0x4600220D,-,-,Normalize view direction FP registers and independent scheduling,,,false
 generated_487D0,func_1501B320,0x304,0x44093000,0x44094000,-,-,Normalize view direction FP registers and independent scheduling,,,false
 game_18D770,func_15162B28,0x10,0x9086003C,0x9083003C,-,-,Normalize prior stage register,,,false
-game_18D770,func_15162B28,0x17C,0x240A0001,0x44D9F800,-,-,Order independent FCSR restore and stage constant,,,false
-game_18D770,func_15162B28,0x180,0x44D9F800,0x240A0001,-,-,Order independent FCSR restore and stage constant,,,false
 game_18D770,func_15162B28,0x300,0x10A6001C,0x10A3001C,-,-,Normalize prior stage register,,,false
 generated_1B8F40,func_1518C0B8,0x54,0x10000109,0x1000010A,-,-,Keep branch target across multiply scheduling nop,,,false
 generated_1B8F40,func_1518C0B8,0x140,0x4501000C,0x4501000D,-,-,Keep branch target across multiply scheduling nop,,,false
@@ -65083,10 +65081,8 @@ generated_105FC0,func_150DA50C,0x88,0x2401002D,0x2401002D,-,-,Share command comp
 generated_15F680,func_15133894,0x0B8,0x8E020130,0x8E040130,-,-,Use a0 instead of v0 for the floor surface pointer,,,false
 generated_15F680,func_15133894,0x0C0,0x10400007,0x10800007,-,-,Use a0 instead of v0 for the floor surface pointer,,,false
 generated_15F680,func_15133894,0x0C8,0x904C004F,0x908C004F,-,-,Use a0 instead of v0 for the floor surface pointer,,,false
-game_18D770,func_15160B74,0x0DC,0x80650014,0x80620014,-,-,Use v0 for the signed selector and hoist table HI16 across the sentinel branch,,,false
-game_18D770,func_15160B74,0x128,0x80650014,0x80620014,-,-,Use v0 for the signed selector and hoist table HI16 across the sentinel branch,,,false
-game_18D770,func_15160B74,0x130,0x10A10008,0x3C190000,-,R_MIPS_HI16:D_8008B1F8,Use v0 for the signed selector and hoist table HI16 across the sentinel branch,,,false
-game_18D770,func_15160B74,0x134,0x00057880,0x10410007,-,-,Use v0 for the signed selector and hoist table HI16 across the sentinel branch,,,false
+game_18D770,func_15160B74,0x130,0x10410008,0x3C190000,-,R_MIPS_HI16:D_8008B1F8,Use v0 for the signed selector and hoist table HI16 across the sentinel branch,,,false
+game_18D770,func_15160B74,0x134,0x00027880,0x10410007,-,-,Use v0 for the signed selector and hoist table HI16 across the sentinel branch,,,false
 game_18D770,func_15160B74,0x138,0x3C190000,0x00027880,R_MIPS_HI16:D_8008B1F8,-,Use v0 for the signed selector and hoist table HI16 across the sentinel branch,,,false
 generated_1C1150,func_15194BF0,0x034,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A82F0_game,Bind actor reaction switch to the retained GameData table,,,false
 generated_1C1150,func_15194BF0,0x03C,0x8C2F003C,0x8C2F0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A82F0_game,Bind actor reaction switch to the retained GameData table,,,false

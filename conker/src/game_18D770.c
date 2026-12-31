@@ -387,6 +387,10 @@ s32 func_15160B74(struct225 *record) {
         record->unk14->unkE = *(f32 *)(owner + 0x14);
         record->unk14->unk10 = *(f32 *)(owner + 0x18);
         record->unk14->unk12 = *(f32 *)(owner + 0x1C);
+#if defined(__sgi) && !defined(__GNUC__)
+        /* Finish the fallback coordinate stores before loading the signed tag. */
+readFallbackTag:
+#endif
         tag = payload->tag;
     }
     if (tag != -1) {
@@ -1200,7 +1204,10 @@ s32 func_15162B28(struct225 *record) {
         scale = (state->unkC - state->unk10) * state->unk20;
         ((u8 *)*owner)[0x2F] = state->unk4 + state->unk8 * scale;
         state->unk24 = 1;
-        /* Preserve the stage reload in the rising ramp branch delay slot. */
+#if defined(__sgi) && !defined(__GNUC__)
+        /* Finish the ramp conversion and restore FCSR before the stage reload. */
+reloadRisingStage:
+#endif
         stage = *(volatile u8 *)&state->unk24;
         goto dispatch;
     } else if (state->unkC < state->unk18) {

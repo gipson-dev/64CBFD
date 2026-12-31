@@ -704,6 +704,8 @@
 
 #define func_1501DE18 refreshSequenceSlotActors
 #define func_1501DF04 completeSequenceSlot
+#define func_15160B74 followOwnerJointPosition
+#define func_15162B28 updateFourStageTransition
 #define func_1501E81C finishSequenceGroup
 #define func_1501EA18 resetSequenceCameraAndActors
 
