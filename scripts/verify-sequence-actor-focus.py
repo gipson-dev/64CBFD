@@ -67,9 +67,9 @@ def verify(tmp):
     symbols[".rodata"] = 0x800969E0
     assert refs[55 * 4] == [("R_MIPS_HI16", "D_800C3688")]
     apply_name = "func_15020EC4"
-    code, links, padded, targets, _ = check_guards(obj, apply_name, 2248, 72, 70, 405)
-    assert links[220 * 4] == [("R_MIPS_HI16", "D_800C3671")]
-    assert links[251 * 4] == [("R_MIPS_LO16", "D_800C3671")]
+    code, links, padded, targets, _ = check_guards(obj, apply_name, 2248, 72, 70, 397)
+    assert links[153 * 4] == [("R_MIPS_HI16", "D_800C3671")]
+    assert links[218 * 4] == [("R_MIPS_LO16", "D_800C3671")]
     assert pool.read_bytes()[16:32] == bytes.fromhex("C61C3C00" + "3C23D70A" * 3)
     assert symbols[apply_name] == 0x15020EC4
     slot = elf_slot_offset(elf, symbols[apply_name], len(code))
@@ -77,7 +77,18 @@ def verify(tmp):
     expected = rom[start:start + len(code)]
     assert elf[slot:slot + len(code)] == expected
     assert tuple(bound_blob(padded, targets, symbols)) == struct.unpack(">562I", expected)
-    print("562 application words verified, 405 guards, 72 raw and 70 padded relocations")
+    print("562 application words verified, 397 guards, 72 raw and 70 padded relocations")
+    actor = "func_1502178C"
+    code, links, padded, targets, _ = check_guards(obj, actor, 1580, 34, 34, 235)
+    assert links[86 * 4] == [("R_MIPS_LO16", "D_800C3958")]
+    assert links[95 * 4] == [("R_MIPS_HI16", "D_800C3C88")]
+    assert links[99 * 4] == [("R_MIPS_HI16", "D_800D35DC")]
+    assert symbols[actor] == 0x1502178C
+    slot = elf_slot_offset(elf, symbols[actor], len(code))
+    start = symbols[actor] - 0x15000000 + 0x2D4B0
+    linked = struct.pack(">395I", *bound_blob(padded, targets, symbols))
+    assert linked == elf[slot:slot+1580] == rom[start:start+1580]
+    print("395 actor channel words verified, 235 guards and 34 relocation sites")
     words = tuple(bound_blob(raw, refs, symbols))
     assert words[140:] == truth[140:]
     assert all(i < 142 * 4 for i in offsets)

@@ -1,5 +1,11 @@
 # Working Notes
 
+## Game sequence and actor channels - 2026-12-31
+
+[Note 5187](WORKING_NOTES/5187-game-sequence-channel-pair-20261231.md) removes 11 modifying guards across two routines.
+Game has 62,380 rows across 747 functions. The US total is 69,194
+across 795 functions, with 5,124 guard-free matches.
+
 ## Game actor script selector - 2026-12-31
 
 [Note 5186](WORKING_NOTES/5186-game-script-selector-scheduling-20261231.md) removes three modifying guards from func_15079B30.

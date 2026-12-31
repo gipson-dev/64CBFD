@@ -1370,14 +1370,18 @@ void func_15020EC4(s32 group) {
                     D_800C3600.y = value->y;
                     D_800C3600.z = value->z;
                     if ((descriptor->argument == 1) != 0) {
+#if defined(__sgi) && !defined(__GNUC__)
+                        /* Keep the camera position stores ahead of the reference lookup. */
+applyCameraReference:
+#endif
                         D_800C3600.active = 0;
                         D_800C3600.zero20 = ((SequenceAppliedValues49D30 *)D_800C3958[group])[descriptor->reference].x;
                         D_800C3600.angle24 = value->verticalOffset +
                             (((SequenceAppliedValues49D30 *)D_800C3958[group])[descriptor->reference].y + (f32)descriptor->verticalOffset);
-                        D_800C3600.heading28 = ((SequenceAppliedValues49D30 *)D_800C3958[group])[descriptor->reference].z;
-                        D_800C3600.adjustment30 = parameter3C;
                         D_800C3600.adjustment34 = parameter40;
+                        D_800C3600.heading28 = ((SequenceAppliedValues49D30 *)D_800C3958[group])[descriptor->reference].z;
                         D_800C3600.adjustment2C = -value->rotationZ;
+                        D_800C3600.adjustment30 = parameter3C;
                     } else if (descriptor->argument == 2) {
                         actor = (struct127 *)func_15083E90((u8)descriptor->reference);
                         if (actor == NULL) goto reloadCount;
@@ -1514,6 +1518,10 @@ checkActiveChannel:
         /* Capture XYZ before applying the channel position. */
         previousPosition[0] = actor->x_position;
         previousPosition[1] = actor->y_position;
+#if defined(__sgi) && !defined(__GNUC__)
+        /* Keep the last position capture separate from the X and Y loads. */
+capturePreviousZ:
+#endif
         previousPosition[2] = actor->z_position;
         actor->x_position = ((SequenceAppliedValues49D30 *)D_800C3958[group])[cursor].x;
         value = &((SequenceAppliedValues49D30 *)D_800C3958[group])[cursor];
@@ -1591,6 +1599,10 @@ checkActiveChannel:
         func_1506160C(actor, 1,
             (u8)(u32)((SequenceAppliedValues49D30 *)D_800C3958[group])[cursor].parameter34, 0, 0);
         actor->old_x_position = actor->x_position;
+#if defined(__sgi) && !defined(__GNUC__)
+        /* Schedule the Y and Z history stores after the X update. */
+publishPreviousY:
+#endif
         actor->old_y_position = actor->y_position;
         actor->old_z_position = actor->z_position;
     }
