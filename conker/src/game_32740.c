@@ -198,6 +198,10 @@ void func_15005290(s32 resourceKey, volatile s32 setupMode) {
     D_800DC2A0[0] = (void *)allocate_memory((s32)(count << 6), 1, 1, 0);
     D_800DC2A0[1] = (void *)allocate_memory((s32)(count << 6), 1, 1, 0);
 
+#if defined(__sgi) && !defined(__GNUC__)
+    /* End the temporary pointer lifetime before initializing the player cursors. */
+startPlayerRecords:
+#endif
     index = 0;
     byteOffset = 0;
     do {
@@ -206,8 +210,12 @@ void func_15005290(s32 resourceKey, volatile s32 setupMode) {
             (s32)((u32)D_800BE620 << 1), 1, 2, 0);
         func_150054C4(record, index, (s16)resourceKey, setupMode);
         D_800DBFF4[index] = 0;
-        ++index;
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Complete the flag clear before reloading the live player bound. */
+advancePlayerRecord:
+#endif
         byteOffset += 0x9A0U;
+        ++index;
     } while ((u32)D_80082FA0 >= index);
 
     func_1512ABF8();
