@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Game damped motion - 2026-12-31
+
+[Note 5177](WORKING_NOTES/5177-game-damped-motion-scheduling-20261231.md) removes all 56 guards from integrateDampedMotion.
+Game has 62,522 rows across 747 functions. The US total is 69,406
+across 796 functions, with 5,123 guard-free matches.
+
 ## Game ring trail - 2026-12-31
 
 [Note 5176](WORKING_NOTES/5176-game-ring-trail-scheduling-20261231.md) removes 21 modifying guards from drawRingTrail.

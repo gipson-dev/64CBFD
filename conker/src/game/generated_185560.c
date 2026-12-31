@@ -311,21 +311,26 @@ s32 func_15158684(u8 *record) {
     MotionPayload15158684 *motion = (MotionPayload15158684 *)(record + 0xF8);
     MotionVector15158684 previous = motion->velocity;
     u32 remaining;
-    f32 accelerationX;
+    f32 accelerationY;
     f32 accelerationZ;
-    f32 halfAccelerationY;
+    f32 accelerationX;
 
     for (remaining = (u32)D_800BE9E4; remaining != 0; remaining--) {
         motion->velocity.x *= motion->damping;
         motion->velocity.z *= motion->damping;
     }
     motion->velocity.y += motion->verticalAcceleration * D_800BE9A4;
-    accelerationZ = (motion->velocity.z - previous.z) * D_800BE9A8;
     accelerationX = (motion->velocity.x - previous.x) * D_800BE9A8;
-    halfAccelerationY = 0.5f * motion->verticalAcceleration;
+    accelerationY = motion->verticalAcceleration;
+    accelerationZ = (motion->velocity.z - previous.z) * D_800BE9A8;
+
     *(f32 *)(record + 0x48) += (previous.x + (0.5f * accelerationX) * D_800BE9A4) * D_800BE9A4;
-    *(f32 *)(record + 0x4C) += (previous.y + halfAccelerationY * D_800BE9A4) * D_800BE9A4;
+    *(f32 *)(record + 0x4C) += (previous.y + (0.5f * accelerationY) * D_800BE9A4) * D_800BE9A4;
     *(f32 *)(record + 0x50) += (previous.z + (0.5f * accelerationZ) * D_800BE9A4) * D_800BE9A4;
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Keep IDO from scheduling rotation loads among the position updates. */
+integrateRotation:
+#endif
     motion->rotation.x += motion->rotationRate.x * D_800BE9A4;
     motion->rotation.y += motion->rotationRate.y * D_800BE9A4;
     motion->rotation.z += motion->rotationRate.z * D_800BE9A4;

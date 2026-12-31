@@ -20,21 +20,11 @@ def verify(raw, fitted, ledger, source, folder):
     code, refs = payload(raw, NAME)
     output, bindings = payload(fitted, NAME)
     assert len(code) == len(output) == 668 and len(refs) == len(bindings) == 6
-    assert hashlib.sha256(code).hexdigest() == "51f3b4f78f5c940dcd2b0e1fe6c5c2de5b594b8c4990bed9bd6705ac74b9657b"
+    assert hashlib.sha256(code).hexdigest() == "14c7ec32bf70786858659f1325dc75cb6883952b2251dd2b177152314f576686"
 
-    def ref(entries, pos):
-        return ";".join(":".join(pair) for pair in entries.get(pos, [])) or "-"
-
+    assert (code, refs) == (output, bindings)
     with ledger.open() as stream:
-        rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
-    changed = [i for i in range(0, len(code), 4)
-               if code[i:i+4] != output[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert len(rows) == 56 and [int(r["offset"], 0) for r in rows] == changed
-    for pos, row in zip(changed, rows):
-        assert not row["insert_after"] and row["omit"] == "false"
-        for key, data, entries in (("expected", code, refs), ("replacement", output, bindings)):
-            assert int(row[key], 0) == struct.unpack_from(">I", data, pos)[0]
-            assert row[key + "_relocations"] == ref(entries, pos)
+        assert not any(row["function"] == NAME for row in csv.DictReader(stream))
 
     elf = (GAME / "build/conker.us.elf").read_bytes()
     rom = (GAME / "conker.us.bin").read_bytes()
@@ -45,12 +35,15 @@ def verify(raw, fitted, ledger, source, folder):
     assert elf[pos:pos+668] == retail
     truth = struct.unpack(">167I", retail)
     assert tuple(bound_blob(output, bindings, symbols)) == truth
-    from tools.experiments.game_damped_motion_15158684_block import verify as prove
+    from tools.experiments.game_damped_motion_15158684_block import suffix
     from tools.tests import game_damped_motion_15158684_guest as guest
     from tools.tests import game_damped_motion_15158684_native as native
 
     words = bound_blob(code, refs, symbols)
-    print(prove(words, truth))
+    assert tuple(words) == truth
+    _, writes, _, operations, swaps = suffix(words)
+    assert len(writes) == 7 and len(operations) == 27 and not swaps
+    print("167 direct words, six relocations, zero guards")
     images = [("retail", truth), ("raw", words)]
     cases = list(guest.corpus())
     assert len(cases) == 512
