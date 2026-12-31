@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game jump and swim input - 2026-12-31
+
+[Note 5202](WORKING_NOTES/5202-game-jump-schedule-20261231.md) removes 58 modifying guards from func_1505F298.
+Game has 4,501 direct matches and 62,183 rows across 745 guarded
+functions. The US total is 68,858 rows across 792 guarded functions,
+with 5,127 direct matches.
+
 ## Game scrolling texture quad - 2026-12-31
 
 [Note 5201](WORKING_NOTES/5201-game-scrolling-quad-20261231.md) removes all 43 guards from func_150D1810.

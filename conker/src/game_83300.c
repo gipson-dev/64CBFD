@@ -3632,6 +3632,10 @@ void func_1505F298(struct127 *actor, OSContPad *pad) {
     if (!D_800BE616 && wasAirborne && !actor->in_water && actor->unk13C < 101 &&
         actor->id != 150 && actor->unk31C->unk31 && !actor->unk31C->unk4E) {
         if (actor->unk31C->unk31 < 3) {
+#if defined(__sgi) && !defined(__GNUC__)
+            /* End IDO's temporary register rotation at the tail-spin gate. */
+checkTailSpinInput:
+#endif
             if ((D_800CC288 & 0x8000) && actor->unk28 > 1.0f) {
                 actor->xz_velocity *= D_8009967C;
                 blend = 6.0f;
