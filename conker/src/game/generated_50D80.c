@@ -2984,7 +2984,7 @@ s32 func_15029BB8(s32 value, s32 channel, s32 parameter, s32 time, s32 group, u8
     s32 marker;
     SequenceEvent49D30 *nextSound;
     s32 range, fadeOut, fadeIn, soundFlags;
-    s32 ticks, colorMode;
+    s32 ticks, isZeroMode;
     SequenceEvent49D30 *music;
     f32 rate, blend, interval;
     SequenceEvent49D30 *motion;
@@ -3122,20 +3122,25 @@ s32 func_15029BB8(s32 value, s32 channel, s32 parameter, s32 time, s32 group, u8
                     time;
                 if (seek)
                     colorTicks = 0;
-                colorMode = SEQ_EVENT->mode;
+                isZeroMode = SEQ_EVENT->mode == 0;
                 func_1517EE40(D_80084110[SEQ_EVENT->filter5][0], D_80084110[SEQ_EVENT->filter5][1],
-                              D_80084110[SEQ_EVENT->filter5][2], colorTicks, colorMode == 0, 0);
-                colorMode = SEQ_EVENT->mode;
-                D_800C3C8A = colorMode == 0;
+                              D_80084110[SEQ_EVENT->filter5][2], colorTicks, isZeroMode, 0);
+                /* Retail reads the mode again after applying the fade. */
+                isZeroMode = SEQ_EVENT->mode == 0;
+                D_800C3C8A = isZeroMode;
             } else if (seek) {
                 func_15023DE0(&before, &after, NULL, &afterTime, channel, SEQ_EVENT->tag, 1,
                               SEQ_EVENT->value, 1, 0, D_800C35B0[group], group);
                 if (before) {
-                    colorMode = before->mode;
+                    isZeroMode = before->mode == 0;
                     func_1517EE40(D_80084110[before->filter5][0], D_80084110[before->filter5][1],
-                                  D_80084110[before->filter5][2], 0, colorMode == 0, 0);
-                    colorMode = before->mode;
-                    D_800C3C8A = colorMode == 0;
+                                  D_80084110[before->filter5][2], 0, isZeroMode, 0);
+                    isZeroMode = before->mode == 0;
+                    D_800C3C8A = isZeroMode;
+#if defined(__sgi) && !defined(__GNUC__)
+                    /* Keep the restored fade state store before IDO sets the return value. */
+finishFadeSeek:
+#endif
                     return 1;
                 }
             }
