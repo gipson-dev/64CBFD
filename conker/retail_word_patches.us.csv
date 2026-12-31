@@ -22436,11 +22436,6 @@ generated_1D92F0,func_151AEAB4,0x198,0xAFAA0038,0xAFA90038,-,-,"Normalize proved
 generated_1D92F0,func_151AEAB4,0x1A0,0xAFB90018,0xAFB80018,-,-,"Normalize proved random trail captures, byte arguments and scheduling",,,false
 generated_1D92F0,func_151AEAB4,0x1C4,0xAFAB0040,0xAFAA0040,-,-,"Normalize proved random trail captures, byte arguments and scheduling",,,false
 generated_1D92F0,func_151AEAB4,0x1CC,0xAFA8001C,0xAFB9001C,-,-,"Normalize proved random trail captures, byte arguments and scheduling",,,false
-generated_1DD500,func_151B09BC,0x0F0,0x44802000,0xAFAA0044,-,-,Schedule owner record initialization and clear cursor setup,,,false
-generated_1DD500,func_151B09BC,0x0F4,0xAFAA0044,0x914B003B,-,-,Schedule owner record initialization and clear cursor setup,,,false
-generated_1DD500,func_151B09BC,0x0F8,0xE7A400D4,0x44802000,-,-,Schedule owner record initialization and clear cursor setup,,,false
-generated_1DD500,func_151B09BC,0x0FC,0x914B003B,0xAFA0004C,-,-,Schedule owner record initialization and clear cursor setup,,,false
-generated_1DD500,func_151B09BC,0x104,0xAFA0004C,0xE7A400D4,-,-,Schedule owner record initialization and clear cursor setup,,,false
 generated_E4070,func_150B7B40,0x0D4,0xE7BC025C,0xE7BE0258,-,-,Normalize actor burst register allocation and scheduling,,,false
 generated_E4070,func_150B7B40,0x0D8,0xE7BE0264,0xE7BC025C,-,-,Normalize actor burst register allocation and scheduling,,,false
 generated_E4070,func_150B7B40,0x0DC,0xE7B80260,0xE7B80254,-,-,Normalize actor burst register allocation and scheduling,,,false

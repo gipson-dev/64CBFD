@@ -30,20 +30,9 @@ def verify(tmp):
     raw, refs = payload(obj, NAME)
     fitted, bindings = payload(GAME / OWNER, NAME)
     assert len(raw) == len(fitted) == 460 and refs == bindings and len(refs) == 6
-    indices = [60, 61, 62, 63, 65]
-    sources = [61, 63, 60, 65, 62]
-    assert sorted(sources) == indices
+    assert raw == fitted, "Owner trail record must match directly from IDO"
     with (GAME / "retail_word_patches.us.csv").open() as table:
-        rows = [r for r in csv.DictReader(table) if r["function"] == NAME]
-    assert [int(r["offset"], 0) for r in rows] == [i * 4 for i in indices]
-    before = struct.unpack(">115I", raw)
-    ordered = list(before)
-    for row, i, j in zip(rows, indices, sources):
-        assert i * 4 not in refs and not row["insert_after"] and row["omit"] == "false"
-        assert row["expected_relocations"] == row["replacement_relocations"] == "-"
-        assert int(row["expected"], 0) == before[i] != before[j] == int(row["replacement"], 0)
-        ordered[i] = before[j]
-    assert struct.pack(">115I", *ordered) == fitted
+        assert not any(r["function"] == NAME for r in csv.DictReader(table))
 
     guest = callers.g
     rom = (GAME / "conker.us.bin").read_bytes()
@@ -57,7 +46,7 @@ def verify(tmp):
     truth = list(struct.unpack_from(">115I", rom, guest.ENTRY - 0x14FD2B50))
     code = list(bound_blob(raw, refs, symbols))
     linked = list(bound_blob(fitted, bindings, symbols))
-    assert linked == truth
+    assert code == linked == truth
     relation = proof.prove(code, truth, remap=False)
     assert relation["paths"] == 38
     print(relation, flush=True)

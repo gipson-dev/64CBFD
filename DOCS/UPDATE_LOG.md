@@ -1,5 +1,12 @@
 # Update Log
 
+## Game owner trail record - 2026-12-31
+
+[Note 5222](WORKING_NOTES/5222-game-owner-trail-record-20261231.md) removes the final five guards from createOwnerTrailRecord.
+Game has 61,699 guard rows across 744 functions. The US total is
+68,374 rows across 791 functions. All 5,919 converted functions match,
+including 5,128 that need no guards.
+
 ## Game camera neighbor and waypoint branches - 2026-12-31
 
 [Note 5221](WORKING_NOTES/5221-game-camera-branches-20261231.md) removes five modifying guards from processCameraCommands.

@@ -261,12 +261,13 @@ u8 *func_151B09BC(u8 *owner, u8 *source, s16 duration, u8 channel, s32 context) 
     if (duration == -1) chosenDuration = 300;
     else { chosenDuration = duration; countdown = 1; }
     record.owner = owner;
-    record.zero90 = 0.0f;
     record.identity = owner[0x3B];
-    /* IDO folds this jump and preserves the retail instruction order. */
-    goto clearRecordFields;
-clearRecordFields:
+    record.zero90 = 0.0f;
     record.zeroed[0] = 0;
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Keep the first clear with the owner snapshot in IDO's schedule. */
+clearRemainingRecordFields:
+#endif
     record.zeroed[1] = 0;
     record.zeroed[2] = 0;
     record.zeroed[3] = 0;
