@@ -34345,7 +34345,6 @@ game_169510,func_1513DB00,0x140,0x8C440100,0x8C430100,-,-,Normalize quad view an
 game_169510,func_1513DB00,0x148,0x10800005,0x10600005,-,-,Normalize quad view and cached vertex argument registers,,,false
 game_169510,func_1513DB00,0x14C,0x00000000,0x00602025,-,-,Normalize quad view and cached vertex argument registers,,,false
 game_169510,func_1513DB00,0x1A4,0xAFA30014,0xAFA80014,-,-,Normalize quad view and cached vertex argument registers,,,false
-game_169510,func_1513DB00,0x37C,0x00402025,0x8FA40090,-,-,Reload quad output from its just-written argument slot,,,false
 game_169510,func_1513DB00,0x3E8,0x93AF0079,0x00402025,-,-,Normalize quad blend table and texture mode load schedule and OR ordering,,,false
 game_169510,func_1513DB00,0x3EC,0x00402025,0x27A7008B,-,-,Normalize quad blend table and texture mode load schedule and OR ordering,,,false
 game_169510,func_1513DB00,0x3F8,0x000F70C0,0x93AB0079,-,-,Normalize quad blend table and texture mode load schedule and OR ordering,,,false
@@ -40339,7 +40338,7 @@ generated_F2820,func_150C56A4,0x060,0x018D7021,0x01F8C821,-,-,Normalize type46 s
 generated_F2820,func_150C56A4,0x064,0x022B8021,0x022E8021,-,-,Normalize type46 strip setup temporary registers and eye spill,,,false
 generated_F2820,func_150C56A4,0x068,0x25CF02F8,0x272902F8,-,-,Normalize type46 strip setup temporary registers and eye spill,,,false
 generated_F2820,func_150C56A4,0x06C,0xA3A900AB,0xA3AC00AB,-,-,Normalize type46 strip setup temporary registers and eye spill,,,false
-generated_F2820,func_150C56A4,0x074,0xAFAF00A4,0xAFA900A0,-,-,Normalize type46 strip setup temporary registers and eye spill,,,false
+generated_F2820,func_150C56A4,0x074,0xAFAF00A0,0xAFA900A0,-,-,Normalize type46 strip setup temporary registers and eye spill,,,false
 generated_F2820,func_150C56A4,0x078,0xAFAC0060,0xAFAF0060,-,-,Normalize type46 strip setup temporary registers and eye spill,,,false
 generated_F2820,func_150C56A4,0x090,0x24180036,0x240A0036,-,-,Normalize type46 strip setup temporary registers and eye spill,,,false
 generated_F2820,func_150C56A4,0x094,0x24190003,0x240B0003,-,-,Normalize type46 strip setup temporary registers and eye spill,,,false
@@ -40376,7 +40375,6 @@ generated_F2820,func_150C56A4,0x1EC,0x00A16025,0x00A14825,-,-,Normalize type46 s
 generated_F2820,func_150C56A4,0x1F0,0x35852CA0,0x35252CA0,-,-,Normalize type46 strip setup temporary registers and eye spill,,,false
 generated_F2820,func_150C56A4,0x1FC,0x01CF3025,0x016C3025,-,-,Normalize type46 strip setup temporary registers and eye spill,,,false
 generated_F2820,func_150C56A4,0x200,0xC6260024,0xC62A0024,-,-,Normalize type46 strip cross product scheduling and float spills,,,false
-generated_F2820,func_150C56A4,0x204,0x8FA300A4,0x8FA300A0,-,-,Normalize type46 strip cross product scheduling and float spills,,,false
 generated_F2820,func_150C56A4,0x20C,0xE7A60060,0xE7AA0058,-,-,Normalize type46 strip cross product scheduling and float spills,,,false
 generated_F2820,func_150C56A4,0x210,0xC6280018,0xC6260018,-,-,Normalize type46 strip cross product scheduling and float spills,,,false
 generated_F2820,func_150C56A4,0x214,0xC7AA0060,0xC7A40058,-,-,Normalize type46 strip cross product scheduling and float spills,,,false

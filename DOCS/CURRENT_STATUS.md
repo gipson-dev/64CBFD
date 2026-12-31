@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game quad and strip callbacks - 2026-12-31
+
+[Note 5255](WORKING_NOTES/5255-game-quad-strip-20261231.md) removes two guards from the quad and strip callbacks.
+Game has 61,425 guard rows across 741 functions. The US total is
+68,100 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game record actor mask - 2026-12-31
 
 [Note 5254](WORKING_NOTES/5254-game-record-actor-mask-20261231.md) removes two guards from dispatchPendingRecordActors.

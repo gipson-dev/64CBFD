@@ -148,8 +148,8 @@ Gfx *func_15142FBC(Gfx *, u32, u32, u8 *);
 Gfx *func_150C56A4(Gfx *gfx, void *node, s16 view) {
     Vtx *vertices;
     u8 dirty;
-    f32 *eye;
     f32 width;
+    f32 *eye;
     struct { f32 x, y, z; } segment, sight;
     f32 x, y, z;
     f32 squared;

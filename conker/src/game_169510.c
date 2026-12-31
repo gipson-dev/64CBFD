@@ -709,13 +709,18 @@ Gfx *func_1513DB00(Gfx *output, u8 *actor, s16 view) {
         if (cull & 0x8000) geometry |= G_CULL_BACK;
         if (*(u32 *)(actor + 0x58) & 0x100000) geometry |= G_LIGHTING;
         output = func_15142B7C(output, geometry | G_ZBUFFER, G_CULL_BOTH);
-        if (actor[0x18] != 0xFF) {
+        /* Isolate the optional texture bind so IDO reloads the display-list cursor. */
+        do {
+            if (actor[0x18] == 0xFF) break;
             textureWidth = (*(u32 *)(actor + 0x58) & 0x200000) ? 0 : 2;
             output = func_15142E24(output, &D_80090B60[actor[0x18]], *(s32 *)(actor + 0x20),
                                   textureWidth, 0, 0,
                                   actor[0x18], 0, NULL, &sync,
                                   (*(u32 *)(actor + 0x58) & 0x40000000) ? 0x3E : 3);
-        }
+            goto textureBound;
+textureBound:
+            ;
+        } while (0);
         output = func_15142C10(output, r2, g2, b2, a2, &sync);
         output = func_15142CF0(output, 0xF2, 0, r, g, b, a, &sync);
         output = func_1513F4E4(output, mode, &sync);
