@@ -678,7 +678,7 @@ Gfx *func_151D80C4(u8 *owner, Gfx *output, s16 view) {
         previousIndex = index;
         index--;
         point -= 28;
-        if (index < 0) {
+        if ((index < 0) != 0) {
             index = owner[0x25] - 1;
             point = records + (index * 8 - index) * 4;
         }

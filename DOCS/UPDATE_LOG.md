@@ -1,5 +1,12 @@
 # Update Log
 
+## Game record ring ribbon wrap checks - 2026-12-31
+
+[Note 5234](WORKING_NOTES/5234-game-record-ring-ribbon-wrap-20261231.md) removes two guards from the record ring ribbon renderer.
+Game has 61,618 guard rows across 743 functions. The US total is
+68,293 rows across 790 functions. All 5,919 converted functions match,
+including 5,129 that need no guards.
+
 ## Game particle ribbon wrap checks - 2026-12-31
 
 [Note 5233](WORKING_NOTES/5233-game-particle-ribbon-wrap-20261231.md) removes seven guards from drawParticleRingRibbon.
