@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Game region sampler - 2026-12-31
+
+[Note 5162](WORKING_NOTES/5162-game-region-sampler-exits-20261231.md) removes six guards from `sampleRegionBounds`.
+Game now has 63,027 rows across 748 functions. The US total is 69,911
+across 797 functions. The guard-free count remains 5,122.
+
 ## Game volume samplers - 2026-12-31
 
 [Note 5161](WORKING_NOTES/5161-game-volume-samplers-20261231.md) removes 23 guards. The trail bounds sampler now matches

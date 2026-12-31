@@ -43,7 +43,10 @@ void func_15008340(SampleRegion *region, f32 *x, f32 *z, f32 *top, f32 *bottom) 
         *z = region->z + (dz * cosine - dx * sine);
         *top = (f32)region->y + (f32)region->height;
         *bottom = region->y;
-        break;
+        /* Keep the return-address reload in each sampled exit delay slot. */
+        goto rectangleSampled;
+rectangleSampled:
+        return;
     }
     case 0: { /* Radial sample above the base. */
         f32 angle, sine, cosine, distance;
@@ -56,7 +59,9 @@ void func_15008340(SampleRegion *region, f32 *x, f32 *z, f32 *top, f32 *bottom) 
         *z = region->z - distance * sine;
         *top = (f32)region->y + (f32)region->height;
         *bottom = region->y;
-        break;
+        goto diskSampled;
+diskSampled:
+        return;
     }
     case 1: { /* Radial sample with symmetric vertical bounds. */
         f32 angle, sine, cosine, distance;
