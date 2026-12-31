@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game ring trail - 2026-12-31
+
+[Note 5264](WORKING_NOTES/5264-game-ring-trail-20261231.md) removes six guards from drawRingTrail.
+Game has 61,287 guard rows across 741 functions. The US total is
+67,962 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game oscillating particle - 2026-12-31
 
 [Note 5263](WORKING_NOTES/5263-game-oscillating-particle-20261231.md) removes eight guards from spawnOscillatingParticle.

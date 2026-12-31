@@ -32,11 +32,11 @@ def main():
         raw = payload(obj, NAME)
         code, refs = raw
         padded, bindings = payload(GAME / OWNER, NAME)
-        assert refs == bindings and native.direct_words(code) == 386
+        assert refs == bindings and native.direct_words(code) == 392
         with (GAME / 'retail_word_patches.us.csv').open() as stream:
             rows = [r for r in csv.DictReader(stream) if r['function'] == NAME]
         offsets = [i for i in range(0, len(code), 4) if code[i:i+4] != padded[i:i+4]]
-        assert len(offsets) == len(rows) == 168
+        assert len(offsets) == len(rows) == 162
         for i, row in zip(offsets, rows):
             assert int(row['offset'], 0) == i and row['omit'] == 'false'
             assert not row['insert_after'] and not row['insert_after_relocations']
@@ -54,7 +54,7 @@ def main():
         assert linked == elf[start:start+len(code)] == rom[0x189BA4:0x18A44C]
         guest.compare(rom, struct.pack('>554I', *bound_blob(*raw, symbols, elf_order=True)))
         native.check(GAME / SOURCE, GAME)
-        print('386 direct words, 168 guards, 1024 guest cases, texture mutation and native profiles passed')
+        print('392 direct words, 162 guards, 1024 guest cases, texture mutation and native profiles passed')
 
 
 if __name__ == '__main__':

@@ -181,7 +181,7 @@ Gfx *func_1515C6F4(RingMotionOwner *owner, Gfx *out, s16 view) {
     s32 index, previous;
     RingMotionXYZ *eye;
     RingMotionPoint *points;
-    f32 dx, dy, dz, cx, cy, cz, square, scale;
+    f32 xDeltaOrScale, dy, dz, cx, cy, cz, square, scale;
     f32 x, y;
     s16 er, eg, eb, ea, pr, pg, pb, pa;
     f32 z;
@@ -234,12 +234,12 @@ selectPreviousSample:
     x = current.x - eye->x;
     y = current.y - eye->y;
     z = current.z - eye->z;
-    dx = current.x - next.x;
+    xDeltaOrScale = current.x - next.x;
     dy = current.y - next.y;
     dz = current.z - next.z;
     cx = dy * z - y * dz;
-    cy = dz * x - z * dx;
-    cz = dx * y - x * dy;
+    cy = dz * x - z * xDeltaOrScale;
+    cz = xDeltaOrScale * y - x * dy;
     square = cx * cx + cy * cy + cz * cz;
     if (square == 0.0f) {
         cx = 0.0f;
@@ -280,22 +280,23 @@ selectPreviousSample:
         x = next.x - eye->x;
         y = next.y - eye->y;
         z = next.z - eye->z;
-        dx = current.x - next.x;
+        xDeltaOrScale = current.x - next.x;
         dy = current.y - next.y;
         dz = current.z - next.z;
         cx = dy * z - y * dz;
-        cy = dz * x - z * dx;
-        cz = dx * y - x * dy;
+        cy = dz * x - z * xDeltaOrScale;
+        cz = xDeltaOrScale * y - x * dy;
         square = cx * cx + cy * cy + cz * cz;
         if (square == 0.0f) {
             cx = 0.0f;
             cy = 0.0f;
             cz = 0.0f;
         } else {
-            scale = parameters->decayValue / sqrtf(square);
-            cx = cx * scale;
-            cy = cy * scale;
-            cz = cz * scale;
+            /* The cross product has consumed the X delta. */
+            xDeltaOrScale = parameters->decayValue / sqrtf(square);
+            cx = cx * xDeltaOrScale;
+            cy = cy * xDeltaOrScale;
+            cz = cz * xDeltaOrScale;
         }
         alpha = (parameters->lifetimeLimit * fade) >> 8;
         v->v.ob[0] = next.x + cx;
