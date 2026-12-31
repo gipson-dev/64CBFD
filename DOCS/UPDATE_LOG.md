@@ -1,5 +1,11 @@
 # Update Log
 
+## Game volume samplers - 2026-12-31
+
+[Note 5161](WORKING_NOTES/5161-game-volume-samplers-20261231.md) removes 23 guards. The trail bounds sampler now matches
+directly, leaving 748 guarded Game functions and 63,033 Game rows.
+The US total is 69,917 rows across 797 functions, with 5,122 guard-free matches.
+
 ## Actor switch exits - 2026-12-31
 
 [Note 5160](WORKING_NOTES/5160-game-actor-switch-exits-20261231.md) removes 17 scheduling guards from two Game switches.

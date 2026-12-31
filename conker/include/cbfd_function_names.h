@@ -72,6 +72,8 @@
 #define func_15049CB8 matrixToQuaternion
 #define func_15194BF0 dispatchActorReaction
 #define func_15194FF4 notifyTargetAndCreatePreset
+#define func_151432BC sampleTrailVolumeBounds
+#define func_1514470C sampleDescriptorPosition
 #define func_1503D804 copyVertexTextureCoordinates
 #define func_1507F454 advancePlayerSequence
 #define func_1509BA04 dispatchScriptNodes

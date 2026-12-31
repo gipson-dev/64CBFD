@@ -786,10 +786,13 @@ void func_151432BC(TrailBounds151432BC *bounds, f32 *x, f32 *z, f32 *top, f32 *b
         *z = (bounds->z + (zOffset - (tmp.localX * tmp.axisSin)));
         *top = (bounds->y + bounds->height);
         *bottom = bounds->y;
-        break;
+        /* IDO restores ra in the branch delay slot. */
+        goto rectangleSampled;
+rectangleSampled:
+        return;
     case 0:
         /* The radial volume extends up from the base. */
-        tmp.radialAngle = func_150ADA20();
+        tmp.radialAngle = func_150ADA20() & 0xff;
         tmp.radialSin = func_151423D8(tmp.radialAngle - 64);
         tmp.radialCos = func_151423D8(tmp.radialAngle);
         extent = func_150ADA68() * bounds->radiusX;
@@ -797,10 +800,12 @@ void func_151432BC(TrailBounds151432BC *bounds, f32 *x, f32 *z, f32 *top, f32 *b
         *z = (bounds->z - (extent * tmp.radialSin));
         *top = (bounds->y + bounds->height);
         *bottom = bounds->y;
-        break;
+        goto radiusSampled;
+radiusSampled:
+        return;
     case 1:
         /* Extend equally above and below the center. */
-        tmp.centeredAngle = func_150ADA20();
+        tmp.centeredAngle = func_150ADA20() & 0xff;
         tmp.centeredSin = func_151423D8(tmp.centeredAngle - 64);
         tmp.centeredCos = func_151423D8(tmp.centeredAngle);
         extent = func_150ADA68() * (f32) bounds->radiusX;
@@ -1217,8 +1222,7 @@ f32 func_1514462C(struct134 *arg0) {
     return ret;
 }
 void func_1514470C(void *descriptor, void *output) {
-    /* Depth is only needed in box mode. The other paths reuse it for
-     * the original X coordinate or the angular period. */
+    /* Disk mode reuses depth for the original X coordinate. */
     f32 depthOrTemp, height, width;
     f32 coefficient24, coefficient28, coefficient2C, coefficient30;
     width = *(s16 *)((u8 *)descriptor + 6);
@@ -1256,7 +1260,10 @@ void func_1514470C(void *descriptor, void *output) {
             ((f32 *)output)[0] = *(s16 *)((u8 *)descriptor + 0) + x;
             ((f32 *)output)[1] = *(s16 *)((u8 *)descriptor + 2) + y;
             ((f32 *)output)[2] = *(s16 *)((u8 *)descriptor + 4) + z;
-            break;
+            /* IDO restores ra in the branch delay slot. */
+            goto boxSampled;
+boxSampled:
+            return;
         }
         /* Sample a disk and independent vertical offset. */
         case 0: {
@@ -1284,9 +1291,11 @@ void func_1514470C(void *descriptor, void *output) {
             ((f32 *)output)[0] = *(s16 *)((u8 *)descriptor + 0) + x;
             ((f32 *)output)[1] = *(s16 *)((u8 *)descriptor + 2) + y;
             ((f32 *)output)[2] = *(s16 *)((u8 *)descriptor + 4) + z;
-            break;
+            goto diskSampled;
+diskSampled:
+            return;
         }
-        /* Fetch the angular period after the last random draw. */
+        /* Sphere mode reuses height for the period after the last draw. */
         case 1: {
             vertex point;
             f32 radius;
@@ -1295,8 +1304,8 @@ void func_1514470C(void *descriptor, void *output) {
             angle0 = func_150ADA68();
             angle1 = func_150ADA68();
             radius = func_150ADA68();
-            depthOrTemp = D_800A56A0;
-            func_151436B4(angle0 * depthOrTemp, angle1 * depthOrTemp, radius * width, &point);
+            height = D_800A56A0;
+            func_151436B4(angle0 * height, angle1 * height, radius * width, &point);
             ((f32 *)output)[0] = *(s16 *)((u8 *)descriptor + 0) + point.x;
             ((f32 *)output)[1] = *(s16 *)((u8 *)descriptor + 2) + point.y;
             ((f32 *)output)[2] = *(s16 *)((u8 *)descriptor + 4) + point.z;

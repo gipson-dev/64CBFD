@@ -34189,19 +34189,6 @@ generated_1FA770,func_151D014C,0x74C,0xE7B000E0,0xE7AE00E0,-,-,Align ribbon inte
 generated_1FA770,func_151D014C,0x750,0xE7AE00E4,0xE7AC00E4,-,-,Align ribbon integer and floating register assignments,,,false
 generated_1FA770,func_151D014C,0x754,0x1657FF2F,0x1657FF2D,-,-,Retarget the ribbon normalization join or loop entry,,,false
 generated_1FA770,func_151D014C,0x758,0xE7AA00D8,0xE7A800D4,-,-,Align private length amplitude and progress stack slots,,,false
-game_16EE20,func_151432BC,0x028,0x11C00089,0x11C0008A,-,-,Account for the earlier return address restores,,,false
-game_16EE20,func_151432BC,0x030,0x11C100B8,0x11C100BA,-,-,Account for the earlier return address restores,,,false
-game_16EE20,func_151432BC,0x0AC,0x100000CB,0x100000CD,-,-,Account for the earlier return address restores,,,false
-game_16EE20,func_151432BC,0x248,0x10000064,0xE56A0000,-,-,Finish the lower bound store before the return branch,,,false
-game_16EE20,func_151432BC,0x24C,0xE56A0000,0x10000066,-,-,Restore the shared return address in the branch delay slot,0x8FBF001C,-,false
-game_16EE20,func_151432BC,0x25C,0x2484FFC0,0xA3A4003B,-,-,Save the radial angle before subtracting a quarter turn,,,false
-game_16EE20,func_151432BC,0x260,0x308C00FF,0x2484FFC0,-,-,Save the radial angle before subtracting a quarter turn,,,false
-game_16EE20,func_151432BC,0x264,0xA3A2003B,0x308C00FF,-,-,Save the radial angle before subtracting a quarter turn,,,false
-game_16EE20,func_151432BC,0x30C,0x10000033,0xE5A40000,-,-,Finish the lower bound store before the return branch,,,false
-game_16EE20,func_151432BC,0x310,0xE5A40000,0x10000034,-,-,Restore the shared return address in the branch delay slot,0x8FBF001C,-,false
-game_16EE20,func_151432BC,0x320,0x2484FFC0,0xA3A4002B,-,-,Save the radial angle before subtracting a quarter turn,,,false
-game_16EE20,func_151432BC,0x324,0x308E00FF,0x2484FFC0,-,-,Save the radial angle before subtracting a quarter turn,,,false
-game_16EE20,func_151432BC,0x328,0xA3A2002B,0x308E00FF,-,-,Save the radial angle before subtracting a quarter turn,,,false
 generated_18A8F0,func_1515E888,0x150,0xC7A6005C,0xC7A60064,-,-,Schedule independent point light coordinate conversions and squared distance,,,false
 generated_18A8F0,func_1515E888,0x160,0x44904000,0x44924000,-,-,Schedule independent point light coordinate conversions and squared distance,,,false
 generated_18A8F0,func_1515E888,0x17C,0x44914000,0x44904000,-,-,Schedule independent point light coordinate conversions and squared distance,,,false
@@ -40603,20 +40590,10 @@ generated_13D350,func_15111AF4,0x704,0x15180003,0x15380003,-,-,Preserve axis and
 generated_13D350,func_15111AF4,0x710,0x24090079,0x24080079,-,-,Preserve axis and face coordinate register assignment,,,false
 generated_13D350,func_15111AF4,0x74C,0x44883000,0x44893000,-,-,Preserve axis and face coordinate register assignment,,,false
 generated_13D350,func_15111AF4,0x7F0,0xAFA90030,0xAFA80030,-,-,Preserve axis and face coordinate register assignment,,,false
-game_16EE20,func_1514470C,0x06C,0x1320004F,0x13200050,-,-,Schedule final Z stores before the exit branches and preload saved RA in both delay slots,,,false
-game_16EE20,func_1514470C,0x074,0x1321008D,0x1321008F,-,-,Schedule final Z stores before the exit branches and preload saved RA in both delay slots,,,false
-game_16EE20,func_1514470C,0x0BC,0x100000A3,0x100000A5,-,-,Schedule final Z stores before the exit branches and preload saved RA in both delay slots,,,false
-game_16EE20,func_1514470C,0x1A4,0x10000069,0xE6240008,-,-,Schedule final Z stores before the exit branches and preload saved RA in both delay slots,,,false
-game_16EE20,func_1514470C,0x1A8,0xE6240008,0x1000006B,-,-,Schedule final Z stores before the exit branches and preload saved RA in both delay slots,0x8FBF001C,-,false
-game_16EE20,func_1514470C,0x2A4,0x10000029,0xE6240008,-,-,Schedule final Z stores before the exit branches and preload saved RA in both delay slots,,,false
-game_16EE20,func_1514470C,0x2A8,0xE6240008,0x1000002A,-,-,Schedule final Z stores before the exit branches and preload saved RA in both delay slots,0x8FBF001C,-,false
-game_16EE20,func_1514470C,0x2B8,0xE7A0002C,0xE7A00028,-,-,Move spherical sample spills down one word and carry the period in F16,,,false
-game_16EE20,func_1514470C,0x2C0,0xE7A00030,0xE7A0002C,-,-,Move spherical sample spills down one word and carry the period in F16,,,false
-game_16EE20,func_1514470C,0x2C8,0xC4320000,0xC4300000,R_MIPS_LO16:D_800A56A0,R_MIPS_LO16:D_800A56A0,Move spherical sample spills down one word and carry the period in F16,,,false
-game_16EE20,func_1514470C,0x2CC,0xC7A8002C,0xC7A80028,-,-,Move spherical sample spills down one word and carry the period in F16,,,false
-game_16EE20,func_1514470C,0x2D0,0xC7AA0030,0xC7AA002C,-,-,Move spherical sample spills down one word and carry the period in F16,,,false
-game_16EE20,func_1514470C,0x2D8,0x46124302,0x46104302,-,-,Move spherical sample spills down one word and carry the period in F16,,,false
-game_16EE20,func_1514470C,0x2E0,0x46125382,0x46105382,-,-,Move spherical sample spills down one word and carry the period in F16,,,false
+game_16EE20,func_1514470C,0x2C0,0xE7A0002C,0xE7A00028,-,-,Move the two spherical sample spills down one word,,,false
+game_16EE20,func_1514470C,0x2C8,0xE7A00030,0xE7A0002C,-,-,Move the two spherical sample spills down one word,,,false
+game_16EE20,func_1514470C,0x2D4,0xC7A8002C,0xC7A80028,-,-,Move the two spherical sample spills down one word,,,false
+game_16EE20,func_1514470C,0x2D8,0xC7AA0030,0xC7AA002C,-,-,Move the two spherical sample spills down one word,,,false
 generated_6E770,func_150428D4,0x078,0x92420000,0x92440000,-,-,Keep the zero-extended byte in A0 and carry its copy in V0 through the control test,0x00801025,-,false
 generated_6E770,func_150428D4,0x088,0x10000082,0x10000081,-,-,Keep the zero-extended byte in A0 and carry its copy in V0 through the control test,,,false
 generated_6E770,func_150428D4,0x094,0x304400FF,0x00000000,-,-,Keep the zero-extended byte in A0 and carry its copy in V0 through the control test,,,false
