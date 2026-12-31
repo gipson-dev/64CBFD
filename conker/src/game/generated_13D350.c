@@ -1402,8 +1402,7 @@ scanActors:
                         }
                     }
                 }
-                record = D_800DBEF4 + recordIndex * 0xA0;
-                record[0x4F] &= ~0x8C;
+                (D_800DBEF4 + recordIndex * 0xA0)[0x4F] &= ~0x8C;
             }
             recordIndex++;
         } while (recordIndex < D_800DBEF0);

@@ -1,5 +1,12 @@
 # Update Log
 
+## Game pending record actors - 2026-12-31
+
+[Note 5266](WORKING_NOTES/5266-game-pending-record-actors-20261231.md) removes seven guards from dispatchPendingRecordActors.
+Game has 61,276 guard rows across 741 functions. The US total is
+67,951 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game route selection - 2026-12-31
 
 [Note 5265](WORKING_NOTES/5265-game-route-selection-20261231.md) removes four guards from selectActorRouteDestination.
