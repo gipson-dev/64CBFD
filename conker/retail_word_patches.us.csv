@@ -16461,16 +16461,11 @@ game_A28B0,func_1507AA48,0x238,0x01034821,0x01035021,-,-,Close heading-selector 
 game_A28B0,func_1507AA48,0x240,0xA4490076,0xA44A0076,-,-,Close heading-selector unsigned conversion schedule and register roles,,,false
 game_A28B0,func_1507AA48,0x24C,0x944A007A,0x9449007A,-,-,Close heading-selector unsigned conversion schedule and register roles,,,false
 game_A28B0,func_1507AA48,0x250,0xA44A0076,0xA4490076,-,-,Close heading-selector unsigned conversion schedule and register roles,,,false
-game_A28B0,func_150768DC,0x060,0x0331A823,0x0331F023,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x064,0x02A1001A,0x03C1001A,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x074,0x0000A812,0x0000F012,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x07C,0x3C160000,0x3C150000,R_MIPS_HI16:D_800D1891,R_MIPS_HI16:D_800D1891,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x084,0x26D60000,0x26B50000,R_MIPS_LO16:D_800D1891,R_MIPS_LO16:D_800D1891,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x090,0x241E0019,0x24160019,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x0C0,0x5275003A,0x527E003A,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x0C8,0x92CE0000,0x92AE0000,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x1AC,0x167EFFBA,0x1676FFBA,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
-game_A28B0,func_150768DC,0x240,0xA0550222,0xA05E0222,-,-,Normalize proximity-cone register allocation and commutative operand roles,,,false
+game_A28B0,func_150768DC,0x078,0x3C160000,0x3C170000,R_MIPS_HI16:D_800D1C90,R_MIPS_HI16:D_800D1C90,Normalize proximity-cone table base and loop bound register allocation,,,false
+game_A28B0,func_150768DC,0x088,0x26D60000,0x26F70000,R_MIPS_LO16:D_800D1C90,R_MIPS_LO16:D_800D1C90,Normalize proximity-cone table base and loop bound register allocation,,,false
+game_A28B0,func_150768DC,0x090,0x24170019,0x24160019,-,-,Normalize proximity-cone table base and loop bound register allocation,,,false
+game_A28B0,func_150768DC,0x140,0x02C94021,0x02E94021,-,-,Normalize proximity-cone table base and loop bound register allocation,,,false
+game_A28B0,func_150768DC,0x1AC,0x1677FFBA,0x1676FFBA,-,-,Normalize proximity-cone table base and loop bound register allocation,,,false
 game_83300,func_1505A3A8,0x020,0x46007382,0x4600A502,-,-,Normalize two independent motion-rate multiplies,,,false
 game_83300,func_1505A3A8,0x028,0x4600A502,0x46007382,-,-,Normalize two independent motion-rate multiplies,,,false
 game_2DDF0,func_15000940,0x30,0x3C190000,0x3C180000,R_MIPS_HI16:D_800A2CD0,R_MIPS_HI16:D_800A2CD0,"Normalize closed palette cursor register roles, invariant end addresses and equivalent pointer-update schedule",,,false

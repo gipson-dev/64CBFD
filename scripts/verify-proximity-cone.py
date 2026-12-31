@@ -39,11 +39,11 @@ def main():
         raise ValueError("Unexpected compiler extent or relocation count")
     delta = {i for i in range(0, SIZE, 4)
              if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)}
-    # IDO assigns own index, ID policy and loop bound to s5, s6 and fp.
-    # Only these register fields may change. Keep saves and restores fixed.
-    fields = {24: (11,), 25: (21,), 29: (11,), 31: (16,), 33: (21, 16),
-              36: (16,), 48: (16,), 50: (21,), 107: (16,), 144: (16,)}
-    rename = {21: 30, 22: 21, 30: 22}
+    # IDO swaps the definition table base and loop bound between s6 and s7.
+    fields = {30: (16,), 34: (21, 16), 36: (16,), 80: (21,), 107: (16,)}
+    rename = {22: 23, 23: 22}
+    if delta != {4 * index for index in fields}:
+        raise ValueError("Unexpected cone register difference set")
     words = struct.unpack(">160I", raw)
     if words[0] != 0x27BDFFA8:
         raise ValueError("Unexpected search frame")

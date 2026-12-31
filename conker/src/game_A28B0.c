@@ -557,6 +557,8 @@ void func_150768DC(void) {
                             D_800D154C->unkA8 = index + 0x80;
                             closest = distance;
                         }
+                        /* End the distance test here to keep the own-slot index in fp. */
+                        continue;
                     }
                 }
             }

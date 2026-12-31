@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game proximity cone - 2026-12-31
+
+[Note 5244](WORKING_NOTES/5244-game-proximity-cone-20261231.md) removes five guards from selectNearestActorInCone.
+Game has 61,532 guard rows across 741 functions. The US total is
+68,207 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game palette phase loop - 2026-12-31
 
 [Note 5243](WORKING_NOTES/5243-game-palette-phase-loop-20261231.md) removes 24 guards from updateActorTexturesAndPalettes.
