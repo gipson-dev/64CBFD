@@ -42,7 +42,7 @@ static void func_1001263C(int seq,int level,int mask){
 static void func_151F2D6C(int x,int y){bad |= x!=45 || y!=(D_800D3840==4?78:0); events+=2;}
 static void func_151F2BA8(void){events+=3;}
 static s32 func_150ADA20(void){events=1; return value;}
-static u16 func_10010FFC(s32 x,s32 id,u16 v,s16 y,u8 z,void *ptr){
+static u16 func_10010FFC(u16 x,s32 id,u16 v,s16 y,u8 z,void *ptr){
     bad |= x || id!=0x444+(value&3) || v!=24000 || y || z || ptr!=c || events!=1;
     events=2; return 1;
 }

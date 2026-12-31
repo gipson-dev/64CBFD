@@ -636,6 +636,7 @@
 #define func_150DCEA0 updateEffectTrail
 
 #define func_151994B8 createPairedEffect
+#define func_10010FFC dispatchActorSound
 #define func_10010E78 dispatchPositionalSound
 
 #define func_150C9DC4 emitRingSprite

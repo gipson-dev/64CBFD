@@ -1078,37 +1078,38 @@ u16 func_10010E78(u16 arg0, s32 arg1, u16 arg2, s16 arg3, u8 arg4, s32 arg5, s16
 u16 func_10010F88(s32 arg0, u16 arg1, s16 arg2, u8 arg3, s32 arg4, s16 arg5, s16 arg6, s16 arg7, s16 arg8, s16 arg9) {
     return func_10010E78(0, arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9);
 }
-u16 func_10010FFC(s32 arg0, s32 arg1, u16 arg2, s16 arg3, u8 arg4, struct127 *arg5) {
+u16 func_10010FFC(u16 handle, s32 soundId, u16 volume, s16 pitch, u8 effect, void *object) {
+    struct127 *actor = object;
     f32 scale;
 
-    arg0 &= 0xFFFF;
-
-    if ((arg5 == NULL) || (arg5->interaction_state == 0)) {
+    if ((actor == NULL) || (actor->interaction_state == 0)) {
         return 0;
     }
 
-    if (arg5->camera != NULL) {
-        return func_10010BE8(arg0, arg1, arg2, 0x40, arg3, arg4, D_80041FD9);
-    }
-
-    arg2 = ((arg2 + arg2) + arg2) >> 2;
-    if (arg5->id != 0xFF) {
-        scale = (u16)D_800D1C90[arg5->id]->unkE * arg5->xz_scale;
+    if (actor->camera != NULL) {
+        handle = func_10010BE8(handle, soundId, volume, 0x40, pitch, effect, D_80041FD9);
     } else {
-        scale = 0.0f;
-    }
+        /* Non-camera sounds use three quarters of the volume and a size-based range. */
+        volume = ((volume + volume) + volume) >> 2;
+        if (actor->id != 0xFF) {
+            scale = (u16)D_800D1C90[actor->id]->unkE * actor->xz_scale;
+        } else {
+            scale = 0.0f;
+        }
 
-    if (scale > 256.0f) {
-        scale = 1.0f;
-    } else if (scale < 80.0f) {
-        scale = 0.3125f;
-    } else {
-        scale *= 0.00390625f;
-    }
+        if (scale > 256.0f) {
+            scale = 1.0f;
+        } else if (scale < 80.0f) {
+            scale = 0.3125f;
+        } else {
+            scale *= 0.00390625f;
+        }
 
-    return func_10010E78(arg0, arg1, arg2, arg3, arg4, 0,
-                         arg5->x_position, arg5->y_position, arg5->z_position,
-                         500, (s32)(2000.0f * scale) + 501);
+        handle = func_10010E78(handle, soundId, volume, pitch, effect, 0,
+                               actor->x_position, actor->y_position, actor->z_position,
+                               500, (s32)(2000.0f * scale) + 501);
+    }
+    return handle;
 }
 
 void func_100111C8(u16 arg0) {

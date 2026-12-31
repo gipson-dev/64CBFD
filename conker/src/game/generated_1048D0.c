@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "game/actor_sound.h"
 #include "game/actor_launch.h"
 
 extern s32 D_800BE9E4;
@@ -172,7 +173,6 @@ extern void func_1505327C(RideActor *, f32, f32, s32, s32);
 extern void func_15058EA4(RideActor *, f32, f32, f32, f32, f32, f32);
 extern void func_1506B100(s32, f32, f32);
 extern void func_100109D0(RideActor *);
-extern void func_10010FFC(s32, s32, s32, s32, s32, RideActor *);
 extern s32 func_100107F8(RideActor *);
 extern void func_10010154(s32, RideActor *, s32, s32, s32);
 extern void func_1001091C(RideActor *, s32);

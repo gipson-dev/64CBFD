@@ -1,12 +1,12 @@
 #include "game/angular_trail.h"
 #include <ultra64.h>
+#include "game/actor_sound.h"
 #include "structs.h"
 void func_151D9B8C(u8, f32, u8, s16 *, f32 *, s16, u8, u8, u8, u8, s32);
 void func_151DAB58(u8, f32, u8, void *, u8, u8, s32);
 
 extern f32 D_800A9D70;
 s32 func_15045800(f32 *, u16, f32, void *);
-u16 func_10010FFC(s32, s32, u16, s16, u8, void *);
 extern f32 D_800A9D84, D_800A9D88;
 f32 func_150ADA68(void);
 void *func_151AE984(void *, f32, f32, f32, u8, u8);

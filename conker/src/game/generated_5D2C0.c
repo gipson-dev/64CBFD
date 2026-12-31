@@ -1,6 +1,6 @@
 #include <ultra64.h>
+#include "game/actor_sound.h"
 s32 func_150ADA20(void);
-u16 func_10010FFC(s32, s32, u16, s16, u8, void *);
 void func_100111C8(u16);
 extern u8 D_800BE616;
 void func_1508B20C(f32, f32, f32, f32);

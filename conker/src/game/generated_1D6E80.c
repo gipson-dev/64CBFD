@@ -1,5 +1,6 @@
 #include "game/angular_trail.h"
 #include <ultra64.h>
+#include "game/actor_sound.h"
 #include "structs.h"
 #include "game/emitter.h"
 extern f32 D_800A8FEC;
@@ -7,7 +8,6 @@ void func_151AA264(u8 *, f32 *);
 void func_151ABE00(u8 *);
 extern f32 D_800A8F78, D_800A8F84, D_800A8F88;
 extern f32 D_800A8F7C;
-u16 func_10010FFC(s32, s32, u16, s16, u8, void *);
 extern f32 D_800A8F90;
 
 extern f32 D_800A8F8C;

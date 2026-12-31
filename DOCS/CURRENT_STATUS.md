@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Init actor sound dispatch - 2026-12-31
+
+[Note 5191](WORKING_NOTES/5191-init-actor-sound-dispatch-20261231.md) removes all 104 modifying guards from func_10010FFC.
+Init has 445 direct matches and 6,710 rows across 47 guarded functions.
+Overall, 5,125 functions are guard-free and 794 use 69,063 rows.
+
 ## Game particle ring stride - 2026-12-31
 
 [Note 5190](WORKING_NOTES/5190-game-particle-ring-stride-20261231.md) removes one modifying guard from func_15199A10.

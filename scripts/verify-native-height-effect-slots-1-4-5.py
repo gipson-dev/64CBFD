@@ -40,7 +40,7 @@ void func_151ABE40(f32 *v, void *result, s32 kind, u8 category, s32 id) {
        result!=request+52 || kind!=(slot==1?3:2) || category!=(mutate?77:2) || id!=(mutate?255:3)) failed=2;
     calls=12;
 }
-u16 func_10010FFC(s32 zero,s32 category,u16 code,s16 d,u8 e,void *actor) {
+u16 func_10010FFC(u16 zero,s32 category,u16 code,s16 d,u8 e,void *actor) {
     if(calls!=12 || zero || category!=(slot==5?8:17) || code!=(slot==5?0x6978:0x5208) ||
        d || e || actor!=original) failed=3;
     calls=123;
