@@ -47489,14 +47489,12 @@ generated_20AE20,func_151DF574,0x72C,0x3C010000,0x3C010000,R_MIPS_HI16:.data,R_M
 generated_20AE20,func_151DF574,0x734,0xA038000C,0xA038000C,R_MIPS_LO16:.data,R_MIPS_LO16:D_8008FF24,Bind chapter selector local state to retail data,,,false
 generated_20AE20,func_151DF574,0x738,0x816B0004,0x816B0004,R_MIPS_LO16:.data,R_MIPS_LO16:D_8008FF24,Bind chapter selector local state to retail data,,,false
 generated_1AC2F0,func_1517FB9C,0xB4,0xAFB80044,0xAFB8004C,-,-,Normalize reflected overlay stack spill locations,,,false
-generated_1AC2F0,func_1517FB9C,0x3FC,0xAFB9004C,0xAFB90050,-,-,Normalize reflected overlay stack spill locations,,,false
 generated_1AC2F0,func_1517FB9C,0x440,0xAFAE0004,0xAFAE0008,-,-,Normalize reflected overlay stack spill locations,,,false
 generated_1AC2F0,func_1517FB9C,0x464,0xE7AA0040,0xE7AA0044,-,-,Normalize reflected overlay stack spill locations,,,false
 generated_1AC2F0,func_1517FB9C,0x520,0xC7A60040,0xC7A60044,-,-,Normalize reflected overlay stack spill locations,,,false
 generated_1AC2F0,func_1517FB9C,0x57C,0xAFA50008,0xAFA50040,-,-,Normalize reflected overlay stack spill locations,,,false
 generated_1AC2F0,func_1517FB9C,0x584,0xAFA50008,0xAFA50040,-,-,Normalize reflected overlay stack spill locations,,,false
 generated_1AC2F0,func_1517FB9C,0x6C0,0xAFA40000,0xAFA40004,-,-,Normalize reflected overlay stack spill locations,,,false
-generated_1AC2F0,func_1517FB9C,0x6CC,0x8FAF004C,0x8FAF0050,-,-,Normalize reflected overlay stack spill locations,,,false
 generated_1AC2F0,func_1517FB9C,0x6D4,0x8FAE0044,0x8FAE004C,-,-,Normalize reflected overlay stack spill locations,,,false
 generated_1AC2F0,func_1517FB9C,0x844,0x8FB80000,0x8FB80004,-,-,Normalize reflected overlay stack spill locations,,,false
 generated_1AC2F0,func_1517FB9C,0x848,0x8FAF0004,0x8FAF0008,-,-,Normalize reflected overlay stack spill locations,,,false

@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game reflected overlay spill - 2026-12-31
+
+[Note 5224](WORKING_NOTES/5224-game-reflected-overlay-spill-20261231.md) removes two guards from emitReflectedTextureRectangles.
+Game has 61,691 guard rows across 744 functions. The US total is
+68,366 rows across 791 functions. All 5,919 converted functions match,
+including 5,128 that need no guards.
+
 ## Game keyboard row clamp - 2026-12-31
 
 [Note 5223](WORKING_NOTES/5223-game-keyboard-row-clamp-20261231.md) removes six guards from updateAndDrawCheatKeyboard.

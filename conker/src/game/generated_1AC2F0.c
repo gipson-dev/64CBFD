@@ -346,9 +346,9 @@ Gfx *func_1517FB9C(Gfx *commands, s32 size, s32 textureSize, f32 gapX, f32 gapY,
     /* The low five bits of each origin compensate for subpixel positioning. */
     y = cy + gapY;
     x = cx + gapX;
-    bottom = cy + gapY + size;
-    right = cx + gapX + size;
     s = (s32)(x * 32.0f) & 31;
+    right = cx + gapX + size;
+    bottom = cy + gapY + size;
     t = (s32)(y * 32.0f) & 31;
     /* The SDK uses the low 16 bits as a signed texture derivative. */
     ratio = (f32)textureSize / size;
