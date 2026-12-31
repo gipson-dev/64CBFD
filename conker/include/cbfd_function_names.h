@@ -1555,5 +1555,6 @@
 #define func_1513CFE4 updateDualCallbackAnimation
 #define func_151DB5D0 spawnOscillatingParticle
 #define func_151D1C98 drawTexturedTrail
+#define func_151408A4 buildViewFacingBillboard
 
 #endif

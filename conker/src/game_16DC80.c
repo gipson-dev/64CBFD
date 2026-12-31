@@ -184,9 +184,9 @@ reject:
     widthFactor = width * factor;
     heightFactor = height * (factor * inverse);
     upX = -delta[0] * delta[1] * heightFactor;
-    upZ = -delta[2] * delta[1] * heightFactor;
     upY = height * horizontal * inverse;
     sideX = -delta[2] * widthFactor;
+    upZ = -delta[2] * delta[1] * heightFactor;
     sideZ = -delta[0] * widthFactor;
     cursor->v.ob[0] = upX + sideX + centerX;
     cursor->v.ob[1] = top = upY + centerY[0];

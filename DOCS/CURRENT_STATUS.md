@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game billboard axes - 2026-12-31
+
+[Note 5270](WORKING_NOTES/5270-game-billboard-axes-20261231.md) removes 14 guards from buildViewFacingBillboard.
+Game has 61,216 guard rows across 741 functions. The US total is
+67,891 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game camera ribbon vectors - 2026-12-31
 
 [Note 5269](WORKING_NOTES/5269-game-camera-ribbon-vectors-20261231.md) removes 24 guards from drawCameraFacingRingRibbon.
