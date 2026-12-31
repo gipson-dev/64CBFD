@@ -1,5 +1,11 @@
 # Update Log
 
+## Game actor burst - 2026-12-31
+
+[Note 5171](WORKING_NOTES/5171-game-actor-bound-burst-profile-20261231.md) removes three guards and one associated insertion.
+Game has 62,754 rows across 748 functions. The US total is 69,638
+across 797 functions, with 5,122 guard-free matches.
+
 ## Game surface effect and animated quad - 2026-12-31
 
 [Note 5170](WORKING_NOTES/5170-game-surface-effect-and-quad-profiles-20261231.md) removes 22 guards. Game has 62,757 rows across

@@ -217,6 +217,8 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_E4070.c.o: private RETAIL_PAIRED_FUNCTION
 # Keep the slot table and its loop bound paired with their own low addends.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_E4070.c.o: private RETAIL_ORDERED_FUNCTIONS := func_150B6D34
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_E4070.c.o: private RETAIL_PAIR_FLAGS := -O2
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_E4070.c.o: private RETAIL_BRANCH_FUNCTION := func_150B7B40
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_E4070.c.o: private RETAIL_BRANCH_FLAGS := $(RETAIL_PRIMARY_FLAGS) -Wo,-rege,7
 # The two class 53 command tables share a pool at offsets 0 and 0x30.
 $(BUILD_DIR)/$(SRC_DIR)/game_18D770.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A6A18_game
 $(BUILD_DIR)/$(SRC_DIR)/game_36680.c.o: RETAIL_RODATA_SYMBOL := jtbl_80095B78_game
