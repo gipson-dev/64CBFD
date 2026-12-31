@@ -43080,18 +43080,15 @@ generated_1CA420,func_1519D9F4,0x03C,0x92260025,0x922F0025,-,-,Align particle fa
 generated_1CA420,func_1519D9F4,0x048,0x00067940,0x000FC140,-,-,Align particle fade cursor and stride registers,,,false
 generated_1CA420,func_1519D9F4,0x050,0x25E600A0,0x270600A0,-,-,Align particle fade cursor and stride registers,,,false
 generated_1CA420,func_1519D9F4,0x058,0x24180001,0x24190001,-,-,Align particle fade cursor and stride registers,,,false
-generated_1CA420,func_1519D9F4,0x06C,0x8E330094,0x8E320094,-,-,Align particle fade cursor and stride registers,,,false
 generated_1CA420,func_1519D9F4,0x070,0xA3B80095,0xA3B90095,-,-,Align particle fade cursor and stride registers,,,false
 generated_1CA420,func_1519D9F4,0x078,0x00003025,0x00001825,-,-,Align particle fade cursor and stride registers,,,false
-generated_1CA420,func_1519D9F4,0x07C,0x24120024,0x24130024,-,-,Align particle fade cursor and stride registers,,,false
 generated_1CA420,func_1519D9F4,0x080,0x30590002,0x304E0002,-,-,Align particle fade cursor and stride registers,,,false
 generated_1CA420,func_1519D9F4,0x084,0x53200019,0x51C00019,-,-,Align particle fade cursor and stride registers,,,false
 generated_1CA420,func_1519D9F4,0x088,0x304E0004,0x304F0004,-,-,Align particle fade cursor and stride registers,,,false
 generated_1CA420,func_1519D9F4,0x08C,0x9105005C,0x9104005C,-,-,Align particle fade cursor and stride registers,,,false
-generated_1CA420,func_1519D9F4,0x094,0x00520019,0x00530019,-,-,Align particle fade cursor and stride registers,,,false
 generated_1CA420,func_1519D9F4,0x09C,0x24A5FFFF,0x2484FFFF,-,-,Align particle fade cursor and stride registers,,,false
 generated_1CA420,func_1519D9F4,0x0A0,0x00007012,0x00007812,-,-,Align particle fade cursor and stride registers,,,false
-generated_1CA420,func_1519D9F4,0x0A4,0x026E7821,0x024FC021,-,-,Align particle fade cursor and stride registers,,,false
+generated_1CA420,func_1519D9F4,0x0A4,0x024E7821,0x024FC021,-,-,Align particle fade cursor and stride registers,,,false
 generated_1CA420,func_1519D9F4,0x0A8,0xA1E60020,0xA3030020,-,-,Align particle fade cursor and stride registers,,,false
 generated_1CA420,func_1519D9F4,0x0AC,0x9118005D,0x9119005D,-,-,Align particle fade cursor and stride registers,,,false
 generated_1CA420,func_1519D9F4,0x0B0,0x922E0025,0x922F0025,-,-,Align particle fade cursor and stride registers,,,false
@@ -43106,16 +43103,15 @@ generated_1CA420,func_1519D9F4,0x0D8,0x8239002E,0x822E002E,-,-,Align particle fa
 generated_1CA420,func_1519D9F4,0x0DC,0x1459FFED,0x144EFFED,-,-,Align particle fade cursor and stride registers,,,false
 generated_1CA420,func_1519D9F4,0x0E8,0x304E0004,0x304F0004,-,-,Align particle fade cursor and stride registers,,,false
 generated_1CA420,func_1519D9F4,0x0EC,0x11C00021,0x11E00021,-,-,Align particle fade cursor and stride registers,,,false
-generated_1CA420,func_1519D9F4,0x0F0,0x24120024,0x24130024,-,-,Align particle fade cursor and stride registers,,,false
 generated_1CA420,func_1519D9F4,0x0F4,0x8224002E,0x8222002E,-,-,Align particle fade cursor and stride registers,,,false
 generated_1CA420,func_1519D9F4,0x100,0x2484FFFF,0x2442FFFF,-,-,Align particle fade cursor and stride registers,,,false
 generated_1CA420,func_1519D9F4,0x104,0x04810003,0x04410003,-,-,Align particle fade cursor and stride registers,,,false
 generated_1CA420,func_1519D9F4,0x10C,0x92240025,0x92220025,-,-,Align particle fade cursor and stride registers,,,false
 generated_1CA420,func_1519D9F4,0x110,0x2484FFFF,0x2442FFFF,-,-,Align particle fade cursor and stride registers,,,false
-generated_1CA420,func_1519D9F4,0x114,0x00920019,0x00530019,-,-,Align particle fade cursor and stride registers,,,false
+generated_1CA420,func_1519D9F4,0x114,0x00930019,0x00530019,-,-,Align particle fade cursor and stride registers,,,false
 generated_1CA420,func_1519D9F4,0x11C,0x2484FFFF,0x2442FFFF,-,-,Align particle fade cursor and stride registers,,,false
 generated_1CA420,func_1519D9F4,0x120,0x00007812,0x0000C012,-,-,Align particle fade cursor and stride registers,,,false
-generated_1CA420,func_1519D9F4,0x124,0x026F1821,0x02581821,-,-,Align particle fade cursor and stride registers,,,false
+generated_1CA420,func_1519D9F4,0x124,0x024F1821,0x02581821,-,-,Align particle fade cursor and stride registers,,,false
 generated_1CA420,func_1519D9F4,0x128,0x90780020,0x90790020,-,-,Align particle fade cursor and stride registers,,,false
 generated_1CA420,func_1519D9F4,0x12C,0x03060019,0x03260019,-,-,Align particle fade cursor and stride registers,,,false
 generated_1CA420,func_1519D9F4,0x130,0x0000C812,0x00007012,-,-,Align particle fade cursor and stride registers,,,false
@@ -43140,37 +43136,18 @@ generated_1CA420,func_1519D9F4,0x188,0xAFB90024,0xAFAE0024,-,-,Align material an
 generated_1CA420,func_1519D9F4,0x18C,0xAFB80018,0xAFB90018,-,-,Align material and endpoint temporaries,,,false
 generated_1CA420,func_1519D9F4,0x1BC,0x240F00FF,0x241800FF,-,-,Align material and endpoint temporaries,,,false
 generated_1CA420,func_1519D9F4,0x1C8,0xAFAF0010,0xAFB80010,-,-,Align material and endpoint temporaries,,,false
-generated_1CA420,func_1519D9F4,0x25C,0x01120019,0x01130019,-,-,Align material and endpoint temporaries,,,false
-generated_1CA420,func_1519D9F4,0x290,0x01F31021,0x024F1021,-,-,Align material and endpoint temporaries,,,false
-generated_1CA420,func_1519D9F4,0x304,0x00920019,0x00930019,-,-,Align material and endpoint temporaries,,,false
-generated_1CA420,func_1519D9F4,0x318,0x03331821,0x02591821,-,-,Align material and endpoint temporaries,,,false
-generated_1CA420,func_1519D9F4,0x380,0x03331021,0x02591021,-,-,Align material and endpoint temporaries,,,false
+generated_1CA420,func_1519D9F4,0x290,0x01F21021,0x024F1021,-,-,Align material and endpoint temporaries,,,false
+generated_1CA420,func_1519D9F4,0x318,0x03321821,0x02591821,-,-,Align material and endpoint temporaries,,,false
+generated_1CA420,func_1519D9F4,0x380,0x03321021,0x02591021,-,-,Align material and endpoint temporaries,,,false
 generated_1CA420,func_1519D9F4,0x39C,0x000B1980,0x240700FF,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
-generated_1CA420,func_1519D9F4,0x3D0,0x46008082,0x000B1180,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
+generated_1CA420,func_1519D9F4,0x3D0,0x46007082,0x000B1180,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
 generated_1CA420,func_1519D9F4,0x3D4,0x00000000,0x46007082,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
-generated_1CA420,func_1519D9F4,0x3D8,0x46007302,0x4600510D,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
+generated_1CA420,func_1519D9F4,0x3D8,0x46008302,0x4600510D,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
 generated_1CA420,func_1519D9F4,0x3DC,0x00005012,0x46008302,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
 generated_1CA420,func_1519D9F4,0x3E0,0x000A7203,0x00005012,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
 generated_1CA420,func_1519D9F4,0x3E4,0x4600510D,0x000A7203,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
-generated_1CA420,func_1519D9F4,0x408,0x4600320D,0x241907C0,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
-generated_1CA420,func_1519D9F4,0x40C,0x44184000,0x4600320D,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
-generated_1CA420,func_1519D9F4,0x410,0x00000000,0x44184000,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
-generated_1CA420,func_1519D9F4,0x414,0xA5D80002,0x00000000,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
-generated_1CA420,func_1519D9F4,0x418,0xC7A40088,0xA5D80002,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
-generated_1CA420,func_1519D9F4,0x41C,0xC7AA00AC,0xC7A40088,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
-generated_1CA420,func_1519D9F4,0x420,0x8FB800C4,0xC7AA00AC,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
-generated_1CA420,func_1519D9F4,0x424,0x46045181,0x8FB800C4,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
-generated_1CA420,func_1519D9F4,0x428,0x4600320D,0x46045181,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
-generated_1CA420,func_1519D9F4,0x42C,0x440F4000,0x4600320D,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
-generated_1CA420,func_1519D9F4,0x430,0x00000000,0x440F4000,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
-generated_1CA420,func_1519D9F4,0x434,0xA70F0004,0x00000000,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
-generated_1CA420,func_1519D9F4,0x438,0x8FAE00C4,0xA70F0004,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
-generated_1CA420,func_1519D9F4,0x43C,0xA5C30008,0x8FAE00C4,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
-generated_1CA420,func_1519D9F4,0x440,0x8FAF00C4,0xA5C20008,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
-generated_1CA420,func_1519D9F4,0x444,0x241907C0,0x8FAF00C4,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
-generated_1CA420,func_1519D9F4,0x448,0x240700FF,0xA5F9000A,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
-generated_1CA420,func_1519D9F4,0x44C,0xA5F9000A,0x8FB800C4,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
-generated_1CA420,func_1519D9F4,0x450,0x8FB800C4,0xA307000C,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
+generated_1CA420,func_1519D9F4,0x440,0xA5C30008,0xA5C20008,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
+generated_1CA420,func_1519D9F4,0x450,0x240700FF,0xA307000C,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
 generated_1CA420,func_1519D9F4,0x454,0xA307000C,0x8FAE00C4,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
 generated_1CA420,func_1519D9F4,0x458,0x8FAE00C4,0xA1C7000D,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
 generated_1CA420,func_1519D9F4,0x45C,0xA1C7000D,0x8FB900C4,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
@@ -43223,15 +43200,12 @@ generated_1CA420,func_1519D9F4,0x514,0xAFB800C4,0xC7A400B0,-,-,Schedule horizont
 generated_1CA420,func_1519D9F4,0x518,0xC7A400B0,0x8FAF00C4,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
 generated_1CA420,func_1519D9F4,0x51C,0x8FAF00C4,0x00091980,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
 generated_1CA420,func_1519D9F4,0x520,0x00092180,0x46022180,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
-generated_1CA420,func_1519D9F4,0x524,0x460C2180,0x01202025,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
+generated_1CA420,func_1519D9F4,0x524,0x46022180,0x01202025,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
 generated_1CA420,func_1519D9F4,0x528,0x01201825,0x01603025,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
 generated_1CA420,func_1519D9F4,0x52C,0x01603025,0x00C4082A,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
 generated_1CA420,func_1519D9F4,0x530,0x00C3082A,0x4600320D,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
 generated_1CA420,func_1519D9F4,0x534,0x4600320D,0x02001025,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
-generated_1CA420,func_1519D9F4,0x56C,0x46023201,0x460C3201,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
 generated_1CA420,func_1519D9F4,0x584,0xA5C40008,0xA5C30008,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
-generated_1CA420,func_1519D9F4,0x5C0,0x460C2181,0x46022181,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
-generated_1CA420,func_1519D9F4,0x5FC,0x46023200,0x460C3200,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
 generated_1CA420,func_1519D9F4,0x614,0xA7240008,0xA7230008,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
 generated_1CA420,func_1519D9F4,0x65C,0xAE0F0000,0xAC4F0000,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
 generated_1CA420,func_1519D9F4,0x668,0x02001025,0x3C190500,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
@@ -43249,18 +43223,9 @@ generated_1CA420,func_1519D9F4,0x698,0xAC4F0000,0xAC600004,-,-,Schedule horizont
 generated_1CA420,func_1519D9F4,0x69C,0xAC400004,0x26100008,-,-,Schedule horizontal strip vertices and texture coordinates,,,false
 generated_1CA420,func_1519D9F4,0x6BC,0xAFAC0060,0xAFAC0064,-,-,Align phase and width spills across the seam copy,,,false
 generated_1CA420,func_1519D9F4,0x6C0,0xAFAD0058,0xAFAD005C,-,-,Align phase and width spills across the seam copy,,,false
-generated_1CA420,func_1519D9F4,0x6C4,0xE7A20090,0xE7A2008C,-,-,Align phase and width spills across the seam copy,,,false
-generated_1CA420,func_1519D9F4,0x6CC,0xE7AC008C,0xE7AC0090,-,-,Align phase and width spills across the seam copy,,,false
 generated_1CA420,func_1519D9F4,0x6E8,0x8FAC0060,0x8FAC0064,-,-,Align phase and width spills across the seam copy,,,false
 generated_1CA420,func_1519D9F4,0x6EC,0x8FAD0058,0x8FAD005C,-,-,Align phase and width spills across the seam copy,,,false
-generated_1CA420,func_1519D9F4,0x6F0,0xC7A20090,0xC7A2008C,-,-,Align phase and width spills across the seam copy,,,false
-generated_1CA420,func_1519D9F4,0x6F4,0xC7AC008C,0xC7AC0090,-,-,Align phase and width spills across the seam copy,,,false
-generated_1CA420,func_1519D9F4,0x74C,0x00920019,0x00930019,-,-,Align phase and width spills across the seam copy,,,false
-generated_1CA420,func_1519D9F4,0x75C,0x02787821,0x02587821,-,-,Align phase and width spills across the seam copy,,,false
-generated_1CA420,func_1519D9F4,0x764,0x01120019,0x01130019,-,-,Align phase and width spills across the seam copy,,,false
-generated_1CA420,func_1519D9F4,0x77C,0x03331021,0x02591021,-,-,Align phase and width spills across the seam copy,,,false
-generated_1CA420,func_1519D9F4,0x7B8,0x46002302,0x46002082,-,-,Align phase and width spills across the seam copy,,,false
-generated_1CA420,func_1519D9F4,0x7C4,0x46003082,0x46003302,-,-,Align phase and width spills across the seam copy,,,false
+generated_1CA420,func_1519D9F4,0x77C,0x03321021,0x02591021,-,-,Align phase and width spills across the seam copy,,,false
 generated_1CA420,func_1519D9F4,0x7D8,0x5483FF50,0x5483FF4F,-,-,Align phase and width spills across the seam copy,,,false
 generated_1C2C60,func_1519B4B8,0x274,0x8C79001C,0x8C6D001C,-,-,Align view strip registers and local access scheduling,,,false
 generated_1C2C60,func_1519B4B8,0x278,0x8C6B0018,0x8C6E0018,-,-,Align view strip registers and local access scheduling,,,false

@@ -473,20 +473,25 @@ Gfx *func_1519D9F4(u8 *owner, Gfx *output, s16 view) {
                 previousWidthZ = D_800DD1D8[view] * entry->scale;
                 previousAlpha = (entry->opacity * entry->remaining) >> 8;
             }
+#if defined(__sgi) && !defined(__GNUC__)
+            /* Join both endpoint paths before IDO schedules the current sample. */
+loadStripSample:
+#endif
             entry = entries + index;
             position = entry->position;
             alpha = (entry->opacity * entry->remaining) >> 8;
             phase = entry->phase;
-            widthZ = D_800DD1D8[view] * entry->scale;
             widthX = D_800DD1E8[view] * entry->scale;
+            widthZ = D_800DD1D8[view] * entry->scale;
             cursor->v.ob[0] = (s32)(previousPosition.v[0] + previousWidthX);
             cursor->v.ob[1] = (s32)(previousPosition.v[1]);
             cursor->v.ob[2] = (s32)(previousPosition.v[2] - previousWidthZ);
             cursor->v.tc[0] = previousPhase << 6;
-            /* IDO folds this jump and preserves the retail instruction order. */
-            goto setPreviousTextureRow;
-setPreviousTextureRow:
             cursor->v.tc[1] = 0x7C0;
+#if defined(__sgi) && !defined(__GNUC__)
+            /* Finish the texture coordinates before loading the vertex color. */
+setStripColor:
+#endif
             cursor->v.cn[0] = 255;
             cursor->v.cn[1] = 255;
             cursor->v.cn[2] = 255;

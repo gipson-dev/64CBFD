@@ -1,5 +1,11 @@
 # Update Log
 
+## Game horizontal strip - 2026-12-31
+
+[Note 5179](WORKING_NOTES/5179-game-horizontal-strip-scheduling-20261231.md) removes 35 modifying guards from drawHorizontalAttachmentStrip.
+Game has 62,460 rows across 747 functions. The US total is 69,344
+across 796 functions, with 5,123 guard-free matches.
+
 ## Game resource resolver - 2026-12-31
 
 [Note 5178](WORKING_NOTES/5178-game-resource-resolver-scheduling-20261231.md) removes 27 modifying guards from resolveCachedResource.
