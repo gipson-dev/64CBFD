@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Record resource activation - 2026-12-31
+
+[Note 5152](WORKING_NOTES/5152-game-record-resource-activation-20261231.md) removes all 19 guards from `updateRecordResources`.
+Game now has 63,107 rows across 752 functions. The US total is 69,991
+rows across 801 functions, with 5,118 guard-free C matches.
+
 ## Timer reset schedule - 2026-12-31
 
 [Note 5151](WORKING_NOTES/5151-game-timer-reset-schedule-20261231.md) removes three replacements from `resetTimerRecords`.

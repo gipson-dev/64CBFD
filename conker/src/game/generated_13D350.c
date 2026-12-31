@@ -1237,22 +1237,25 @@ void func_15113C88(void) {
     offset = 0;
     if (D_800DBEF0 > 0) {
         do {
-            record = D_800DBEF4 + offset;
+            record = offset + D_800DBEF4;
             blocked = 0;
             for (player = 0; player < D_80082FA0; player++) {
-                if (func_150859AC((s16)player, 0) != 0 && record[0x8B + player] == 0) {
+                if (func_150859AC((s16)player, 0) != 0 && (record + player)[0x8B] == 0) {
                     blocked = 1;
                     break;
                 }
             }
-            if (!(record[0x70] & 8) && record[0x4C] != 0 &&
-                      (record[0x4F] & 0x10) != 0x10 && !blocked &&
-                      (D_800C3658 != 0 || D_800C35EA != 1 || func_15022B08(index, 0) != 0) &&
-                      (record[0x4F] & 1)) {
-                enabled = 1;
-            } else {
-                enabled = 0;
-            }
+            /* Keep the eligibility decision separate so IDO shares the false path. */
+            do {
+                if ((record[0x70] & 8) || record[0x4C] == 0 ||
+                    (record[0x4F] & 0x10) == 0x10 || blocked ||
+                    (D_800C3658 == 0 && D_800C35EA == 1 && func_15022B08(index, 0) == 0) ||
+                    !(record[0x4F] & 1)) {
+                    enabled = 0;
+                } else {
+                    enabled = 1;
+                }
+            } while (0);
             if (enabled) {
                 if (*(struct102 **)(record + 0x94) == NULL) {
                     *(struct102 **)(record + 0x94) = func_1510D970(1, record, 0, 1, 0);
