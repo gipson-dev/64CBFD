@@ -1,5 +1,12 @@
 # Update Log
 
+## Game cumulative path lengths - 2026-12-31
+
+[Note 5209](WORKING_NOTES/5209-game-path-lengths-20261231.md) removes 22 modifying guards from func_15020388.
+Game has 61,911 guard rows across 745 functions. The US total is
+68,586 rows across 792 functions. All 5,919 converted functions match,
+including 5,127 that need no guards.
+
 ## Game matrix decomposition - 2026-12-31
 
 [Note 5208](WORKING_NOTES/5208-game-matrix-decomposition-20261231.md) removes 19 modifying guards from func_1503E5F8.

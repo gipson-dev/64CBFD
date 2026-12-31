@@ -1143,10 +1143,10 @@ void func_15020388(s32 index, s32 group) {
                         cubic[axis] = points[3][axis] * 0.5f +
                             ((points[0][axis] * -0.5f + points[1][axis] * 1.5f) +
                              points[2][axis] * -1.5f);
+                        tangent[axis] = points[2][axis] * 0.5f + points[0][axis] * -0.5f;
                         quadratic[axis] = points[3][axis] * -0.5f +
                             ((points[0][axis] + points[1][axis] * -2.5f) +
                              (points[2][axis] + points[2][axis]));
-                        tangent[axis] = points[2][axis] * 0.5f + points[0][axis] * -0.5f;
                         base[axis] = points[1][axis];
                     }
                     for (axis = 0; axis < 3; axis++) {
@@ -1161,10 +1161,14 @@ void func_15020388(s32 index, s32 group) {
                                 ((cubic[2] * parameter + quadratic[2]) * parameter + tangent[2]) * parameter;
                             dx = positions[sample][0] - positions[!sample][0];
                             dy = positions[sample][1] - positions[!sample][1];
+#if defined(__sgi) && !defined(__GNUC__)
+                            /* Keep IDO's Z delta separate from the X and Y loads. */
+samplePathDeltaZ:
+#endif
                             dz = positions[sample][2] - positions[!sample][2];
                             dx *= dx;
-                            dy *= dy;
                             dz *= dz;
+                            dy *= dy;
                             /* Reuse the Z term for the squared distance. */
                             dz = dx + (dy + dz);
                             if (dz != 0.0f) {
