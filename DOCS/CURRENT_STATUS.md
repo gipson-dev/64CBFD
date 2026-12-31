@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Game multiline window text - 2026-12-31
+
+[Note 5174](WORKING_NOTES/5174-game-multiline-window-scheduling-20261231.md) removes 28 modifying guards from drawMultilineWindowText.
+Game has 62,643 rows across 748 functions. The US total is 69,527
+across 797 functions, with 5,122 guard-free matches.
+
 ## Game swimming and actor input - 2026-12-31
 
 [Note 5173](WORKING_NOTES/5173-game-swimming-and-actor-input-20261231.md) removes 82 modifying guards and one associated

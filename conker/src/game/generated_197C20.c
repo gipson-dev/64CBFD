@@ -359,6 +359,10 @@ Gfx *func_1516C934(Gfx *list, TextDrawWindow *window, u8 red, u8 green, u8 blue,
     s32 overflow;
     s32 width, spacing, height;
 
+#if defined(__sgi) && !defined(__GNUC__)
+    /* IDO uses these block boundaries to schedule setup and the text reload. */
+initializeLineScan:
+#endif
     i = 0;
     length = 0;
     x = window->x - window->halfWidth;
@@ -387,6 +391,9 @@ Gfx *func_1516C934(Gfx *list, TextDrawWindow *window, u8 red, u8 green, u8 blue,
                 list = func_150417AC(list, x + offset, y, line, red, green, blue, alpha, 4096.0f, 4096.0f, length);
             length = 0;
             y += height;
+#if defined(__sgi) && !defined(__GNUC__)
+reloadTextAfterDraw:
+#endif
             text = window->text;
         } else {
             length++;
