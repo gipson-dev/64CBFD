@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game actor ribbon - 2026-12-31
+
+[Note 5274](WORKING_NOTES/5274-game-actor-ribbon-20261231.md) removes four guards from drawActorRibbon.
+Game has 61,205 guard rows across 741 functions. The US total is
+67,859 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game bone attachment emitter - 2026-12-31
 
 [Note 5273](WORKING_NOTES/5273-game-bone-attachment-20261231.md) removes six guards from updateBoneAttachmentEmitter.

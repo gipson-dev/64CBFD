@@ -2238,8 +2238,8 @@ s32 func_151D014C(s32 commands, struct260 *record, s16 view) {
     } else {
         amplitude = 0.6f;
     }
-    position = start.point;
     progress = 0.0f;
+    position = start.point;
     phase = 0.0f;
     texture = 0.0f;
     segment = 0;
