@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game textured trail - 2026-12-31
+
+[Note 5267](WORKING_NOTES/5267-game-textured-trail-20261231.md) removes 12 guards from drawTexturedTrail.
+Game has 61,264 guard rows across 741 functions. The US total is
+67,939 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game pending record actors - 2026-12-31
 
 [Note 5266](WORKING_NOTES/5266-game-pending-record-actors-20261231.md) removes seven guards from dispatchPendingRecordActors.

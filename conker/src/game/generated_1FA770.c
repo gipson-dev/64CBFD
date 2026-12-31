@@ -1925,8 +1925,8 @@ u8 *func_151D1C98(u8 *actor, u8 *commands, s16 view) {
     LOAD_POSITION_151D1C98(current, &points[index]);
     level = (points[index].level * state->level) >> 8;
     width = points[index].width;
-    dx = points[index].normal.x * width;
     dz = points[index].normal.z * width;
+    dx = points[index].normal.x * width;
     phase = points[index].phase;
     LOAD_POSITION_151D1C98(previous, &points[older]);
     nextLevel = (points[older].level * state->level) >> 8;
@@ -1985,12 +1985,12 @@ u8 *func_151D1C98(u8 *actor, u8 *commands, s16 view) {
         if (index != *(s8 *)(actor + 0x2D)) {
             sample = &points[older];
             LOAD_POSITION_151D1C98(previous, sample);
-            nextLevel = (sample->level * state->level) >> 8;
             width = sample->width;
             nextX = sample->normal.x * width;
             nextZ = sample->normal.z * width;
             phase = points[index].phase;
             nextPhase = sample->phase;
+            nextLevel = (sample->level * state->level) >> 8;
         }
     } while (index != *(s8 *)(actor + 0x2D));
     return (u8 *)dl;
