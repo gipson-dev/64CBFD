@@ -1560,5 +1560,6 @@
 #define func_10003C6C allocateHeapBlock
 #define func_1515C388 updateRingMotionPoints
 #define func_150B1484 updateActorFlightHeight
+#define func_10001194 runGameStartupThread
 
 #endif

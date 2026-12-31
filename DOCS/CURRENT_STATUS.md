@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Init startup payload - 2026-12-31
+
+[Note 5283](WORKING_NOTES/5283-init-startup-payload-20261231.md) removes one guard from runGameStartupThread.
+Init has 6,648 rows across 47 functions. The US total is 67,819 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game flight height - 2026-12-31
 
 [Note 5282](WORKING_NOTES/5282-game-flight-height-20261231.md) removes three guards from updateActorFlightHeight.

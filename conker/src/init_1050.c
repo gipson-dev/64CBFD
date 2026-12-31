@@ -59,6 +59,9 @@ void func_10001194(s32 arg0) {
 
     offset = 0x42450;
     func_10004514(offset, &D_80082B20, 0x10, 1);
+    /* IDO folds this jump and keeps the ROM address in v0 until the spill. */
+    goto resolvePayload;
+resolvePayload:
     sourceAddress = D_80082B20 + offset;
     transferSize = 0x19EA88 - sourceAddress;
     allocation = allocate_memory(transferSize, 1, 2, 0);
