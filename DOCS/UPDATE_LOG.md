@@ -1,5 +1,12 @@
 # Update Log
 
+## Game actor ribbon - 2026-12-31
+
+[Note 5261](WORKING_NOTES/5261-game-actor-ribbon-20261231.md) removes 11 guards from drawActorRibbon.
+Game has 61,313 guard rows across 741 functions. The US total is
+67,988 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game actor slot updates - 2026-12-31
 
 [Note 5260](WORKING_NOTES/5260-game-actor-slots-20261231.md) removes 13 guards from advanceActorSlotStates.

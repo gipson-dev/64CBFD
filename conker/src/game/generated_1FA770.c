@@ -2211,11 +2211,12 @@ s32 func_151D014C(s32 commands, struct260 *record, s16 view) {
     length = func_15143E64(delta);
 
     dx = (delta[0] * 0.5f + start.point.x) - camera[0];
-    dy = (delta[1] * 0.5f + start.point.y) - camera[1];
+    /* Reuse the phase temporary for the midpoint Y offset before animation starts. */
+    phase = (delta[1] * 0.5f + start.point.y) - camera[1];
     dz = (delta[2] * 0.5f + start.point.z) - camera[2];
-    edge.x = delta[1] * dz - dy * delta[2];
+    edge.x = delta[1] * dz - phase * delta[2];
     edge.y = delta[2] * dx - dz * delta[0];
-    edge.z = delta[0] * dy - dx * delta[1];
+    edge.z = delta[0] * phase - dx * delta[1];
     scale = edge.x * edge.x + edge.y * edge.y + edge.z * edge.z;
     if (scale == 0.0f) {
         edge.x = 0.0f;

@@ -60,6 +60,7 @@
 #define func_15110CFC drawSkyTileBatch
 #define func_150417AC drawTextAndInlineIcons
 #define func_151A3BE4 drawCameraFacingRingRibbon
+#define func_151D014C drawActorRibbon
 #define func_151D80C4 drawRecordRingRibbon
 #define func_1518A094 updateAttachmentPoints
 #define func_15167C58 drawAnimatedTexturePacket
