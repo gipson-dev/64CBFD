@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Game animation launch - 2026-12-31
+
+[Note 5175](WORKING_NOTES/5175-game-animation-launch-scheduling-20261231.md) removes 44 modifying guards from launchAnimationEffect.
+Game has 62,599 rows across 748 functions. The US total is 69,483
+across 797 functions, with 5,122 guard-free matches.
+
 ## Game multiline window text - 2026-12-31
 
 [Note 5174](WORKING_NOTES/5174-game-multiline-window-scheduling-20261231.md) removes 28 modifying guards from drawMultilineWindowText.

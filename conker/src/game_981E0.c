@@ -991,7 +991,7 @@ void func_1506CE6C(void) {
     f32 x;
     f32 y;
     f32 z;
-    f32 heading;
+    f32 scaledAngle;
     f32 elevation;
     s32 flag;
     f32 *matrix;
@@ -1015,17 +1015,21 @@ void func_1506CE6C(void) {
             x -= matrix[12];
             y -= matrix[13];
             z -= matrix[14];
-            heading = func_150484A0(x, z);
+            scaledAngle = func_150484A0(x, z);
             elevation = func_150484A0(y, sqrtf(x * x + z * z));
+#if defined(__sgi) && !defined(__GNUC__)
+            /* Keep the angle conversions together after the two angle calls. */
+convertJointAngles:
+#endif
             elevation *= D_80099CDC;
-            heading *= D_80099CDC;
-            if (heading > 180.0f) {
-                heading -= 360.0f;
+            scaledAngle *= D_80099CDC;
+            if (scaledAngle > 180.0f) {
+                scaledAngle -= 360.0f;
             }
             if (elevation > 180.0f) {
                 elevation -= 360.0f;
             }
-            yaw = heading;
+            yaw = scaledAngle;
             pitch = elevation;
         }
     } else if (D_800D154C->camera && D_800D154C->camera->unk2C == 0x100) {
@@ -1052,7 +1056,8 @@ void func_1506CE6C(void) {
         flag = 1;
         break;
     case 15:
-        pitch = elevation * D_80099D30 + 7.0f;
+        scaledAngle = elevation * D_80099D30;
+        pitch = scaledAngle + 7.0f;
         offset = D_80099D34;
         break;
     case 1:

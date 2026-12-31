@@ -33,29 +33,26 @@ def verify(tmp):
     subprocess.run([*cmd[:-2], obj, cmd[-1]], cwd=GAME, check=True)
     raw, refs = payload(obj, NAME)
     fitted, bindings = payload(GAME / OWNER, NAME)
-    # Only the independent opening stores and these stack homes changed
-    # relative to the previously tested IDO output.
-    words = list(struct.unpack(">287I", raw))
-    assert words[11:13] == [0xAFA00054, 0xE7A00088]
-    words[11], words[12] = words[12], words[11]
-    for sites, current, previous in (
-        ((12, 224, 268), 0x54, 0x58),    # variant
-        ((27, 211, 267), 0x50, 0x54),    # origin pointer
-        ((53, 57), 0x58, 0x44),          # joint matrix
-        ((201, 205), 0x44, 0x48),        # position address and X
-        ((209,), 0x48, 0x4C),            # Y
-        ((214,), 0x4C, 0x50),            # Z
+    # Pin the raw schedule separately from the fitted retail check.
+    assert hashlib.sha256(raw).hexdigest() == "964b04ba811e6dd49e9fdee98bcebd88ac5c01744eb7839b6e9fc87845a9f2ab"
+    words = struct.unpack(">287I", raw)
+    assert words[11:13] == (0xAFA00054, 0xE7A00088)
+    for sites, home in (
+        ((11, 224, 268), 0x54),    # variant
+        ((27, 211, 267), 0x50),    # origin pointer
+        ((53, 57), 0x58),          # joint matrix
+        ((201, 205), 0x44),        # position address and X
+        ((209,), 0x48),            # Y
+        ((214,), 0x4C),            # Z
     ):
-        for i in sites:
-            assert words[i] & 0xFFFF == current
-            words[i] += previous - current
-    digest = hashlib.sha256(struct.pack(">287I", *words)).hexdigest()
-    assert digest == "3bd1f9cc4d0a06e7bbb240ac75a7df04492cd71444051eb519c47f7b8fbc44b4"
+        assert all(words[i] & 0xFFFF == home for i in sites)
+    assert refs[86 * 4] == [("R_MIPS_HI16", "D_80099CDC")]
+    assert refs[87 * 4] == [("R_MIPS_LO16", "D_80099CDC")]
     assert len(refs) == len(bindings) == 34
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [row for row in csv.DictReader(stream) if row["function"] == NAME]
     offsets = [i for i in range(0, 1148, 4) if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert len(offsets) == 116 and offsets == [int(row["offset"], 0) for row in rows]
+    assert len(offsets) == 72 and offsets == [int(row["offset"], 0) for row in rows]
     for i, row in zip(offsets, rows):
         assert row["expected_relocations"] == relocations(refs, i)
         assert row["replacement_relocations"] == relocations(bindings, i)
@@ -83,7 +80,7 @@ def verify(tmp):
     base = 0x2275E0 - 0x80082B20
     assert tuple(x - start + symbols[NAME] for x in targets) == struct.unpack_from(">18I", image, base + table)
     assert struct.unpack_from(">I", image, base + 0x800863FC + 11 * 4)[0] == symbols[NAME]
-    print("287 words, 116 guards, 18 switch targets and both launch entries verified")
+    print("287 words, 72 guards, 18 switch targets and both launch entries verified")
 
 
 if __name__ == "__main__":
