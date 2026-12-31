@@ -1,5 +1,11 @@
 # Update Log
 
+## Game ground oscillator - 2026-12-31
+
+[Note 5163](WORKING_NOTES/5163-game-ground-oscillator-schedule-20261231.md) removes 40 guards from `notifyOrCreateGroundOscillator`.
+Game now has 62,987 rows across 748 functions. The US total is 69,871
+across 797 functions. The guard-free count remains 5,122.
+
 ## Game region sampler - 2026-12-31
 
 [Note 5162](WORKING_NOTES/5162-game-region-sampler-exits-20261231.md) removes six guards from `sampleRegionBounds`.

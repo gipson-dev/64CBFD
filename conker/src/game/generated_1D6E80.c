@@ -660,6 +660,10 @@ void func_151AADF8(u8 *owner) {
     if (*(u32 *)(owner + 0x70) != 0) {
         oscillator = *(u8 **)(owner + 0x70) + 0xB0;
         oscillator[4] = 1;
+        /* IDO reloads ra in the notification branch delay slot. */
+        goto notified;
+notified:
+        return;
     } else {
         position[0] = *(f32 *)(actor + 0x14);
         if (D_800A8FE0 < *(f32 *)(actor + 0x118)) {
@@ -671,21 +675,22 @@ void func_151AADF8(u8 *owner) {
         if (func_15045800(position, 0, position[1] - 300.0f, owner + 0x34)) {
             selector = func_151D8E20();
             position[1] = *(f32 *)(owner + 0x34);
-            scale = func_150ADA68() * 30.0f + 50.0f;
+            scale = func_150ADA68();
             payload.owner = owner;
             payload.enabled = 1;
             payload.base = D_800A8FE4;
             payload.range = 32768.0f;
+            scale = scale * 30.0f + 50.0f;
             payload.zero = 0.0f;
             payload.zero14 = 0;
             payload.count0 = 10;
             payload.count1 = 10;
             payload.rate = D_800A8FE8;
+            descriptor.angle = (s32)(payload.range * 0.5f + payload.base);
+            descriptor.kind = 0x38;
             descriptor.flags = 0x60300;
             descriptor.duration = 300;
-            descriptor.kind = 0x38;
             descriptor.zero08 = 0;
-            descriptor.angle = (s32)(payload.range * 0.5f + payload.base);
             descriptor.opacity = 150;
             descriptor.alpha = 255;
             actor = D_800AB414 + selector * 3;
@@ -693,9 +698,9 @@ void func_151AADF8(u8 *owner) {
             descriptor.green = actor[1];
             descriptor.blue = actor[2];
             descriptor.alpha2 = 255;
+            descriptor.flags18 = 0x440001;
             descriptor.zero16 = 0;
             descriptor.mode = 6;
-            descriptor.flags18 = 0x440001;
             first = (u32)func_150ADA20();
             second = (u32)func_150ADA20();
             links = (GroundLinkSlot151AADF8 *)(owner + 0x58);

@@ -75,6 +75,7 @@
 #define func_151432BC sampleTrailVolumeBounds
 #define func_1514470C sampleDescriptorPosition
 #define func_15008340 sampleRegionBounds
+#define func_151AADF8 notifyOrCreateGroundOscillator
 #define func_1503D804 copyVertexTextureCoordinates
 #define func_1507F454 advancePlayerSequence
 #define func_1509BA04 dispatchScriptNodes
