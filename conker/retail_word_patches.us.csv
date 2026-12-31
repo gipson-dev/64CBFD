@@ -43158,21 +43158,19 @@ generated_1C2C60,func_1519A9A4,0x8DC,0xC7A600AC,0xC7A600F0,-,-,Align trail emiss
 generated_1C2C60,func_1519A9A4,0x8E0,0xC7A800F0,0xC7A800AC,-,-,Align segment search and child request setup,,,false
 generated_1C2C60,func_1519A9A4,0x8E4,0xC7A400B0,0x460A2000,-,-,Align trail emission calls and allocator arguments,,,false
 generated_1C2C60,func_1519A9A4,0x8E8,0x46065000,0xC7AA00B0,-,-,Align segment search and child request setup,,,false
-generated_1C2C60,func_1519A9A4,0x8EC,0xC7A600B4,0xC7A400F4,-,-,Align trail emission calls and allocator arguments,,,false
-generated_1C2C60,func_1519A9A4,0x8F0,0xC7AA00F4,0x46083080,-,-,Align segment search and child request setup,,,false
-generated_1C2C60,func_1519A9A4,0x8F4,0x46044080,0xC7A600DC,-,-,Align segment search and child request setup,,,false
-generated_1C2C60,func_1519A9A4,0x8F8,0xC7A800DC,0xE7A00150,-,-,Align segment search and child request setup,,,false
-generated_1C2C60,func_1519A9A4,0x8FC,0xE7A00150,0x460A2300,-,-,Align trail emission calls and allocator arguments,,,false
-generated_1C2C60,func_1519A9A4,0x900,0x46065300,0xC7A400E0,-,-,Align segment search and child request setup,,,false
-generated_1C2C60,func_1519A9A4,0x904,0xC7AA00E0,0xE7A20154,-,-,Align segment search and child request setup,,,false
-generated_1C2C60,func_1519A9A4,0x908,0xE7A20154,0x46060200,-,-,Align trail emission calls and allocator arguments,,,false
-generated_1C2C60,func_1519A9A4,0x90C,0x46080100,0xC7A600E4,-,-,Align segment search and child request setup,,,false
-generated_1C2C60,func_1519A9A4,0x910,0xC7A800E4,0xE7AC0158,-,-,Align segment search and child request setup,,,false
-generated_1C2C60,func_1519A9A4,0x914,0xE7AC0158,0x46041280,-,-,Align trail emission calls and allocator arguments,,,false
-generated_1C2C60,func_1519A9A4,0x918,0x460A1180,0xE7A8015C,-,-,Align segment search and child request setup,,,false
-generated_1C2C60,func_1519A9A4,0x91C,0xE7A4015C,0x46066200,-,-,Align trail emission calls and allocator arguments,,,false
+generated_1C2C60,func_1519A9A4,0x8EC,0xC7AA00DC,0xC7A400F4,-,-,Schedule trail child allocation and callback midpoint checks,,,false
+generated_1C2C60,func_1519A9A4,0x8F0,0x46044080,0x46083080,-,-,Schedule trail child allocation and callback midpoint checks,,,false
+generated_1C2C60,func_1519A9A4,0x8F4,0xC7A800E0,0xC7A600DC,-,-,Schedule trail child allocation and callback midpoint checks,,,false
+generated_1C2C60,func_1519A9A4,0x8FC,0x460A0180,0x460A2300,-,-,Schedule trail child allocation and callback midpoint checks,,,false
+generated_1C2C60,func_1519A9A4,0x900,0xC7AA00F4,0xC7A400E0,-,-,Schedule trail child allocation and callback midpoint checks,,,false
+generated_1C2C60,func_1519A9A4,0x908,0x46081100,0x46060200,-,-,Schedule trail child allocation and callback midpoint checks,,,false
+generated_1C2C60,func_1519A9A4,0x90C,0xE7A6015C,0xC7A600E4,-,-,Schedule trail child allocation and callback midpoint checks,,,false
+generated_1C2C60,func_1519A9A4,0x910,0xC7A600B4,0xE7AC0158,-,-,Schedule trail child allocation and callback midpoint checks,,,false
+generated_1C2C60,func_1519A9A4,0x914,0xC7A800E4,0x46041280,-,-,Schedule trail child allocation and callback midpoint checks,,,false
+generated_1C2C60,func_1519A9A4,0x918,0xE7A40160,0xE7A8015C,-,-,Schedule trail child allocation and callback midpoint checks,,,false
+generated_1C2C60,func_1519A9A4,0x91C,0x46065300,0x46066200,-,-,Schedule trail child allocation and callback midpoint checks,,,false
 generated_1C2C60,func_1519A9A4,0x920,0x46086100,0xE7AA0160,-,-,Align segment search and child request setup,,,false
-generated_1C2C60,func_1519A9A4,0x924,0xE7A60160,0x0C000000,-,R_MIPS_26:func_150ADA20,Align trail emission calls and allocator arguments,,,false
+generated_1C2C60,func_1519A9A4,0x924,0xE7AC0158,0x0C000000,-,R_MIPS_26:func_150ADA20,Schedule trail child allocation and callback midpoint checks,,,false
 generated_1C2C60,func_1519A9A4,0x928,0x0C000000,0xE7A80164,R_MIPS_26:func_150ADA20,-,Align trail emission calls and allocator arguments,,,false
 generated_1C2C60,func_1519A9A4,0x92C,0xE7A40164,0x922B0089,-,-,Align trail emission calls and allocator arguments,,,false
 generated_1C2C60,func_1519A9A4,0x930,0x922C0089,0x922E0088,-,-,Align trail emission calls and allocator arguments,,,false
@@ -43189,24 +43187,20 @@ generated_1C2C60,func_1519A9A4,0x958,0x0C000000,0x00000000,R_MIPS_26:func_150ADA
 generated_1C2C60,func_1519A9A4,0x95C,0x00000000,0x304F0001,-,-,Align trail emission calls and allocator arguments,,,false
 generated_1C2C60,func_1519A9A4,0x960,0x30590001,0x11E00003,-,-,Align trail emission calls and allocator arguments,,,false
 generated_1C2C60,func_1519A9A4,0x964,0x13200003,0x27A40134,-,-,Align trail emission calls and allocator arguments,,,false
-generated_1C2C60,func_1519A9A4,0x968,0x27A40134,0x10000002,-,-,Align trail emission calls and allocator arguments,,,false
-generated_1C2C60,func_1519A9A4,0x96C,0x10000002,0x24020001,-,-,Align trail emission calls and allocator arguments,,,false
+generated_1C2C60,func_1519A9A4,0x968,0x00001025,0x10000002,-,-,Schedule trail child allocation and callback midpoint checks,,,false
+generated_1C2C60,func_1519A9A4,0x96C,0x10000001,0x24020001,-,-,Schedule trail child allocation and callback midpoint checks,,,false
 generated_1C2C60,func_1519A9A4,0x970,0x24020001,0x00001025,-,-,Align trail emission calls and allocator arguments,,,false
-generated_1C2C60,func_1519A9A4,0x974,0x00001025,0x2419001A,-,-,Align trail emission calls and allocator arguments,,,false
-generated_1C2C60,func_1519A9A4,0x978,0x240A001A,0x344A0002,-,-,Align trail emission calls and allocator arguments,,,false
-generated_1C2C60,func_1519A9A4,0x97C,0x344B0002,0x240B002C,-,-,Align trail emission calls and allocator arguments,,,false
-generated_1C2C60,func_1519A9A4,0x980,0x240C002C,0xAFAB0024,-,-,Align trail emission calls and allocator arguments,,,false
-generated_1C2C60,func_1519A9A4,0x984,0xAFAC0024,0xAFAA0018,-,-,Align trail emission calls and allocator arguments,,,false
-generated_1C2C60,func_1519A9A4,0x988,0xAFAB0018,0xAFB90014,-,-,Align trail emission calls and allocator arguments,,,false
-generated_1C2C60,func_1519A9A4,0x98C,0xAFAA0014,0xAFA00010,-,-,Align trail emission calls and allocator arguments,,,false
-generated_1C2C60,func_1519A9A4,0x990,0xAFA00010,0xAFA0001C,-,-,Align trail emission calls and allocator arguments,,,false
-generated_1C2C60,func_1519A9A4,0x994,0xAFA0001C,0xAFA00020,-,-,Align trail emission calls and allocator arguments,,,false
-generated_1C2C60,func_1519A9A4,0x998,0xAFA00020,0x920C000C,-,-,Align trail emission calls and allocator arguments,,,false
-generated_1C2C60,func_1519A9A4,0x99C,0x920D000C,0x3C050000,-,R_MIPS_HI16:D_800A4AA0,Align trail emission calls and allocator arguments,,,false
+generated_1C2C60,func_1519A9A4,0x974,0x240A001A,0x2419001A,-,-,Schedule trail child allocation and callback midpoint checks,,,false
+generated_1C2C60,func_1519A9A4,0x978,0x344B0002,0x344A0002,-,-,Schedule trail child allocation and callback midpoint checks,,,false
+generated_1C2C60,func_1519A9A4,0x97C,0x240C002C,0x240B002C,-,-,Schedule trail child allocation and callback midpoint checks,,,false
+generated_1C2C60,func_1519A9A4,0x980,0xAFAC0024,0xAFAB0024,-,-,Schedule trail child allocation and callback midpoint checks,,,false
+generated_1C2C60,func_1519A9A4,0x984,0xAFAB0018,0xAFAA0018,-,-,Schedule trail child allocation and callback midpoint checks,,,false
+generated_1C2C60,func_1519A9A4,0x988,0xAFAA0014,0xAFB90014,-,-,Schedule trail child allocation and callback midpoint checks,,,false
+generated_1C2C60,func_1519A9A4,0x998,0x920D000C,0x920C000C,-,-,Schedule trail child allocation and callback midpoint checks,,,false
+generated_1C2C60,func_1519A9A4,0x99C,0x27A40134,0x3C050000,-,R_MIPS_HI16:D_800A4AA0,Schedule trail child allocation and callback midpoint checks,,,false
 generated_1C2C60,func_1519A9A4,0x9A0,0x8FA50080,0x24A50000,-,R_MIPS_LO16:D_800A4AA0,Align trail emission calls and allocator arguments,,,false
-generated_1C2C60,func_1519A9A4,0x9A4,0x2406001F,0xAFAC0028,-,-,Align trail emission calls and allocator arguments,,,false
-generated_1C2C60,func_1519A9A4,0x9A8,0xAFAD0028,0x920D0001,-,-,Align trail emission calls and allocator arguments,,,false
-generated_1C2C60,func_1519A9A4,0x9AC,0x920E0001,0x2406001F,-,-,Align trail emission calls and allocator arguments,,,false
+generated_1C2C60,func_1519A9A4,0x9A4,0xAFAD0028,0xAFAC0028,-,-,Schedule trail child allocation and callback midpoint checks,,,false
+generated_1C2C60,func_1519A9A4,0x9A8,0x920E0001,0x920D0001,-,-,Schedule trail child allocation and callback midpoint checks,,,false
 generated_1C2C60,func_1519A9A4,0x9B8,0xAFAE002C,0xAFAD002C,-,-,Align trail emission calls and allocator arguments,,,false
 generated_1C2C60,func_1519A9A4,0x9D0,0xC62A0134,0xC6240134,-,-,Align segment search and child request setup,,,false
 generated_1C2C60,func_1519A9A4,0x9D4,0x461A5181,0x461A2281,-,-,Align segment search and child request setup,,,false
@@ -43216,16 +43210,10 @@ generated_1C2C60,func_1519A9A4,0x9E0,0x4608D03C,0x4606D03C,-,-,Align segment sea
 generated_1C2C60,func_1519A9A4,0x9E8,0x4501FF68,0x4501FF67,-,-,Align trail emission calls and allocator arguments,,,false
 generated_1C2C60,func_1519A9A4,0xA00,0x0002C080,0x00027080,-,-,Schedule trail callback and midpoint operands,,,false
 generated_1C2C60,func_1519A9A4,0xA04,0x0338C821,0x032EC821,-,-,Schedule trail callback and midpoint operands,,,false
-generated_1C2C60,func_1519A9A4,0xA18,0x922F0150,0x92380150,-,-,Schedule trail callback and midpoint operands,,,false
-generated_1C2C60,func_1519A9A4,0xA1C,0x31EA0002,0x330F0002,-,-,Schedule trail callback and midpoint operands,,,false
-generated_1C2C60,func_1519A9A4,0xA20,0x5140002F,0x51E0002F,-,-,Schedule trail callback and midpoint operands,,,false
-generated_1C2C60,func_1519A9A4,0xA28,0x820B002C,0x820A002C,-,-,Schedule trail callback and midpoint operands,,,false
-generated_1C2C60,func_1519A9A4,0xA2C,0x29610002,0x29410002,-,-,Schedule trail callback and midpoint operands,,,false
-generated_1C2C60,func_1519A9A4,0xA38,0x960C001E,0x960B001E,-,-,Schedule trail callback and midpoint operands,,,false
+generated_1C2C60,func_1519A9A4,0xA18,0x92220150,0x92380150,-,-,Schedule trail child allocation and callback midpoint checks,,,false
+generated_1C2C60,func_1519A9A4,0xA1C,0x304F0002,0x330F0002,-,-,Schedule trail child allocation and callback midpoint checks,,,false
 generated_1C2C60,func_1519A9A4,0xA3C,0xC622014C,0xC630014C,-,-,Schedule trail callback and midpoint operands,,,false
 generated_1C2C60,func_1519A9A4,0xA40,0x8204002D,0x8202002D,-,-,Schedule trail callback and midpoint operands,,,false
-generated_1C2C60,func_1519A9A4,0xA44,0x318D0002,0x316C0002,-,-,Schedule trail callback and midpoint operands,,,false
-generated_1C2C60,func_1519A9A4,0xA48,0x51A00004,0x51800004,-,-,Schedule trail callback and midpoint operands,,,false
 generated_1C2C60,func_1519A9A4,0xA4C,0x8202002E,0x8203002E,-,-,Schedule trail callback and midpoint operands,,,false
 generated_1C2C60,func_1519A9A4,0xA54,0x26030010,0x26040010,-,-,Schedule trail callback and midpoint operands,,,false
 generated_1C2C60,func_1519A9A4,0xA58,0x8202002E,0x8203002E,-,-,Schedule trail callback and midpoint operands,,,false
@@ -43234,12 +43222,10 @@ generated_1C2C60,func_1519A9A4,0xA60,0x04410003,0x04610003,-,-,Schedule trail ca
 generated_1C2C60,func_1519A9A4,0xA68,0x92020025,0x92030025,-,-,Schedule trail callback and midpoint operands,,,false
 generated_1C2C60,func_1519A9A4,0xA6C,0x2442FFFF,0x2463FFFF,-,-,Schedule trail callback and midpoint operands,,,false
 generated_1C2C60,func_1519A9A4,0xA70,0x00550019,0x00750019,-,-,Schedule trail callback and midpoint operands,,,false
-generated_1C2C60,func_1519A9A4,0xA74,0x00007012,0x00006812,-,-,Schedule trail callback and midpoint operands,,,false
-generated_1C2C60,func_1519A9A4,0xA78,0x01D41821,0x01B42021,-,-,Schedule trail callback and midpoint operands,,,false
+generated_1C2C60,func_1519A9A4,0xA78,0x01B41821,0x01B42021,-,-,Schedule trail child allocation and callback midpoint checks,,,false
 generated_1C2C60,func_1519A9A4,0xA80,0x00950019,0x00550019,-,-,Schedule trail callback and midpoint operands,,,false
 generated_1C2C60,func_1519A9A4,0xA84,0xC46A0000,0xC4840000,-,-,Align segment search and child request setup,,,false
-generated_1C2C60,func_1519A9A4,0xA90,0x0000C012,0x00007012,-,-,Schedule trail callback and midpoint operands,,,false
-generated_1C2C60,func_1519A9A4,0xA94,0x03141021,0x01D41821,-,-,Schedule trail callback and midpoint operands,,,false
+generated_1C2C60,func_1519A9A4,0xA94,0x01D41021,0x01D41821,-,-,Schedule trail child allocation and callback midpoint checks,,,false
 generated_1C2C60,func_1519A9A4,0xA98,0xC4440000,0xC4680000,-,-,Schedule trail callback and midpoint operands,,,false
 generated_1C2C60,func_1519A9A4,0xA9C,0xC4480004,0xC4660004,-,-,Align segment search and child request setup,,,false
 generated_1C2C60,func_1519A9A4,0xAA0,0x460A2180,0x46044280,-,-,Align segment search and child request setup,,,false

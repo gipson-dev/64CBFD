@@ -1,5 +1,5 @@
 {
-  "raw_text_sha256": "1860cf9077e9678fa8ab1e73c721f0e65f6b56005a41aeb805e4359c4de213c6",
+  "raw_text_sha256": "6e173a64de79b7fd42256e84ca324b6d6fcbb3feec79d843efca398c0c5c89c5",
   "raw_owner_functions": {
     "func_151957B0": {
       "value": 0,
@@ -244,7 +244,7 @@
     "func_1519A9A4": {
       "value": 19816,
       "size": 2836,
-      "sha256": "97eff58859f9f666f90797e235355150c7443517d27d27c34947073986f3e0ef"
+      "sha256": "0406794b265259f12573a271d881ec3ac3ef7a0002a51a075040dc8ff16dc161"
     },
     "func_1519B4B8": {
       "value": 22652,
@@ -3175,11 +3175,11 @@
       ]
     ]
   },
-  "source_SHA256": "0fb1f271ea2c3a6425fc4c46754419345011a1251bc2bbd365f650cbd309d2ad",
+  "source_SHA256": "23d213cf8b46082659220f47b526292f1a54b0883b48e68bf19a2a4d9c8cb72f",
   "source": "conker/src/game/generated_1C2C60.c",
-  "qualification": "The ring segment spawner emits all 280 words directly after literal binding. All 68 neighbors retain their original bytes, extents and relocations.",
+  "qualification": "Trail update scheduling retains 68 neighboring routines and the proximity, expiration and spawn literal bindings.",
   "raw_other_functions_unchanged": 68,
-  "profile_function": "func_15198110",
+  "profile_function": "func_1519A9A4",
   "matching_credit": 0,
   "profile_only": true,
   "literal_profile": "proximity_expiration_and_spawn"

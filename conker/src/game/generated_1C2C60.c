@@ -2625,12 +2625,16 @@ s32 func_1519A9A4(u8 *owner) {
                 func_15143794(yaw & 255, (pitch & 127) - 63, width, &offset);
                 request.start.x = position.x + offset.x;
                 request.start.y = position.y + offset.y;
-                request.start.z = position.z + offset.z;
                 request.end.x = request.start.x + direction.x;
                 request.end.y = request.start.y + direction.y;
+                request.start.z = position.z + offset.z;
                 request.end.z = request.start.z + direction.z;
                 request.count = (u32)func_150ADA20() % (profile->countRange + 1) + profile->count;
                 flags = ((func_150ADA20() & 1) ? 1 : 0) | 2;
+#if defined(__sgi) && !defined(__GNUC__)
+                /* Keep the IDO scheduling boundary at child allocation. */
+allocateTrailChild:
+#endif
                 child = func_1513D2F0(&request, (s32)D_800A4AA0, 31, 34, 0, 26,
                         flags, 0, 0, sizeof(motion), owner[12], owner[1]);
                 if (child) memcpy((u8 *)child + 272, &motion, sizeof(motion));
@@ -2639,6 +2643,10 @@ s32 func_1519A9A4(u8 *owner) {
         }
     }
     if (profile->callback != -1) D_8008F8A8[profile->callback](owner);
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Re-read the trail flags after the callback. */
+checkTrailMidpoint:
+#endif
     if ((profile->flags & 2) && *(s8 *)(owner + 44) >= 2) {
         KinematicVector *start, *end;
         s32 index;
