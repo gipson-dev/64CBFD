@@ -475,6 +475,7 @@
 #define func_1508DA1C resetParallelContextArrays
 #define func_1502E4C4 updateActorViewVisibility
 #define func_15005290 setupPlayerStorage
+#define func_1514B364 spawnGroundImpactEffects
 #define func_1502EEF4 updateActorSlotBytes
 #define func_150380C0 selectFallbackActor
 #define func_151904BC releaseRecordResources

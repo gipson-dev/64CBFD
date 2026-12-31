@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Game ground impact effects - 2026-12-31
+
+[Note 5197](WORKING_NOTES/5197-game-ground-impact-effects-20261231.md) removes two modifying guards from func_1514B364.
+Game has 62,284 rows across 746 guarded functions. The US total is
+68,994 rows across 793 guarded functions, with 5,126 direct matches.
+
 ## Game companion packet setup - 2026-12-31
 
 [Note 5196](WORKING_NOTES/5196-game-companion-packet-schedule-20261231.md) removes six modifying guards from func_151B2690.

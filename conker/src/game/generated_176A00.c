@@ -817,6 +817,10 @@ void func_1514B364(struct17 *actor, u8 *surface, u8 channel, s32 group) {
     origin = *actor;
     raised.unk0 = actor->unk0;
     raised.unk4 = actor->unk4 + 200.0f;
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Finish the origin copy before IDO prepares the ground probe arguments. */
+finishGroundProbePosition:
+#endif
     raised.unk8 = actor->unk8;
     if (func_15046C80(&raised, 0, actor->unk4 - 200.0f, surface)) {
         burst.field00 = 10;
@@ -865,7 +869,7 @@ void func_1514B364(struct17 *actor, u8 *surface, u8 channel, s32 group) {
         burst.field66 = 12;
         burst.field68 = 1;
         burst.field6A = 0;
-        burst.field6C = 1.0f;
+        burst.field6C = 1;
         burst.field70 = -1;
         burst.field71 = 0;
         burst.field72 = -1;
