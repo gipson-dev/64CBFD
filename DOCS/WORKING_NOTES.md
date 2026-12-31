@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game joint ray direction - 2026-12-31
+
+[Note 5230](WORKING_NOTES/5230-game-joint-ray-direction-20261231.md) removes five guards from emitJointRayEffects.
+Game has 61,659 guard rows across 743 functions. The US total is
+68,334 rows across 790 functions. All 5,919 converted functions match,
+including 5,129 that need no guards.
+
 ## Game ribbon fade index - 2026-12-31
 
 [Note 5229](WORKING_NOTES/5229-game-ribbon-fade-index-20261231.md) removes two guards from drawParticleRingRibbon.

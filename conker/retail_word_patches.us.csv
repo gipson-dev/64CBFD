@@ -36152,15 +36152,10 @@ generated_119370,func_150EBEC0,0x17C,0x27AB00F4,0x27AA00F4,-,-,Schedule hit offs
 generated_119370,func_150EBEC0,0x1A4,0x309800FF,0x308F00FF,-,-,Schedule hit offsets and direction stores,,,false
 generated_119370,func_150EBEC0,0x1A8,0x0018CC00,0x000FC400,-,-,Schedule hit offsets and direction stores,,,false
 generated_119370,func_150EBEC0,0x1AC,0x00192403,0x00182403,-,-,Schedule hit offsets and direction stores,,,false
-generated_119370,func_150EBEC0,0x1E8,0x27A900D8,0x27A800D8,-,-,Schedule hit offsets and direction stores,,,false
-generated_119370,func_150EBEC0,0x1F0,0xAFA900E4,0xAFA800E4,-,-,Schedule hit offsets and direction stores,,,false
-generated_119370,func_150EBEC0,0x1F4,0xE7A200BC,0x46062201,-,-,Schedule hit offsets and direction stores,,,false
-generated_119370,func_150EBEC0,0x1F8,0x46062201,0xE7B200D8,-,-,Schedule hit offsets and direction stores,,,false
-generated_119370,func_150EBEC0,0x1FC,0xE7B200D8,0x460A1401,-,-,Schedule hit offsets and direction stores,,,false
-generated_119370,func_150EBEC0,0x200,0xE7A000B4,0xE7A800DC,-,-,Schedule hit offsets and direction stores,,,false
-generated_119370,func_150EBEC0,0x204,0x460A1401,0xE7B000E0,-,-,Schedule hit offsets and direction stores,,,false
-generated_119370,func_150EBEC0,0x208,0xE7A800DC,0xE7A000B4,-,-,Schedule hit offsets and direction stores,,,false
-generated_119370,func_150EBEC0,0x210,0xE7B000E0,0xE7A200BC,-,-,Schedule hit offsets and direction stores,,,false
+generated_119370,func_150EBEC0,0x1E8,0xE7A000B4,0x27A800D8,-,-,Schedule hit offsets and direction stores,,,false
+generated_119370,func_150EBEC0,0x1F0,0xE7A200BC,0xAFA800E4,-,-,Schedule hit offsets and direction stores,,,false
+generated_119370,func_150EBEC0,0x208,0x27A900D8,0xE7A000B4,-,-,Schedule hit offsets and direction stores,,,false
+generated_119370,func_150EBEC0,0x210,0xAFA900E4,0xE7A200BC,-,-,Schedule hit offsets and direction stores,,,false
 generated_119370,func_150EBEC0,0x214,0x27AB00F4,0x27AA00F4,-,-,Schedule hit offsets and direction stores,,,false
 generated_119370,func_150EBEC0,0x218,0xAFAB00E4,0xAFAA00E4,-,-,Schedule hit offsets and direction stores,,,false
 generated_119370,func_150EBEC0,0x230,0xE7A00088,0xE7A0008C,-,-,Allocate effect arguments and random draw slots,,,false

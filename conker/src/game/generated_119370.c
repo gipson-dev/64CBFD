@@ -70,6 +70,10 @@ void *func_150EBEC0(struct127 *owner, u8 side, u8 channel, s32 context) {
         adjusted.unk0 = hit.unk0 - point.unk0;
         adjusted.unk4 = hit.unk4 - point.unk4;
         adjusted.unk8 = hit.unk8 - point.unk8;
+#if defined(__sgi) && !defined(__GNUC__)
+        /* Keep the three adjusted components together before selecting the ray. */
+selectAdjustedRay:
+#endif
         direction = &adjusted;
     } else direction = &ray;
     magnitude.speed = func_150ADA68();
