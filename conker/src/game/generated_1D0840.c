@@ -404,15 +404,15 @@ startFade:
             output = func_15142FBC(output, D_800D2C9C | 0x80000 | 0x2CA0, 0x5049D8, &sync);
             if (*(u16 *)(owner + 0x1E) & 2) {
                 index = *(s8 *)(owner + 0x2E) - 1;
-                if (index < 0) index = owner[0x25] - 1;
+                /* Testing index explicitly here and in the loop improves IDO register allocation. */
+                if ((index < 0) != 0) index = owner[0x25] - 1;
                 previousPosition = *(RingPosition151A361C *)(owner + 0x10);
                 entry = &entries[index];
                 previousAlpha = (entry->mark * entry->lifetime) >> 8;
                 previousPhase = entry->phase + profile->phaseOffset;
             } else {
                 previous = *(s8 *)(owner + 0x2E) - 1;
-                /* Keep the wrap test explicit for the retail temporary registers. */
-                if ((previous < 0) != 0) previous = owner[0x25] - 1;
+                if (previous < 0) previous = owner[0x25] - 1;
                 index = previous - 1;
                 if (index < 0) index = owner[0x25] - 1;
                 entry = &entries[previous];
@@ -516,7 +516,7 @@ startFade:
                 }
                 previous = index;
                 index--;
-                if (index < 0) index = owner[0x25] - 1;
+                if ((index < 0) != 0) index = owner[0x25] - 1;
                 if (previous != *(s8 *)(owner + 0x2D)) {
                     previousPosition = position;
                     entry = &entries[index];

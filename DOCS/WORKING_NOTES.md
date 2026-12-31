@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game camera ribbon wrap checks - 2026-12-31
+
+[Note 5232](WORKING_NOTES/5232-game-camera-ribbon-wrap-20261231.md) removes 30 guards from drawCameraFacingRingRibbon.
+Game has 61,627 guard rows across 743 functions. The US total is
+68,302 rows across 790 functions. All 5,919 converted functions match,
+including 5,129 that need no guards.
+
 ## Game staged coordinate division - 2026-12-31
 
 [Note 5231](WORKING_NOTES/5231-game-staged-coordinate-division-20261231.md) removes two guards from updateStagedCoordinates.
