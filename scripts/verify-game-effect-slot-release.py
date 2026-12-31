@@ -26,18 +26,8 @@ def verify(tmp):
     assert list(refs.items()) == list(bindings.items()) and len(refs) == 11
     with (GAME / 'retail_word_patches.us.csv').open() as f:
         guards = [row for row in csv.DictReader(f) if row['function'] == NAME]
-    words = list(struct.unpack('>55I', code))
-    assert [int(row['offset'], 0) for row in guards] == [180, 184]
-    for row in reversed(guards):
-        i = int(row['offset'], 0) // 4
-        assert words[i] == int(row['expected'], 0)
-        if row['omit'] == 'true':
-            del words[i]
-        else:
-            words[i] = int(row['replacement'], 0)
-            if row['insert_after']:
-                words.insert(i+1, int(row['insert_after'], 0))
-    assert struct.pack('>56I', *words) == fitted
+    assert not guards
+    assert len(code) == 224 and code == fitted
     elf = (GAME / 'build/conker.us.elf').read_bytes()
     pos = elf_slot_offset(elf, model.ENTRY, 224)
     rom = (GAME / 'conker.us.bin').read_bytes()[model.ROM:model.ROM+224]
@@ -83,10 +73,12 @@ void func_150E3514(u8 *);
             print(model.native_suite(), flush=True)
         def images(label='guest', entry=model.ENTRY, s=model.SYMS):
             final = linked(owner, label+'-final', entry, s)
-            return [final, linked(raw, label+'-raw', entry, s), final]
+            direct = linked(raw, label+'-raw', entry, s)
+            assert direct == final
+            return [final, direct, final]
         with patch.object(model, 'images', images):
             print(model.caller_suite(), flush=True)
-            print(model.guest_suite(), flush=True)
+            print(model.guest_suite(direct=True), flush=True)
 
 
 if __name__ == '__main__':

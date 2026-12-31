@@ -25,19 +25,11 @@ def verify(tmp):
     fitted, bindings = payload(GAME / OBJ, NAME)
     assert list(refs.items()) == list(bindings.items()) and len(refs) == 9
     with (GAME / 'retail_word_patches.us.csv').open() as f:
-        guards = [row for row in csv.DictReader(f) if row['function'] == NAME]
-    words = list(struct.unpack('>54I', code))
-    assert [int(row['offset'], 0) for row in guards] == [32, 176, 180]
-    for row in reversed(guards):
-        i = int(row['offset'], 0) // 4
-        assert words[i] == int(row['expected'], 0)
-        if row['omit'] == 'true':
-            del words[i]
-        else:
-            words[i] = int(row['replacement'], 0)
-            if row['insert_after']:
-                words.insert(i+1, int(row['insert_after'], 0))
-    assert struct.pack('>55I', *words) == fitted
+        reader = csv.DictReader(f)
+        fields = reader.fieldnames
+        guards = [row for row in reader if row['function'] == NAME]
+    assert not guards
+    assert len(code) == 220 and code == fitted
     elf = (GAME / 'build/conker.us.elf').read_bytes()
     pos = elf_slot_offset(elf, model.ENTRY, 220)
     rom = (GAME / 'conker.us.bin').read_bytes()[0x1B90A4:0x1B9180]
@@ -64,7 +56,7 @@ def verify(tmp):
     (tmp / 'isolated-retail.s').write_text(retail)
     manifest = tmp / 'proposed-guards.csv'
     with manifest.open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(guards[0]))
+        writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
         writer.writerows(guards)
     normalized = tmp / 'normalized-isolated.o'
@@ -79,7 +71,7 @@ def verify(tmp):
     root = GAME.parent
     for report in native.qualify(root, tmp, function):
         print(report['profile'], report['cases'], flush=True)
-    guest = model.qualify(root, tmp, preserve_relocation_order=[NAME])
+    guest = model.qualify(root, tmp, direct=True, preserve_relocation_order=[NAME])
     print('Guest', guest['cases'], guest['cyclic_cases'], flush=True)
     print('Callers', model.callers(root, tmp)['cases'], flush=True)
     print('Helper', model.helper(root, tmp)['cases'], flush=True)

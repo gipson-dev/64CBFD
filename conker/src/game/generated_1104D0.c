@@ -193,7 +193,7 @@ void func_150E35DC(s32 handle) {
     u8 *node;
     handle = (s32)((u32)handle - 1u);
 
-    for (row = 0; row < 2; row++) {
+    for (row = 0; row < 2;) {
         node = *(u8 **)(D_800DCE50 + row * 0x1A0 + 0x9C);
         D_800DD190++;
         while (node != NULL) {
@@ -203,7 +203,12 @@ void func_150E35DC(s32 handle) {
             }
             node = D_800DD198[D_800DD190];
         }
+        row++;
         D_800DD190--;
+        /* Finish the depth store before IDO preloads the next row. */
+        goto nextRow;
+nextRow:
+        ;
     }
 }
 

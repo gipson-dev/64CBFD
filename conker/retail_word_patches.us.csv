@@ -14975,8 +14975,6 @@ generated_AEB40,func_150832AC,0x084,0x0310082A,0x0311082A,-,-,Normalize actor re
 generated_AEB40,func_150832AC,0x090,0x0010C880,0x0011C880,-,-,Normalize actor resource count CFG and closed register allocation,,,false
 generated_AEB40,func_150832AC,0x094,0x03344021,0x02994021,-,-,Normalize actor resource count CFG and closed register allocation,,,false
 generated_185560,func_15158FA4,0x080,0x546B0014,0x55630014,-,-,Exchange second selection identity comparison operands,,,false
-generated_1104D0,func_150E35DC,0x0B4,0x1654FFE2,0xA26F0000,-,-,Normalize closed iterator address setup and outer-loop depth preload rotation,0x5654FFE2,-,false
-generated_1104D0,func_150E35DC,0x0B8,0xA26F0000,0x826E0000,-,-,Normalize closed iterator address setup and outer-loop depth preload rotation,,,false
 generated_49D30,func_1502378C,0x04C,0x24120019,0x24140001,-,-,Normalize independent active-actor loop-limit and flag initialization schedule,,,false
 generated_49D30,func_1502378C,0x050,0x24140001,0x24120019,-,-,Normalize independent active-actor loop-limit and flag initialization schedule,,,false
 generated_1F4650,func_151CB510,0x01C,0x24830070,0x24820070,-,-,Normalize closed v1-to-v0 blend cursor allocation and redundant return move,,,false
@@ -15010,9 +15008,6 @@ game_C8950,func_1509B950,0x40,0xA6030004,0xA6020004,-,-,Normalize closed zero ta
 game_1FFF60,func_151D3130,0x8C,0x0011402B,0x02208025,-,-,Normalize closed child-chain loop backedge and next-kind preload,,,false
 game_1FFF60,func_151D3130,0x90,0x1500FFF1,0x5620FFF2,-,-,Normalize closed child-chain loop backedge and next-kind preload,,,false
 game_1FFF60,func_151D3130,0x94,0x02208025,0x8202002A,-,-,Normalize closed child-chain loop backedge and next-kind preload,,,false
-generated_1B8F40,func_1518BBF4,0x020,0x12000025,0x12000026,-,-,Retarget null-owner exit across the closed loop-rotation word,,,false
-generated_1B8F40,func_1518BBF4,0x0B0,0x1674FFE4,0xA22E0000,-,-,Place the depth decrement store before the rotated back edge,,,false
-generated_1B8F40,func_1518BBF4,0x0B4,0xA22E0000,0x5674FFE4,-,-,Rotate the next-row depth load into the likely back-edge delay slot,0x822E0000,,false
 game_305D0,func_15003570,0x038,0x3C130000,0x3C120000,R_MIPS_HI16:D_80091D20,R_MIPS_HI16:D_80091D20,Restore bounded metadata cursor/temporary roles and independent address or integer schedule,,,false
 game_305D0,func_15003570,0x03C,0x3C120000,0x3C130000,R_MIPS_HI16:D_800B87A0,R_MIPS_HI16:D_800B87A0,Restore bounded metadata cursor/temporary roles and independent address or integer schedule,,,false
 game_305D0,func_15003570,0x040,0x3C150000,0x3C150000,R_MIPS_HI16:D_800B87A0,R_MIPS_HI16:D_800BC444,Restore bounded metadata cursor/temporary roles and independent address or integer schedule,,,false

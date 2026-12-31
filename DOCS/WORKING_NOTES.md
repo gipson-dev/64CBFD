@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game row release routines - 2026-12-31
+
+[Note 5242](WORKING_NOTES/5242-game-row-release-direct-20261231.md) removes the last five guards from both row release routines.
+Game has 61,561 guard rows across 741 functions. The US total is
+68,236 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game mesh ripple loop - 2026-12-31
 
 [Note 5241](WORKING_NOTES/5241-game-mesh-ripple-loop-20261231.md) removes 23 guards from updateMeshRipple.

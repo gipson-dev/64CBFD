@@ -109,7 +109,7 @@ void func_1518BBF4(u8 *owner) {
     u8 *record;
 
     if (owner != NULL) {
-        for (row = 0; row < 2; row++) {
+        for (row = 0; row < 2;) {
             record = *(u8 **)(D_800DCE50 + row * 0x1A0 + 0x7C);
             D_800DD190++;
             while (record != NULL) {
@@ -120,7 +120,12 @@ void func_1518BBF4(u8 *owner) {
                 }
                 record = D_800DD198[D_800DD190];
             }
+            row++;
             D_800DD190--;
+            /* Finish the depth store before IDO preloads the next row. */
+            goto nextRow;
+nextRow:
+            ;
         }
     }
 }
