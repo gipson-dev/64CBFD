@@ -1,5 +1,11 @@
 # Update Log
 
+## Game double-buffered quad - 2026-12-31
+
+[Note 5167](WORKING_NOTES/5167-game-double-buffered-quad-profile-20261231.md) reduces the guards on `drawDoubleBufferedQuad` from 116 to 78.
+Game now has 62,815 rows across 748 functions. The US total is 69,699
+across 797 functions, with 5,122 guard-free matches.
+
 ## Game angular channel - 2026-12-31
 
 [Note 5166](WORKING_NOTES/5166-game-angular-channel-profile-20261231.md) reduces the guards on `updateActorAngularChannel` from 124 to 108.

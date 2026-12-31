@@ -415,6 +415,9 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E0560.c.o: $(SRC_DIR)/game/fixed_span_po
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E0560.c.o: RETAIL_RODATA_SYMBOL := D_800AA3B0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_108E90.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A0C40_game
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_E4070.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009FD00_game
+# Keep the double-buffered quad schedule local to this callback.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_13AE20.c.o: private RETAIL_PAIRED_FUNCTION := func_1510E120
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_13AE20.c.o: private RETAIL_PAIR_FLAGS := -Wo,-no_const_in_reg,-nordstore
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_13AE20.c.o: RETAIL_RODATA_SYMBOL := D_800A2D20
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1570E0.c.o: RETAIL_RODATA_SYMBOL := D_800A3620
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_159940.c.o: RETAIL_RODATA_SYMBOL := D_800A36A0
