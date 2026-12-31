@@ -103,8 +103,8 @@ void func_1512E8E0(struct108 *camera) {
         }
         if (transition->id != command->id) {
             CAM_AT(u8, 0x92C) = 0;
-            transition->pending = 0;
             transition->id = command->id;
+            transition->pending = 0;
             func_151239CC(camera, 0xC);
             func_151239CC(camera, 0xD);
             func_151239CC(camera, 2);

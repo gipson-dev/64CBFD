@@ -1536,5 +1536,6 @@
 #define func_150E5810 resolveEffectGroundContact
 #define func_15130A9C drawProjectedParticle
 #define func_151E24F0 listOrInsertAvailableMenuSlots
+#define func_1512E8E0 processCameraCommands
 
 #endif

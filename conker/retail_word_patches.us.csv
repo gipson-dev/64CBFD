@@ -37491,11 +37491,6 @@ game_14FF90,func_15124C38,0x4EC,0x44812000,0x44815000,-,-,Preserve camera target
 game_14FF90,func_15124C38,0x4F4,0x46040300,0x460A0300,-,-,Preserve camera target height register allocation addition order and delay scheduling,,,false
 game_14FF90,func_15124C38,0x5E0,0xC60A07B4,0xC60607B4,-,-,Preserve camera target height register allocation addition order and delay scheduling,,,false
 game_14FF90,func_15124C38,0x5F0,0xE7AA0014,0xE7A60014,-,-,Preserve camera target height register allocation addition order and delay scheduling,,,false
-generated_15BD90,func_1512E8E0,0x005C,0x514B0014,0x02002025,-,-,Hoist camera argument and preserve command ID branch delay,,,false
-generated_15BD90,func_1512E8E0,0x0060,0x8E2D0000,0x514B0013,-,-,Hoist camera argument and preserve command ID branch delay,,,false
-generated_15BD90,func_1512E8E0,0x0064,0xA200092C,0x8E2D0000,-,-,Hoist camera argument and preserve command ID branch delay,,,false
-generated_15BD90,func_1512E8E0,0x0068,0xA4600006,0xA200092C,-,-,Hoist camera argument and preserve command ID branch delay,,,false
-generated_15BD90,func_1512E8E0,0x0070,0x02002025,0xA4600006,-,-,Hoist camera argument and preserve command ID branch delay,,,false
 generated_15BD90,func_1512E8E0,0x0080,0xAFA30034,0xAFA3003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
 generated_15BD90,func_1512E8E0,0x00A8,0x8FA30034,0x8FA3003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
 generated_15BD90,func_1512E8E0,0x00F8,0xAFA30034,0xAFA3003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
