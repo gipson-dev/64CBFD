@@ -2126,8 +2126,8 @@ Gfx *func_151EE184(Gfx *commands) {
     }
     if (*(u16 *)(D_8008FDD4 + 0x20) & 2) {
         D_800E0C81++;
-        changed = 1;
         if (D_800E0C81 == 4 && D_800E0C80 >= 5) D_800E0C80 = 4;
+        changed = 1;
     }
     if (D_800E0C81 < 0) D_800E0C81 = 5;
     if (D_800E0C81 >= 6) D_800E0C81 = 0;

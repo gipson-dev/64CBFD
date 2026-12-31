@@ -47616,12 +47616,6 @@ generated_215960,func_151EE184,0x30,0x0000B025,0x3C100000,-,R_MIPS_HI16:D_8008FD
 generated_215960,func_151EE184,0x34,0x3C050000,0x0000B025,R_MIPS_HI16:D_8008FDD4,-,Normalize keyboard menu address and branch scheduling,,,false
 generated_215960,func_151EE184,0x3C,0x00000000,0x26100000,-,R_MIPS_LO16:D_8008FDD4,Normalize keyboard menu address and branch scheduling,,,false
 generated_215960,func_151EE184,0x48,0x8CA50000,0x8E050000,R_MIPS_LO16:D_8008FDD4,-,Normalize keyboard menu address and branch scheduling,,,false
-generated_215960,func_151EE184,0xA0,0x24060001,0x26520000,-,R_MIPS_LO16:D_800E0C80,Normalize keyboard menu address and branch scheduling,,,false
-generated_215960,func_151EE184,0xA4,0x26520000,0x24060001,R_MIPS_LO16:D_800E0C80,-,Normalize keyboard menu address and branch scheduling,,,false
-generated_215960,func_151EE184,0xA8,0x56790007,0x16790006,-,-,Normalize keyboard menu address and branch scheduling,,,false
-generated_215960,func_151EE184,0xAC,0x82240000,0x00000000,-,-,Normalize keyboard menu address and branch scheduling,,,false
-generated_215960,func_151EE184,0xB8,0x54200003,0x14200002,-,-,Normalize keyboard menu address and branch scheduling,,,false
-generated_215960,func_151EE184,0xBC,0x82240000,0x00000000,-,-,Normalize keyboard menu address and branch scheduling,,,false
 generated_215960,func_151EE184,0x21C,0x3C0E0000,0x24040500,R_MIPS_HI16:D_8008FDD4,-,Normalize keyboard menu address and branch scheduling,,,false
 generated_215960,func_151EE184,0x224,0x24040500,0x24057D00,-,-,Normalize keyboard menu address and branch scheduling,,,false
 generated_215960,func_151EE184,0x238,0x24057D00,0x24060040,-,-,Normalize keyboard menu address and branch scheduling,,,false

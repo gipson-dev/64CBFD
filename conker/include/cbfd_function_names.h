@@ -1537,5 +1537,6 @@
 #define func_15130A9C drawProjectedParticle
 #define func_151E24F0 listOrInsertAvailableMenuSlots
 #define func_1512E8E0 processCameraCommands
+#define func_151EE184 updateAndDrawCheatKeyboard
 
 #endif

@@ -1,5 +1,12 @@
 # Update Log
 
+## Game keyboard row clamp - 2026-12-31
+
+[Note 5223](WORKING_NOTES/5223-game-keyboard-row-clamp-20261231.md) removes six guards from updateAndDrawCheatKeyboard.
+Game has 61,693 guard rows across 744 functions. The US total is
+68,368 rows across 791 functions. All 5,919 converted functions match,
+including 5,128 that need no guards.
+
 ## Game owner trail record - 2026-12-31
 
 [Note 5222](WORKING_NOTES/5222-game-owner-trail-record-20261231.md) removes the final five guards from createOwnerTrailRecord.
