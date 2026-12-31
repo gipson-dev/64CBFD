@@ -2997,7 +2997,8 @@ void func_15051558(struct127 *actor, f32 x, f32 z, u16 angle) {
             }
         }
         if (actor->unk31C->unk4E == 2) {
-            tilt = actor->pad54 * 6.0f;
+            /* Reuse the earlier damping temporary for ground tilt and shake. */
+            damping = actor->pad54 * 6.0f;
             limit = actor->y_velocity;
             if (limit < -30.0f) pitch -= -30.0f;
             else pitch -= limit;
@@ -3006,7 +3007,7 @@ void func_15051558(struct127 *actor, f32 x, f32 z, u16 angle) {
                 shake = (D_800CC250 & 4) - 2;
                 shake *= (s32)(actor->unk31C->unk44 << 1);
                 blend = 0.25f;
-                tilt += shake;
+                damping += shake;
             }
             if (fabsf(actor->unkC4) > 70.0f && !D_800BE616 && actor->health && !MOTION_SOUND(actor)) {
                 D_800D1580 = 0xFF020146;
@@ -3014,7 +3015,7 @@ void func_15051558(struct127 *actor, f32 x, f32 z, u16 angle) {
                 MOTION_SOUND(actor) = 1;
             }
             if (fabsf(actor->unkC4) < 20.0f) MOTION_SOUND(actor) = 0;
-            roll += tilt;
+            roll += damping;
         }
         actor->unkB8 += (pitch - actor->unkB8) * blend;
     } else {

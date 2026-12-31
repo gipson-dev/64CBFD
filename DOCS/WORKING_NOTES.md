@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game actor movement and tilt - 2026-12-31
+
+[Note 5259](WORKING_NOTES/5259-game-actor-tilt-20261231.md) removes 19 guards from updateActorMovementAndTilt.
+Game has 61,337 guard rows across 741 functions. The US total is
+68,012 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game record ring - 2026-12-31
 
 [Note 5258](WORKING_NOTES/5258-game-record-ring-20261231.md) removes 18 guards from drawRecordRingRibbon.
