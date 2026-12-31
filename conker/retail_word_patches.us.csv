@@ -7193,8 +7193,6 @@ generated_CDE80,func_150A2E4C,0x068,0x46028202,0x46029282,-,-,Normalize independ
 generated_CDE80,func_150A2E4C,0x070,0x46127282,0x46007102,-,-,Normalize independent plane coefficient load and floating-point allocation,,,false
 generated_CDE80,func_150A2E4C,0x074,0x460A4401,0x46045181,-,-,Normalize independent plane coefficient load and floating-point allocation,,,false
 generated_CDE80,func_150A2E4C,0x078,0x4604803E,0x4608303E,-,-,Normalize independent plane coefficient load and floating-point allocation,,,false
-generated_6A3D0,func_1503D774,0x078,0xAC6A0000,0x00001025,-,-,Normalize lazy-loader final independent status and publication schedule,,,false
-generated_6A3D0,func_1503D774,0x07C,0x00001025,0xAC6A0000,-,-,Normalize lazy-loader final independent status and publication schedule,,,false
 generated_B3020,func_15086BD0,0x094,0x00000000,0x00000000,-,-,Retain duplicate coordinate distance return,0x03E00008,-,false
 generated_58F80,func_1502F3C8,0x018,0x3C110000,0x3C100000,R_MIPS_HI16:D_800D121C,R_MIPS_HI16:D_800CC2D0,Order actor cursor and transform base before the sentinel,,,false
 generated_58F80,func_1502F3C8,0x01C,0x3C100000,0x3C120000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Order actor cursor and transform base before the sentinel,,,false

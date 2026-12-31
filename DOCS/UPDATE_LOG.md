@@ -1,5 +1,12 @@
 # Update Log
 
+## Indexed resource loader - 2026-12-31
+
+[Note 5154](WORKING_NOTES/5154-game-indexed-loader-20261231.md) removes the last two guards from
+`loadIndexedResourceIfMissing`. Game now has 63,100 guard rows across
+751 functions. The US total is 69,984 rows across 800 functions, with
+5,119 guard-free C matches.
+
 ## Floor impact returns - 2026-12-31
 
 [Note 5153](WORKING_NOTES/5153-game-floor-impact-returns-20261231.md) removes five return-path guards from

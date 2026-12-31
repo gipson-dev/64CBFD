@@ -283,17 +283,18 @@ s32 func_1503D774(s32 identity, s32 loaded) {
         return 0;
     }
 
-    loaded = (s32)func_1502B6BC(&output, 2, 0, 2, 0x11, identity);
-    if (loaded == 0) {
-        *slot = NULL;
-        return loaded = 2;
-    }
+    /* Keep publication and status together so IDO schedules the final store last. */
+    do {
+        loaded = (s32)func_1502B6BC(&output, 2, 0, 2, 0x11, identity);
+        if (loaded == 0) {
+            *slot = NULL;
+            return 2;
+        }
 
-    *slot = (struct124 *)loaded;
-    *slot = *(struct124 **)loaded;
-    loaded = 0;
-    goto done;
-done:
+        *slot = (struct124 *)loaded;
+        *slot = *(struct124 **)loaded;
+        loaded = 0;
+    } while (0);
     return loaded;
 }
 
