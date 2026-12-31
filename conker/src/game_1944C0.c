@@ -514,15 +514,15 @@ void func_15167E0C(CompactSpriteState *state) {
     if (state->remaining != 0) {
         state->velocityY += state->accelerationY;
         packed = ((u32)(s32)state->y << 8) | state->fractionY;
-        delta = (u32)(s32)state->velocityY * (u32)D_800BE9E4;
+        delta = (u32)D_800BE9E4 * (u32)(s32)state->velocityY;
         state->y = (s32)((u32)packed + (u32)delta) >> 8;
         state->fractionY = (u32)packed + (u32)delta;
         packed = ((u32)(s32)state->x << 8) | state->fractionX;
-        delta = (u32)(s32)state->velocityX * (u32)D_800BE9E4;
+        delta = (u32)D_800BE9E4 * (u32)(s32)state->velocityX;
         state->x = (s32)((u32)packed + (u32)delta) >> 8;
         state->fractionX = (u32)packed + (u32)delta;
-        packed = ((u32)(s32)state->z << 8) | state->fractionZ;
         delta = (u32)(s32)state->velocityZ * (u32)D_800BE9E4;
+        packed = ((u32)(s32)state->z << 8) | state->fractionZ;
         state->z = (s32)((u32)packed + (u32)delta) >> 8;
         state->fractionZ = (u32)packed + (u32)delta;
 

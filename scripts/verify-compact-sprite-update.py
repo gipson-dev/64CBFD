@@ -23,7 +23,7 @@ OWNER = "build/src/game_1944C0.c.o"
 def check_motion(raw, fitted):
     # The approved schedule permutes loads in the motion block. Compare its
     # symbolic stores, tick dependencies, branch and live registers separately.
-    assert hashlib.sha256(raw).hexdigest() == "1f61e1d678a2d934cc661d622f5edc3f1b421a02ad7d01687e0070ab85e78282"
+    assert hashlib.sha256(raw).hexdigest() == "3095b4d1daa9c67ccbb25c8d4da6d02ec9fe3c022c6ce9a897a170cc2fb4ddf2"
     words = struct.unpack(">195I", raw)
     target = struct.unpack(">195I", fitted)
     assert words[:48] == target[:48] and words[90:] == target[90:]
@@ -48,7 +48,7 @@ def verify(tmp):
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [row for row in csv.DictReader(stream) if row["function"] == NAME]
     offsets = [i for i in range(0, 780, 4) if raw[i:i+4] != fitted[i:i+4]]
-    assert len(offsets) == 36 and offsets == [int(row["offset"], 0) for row in rows]
+    assert len(offsets) == 33 and offsets == [int(row["offset"], 0) for row in rows]
     for i, row in zip(offsets, rows):
         assert i not in refs and row["expected_relocations"] == row["replacement_relocations"] == "-"
         assert row["omit"] == "false" and not row["insert_after"] and not row["insert_after_relocations"]
@@ -61,7 +61,7 @@ def verify(tmp):
     at = elf_slot_offset(elf, symbols[NAME], 780)
     retail = (GAME / "conker.us.bin").read_bytes()[0x1952BC:0x1955C8]
     assert struct.pack(">195I", *bound_blob(fitted, bindings, symbols)) == elf[at:at+780] == retail
-    print("195 words verified, 36 motion guards, completion flag at sp+0x1B")
+    print("195 words verified, 33 motion guards, completion flag at sp+0x1B")
 
 
 if __name__ == "__main__":
