@@ -2186,6 +2186,10 @@ Gfx *func_151EE184(Gfx *commands) {
                     else if (flag == 0x800) D_800E9D00 &= ~0x400;
                     animation = 16;
                     sound = (func_150ADA20() & 1) + 195;
+                    /* Finish the sound ID before IDO reloads the input buffer. */
+                    goto cheatAccepted;
+cheatAccepted:
+                    ;
                 } else {
                     animation = 17;
                     /* Look for a complete word before checking the previous entry. */
