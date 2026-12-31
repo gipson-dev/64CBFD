@@ -1,5 +1,11 @@
 # Update Log
 
+## X-axis point interpolation - 2026-12-30
+
+[Note 5150](WORKING_NOTES/5150-game-x-axis-point-line-20261230.md) removes 22 guards from `initializeXAxisPointLine`.
+Game uses 63,129 guard rows across 753 functions. The US total is
+70,013 rows across 802 functions, with 5,117 guard-free matches.
+
 ## Audio record cleanup - 2026-12-30
 
 [Note 5149](WORKING_NOTES/5149-init-audio-record-cleanup-20261230.md) removes two branch guards from `cleanAndDispatchAudioRecords`.

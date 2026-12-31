@@ -594,20 +594,31 @@ s32 func_151B47D8(u8 *actor, OwnerMatrixLink47D8 *link,
 }
 
 s32 func_151B48DC(OwnerPoints3A7C *owner) {
-    f32 start, step, x;
+    f32 start, end, step, x;
+    f32 zero = 0.0f;
     s32 i;
 
+    /* IDO folds this boundary and schedules the endpoint loads first. */
+    goto fill;
+fill:
     start = owner->start.x;
-    step = -(start - owner->end.x);
+    end = owner->end.x;
     owner->points[0].position.x = start;
-    owner->points[0].position.y = 0.0f;
-    owner->points[0].position.z = 0.0f;
-    step *= D_800AA3C4;
+    owner->points[0].position.y = zero;
+    owner->points[0].position.z = zero;
+    step = -(start - end) * D_800AA3C4;
+
+    /* Seed two points, then advance once per point to retain f32 rounding. */
     x = start + step;
-    for (i = 1; i < 10; i++) {
+    owner->points[1].position.x = x;
+    owner->points[1].position.y = zero;
+    owner->points[1].position.z = zero;
+    x += step;
+
+    for (i = 2; i < 10; i++) {
         owner->points[i].position.x = x;
-        owner->points[i].position.y = 0.0f;
-        owner->points[i].position.z = 0.0f;
+        owner->points[i].position.y = zero;
+        owner->points[i].position.z = zero;
         x += step;
     }
     owner->flags &= ~2;

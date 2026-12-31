@@ -1159,6 +1159,7 @@
 #define func_151C329C emitPointImpactEffects
 #define func_151C36D8 emitShortPointBurstEffects
 
+#define func_151B48DC initializeXAxisPointLine
 #define func_151B4A14 writeCapturedObjectRenderModes
 
 #define func_150E1860 updateViewScriptChannels
