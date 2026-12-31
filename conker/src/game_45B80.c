@@ -613,7 +613,7 @@ s32 func_15019E60(Gfx *arg0) {
 
 /* Update frame steps, alternating phase and the ten-sample timing mean. */
 void func_15019F20(void) {
-    u8 historyIndex;
+    s32 historyIndex;
     u8 divisor;
     u32 total;
     f32 sum;
@@ -628,8 +628,8 @@ void func_15019F20(void) {
             D_800BE5E0 = 0;
             D_800BE9A4 = 0.0f;
         } else {
-            total = D_800BE610 + (u32)D_800BE9E4;
             D_800BE9A4 = (f32)D_800BE9E4 / (f32)(u32)divisor;
+            total = D_800BE610 + (u32)D_800BE9E4;
             D_800BE9E4 = (s32)D_800BE9A4;
             D_800BE9A4 *= 0.5f;
             if (total >= divisor) {
@@ -637,8 +637,8 @@ void func_15019F20(void) {
                 /* Retail multiplies by total here, not by the divisor. */
                 D_800BE610 = total - ((u32)D_800BE9E4 * total);
             } else {
-                D_800BE610 = total;
                 D_800BE9E4 = 0;
+                D_800BE610 = total;
             }
         }
     } else {
@@ -656,8 +656,9 @@ void func_15019F20(void) {
     }
     D_800BE9AC += D_800BE9E4;
     D_800BE9B0 = (s32)D_800BE9AC % 30;
+    /* IDO shares the index load between the array store and increment. */
     historyIndex = D_800BE619;
-    D_800BE5E8[historyIndex] = D_800BE9A4;
+    D_800BE5E8[D_800BE619] = D_800BE9A4;
     D_800BE619 = historyIndex + 1;
     if (D_800BE619 == 10) {
         D_800BE619 = 0;

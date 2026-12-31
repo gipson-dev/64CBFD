@@ -1,5 +1,12 @@
 # Update Log
 
+## Game frame timing - 2026-12-31
+
+[Note 5214](WORKING_NOTES/5214-game-frame-timing-20261231.md) removes four modifying guards from func_15019F20.
+Game has 61,768 guard rows across 745 functions. The US total is
+68,443 rows across 792 functions. All 5,919 converted functions match,
+including 5,127 that need no guards.
+
 ## Game aim camera - 2026-12-31
 
 [Note 5213](WORKING_NOTES/5213-game-aim-camera-20261231.md) removes 16 modifying guards from func_15126378.
