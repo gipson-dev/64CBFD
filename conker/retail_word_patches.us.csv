@@ -41662,16 +41662,11 @@ generated_12DAB0,func_15101378,0x0D0,0x90650109,0x90850109,-,-,Preserve beam cal
 generated_12DAB0,func_15101378,0x0DC,0x8C6100B8,0x8C8100B8,-,-,Preserve beam callback register assignment,,,false
 generated_12DAB0,func_15101378,0x0E8,0x8C6A00BC,0x8C8A00BC,-,-,Preserve beam callback register assignment,,,false
 generated_12DAB0,func_15101378,0x0F0,0x8C6100C0,0x8C8100C0,-,-,Preserve beam callback register assignment,,,false
-generated_12DAB0,func_15101378,0x280,0x10400019,0x10400018,-,-,Merge collision hit and miss at the zero-extended result copy,,,false
 generated_12DAB0,func_15101378,0x290,0x24020001,0x24030001,-,-,Preserve beam callback register assignment,,,false
 generated_12DAB0,func_15101378,0x2C4,0xA3A200E3,0xA3A300E3,-,-,Preserve beam callback register assignment,,,false
-generated_12DAB0,func_15101378,0x2D0,0x83A200E3,0x8FA8005C,-,-,Merge collision hit and miss at the zero-extended result copy,,,false
-generated_12DAB0,func_15101378,0x2D4,0x8FA8005C,0x93A300E3,-,-,Merge collision hit and miss at the zero-extended result copy,,,false
-generated_12DAB0,func_15101378,0x2DC,0x304500FF,0x10000002,-,-,Merge collision hit and miss at the zero-extended result copy,,,false
-generated_12DAB0,func_15101378,0x2E0,0x10000004,0xE5000044,-,-,Merge collision hit and miss at the zero-extended result copy,,,false
-generated_12DAB0,func_15101378,0x2E4,0xE5000044,0x00001825,-,-,Merge collision hit and miss at the zero-extended result copy,,,false
-generated_12DAB0,func_15101378,0x2E8,0x00001025,0x00602825,-,-,Merge collision hit and miss at the zero-extended result copy,,,false
-generated_12DAB0,func_15101378,0x2F0,0x304500FF,0x00000000,-,-,Merge collision hit and miss at the zero-extended result copy,,,false
+generated_12DAB0,func_15101378,0x2D4,0x93A200E3,0x93A300E3,-,-,Preserve beam collision result register and unsigned copy,,,false
+generated_12DAB0,func_15101378,0x2E4,0x00001025,0x00001825,-,-,Preserve beam collision result register and unsigned copy,,,false
+generated_12DAB0,func_15101378,0x2E8,0x304500FF,0x00602825,-,-,Preserve beam collision result register and unsigned copy,,,false
 generated_12DAB0,func_15101378,0x318,0x00601025,0x00602025,-,-,Preserve beam callback register assignment,,,false
 generated_12DAB0,func_15101378,0x36C,0xE4440034,0xE4840034,-,-,Preserve beam callback register assignment,,,false
 generated_12DAB0,func_15101378,0x388,0xE44A0038,0xE48A0038,-,-,Preserve beam callback register assignment,,,false

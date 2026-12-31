@@ -1540,5 +1540,6 @@
 #define func_151EE184 updateAndDrawCheatKeyboard
 #define func_15036570 updateAnimationVertex
 #define func_151155C0 interpolateHeightWithHold
+#define func_15101378 updateBoneBeamAndImpact
 
 #endif

@@ -560,7 +560,7 @@ s32 func_15101378(BeamRay15101378 *r) {
     volatile s8 alive = 1;
     BeamState15101378 *s = &r->state;
     BeamParent15101378 *p = s->actor;
-    s8 result;
+    u8 result;
     BeamSurface15101378 plane;
     BeamVec15101378 delta;
     u8 contact;
@@ -618,6 +618,10 @@ s32 func_15101378(BeamRay15101378 *r) {
                     mode = result;
                 }
             }
+            /* Join the hit and miss paths before IDO tests the resolved mode. */
+            goto modeResolved;
+modeResolved:
+            ;
         } else {
             mode = 0;
         }

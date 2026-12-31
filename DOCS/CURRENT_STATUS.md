@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game beam collision - 2026-12-31
+
+[Note 5247](WORKING_NOTES/5247-game-beam-collision-20261231.md) removes five guards from updateBoneBeamAndImpact.
+Game has 61,513 guard rows across 741 functions. The US total is
+68,188 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game keyboard sound - 2026-12-31
 
 [Note 5246](WORKING_NOTES/5246-game-keyboard-sound-20261231.md) removes three guards from updateAndDrawCheatKeyboard.
