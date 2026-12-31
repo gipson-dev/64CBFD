@@ -1535,5 +1535,6 @@
 #define func_151606A8 transformActorReferencePoint
 #define func_150E5810 resolveEffectGroundContact
 #define func_15130A9C drawProjectedParticle
+#define func_151E24F0 listOrInsertAvailableMenuSlots
 
 #endif

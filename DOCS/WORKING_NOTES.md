@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game menu slot selection - 2026-12-31
+
+[Note 5218](WORKING_NOTES/5218-game-menu-slots-20261231.md) removes six modifying guards from listOrInsertAvailableMenuSlots.
+Game has 61,721 guard rows across 745 functions. The US total is
+68,396 rows across 792 functions. All 5,919 converted functions match,
+including 5,127 that need no guards.
+
 ## Game projected particle renderer - 2026-12-31
 
 [Note 5217](WORKING_NOTES/5217-game-projected-particle-20261231.md) removes 23 modifying guards from drawProjectedParticle.

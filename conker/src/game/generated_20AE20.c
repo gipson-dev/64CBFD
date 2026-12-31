@@ -1694,7 +1694,10 @@ s32 func_151E24F0(s32 *output) {
     if (D_800AB694[D_8008FDD4[0x42] * slotValue] == 8 && D_800E0BEE) {
         mask = 0;
         count = 0;
-        for (index = 0; index < 4; index++) taken[index] = 0;
+        index = 0;
+        do {
+            taken[index++] = 0;
+        } while (index < 4);
         for (index = 0; index < 4; index++) {
             i = D_8008FE44[index];
             if (i >= 0) {

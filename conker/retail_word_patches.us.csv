@@ -34370,14 +34370,8 @@ generated_C3E20,func_15096A68,0xB4,0x000C60C0,0x000D68C0,-,-,Keep camera event p
 generated_C3E20,func_15096A68,0xC0,0x018D1021,0x01A21021,-,-,Keep camera event point index in t4 and byte offset in t5 with base in v0,,,false
 generated_20AE20,func_151E24F0,0x4,0x00803025,0x00802825,-,-,Normalize menu slot register allocation and independent instruction scheduling,,,false
 generated_20AE20,func_151E24F0,0x8,0x14C00005,0x14A00005,-,-,Normalize menu slot register allocation and independent instruction scheduling,,,false
-generated_20AE20,func_151E24F0,0x10,0x3C050000,0x3C040000,R_MIPS_HI16:D_800E0BCE,R_MIPS_HI16:D_800E0BCE,Normalize menu slot register allocation and independent instruction scheduling,,,false
-generated_20AE20,func_151E24F0,0x14,0x24A50000,0x24840000,R_MIPS_LO16:D_800E0BCE,R_MIPS_LO16:D_800E0BCE,Normalize menu slot register allocation and independent instruction scheduling,,,false
-generated_20AE20,func_151E24F0,0x18,0xA0A00000,0xA0800000,-,-,Normalize menu slot register allocation and independent instruction scheduling,,,false
-generated_20AE20,func_151E24F0,0x1C,0xA0A00001,0xA0800001,-,-,Normalize menu slot register allocation and independent instruction scheduling,,,false
-generated_20AE20,func_151E24F0,0x24,0x2404000A,0x2402000A,-,-,Normalize menu slot register allocation and independent instruction scheduling,,,false
-generated_20AE20,func_151E24F0,0x30,0x3C050000,0x3C040000,R_MIPS_HI16:D_800E0BCE,R_MIPS_HI16:D_800E0BCE,Normalize menu slot register allocation and independent instruction scheduling,,,false
-generated_20AE20,func_151E24F0,0x38,0x01E40019,0x01E20019,-,-,Normalize menu slot register allocation and independent instruction scheduling,,,false
-generated_20AE20,func_151E24F0,0x3C,0x24A50000,0x24840000,R_MIPS_LO16:D_800E0BCE,R_MIPS_LO16:D_800E0BCE,Normalize menu slot register allocation and independent instruction scheduling,,,false
+generated_20AE20,func_151E24F0,0x24,0x2405000A,0x2402000A,-,-,Normalize menu slot register allocation and independent instruction scheduling,,,false
+generated_20AE20,func_151E24F0,0x38,0x01E50019,0x01E20019,-,-,Normalize menu slot register allocation and independent instruction scheduling,,,false
 generated_20AE20,func_151E24F0,0x5C,0x00003825,0x00003025,-,-,Normalize menu slot register allocation and independent instruction scheduling,,,false
 generated_20AE20,func_151E24F0,0x6C,0x27A20030,0x27A70030,-,-,Normalize menu slot register allocation and independent instruction scheduling,,,false
 generated_20AE20,func_151E24F0,0x74,0x0102082B,0x0107082B,-,-,Normalize menu slot register allocation and independent instruction scheduling,,,false
@@ -34449,10 +34443,10 @@ generated_20AE20,func_151E24F0,0x280,0x01697021,0x01667021,-,-,Normalize menu sl
 generated_20AE20,func_151E24F0,0x288,0x01877821,0x01897821,-,-,Normalize menu slot register allocation and independent instruction scheduling,,,false
 generated_20AE20,func_151E24F0,0x28C,0xA1C20000,0xA1C70000,-,-,Normalize menu slot register allocation and independent instruction scheduling,,,false
 generated_20AE20,func_151E24F0,0x294,0x0189C821,0x0186C821,-,-,Normalize menu slot register allocation and independent instruction scheduling,,,false
-generated_20AE20,func_151E24F0,0x298,0x00A77021,0x00897021,-,-,Normalize menu slot register allocation and independent instruction scheduling,,,false
+generated_20AE20,func_151E24F0,0x298,0x00877021,0x00897021,-,-,Normalize menu slot register allocation and independent instruction scheduling,,,false
 generated_20AE20,func_151E24F0,0x2A0,0xA1C90000,0xA1C60000,-,-,Normalize menu slot register allocation and independent instruction scheduling,,,false
 generated_20AE20,func_151E24F0,0x2A4,0x01A97821,0x01A67821,-,-,Normalize menu slot register allocation and independent instruction scheduling,,,false
-generated_20AE20,func_151E24F0,0x2A8,0xA1E40000,0xA1E20000,-,-,Normalize menu slot register allocation and independent instruction scheduling,,,false
+generated_20AE20,func_151E24F0,0x2A8,0xA1E50000,0xA1E20000,-,-,Normalize menu slot register allocation and independent instruction scheduling,,,false
 generated_20AE20,func_151E24F0,0x2AC,0x25290001,0x24C60001,-,-,Normalize menu slot register allocation and independent instruction scheduling,,,false
 generated_20AE20,func_151E24F0,0x2B0,0x24420001,0x24E70001,-,-,Normalize menu slot register allocation and independent instruction scheduling,,,false
 generated_20AE20,func_151E24F0,0x2B4,0x28410004,0x28E10004,-,-,Normalize menu slot register allocation and independent instruction scheduling,,,false
