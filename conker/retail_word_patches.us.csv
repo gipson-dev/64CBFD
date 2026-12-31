@@ -37511,12 +37511,7 @@ generated_15BD90,func_1512E8E0,0x0308,0x46083000,0x46083380,-,-,Preserve neighbo
 generated_15BD90,func_1512E8E0,0x030C,0x460A003C,0x460A703C,-,-,Preserve neighbor projection register allocation,,,false
 generated_15BD90,func_1512E8E0,0x031C,0xE7A000C4,0xE7AE00C4,-,-,Preserve neighbor projection register allocation,,,false
 generated_15BD90,func_1512E8E0,0x0340,0x8FA8002C,0x8FA80038,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
-generated_15BD90,func_1512E8E0,0x0344,0x24010005,0x24E70001,-,-,Schedule independent neighbor loop increment and comparison constant,,,false
-generated_15BD90,func_1512E8E0,0x0348,0x24E70001,0x24010005,-,-,Schedule independent neighbor loop increment and comparison constant,,,false
 generated_15BD90,func_1512E8E0,0x05F4,0x8FA40034,0x8FA4003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
-generated_15BD90,func_1512E8E0,0x0744,0x02002025,0x240F000C,-,-,Schedule waypoint call arguments across dispatch delay,,,false
-generated_15BD90,func_1512E8E0,0x0748,0x240F000C,0xAFAF0010,-,-,Schedule waypoint call arguments across dispatch delay,,,false
-generated_15BD90,func_1512E8E0,0x074C,0xAFAF0010,0x02002025,-,-,Schedule waypoint call arguments across dispatch delay,,,false
 generated_15BD90,func_1512E8E0,0x0840,0xC60E0288,0xC6000288,-,-,Preserve waypoint coordinate register allocation,,,false
 generated_15BD90,func_1512E8E0,0x0868,0xE60E02F8,0xE60002F8,-,-,Preserve waypoint coordinate register allocation,,,false
 generated_15BD90,func_1512E8E0,0x0870,0xE60E027C,0xE600027C,-,-,Preserve waypoint coordinate register allocation,,,false

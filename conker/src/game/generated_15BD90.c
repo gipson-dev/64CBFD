@@ -167,6 +167,10 @@ void func_1512E8E0(struct108 *camera) {
                                 point = candidate;
                             }
                         }
+#if defined(__sgi) && !defined(__GNUC__)
+                        /* Schedule the increment before the loop bound. */
+advanceNeighbor:
+#endif
                         index++;
                     } while (index != 5);
                     if (func_15123934(camera, camera->unk2C, 0, camera->unk134, 0xC) != 0) {
@@ -249,6 +253,10 @@ void func_1512E8E0(struct108 *camera) {
             } else {
                 /* A waypoint change can snap both eye positions to the same point. */
                 if (command->kind == 5) {
+#if defined(__sgi) && !defined(__GNUC__)
+                    /* Load the event code in the dispatch delay slot. */
+checkWaypointEvent:
+#endif
                     if (func_15123934(camera, 0x40, 0, 0, 0xC) != 0) {
                         camera->unk84 &= ~0xE;
                         camera->unk84 |= 0x200;

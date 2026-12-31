@@ -1,5 +1,12 @@
 # Update Log
 
+## Game camera neighbor and waypoint branches - 2026-12-31
+
+[Note 5221](WORKING_NOTES/5221-game-camera-branches-20261231.md) removes five modifying guards from processCameraCommands.
+Game has 61,704 guard rows across 745 functions. The US total is
+68,379 rows across 792 functions. All 5,919 converted functions match,
+including 5,127 that need no guards.
+
 ## Game camera command ID - 2026-12-31
 
 [Note 5220](WORKING_NOTES/5220-game-camera-command-id-20261231.md) removes five modifying guards from processCameraCommands.
