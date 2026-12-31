@@ -219,6 +219,10 @@ Gfx *func_1515C6F4(RingMotionOwner *owner, Gfx *out, s16 view) {
     if (index < 0) {
         index = owner->capacity - 1;
     }
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Finish wrapping the newest sample before IDO schedules the older one. */
+selectPreviousSample:
+#endif
     previous = index - 1;
     if (previous < 0) {
         previous = owner->capacity - 1;

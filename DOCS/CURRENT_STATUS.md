@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Game ring trail - 2026-12-31
+
+[Note 5176](WORKING_NOTES/5176-game-ring-trail-scheduling-20261231.md) removes 21 modifying guards from drawRingTrail.
+Game has 62,578 rows across 748 functions. The US total is 69,462
+across 797 functions, with 5,122 guard-free matches.
+
 ## Game animation launch - 2026-12-31
 
 [Note 5175](WORKING_NOTES/5175-game-animation-launch-scheduling-20261231.md) removes 44 modifying guards from launchAnimationEffect.
