@@ -498,15 +498,16 @@ setStripColor:
             cursor->v.cn[3] = previousAlpha;
             cursor->v.flag = 0;
             cursor++;
-            cursor->v.ob[0] = (s32)(previousPosition.v[0] - previousWidthX);
+            /* Interleave the second vertex coordinates with its independent color and UV stores for IDO. */
             cursor->v.ob[1] = (s32)(previousPosition.v[1]);
-            cursor->v.ob[2] = (s32)(previousPosition.v[2] + previousWidthZ);
             cursor->v.tc[0] = previousPhase << 6;
             cursor->v.tc[1] = 0;
             cursor->v.cn[0] = 255;
+            cursor->v.ob[2] = (s32)(previousPosition.v[2] + previousWidthZ);
             cursor->v.cn[1] = 255;
             cursor->v.cn[2] = 255;
             cursor->v.cn[3] = previousAlpha;
+            cursor->v.ob[0] = (s32)(previousPosition.v[0] - previousWidthX);
             cursor->v.flag = 0;
             cursor++;
             do {

@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game horizontal strip vertex stores - 2026-12-31
+
+[Note 5239](WORKING_NOTES/5239-game-horizontal-strip-vertex-20261231.md) removes seven guards from drawHorizontalAttachmentStrip.
+Game has 61,592 guard rows across 743 functions. The US total is
+68,267 rows across 790 functions. All 5,919 converted functions match,
+including 5,129 that need no guards.
+
 ## Game view strip vectors - 2026-12-31
 
 [Note 5238](WORKING_NOTES/5238-game-view-strip-vectors-20261231.md) removes six guards from drawViewFacingTrailStrip.
