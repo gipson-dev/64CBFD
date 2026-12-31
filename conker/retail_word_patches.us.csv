@@ -46481,98 +46481,15 @@ generated_108E90,func_150DD640,0x57C,0x93AE0090,0x93B80090,-,-,Rotate trail rend
 generated_108E90,func_150DD640,0x588,0x000E6840,0x00186840,-,-,Rotate trail renderer temporary registers,,,false
 generated_108E90,func_150DD640,0x58C,0x01EDC821,0x01ED7021,-,-,Rotate trail renderer temporary registers,,,false
 generated_108E90,func_150DD640,0x590,0xA7220008,0xA5C20008,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x594,0x93AE0091,0x93B80091,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x598,0x8FB800BC,0x8FB900BC,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x59C,0x000E7840,0x00187840,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x5A0,0x030F6821,0x032F6821,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x5A8,0xA308000C,0xA328000C,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x5AC,0x8FB900BC,0x8FAE00BC,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x5B0,0xA328000D,0xA1C8000D,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x5B4,0x8FAE00BC,0x8FB800BC,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x5B8,0xA1C8000E,0xA308000E,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x5C8,0x8FB800BC,0x8FB900BC,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x5CC,0xA7000006,0xA7200006,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x5D0,0x8FB900BC,0x8FAE00BC,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x5D8,0x272E0010,0x25D80010,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x5DC,0xAFAE00BC,0xAFB800BC,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x5F8,0xA5CD0000,0xA70D0000,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x608,0x44193000,0x440E3000,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x610,0xA5F90002,0xA5EE0002,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x61C,0x8FB800BC,0x8FB900BC,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x62C,0x440E9000,0x44189000,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x634,0xA70E0004,0xA7380004,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x638,0x93B90090,0x93AE0090,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x640,0x13200004,0x11C00004,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x644,0x00196840,0x000E6840,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x648,0x01ED7021,0x01EDC021,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x650,0xA5C20008,0xA7020008,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x654,0x93B90090,0x93AE0090,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x658,0x8FB800BC,0x8FB900BC,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x65C,0x00197840,0x000E7840,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x660,0x030F6821,0x032F6821,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x668,0x93AE0091,0x93B80091,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x670,0x51C0000E,0x5300000E,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x674,0x924E0041,0x92580041,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x678,0x92590041,0x924E0041,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x67C,0x03350019,0x01D50019,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x680,0x0000C012,0x0000C812,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x684,0x02987821,0x02997821,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x690,0x25B9FFFF,0x25AEFFFF,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x694,0x0019C180,0x000EC980,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x698,0x000E6840,0x00186840,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x69C,0x01EDC821,0x01ED7021,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x6A4,0xA7380008,0xA5D90008,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x6A8,0x924E0041,0x92580041,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x6AC,0x01D50019,0x03150019,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x6B8,0x95B80006,0x95B90006,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x6C4,0x2719FFFF,0x272EFFFF,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x6C8,0x00197180,0x000EC180,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x6CC,0x000DC040,0x000DC840,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x6D0,0x01F8C821,0x01F97021,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x6D4,0xA72E0008,0xA5D80008,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x6E8,0x8FB800BC,0x8FB900BC,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x6EC,0xA308000E,0xA328000E,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x6F0,0x8FB900BC,0x8FAE00BC,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x6F4,0x84EE0014,0x84F80014,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x6F8,0xA32E000F,0xA1D8000F,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x700,0x3C0E0100,0x3C180100,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x704,0x35CE4008,0x37184008,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x710,0x25F80010,0x25F90010,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x714,0xAFB800BC,0xAFB900BC,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x718,0xAC4E0000,0xAC580000,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x71C,0x8FB900BC,0x8FAE00BC,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x728,0x272DFFC0,0x25CDFFC0,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x748,0x3C180502,0x3C190502,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x74C,0x37180604,0x37390604,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x750,0xAC980000,0xAC990000,-,-,Rotate trail renderer temporary registers,,,false
+generated_108E90,func_150DD640,0x594,0x8FB800BC,0x93B80091,-,-,Schedule independent texture and color stores,,,false
+generated_108E90,func_150DD640,0x598,0xA308000C,0x8FB900BC,-,-,Schedule independent texture and color stores,,,false
+generated_108E90,func_150DD640,0x59C,0x93AF0091,0x00187840,-,-,Schedule independent texture and color stores,,,false
+generated_108E90,func_150DD640,0x5A0,0x8FAE00BC,0x032F6821,-,-,Schedule independent texture and color stores,,,false
+generated_108E90,func_150DD640,0x5A4,0x000F6840,0xA5A00008,-,-,Schedule independent texture and color stores,,,false
+generated_108E90,func_150DD640,0x5A8,0x01CDC821,0xA328000C,-,-,Schedule independent texture and color stores,,,false
+generated_108E90,func_150DD640,0x5AC,0xA7200008,0x8FAE00BC,-,-,Schedule independent texture and color stores,,,false
 generated_108E90,func_150DD640,0x770,0xAFA7006C,0xAFA70070,-,-,Preserve saved point slot across seam copy,,,false
-generated_108E90,func_150DD640,0x784,0x93B90090,0x93AE0090,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x788,0x8FAE00BC,0x8FB800BC,-,-,Rotate trail renderer temporary registers,,,false
 generated_108E90,func_150DD640,0x78C,0x8FA7006C,0x8FA70070,-,-,Preserve saved point slot across seam copy,,,false
-generated_108E90,func_150DD640,0x790,0x00196840,0x000E6840,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x794,0x01CD1821,0x030D1821,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x7A4,0x25F8C000,0x25F9C000,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x7A8,0xA478FFE8,0xA479FFE8,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x7AC,0x8FB900BC,0x8FAE00BC,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x7B8,0x272E0010,0x25D80010,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x7C0,0xAFAE00BC,0xAFB800BC,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x7C4,0x01CF1821,0x030F1821,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x7C8,0x8478FFE8,0x8479FFE8,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x7D0,0x2719C000,0x272EC000,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x7D4,0xA479FFE8,0xA46EFFE8,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x7DC,0x25AE0010,0x25B80010,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x7E0,0xAFAE00BC,0xAFB800BC,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x810,0x27B800A0,0x27B900A0,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x814,0x0000C812,0x00007012,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x818,0x02796821,0x026E6821,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x820,0x27B900AC,0x27AE00AC,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x824,0xAF010000,0xAF210000,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x82C,0xAF0F0004,0xAF2F0004,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x834,0xAF010008,0xAF210008,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x83C,0xAF210000,0xADC10000,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x840,0x8CF80004,0x8CF90004,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x844,0xAF380004,0xADD90004,-,-,Rotate trail renderer temporary registers,,,false
-generated_108E90,func_150DD640,0x84C,0xAF210008,0xADC10008,-,-,Rotate trail renderer temporary registers,,,false
 game_BC510,func_1509093C,0x30,0x3C09800D,0x3C090000,-,R_MIPS_HI16:D_800D24C8,Model HUD address binding and temp allocation,,,false
 game_BC510,func_1509093C,0x34,0x352924C8,0x25290000,-,R_MIPS_LO16:D_800D24C8,Model HUD address binding and temp allocation,,,false
 game_BC510,func_1509093C,0x44,0x3C09800D,0x3C090000,-,R_MIPS_HI16:D_800D24C8,Model HUD address binding and temp allocation,,,false

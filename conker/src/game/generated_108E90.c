@@ -971,8 +971,8 @@ Gfx *func_150DD640(EffectActorDCEA0 *actor, Gfx *dl, s16 view) {
                 } else {
                     cursor->v.tc[axis[0]] = phase << 6;
                 }
-                cursor->v.tc[axis[1]] = 0;
                 cursor->v.cn[0] = 255;
+                cursor->v.tc[axis[1]] = 0;
                 cursor->v.cn[1] = 255;
                 cursor->v.cn[2] = 255;
                 cursor->v.cn[3] = points[index].alpha;

@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game trail drawing - 2026-12-31
+
+[Note 5211](WORKING_NOTES/5211-game-trail-draw-20261231.md) removes 83 modifying guards from func_150DD640.
+Game has 61,814 guard rows across 745 functions. The US total is
+68,489 rows across 792 functions. All 5,919 converted functions match,
+including 5,127 that need no guards.
+
 ## Game trail update - 2026-12-31
 
 [Note 5210](WORKING_NOTES/5210-game-trail-update-20261231.md) removes 14 modifying guards from func_1519A9A4.
