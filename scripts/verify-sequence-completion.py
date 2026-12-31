@@ -50,7 +50,7 @@ def main():
              if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)}
     # Pin the raw instructions and bindings covered by the 26-path proof.
     digest = hashlib.sha256(raw + json.dumps(refs, sort_keys=True).encode()).hexdigest()
-    if digest != "18003f9a28dcd2d9ddf1c8a28cf9a64e27da5a216e782d69f850858e82785ffd" or len(delta) != 12:
+    if digest != "6567cb85c4f9b35488bda96060e835b0bf077d7bf48d490a565ae0a0005bc9f7" or len(delta) != 9:
         raise ValueError("Sequence completion needs a new dataflow proof")
     if delta != {int(row["offset"], 0) for row in rows} or len(rows) != len(delta):
         raise ValueError("Sequence completion guards must cover each compiler difference exactly once")

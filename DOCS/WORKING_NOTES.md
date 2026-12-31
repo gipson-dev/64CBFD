@@ -1,5 +1,11 @@
 # Working Notes
 
+## Game sequence fade - 2026-12-31
+
+[Note 5181](WORKING_NOTES/5181-game-sequence-fade-scheduling-20261231.md) removes three modifying guards from finishSequenceGroup.
+Game has 62,426 rows across 747 functions. The US total is 69,310
+across 796 functions, with 5,123 guard-free matches.
+
 ## Game joint triangle transfer - 2026-12-31
 
 [Note 5180](WORKING_NOTES/5180-game-joint-triangle-scheduling-20261231.md) removes 31 modifying guards from transferJointTrianglePoint.

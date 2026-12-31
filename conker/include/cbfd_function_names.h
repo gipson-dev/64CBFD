@@ -704,6 +704,7 @@
 
 #define func_1501DE18 refreshSequenceSlotActors
 #define func_1501DF04 completeSequenceSlot
+#define func_1501E81C finishSequenceGroup
 #define func_1501EA18 resetSequenceCameraAndActors
 
 #define func_150C522C releaseFourObjectSlots

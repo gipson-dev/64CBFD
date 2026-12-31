@@ -813,9 +813,10 @@ void func_1501E81C(s32 mode, s32 group) {
         event[0] = D_800C35E8[group];
         command = mode != 0 ? 15 : 16;
         func_15169040((s32)event, command);
-        /* IDO folds both jumps and keeps the event and scene updates separate. */
-        goto resetGroup;
+#if defined(__sgi) && !defined(__GNUC__)
+        /* Keep the event submission separate from the slot reset in IDO. */
 resetGroup:
+#endif
         D_800C35B8[group] = -100;
         D_800C35B0[group] = (u16)D_800C3C8E;
         func_1501D258(D_800BE9F0, D_800C35E8[group]);
@@ -846,9 +847,16 @@ resetGroup:
             /* Retail defines this value only on the matching pre-call scene. */
             if (D_800C35C3 == 0x25) D_800BE9F0 = savedScene;
         } else {
-            goto finishSequence;
+#if defined(__sgi) && !defined(__GNUC__)
+            /* Test the fade flag before preparing the fade arguments. */
 finishSequence:
-            if (D_800C3C8B != 0) func_1517EE40(0, 0, 0, 30, 0, 0);
+#endif
+            if (D_800C3C8B != 0) {
+#if defined(__sgi) && !defined(__GNUC__)
+fadeOut:
+#endif
+                func_1517EE40(0, 0, 0, 30, 0, 0);
+            }
             D_8008FD84 = 0;
             D_800C3670 = 0;
             D_800C3671 = 0;
