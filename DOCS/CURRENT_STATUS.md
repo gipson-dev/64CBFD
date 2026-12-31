@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game height interpolation - 2026-12-31
+
+[Note 5236](WORKING_NOTES/5236-game-height-interpolation-20261231.md) removes five guards from interpolateHeightWithHold.
+Game has 61,612 guard rows across 743 functions. The US total is
+68,287 rows across 790 functions. All 5,919 converted functions match,
+including 5,129 that need no guards.
+
 ## Game view strip wrap checks - 2026-12-31
 
 [Note 5235](WORKING_NOTES/5235-game-view-strip-wrap-20261231.md) removes one guard from drawViewFacingTrailStrip.

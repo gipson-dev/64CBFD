@@ -201,8 +201,8 @@ struct HeightState151155C0 {
 /* Interpolate signed height between the saved origin and packed target, with end holds. */
 s32 func_151155C0(HeightState151155C0 *record) {
     s32 origin;
-    s32 candidate = (record->packed >> 16) & 255;
     s32 holdLength = ((record->packed >> 24) & 255) + 1;
+    s32 candidate = (record->packed >> 16) & 255;
     s32 target = (s16)record->packed;
     s32 startForward = 0;
     s32 inside = 0;

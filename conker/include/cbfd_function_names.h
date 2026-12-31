@@ -1539,5 +1539,6 @@
 #define func_1512E8E0 processCameraCommands
 #define func_151EE184 updateAndDrawCheatKeyboard
 #define func_15036570 updateAnimationVertex
+#define func_151155C0 interpolateHeightWithHold
 
 #endif
