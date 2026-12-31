@@ -45346,58 +45346,52 @@ game_BC510,func_1508F0D4,0x1D8,0xC5260000,0xC5320000,-,-,Allocate HUD position a
 game_BC510,func_1508F0D4,0x1DC,0x448D9000,0x448D2000,-,-,Allocate HUD position and target comparison registers,,,false
 game_BC510,func_1508F0D4,0x1E4,0x46809120,0x46802220,-,-,Allocate HUD position and target comparison registers,,,false
 game_BC510,func_1508F0D4,0x1E8,0x46062032,0x46089032,-,-,Allocate HUD position and target comparison registers,,,false
-game_BC510,func_1508F0D4,0x238,0xC5200000,0xC5220000,-,-,Allocate HUD position and target comparison registers,,,false
 game_BC510,func_1508F0D4,0x24C,0x448E4000,0x448E3000,-,-,Allocate HUD position and target comparison registers,,,false
-game_BC510,func_1508F0D4,0x254,0x468040A0,0x46803020,-,-,Allocate HUD position and target comparison registers,,,false
+game_BC510,func_1508F0D4,0x254,0x46804020,0x46803020,-,-,Allocate HUD slide registers and preserve equality operand order,,,false
+game_BC510,func_1508F0D4,0x258,0x46020032,0x46001032,-,-,Allocate HUD slide registers and preserve equality operand order,,,false
 game_BC510,func_1508F0D4,0x358,0x10000067,0x10000068,-,-,Schedule HUD slide and scale constant delay slots,,,false
 game_BC510,func_1508F0D4,0x35C,0x00000000,0x3C013F80,-,-,Schedule HUD slide and scale constant delay slots,,,false
 game_BC510,func_1508F0D4,0x37C,0x44812000,0x44819000,-,-,Schedule HUD slide and scale constant delay slots,,,false
 game_BC510,func_1508F0D4,0x380,0x448B3000,0x448B4000,-,-,Schedule HUD slide and scale constant delay slots,,,false
 game_BC510,func_1508F0D4,0x38C,0x46803220,0x468041A0,-,-,Schedule HUD slide and scale constant delay slots,,,false
 game_BC510,func_1508F0D4,0x390,0x46082282,0x46069282,-,-,Schedule HUD slide and scale constant delay slots,,,false
-game_BC510,func_1508F0D4,0x394,0x460A0480,0x460A1100,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x394,0x460A1480,0x460A1100,-,-,Allocate HUD slide registers and preserve equality operand order,,,false
 game_BC510,func_1508F0D4,0x398,0xE5320000,0xE5240000,-,-,Schedule HUD slide and scale constant delay slots,,,false
 game_BC510,func_1508F0D4,0x39C,0xC5260000,0xC5280000,-,-,Schedule HUD slide and scale constant delay slots,,,false
-game_BC510,func_1508F0D4,0x3A0,0x4606103E,0x4608003E,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x3A0,0x4606003E,0x4608003E,-,-,Allocate HUD slide registers and preserve equality operand order,,,false
 game_BC510,func_1508F0D4,0x3A8,0x45000053,0x45020054,-,-,Schedule HUD slide and scale constant delay slots,,,false
 game_BC510,func_1508F0D4,0x3AC,0x00000000,0x3C013F80,-,-,Schedule HUD slide and scale constant delay slots,,,false
-game_BC510,func_1508F0D4,0x3B4,0xE5220000,0xE5200000,-,-,Schedule HUD slide and scale constant delay slots,,,false
 game_BC510,func_1508F0D4,0x3F0,0x10000041,0x10000042,-,-,Schedule HUD slide and scale constant delay slots,,,false
 game_BC510,func_1508F0D4,0x3F4,0x00000000,0x3C013F80,-,-,Schedule HUD slide and scale constant delay slots,,,false
 game_BC510,func_1508F0D4,0x400,0x44812000,0x44819000,-,-,Schedule HUD slide and scale constant delay slots,,,false
 game_BC510,func_1508F0D4,0x404,0x448C4000,0x448C3000,-,-,Schedule HUD slide and scale constant delay slots,,,false
 game_BC510,func_1508F0D4,0x410,0x468042A0,0x468032A0,-,-,Schedule HUD slide and scale constant delay slots,,,false
 game_BC510,func_1508F0D4,0x414,0x460A2482,0x460A9102,-,-,Schedule HUD slide and scale constant delay slots,,,false
-game_BC510,func_1508F0D4,0x418,0x46120180,0x46041200,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x418,0x46121180,0x46041200,-,-,Allocate HUD slide registers and preserve equality operand order,,,false
 game_BC510,func_1508F0D4,0x41C,0xE5260000,0xE5280000,-,-,Schedule HUD slide and scale constant delay slots,,,false
 game_BC510,func_1508F0D4,0x420,0xC5280000,0xC5260000,-,-,Schedule HUD slide and scale constant delay slots,,,false
-game_BC510,func_1508F0D4,0x424,0x4608103E,0x4606003E,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x424,0x4608003E,0x4606003E,-,-,Allocate HUD slide registers and preserve equality operand order,,,false
 game_BC510,func_1508F0D4,0x42C,0x45000032,0x45020033,-,-,Schedule HUD slide and scale constant delay slots,,,false
 game_BC510,func_1508F0D4,0x430,0x00000000,0x3C013F80,-,-,Schedule HUD slide and scale constant delay slots,,,false
-game_BC510,func_1508F0D4,0x438,0xE5220000,0xE5200000,-,-,Schedule HUD slide and scale constant delay slots,,,false
 game_BC510,func_1508F0D4,0x45C,0x10000026,0x10000027,-,-,Schedule HUD slide and scale constant delay slots,,,false
 game_BC510,func_1508F0D4,0x460,0x00000000,0x3C013F80,-,-,Schedule HUD slide and scale constant delay slots,,,false
 game_BC510,func_1508F0D4,0x470,0x448D2000,0x448D9000,-,-,Schedule HUD slide and scale constant delay slots,,,false
-game_BC510,func_1508F0D4,0x478,0x468020A0,0x46809320,-,-,Schedule HUD slide and scale constant delay slots,,,false
-game_BC510,func_1508F0D4,0x47C,0x46020032,0x460C1032,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x478,0x46802320,0x46809320,-,-,Allocate HUD slide registers and preserve equality operand order,,,false
 game_BC510,func_1508F0D4,0x484,0x4501001C,0x4503001D,-,-,Schedule HUD slide and scale constant delay slots,,,false
 game_BC510,func_1508F0D4,0x488,0x00000000,0x3C013F80,-,-,Schedule HUD slide and scale constant delay slots,,,false
 game_BC510,func_1508F0D4,0x4A0,0xC4280000,0xC4260000,R_MIPS_LO16:D_8009DD10,R_MIPS_LO16:D_8009DD10,Schedule HUD slide and scale constant delay slots,,,false
 game_BC510,func_1508F0D4,0x4A4,0x468054A0,0x46805120,-,-,Schedule HUD slide and scale constant delay slots,,,false
-game_BC510,func_1508F0D4,0x4A8,0x46009181,0x46022201,-,-,Schedule HUD slide and scale constant delay slots,,,false
-game_BC510,func_1508F0D4,0x4AC,0x46083302,0x46064002,-,-,Schedule HUD slide and scale constant delay slots,,,false
-game_BC510,func_1508F0D4,0x4B0,0x460E603C,0x460E003C,-,-,Schedule HUD slide and scale constant delay slots,,,false
-game_BC510,func_1508F0D4,0x4C0,0x46007306,0x46007006,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x4A8,0x46029181,0x46022201,-,-,Allocate HUD slide registers and preserve equality operand order,,,false
+game_BC510,func_1508F0D4,0x4AC,0x46083002,0x46064002,-,-,Allocate HUD slide registers and preserve equality operand order,,,false
 game_BC510,func_1508F0D4,0x4C8,0x448F2000,0x448F9000,-,-,Schedule HUD slide and scale constant delay slots,,,false
 game_BC510,func_1508F0D4,0x4D0,0x468022A0,0x468092A0,-,-,Schedule HUD slide and scale constant delay slots,,,false
-game_BC510,func_1508F0D4,0x4D4,0x460A6482,0x460A0102,-,-,Schedule HUD slide and scale constant delay slots,,,false
-game_BC510,func_1508F0D4,0x4D8,0x46120181,0x46041201,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x4D4,0x460A0482,0x460A0102,-,-,Allocate HUD slide registers and preserve equality operand order,,,false
+game_BC510,func_1508F0D4,0x4D8,0x46121181,0x46041201,-,-,Allocate HUD slide registers and preserve equality operand order,,,false
 game_BC510,func_1508F0D4,0x4DC,0xE5260000,0xE5280000,-,-,Schedule HUD slide and scale constant delay slots,,,false
 game_BC510,func_1508F0D4,0x4E0,0xC5280000,0xC5260000,-,-,Schedule HUD slide and scale constant delay slots,,,false
-game_BC510,func_1508F0D4,0x4E4,0x4602403C,0x460C303C,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x4E4,0x460C403C,0x460C303C,-,-,Allocate HUD slide registers and preserve equality operand order,,,false
 game_BC510,func_1508F0D4,0x4EC,0x45000002,0x45020003,-,-,Schedule HUD slide and scale constant delay slots,,,false
 game_BC510,func_1508F0D4,0x4F0,0x00000000,0x3C013F80,-,-,Schedule HUD slide and scale constant delay slots,,,false
-game_BC510,func_1508F0D4,0x4F4,0xE5220000,0xE52C0000,-,-,Schedule HUD slide and scale constant delay slots,,,false
 game_BC510,func_1508F0D4,0x4F8,0x3C030000,0x3C013F80,R_MIPS_HI16:D_800D2410,-,Rematerialize first scale address and forward its sum,,,false
 game_BC510,func_1508F0D4,0x4FC,0x24630000,0x44811000,R_MIPS_LO16:D_800D2410,-,Rematerialize first scale address and forward its sum,,,false
 game_BC510,func_1508F0D4,0x500,0x3C013F80,0x3C010000,-,R_MIPS_HI16:D_800D2410,Rematerialize first scale address and forward its sum,,,false

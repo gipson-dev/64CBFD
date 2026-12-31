@@ -1543,5 +1543,6 @@
 #define func_15101378 updateBoneBeamAndImpact
 #define func_1502DB84 buildActorPoseMatrices
 #define func_150198FC drawSharedFrameOverlays
+#define func_1508F0D4 updateHudPiecesAndFragments
 
 #endif

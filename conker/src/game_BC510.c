@@ -149,6 +149,9 @@ void func_1508F0D4(void) {
         spring = D_8009DD0C;
         speed = (D_8009DCBA - D_800D2428[0]) * D_8009DD10;
         if (speed < spring) speed = spring;
+        /* End the speed clamp before IDO schedules the slide and scale updates. */
+        goto slidePieces;
+slidePieces:
         D_800D2428[0] -= speed * D_800BE9E4;
         if (D_800D2428[0] < D_8009DCB4[0]) D_800D2428[0] = D_8009DCB4[0];
     }
