@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game ring ribbon - 2026-12-31
+
+[Note 5257](WORKING_NOTES/5257-game-ring-ribbon-20261231.md) removes 20 guards from drawCameraFacingRingRibbon.
+Game has 61,374 guard rows across 741 functions. The US total is
+68,049 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game projection submission - 2026-12-31
 
 [Note 5256](WORKING_NOTES/5256-game-projection-submit-20261231.md) removes 31 guards from queueActorProjection.

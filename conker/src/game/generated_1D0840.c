@@ -476,10 +476,11 @@ startFade:
                 lengthSquared = normalX * normalX + normalY * normalY + normalZ * normalZ;
                 if (lengthSquared == 0.0f) normalZ = normalY = normalX = 0.0f;
                 else {
-                    scale = entries[index].value / sqrtf(lengthSquared);
-                    normalX = normalX * scale;
-                    normalY = normalY * scale;
-                    normalZ = normalZ * scale;
+                    /* The cross product consumed dx. Reuse it for the segment scale. */
+                    dx = entries[index].value / sqrtf(lengthSquared);
+                    normalX = normalX * dx;
+                    normalY = normalY * dx;
+                    normalZ = normalZ * dx;
                 }
                 cursor->v.ob[0] = (s32)(position.x + normalX);
                 cursor->v.ob[1] = (s32)(position.y + normalY);
