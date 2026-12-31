@@ -2751,11 +2751,11 @@ Gfx *func_1519B4B8(u8 *owner, Gfx *output, s16 view) {
     alpha = entry->opacity;
     textureU = entry->textureU;
     eyeX = previousPosition.x - eye[0];
-    eyeY = previousPosition.y - eye[1];
-    eyeZ = previousPosition.z - eye[2];
+    dx = previousPosition.x - position.x;
     dy = previousPosition.y - position.y;
     dz = previousPosition.z - position.z;
-    dx = previousPosition.x - position.x;
+    eyeY = previousPosition.y - eye[1];
+    eyeZ = previousPosition.z - eye[2];
     normalX = dy * eyeZ - eyeY * dz;
     normalY = dz * eyeX - eyeZ * dx;
     normalZ = dx * eyeY - eyeX * dy;

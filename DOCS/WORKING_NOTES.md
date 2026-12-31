@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game view strip vectors - 2026-12-31
+
+[Note 5238](WORKING_NOTES/5238-game-view-strip-vectors-20261231.md) removes six guards from drawViewFacingTrailStrip.
+Game has 61,599 guard rows across 743 functions. The US total is
+68,274 rows across 790 functions. All 5,919 converted functions match,
+including 5,129 that need no guards.
+
 ## Game particle ribbon vertex stores - 2026-12-31
 
 [Note 5237](WORKING_NOTES/5237-game-particle-ribbon-color-20261231.md) removes seven guards from drawParticleRingRibbon.
