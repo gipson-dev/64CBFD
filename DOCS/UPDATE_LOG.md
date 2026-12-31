@@ -1,5 +1,12 @@
 # Update Log
 
+## Game projected particle renderer - 2026-12-31
+
+[Note 5217](WORKING_NOTES/5217-game-projected-particle-20261231.md) removes 23 modifying guards from drawProjectedParticle.
+Game has 61,727 guard rows across 745 functions. The US total is
+68,402 rows across 792 functions. All 5,919 converted functions match,
+including 5,127 that need no guards.
+
 ## Game particle ribbon scheduling - 2026-12-31
 
 [Note 5216](WORKING_NOTES/5216-game-ribbon-depth-20261231.md) removes six modifying guards from drawParticleRingRibbon.
