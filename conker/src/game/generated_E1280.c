@@ -338,16 +338,16 @@ initializeRibbonFade:
             output = func_15142FBC(output, D_800D2C9C | 0x80000 | 0x2CA0, 0x5049D8, &sync);
             if (owner->ribbonFlags & 2) {
                 index = owner->head - 1;
-                if (index < 0) index = owner->capacity - 1;
+                if ((index < 0) != 0) index = owner->capacity - 1;
                 entry = &entries[index];
                 previousPosition = owner->position;
                 previousAlpha = (entry->opacity * profile->alpha) >> 8;
                 previousPhase = entry->angle;
             } else {
                 previous = owner->head - 1;
-                if (previous < 0) previous = owner->capacity - 1;
+                if ((previous < 0) != 0) previous = owner->capacity - 1;
                 index = previous - 1;
-                if (index < 0) index = owner->capacity - 1;
+                if ((index < 0) != 0) index = owner->capacity - 1;
                 entry = &entries[previous];
                 previousPosition = entry->position;
                 previousPhase = entry->angle;
