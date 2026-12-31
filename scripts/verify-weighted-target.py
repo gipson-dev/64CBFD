@@ -23,21 +23,19 @@ OBJECT = "build/" + SOURCE + ".o"
 def verify(tmp, source, raw, fitted, table):
     code, refs = payload(raw, NAME)
     output, bindings = payload(fitted, NAME)
-    assert len(code) == 604 and len(output) == 612 and len(refs) == len(bindings) == 16
-    assert hashlib.sha256(code).hexdigest() == "1b12b37dc1b5ba2facf6d6db986f4acc237f972b5003e672d1ab2fe30ee5dfec"
+    assert len(code) == 612 and len(output) == 612 and len(refs) == len(bindings) == 16
+    assert hashlib.sha256(code).hexdigest() == "570f6961ff6fb45cc090ab095d2d6e9613840ea47cab0a4c6b04192121259f74"
     with table.open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
-    assert [int(r["offset"], 0)//4 for r in rows] == [110, 112, 113, 114, 115, 136, 137, 138]
+    assert [int(r["offset"], 0)//4 for r in rows] == [112, 113, 114, 115]
     assert all(row["omit"] == "false" for row in rows)
-    # Replay the four independent address and stride instructions, then
-    # restore the separate branch and zero return on the distance path.
-    words = list(struct.unpack(">151I", code))
-    assert words[110] == 0x13E7001C and words[137:139] == [0x10000005, 0xADF9045C]
-    words[110] = 0x13E7001E
+    # Both distance stores and their separate returns now come from IDO.
+    words = list(struct.unpack(">153I", code))
+    assert words[110] == 0x13E7001E
+    assert words[136:141] == [0x44194000, 0, 0xADF9045C, 0x10000006, 0x00001025]
     words[112:116] = words[114:116] + words[112:114]
-    words[137:139] = [0, words[138], 0x10000006, 0x00001025]
     assert struct.pack(">153I", *words) == output
-    moved = {i-8 if i in (456, 460) else i+8 if i >= 556 else i: v for i, v in refs.items()}
+    moved = {i-8 if i in (456, 460) else i: v for i, v in refs.items()}
     assert moved == bindings
     def describe(records):
         return ";".join(f"{kind}:{symbol}" for kind, symbol in records) or "-"
@@ -45,14 +43,10 @@ def verify(tmp, source, raw, fitted, table):
     for row in rows:
         offset = int(row["offset"], 0)
         assert struct.unpack_from(">I", code, offset)[0] == int(row["expected"], 0)
-        pos = offset + (4 if offset > 544 else 0)
         assert row["expected_relocations"] == describe(refs.get(offset, []))
-        assert row["replacement_relocations"] == describe(bindings.get(pos, []))
-        assert int(row["replacement"], 0) == words[pos//4]
-        if row["insert_after"]:
-            assert row["insert_after_relocations"] == "-" and pos+4 not in bindings
-            assert int(row["insert_after"], 0) == words[pos//4+1]
-    assert [int(r["offset"], 0) for r in rows if r["insert_after"]] == [544, 552]
+        assert row["replacement_relocations"] == describe(bindings.get(offset, []))
+        assert int(row["replacement"], 0) == words[offset//4]
+        assert not row["insert_after"] and not row["insert_after_relocations"]
 
     elf = (GAME / "build/conker.us.elf").read_bytes()
     symbols = {n: row[1] for _, n, row, _ in symbol_rows(elf) if n}

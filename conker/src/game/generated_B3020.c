@@ -2750,9 +2750,15 @@ s32 func_1508B9BC(void) {
         distanceSquared = dx * dx + scaleOrDz * scaleOrDz;
         *(s32 *)((u8 *)D_800D23B0 + current * 4 + 0x45C) =
             (s32)sqrtf(distanceSquared);
+        /* Separate exits keep both stores ahead of their zero returns in IDO. */
+        goto distanceStored;
+distanceStored:
+        return 0;
     } else {
         *(s32 *)((u8 *)D_800D23B0 + current * 4 + 0x45C) = best;
     }
+    goto fallbackStored;
+fallbackStored:
     return 0;
 }
 

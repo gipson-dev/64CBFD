@@ -1,5 +1,11 @@
 # Update Log
 
+## Weighted target returns - 2026-12-31
+
+[Note 5155](WORKING_NOTES/5155-game-weighted-target-returns-20261231.md) removes four guard rows and both inserted words
+from `selectWeightedTarget`. The US total is 69,980 rows across 800
+functions. Game accounts for 63,096 rows across 751 functions.
+
 ## Indexed resource loader - 2026-12-31
 
 [Note 5154](WORKING_NOTES/5154-game-indexed-loader-20261231.md) removes the last two guards from
