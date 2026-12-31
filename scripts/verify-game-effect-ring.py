@@ -21,6 +21,34 @@ NAME = "func_15196748"
 SOURCE = "src/game/generated_1C2C60.c"
 
 
+def check_ring_state(raw, obj, manifest, symbols, elf, rom):
+    name = "func_15199A10"
+    code, refs = payload(raw, name)
+    fitted, bindings = payload(GAME / obj, name)
+    assert hashlib.sha256(code).hexdigest() == manifest["raw_owner_functions"][name]["sha256"]
+    assert len(code) == len(fitted) == 548 and refs == bindings and len(refs) == 7
+    before = struct.unpack(">137I", code)
+    after = struct.unpack(">137I", fitted)
+    # The stride is now direct. Only the attachment register changes from a1 to a2.
+    assert before[67] == after[67] == 0x24150028
+    fields = {68: 16, 69: 21, 76: 21}
+    assert [i for i in range(137) if before[i] != after[i]] == list(fields)
+    with (GAME / "retail_word_patches.us.csv").open() as stream:
+        rows = [row for row in csv.DictReader(stream) if row["function"] == name]
+    assert len(rows) == len(fields)
+    for row, (i, shift) in zip(rows, fields.items()):
+        assert int(row["offset"], 0) == 4*i and 4*i not in refs
+        assert row["expected_relocations"] == row["replacement_relocations"] == "-"
+        assert row["omit"] == "false" and not row["insert_after"] and not row["insert_after_relocations"]
+        assert before[i] == int(row["expected"], 0) and after[i] == int(row["replacement"], 0)
+        assert (before[i] >> shift) & 31 == 5 and after[i] == before[i] + (1 << shift)
+    at = elf_slot_offset(elf, 0x15199A10, 548)
+    assert elf[at:at+548] == rom[0x1C6EC0:0x1C70E4] == struct.pack(">137I", *bound_blob(fitted, bindings, symbols))
+    at = elf_slot_offset(elf, 0x8008A230, 4)
+    assert elf[at:at+4] == rom[0x22ECF0:0x22ECF4] == bytes.fromhex("15199A10")
+    print("Ring state slot 12, 137 words and three attachment register guards verified")
+
+
 def images(tmp, elf):
     obj = "build/" + SOURCE + ".o"
     plan = subprocess.check_output(["make", "-Bn", obj], cwd=GAME, text=True)
@@ -40,6 +68,7 @@ def images(tmp, elf):
     symbols = {name: r[1] for _, name, r, _ in symbol_rows(elf) if name}
     at = elf_slot_offset(elf, 0x15196748, 1028)
     rom = (GAME / "conker.us.bin").read_bytes()
+    check_ring_state(raw, obj, manifest, symbols, elf, rom)
     retail = rom[0x1C3BF8:0x1C3FFC]
     assert elf[at:at+1028] == retail == struct.pack(">257I", *bound_blob(code, refs, symbols))
     at = elf_slot_offset(elf, 0x15147740, 400)

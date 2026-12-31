@@ -2052,6 +2052,10 @@ s32 func_15199A10(u8 *state) {
             head = *(s8 *)(state + 0x2D);
         } while (cursor != head);
     }
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Reestablish the ring stride before loading the attachment pointer. */
+loadRingAttachment:
+#endif
     attachment = *(u8 **)(descriptor + 0x148);
     if (attachment != NULL && *(s8 *)(state + 0x2C) >= 2) {
         attachmentPosition = *(u8 **)(attachment + 0x14);

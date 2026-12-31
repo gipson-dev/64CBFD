@@ -1,5 +1,11 @@
 # Update Log
 
+## Game particle ring stride - 2026-12-31
+
+[Note 5190](WORKING_NOTES/5190-game-particle-ring-stride-20261231.md) removes one modifying guard from func_15199A10.
+Game has 62,353 rows across 747 functions. The US total is 69,167
+across 795 functions, with 5,124 guard-free matches.
+
 ## Game sequence event window - 2026-12-31
 
 [Note 5189](WORKING_NOTES/5189-game-sequence-event-window-20261231.md) removes five modifying guards from func_150242F8.
