@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game billboard bounds - 2026-12-31
+
+[Note 5276](WORKING_NOTES/5276-game-billboard-bounds-20261231.md) removes four guards from buildPositionBillboards.
+Game has 61,197 guard rows across 741 functions. The US total is
+67,851 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game particle position - 2026-12-31
 
 [Note 5275](WORKING_NOTES/5275-game-particle-position-20261231.md) removes four guards from spawnConfigurableParticles.

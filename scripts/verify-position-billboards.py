@@ -30,7 +30,7 @@ def verify(tmp):
     assert len(refs) == len(bindings) == 163
     ledger = (GAME / "retail_word_patches.us.csv").read_text().splitlines()
     guards = [line for line in ledger if line.startswith(f"generated_1A89B0,{NAME},")]
-    assert len(guards) == 877 and guards == list(rows(raw, refs))
+    assert len(guards) == 873 and guards == list(rows(raw, refs))
     elf = (GAME / "build/conker.us.elf").read_bytes()
     symbols = {name: row[1] for _, name, row, _ in symbol_rows(elf) if name}
     assert symbols[NAME] == 0x1517BBAC
@@ -50,7 +50,7 @@ def verify(tmp):
     caller = elf_slot_offset(elf, 0x1517DF04, 4)
     call = struct.pack(">I", 0x0C000000 | ((symbols[NAME] >> 2) & 0x03FFFFFF))
     assert elf[caller:caller+4] == rom[0x1AB3B4:0x1AB3B8] == call
-    print("1286 billboard words verified, 877 guards, 163 relocation sites and caller checked")
+    print("1286 billboard words verified, 873 guards, 163 relocation sites and caller checked")
 
 
 if __name__ == "__main__":

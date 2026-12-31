@@ -265,10 +265,10 @@ void func_1517BBAC(s32 x, s32 y, s32 z, s32 radius, f32 angle, s32 viewX, s32 vi
     step = 1;
     sortZ = 1;
     maxX = x + radius;
+    last = D_800DDD20 - 1;
+    minZ = z - radius;
     minX = x - radius;
     maxZ = z + radius;
-    minZ = z - radius;
-    last = D_800DDD20 - 1;
     first = 0;
     firstRecord = 0;
     if ((angle > 45.0f && angle < 135.0f) || (angle > 225.0f && angle < D_800A7240)) {
