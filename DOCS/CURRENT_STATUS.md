@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game HUD status - 2026-12-31
+
+[Note 5252](WORKING_NOTES/5252-game-hud-status-20261231.md) removes six guards from drawHudStatus.
+Game has 61,437 guard rows across 741 functions. The US total is
+68,112 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game HUD piece slide - 2026-12-31
 
 [Note 5251](WORKING_NOTES/5251-game-hud-piece-slide-20261231.md) removes six guards from updateHudPiecesAndFragments.

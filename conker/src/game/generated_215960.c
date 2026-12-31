@@ -228,6 +228,9 @@ Gfx *func_151E89A0(Gfx *display_list, s32 unused, s32 alpha) {
                 target_z = target_x * target_x + target_z * target_z;
                 /* Compare squared horizontal distance with a 2500-unit radius. */
                 if (target_z < 6250000.0f) {
+                    /* Finish the distance comparison before updating the nearby flags. */
+                    goto markNearby;
+markNearby:
                     nearby = 1;
                     D_8008FDBC |= 0x10;
                 }
@@ -403,6 +406,9 @@ selectWarningTexture:
             }
             if (status_flags & 2) {
                 icon_row = hud_y - 0x10;
+                /* Keep the adjusted row live for both edges of this icon. */
+                goto drawRightIcon;
+drawRightIcon:
                 display_list = func_151E86E4(display_list, 0x3B0, icon_row,
                                              0x3F0, icon_row + 0x40, 0,
                                              0x200, 0x200, 0x400, 0x400);
