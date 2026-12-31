@@ -116,6 +116,8 @@ void func_150B1484(struct127 *actor) {
             goto computeTravelTime;
 computeTravelTime:
             duration = func_1505A6F8(&D_800CC2D0[actor->unk222], actor) / actor->xz_velocity;
+            goto computeVerticalVelocity;
+computeVerticalVelocity:
             actor->y_velocity = (D_800CC2E8[actor->unk222].y + (s16)actor->unk224 - actor->y_position) / duration;
             actor->gravity = 0.0f;
         } else {

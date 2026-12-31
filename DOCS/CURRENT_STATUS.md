@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game flight height - 2026-12-31
+
+[Note 5282](WORKING_NOTES/5282-game-flight-height-20261231.md) removes three guards from updateActorFlightHeight.
+Game has 61,171 rows across 740 functions. The US total is 67,820 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game session reset - 2026-12-31
 
 [Note 5281](WORKING_NOTES/5281-game-session-reset-20261231.md) removes one guard from resetGameSessionState.

@@ -1559,5 +1559,6 @@
 #define func_1000D758 coordinateAudioChannelMix
 #define func_10003C6C allocateHeapBlock
 #define func_1515C388 updateRingMotionPoints
+#define func_150B1484 updateActorFlightHeight
 
 #endif
