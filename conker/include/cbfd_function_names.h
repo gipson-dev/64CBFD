@@ -1556,5 +1556,6 @@
 #define func_151DB5D0 spawnOscillatingParticle
 #define func_151D1C98 drawTexturedTrail
 #define func_151408A4 buildViewFacingBillboard
+#define func_1000D758 coordinateAudioChannelMix
 
 #endif

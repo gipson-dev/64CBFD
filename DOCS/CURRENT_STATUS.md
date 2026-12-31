@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Init audio mix - 2026-12-31
+
+[Note 5271](WORKING_NOTES/5271-init-audio-mix-20261231.md) removes 21 guards from coordinateAudioChannelMix.
+Init has 6,654 guard rows across 47 functions. The US total is
+67,870 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game billboard axes - 2026-12-31
 
 [Note 5270](WORKING_NOTES/5270-game-billboard-axes-20261231.md) removes 14 guards from buildViewFacingBillboard.

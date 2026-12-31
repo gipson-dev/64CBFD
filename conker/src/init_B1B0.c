@@ -1130,13 +1130,14 @@ void func_1000D2F8(u8 channel, f32 arg1, f32 arg2, s32 updateBits) {
 
 #undef slot
 
-void func_1000D758(f32 arg0, f32 arg1, s32 arg2) {
+void func_1000D758(f32 arg0, f32 arg1, s32 updateBits) {
     struct151 *entry;
     s32 group5;
     s32 flagged;
     s32 group34;
     s32 group12;
     s32 type;
+    s32 rawType;
     s32 i;
     s32 level;
 
@@ -1151,12 +1152,13 @@ void func_1000D758(f32 arg0, f32 arg1, s32 arg2) {
     for (i = 0; i < 3; i++) {
         entry = D_800417B0[i];
         if ((entry != NULL) && (entry->unk4 > 0)) {
-            type = *(s32 *)&D_8002B074[entry->unk4].unk4;
-            if ((type & 0x40) != 0) {
+            rawType = *(s32 *)&D_8002B074[entry->unk4].unk4;
+            if ((rawType & 0x40) != 0) {
                 flagged |= 1 << i;
             }
-            type &= ~0xF0;
-            if (type == 5) {
+            /* Keep the flag mask separate from the channel priority groups. */
+            type = rawType & ~0xF0;
+            if (5 == type) {
                 group5 |= 1 << i;
             } else if ((type == 4) || (type == 3)) {
                 group34 |= 1 << i;
@@ -1191,7 +1193,7 @@ update_channels:
         func_1000CEAC(i);
     }
     for (i = 0; i < 3; i++) {
-        func_1000D2F8(i, arg0, arg1, arg2);
+        func_1000D2F8(i, arg0, arg1, updateBits);
     }
 }
 void func_1000D96C(s32 arg0, s32 arg1, s32 arg2) {
