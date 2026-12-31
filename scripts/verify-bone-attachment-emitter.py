@@ -20,7 +20,7 @@ def verify(raw, fitted, ledger):
     code, refs = payload(raw, NAME)
     output, bindings = payload(fitted, NAME)
     assert len(code) == len(output) == 1796 and len(refs) == len(bindings) == 36
-    assert hashlib.sha256(code).hexdigest() == "236780e31946ff6ba70f9859e5721e0b925ef8104e25c8206ff280d75a6b5d64"
+    assert hashlib.sha256(code).hexdigest() == "e5ca96d185fb1e4b997df69d6a5b5a408620ab78dc5c3834ee30f8a940da7ec3"
 
     def ref(entries, pos):
         return ";".join(":".join(pair) for pair in entries.get(pos, [])) or "-"
@@ -31,7 +31,7 @@ def verify(raw, fitted, ledger):
                if code[i:i+4] != output[i:i+4] or refs.get(i) != bindings.get(i)]
     # IDO emits the random slot walk directly, including its branch delay slot.
     assert all(i * 4 not in changed for i in (250, 251, 255, 257, 260, 261))
-    assert len(rows) == 90 and [int(r["offset"], 0) for r in rows] == changed
+    assert len(rows) == 84 and [int(r["offset"], 0) for r in rows] == changed
     for pos, row in zip(changed, rows):
         assert not row["insert_after_relocations"] and not row["insert_after"] and row["omit"] == "false"
         for key, data, entries in (("expected", code, refs), ("replacement", output, bindings)):
@@ -57,7 +57,7 @@ def verify(raw, fitted, ledger):
         assert candidate(case) == expected, case
         seen.update(pc for pc in expected[0] if isinstance(pc, int))
     assert seen == set(HELPERS), seen
-    print("449 words, 90 guards, 1024 paired attachment emitter cases passed")
+    print("449 words, 84 guards, 1024 paired attachment emitter cases passed")
 
 
 HELPERS = (0x1513D524, 0x15143134, 0x1513F680, 0x150ADA20, 0x1504715C,

@@ -2158,11 +2158,11 @@ scaleDetachedVelocity:
                     tail->next = head;
                     preset = &((AttachmentPreset15190898 *)D_800A9D40)[setup->kind];
                     data.velocity.x = data.velocity.y = data.velocity.z = 0;
-                    data.accel = -1.0f;
                     data.size = D_800A8014;
+                    data.spin = 0;
+                    data.accel = -1.0f;
                     data.start = 15;
                     data.end = 17;
-                    data.spin = 0;
                     data.scale = D_800A8014;
                     data.kind = setup->kind;
                     func_1504715C(data.ground, self->actor);

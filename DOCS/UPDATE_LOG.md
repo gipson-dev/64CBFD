@@ -1,5 +1,12 @@
 # Update Log
 
+## Game bone attachment emitter - 2026-12-31
+
+[Note 5273](WORKING_NOTES/5273-game-bone-attachment-20261231.md) removes six guards from updateBoneAttachmentEmitter.
+Game has 61,209 guard rows across 741 functions. The US total is
+67,863 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game trail packet initialization - 2026-12-31
 
 [Note 5272](WORKING_NOTES/5272-game-trail-schedule-20261231.md) removes one guard from emitTimedMapTrails.
