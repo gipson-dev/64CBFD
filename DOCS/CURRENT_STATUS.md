@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game camera-facing ribbon - 2026-12-31
+
+[Note 5212](WORKING_NOTES/5212-game-camera-ribbon-20261231.md) removes 26 modifying guards from func_151A3BE4.
+Game has 61,788 guard rows across 745 functions. The US total is
+68,463 rows across 792 functions. All 5,919 converted functions match,
+including 5,127 that need no guards.
+
 ## Game trail drawing - 2026-12-31
 
 [Note 5211](WORKING_NOTES/5211-game-trail-draw-20261231.md) removes 83 modifying guards from func_150DD640.

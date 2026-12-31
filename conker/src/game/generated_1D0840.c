@@ -416,14 +416,14 @@ startFade:
                 index = previous - 1;
                 if (index < 0) index = owner[0x25] - 1;
                 entry = &entries[previous];
-                previousPosition = entry->position;
                 previousAlpha = (entry->mark * entry->lifetime) >> 8;
+                previousPosition = entry->position;
                 previousPhase = entry->phase + profile->phaseOffset;
             }
             entry = &entries[index];
             position = entry->position;
-            alpha = (entry->mark * entry->lifetime) >> 8;
             phase = entry->phase + profile->phaseOffset;
+            alpha = (entry->mark * entry->lifetime) >> 8;
             eyeX = previousPosition.x - eye->x;
             eyeY = previousPosition.y - eye->y;
             eyeZ = previousPosition.z - eye->z;
