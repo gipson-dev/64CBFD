@@ -25,20 +25,18 @@ def verify(raw, fitted, ledger, source, folder):
     code, refs = payload(raw, NAME)
     output, bindings = payload(fitted, NAME)
     assert len(code) == len(output) == 1660 and len(refs) == len(bindings) == 15
-    assert hashlib.sha256(code).hexdigest() == "3f9d9d4f65fb0498296b63d8ff8284b3c3a8b8a6b573a276779b48a7d40cb6e1"
+    assert hashlib.sha256(code).hexdigest() == "c969988dfe36d47a24990a3d997ffba9d8568f7dfabf73b4a5b4bd00c1bdbb77"
     assert code[:4] == output[:4] == bytes.fromhex("27bdfee8")
     literals = bytes.fromhex("38d1b717469c4000c6147000")
     assert sections(raw)[".rodata"][1][:12] == literals
-    moved = dict(refs)
-    # Each literal becomes a named US symbol. Only the last pair moves.
-    for src, dst, name in [((104, 105), (104, 105), "D_800A8CF4"),
-                           ((234, 241), (234, 241), "D_800A8CF8"),
-                           ((286, 301), (298, 299), "D_800A8CFC")]:
-        for i, j, kind in zip(src, dst, ("R_MIPS_HI16", "R_MIPS_LO16")):
-            assert moved.pop(i*4) == [(kind, ".rodata")]
-            assert j*4 not in moved
-            moved[j*4] = [(kind, name)]
-    assert moved == bindings
+    # IDO now loads all three literals at the retail instruction positions.
+    named = dict(refs)
+    for high, low, name in [(104, 105, "D_800A8CF4"), (234, 241, "D_800A8CF8"),
+                            (298, 299, "D_800A8CFC")]:
+        for index, kind in [(high, "R_MIPS_HI16"), (low, "R_MIPS_LO16")]:
+            assert refs[index * 4] == [(kind, ".rodata")]
+            named[index * 4] = [(kind, name)]
+    assert named == bindings
 
     def ref(entries, pos):
         return ";".join(":".join(pair) for pair in entries.get(pos, [])) or "-"
@@ -47,7 +45,7 @@ def verify(raw, fitted, ledger, source, folder):
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
     changed = [i for i in range(0, len(code), 4)
                if code[i:i+4] != output[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert len(rows) == 91 and [int(r["offset"], 0) for r in rows] == changed
+    assert len(rows) == 66 and [int(r["offset"], 0) for r in rows] == changed
     for pos, row in zip(changed, rows):
         assert not row["insert_after"] and row["omit"] == "false"
         for key, data, entries in (("expected", code, refs), ("replacement", output, bindings)):

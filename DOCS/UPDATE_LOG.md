@@ -1,5 +1,11 @@
 # Update Log
 
+## Game side ring emitter - 2026-12-31
+
+[Note 5185](WORKING_NOTES/5185-game-side-ring-scheduling-20261231.md) removes 25 modifying guards from func_1519F7F0.
+Game has 62,394 rows across 747 functions. The US total is 69,208
+across 795 functions, with 5,124 guard-free matches.
+
 ## Game hit sound scheduling - 2026-12-31
 
 [Note 5184](WORKING_NOTES/5184-game-hit-sound-scheduling-20261231.md) removes three modifying guards from func_1505B9C4.

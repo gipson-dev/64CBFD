@@ -319,8 +319,10 @@ s32 func_1519F7F0(SideEmitter1519F7F0 *effect) {
         inverseLength = 1.0f / length;
         packet->phase += length * packet->scale;
     }
-    if (1.0f < packet->phase) {
-        fraction = 1.0f / packet->phase;
+    /* Reuse the motion length for the accumulated sample count. */
+    length = packet->phase;
+    if (1.0f < length) {
+        fraction = 1.0f / length;
         remaining = packet->elapsed + D_800BE9A4;
         position = packet->position;
         timeStep = remaining * fraction;
@@ -361,6 +363,10 @@ s32 func_1519F7F0(SideEmitter1519F7F0 *effect) {
             packet->zero28 = (u32)packet->zero28 + packet->fourth + random % ((u32)packet->fifth + 1);
             entry->x += entry->velocity.x * remaining;
             entry->z += entry->velocity.z * remaining;
+#if defined(__sgi) && !defined(__GNUC__)
+            /* Finish both velocity updates before preparing the floor query. */
+prepareFloorPoint:
+#endif
             point[0] = entry->x;
             if (actor->unk118 < -9500.0f) point[1] = actor->y_position + 100.0f;
             else point[1] = actor->unk118 + 100.0f;
@@ -373,7 +379,7 @@ s32 func_1519F7F0(SideEmitter1519F7F0 *effect) {
                 effect->tail++;
                 if (effect->tail == effect->capacity) effect->tail = 0;
                 effect->count++;
-                if (effect->head == effect->tail) {
+                if (effect->tail == effect->head) {
                     effect->head++;
                     if (effect->head == effect->capacity) effect->head = 0;
                     effect->count--;
