@@ -53,6 +53,7 @@
 #define func_151E43DC updateMultiplayerResultsMenu
 #define func_1517BBAC buildPositionBillboards
 #define func_15051558 updateActorMovementAndTilt
+#define func_1508A6FC advanceActorSlotStates
 #define func_150DD640 drawEffectTrail
 #define func_150642AC selectPlayerAction
 #define func_150FB8C0 emitPairedActorEffect

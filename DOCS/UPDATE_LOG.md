@@ -1,5 +1,12 @@
 # Update Log
 
+## Game actor slot updates - 2026-12-31
+
+[Note 5260](WORKING_NOTES/5260-game-actor-slots-20261231.md) removes 13 guards from advanceActorSlotStates.
+Game has 61,324 guard rows across 741 functions. The US total is
+67,999 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game actor movement and tilt - 2026-12-31
 
 [Note 5259](WORKING_NOTES/5259-game-actor-tilt-20261231.md) removes 19 guards from updateActorMovementAndTilt.

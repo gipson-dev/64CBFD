@@ -2247,14 +2247,15 @@ s32 func_1508A6FC(void) {
             bit = 1U << slot;
             *reset = 0;
             first = 0;
-            value = active & bit;
-            if (value == 0) {
+            /* Test slot activity here. The timer path resets started before its next use. */
+            started = active & bit;
+            if (started == 0) {
                 if (!(seen & bit)) {
                     first = 1;
                 }
                 seen |= bit;
             }
-            if (value != 0 || first != 0) {
+            if (started != 0 || first != 0) {
                 actor = D_800CC2D0 + slot * 0x32C;
                 group = *(s32 *)((u8 *)groups + offset);
                 idle = 1;
