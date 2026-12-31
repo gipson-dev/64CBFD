@@ -10,6 +10,7 @@
 #define func_1503F800 querySpatialCategory
 #define func_1518AD20 scatterFragmentsOnFloorImpact
 #define func_15113C88 updateRecordResources
+#define func_15035808 queueActorProjection
 #define func_15114188 dispatchPendingRecordActors
 #define func_1513DB00 drawViewDependentQuad
 #define func_150C56A4 drawType46Strip

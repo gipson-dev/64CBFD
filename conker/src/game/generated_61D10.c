@@ -570,17 +570,18 @@ void func_15035808(s32 mode, s32 actorIndex, f32 x, f32 y, f32 z,
                 }
                 {
                     descriptorAlpha = (s32)alpha;
-                    matrixCount = 1;
-                    if (descriptor->attachment != 0) matrixCount = descriptor->attachment[0x3F4];
+                    /* The fade test is complete. Reuse its limit for the attachment matrix count. */
+                    distanceLimit = 1;
+                    if (descriptor->attachment != 0) distanceLimit = descriptor->attachment[0x3F4];
                     if (descriptor->cachedMatrices[D_800BE9C0] == 0) {
-                        descriptor->cachedMatrices[D_800BE9C0] = (Mtx *)allocate_memory(matrixCount << 6, 1, 2, 0);
+                        descriptor->cachedMatrices[D_800BE9C0] = (Mtx *)allocate_memory(distanceLimit << 6, 1, 2, 0);
                     }
                     matrixOutput = descriptor->cachedMatrices[D_800BE9C0];
                     record->matrix = (u8 *)matrixOutput;
                     descriptorAlpha = (descriptorAlpha * descriptor->alpha) >> 8;
                     inputFixed = descriptor->fixedMatrices != 0 || descriptor->attachment != 0;
                     func_15034F30(0, (u8 *)record, mode, primary, (u8 *)matrixOutput,
-                        matrixCount, x, y, z, angle0, angle1, actor->x_position,
+                        distanceLimit, x, y, z, angle0, angle1, actor->x_position,
                         actor->y_position, actor->z_position, innerRadius, outerRadius,
                         (f32)descriptorAlpha, inputFixed, 1);
                     record->alpha = (record->alpha * factor) >> 8;
