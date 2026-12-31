@@ -42264,20 +42264,14 @@ generated_1C2C60,func_15197148,0x358,0x4614A102,0x460A3200,-,-,Schedule attachme
 generated_1C2C60,func_15197148,0x35C,0x46064280,0x44803000,-,-,Schedule attachment cross product and zero branch and scaled side vector,,,false
 generated_1C2C60,func_15197148,0x360,0x44804000,0xE7B000EC,-,-,Schedule attachment cross product and zero branch and scaled side vector,,,false
 generated_1C2C60,func_15197148,0x364,0xE7B400EC,0xC7AA00D8,-,-,Schedule attachment cross product and zero branch and scaled side vector,,,false
-generated_1C2C60,func_15197148,0x368,0xC7A600D8,0x46044000,-,-,Schedule attachment cross product and zero branch and scaled side vector,,,false
-generated_1C2C60,func_15197148,0x36C,0x46045000,0x46000004,-,-,Schedule attachment cross product and zero branch and scaled side vector,,,false
-generated_1C2C60,func_15197148,0x370,0x46000004,0x46060032,-,-,Schedule attachment cross product and zero branch and scaled side vector,,,false
-generated_1C2C60,func_15197148,0x374,0x46080032,0x00000000,-,-,Schedule attachment cross product and zero branch and scaled side vector,,,false
-generated_1C2C60,func_15197148,0x378,0x00000000,0x45000006,-,-,Schedule attachment cross product and zero branch and scaled side vector,,,false
-generated_1C2C60,func_15197148,0x37C,0x45000006,0x00000000,-,-,Schedule attachment cross product and zero branch and scaled side vector,,,false
-generated_1C2C60,func_15197148,0x380,0x00000000,0x44800000,-,-,Schedule attachment cross product and zero branch and scaled side vector,,,false
-generated_1C2C60,func_15197148,0x384,0x44808000,0x00000000,-,-,Schedule attachment cross product and zero branch and scaled side vector,,,false
-generated_1C2C60,func_15197148,0x388,0x00000000,0x46000706,-,-,Schedule attachment cross product and zero branch and scaled side vector,,,false
-generated_1C2C60,func_15197148,0x38C,0x46008006,0x1000000A,-,-,Schedule attachment cross product and zero branch and scaled side vector,,,false
-generated_1C2C60,func_15197148,0x390,0x10000009,0x46000786,-,-,Schedule attachment cross product and zero branch and scaled side vector,,,false
-generated_1C2C60,func_15197148,0x394,0x46008786,0x46005083,-,-,Schedule attachment cross product and zero branch and scaled side vector,,,false
-generated_1C2C60,func_15197148,0x398,0x46003083,0xC7A800EC,-,-,Schedule attachment cross product and zero branch and scaled side vector,,,false
-generated_1C2C60,func_15197148,0x39C,0xC7AA00EC,0x4602E702,-,-,Schedule attachment cross product and zero branch and scaled side vector,,,false
+generated_1C2C60,func_15197148,0x368,0x46045000,0x46044000,-,-,Schedule strip width and camera vector inputs,,,false
+generated_1C2C60,func_15197148,0x370,0x46080032,0x46060032,-,-,Schedule strip width and camera vector inputs,,,false
+generated_1C2C60,func_15197148,0x380,0x44808000,0x44800000,-,-,Schedule strip width and camera vector inputs,,,false
+generated_1C2C60,func_15197148,0x388,0x46008006,0x46000706,-,-,Schedule strip width and camera vector inputs,,,false
+generated_1C2C60,func_15197148,0x390,0x46008786,0x46000786,-,-,Schedule strip width and camera vector inputs,,,false
+generated_1C2C60,func_15197148,0x394,0xC7A600D8,0x46005083,-,-,Schedule strip width and camera vector inputs,,,false
+generated_1C2C60,func_15197148,0x398,0xC7AA00EC,0xC7A800EC,-,-,Schedule strip width and camera vector inputs,,,false
+generated_1C2C60,func_15197148,0x39C,0x46003083,0x4602E702,-,-,Schedule strip width and camera vector inputs,,,false
 generated_1C2C60,func_15197148,0x3A0,0x46028402,0x00000000,-,-,Schedule attachment cross product and zero branch and scaled side vector,,,false
 generated_1C2C60,func_15197148,0x3A4,0x00000000,0x4602F782,-,-,Schedule attachment cross product and zero branch and scaled side vector,,,false
 generated_1C2C60,func_15197148,0x3A8,0x4602F782,0x00000000,-,-,Schedule attachment cross product and zero branch and scaled side vector,,,false
@@ -42782,39 +42776,39 @@ generated_1C2C60,func_1519B4B8,0x5AC,0xA305000F,0xA1E5000F,-,-,Align view strip 
 generated_1C2C60,func_1519B4B8,0x5BC,0x25CF0010,0x25D80010,-,-,Align view strip history and loop registers,,,false
 generated_1C2C60,func_1519B4B8,0x5C0,0xAFAF00C8,0xAFB800C8,-,-,Align view strip history and loop registers,,,false
 generated_1C2C60,func_1519B4B8,0x5C8,0xC62A0000,0xC6260000,-,-,Schedule view strip cross product and side normalization,,,false
-generated_1C2C60,func_1519B4B8,0x5CC,0xC7A6012C,0xC7AA012C,-,-,Schedule view strip cross product and side normalization,,,false
+generated_1C2C60,func_1519B4B8,0x5CC,0xC7A60130,0xC7AA012C,-,-,Schedule strip width and camera vector inputs,,,false
+generated_1C2C60,func_1519B4B8,0x5D0,0xC6240008,0xC6240004,-,-,Schedule strip width and camera vector inputs,,,false
 generated_1C2C60,func_1519B4B8,0x5D4,0x460A4381,0x46064581,-,-,Schedule view strip cross product and side normalization,,,false
-generated_1C2C60,func_1519B4B8,0x5D8,0xC7AA0130,0xC7A60130,-,-,Schedule view strip cross product and side normalization,,,false
-generated_1C2C60,func_1519B4B8,0x5E0,0x46043401,0x46045601,-,-,Schedule view strip cross product and side normalization,,,false
-generated_1C2C60,func_1519B4B8,0x5F0,0x46045481,0x46043681,-,-,Schedule view strip cross product and side normalization,,,false
-generated_1C2C60,func_1519B4B8,0x5F8,0x46062501,0x460A2481,-,-,Schedule view strip cross product and side normalization,,,false
-generated_1C2C60,func_1519B4B8,0x600,0x460A2581,0x46062501,-,-,Schedule view strip cross product and side normalization,,,false
-generated_1C2C60,func_1519B4B8,0x604,0x4612A182,0x461A9282,-,-,Schedule view strip cross product and side normalization,,,false
-generated_1C2C60,func_1519B4B8,0x608,0xC7AA011C,0xC7A6011C,-,-,Schedule view strip cross product and side normalization,,,false
+generated_1C2C60,func_1519B4B8,0x5D8,0xC7AA012C,0xC7A60130,-,-,Schedule strip width and camera vector inputs,,,false
+generated_1C2C60,func_1519B4B8,0x5E0,0x46043481,0x46045601,-,-,Schedule strip width and camera vector inputs,,,false
+generated_1C2C60,func_1519B4B8,0x5E4,0xC6240004,0xC6240008,-,-,Schedule strip width and camera vector inputs,,,false
+generated_1C2C60,func_1519B4B8,0x5F0,0x46045401,0x46043681,-,-,Schedule strip width and camera vector inputs,,,false
+generated_1C2C60,func_1519B4B8,0x5F8,0x460A2501,0x460A2481,-,-,Schedule strip width and camera vector inputs,,,false
+generated_1C2C60,func_1519B4B8,0x600,0x46062581,0x46062501,-,-,Schedule strip width and camera vector inputs,,,false
+generated_1C2C60,func_1519B4B8,0x604,0x4612A282,0x461A9282,-,-,Schedule strip width and camera vector inputs,,,false
 generated_1C2C60,func_1519B4B8,0x60C,0x46168102,0x4614C102,-,-,Schedule view strip cross product and side normalization,,,false
-generated_1C2C60,func_1519B4B8,0x610,0x46085601,0x46083401,-,-,Schedule view strip cross product and side normalization,,,false
-generated_1C2C60,func_1519B4B8,0x614,0x46043001,0x46045301,-,-,Schedule view strip cross product and side normalization,,,false
-generated_1C2C60,func_1519B4B8,0x618,0x460EB182,0x4616A282,-,-,Schedule view strip cross product and side normalization,,,false
+generated_1C2C60,func_1519B4B8,0x610,0x46083601,0x46083401,-,-,Schedule strip width and camera vector inputs,,,false
+generated_1C2C60,func_1519B4B8,0x614,0x46045001,0x46045301,-,-,Schedule strip width and camera vector inputs,,,false
+generated_1C2C60,func_1519B4B8,0x618,0x460EB282,0x4616A282,-,-,Schedule strip width and camera vector inputs,,,false
 generated_1C2C60,func_1519B4B8,0x620,0x46189102,0x4610D102,-,-,Schedule view strip cross product and side normalization,,,false
 generated_1C2C60,func_1519B4B8,0x624,0xE7A000E8,0x00000000,-,-,Schedule view strip cross product and side normalization,,,false
-generated_1C2C60,func_1519B4B8,0x628,0x4610C282,0x46188182,-,-,Schedule view strip cross product and side normalization,,,false
+generated_1C2C60,func_1519B4B8,0x628,0x4610C182,0x46188182,-,-,Schedule strip width and camera vector inputs,,,false
 generated_1C2C60,func_1519B4B8,0x630,0x46147202,0x4612B202,-,-,Schedule view strip cross product and side normalization,,,false
-generated_1C2C60,func_1519B4B8,0x634,0x46043681,0x46045701,-,-,Schedule view strip cross product and side normalization,,,false
-generated_1C2C60,func_1519B4B8,0x638,0x46000182,0x460C6282,-,-,Schedule view strip cross product and side normalization,,,false
+generated_1C2C60,func_1519B4B8,0x634,0x46045681,0x46045701,-,-,Schedule strip width and camera vector inputs,,,false
+generated_1C2C60,func_1519B4B8,0x638,0x46000282,0x460C6282,-,-,Schedule strip width and camera vector inputs,,,false
 generated_1C2C60,func_1519B4B8,0x640,0x461AD102,0x461CE102,-,-,Schedule view strip cross product and side normalization,,,false
-generated_1C2C60,func_1519B4B8,0x644,0x46085701,0x46083381,-,-,Schedule view strip cross product and side normalization,,,false
+generated_1C2C60,func_1519B4B8,0x644,0x46083701,0x46083381,-,-,Schedule strip width and camera vector inputs,,,false
 generated_1C2C60,func_1519B4B8,0x648,0x461CE202,0x460E7202,-,-,Schedule view strip cross product and side normalization,,,false
-generated_1C2C60,func_1519B4B8,0x64C,0x46043280,0x46045180,-,-,Schedule view strip cross product and side normalization,,,false
-generated_1C2C60,func_1519B4B8,0x650,0x44803000,0x44802000,-,-,Schedule view strip cross product and side normalization,,,false
-generated_1C2C60,func_1519B4B8,0x654,0x46085780,0x46083280,-,-,Schedule view strip cross product and side normalization,,,false
-generated_1C2C60,func_1519B4B8,0x65C,0x4606F032,0x460A2032,-,-,Schedule view strip cross product and side normalization,,,false
+generated_1C2C60,func_1519B4B8,0x650,0x44805000,0x44802000,-,-,Schedule strip width and camera vector inputs,,,false
+generated_1C2C60,func_1519B4B8,0x654,0x46083780,0x46083280,-,-,Schedule strip width and camera vector inputs,,,false
+generated_1C2C60,func_1519B4B8,0x65C,0x460AF032,0x460A2032,-,-,Schedule strip width and camera vector inputs,,,false
 generated_1C2C60,func_1519B4B8,0x660,0xE7BE00C0,0xE7AA0088,-,-,Align view strip registers and local access scheduling,,,false
 generated_1C2C60,func_1519B4B8,0x664,0xC7A000C0,0xE7AA00E4,-,-,Align view strip registers and local access scheduling,,,false
 generated_1C2C60,func_1519B4B8,0x670,0x46000004,0x46005004,-,-,Schedule view strip cross product and side normalization,,,false
 generated_1C2C60,func_1519B4B8,0x674,0xC7A400DC,0xC7A600DC,-,-,Align view strip registers and local access scheduling,,,false
-generated_1C2C60,func_1519B4B8,0x678,0xC7AA00E8,0x46003083,-,-,Schedule view strip cross product and side normalization,,,false
+generated_1C2C60,func_1519B4B8,0x678,0xC7A600E8,0x46003083,-,-,Schedule strip width and camera vector inputs,,,false
 generated_1C2C60,func_1519B4B8,0x67C,0x46002083,0x46026302,-,-,Schedule view strip cross product and side normalization,,,false
-generated_1C2C60,func_1519B4B8,0x680,0x46025302,0x00000000,-,-,Schedule view strip cross product and side normalization,,,false
+generated_1C2C60,func_1519B4B8,0x680,0x46023302,0x00000000,-,-,Schedule strip width and camera vector inputs,,,false
 generated_1C2C60,func_1519B4B8,0x684,0x00000000,0x4602E702,-,-,Schedule view strip cross product and side normalization,,,false
 generated_1C2C60,func_1519B4B8,0x688,0x4602D682,0x00000000,-,-,Schedule view strip cross product and side normalization,,,false
 generated_1C2C60,func_1519B4B8,0x68C,0x00000000,0x46027782,-,-,Schedule view strip cross product and side normalization,,,false
@@ -42824,20 +42818,18 @@ generated_1C2C60,func_1519B4B8,0x698,0x00000000,0x460C4100,-,-,Schedule view str
 generated_1C2C60,func_1519B4B8,0x69C,0x44806000,0x4480F000,-,-,Schedule view strip cross product and side normalization,,,false
 generated_1C2C60,func_1519B4B8,0x6A4,0x46006706,0x4600F306,-,-,Schedule view strip cross product and side normalization,,,false
 generated_1C2C60,func_1519B4B8,0x6A8,0x46006686,0x4600F706,-,-,Schedule view strip cross product and side normalization,,,false
-generated_1C2C60,func_1519B4B8,0x6AC,0x460C4180,0x460C4100,-,-,Schedule view strip cross product and side normalization,,,false
+generated_1C2C60,func_1519B4B8,0x6AC,0x460C4280,0x460C4100,-,-,Schedule strip width and camera vector inputs,,,false
 generated_1C2C60,func_1519B4B8,0x6B0,0x8FAB00C8,0x8FB900C8,-,-,Align view strip history and loop registers,,,false
-generated_1C2C60,func_1519B4B8,0x6B8,0x4600310D,0x4600228D,-,-,Align view strip vertex stores and display commands,,,false
+generated_1C2C60,func_1519B4B8,0x6B8,0x4600510D,0x4600228D,-,-,Schedule strip width and camera vector inputs,,,false
 generated_1C2C60,func_1519B4B8,0x6BC,0x440D2000,0x440D5000,-,-,Align view strip history and loop registers,,,false
 generated_1C2C60,func_1519B4B8,0x6C4,0xA56D0000,0xA72D0000,-,-,Align view strip history and loop registers,,,false
-generated_1C2C60,func_1519B4B8,0x6C8,0xC7AA012C,0xC7A6012C,-,-,Align view strip vertex stores and display commands,,,false
-generated_1C2C60,func_1519B4B8,0x6D0,0x461A5200,0x461C3200,-,-,Align view strip vertex stores and display commands,,,false
-generated_1C2C60,func_1519B4B8,0x6D4,0x4600418D,0x4600410D,-,-,Align view strip vertex stores and display commands,,,false
-generated_1C2C60,func_1519B4B8,0x6D8,0x440C3000,0x440C2000,-,-,Align view strip history and loop registers,,,false
-generated_1C2C60,func_1519B4B8,0x6DC,0x4600018D,0x4600010D,-,-,Align view strip vertex stores and display commands,,,false
+generated_1C2C60,func_1519B4B8,0x6D0,0x461A3200,0x461C3200,-,-,Schedule strip width and camera vector inputs,,,false
+generated_1C2C60,func_1519B4B8,0x6D4,0x4600428D,0x4600410D,-,-,Schedule strip width and camera vector inputs,,,false
+generated_1C2C60,func_1519B4B8,0x6D8,0x440C5000,0x440C2000,-,-,Schedule strip width and camera vector inputs,,,false
+generated_1C2C60,func_1519B4B8,0x6DC,0x4600028D,0x4600010D,-,-,Schedule strip width and camera vector inputs,,,false
 generated_1C2C60,func_1519B4B8,0x6E4,0xC7A40130,0xC7AA0130,-,-,Align view strip vertex stores and display commands,,,false
-generated_1C2C60,func_1519B4B8,0x6EC,0x44033000,0x44032000,-,-,Align view strip vertex stores and display commands,,,false
-generated_1C2C60,func_1519B4B8,0x6F0,0x461C2280,0x461E5180,-,-,Align view strip vertex stores and display commands,,,false
-generated_1C2C60,func_1519B4B8,0x6F4,0x4600520D,0x4600320D,-,-,Align view strip vertex stores and display commands,,,false
+generated_1C2C60,func_1519B4B8,0x6EC,0x44035000,0x44032000,-,-,Schedule strip width and camera vector inputs,,,false
+generated_1C2C60,func_1519B4B8,0x6F0,0x461C2180,0x461E5180,-,-,Schedule strip width and camera vector inputs,,,false
 generated_1C2C60,func_1519B4B8,0x6F8,0x44194000,0x440B4000,-,-,Align view strip history and loop registers,,,false
 generated_1C2C60,func_1519B4B8,0x700,0xA5B90004,0xA5AB0004,-,-,Align view strip history and loop registers,,,false
 generated_1C2C60,func_1519B4B8,0x704,0x8FB800C8,0x8FAF00C8,-,-,Align view strip history and loop registers,,,false
@@ -42851,20 +42843,18 @@ generated_1C2C60,func_1519B4B8,0x738,0x8FAB00C8,0x8FB900C8,-,-,Align view strip 
 generated_1C2C60,func_1519B4B8,0x73C,0xA5600006,0xA7200006,-,-,Align view strip history and loop registers,,,false
 generated_1C2C60,func_1519B4B8,0x740,0xC7A40128,0xC7AA0128,-,-,Align view strip vertex stores and display commands,,,false
 generated_1C2C60,func_1519B4B8,0x744,0x8FB800C8,0x8FAF00C8,-,-,Align view strip history and loop registers,,,false
-generated_1C2C60,func_1519B4B8,0x748,0x460C2281,0x460C5181,-,-,Align view strip vertex stores and display commands,,,false
+generated_1C2C60,func_1519B4B8,0x748,0x460C2181,0x460C5181,-,-,Schedule strip width and camera vector inputs,,,false
 generated_1C2C60,func_1519B4B8,0x74C,0x270C0010,0x25EC0010,-,-,Align view strip history and loop registers,,,false
-generated_1C2C60,func_1519B4B8,0x754,0x4600520D,0x4600320D,-,-,Align view strip vertex stores and display commands,,,false
 generated_1C2C60,func_1519B4B8,0x758,0x440F4000,0x44184000,-,-,Align view strip history and loop registers,,,false
 generated_1C2C60,func_1519B4B8,0x760,0xA58F0000,0xA5980000,-,-,Align view strip history and loop registers,,,false
-generated_1C2C60,func_1519B4B8,0x764,0xC7A6012C,0xC7A4012C,-,-,Align view strip vertex stores and display commands,,,false
+generated_1C2C60,func_1519B4B8,0x764,0xC7AA012C,0xC7A4012C,-,-,Schedule strip width and camera vector inputs,,,false
 generated_1C2C60,func_1519B4B8,0x768,0x8FAB00C8,0x8FB900C8,-,-,Align view strip history and loop registers,,,false
-generated_1C2C60,func_1519B4B8,0x76C,0x461A3101,0x461C2281,-,-,Align view strip vertex stores and display commands,,,false
-generated_1C2C60,func_1519B4B8,0x770,0x4600228D,0x4600518D,-,-,Align view strip vertex stores and display commands,,,false
-generated_1C2C60,func_1519B4B8,0x774,0x440D5000,0x440D3000,-,-,Align view strip history and loop registers,,,false
+generated_1C2C60,func_1519B4B8,0x76C,0x461A5101,0x461C2281,-,-,Schedule strip width and camera vector inputs,,,false
+generated_1C2C60,func_1519B4B8,0x770,0x4600218D,0x4600518D,-,-,Schedule strip width and camera vector inputs,,,false
 generated_1C2C60,func_1519B4B8,0x77C,0xA56D0002,0xA72D0002,-,-,Align view strip history and loop registers,,,false
 generated_1C2C60,func_1519B4B8,0x784,0x8FAF00C8,0x8FB800C8,-,-,Align view strip history and loop registers,,,false
-generated_1C2C60,func_1519B4B8,0x788,0x461C4181,0x461E4101,-,-,Align view strip vertex stores and display commands,,,false
-generated_1C2C60,func_1519B4B8,0x78C,0x4600310D,0x4600228D,-,-,Align view strip vertex stores and display commands,,,false
+generated_1C2C60,func_1519B4B8,0x788,0x461C4281,0x461E4101,-,-,Schedule strip width and camera vector inputs,,,false
+generated_1C2C60,func_1519B4B8,0x78C,0x4600510D,0x4600228D,-,-,Schedule strip width and camera vector inputs,,,false
 generated_1C2C60,func_1519B4B8,0x790,0x440E2000,0x440E5000,-,-,Align view strip history and loop registers,,,false
 generated_1C2C60,func_1519B4B8,0x798,0xA5EE0004,0xA70E0004,-,-,Align view strip history and loop registers,,,false
 generated_1C2C60,func_1519B4B8,0x7A8,0xA5B9000A,0xA5AB000A,-,-,Align view strip history and loop registers,,,false
@@ -42884,8 +42874,6 @@ generated_1C2C60,func_1519B4B8,0x7F8,0xAC4B0000,0xAC590000,-,-,Align view strip 
 generated_1C2C60,func_1519B4B8,0x7FC,0x8FB800C8,0x8FAF00C8,-,-,Align view strip history and loop registers,,,false
 generated_1C2C60,func_1519B4B8,0x804,0x270EFFC0,0x25EEFFC0,-,-,Align view strip history and loop registers,,,false
 generated_1C2C60,func_1519B4B8,0x810,0xAC4F0000,0xAC580000,-,-,Align view strip history and loop registers,,,false
-generated_1C2C60,func_1519B4B8,0x82C,0xC7AA00CC,0xC7A600CC,-,-,Align view strip registers and local access scheduling,,,false
-generated_1C2C60,func_1519B4B8,0x834,0x460A003C,0x4606003C,-,-,Align view strip history and texture wrap registers,,,false
 generated_1C2C60,func_1519B4B8,0x844,0xAFA80094,0xAFA8008C,-,-,Align view strip history and texture wrap registers,,,false
 generated_1C2C60,func_1519B4B8,0x850,0x8FB900C8,0x8FAB00C8,-,-,Align view strip history and loop registers,,,false
 generated_1C2C60,func_1519B4B8,0x858,0x8FA80094,0x8FA8008C,-,-,Align view strip history and texture wrap registers,,,false
@@ -42912,8 +42900,8 @@ generated_1C2C60,func_1519B4B8,0x8E0,0xADEE0004,0xAF0E0004,-,-,Align view strip 
 generated_1C2C60,func_1519B4B8,0x8E8,0xADE10008,0xAF010008,-,-,Align view strip history and loop registers,,,false
 generated_1C2C60,func_1519B4B8,0x8F4,0x8D190004,0x8D0B0004,-,-,Align view strip history and loop registers,,,false
 generated_1C2C60,func_1519B4B8,0x8F8,0xADB90004,0xADAB0004,-,-,Align view strip history and loop registers,,,false
-generated_1C2C60,func_1519B4B8,0x90C,0xC4460024,0xC4440024,-,-,Align view strip history and texture wrap registers,,,false
-generated_1C2C60,func_1519B4B8,0x914,0xE7A600CC,0xE7A400CC,-,-,Align view strip registers and local access scheduling,,,false
+generated_1C2C60,func_1519B4B8,0x90C,0xC44A0024,0xC4440024,-,-,Schedule strip width and camera vector inputs,,,false
+generated_1C2C60,func_1519B4B8,0x914,0xE7AA00CC,0xE7A400CC,-,-,Schedule strip width and camera vector inputs,,,false
 generated_1C2C60,func_1519B4B8,0x918,0xC5040024,0xC50A0024,-,-,Align view strip registers and local access scheduling,,,false
 generated_1C2C60,func_1519B4B8,0x91C,0xE7A400D0,0xE7AA00D0,-,-,Align view strip registers and local access scheduling,,,false
 generated_1C2C60,func_1519B4B8,0x920,0x8258002D,0x824F002D,-,-,Align view strip history and loop registers,,,false

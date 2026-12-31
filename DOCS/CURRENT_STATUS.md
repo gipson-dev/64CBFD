@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game strip renderers - 2026-12-31
+
+[Note 5215](WORKING_NOTES/5215-game-strip-renderers-20261231.md) removes 12 modifying guards from the attachment and view strip renderers.
+Game has 61,756 guard rows across 745 functions. The US total is
+68,431 rows across 792 functions. All 5,919 converted functions match,
+including 5,127 that need no guards.
+
 ## Game frame timing - 2026-12-31
 
 [Note 5214](WORKING_NOTES/5214-game-frame-timing-20261231.md) removes four modifying guards from func_15019F20.

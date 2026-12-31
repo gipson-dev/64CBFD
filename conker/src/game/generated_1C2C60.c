@@ -1047,6 +1047,10 @@ Gfx *func_15197148(u8 *owner, Gfx *output, s16 view) {
             length = sqrtf(normalX * normalX + normalY * normalY + normalZ * normalZ);
             if (length == 0.0f) normalX = normalY = normalZ = 0.0f;
             else {
+#if defined(__sgi) && !defined(__GNUC__)
+                /* Keep IDO's initial width division on the nonzero-length path. */
+scaleInitialNormal:
+#endif
                 scale = firstWidth / length;
                 normalX = normalX * scale;
                 normalY = normalY * scale;
@@ -2786,8 +2790,8 @@ Gfx *func_1519B4B8(u8 *owner, Gfx *output, s16 view) {
     (cursor++)->v.flag = 0;
     do {
         eyeX = position.x - eye[0];
-        eyeY = position.y - eye[1];
         eyeZ = position.z - eye[2];
+        eyeY = position.y - eye[1];
         dy = previousPosition.y - position.y;
         dz = previousPosition.z - position.z;
         dx = previousPosition.x - position.x;

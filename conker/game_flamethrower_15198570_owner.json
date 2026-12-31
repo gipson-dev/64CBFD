@@ -1,5 +1,5 @@
 {
-  "raw_text_sha256": "6e173a64de79b7fd42256e84ca324b6d6fcbb3feec79d843efca398c0c5c89c5",
+  "raw_text_sha256": "ab4ded6d1419bcb53925df4ed7efd5a1a719067d6acc29fca7e43ec339a3c89a",
   "raw_owner_functions": {
     "func_151957B0": {
       "value": 0,
@@ -104,7 +104,7 @@
     "func_15197148": {
       "value": 6536,
       "size": 2224,
-      "sha256": "a3cbfcbcd6d9418085437d4aa05e0eb0f2e876b1b6a0f9cc95e24438e030d113"
+      "sha256": "50478d79c23bfa71e06f9cfe7e46e2f3be224afd290abd57bd687ee73fa7e3d5"
     },
     "func_151979F8": {
       "value": 8760,
@@ -249,7 +249,7 @@
     "func_1519B4B8": {
       "value": 22652,
       "size": 2404,
-      "sha256": "cc055ca51225d80052bbab65e0bf6a75e68162968b4d738e41facf7d88d09347"
+      "sha256": "30933ddb716f34b7e6221c395e79bbab84bab51ea2968cffbb571f8123fc6b42"
     },
     "func_1519BEB8": {
       "value": 25212,
@@ -3175,12 +3175,15 @@
       ]
     ]
   },
-  "source_SHA256": "23d213cf8b46082659220f47b526292f1a54b0883b48e68bf19a2a4d9c8cb72f",
+  "source_SHA256": "8d69c715a883008b4c34e9c7d817afd04f7f4c16a4ac7c3e5dab02dc9c30ad8d",
   "source": "conker/src/game/generated_1C2C60.c",
-  "qualification": "Trail update scheduling retains 68 neighboring routines and the proximity, expiration and spawn literal bindings.",
-  "raw_other_functions_unchanged": 68,
-  "profile_function": "func_1519A9A4",
+  "qualification": "Attachment and view strip scheduling retains 67 neighboring routines and the proximity, expiration and spawn literal bindings.",
+  "raw_other_functions_unchanged": 67,
   "matching_credit": 0,
   "profile_only": true,
-  "literal_profile": "proximity_expiration_and_spawn"
+  "literal_profile": "proximity_expiration_and_spawn",
+  "profile_functions": [
+    "func_15197148",
+    "func_1519B4B8"
+  ]
 }
