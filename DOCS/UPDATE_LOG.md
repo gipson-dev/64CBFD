@@ -1,5 +1,11 @@
 # Update Log
 
+## Game joint triangle transfer - 2026-12-31
+
+[Note 5180](WORKING_NOTES/5180-game-joint-triangle-scheduling-20261231.md) removes 31 modifying guards from transferJointTrianglePoint.
+Game has 62,429 rows across 747 functions. The US total is 69,313
+across 796 functions, with 5,123 guard-free matches.
+
 ## Game horizontal strip - 2026-12-31
 
 [Note 5179](WORKING_NOTES/5179-game-horizontal-strip-scheduling-20261231.md) removes 35 modifying guards from drawHorizontalAttachmentStrip.

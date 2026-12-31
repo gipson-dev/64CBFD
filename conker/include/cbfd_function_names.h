@@ -4,6 +4,7 @@
 /* Opt in before compiling native C definitions and callers. Keep the retail
  * build's address symbols for the linker, layout reports and guard checks.
  * These names describe recovered behavior and are not original debug names. */
+#define func_1502F490 transferJointTrianglePoint
 #define func_1510D0EC resolveCachedResource
 #define func_15145CD0 transformPointList
 #define func_1503F800 querySpatialCategory

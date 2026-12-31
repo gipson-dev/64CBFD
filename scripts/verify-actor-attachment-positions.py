@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check the actor attachment positions against the retail slot, guest model and native harness."""
 import csv
+import hashlib
 from pathlib import Path
 import struct
 import subprocess
@@ -55,6 +56,27 @@ def exercise(words, source):
         suite.doClassCleanups()
 
 
+def verify_triangle(obj, retail):
+    name = "func_1502F490"
+    raw, refs = payload(obj, name)
+    fitted, bindings = payload(GAME / "build" / (SOURCE + ".o"), name)
+    assert len(raw) == len(fitted) == 1208 and len(refs) == len(bindings) == 9
+    assert hashlib.sha256(raw).hexdigest() == "fe725ffecdc97e1c7aee231e3d578e8ecf492f2c97fb7fdc35d6cd2873928647"
+    sites = [i for i in range(0, len(raw), 4)
+             if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
+    with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
+        rows = [row for row in csv.DictReader(stream) if row["function"] == name]
+    assert len(rows) == 42 and sites == [int(row["offset"], 0) for row in rows]
+    for i, row in zip(sites, rows):
+        assert row["omit"] == "false" and not row["insert_after"]
+        for key, data, table in (("expected", raw, refs), ("replacement", fitted, bindings)):
+            assert int(row[key], 0) == struct.unpack_from(">I", data, i)[0]
+            label = "|".join(":".join(pair) for pair in table.get(i, []))
+            assert row[key + "_relocations"] == (label or "-")
+    assert struct.pack(">302I", *bound_blob(fitted, bindings, elf_order=True)) == retail
+    print("Joint triangle transfer: 260 direct words, 42 guards, nine relocation sites")
+
+
 def verify():
     rom = (GAME / "conker.us.bin").read_bytes()
     elf = (GAME / "build/conker.us.elf").read_bytes()
@@ -68,7 +90,7 @@ def verify():
 
     slot = linked(ENTRY, 200)
     for address, size in ((0x1502BEE4, 704), (0x1502BD84, 352),
-                          (0x1503F964, 140), (0x1502F490, 1208)):
+                          (0x1503F964, 140)):
         linked(address, size)
     with (GAME / "retail_word_patches.us.csv").open(newline="") as f:
         guards = [row for row in csv.DictReader(f) if row["function"] == NAME]
@@ -83,6 +105,7 @@ def verify():
         obj = Path(temp).relative_to(GAME) / "scan.o"
         subprocess.run(["../ido/ido5.3_recomp/cc", *flags, "-o", obj, SOURCE], cwd=GAME, check=True)
         raw, refs = payload(GAME / obj, NAME)
+        verify_triangle(GAME / obj, linked(0x1502F490, 1208))
 
     fitted, bindings = payload(GAME / "build" / (SOURCE + ".o"), NAME)
     assert len(raw) == len(fitted) == 200 and len(refs) == len(bindings) == 7

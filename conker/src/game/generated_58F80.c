@@ -1768,6 +1768,10 @@ void func_1502F490(ActorCopy58F80 *actor, f32 *x, f32 *y, f32 *z, s32 joint) {
     i = 0;
     resolvedMask = 0;
     for (; resolvedMask != 7; i++) {
+#if defined(__sgi) && !defined(__GNUC__)
+        /* Keep IDO's vertex counter reset inside each range scan. */
+scanJointRange:
+#endif
         j = 0;
         if (i == D_800C5EF8[actorId]) {
             return;
@@ -1826,8 +1830,8 @@ void func_1502F490(ActorCopy58F80 *actor, f32 *x, f32 *y, f32 *z, s32 joint) {
     if (weightB < 0.0f || 1.0f < weightB) {
         return;
     }
-    for (j = 0; j != 3; j++) {
-        mappedOffset[j] = weightA * edgeA[1][j] + edgeB[1][j] * weightB;
+    for (i = 0; i != 3; i++) {
+        mappedOffset[i] = weightA * edgeA[1][i] + edgeB[1][i] * weightB;
     }
     offset[1] = weightA * edgeA[0][1] + edgeB[0][1] * weightB;
     *x += ((mappedOffset[0] + points[3][0]) - offset[0]) - points[0][0];
