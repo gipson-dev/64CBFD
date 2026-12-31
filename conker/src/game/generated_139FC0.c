@@ -232,6 +232,10 @@ u32 func_1510D0EC(s32 id, s32 *extent, s32 priority, s32 retain) {
         }
         source = func_1510D374(id);
         if (source & 1) {
+#if defined(__sgi) && !defined(__GNUC__)
+            /* Keep the odd ROM address adjustment in its own IDO block. */
+alignResourceSource:
+#endif
             source--;
             skip = 1;
         } else {
@@ -241,11 +245,13 @@ u32 func_1510D0EC(s32 id, s32 *extent, s32 priority, s32 retain) {
         if (size & 1) {
             size++;
         }
-        compressed = func_10003C6C((size + 15) & ~0xF, 1, 2, 1, 2);
+        /* Round the allocation and DMA length to the same 16-byte boundary. */
+        size += 15;
+        compressed = func_10003C6C(size & ~0xF, 1, 2, 1, 2);
         if (compressed == NULL) {
             return 0x80000000;
         }
-        func_10004514(source, compressed, (size + 15) & ~0xF, 1);
+        func_10004514(source, compressed, size & ~0xF, 1);
         expanded = func_10003C6C(D_800B87A0[id], 1, 1, 0, 2);
         if (expanded == NULL) {
             func_10004074(compressed);

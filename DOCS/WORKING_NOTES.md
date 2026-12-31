@@ -1,5 +1,11 @@
 # Working Notes
 
+## Game resource resolver - 2026-12-31
+
+[Note 5178](WORKING_NOTES/5178-game-resource-resolver-scheduling-20261231.md) removes 27 modifying guards from resolveCachedResource.
+Game has 62,495 rows across 747 functions. The US total is 69,379
+across 796 functions, with 5,123 guard-free matches.
+
 ## Game damped motion - 2026-12-31
 
 [Note 5177](WORKING_NOTES/5177-game-damped-motion-scheduling-20261231.md) removes all 56 guards from integrateDampedMotion.
