@@ -41,11 +41,11 @@ void func_15036570(s32 slot, f32 anchor[4][4], f32 midpoint[4][4]) {
         } else {
             weight = D_80097D80;
         }
+        previous = (s16 *)((u32)D_800C3FC4 + (u32)slot * sizeof(D_800C3FC4[0]));
         x = (vertices[2].v.ob[0] + vertices[3].v.ob[0]) * 0.5f;
         y = (vertices[2].v.ob[1] + vertices[3].v.ob[1]) * 0.5f;
         z = (vertices[2].v.ob[2] + vertices[3].v.ob[2]) * 0.5f;
         func_150A7960(midpoint, x, y, z, &targetX, &targetY, &targetZ);
-        previous = (s16 *)((u32)D_800C3FC4 + (u32)slot * sizeof(D_800C3FC4[0]));
         delta = targetX - previous[0];
         previous[0] = (s32)(delta * weight + previous[0]);
         delta = targetY - previous[1];

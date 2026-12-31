@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game animation vertex - 2026-12-31
+
+[Note 5225](WORKING_NOTES/5225-game-animation-vertex-20261231.md) removes the last nine guards from updateAnimationVertex.
+Game has 61,682 guard rows across 743 functions. The US total is
+68,357 rows across 790 functions. All 5,919 converted functions match,
+including 5,129 that need no guards.
+
 ## Game reflected overlay spill - 2026-12-31
 
 [Note 5224](WORKING_NOTES/5224-game-reflected-overlay-spill-20261231.md) removes two guards from emitReflectedTextureRectangles.
