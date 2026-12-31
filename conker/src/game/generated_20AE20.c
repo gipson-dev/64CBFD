@@ -2145,18 +2145,18 @@ void func_151E43DC(void) {
     ResultCue *cue;
     s8 winners, axis;
     s8 sequence;
-    s32 destination;
+    s32 result; /* Cue flag, winner index, message ID or replay slot, in sequence. */
     s32 selection;
     if (D_8008FD80 == 1) {
         value = D_800AB693[D_8008FDD4[66] * 10];
         cue = ((ResultCue *)D_800AB7BC) + value;
         sequence = cue->first;
         if (D_8008FDD4[66] == 0) {
-            selection = 1;
+            result = 1;
             for (index = 0; index < D_8008FD88; index++)
                 if (D_8008FE44[index] >= 0 && D_800E0AC0[D_800E0C00[index]] == 1)
-                    selection = 0;
-            if (selection)
+                    result = 0;
+            if (result)
                 sequence = cue->second;
         } else if (D_800E0AC0[0] != 1)
             sequence = cue->second;
@@ -2197,16 +2197,16 @@ void func_151E43DC(void) {
                     if (D_8008FE44[index] >= 0)
                         value++;
                 winners = 0;
-                for (selection = 0; selection < 4; selection++)
-                    if (D_800E0AC0[selection] == 1)
+                for (result = 0; result < 4; result++)
+                    if (D_800E0AC0[result] == 1)
                         winners++;
                 winners = winners >= 2;
                 if (winners)
                     func_15042D94(148, 50, 129, (u8 *)D_800AB8E8, 88);
                 else if (value == 1) {
                     func_15042D94(118, 50, 129, (u8 *)D_800AB8EC, 82);
-                    selection = D_800E0AC0[D_800E0C00[0]] == 1 ? 86 : 87;
-                    func_15042D94(178, 50, 129, (u8 *)D_800AB8F0, selection);
+                    result = D_800E0AC0[D_800E0C00[0]] == 1 ? 86 : 87;
+                    func_15042D94(178, 50, 129, (u8 *)D_800AB8F0, result);
                 } else
                     for (index = 0; index < 4; index++)
                         if (D_800E0AC0[index] == 1) {
@@ -2238,14 +2238,17 @@ void func_151E43DC(void) {
                 D_800E0B94 = 7;
                 if (!D_8008FE2C) {
                     /* With n temporary characters, copy [2n, 16) down to [n, 16-n). */
-                    destination = D_8008FD70;
-                    if (destination) {
-                        selection = 16 - destination;
+                    result = D_8008FD70;
+                    if (result) {
+                        selection = 16 - result;
                         characters = D_8008FE44;
-                        index = destination + destination;
-                        for (; (destination < selection) != 0; index++, destination++) {
-                            D_8008FE44[destination] = characters[index];
-                            D_800E0C00[destination] = teams[index];
+                        index = result + result;
+                        for (; (result < selection) != 0; index++, result++) {
+                            D_8008FE44[result] = characters[index];
+                            /* Keep the team store in the loop branch delay slot. */
+                            goto copyTeam;
+copyTeam:
+                            D_800E0C00[result] = teams[index];
                         }
                         D_8008FD70 = 0;
                     }

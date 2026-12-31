@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game results menu - 2026-12-31
+
+[Note 5253](WORKING_NOTES/5253-game-results-menu-20261231.md) removes eight guards from updateMultiplayerResultsMenu.
+Game has 61,429 guard rows across 741 functions. The US total is
+68,104 rows across 788 functions. All 5,919 converted functions match,
+including 5,131 that need no guards.
+
 ## Game HUD status - 2026-12-31
 
 [Note 5252](WORKING_NOTES/5252-game-hud-status-20261231.md) removes six guards from drawHudStatus.
