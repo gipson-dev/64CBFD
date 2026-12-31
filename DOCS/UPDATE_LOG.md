@@ -1,5 +1,11 @@
 # Update Log
 
+## Floor impact returns - 2026-12-31
+
+[Note 5153](WORKING_NOTES/5153-game-floor-impact-returns-20261231.md) removes five return-path guards from
+`scatterFragmentsOnFloorImpact`. Eight initialization guards remain.
+Game now uses 63,102 rows and the US total is 69,986 across 801 functions.
+
 ## Record resource activation - 2026-12-31
 
 [Note 5152](WORKING_NOTES/5152-game-record-resource-activation-20261231.md) removes all 19 guards from `updateRecordResources`.
