@@ -1,5 +1,11 @@
 # Update Log
 
+## Game type 0x64 timer - 2026-12-31
+
+[Note 5165](WORKING_NOTES/5165-game-type64-timer-schedule-20261231.md) removes 69 guards from `updateType64TimerFade`.
+Game now has 62,869 rows across 748 functions. The US total is 69,753
+across 797 functions, with 5,122 guard-free matches.
+
 ## Game actor response - 2026-12-31
 
 [Note 5164](WORKING_NOTES/5164-game-actor-response-schedule-20261231.md) removes 49 guards from `updateActorResponseAndCountdown`.

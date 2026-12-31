@@ -77,6 +77,7 @@
 #define func_15008340 sampleRegionBounds
 #define func_151AADF8 notifyOrCreateGroundOscillator
 #define func_15054F74 updateActorResponseAndCountdown
+#define func_151041E4 updateType64TimerFade
 #define func_1503D804 copyVertexTextureCoordinates
 #define func_1507F454 advancePlayerSequence
 #define func_1509BA04 dispatchScriptNodes

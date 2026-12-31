@@ -28,18 +28,17 @@ void func_15104170(s32 arg0, s32 arg1, s32 arg2) {
 }
 /* Advance the type-0x64 timer, fade, and release states. */
 void func_151041E4(u8 *record) {
-    u8 padding[16]; /* Preserve the retail frame; original use is unknown. */
+    u8 padding[4]; /* Preserve the retail frame; original use is unknown. */
     f32 height;
     u8 *actor;
+    s32 trigger;
     u8 *other;
     u8 *owner;
-    s32 value;
 
+    /* Separate return labels preserve IDO delay-slot reloads. */
     switch (record[0x1A]) {
     case 0: {
-        s32 trigger;
-        owner = *(u8 **)(record + 0x10);
-        actor = *(u8 **)(owner + 0x2D0);
+        actor = *(u8 **)(*(u8 **)(record + 0x10) + 0x2D0);
         height = *(volatile f32 *)(actor + 8);
         trigger = 0;
         if (record[0x1C] == 0) {
@@ -49,45 +48,66 @@ void func_151041E4(u8 *record) {
                 *(u16 *)(record + 0x18) = (u16)((u32)*(u16 *)(record + 0x18) - (u32)D_800BE9E4);
             } else trigger = 1;
         }
-        if (trigger) {
-            other = *(u8 **)(record + 0x14);
-            owner = *(u8 **)(record + 0x10);
-            record[0x1A] = 1;
-            D_800BEA0C = 1;
-            func_100176C4();
-            func_10010F30(0x5B2, 0x7FFF, 0, 0, 0);
-            func_10010F30(0x5B2, 0x7FFF, 0x7F, -100, 0);
-            func_10010F30(0x5B2, 0x7FFF, 0, 0, 0);
-            func_10010F30(0x5B2, 0x7FFF, 0x7F, -100, 0);
-            func_151D66F0(0xD2, 2);
-            func_151254F4(*(struct108 **)(owner + 0x318), other[0x13F]);
-            *(f32 *)(*(u8 **)(owner + 0x318) + 0x674) = 0.0f;
+        if (trigger == 0) {
+            break;
         }
-        break;
+        other = *(u8 **)(record + 0x14);
+        owner = *(u8 **)(record + 0x10);
+        record[0x1A] = 1;
+        D_800BEA0C = 1;
+        func_100176C4();
+        func_10010F30(0x5B2, 0x7FFF, 0, 0, 0);
+        func_10010F30(0x5B2, 0x7FFF, 0x7F, -100, 0);
+        func_10010F30(0x5B2, 0x7FFF, 0, 0, 0);
+        func_10010F30(0x5B2, 0x7FFF, 0x7F, -100, 0);
+        func_151D66F0(0xD2, 2);
+        func_151254F4(*(struct108 **)(owner + 0x318), other[0x13F]);
+        *(f32 *)(*(u8 **)(owner + 0x318) + 0x674) = 0.0f;
+        goto activated;
+activated:
+        return;
     }
-    case 1:
+    case 1: {
+        s32 value;
+
         /* Match 32-bit wrap before the signed comparison. */
-        value = (s32)((u32)record[0x1B] + (u32)D_800BEA08 * 10U);
+        value = record[0x1B];
+        value = (s32)((u32)value + (u32)D_800BEA08 * 10U);
         if (value >= 255) {
             record[0x1B] = 255;
             record[0x1A] = 2;
             *(u16 *)(record + 0x18) = 180;
-        } else record[0x1B] = value;
+        } else {
+            record[0x1B] = value;
+            goto fadingIn;
+fadingIn:
+            return;
+        }
         break;
-    case 2:
+    }
+    case 2: {
+        u8 *timerOwner;
+
         if (D_800BEA08 < *(u16 *)(record + 0x18)) {
             *(u16 *)(record + 0x18) = (u16)((u32)*(u16 *)(record + 0x18) - (u32)D_800BEA08);
         } else {
-            owner = *(u8 **)(record + 0x10);
+            timerOwner = *(u8 **)(record + 0x10);
             D_800BEA0C = 0;
             func_1000E2F4(0);
-            func_151254F4(*(struct108 **)(owner + 0x318), owner[0x13F]);
-            *(f32 *)(*(u8 **)(owner + 0x318) + 0x674) = 0.0f;
+            func_151254F4(*(struct108 **)(timerOwner + 0x318), timerOwner[0x13F]);
+            *(f32 *)(*(u8 **)(timerOwner + 0x318) + 0x674) = 0.0f;
             record[0x1A] = 3;
+            goto fadingOut;
+fadingOut:
+            return;
         }
         break;
-    case 3:
-        value = (s32)((u32)record[0x1B] - (u32)D_800BEA08 * 10U);
+    }
+    case 3: {
+        s32 value;
+
+        value = record[0x1B];
+        value = (s32)((u32)value - (u32)D_800BEA08 * 10U);
         if (value <= 0) {
             func_1516972C((struct102 *)record);
             func_151D66F0(0, 0);
@@ -96,6 +116,7 @@ void func_151041E4(u8 *record) {
             record[0x1B] = value;
         }
         break;
+    }
     }
 }
 
