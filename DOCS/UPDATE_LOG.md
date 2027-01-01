@@ -1,5 +1,11 @@
 # Update Log
 
+## Actor context loop - 2027-01-01
+
+[Note 5413](WORKING_NOTES/5413-game-actor-context-loop-20270101.md) reduces func_1504ADD0 from 38 guards to 37.
+Guard-free C remains at 5,171 of 5,919 (87.36%). The US ledger has
+66,634 rows across 748 functions.
+
 ## Team setup occupancy loop - 2027-01-01
 
 [Note 5412](WORKING_NOTES/5412-game-team-setup-loop-20270101.md) reduces func_151E1744 from 125 guards to 122.

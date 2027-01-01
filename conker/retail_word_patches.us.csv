@@ -15200,7 +15200,7 @@ game_77AD0,func_1504ADD0,0x6C,0x24170077,0x24140019,-,-,Normalize closed actor-c
 game_77AD0,func_1504ADD0,0x70,0x8E2F0000,0x27B30048,-,-,Normalize closed actor-context register lifetimes and invariant setup,,,false
 game_77AD0,func_1504ADD0,0x74,0x3C010000,0x8E2F0000,R_MIPS_HI16:D_800D154C,-,Normalize closed actor-context register lifetimes and invariant setup,,,false
 game_77AD0,func_1504ADD0,0x78,0x51E0001B,0x3C010000,-,R_MIPS_HI16:D_800D154C,Normalize closed actor-context register lifetimes and invariant setup,,,false
-game_77AD0,func_1504ADD0,0x7C,0x26100001,0x51E0001B,-,-,Normalize closed actor-context register lifetimes and invariant setup,,,false
+game_77AD0,func_1504ADD0,0x7C,0x24010019,0x51E0001B,-,-,Normalize closed actor-context register lifetimes and invariant setup,,,false
 game_77AD0,func_1504ADD0,0x80,0xA2900000,0x26100001,-,-,Normalize closed actor-context register lifetimes and invariant setup,,,false
 game_77AD0,func_1504ADD0,0x84,0xAC310000,0xA2B00000,R_MIPS_LO16:D_800D154C,-,Normalize closed actor-context register lifetimes and invariant setup,,,false
 game_77AD0,func_1504ADD0,0x88,0x82B80000,0xAC310000,-,R_MIPS_LO16:D_800D154C,Normalize closed actor-context register lifetimes and invariant setup,,,false
@@ -15220,11 +15220,10 @@ game_77AD0,func_1504ADD0,0xC4,0xAE720000,0xAE530000,-,-,Normalize closed actor-c
 game_77AD0,func_1504ADD0,0xCC,0x12E20003,0x24010077,-,-,Normalize closed actor-context register lifetimes and invariant setup,,,false
 game_77AD0,func_1504ADD0,0xD0,0x00000000,0x105E0003,-,-,Normalize closed actor-context register lifetimes and invariant setup,,,false
 game_77AD0,func_1504ADD0,0xD4,0x57C20004,0x00000000,-,-,Normalize closed actor-context register lifetimes and invariant setup,,,false
-game_77AD0,func_1504ADD0,0xD8,0x26100001,0x54410004,-,-,Normalize closed actor-context register lifetimes and invariant setup,,,false
+game_77AD0,func_1504ADD0,0xD8,0x24010019,0x54410004,-,-,Normalize closed actor-context register lifetimes and invariant setup,,,false
 game_77AD0,func_1504ADD0,0xDC,0x0C000000,0x26100001,R_MIPS_26:func_150ED578,-,Normalize closed actor-context register lifetimes and invariant setup,,,false
 game_77AD0,func_1504ADD0,0xE0,0x02202025,0x0C000000,-,R_MIPS_26:func_150ED578,Normalize closed actor-context register lifetimes and invariant setup,,,false
-game_77AD0,func_1504ADD0,0xE4,0x26100001,0x02202025,-,-,Normalize closed actor-context register lifetimes and invariant setup,,,false
-game_77AD0,func_1504ADD0,0xE8,0x24010019,0x26100001,-,-,Normalize closed actor-context register lifetimes and invariant setup,,,false
+game_77AD0,func_1504ADD0,0xE4,0x24010019,0x02202025,-,-,Normalize closed actor-context register lifetimes and invariant setup,,,false
 game_77AD0,func_1504ADD0,0xEC,0x1601FFE0,0x1614FFE1,-,-,Normalize closed actor-context register lifetimes and invariant setup,,,false
 game_83300,func_15063254,0x0,0x27BDFFB0,0x27BDFFA8,-,-,"Normalize closed actor snapshot FP/GPR cells, frame and memory schedule",,,false
 game_83300,func_15063254,0xc,0x00A03825,0x00A03825,-,-,Omit unused argument copy/home artifact,,,true
