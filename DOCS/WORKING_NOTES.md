@@ -1,5 +1,9 @@
 # Working Notes
 
+## Compiler profile screen - 2027-01-01
+
+[Note 5364](WORKING_NOTES/5364-compiler-profile-screen-20270101.md) compares six IDO options across 204 guarded Game and Init functions.
+
 ## Game route projection - 2027-01-01
 
 [Note 5363](WORKING_NOTES/5363-game-route-projection-20270101.md) reduces route projection modifications by 37 while retaining all 335 checks.
