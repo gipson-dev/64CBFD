@@ -45,6 +45,7 @@
 #define func_1519C56C buildViewFacingInterpolatedQuad
 #define func_150DFEFC updateLinkedActorEffectTimers
 #define func_1514A6A0 buildShortSegmentQuad
+#define func_1514C470 dispatchLineEffectSamples
 #define func_1518C0B8 updateOwnerAttachmentTrail
 #define func_1519A9A4 updateTrailSegmentsAndEmitChildren
 #define func_15199A10 updateParticleRingState

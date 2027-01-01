@@ -1,5 +1,12 @@
 # Update Log
 
+## Game line effect dispatcher - 2027-01-01
+
+[Note 5329](WORKING_NOTES/5329-game-line-effect-dispatch-20270101.md) reduces dispatchLineEffectSamples from 35 guards to 21.
+Game has 60,910 guard rows across 732 functions. The US total is 67,483 rows
+across 778 functions. All 5,919 converted functions match, including
+5,141 that need no guards.
+
 ## Game short segment quad - 2027-01-01
 
 [Note 5328](WORKING_NOTES/5328-game-short-segment-quad-20270101.md) removes the last 11 guards from buildShortSegmentQuad.

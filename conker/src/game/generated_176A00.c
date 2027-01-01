@@ -1137,14 +1137,13 @@ void func_1514C470(f32 x, f32 y, f32 z, f32 endX, f32 endY, f32 endZ,
                    f32 count, s32 selector, s32 arg8, f32 arg9, void *context, u8 arg11) {
     s16 index = 0;
     f32 pointY, pointZ;
-    f32 stepX, stepY, stepZ, reciprocal;
+    f32 stepZ, stepY, stepX, reciprocal;
     RadialCallback176A00 *entry = &D_8008AA00[(u8)selector];
     RadialCallback176A00 callback;
 
     if (count < 2.0f) {
         return;
     }
-    pointY = y;
     if ((s32)count & 1) {
         reciprocal = 1.0f / (count - 1.0f);
         stepX = (endX - x) * reciprocal;
@@ -1158,6 +1157,7 @@ void func_1514C470(f32 x, f32 y, f32 z, f32 endX, f32 endY, f32 endZ,
     }
     endX = x;
     pointZ = z;
+    pointY = y;
     do {
         callback = *entry;
         if (callback != 0) {
