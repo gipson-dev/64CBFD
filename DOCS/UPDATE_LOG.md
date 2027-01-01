@@ -1,5 +1,12 @@
 # Update Log
 
+## Game paired emitter sprite scheduling - 2027-01-01
+
+[Note 5311](WORKING_NOTES/5311-game-paired-emitter-sprite-20270101.md) removes two guards from emitPairedActorEffect.
+Game has 61,027 rows across 740 functions. The US total is 67,674 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game resource ribbon midpoint scheduling - 2027-01-01
 
 [Note 5310](WORKING_NOTES/5310-game-resource-ribbon-midpoint-20270101.md) removes two guards from drawResourceRibbon.

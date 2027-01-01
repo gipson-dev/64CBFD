@@ -217,12 +217,16 @@ finishAimRay:
         sprite.blue = 255;
         sprite.value1E = (u32)func_150ADA20() % 56 + 200;
         sprite.color[0] = 255;
+#if defined(__sgi) && !defined(__GNUC__)
+        /* Keep the first color byte with the randomized sprite fields. */
+fillSpriteColor: ;
+#endif
         sprite.color[1] = 255;
         sprite.color[2] = 255;
         sprite.color[3] = 255;
+        sprite.mask = 0x200004;
         sprite.color[4] = 255;
         sprite.zero24 = 0;
-        sprite.mask = 0x200004;
         sprite.mode = 0x1F0601;
         sprite.value30 = 3;
         sprite.value34 = 34;
