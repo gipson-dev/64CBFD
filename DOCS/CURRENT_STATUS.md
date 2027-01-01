@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Game script action flag - 2027-01-01
+
+[Note 5366](WORKING_NOTES/5366-game-script-action-flag-20270101.md) removes four guards from func_1509F850. Seven remain.
+Guard-free C stays at 5,162 of 5,919 (87.21%). The US ledger has 66,917 rows.
+
 ## Game script record update - 2027-01-01
 
 [Note 5365](WORKING_NOTES/5365-game-script-record-direct-20270101.md) removes the final three guards from updateScriptRecord.

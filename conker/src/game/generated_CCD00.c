@@ -43,6 +43,9 @@ s32 func_1509F850(s32 index, s32 command, s32 *args) {
             return 1;
         case 1:
             if (D_80087410[1]) {
+#if defined(__sgi) && !defined(__GNUC__)
+consumeScriptFlag:
+#endif
                 D_80087410[1] = 0;
                 return 0;
             }
