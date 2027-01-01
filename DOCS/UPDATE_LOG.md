@@ -1,5 +1,12 @@
 # Update Log
 
+## Game save payload scheduling - 2027-01-01
+
+[Note 5295](WORKING_NOTES/5295-game-save-payload-20270101.md) removes one guard from writeEepromSaveSlot.
+Game has 61,094 rows across 740 functions. The US total is 67,741 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game billboard phase scheduling - 2027-01-01
 
 [Note 5294](WORKING_NOTES/5294-game-billboard-phases-20270101.md) removes three guards from buildPositionBillboards.

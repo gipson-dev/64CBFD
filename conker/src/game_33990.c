@@ -261,6 +261,10 @@ void func_15006BEC(s32 slot) {
     out[3] = generation >> 8;
     out[4] = generation;
     out = (u8 *)((u32)out + 5);
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Finish the five header bytes before loading the payload address. */
+copySavePayload: ;
+#endif
     i = 0;
     do {
         *out++ = ((u8 *)D_800D2E4C)[i];
