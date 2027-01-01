@@ -647,6 +647,10 @@ void func_1506BF5C(void) {
     case 0x2000:
         if (D_80082FA0 >= 2) return;
         surface = func_1510F8CC(D_800D154C->unk184);
+#if defined(__sgi) && !defined(__GNUC__)
+        /* Keep the surface lookup separate from the movement threshold test. */
+checkSurfaceMotion:
+#endif
         if (surface == 12 && D_800D154C->unkCC > -17.0f) {
             sound = func_1000F568(156, 2);
         } else if (D_800D154C->unk118 != D_80099C48 && D_800D154C->y_position <= D_800D154C->unk118) {

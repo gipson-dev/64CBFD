@@ -36745,10 +36745,9 @@ game_981E0,func_1506BF5C,0x10C,0x502000AD,0x8FBF001C,-,-,Schedule sound mode loa
 game_981E0,func_1506BF5C,0x110,0x8FBF001C,0x0C000000,-,R_MIPS_26:func_1510F8CC,Schedule sound mode loads and forward masked volume through both playback paths,,,false
 game_981E0,func_1506BF5C,0x114,0x0C000000,0x8CA40184,R_MIPS_26:func_1510F8CC,-,Schedule sound mode loads and forward masked volume through both playback paths,,,false
 game_981E0,func_1506BF5C,0x118,0x8CA40184,0x2401000C,-,-,Schedule sound mode loads and forward masked volume through both playback paths,,,false
-game_981E0,func_1506BF5C,0x11C,0x2401000C,0x8FA6004C,-,-,Schedule sound mode loads and forward masked volume through both playback paths,,,false
-game_981E0,func_1506BF5C,0x120,0x8FA6004C,0x14410014,-,-,Schedule sound mode loads and forward masked volume through both playback paths,,,false
-game_981E0,func_1506BF5C,0x124,0x14410014,0x00403825,-,-,Schedule sound mode loads and forward masked volume through both playback paths,,,false
-game_981E0,func_1506BF5C,0x128,0x00403825,0x3C0D0000,-,R_MIPS_HI16:D_800D154C,Schedule sound mode loads and forward masked volume through both playback paths,,,false
+game_981E0,func_1506BF5C,0x120,0x00403825,0x14410014,-,-,Schedule sound mode loads and forward masked volume through both playback paths,,,false
+game_981E0,func_1506BF5C,0x124,0x2401000C,0x00403825,-,-,Schedule sound mode loads and forward masked volume through both playback paths,,,false
+game_981E0,func_1506BF5C,0x128,0x14410013,0x3C0D0000,-,R_MIPS_HI16:D_800D154C,Schedule sound mode loads and forward masked volume through both playback paths,,,false
 game_981E0,func_1506BF5C,0x12C,0x3C0E0000,0x8DAD0000,R_MIPS_HI16:D_800D154C,R_MIPS_LO16:D_800D154C,Schedule sound mode loads and forward masked volume through both playback paths,,,false
 game_981E0,func_1506BF5C,0x130,0x8DCE0000,0x3C01C188,R_MIPS_LO16:D_800D154C,-,Schedule sound mode loads and forward masked volume through both playback paths,,,false
 game_981E0,func_1506BF5C,0x134,0x3C01C188,0x44812000,-,-,Schedule sound mode loads and forward masked volume through both playback paths,,,false
@@ -36764,7 +36763,7 @@ game_981E0,func_1506BF5C,0x158,0x00000000,0x45000006,-,-,Schedule sound mode loa
 game_981E0,func_1506BF5C,0x15C,0x45000006,0x00000000,-,-,Schedule sound mode loads and forward masked volume through both playback paths,,,false
 game_981E0,func_1506BF5C,0x160,0x00000000,0x0C000000,-,R_MIPS_26:func_1000F568,Schedule sound mode loads and forward masked volume through both playback paths,,,false
 game_981E0,func_1506BF5C,0x164,0x0C000000,0xAFA20034,R_MIPS_26:func_1000F568,-,Schedule sound mode loads and forward masked volume through both playback paths,,,false
-game_981E0,func_1506BF5C,0x168,0xAFA20034,0x8FA70034,-,-,Schedule sound mode loads and forward masked volume through both playback paths,,,false
+game_981E0,func_1506BF5C,0x168,0xAFA70034,0x8FA70034,-,-,Schedule sound mode loads and forward masked volume through both playback paths,,,false
 game_981E0,func_1506BF5C,0x16C,0x8FA70034,0x1000001B,-,-,Schedule sound mode loads and forward masked volume through both playback paths,,,false
 game_981E0,func_1506BF5C,0x170,0x1000001B,0xAFA2004C,-,-,Schedule sound mode loads and forward masked volume through both playback paths,,,false
 game_981E0,func_1506BF5C,0x174,0xAFA2004C,0x3C050000,-,R_MIPS_HI16:D_800D154C,Schedule sound mode loads and forward masked volume through both playback paths,,,false

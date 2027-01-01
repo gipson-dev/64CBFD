@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game animation sound scheduling - 2027-01-01
+
+[Note 5288](WORKING_NOTES/5288-game-animation-sound-20270101.md) removes one guard from dispatchAnimationSound.
+Game has 61,145 rows across 740 functions. The US total is 67,793 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game joint ray scheduling - 2027-01-01
 
 [Note 5287](WORKING_NOTES/5287-game-joint-ray-20270101.md) removes four guards from emitJointRayEffects.
