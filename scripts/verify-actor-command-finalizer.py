@@ -21,7 +21,24 @@ def verify(raw, fitted, ledger, source, folder):
     code, refs = payload(raw, NAME)
     output, bindings = payload(fitted, NAME)
     assert len(code) == len(output) == 1620 and refs == bindings and len(refs) == 25
-    assert hashlib.sha256(code).hexdigest() == "095885a4593c1ab4b0a143884b36e818f48847893d2a4867ec43143e2ab6299a"
+    # The step update changes temporary registers only. Restore the previous
+    # register fields to check every other bit against the qualified stream.
+    previous = bytearray(code)
+    for pos, old, new in (
+        (0x5A4, 0x84AB0204, 0x84A20204),
+        (0x5A8, 0x0163C821, 0x00435821),
+        (0x5B0, 0xA4B90204, 0xA4AB0204),
+        (0x5D4, 0x90AD0206, 0x90AC0206),
+        (0x600, 0x240CFF01, 0x2419FF01),
+        (0x604, 0xA4AC0204, 0xA4B90204),
+        (0x608, 0x90AD0206, 0x90AC0206),
+        (0x614, 0x55A1000B, 0x5581000B),
+        (0x62C, 0x00627023, 0x00626823),
+        (0x634, 0xA0AE0207, 0xA0AD0207),
+    ):
+        assert struct.unpack_from(">I", code, pos)[0] == new
+        struct.pack_into(">I", previous, pos, old)
+    assert hashlib.sha256(previous).hexdigest() == "095885a4593c1ab4b0a143884b36e818f48847893d2a4867ec43143e2ab6299a"
 
     def ref(entries, pos):
         return ";".join(":".join(pair) for pair in entries.get(pos, [])) or "-"
@@ -30,7 +47,7 @@ def verify(raw, fitted, ledger, source, folder):
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
     changed = [i for i in range(0, len(code), 4)
                if code[i:i+4] != output[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert len(rows) == 53 and [int(r["offset"], 0) for r in rows] == changed
+    assert len(rows) == 51 and [int(r["offset"], 0) for r in rows] == changed
     for pos, row in zip(changed, rows):
         assert not row["insert_after"] and row["omit"] == "false"
         for key, data, entries in (("expected", code, refs), ("replacement", output, bindings)):

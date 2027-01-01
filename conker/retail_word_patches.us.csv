@@ -9101,14 +9101,12 @@ generated_61D10,func_15034860,0x4EC,0x144A0014,0x15420014,-,-,Normalize certifie
 generated_61D10,func_15034860,0x564,0x00006010,0x00006810,-,-,Normalize certified finalizer independent schedules and closed GPR lifetimes,,,false
 generated_61D10,func_15034860,0x56C,0x258D0028,0x25AC0028,-,-,Normalize certified finalizer independent schedules and closed GPR lifetimes,,,false
 generated_61D10,func_15034860,0x574,0xA0AD0209,0xA0AC0209,-,-,Normalize certified finalizer independent schedules and closed GPR lifetimes,,,false
-generated_61D10,func_15034860,0x5A4,0x84AB0204,0x84B90204,-,-,Normalize certified finalizer independent schedules and closed GPR lifetimes,,,false
-generated_61D10,func_15034860,0x5A8,0x0163C821,0x03235821,-,-,Normalize certified finalizer independent schedules and closed GPR lifetimes,,,false
-generated_61D10,func_15034860,0x5B0,0xA4B90204,0xA4AB0204,-,-,Normalize certified finalizer independent schedules and closed GPR lifetimes,,,false
-generated_61D10,func_15034860,0x5D4,0x90AD0206,0x90AC0206,-,-,Normalize certified finalizer independent schedules and closed GPR lifetimes,,,false
-generated_61D10,func_15034860,0x600,0x240CFF01,0x240DFF01,-,-,Normalize certified finalizer independent schedules and closed GPR lifetimes,,,false
-generated_61D10,func_15034860,0x604,0xA4AC0204,0xA4AD0204,-,-,Normalize certified finalizer independent schedules and closed GPR lifetimes,,,false
-generated_61D10,func_15034860,0x608,0x90AD0206,0x90AC0206,-,-,Normalize certified finalizer independent schedules and closed GPR lifetimes,,,false
-generated_61D10,func_15034860,0x614,0x55A1000B,0x5581000B,-,-,Normalize certified finalizer independent schedules and closed GPR lifetimes,,,false
+generated_61D10,func_15034860,0x5A4,0x84A20204,0x84B90204,-,-,Normalize certified finalizer independent schedules and closed GPR lifetimes,,,false
+generated_61D10,func_15034860,0x5A8,0x00435821,0x03235821,-,-,Normalize certified finalizer independent schedules and closed GPR lifetimes,,,false
+generated_61D10,func_15034860,0x600,0x2419FF01,0x240DFF01,-,-,Normalize certified finalizer independent schedules and closed GPR lifetimes,,,false
+generated_61D10,func_15034860,0x604,0xA4B90204,0xA4AD0204,-,-,Normalize certified finalizer independent schedules and closed GPR lifetimes,,,false
+generated_61D10,func_15034860,0x62C,0x00626823,0x00627023,-,-,Preserve the countdown temporary across subtraction and byte store,,,false
+generated_61D10,func_15034860,0x634,0xA0AD0207,0xA0AE0207,-,-,Preserve the countdown temporary across subtraction and byte store,,,false
 generated_61D10,func_15034F30,0x058,0x8FA20198,0x8FAE0198,-,-,Normalize certified reflection register lifetimes and commutative operands,,,false
 generated_61D10,func_15034F30,0x060,0x10410003,0x51C10004,-,-,Normalize certified reflection register lifetimes and commutative operands,,,false
 generated_61D10,func_15034F30,0x064,0x0002702B,0x8FAF01A4,-,-,Normalize certified reflection register lifetimes and commutative operands,,,false

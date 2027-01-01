@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game actor finalizer step scheduling - 2027-01-01
+
+[Note 5299](WORKING_NOTES/5299-game-actor-finalizer-step-20270101.md) removes two guards from finalizeActorCommands.
+Game has 61,085 rows across 740 functions. The US total is 67,732 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game matrix history cursor scheduling - 2027-01-01
 
 [Note 5298](WORKING_NOTES/5298-game-matrix-history-cursor-20270101.md) removes one guard from drawActorMatrixHistory.

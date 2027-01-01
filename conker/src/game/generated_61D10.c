@@ -226,6 +226,10 @@ s32 func_15034860(u8 *output, u8 *actor, s32 first, s32 second) {
         if (reverse) {
             *(s8 *)(actor + 0x209) = -*(s8 *)(actor + 0x209);
         }
+#if defined(__sgi) && !defined(__GNUC__)
+        /* Finish choosing the signed step before updating the accumulator. */
+advanceAccumulator: ;
+#endif
         *(s16 *)(actor + 0x204) += *(s8 *)(actor + 0x209);
         if (sign > 0) {
             value = *(s16 *)(actor + 0x204);
