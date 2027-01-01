@@ -15,7 +15,7 @@ s32 func_1000C934(s32 previous, u8 channel, f32 x, f32 y, f32 z);
 s32 func_1000CAE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_1000CDA0(u8 arg0, struct137 *arg1);
 void func_1000CEAC(s32 arg0);
-void func_1000D2F8(u8 arg0, f32 arg1, f32 arg2, s32 arg3);
+void func_1000D2F8(s32 arg0, f32 arg1, f32 arg2, s32 arg3);
 void func_1000D96C(s32 arg0, s32 arg1, s32 arg2);
 void func_1000E17C(void);
 void func_1000E2F4(s32 arg0);
@@ -984,7 +984,8 @@ extern AudioChannelByteEntry D_8002B080[];
 /* Keep the indexed channel slot as an expression to preserve retail's frame. */
 #define slot (&D_800417B0[channel])
 
-void func_1000D2F8(u8 channel, f32 arg1, f32 arg2, s32 updateBits) {
+/* The table index is a full word. Audio helpers take its low byte. */
+void func_1000D2F8(s32 channel, f32 arg1, f32 arg2, s32 updateBits) {
     s32 state;
     register s32 i;
     register struct151 *entry;
@@ -996,8 +997,7 @@ void func_1000D2F8(u8 channel, f32 arg1, f32 arg2, s32 updateBits) {
 
     if ((entry->unk24 != 0) &&
         (func_1000CDA0(((u8 *)entry)[0x23], (struct137 *)entry->unk10) != 0)) {
-        entry = *slot;
-        func_10008C6C(channel, entry->unk24 - 1);
+        func_10008C6C((u8)channel, (*slot)->unk24 - 1);
         entry = *slot;
         if (entry->unk28 != 0) {
             entry->unk30 = entry->unk28;
@@ -1046,20 +1046,20 @@ void func_1000D2F8(u8 channel, f32 arg1, f32 arg2, s32 updateBits) {
                             entry = *slot;
                         }
                         if (entry->unk24 != 0) {
-                            func_10008C6C(channel, entry->unk24 - 1);
+                            func_10008C6C((u8)channel, entry->unk24 - 1);
                             (*slot)->unk24 = 0;
                             entry = *slot;
                         }
                         entry->unk30 = 0;
                         func_1000CC54(channel);
-                        func_100084D8(channel);
+                        func_100084D8((u8)channel);
                         if ((*slot)->unk38 != 0) {
-                            func_100088F0(channel, (*slot)->unk38, 0);
+                            func_100088F0((u8)channel, (*slot)->unk38, 0);
                         }
                         /* Reload the active slot after each callback before clearing its byte. */
-                        for (i = 0; (i < 16) != 0; i++) {
+                        for (i = 0; i != 16; i++) {
                             if ((*slot)->unk3C[i] != 0) {
-                                func_10008660(channel, i, (*slot)->unk3C[i], 1);
+                                func_10008660((u8)channel, i, (*slot)->unk3C[i], 1);
                                 (*slot)->unk3C[i] = 0;
                             }
                         }
@@ -1076,7 +1076,7 @@ void func_1000D2F8(u8 channel, f32 arg1, f32 arg2, s32 updateBits) {
                        ((u8 *)entry->unk60)[0x1B],
                        (struct137 *)((struct151 *)entry->unk60)->unk10) != 0) {
             (*slot)->unk15 = 0;
-            func_10008F24(channel);
+            func_10008F24((u8)channel);
         }
         entry = *slot;
     } else if (entry->unk4 == 0) {
@@ -1117,7 +1117,7 @@ void func_1000D2F8(u8 channel, f32 arg1, f32 arg2, s32 updateBits) {
     func_1000CC54(channel);
     entry = *slot;
     if (((u8 *)entry)[0x14] != 0) {
-        if ((entry->unk10 != NULL) && (entry->unk10 != (s32 *)entry) &&
+        if ((entry->unk10 != NULL) && ((s32 *)entry != entry->unk10) &&
             (((struct151 *)entry->unk10)->unk4 > 0) && (entry->unk4 > 0) &&
             (((struct151 *)entry->unk10)->unk0 >= 0)) {
             return;
@@ -1397,7 +1397,7 @@ void func_1000DEC4(void) {
             if (D_800419A8[i].unk4 != -1) {
                 D_800419A8[i].unk4 = -1;
             }
-        } else if (func_1000853C(D_800419A8[i].unk0 & 0xFF) == 0) {
+        } else if (func_1000853C(D_800419A8[i].unk0) == 0) {
             D_800417B0[D_800419A8[i].unk0] = NULL;
             D_800419A8[i].unk0 = -1;
             D_800419A8[i].unk4 = -1;

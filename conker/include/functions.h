@@ -35,7 +35,7 @@ void func_100051E8(void);
 void func_10005218(void);
 void func_10005298(void);
 void func_100084D8(u8 arg0);
-s32  func_1000853C();
+s32  func_1000853C(u8 channel);
 void func_10008570(u8 arg0, s32 arg1);
 void func_100085A4(s32 arg0, s32 arg1, s32 arg2);
 void func_100085B8(u8 arg0, s32 arg1, u8 arg2);
@@ -921,7 +921,7 @@ void func_1000709C(void);
 //func_10008180
 //func_10008B60
 //func_10008BC0
-//func_10008C04
+void func_10008C04(u8 channel, u8 value, s32 volume);
 void func_10008C6C(u8 arg0, u8 arg1);
 s32 func_10008CE8(u8 arg0, s32 arg1);
 //func_10008F90

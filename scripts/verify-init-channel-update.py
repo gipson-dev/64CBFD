@@ -186,7 +186,7 @@ def verify(tmp):
     with (GAME / "retail_word_patches.us.csv").open() as ledger:
         rows = [r for r in csv.DictReader(ledger) if r["function"] == NAME]
     delta = [i for i in range(0, 1120, 4) if code[i:i+4] != target[i:i+4]]
-    assert len(delta) == 78 and delta == [int(r["offset"], 0) for r in rows]
+    assert delta == [*range(0x94, 0xB4, 4), 0x414] and delta == [int(r["offset"], 0) for r in rows]
     for row, i in zip(rows, delta):
         assert i not in refs and not row["insert_after"] and row["omit"] == "false"
         assert int(row["expected"], 0) == struct.unpack_from(">I", code, i)[0]
@@ -214,8 +214,9 @@ def verify(tmp):
     body = text[text.index("#define slot "):text.index("#undef slot")+len("#undef slot")]
     path, exe = tmp / "driver.c", tmp / "driver"
     for opt in ("-O0", "-O2", "-O3"):
-        for variant, expected in ((body, 0), (body.replace("i < 16", "i < 15"), 1),
+        for variant, expected in ((body, 0), (body.replace("i != 16", "i != 15"), 1),
                                   (body.replace("(*slot)->unk3C[i] = 0", "entry->unk3C[i] = 0"), 2)):
+            assert not expected or variant != body
             path.write_text(DRIVER.replace("@body", variant).replace("@types", types) + START)
             subprocess.run(native_command(opt) + ["-mstackrealign", "-fno-strict-aliasing",
                                                   str(path), "-o", str(exe)], cwd=GAME.parent, check=True)

@@ -1,4 +1,4 @@
-"""Check Init channel priority, mix masks and the two byte-index guards."""
+"""Check Init channel priority, mix masks and direct word-index calls."""
 import csv
 from itertools import product
 from pathlib import Path
@@ -39,12 +39,7 @@ def images(tmp):
     diff = [i for i in range(0, 532, 4) if raw[i:i+4] != fitted[i:i+4]]
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
-    assert diff == [int(r["offset"], 0) for r in rows] == [476, 504]
-    for i, row in zip(diff, rows):
-        assert int(row["expected"], 0) == struct.unpack_from(">I", raw, i)[0] == 0x320400FF
-        assert int(row["replacement"], 0) == struct.unpack_from(">I", fitted, i)[0] == 0x02002025
-        assert row["expected_relocations"] == row["replacement_relocations"] == "-"
-        assert row["omit"] == "false" and not row["insert_after"] and not row["insert_after_relocations"]
+    assert raw == fitted and not rows and not diff
     elf = (GAME / "build/conker.us.elf").read_bytes()
     syms = {n: r[1] for _, n, r, _ in symbol_rows(elf) if n}
     assert syms[NAME] == ENTRY
@@ -142,7 +137,7 @@ void func_1000CBF0(s32 a, s32 b, s32 c) {
 }
 s32 func_151F2CDC(void) { check(0x151F2CDC); return mode; }
 void func_1000CEAC(s32 i) { check(0x1000CEAC); check(i); }
-void func_1000D2F8(u8 i, f32 x, f32 y, s32 bits) {
+void func_1000D2F8(s32 i, f32 x, f32 y, s32 bits) {
     check(0x1000D2F8); check(i);
     check(x == 1.0f ? 0x3f800000 : 0);
     check(y == -2.0f ? 0xc0000000 : 0);
@@ -204,4 +199,4 @@ if __name__ == "__main__":
         native(tmp)
         for code in images(tmp):
             guest(code)
-        print("133 linked words, two guards and", len(list(cases())), "cases per stream passed")
+        print("133 linked words, zero guards and", len(list(cases())), "cases per stream passed")

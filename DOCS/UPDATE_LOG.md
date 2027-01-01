@@ -1,5 +1,12 @@
 # Update Log
 
+## Init audio channel index - 2027-01-01
+
+[Note 5340](WORKING_NOTES/5340-init-channel-index-20270101.md) removes 71 guards. The mixer now matches directly
+and the slot updater retains nine guards. Guard-free C reached 5,150
+of 5,919 (87.01%). Init has 6,502 guards across 45 functions. The US
+total is 67,329 guards across 769 functions.
+
 ## Game actor switch tables - 2027-01-01
 
 [Note 5339](WORKING_NOTES/5339-game-actor-switch-tables-direct-20270101.md) removes all eight jump-table guards from the actor
