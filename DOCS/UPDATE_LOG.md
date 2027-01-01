@@ -1,5 +1,11 @@
 # Update Log
 
+## Actor texture rotation loop - 2027-01-01
+
+[Note 5409](WORKING_NOTES/5409-game-actor-texture-loop-20270101.md) reduces func_15062E24 from 14 guards to 13.
+Guard-free C remains at 5,171 of 5,919 (87.36%). The US ledger has
+66,642 rows across 748 functions.
+
 ## Attachment point emitter - 2027-01-01
 
 [Note 5408](WORKING_NOTES/5408-game-point-emitter-pairs-20270101.md) reduces func_150FA520 from 30 guards to 25.
