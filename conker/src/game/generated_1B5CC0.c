@@ -509,6 +509,10 @@ Gfx *func_151895F4(Gfx *cursor, ListNode15188A58 *draw, s16 view) {
                 index++;
                 opacity += increment;
                 matrixIndex += matrices;
+#if defined(__sgi) && !defined(__GNUC__)
+                /* Advance the history index before adopting the returned cursor. */
+advanceHistoryCursor: ;
+#endif
                 cursor = next;
             } while (index != count);
         }

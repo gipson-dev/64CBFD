@@ -26830,12 +26830,11 @@ generated_1B5CC0,func_151895F4,0x144,0x03C02825,0x02C02025,-,-,Normalize matrix 
 generated_1B5CC0,func_151895F4,0x148,0x87A6009A,0x02E02825,-,-,Normalize matrix history draw register allocation and scheduling,,,false
 generated_1B5CC0,func_151895F4,0x14C,0x0C000000,0x87A6009A,R_MIPS_26:func_1502C974,-,Normalize matrix history draw register allocation and scheduling,,,false
 generated_1B5CC0,func_151895F4,0x150,0x24070004,0x0C000000,-,R_MIPS_26:func_1502C974,Normalize matrix history draw register allocation and scheduling,,,false
-generated_1B5CC0,func_151895F4,0x154,0x8FA30084,0x24070004,-,-,Normalize matrix history draw register allocation and scheduling,,,false
-generated_1B5CC0,func_151895F4,0x158,0x8FA80070,0x8FA30084,-,-,Normalize matrix history draw register allocation and scheduling,,,false
+generated_1B5CC0,func_151895F4,0x154,0x8FA80070,0x24070004,-,-,Normalize matrix history draw register allocation and scheduling,,,false
 generated_1B5CC0,func_151895F4,0x15C,0x26520001,0x26100001,-,-,Normalize matrix history draw register allocation and scheduling,,,false
-generated_1B5CC0,func_151895F4,0x164,0x0040B825,0x025E9021,-,-,Normalize matrix history draw register allocation and scheduling,,,false
+generated_1B5CC0,func_151895F4,0x164,0x02088021,0x025E9021,-,-,Normalize matrix history draw register allocation and scheduling,,,false
 generated_1B5CC0,func_151895F4,0x168,0x1643FFEB,0x1603FFEC,-,-,Normalize matrix history draw register allocation and scheduling,,,false
-generated_1B5CC0,func_151895F4,0x16C,0x02088021,0x0040B025,-,-,Normalize matrix history draw register allocation and scheduling,,,false
+generated_1B5CC0,func_151895F4,0x16C,0x0040B825,0x0040B025,-,-,Normalize matrix history draw register allocation and scheduling,,,false
 generated_1B5CC0,func_151895F4,0x170,0x8FB80068,0x8FB80058,-,-,Normalize matrix history draw register allocation and scheduling,,,false
 generated_1B5CC0,func_151895F4,0x178,0xAF380094,0x02C01025,-,-,Normalize matrix history draw register allocation and scheduling,,,false
 generated_1B5CC0,func_151895F4,0x17C,0x02E01025,0xAF380094,-,-,Normalize matrix history draw register allocation and scheduling,,,false
