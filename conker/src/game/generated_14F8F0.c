@@ -49,6 +49,10 @@ void func_15122440(struct108 *camera) {
     y = sinf(pitch) * target.unk0;
     target.unk4 = y;
     target.unk0 = horizontal;
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Finish the pitch offset before rotating it around the heading. */
+rotateOrbitOffset: ;
+#endif
     sine = sinf(heading);
     cosine = cosf(heading);
     /* Reuse pitch for the vertical displacement after rotation. */

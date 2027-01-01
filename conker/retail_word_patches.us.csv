@@ -34985,10 +34985,9 @@ generated_14F8F0,func_15122440,0x15C,0x46006006,0x46006086,-,-,Orbit pitch offse
 generated_14F8F0,func_15122440,0x160,0x46000306,0x46001306,-,-,Orbit pitch offset and clamp registers,,,false
 generated_14F8F0,func_15122440,0x22C,0xC7A8006C,0xC7AE006C,-,-,Orbit rotation scheduling and clamp registers,,,false
 generated_14F8F0,func_15122440,0x230,0xC7A40068,0x460E0302,-,-,Orbit rotation scheduling and clamp registers,,,false
-generated_14F8F0,func_15122440,0x234,0xC7AC0064,0xC7AE0068,-,-,Orbit rotation scheduling and clamp registers,,,false
-generated_14F8F0,func_15122440,0x238,0x46080282,0xE7AE006C,-,-,Orbit rotation scheduling and clamp registers,,,false
-generated_14F8F0,func_15122440,0x23C,0xE7A4006C,0xE7AC0070,-,-,Orbit rotation scheduling and clamp registers,,,false
-generated_14F8F0,func_15122440,0x244,0xE7AA0070,0xC7AC0064,-,-,Orbit rotation scheduling and clamp registers,,,false
+generated_14F8F0,func_15122440,0x234,0x46080282,0xC7AE0068,-,-,Orbit rotation scheduling and clamp registers,,,false
+generated_14F8F0,func_15122440,0x238,0xE7A4006C,0xE7AE006C,-,-,Orbit rotation scheduling and clamp registers,,,false
+generated_14F8F0,func_15122440,0x23C,0xE7AA0070,0xE7AC0070,-,-,Orbit rotation scheduling and clamp registers,,,false
 generated_14F8F0,func_15122440,0x254,0xC7A60064,0xC7A80064,-,-,Orbit rotation scheduling and clamp registers,,,false
 generated_14F8F0,func_15122440,0x258,0xC7AC0070,0x3C01C348,-,-,Orbit rotation scheduling and clamp registers,,,false
 generated_14F8F0,func_15122440,0x25C,0x3C01C348,0x44811000,-,-,Orbit rotation scheduling and clamp registers,,,false

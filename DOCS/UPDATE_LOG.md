@@ -1,5 +1,12 @@
 # Update Log
 
+## Game orbit offset scheduling - 2027-01-01
+
+[Note 5301](WORKING_NOTES/5301-game-orbit-offset-20270101.md) removes one guard from updateOrbitCamera.
+Game has 61,079 rows across 740 functions. The US total is 67,726 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game route neighbor scan scheduling - 2027-01-01
 
 [Note 5300](WORKING_NOTES/5300-game-route-neighbor-scan-20270101.md) removes five guards from selectPreferredRouteNeighbor.
