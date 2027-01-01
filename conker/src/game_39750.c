@@ -394,9 +394,8 @@ void func_1500C2F0(u8 *region, f32 density) {
     f32 lowerDistance;
     f32 reserved[2];
     struct171 tmp;
-    f32 upperDistance;
-    RegionModels0 choices;
     f32 sample;
+    RegionModels0 choices;
     f32 span;
     f32 remaining;
 
@@ -433,12 +432,13 @@ void func_1500C2F0(u8 *region, f32 density) {
             func_15008340((struct134 *)region, &tmp.unk30, &tmp.unk38, &tmp.unk4, &tmp.unk0);
             span = tmp.unk4 - tmp.unk0;
             sample = EFFECT_SAMPLE();
-            tmp.unk34 = tmp.unk40 = (sample * (1.0f / 65535.0f) * (span * 0.5f)) + (tmp.unk0 + (span * 0.25f));
+            tmp.unk40 = tmp.unk34 = (sample * (1.0f / 65535.0f) * (span * 0.5f)) + (tmp.unk0 + (span * 0.25f));
 
-            upperDistance = fabsf(tmp.unk40 - tmp.unk4);
-            lowerDistance = fabsf(tmp.unk40 - tmp.unk0);
-
-            span = lowerDistance < upperDistance ? lowerDistance : upperDistance;
+            {
+                f32 upperDistance = fabsf(tmp.unk40 - tmp.unk4);
+                lowerDistance = fabsf(tmp.unk40 - tmp.unk0);
+                span = lowerDistance < upperDistance ? lowerDistance : upperDistance;
+            }
             sample = EFFECT_SAMPLE();
             tmp.unk54 = ((sample * (1.0f / 65535.0f) * 0.75f) + 0.25f) * span;
 

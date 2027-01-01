@@ -1,10 +1,12 @@
-"""Check direct IDO output and deterministic mode 3 and 4 region emission."""
+"""Check direct modes 3 and 4, the mode 0 height calculation and all three emitters."""
+import csv
+import shlex
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
-from verify_ido_slots import GAME, check_compiler
+from verify_ido_slots import GAME, check_compiler, payload
 from tools.tests.test_game_projected_packet_draw import native_command
 from tools.tests.test_game_row_destination_fill import START
 from tools.tests import test_game_region_emission as oracle
@@ -13,9 +15,32 @@ OBJ = 'build/src/game_39750.c.o'
 SLOTS = [('func_1500D3AC', 1308, 39), ('func_1500D8C8', 1472, 45)]
 
 
+def check_mode_zero(tmp):
+    name = 'func_1500C2F0'
+    plan = subprocess.check_output(['make', '-Bn', OBJ], cwd=GAME, text=True)
+    cmd, = [shlex.split(line) for line in plan.splitlines() if f' -o {OBJ}.compact ' in line]
+    raw = tmp / 'region.o'
+    subprocess.run(cmd[:-2] + [raw, cmd[-1]], cwd=GAME, check=True)
+    code, refs = payload(raw, name)
+    fitted, bindings = payload(GAME / OBJ, name)
+    assert len(code) == 1500 and len(fitted) == 1504
+    assert len(refs) == len(bindings) == 45
+    # The height stores and nearest-bound branch precede the clock delay slot.
+    assert code[0x1B0:0x1D8] == fitted[0x1B0:0x1D8]
+    with (GAME / 'retail_word_patches.us.csv').open(newline='') as stream:
+        rows = [r for r in csv.DictReader(stream) if r['function'] == name]
+    expected = {0x44, 0x48, 0x78, 0x90, 0xEC, 0x238, 0x23C, 0x274, 0x278,
+                0x2C0, 0x2C4, 0x2C8, 0x2CC, 0x3E0, 0x3E4, 0x428, 0x42C, 0x5A8}
+    assert len(rows) == 18 and {int(r['offset'], 0) for r in rows} == expected
+
+
 def native(source, tmp):
     text = source.read_text()
     body = text[text.index('void func_15008340('):text.index('#include "libc/string.h"')]
+    start = text.index('/* Full products select')
+    body += text[start:text.index('#endif', start) + 6]
+    start = text.index('typedef struct { u16 ids[9]; } RegionModels0;')
+    body += '\n' + text[start:text.index('\n}', start) + 2]
     program = r'''
 #include <ultra64.h>
 #include "functions.h"
@@ -23,6 +48,7 @@ def native(source, tmp):
 #include "cbfd_function_names.h"
 ''' + body + r'''
 f32 fabsf(f32 x) { return __builtin_fabsf(x); }
+RegionModels0 D_800960F0 = {{NINE_IDS}};
 RegionModels D_80096104 = {{MODELS}};
 typedef union { u32 word; f32 value; } Float;
 static const u32 data[] = {DATA};
@@ -69,12 +95,14 @@ void *func_15132A4C(void *descriptor, s32 kind, s32 alpha, s32 flags, u8 color, 
 }
 static int run(void) {
     unsigned i;
-    for (mode = 3; mode <= 4; mode++) {
+    for (mode = 0; mode <= 4; mode++) {
+        if (mode == 1 || mode == 2) continue;
         for (i = 0; i < 256; i++) {
             f32 density = number();
             unsigned expected = take();
             calls = 0;
-            if (mode == 3) emitRegionEffects(NULL, density);
+            if (mode == 0) emitRegionModelGroupEffects(NULL, density);
+            else if (mode == 3) emitRegionEffects(NULL, density);
             else emitRegionModelEffects(NULL, density);
             if (failed || clockPending || calls != expected) return 1;
         }
@@ -83,7 +111,7 @@ static int run(void) {
 }
 ''' + START
     data = []
-    for mode in (3, 4):
+    for mode in (0, 3, 4):
         for density, rows in oracle.cases(mode):
             data.extend([oracle.bits(density), len(rows)])
             for point, draws, values, model in rows:
@@ -94,12 +122,13 @@ static int run(void) {
                 data.append(model)
     src = tmp / 'native.c'
     exe = tmp / 'native'
+    program = program.replace('NINE_IDS', ','.join(map(str, oracle.MODELS_ZERO)))
     src.write_text(program.replace('MODELS', ','.join(map(str, oracle.MODELS)))
                    .replace('DATA', ',\n'.join(map(str, data))))
     for opt in ('-O0', '-O2', '-O3'):
         subprocess.run(native_command(opt) + ['-Wno-unused-variable', src, '-o', exe], check=True)
         subprocess.run([exe], check=True, timeout=10)
-        print(opt, '512 native cases passed')
+        print(opt, '768 native cases passed')
 
 
 if __name__ == '__main__':
@@ -107,8 +136,9 @@ if __name__ == '__main__':
         raise RuntimeError('Assertions required')
     check_compiler({OBJ: SLOTS}, literal_bases={OBJ: 'D_8009616C'})
     suite = unittest.TestSuite(oracle.RegionEmissionTests('test_mode_' + mode)
-                               for mode in ('three', 'four'))
+                               for mode in ('zero', 'three', 'four'))
     result = unittest.TextTestRunner().run(suite)
-    assert result.wasSuccessful() and not result.skipped and result.testsRun == 2
+    assert result.wasSuccessful() and not result.skipped and result.testsRun == 3
     with tempfile.TemporaryDirectory(dir='/tmp') as folder:
+        check_mode_zero(Path(folder))
         native(GAME / 'src/game_39750.c', Path(folder))

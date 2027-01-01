@@ -1,5 +1,12 @@
 # Update Log
 
+## Game mode 0 region height - 2027-01-01
+
+[Note 5338](WORKING_NOTES/5338-game-region-mode-zero-height-20270101.md) removes seven guards from emitRegionModelGroupEffects.
+The routine still needs 18 guards. Game has 60,835 guard rows across
+726 functions. The US total is 67,408 rows across 772 functions.
+All 5,919 converted functions match and 5,147 are guard-free.
+
 ## Game region effect emitters - 2027-01-01
 
 [Note 5337](WORKING_NOTES/5337-game-region-emitter-pair-direct-20270101.md) removes the final 14 guards from the mode 3 and 4
