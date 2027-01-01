@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game actor transform point - 2027-01-01
+
+[Note 5336](WORKING_NOTES/5336-game-actor-transform-point-direct-20270101.md) removes three guards from queryActorTransformPoint.
+Game has 60,856 guard rows across 728 functions. The US total is 67,429 rows
+across 774 functions. All 5,919 converted functions match, including
+5,145 that need no guards.
+
 ## Game keyed resource lookup - 2027-01-01
 
 [Note 5335](WORKING_NOTES/5335-game-keyed-record-direct-20270101.md) removes both guards from findOrClaimResourceRecord.

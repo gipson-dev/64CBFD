@@ -1126,13 +1126,15 @@ s32 func_151D10C4(u8 *owner, PositionVector151D0F60 *output) {
 
 /* The two position callbacks select rows 0 and 1 of the local point table. */
 s32 func_151D10E4(u8 *owner, void *output, u8 mode) {
-    struct255 *matrix;
-
     if (((struct127 *)owner)->unk1D4 == NULL) {
         return 0;
     }
-    matrix = ((struct127 *)owner)->unk1D4;
-    func_15143134(D_800AAF9C[mode], output, (u8 *)matrix);
+#if defined(__sgi) && !defined(__GNUC__)
+    /* The O32 address cast keeps the matrix move in the call delay slot. */
+    func_15143134(D_800AAF9C[mode], output, (u8 *)(u32)((struct127 *)owner)->unk1D4);
+#else
+    func_15143134(D_800AAF9C[mode], output, (u8 *)((struct127 *)owner)->unk1D4);
+#endif
     return 1;
 }
 

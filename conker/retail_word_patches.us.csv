@@ -324,9 +324,6 @@ game_A28B0,func_1507A47C,0x040,0x016C1025,0x01D91025,-,-,Combine the fourth pack
 game_A28B0,func_1507A47C,0x044,0x00407027,0x0040C027,-,-,Complement the packed mask through t8,,
 game_A28B0,func_1507A47C,0x048,0x01AEC024,0x01184824,-,-,Clear the packed bits through t1,,
 game_A28B0,func_1507A47C,0x04C,0xAC780094,0xAC690094,-,-,Store the cleared actor mask from t1,,
-generated_1FA770,func_151D10E4,0x20,0x00403025,0x000E7080,-,-,Schedule the point stride and matrix argument around the null branch and transform call,,,false
-generated_1FA770,func_151D10E4,0x34,0x000E7080,0x01CF2021,-,-,Schedule the point stride and matrix argument around the null branch and transform call,,,false
-generated_1FA770,func_151D10E4,0x3C,0x01CF2021,0x00403025,-,-,Schedule the point stride and matrix argument around the null branch and transform call,,,false
 game_14FF90,func_15125490,0x00,0x8C8303D0,0x8C8203D0,-,-,Keep the actor in v0 and the truncated distance in v1,,,false
 game_14FF90,func_15125490,0x08,0x906E00AD,0x904E00AD,-,-,Keep the actor in v0 and the truncated distance in v1,,,false
 game_14FF90,func_15125490,0x10,0x00001825,0x00001025,-,-,Keep the actor in v0 and the truncated distance in v1,,,false

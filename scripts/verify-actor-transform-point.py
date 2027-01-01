@@ -30,14 +30,10 @@ def compile_owner(tmp, game):
     assert len(raw) == len(fitted) == 84 and refs == bindings and len(refs) == 3
     with (GAME / 'retail_word_patches.us.csv').open() as stream:
         rows = [r for r in csv.DictReader(stream) if r['function'] == NAME]
-    assert [int(row['offset'], 0) for row in rows] == [32, 52, 60]
-    words = list(struct.unpack('>21I', raw))
-    assert [words[i] for i in (8, 13, 15)] == [0x00403025, 0x000e7080, 0x01cf2021]
-    words[8], words[13], words[15] = words[13], words[15], words[8]
-    assert struct.pack('>21I', *words) == fitted
+    assert not rows and raw == fitted
     symbols = {'D_800AAF9C': 0x800AAF9C, 'func_15143134': 0x15143134}
-    linked = [struct.pack('>21I', *bound_blob(code, refs, symbols)) for code in (raw, fitted)]
-    assert linked[1] == game[ENTRY-BASE:ENTRY-BASE+84]
+    linked = struct.pack('>21I', *bound_blob(raw, refs, symbols))
+    assert linked == game[ENTRY-BASE:ENTRY-BASE+84]
     calls = [BASE+4*i for i, (word,) in enumerate(struct.iter_unpack('>I', game))
              if word == 0x0c000000 | ((ENTRY >> 2) & 0x3ffffff)]
     assert calls == [ENTRY-56, ENTRY-24]
@@ -141,5 +137,5 @@ if __name__ == '__main__':
     assert game == rom[0x2d4b0:0x2275e0] and data == rom[0x2275e0:0x2275e0+len(data)]
     with tempfile.TemporaryDirectory(dir='/tmp') as directory:
         native(Path(directory))
-        for code in compile_owner(Path(directory), game):
-            print(guest(game, data, code), 'guest cases')
+        code = compile_owner(Path(directory), game)
+        print(guest(game, data, code), 'guest cases')
