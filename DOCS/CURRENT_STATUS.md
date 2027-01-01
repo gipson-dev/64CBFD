@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game region effect emitters - 2027-01-01
+
+[Note 5337](WORKING_NOTES/5337-game-region-emitter-pair-direct-20270101.md) removes the final 14 guards from the mode 3 and 4
+region emitters. Game has 60,842 guard rows across 726 functions. The US
+total is 67,415 rows across 772 functions. All 5,919 converted functions
+match, including 5,147 that need no guards (86.96%).
+
 ## Game actor transform point - 2027-01-01
 
 [Note 5336](WORKING_NOTES/5336-game-actor-transform-point-direct-20270101.md) removes three guards from queryActorTransformPoint.

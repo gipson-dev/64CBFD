@@ -4,6 +4,8 @@
 /* Opt in before compiling native C definitions and callers. Keep the retail
  * build's address symbols for the linker, layout reports and guard checks.
  * These names describe recovered behavior and are not original debug names. */
+#define func_1500D3AC emitRegionEffects
+#define func_1500D8C8 emitRegionModelEffects
 #define func_15020878 buildSequenceSegmentCache
 #define func_1501FFE8 gatherSequenceControlPoints
 #define func_1502F490 transferJointTrianglePoint
