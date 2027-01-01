@@ -908,6 +908,7 @@
 
 #define func_151CE634 findType11NodeByContext
 
+#define func_150E33CC submitEffectAudioContribution
 #define func_150E35DC releaseEffectSlotsByHandle
 #define func_150E3738 updateSlotEffect27
 

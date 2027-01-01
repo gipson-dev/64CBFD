@@ -134,13 +134,17 @@ void func_150E3340(f32 *arg0, s32 *arg1, s32 arg2, s16 arg3) {
                   0x1A, 10.0f, 0, arg0[0], arg0[1], arg0[2], arg2, arg3);
 }
 
-s32 func_150E33CC(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
-    s32 temp_v0 = *arg2;
+extern void func_1000E7A0(u32 flags, s32 value);
 
-    if (temp_v0 == 0) {
+/* A zero contribution ends the positional sound callback. */
+s32 func_150E33CC(s32 arg0, s32 arg1, s32 *contribution, s32 arg3) {
+    s32 value = *contribution;
+
+    if (value == 0) {
         return 1;
     }
-    func_1000E7A0(2, temp_v0);
+    /* The full-width mask keeps IDO's argument move in the call delay slot. */
+    func_1000E7A0(2, (u32)value & ~0U);
     return 0;
 }
 

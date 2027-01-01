@@ -1,5 +1,11 @@
 # Working Notes
 
+## Game effect audio callback - 2027-01-01
+
+[Note 5343](WORKING_NOTES/5343-game-effect-audio-callback-20270101.md) removes all 12 guards from submitEffectAudioContribution.
+Game now has 4,523 guard-free functions and 60,815 guards across 723 functions.
+The US total is 5,151 guard-free functions (87.02%) and 67,169 guards across 768.
+
 ## Guard scheduling report - 2027-01-01
 
 [Note 5342](WORKING_NOTES/5342-relocation-aware-shift-ranking-20270101.md) adds an optional report of contiguous instruction
