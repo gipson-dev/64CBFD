@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Init audio record cleanup - 2027-01-01
+
+[Note 5385](WORKING_NOTES/5385-init-audio-pass-addresses-20270101.md) recovers four instructions in func_1000E17C.
+All four still require relocation binding.
+Guard-free C remains at 5,168 of 5,919 (87.31%). The US ledger has 66,770 rows.
+
 ## Game owner attachment trail - 2027-01-01
 
 [Note 5384](WORKING_NOTES/5384-game-owner-trail-direct-20270101.md) removes the final two guards from func_1518C0B8.

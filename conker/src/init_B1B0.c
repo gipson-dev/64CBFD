@@ -1530,8 +1530,7 @@ void func_1000E17C(void) {
         entry++;
     } while (entry < (struct137 *)D_80041E58_pass1);
 
-    entry = D_800419A8_pass2;
-    do {
+    entry = D_800419A8_pass2; do {
         if (entry->unk4 > 0) {
             linked = entry->link60;
             if ((linked != NULL) && (linked->unk4 == -1)) {
@@ -1547,8 +1546,7 @@ void func_1000E17C(void) {
     } while (entry < (struct137 *)D_80041E58_pass2);
 
     /* Dispatch only after both links have been checked for every record. */
-    entry = D_800419A8_pass3;
-    do {
+    entry = D_800419A8_pass3; do {
         if (entry->unk4 > 0) {
             type = AUDIO_RECORD_TYPE(entry->unk4);
             if (((typeOne == type) || (typeThree == type)) && (entry->unk0 != -1)) {

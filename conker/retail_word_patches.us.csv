@@ -709,12 +709,12 @@ init_B1B0,func_1000E17C,0x060,0x03141024,0x03151024,-,-,Normalize the closed rec
 init_B1B0,func_1000E17C,0x064,0x52A20004,0x52620004,-,-,Normalize the closed record-cleanup register allocation,,,false
 init_B1B0,func_1000E17C,0x094,0x3C100000,0x3C100000,R_MIPS_HI16:D_800419A8_pass2,R_MIPS_HI16:D_800419A8,Bind the second independent record-base lifetime to its retail symbol,,,false
 init_B1B0,func_1000E17C,0x098,0x3C030000,0x3C030000,R_MIPS_HI16:D_80041E58_pass2,R_MIPS_HI16:D_80041E58,Bind the second independent end-address lifetime to its retail symbol,,,false
-init_B1B0,func_1000E17C,0x09C,0x26100000,0x24630000,R_MIPS_LO16:D_800419A8_pass2,R_MIPS_LO16:D_80041E58,Complete the second end address before the record base,,,false
-init_B1B0,func_1000E17C,0x0A0,0x24630000,0x26100000,R_MIPS_LO16:D_80041E58_pass2,R_MIPS_LO16:D_800419A8,Complete the second record base in retail schedule,,,false
+init_B1B0,func_1000E17C,0x09C,0x24630000,0x24630000,R_MIPS_LO16:D_80041E58_pass2,R_MIPS_LO16:D_80041E58,Bind the independently materialized low half to the retail symbol,,,false
+init_B1B0,func_1000E17C,0x0A0,0x26100000,0x26100000,R_MIPS_LO16:D_800419A8_pass2,R_MIPS_LO16:D_800419A8,Bind the independently materialized low half to the retail symbol,,,false
 init_B1B0,func_1000E17C,0x0F8,0x3C100000,0x3C100000,R_MIPS_HI16:D_800419A8_pass3,R_MIPS_HI16:D_800419A8,Bind the third independent record-base lifetime to its retail symbol,,,false
 init_B1B0,func_1000E17C,0x0FC,0x3C120000,0x3C120000,R_MIPS_HI16:D_80041E58_pass3,R_MIPS_HI16:D_80041E58,Bind the third independent end-address lifetime to its retail symbol,,,false
-init_B1B0,func_1000E17C,0x100,0x26100000,0x26520000,R_MIPS_LO16:D_800419A8_pass3,R_MIPS_LO16:D_80041E58,Complete the retained third-pass end address before the record base,,,false
-init_B1B0,func_1000E17C,0x104,0x26520000,0x26100000,R_MIPS_LO16:D_80041E58_pass3,R_MIPS_LO16:D_800419A8,Complete the third record base in retail schedule,,,false
+init_B1B0,func_1000E17C,0x100,0x26520000,0x26520000,R_MIPS_LO16:D_80041E58_pass3,R_MIPS_LO16:D_80041E58,Bind the independently materialized low half to the retail symbol,,,false
+init_B1B0,func_1000E17C,0x104,0x26100000,0x26100000,R_MIPS_LO16:D_800419A8_pass3,R_MIPS_LO16:D_800419A8,Bind the independently materialized low half to the retail symbol,,,false
 init_B1B0,func_1000E17C,0x114,0x026B6021,0x028B6021,-,-,Normalize the closed record-cleanup register allocation,,,false
 init_B1B0,func_1000E17C,0x11C,0x01B41024,0x01B51024,-,-,Normalize the closed record-cleanup register allocation,,,false
 init_B1B0,func_1000E17C,0x120,0x52A20004,0x52620004,-,-,Normalize the closed record-cleanup register allocation,,,false

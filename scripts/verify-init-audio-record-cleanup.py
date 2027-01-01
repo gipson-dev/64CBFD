@@ -35,6 +35,10 @@ def images(raw, fitted, ledger):
     changes = [i for i in range(0, 376, 4)
                if code[i:i+4] != output[i:i+4] or refs.get(i) != sites.get(i)]
     assert len(rows) == 18 and changes == [int(r["offset"], 0) for r in rows]
+    # All three address pairs now issue in retail order. Pass aliases still need binding.
+    assert code[0x94:0xA4] == output[0x94:0xA4]
+    assert code[0xF8:0x108] == output[0xF8:0x108]
+    assert sum(r["expected"] != r["replacement"] for r in rows) == 10
     for pos, row in zip(changes, rows):
         assert row["omit"] == "false" and not row["insert_after"] and not row["insert_after_relocations"]
         for key, data, table in (("expected", code, refs), ("replacement", output, sites)):
