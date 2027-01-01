@@ -1684,16 +1684,15 @@ void func_150891E8(u8 *record, u8 *actor) {
         object = (u8 *)(u32)i;
         if (*(s8 *)(record + 0x30) == 2) {
             for (i = 0; i < D_80087290; i++) {
-                node = (ProjectionNode *)D_800D2350 + i;
+                node = i + (ProjectionNode *)D_800D2350;
                 if (node->kind == 5 && node->routeClass == 2) {
                     record[0x4A] = i;
                     record[0x4B] = i;
                     for (j = 0; j < 5; j++) {
                         if ((candidate = node->neighbors[j]) != 0xFF) {
-                            i = D_800D23A8;
-                            candidateNode = (ProjectionNode *)D_800D2350 + candidate;
-                            if ((i == 0 && candidateNode->routeClass == 3) ||
-                                (i != 0 && candidateNode->routeClass != 3)) {
+                            candidateNode = candidate + (ProjectionNode *)D_800D2350;
+                            if ((D_800D23A8 == 0 && candidateNode->routeClass == 3) ||
+                                (D_800D23A8 != 0 && candidateNode->routeClass != 3)) {
                                 record[0x4B] = candidate;
                             }
                         }
@@ -1702,11 +1701,11 @@ void func_150891E8(u8 *record, u8 *actor) {
                 }
             }
             current = record[0x4B];
+            best = D_8009DA08;
             previous = record[0x4A];
             first = current;
-            best = D_8009DA08;
             do {
-                node = (ProjectionNode *)D_800D2350 + current;
+                node = current + (ProjectionNode *)D_800D2350;
                 next = func_1508907C(current, 0xFF, previous, preferred);
                 previous = current;
                 current = next;
@@ -1723,9 +1722,9 @@ void func_150891E8(u8 *record, u8 *actor) {
             record[0x30] = 3;
         }
         current = record[0x4B];
-        currentNode = (ProjectionNode *)D_800D2350 + current;
+        currentNode = current + (ProjectionNode *)D_800D2350;
         previous = record[0x4A];
-        node = (ProjectionNode *)D_800D2350 + previous;
+        node = previous + (ProjectionNode *)D_800D2350;
         dx = *(f32 *)(actor + 0x14) - (f32)currentNode->x;
         dz = *(f32 *)(actor + 0x1C) - (f32)currentNode->z;
         currentDistance = dx * dx + dz * dz;

@@ -1,5 +1,10 @@
 # Working Notes
 
+## Game route projection - 2027-01-01
+
+[Note 5363](WORKING_NOTES/5363-game-route-projection-20270101.md) reduces route projection modifications by 37 while retaining all 335 checks.
+The US ledger now has 64,183 modifying rows and 2,741 check-only rows.
+
 ## Init and Game compiler trials - 2027-01-01
 
 [Note 5362](WORKING_NOTES/5362-init-and-split-condition-screen-20270101.md) records two Init screens and 22 Game loop comparisons.

@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Game route projection - 2027-01-01
+
+[Note 5363](WORKING_NOTES/5363-game-route-projection-20270101.md) reduces route projection modifications by 37 while retaining all 335 checks.
+The US ledger now has 64,183 modifying rows and 2,741 check-only rows.
+
 ## Game class-6 actor scan - 2027-01-01
 
 [Note 5361](WORKING_NOTES/5361-game-class6-actor-scan-20270101.md) removes 19 of 27 guards from the class-6 actor scan.
