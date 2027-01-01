@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Init 64DD interrupt handler - 2027-01-01
+
+[Note 5367](WORKING_NOTES/5367-init-leo-c2-boundary-20270101.md) removes 79 guards from `__osLeoInterrupt`. 38 remain.
+Guard-free C stays at 5,162 of 5,919 (87.21%). The US ledger has 66,838 rows.
+
 ## Game script action flag - 2027-01-01
 
 [Note 5366](WORKING_NOTES/5366-game-script-action-flag-20270101.md) removes four guards from func_1509F850. Seven remain.

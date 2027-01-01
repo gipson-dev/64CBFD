@@ -171,6 +171,10 @@ s32 __osLeoInterrupt(void) {
             if (bptr->C1ErrNum == 0) {
                 if (((u32 *)bptr->C2Addr)[0] | ((u32 *)bptr->C2Addr)[1] |
                     ((u32 *)bptr->C2Addr)[2] | ((u32 *)bptr->C2Addr)[3]) {
+#if defined(__sgi) && !defined(__GNUC__)
+/* Keep the failed C2 check on its own IDO scheduling boundary. */
+reportC2Failure:
+#endif
                     bptr->errStatus = LEO_INTERRUPT_ERROR_DATA_PHASE;
                     __osLeoAbnormalResume();
                     return 1;
