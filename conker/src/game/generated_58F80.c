@@ -1220,7 +1220,8 @@ owner:
             }
             m[3][3] = 1.0f;
         } else {
-            for (i = 0; i < 3; i++) {
+            i = 0;
+            for (;;) {
                 f32 z = (*src)[i][2], x = (*src)[i][0], y = (*src)[i][1];
                 length = sqrtf(z*z + (x*x + y*y));
                 scale = i == 1 ? actor->vertical / length : actor->scale / length;
@@ -1231,6 +1232,7 @@ owner:
                 } while (j < 3);
                 m[i][3] = 0.0f;
                 m[3][i] = (*src)[3][i];
+                if (++i >= 3) break;
             }
             m[3][3] = 1.0f;
             goto final;

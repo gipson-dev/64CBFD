@@ -1,5 +1,10 @@
 # Update Log
 
+## Game actor pose loop - 2027-01-01
+
+[Note 5389](WORKING_NOTES/5389-game-actor-pose-loop-20270101.md) reduces func_1502DF38 from 41 guards to 34.
+Guard-free C remains at 5,168 of 5,919 (87.31%). The US ledger has 66,746 rows.
+
 ## Game live record timers - 2027-01-01
 
 [Note 5388](WORKING_NOTES/5388-game-live-record-timers-20270101.md) reduces func_15183D28 from 26 guards to 23.

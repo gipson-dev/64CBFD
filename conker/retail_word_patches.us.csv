@@ -38414,13 +38414,6 @@ generated_58F80,func_1502DF38,0x34C,0xE4720000,0x24630004,-,-,Advance matrix poi
 generated_58F80,func_1502DF38,0x36C,0xE4720000,0x24630004,-,-,Advance matrix pointers before delayed stores,,,false
 generated_58F80,func_1502DF38,0x370,0x24630004,0x24840004,-,-,Advance matrix pointers before delayed stores,,,false
 generated_58F80,func_1502DF38,0x374,0x24840004,0xE472FFFC,-,-,Advance matrix pointers before delayed stores,,,false
-generated_58F80,func_1502DF38,0x380,0x25080010,0x24C60004,-,-,Advance matrix pointers before delayed stores,,,false
-generated_58F80,func_1502DF38,0x384,0x25290010,0x25080010,-,-,Advance matrix pointers before delayed stores,,,false
-generated_58F80,func_1502DF38,0x388,0xE4CA0030,0x25290010,-,-,Advance matrix pointers before delayed stores,,,false
-generated_58F80,func_1502DF38,0x38C,0x24C60004,0x254A0010,-,-,Advance matrix pointers before delayed stores,,,false
-generated_58F80,func_1502DF38,0x390,0x254A0010,0x256B0004,-,-,Advance matrix pointers before delayed stores,,,false
-generated_58F80,func_1502DF38,0x394,0x256B0004,0x24E70010,-,-,Advance matrix pointers before delayed stores,,,false
-generated_58F80,func_1502DF38,0x39C,0x24E70010,0xE4CA002C,-,-,Advance matrix pointers before delayed stores,,,false
 generated_58F80,func_1502DF38,0x3A8,0x1000004A,0x00000000,-,-,Share final mode load,,,false
 generated_58F80,func_1502DF38,0x428,0x2463FCD4,0x2464FCD4,-,-,Keep translation actor in a0,,,false
 generated_58F80,func_1502DF38,0x478,0x02201825,0x02202025,-,-,Keep translation actor in a0,,,false
