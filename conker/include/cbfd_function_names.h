@@ -1566,5 +1566,6 @@
 #define func_1518D6E0 updateAttachmentEmitter
 #define func_15082A44 initializeActorFromSpawnRecord
 #define func_151725FC projectQuadOntoTriangle
+#define func_15166268 emitType4Quad
 
 #endif

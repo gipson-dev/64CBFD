@@ -209,6 +209,10 @@ Gfx *func_15166268(Gfx *dl, Quad193430 *q, s16 unused) {
             p[1].x = r;  p[1].y = r;  p[1].z = 0;
             p[2].x = r;  p[2].y = -r; p[2].z = 0;
             p[3].x = -r; p[3].y = -r; p[3].z = 0;
+#if defined(__sgi) && !defined(__GNUC__)
+            /* Finish the four local corners before computing rotation coefficients. */
+rotateQuadCorners: ;
+#endif
             sx = func_15048A40(q->pitch);
             /* Stage the next angle before spilling the preceding result.
              * The scratch integer becomes the vertex index after the calls. */
