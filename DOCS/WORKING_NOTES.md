@@ -1,5 +1,10 @@
 # Working Notes
 
+## Game route record setup - 2027-01-01
+
+[Note 5377](WORKING_NOTES/5379-game-route-record-loop-20270101.md) reduces func_150870D0 from 15 guards to 12.
+Guard-free C remains at 5,166 of 5,919 (87.28%). The US ledger has 66,795 rows.
+
 ## Game menu selection reset - 2027-01-01
 
 [Note 5377](WORKING_NOTES/5378-game-menu-reset-loop-20270101.md) reduces func_15007778 from 14 guards to 12.

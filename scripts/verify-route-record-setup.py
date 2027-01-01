@@ -24,11 +24,11 @@ def verify(tmp, source, raw, fitted, table):
     code, refs = payload(raw, NAME)
     output, bindings = payload(fitted, NAME)
     assert len(code) == 640 and len(output) == 640 and len(refs) == len(bindings) == 26
-    assert hashlib.sha256(code).hexdigest() == "6e15559fd0bccbaf400ed47de6811c4354fa1958736f449604edd9f188bdfc95"
+    assert hashlib.sha256(code).hexdigest() == "179b24904e93aa284008dde2a5532487b8b22f6993881f39015a44b230de426f"
     with table.open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
     assert [int(r["offset"], 0)//4 for r in rows] == [
-        35, 70, 71, 72, 73, 74, 75, 76, 82, 83, 84, 117, 118, 125, 128]
+        35, 70, 71, 72, 73, 74, 75, 76, 83, 84, 125, 128]
     # The seed load and the selected byte store now issue in retail order.
     assert code[126*4:128*4] == output[126*4:128*4]
     for index in (125, 128):

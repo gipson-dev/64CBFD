@@ -621,8 +621,7 @@ void func_150870D0(s32 key, s32 playerCount, s32 extraCount) {
             do {
                 scratch.cursor[0] = scratch.cursor[1];
                 scratch.cursor[1] = i;
-                scratch.cursor[2] = i;
-                i = (u8)func_150888A8(scratch.cursor[0], scratch.cursor[1], 0);
+                scratch.cursor[2] = i; i = (u8)func_150888A8(scratch.cursor[0], scratch.cursor[1], 0);
                 length++;
             } while (start != scratch.cursor[0]);
             scratch.cursor[2] = i;
@@ -633,8 +632,7 @@ void func_150870D0(s32 key, s32 playerCount, s32 extraCount) {
             D_800872A0 = allocate_memory((u32)playerCount * 0x84u, 1, 0, 0);
             i = 0;
             if (playerCount > 0) {
-                offset = 0;
-                do {
+                offset = 0; do {
                     record = offset + D_800872A0;
                     func_15088824(record);
                     record[0x2B] = neighbor0;
