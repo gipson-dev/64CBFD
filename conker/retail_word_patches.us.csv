@@ -44706,7 +44706,6 @@ game_77AD0,func_1504B0FC,0x818,0x24630008,0x24420008,-,-,Schedule swimming contr
 game_77AD0,func_1504B0FC,0x824,0x0061001A,0x0041001A,-,-,Schedule swimming control and buoyancy calculations,,,false
 game_77AD0,func_1504B0FC,0x8D0,0x00001025,0x3C014270,-,-,Schedule swimming control and buoyancy calculations,,,false
 game_77AD0,func_1504B0FC,0x8D4,0x3C014270,0x00001025,-,-,Schedule swimming control and buoyancy calculations,,,false
-game_83300,func_15061B4C,0x380,0x01E2C021,0x004FC021,-,-,Schedule texture animation frame and phase counters,,,false
 game_83300,func_15061B4C,0x3B0,0x8D290000,0x8E6A01D4,R_MIPS_LO16:D_800860F0,-,Schedule palette phase loop and stack arguments,,,false
 game_83300,func_15061B4C,0x3B4,0xAFA90088,0x8D290000,-,R_MIPS_LO16:D_800860F0,Schedule palette phase loop and stack arguments,,,false
 game_83300,func_15061B4C,0x3B8,0x8E6A01D4,0x3C100000,-,R_MIPS_HI16:D_800CC298,Schedule palette phase loop and stack arguments,,,false

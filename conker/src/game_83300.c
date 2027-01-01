@@ -4295,7 +4295,8 @@ void func_15061B4C(void) {
             } else if (offset <= 0) {
                 FX.direction = 1;
             }
-            FX.offset = offset + FX.direction;
+            /* Subtract the negated signed byte to keep the offset first in IDO. */
+            FX.offset = offset - (0 - FX.direction);
             func_15062D10(id, 170, FX.offset, 0, 0, 1);
             updated[3] = 1;
         } else if (id == 0x3A && !updated[4]) {

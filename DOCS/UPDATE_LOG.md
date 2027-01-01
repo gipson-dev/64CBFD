@@ -1,5 +1,11 @@
 # Update Log
 
+## Actor texture frame step - 2027-01-01
+
+[Note 5402](WORKING_NOTES/5402-game-actor-frame-step-20270101.md) reduces func_15061B4C from five guards to four.
+Guard-free C remains at 5,171 of 5,919 (87.36%). The US ledger has
+66,663 rows across 748 functions.
+
 ## Ring effect allocation - 2027-01-01
 
 [Note 5401](WORKING_NOTES/5401-game-ring-allocation-20270101.md) reduces func_150C88D0 from three guards to two.
