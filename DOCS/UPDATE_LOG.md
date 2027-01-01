@@ -1,5 +1,10 @@
 # Update Log
 
+## Game session reset - 2027-01-01
+
+[Note 5386](WORKING_NOTES/5386-game-session-reset-loop-20270101.md) reduces func_1500E5C0 from 17 guards to 14.
+Guard-free C remains at 5,168 of 5,919 (87.31%). The US ledger has 66,767 rows.
+
 ## Init audio record cleanup - 2027-01-01
 
 [Note 5385](WORKING_NOTES/5385-init-audio-pass-addresses-20270101.md) recovers four instructions in func_1000E17C.

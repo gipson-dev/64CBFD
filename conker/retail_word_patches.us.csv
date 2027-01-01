@@ -16481,11 +16481,8 @@ game_1944C0,func_15167C58,0x100,0x34CB0004,0x34CA0004,-,-,Match animated packet 
 game_1944C0,func_15167C58,0x108,0x01603025,0x01403025,-,-,Match animated packet temporary registers,,,false
 game_3BA70,func_1500E5C0,0x24,0x3C030000,0x3C030000,R_MIPS_HI16:D_800E0950,R_MIPS_HI16:D_800E0964,Bind the counter array end,,,false
 game_3BA70,func_1500E5C0,0x28,0x24630014,0x24630000,R_MIPS_LO16:D_800E0950,R_MIPS_LO16:D_800E0964,Bind the counter array end,,,false
-game_3BA70,func_1500E5C0,0x7C,0x3C040000,0x3C040000,R_MIPS_HI16:D_800D993A,R_MIPS_HI16:D_800D9946,Schedule the paired clear and bind its end,,,false
-game_3BA70,func_1500E5C0,0x80,0xA0200000,0x24840000,R_MIPS_LO16:D_800D9939,R_MIPS_LO16:D_800D9946,Schedule the paired clear and bind its end,,,false
-game_3BA70,func_1500E5C0,0x84,0x2484000C,0x24420000,R_MIPS_LO16:D_800D993A,R_MIPS_LO16:D_800D993A,Schedule the paired clear and bind its end,,,false
-game_3BA70,func_1500E5C0,0x88,0x24420000,0x24630000,R_MIPS_LO16:D_800D993A,R_MIPS_LO16:D_800D992A,Schedule the paired clear and bind its end,,,false
-game_3BA70,func_1500E5C0,0x8C,0x24630000,0xA0200000,R_MIPS_LO16:D_800D992A,R_MIPS_LO16:D_800D9939,Schedule the paired clear and bind its end,,,false
+game_3BA70,func_1500E5C0,0x7C,0x3C040000,0x3C040000,R_MIPS_HI16:D_800D993A,R_MIPS_HI16:D_800D9946,Bind the paired clear end address,,,false
+game_3BA70,func_1500E5C0,0x80,0x2484000C,0x24840000,R_MIPS_LO16:D_800D993A,R_MIPS_LO16:D_800D9946,Bind the paired clear end address,,,false
 game_3BA70,func_1500E5C0,0xBC,0x3C010000,0x3C020000,R_MIPS_HI16:D_800D9890,R_MIPS_HI16:D_800D98D0,Schedule the pointer table base around the two scalar resets,,,false
 game_3BA70,func_1500E5C0,0xC0,0xA0200000,0x24420000,R_MIPS_LO16:D_800D9890,R_MIPS_LO16:D_800D98D0,Schedule the pointer table base around the two scalar resets,,,false
 game_3BA70,func_1500E5C0,0xC4,0x3C020000,0x3C010000,R_MIPS_HI16:D_800D98D0,R_MIPS_HI16:D_800D9890,Schedule the pointer table base around the two scalar resets,,,false
