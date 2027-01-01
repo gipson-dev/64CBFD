@@ -1,5 +1,10 @@
 # Working Notes
 
+## Functions with one or two guards - 2027-01-01
+
+[Note 5415](WORKING_NOTES/5415-final-guards-20270101.md) checks 38 fitted functions against the linked ELF
+and identifies five adjacent instruction swaps. Matching counts are unchanged.
+
 ## Path coefficient axis loop - 2027-01-01
 
 [Note 5414](WORKING_NOTES/5414-game-path-axis-loop-20270101.md) reduces func_15020388 from 136 guards to 134.
