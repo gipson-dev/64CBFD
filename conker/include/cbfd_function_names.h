@@ -233,6 +233,7 @@
 #define func_151218C4 resetActorViewState
 
 #define func_151D2F00 createCommand3EFromHeader
+#define func_151D3130 releaseOwnerNodeChain
 #define func_151B1AB0 spawnOwnerEffect15
 #define func_1518AB60 createOwnerCommand1E
 #define func_1518AADC createOwnerCommand1D

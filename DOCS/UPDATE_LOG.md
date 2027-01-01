@@ -1,5 +1,12 @@
 # Update Log
 
+## Game node chain release - 2027-01-01
+
+[Note 5321](WORKING_NOTES/5321-game-node-chain-release-20270101.md) removes the last three guards from releaseOwnerNodeChain.
+Game has 60,999 rows across 737 functions. The US total is 67,572 rows
+across 783 functions. All 5,919 converted functions match, including
+5,136 that need no guards.
+
 ## Game effect ramps - 2027-01-01
 
 [Note 5320](WORKING_NOTES/5320-game-effect-ramps-direct-20270101.md) retires four guards across two Game callbacks.

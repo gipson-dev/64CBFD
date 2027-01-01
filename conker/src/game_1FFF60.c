@@ -294,14 +294,15 @@ void func_151D3130(void *ownerData) {
     skipKind = -1;
     if (node != NULL) {
         do {
+            s32 kind = node->releaseKind;
             next = node->next;
-            if (node->releaseKind != skipKind) {
-                callbacks[node->releaseKind](node, node->payload);
+            if (skipKind != kind) {
+                callbacks[kind](node, node->payload);
             }
             node->owner = NULL;
             func_1516972C((struct102 *)node);
             node = next;
-        } while ((node != NULL) != 0);
+        } while (next != NULL);
     }
     func_1514EDF0((s32)owner, (u8 *)owner->listOwner);
 }

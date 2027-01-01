@@ -14820,9 +14820,6 @@ game_C8950,func_1509B950,0x30,0x01091821,0x01091021,-,-,Normalize closed zero ta
 game_C8950,func_1509B950,0x34,0x02035821,0x02025821,-,-,Normalize closed zero tail padding and size register lifetimes,,,false
 game_C8950,func_1509B950,0x3C,0x006C6823,0x004C6823,-,-,Normalize closed zero tail padding and size register lifetimes,,,false
 game_C8950,func_1509B950,0x40,0xA6030004,0xA6020004,-,-,Normalize closed zero tail padding and size register lifetimes,,,false
-game_1FFF60,func_151D3130,0x8C,0x0011402B,0x02208025,-,-,Normalize closed child-chain loop backedge and next-kind preload,,,false
-game_1FFF60,func_151D3130,0x90,0x1500FFF1,0x5620FFF2,-,-,Normalize closed child-chain loop backedge and next-kind preload,,,false
-game_1FFF60,func_151D3130,0x94,0x02208025,0x8202002A,-,-,Normalize closed child-chain loop backedge and next-kind preload,,,false
 game_305D0,func_15003570,0x038,0x3C130000,0x3C120000,R_MIPS_HI16:D_80091D20,R_MIPS_HI16:D_80091D20,Restore bounded metadata cursor/temporary roles and independent address or integer schedule,,,false
 game_305D0,func_15003570,0x03C,0x3C120000,0x3C130000,R_MIPS_HI16:D_800B87A0,R_MIPS_HI16:D_800B87A0,Restore bounded metadata cursor/temporary roles and independent address or integer schedule,,,false
 game_305D0,func_15003570,0x040,0x3C150000,0x3C150000,R_MIPS_HI16:D_800B87A0,R_MIPS_HI16:D_800BC444,Restore bounded metadata cursor/temporary roles and independent address or integer schedule,,,false
