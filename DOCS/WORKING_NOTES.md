@@ -1,5 +1,11 @@
 # Working Notes
 
+## Actor target sight ray - 2027-01-01
+
+[Note 5393](WORKING_NOTES/5393-game-target-sight-ray-20270101.md) reduces func_1505DADC from 28 guards to 14.
+Guard-free C remains at 5,169 of 5,919 (87.33%). The US ledger has
+66,693 rows across 750 functions.
+
 ## Init positional sound request - 2027-01-01
 
 [Note 5392](WORKING_NOTES/5392-init-positional-sound-direct-20270101.md) removes all 35 guards from func_1000FA64.

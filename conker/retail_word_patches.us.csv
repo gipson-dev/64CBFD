@@ -63048,20 +63048,6 @@ game_83300,func_1505DADC,0x0CC,0x16800002,0x16C00002,-,-,Restore target selectio
 game_83300,func_1505DADC,0x0DC,0x16810004,0x16C10004,-,-,Restore target selection saved register allocation,,,false
 game_83300,func_1505DADC,0x108,0x53C2005B,0x52E2005B,-,-,Restore target selection saved register allocation,,,false
 game_83300,func_1505DADC,0x160,0x52C00045,0x52800045,-,-,Restore target selection saved register allocation,,,false
-game_83300,func_1505DADC,0x1D4,0xC610001C,0xC6040014,-,-,Schedule visibility query arguments,,,false
-game_83300,func_1505DADC,0x1D8,0xC6040014,0xC6080018,-,-,Schedule visibility query arguments,,,false
-game_83300,func_1505DADC,0x1DC,0xC6080018,0xC610001C,-,-,Schedule visibility query arguments,,,false
-game_83300,func_1505DADC,0x1E0,0x46028481,0x460C2181,-,-,Schedule visibility query arguments,,,false
-game_83300,func_1505DADC,0x1EC,0x460C2181,0x46004281,-,-,Schedule visibility query arguments,,,false
-game_83300,func_1505DADC,0x1F0,0x27AB00B4,0x44073000,-,-,Schedule visibility query arguments,,,false
-game_83300,func_1505DADC,0x1F4,0x27AC00B0,0x27AB00B4,-,-,Schedule visibility query arguments,,,false
-game_83300,func_1505DADC,0x1F8,0x46004281,0x46028481,-,-,Schedule visibility query arguments,,,false
-game_83300,func_1505DADC,0x1FC,0x44073000,0x27AC00B0,-,-,Schedule visibility query arguments,,,false
-game_83300,func_1505DADC,0x20C,0xE7AA0010,0xAFAC0028,-,-,Schedule visibility query arguments,,,false
-game_83300,func_1505DADC,0x210,0xAFAC0028,0xE7B20014,-,-,Schedule visibility query arguments,,,false
-game_83300,func_1505DADC,0x218,0xAFAA0020,0xE7AA0010,-,-,Schedule visibility query arguments,,,false
-game_83300,func_1505DADC,0x21C,0xAFA9001C,0xAFAA0020,-,-,Schedule visibility query arguments,,,false
-game_83300,func_1505DADC,0x220,0xE7B20014,0xAFA9001C,-,-,Schedule visibility query arguments,,,false
 game_83300,func_1505DADC,0x264,0x92160104,0x92140104,-,-,Restore target selection saved register allocation,,,false
 game_83300,func_1505DADC,0x268,0x323700FF,0x323E00FF,-,-,Restore target selection saved register allocation,,,false
 game_83300,func_1505DADC,0x288,0x02E01025,0x03C01025,-,-,Restore target selection saved register allocation,,,false
