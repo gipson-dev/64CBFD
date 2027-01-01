@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game segment cache scheduling - 2027-01-01
+
+[Note 5314](WORKING_NOTES/5314-game-segment-cache-20270101.md) removes eight guards from buildSequenceSegmentCache.
+Game has 61,012 rows across 740 functions. The US total is 67,659 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game projection record scheduling - 2027-01-01
 
 [Note 5313](WORKING_NOTES/5313-game-projection-record-20270101.md) removes one guard from queueActorProjection.

@@ -1238,6 +1238,9 @@ void func_15020878(s32 index, s32 frame, s32 group) {
                 positions[sample][2] = base[2] +
                     ((cubic[2] * parameter + quadratic[2]) * parameter + tangent[2]) * parameter;
                 dx = positions[sample][0] - positions[!sample][0];
+#if defined(__sgi) && !defined(__GNUC__)
+squareSegmentDelta: ;
+#endif
                 dx *= dx;
                 dy = positions[sample][1] - positions[!sample][1];
                 dy *= dy;
