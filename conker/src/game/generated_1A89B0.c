@@ -395,6 +395,10 @@ void func_1517BBAC(s32 x, s32 y, s32 z, s32 radius, f32 angle, s32 viewX, s32 vi
                 quad[3].v.cn[0] = quad[3].v.cn[1] = quad[3].v.cn[2] = quad[2].v.cn[0] = quad[2].v.cn[1] =
                     quad[2].v.cn[2] = quad[1].v.cn[0] = quad[1].v.cn[1] = quad[1].v.cn[2] = quad[0].v.cn[0] =
                         quad[0].v.cn[1] = quad[0].v.cn[2] = REC.channelFlags | 0x9F;
+#if defined(__sgi) && !defined(__GNUC__)
+                /* Finish the RGB stores before copying the first vertex alpha. */
+copyBillboardAlpha: ;
+#endif
                 quad[1].v.cn[3] = quad[2].v.cn[3] = quad[3].v.cn[3] = quad[0].v.cn[3];
                 if (REC.effect >= 33)
                     quad[0].v.flag = channel * 26 + D_800DDBE0[channel];

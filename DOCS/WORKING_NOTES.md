@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game billboard alpha scheduling - 2027-01-01
+
+[Note 5293](WORKING_NOTES/5293-game-billboard-alpha-20270101.md) removes five guards from buildPositionBillboards.
+Game has 61,098 rows across 740 functions. The US total is 67,745 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game ribbon edge scheduling - 2027-01-01
 
 [Note 5292](WORKING_NOTES/5292-game-ribbon-edge-20270101.md) removes eight guards from drawActorRibbon.

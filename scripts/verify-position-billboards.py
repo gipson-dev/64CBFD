@@ -30,7 +30,7 @@ def verify(tmp):
     assert len(refs) == len(bindings) == 163
     ledger = (GAME / "retail_word_patches.us.csv").read_text().splitlines()
     guards = [line for line in ledger if line.startswith(f"generated_1A89B0,{NAME},")]
-    assert len(guards) == 873 and guards == list(rows(raw, refs))
+    assert len(guards) == 868 and guards == list(rows(raw, refs))
     elf = (GAME / "build/conker.us.elf").read_bytes()
     symbols = {name: row[1] for _, name, row, _ in symbol_rows(elf) if name}
     assert symbols[NAME] == 0x1517BBAC
@@ -45,12 +45,16 @@ def verify(tmp):
 
     # The reverse X scan uses step + 1 as the zero test for step == -1.
     words = struct.unpack(">1286I", raw)
+    # RGB setup and all three copied alpha bytes now emit directly.
+    for index in (738, 739, 754, 755, 756):
+        assert words[index] == truth[index]
+        assert refs.get(index * 4) == bindings.get(index * 4)
     assert words[216] == 0x25180001 and words[218] == 0x1700000D
     assert words[0] == truth[0] == 0x27BDFF28
     caller = elf_slot_offset(elf, 0x1517DF04, 4)
     call = struct.pack(">I", 0x0C000000 | ((symbols[NAME] >> 2) & 0x03FFFFFF))
     assert elf[caller:caller+4] == rom[0x1AB3B4:0x1AB3B8] == call
-    print("1286 billboard words verified, 873 guards, 163 relocation sites and caller checked")
+    print("1286 billboard words verified, 868 guards, 163 relocation sites and caller checked")
 
 
 if __name__ == "__main__":
