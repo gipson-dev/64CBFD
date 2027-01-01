@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game projection record scheduling - 2027-01-01
+
+[Note 5313](WORKING_NOTES/5313-game-projection-record-20270101.md) removes one guard from queueActorProjection.
+Game has 61,020 rows across 740 functions. The US total is 67,667 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game projection fade scheduling - 2027-01-01
 
 [Note 5312](WORKING_NOTES/5312-game-projection-fade-20270101.md) removes six guards from queueActorProjection.

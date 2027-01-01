@@ -563,6 +563,9 @@ scaleProjectionFade: ;
             }
             {
                 record = (ProjectionDrawRecord61D10 *)func_150356C8();
+#if defined(__sgi) && !defined(__GNUC__)
+checkProjectionRecord: ;
+#endif
                 if (record == 0) return;
                 record->color[0] = colors[0];
                 record->color[1] = colors[1];
