@@ -1,5 +1,9 @@
 # Working Notes
 
+## Two-word scheduling screen - 2027-01-01
+
+[Note 5346](WORKING_NOTES/5346-two-word-scheduling-screen-20270101.md) records 6,976 compiler trials across three Game functions and one Init function. No guards changed.
+
 ## Game matrix batch - 2027-01-01
 
 [Note 5345](WORKING_NOTES/5345-game-matrix-batch-guards-20270101.md) reduces drawMatrixBatchWithOpacityRamp from 30 guards to 14.
