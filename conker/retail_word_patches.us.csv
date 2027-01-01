@@ -15144,8 +15144,6 @@ generated_1BA1D0,func_15191A84,0x0DC,0x27B90030,0x8FBF0024,-,-,Restore owner eve
 generated_1BA1D0,func_15191A84,0x0E0,0x93250003,0x26060028,-,-,Restore owner event address calculations and branch delay scheduling,,,false
 generated_1BA1D0,func_15191A84,0x0E4,0x26060028,0x24C70004,-,-,Restore owner event address calculations and branch delay scheduling,,,false
 generated_1BA1D0,func_15191A84,0x0E8,0x24C70004,0x93A50033,-,-,Restore owner event address calculations and branch delay scheduling,,,false
-generated_1CC440,func_151A25E0,0x07C,0x03030019,0x00780019,-,-,Exchange commutative time and ramp coefficient multiply operands,,,false
-generated_1CC440,func_151A25E0,0x0F0,0x01430019,0x006A0019,-,-,Exchange commutative time and ramp coefficient multiply operands,,,false
 generated_49D30,func_1501E2F8,0x014,0xAFB20020,0x3C130000,-,R_MIPS_HI16:D_800C3C8C,Schedule sequence table addresses and callee saves in the retail prologue,,,false
 generated_49D30,func_1501E2F8,0x018,0xAFB1001C,0x3C140000,-,R_MIPS_HI16:D_800C35EA,Schedule sequence table addresses and callee saves in the retail prologue,,,false
 generated_49D30,func_1501E2F8,0x01C,0x3C130000,0x3C150000,R_MIPS_HI16:D_800C3C8C,R_MIPS_HI16:D_800C35B0,Schedule sequence table addresses and callee saves in the retail prologue,,,false
@@ -15847,8 +15845,6 @@ generated_11C2B0,func_150EFA4C,0x11c,0x31CFFFFD,0xA0EA001C,-,-,Normalize attachm
 generated_11C2B0,func_150EFA4C,0x120,0xA0EF001C,0x24020001,-,-,Normalize attachment callback register roles and independent schedule,,,false
 generated_49D30,func_150234A4,0xc,0x3C030000,0x3C060000,R_MIPS_HI16:D_800C3D48,R_MIPS_HI16:D_800C3CA0,Normalize keyed record temporary roles and independent opening schedule,,,false
 generated_49D30,func_150234A4,0x10,0x3C060000,0x3C030000,R_MIPS_HI16:D_800C3CA0,R_MIPS_HI16:D_800C3D48,Normalize keyed record temporary roles and independent opening schedule,,,false
-generated_1CC440,func_151A24A8,0x7c,0x03030019,0x00780019,-,-,Exchange commutative time and ramp coefficient multiply operands,,,false
-generated_1CC440,func_151A24A8,0xf8,0x01630019,0x006B0019,-,-,Exchange commutative time and ramp coefficient multiply operands,,,false
 generated_F2820,func_150C5568,0x14,0x31CF0001,0x2401FFFF,-,-,Normalize type46 snapshot schedule and equality operand order,,,false
 generated_F2820,func_150C5568,0x18,0x51E00045,0x31CF0001,-,-,Normalize type46 snapshot schedule and equality operand order,,,false
 generated_F2820,func_150C5568,0x1c,0x8FBF0014,0x51E00044,-,-,Normalize type46 snapshot schedule and equality operand order,,,false

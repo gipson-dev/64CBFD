@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game effect ramps - 2027-01-01
+
+[Note 5320](WORKING_NOTES/5320-game-effect-ramps-direct-20270101.md) retires four guards across two Game callbacks.
+Game has 61,002 rows across 738 functions. The US total is 67,575 rows
+across 784 functions. All 5,919 converted functions match, including
+5,135 that need no guards.
+
 ## Init sound slot direct match - 2027-01-01
 
 [Note 5319](WORKING_NOTES/5319-init-sound-slot-direct-20270101.md) removes the last two guards from allocateSoundSlot.

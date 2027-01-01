@@ -20,7 +20,7 @@ GAME = ROOT / "conker"
 SOURCE = Path("src/game/generated_1CC440.c")
 
 
-def check(module, suite, words, slots, raw, temp, rom, elf):
+def check(module, suite, words, raw, temp, rom, elf):
     name = module.match.FUNCTION
     entry = module.match.ENTRY
     source = (GAME / SOURCE).read_text()
@@ -33,18 +33,8 @@ def check(module, suite, words, slots, raw, temp, rom, elf):
     assert len(before) == len(after) == 4 * words
     with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == name]
-    assert sorted(int(r["offset"], 0) for r in rows) == [4 * i for i in slots]
-    expected = bytearray(before)
-    for row in rows:
-        offset = int(row["offset"], 0)
-        word = struct.unpack_from(">I", before, offset)[0]
-        assert word == int(row["expected"], 0) and word & 0xFC00FFFF == 0x19
-        swapped = (word & 0x1F0000) << 5 | (word & 0x3E00000) >> 5 | 0x19
-        assert swapped == int(row["replacement"], 0)
-        assert row["expected_relocations"] == row["replacement_relocations"] == "-"
-        assert row["omit"] == "false" and not row["insert_after"]
-        struct.pack_into(">I", expected, offset, swapped)
-    assert expected == after
+    assert not rows, name
+    assert before == after, name
     offset = elf_slot_offset(elf, entry, len(after))
     retail = rom[module.match.ROM:module.match.ROM + len(after)]
     assert elf[offset:offset + len(after)] == retail
@@ -67,7 +57,7 @@ def check(module, suite, words, slots, raw, temp, rom, elf):
         case.test_04_native32_all_timer_bits_and_typed_callback_controls()
         case.test_05_both_original_callback_windows_all_registry_slots()
         case.test_06_literal_private_fault_prefixes_and_inactive_global()
-    print(name, "passed with two operand swaps", flush=True)
+    print(name, "matched directly without guards", flush=True)
 
 
 
@@ -144,8 +134,8 @@ def main():
         subprocess.run(["../ido/ido5.3_recomp/cc", *flags, "-o", raw, SOURCE],
                        cwd=GAME, check=True)
         check_curve(raw, temp, rom, elf)
-        check(colour, colour.ThresholdRecordTests, 78, (31, 62), raw, temp, rom, elf)
-        check(growth, growth.GameEffectLifetimeGrowthMatchTests, 67, (31, 60), raw, temp, rom, elf)
+        check(colour, colour.ThresholdRecordTests, 78, raw, temp, rom, elf)
+        check(growth, growth.GameEffectLifetimeGrowthMatchTests, 67, raw, temp, rom, elf)
 
 
 if __name__ == "__main__":

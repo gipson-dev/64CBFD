@@ -1267,6 +1267,8 @@ void func_151A1FB4(struct260 *record) {
 /* Apply ordered lifetime ramps, a colour-mode transition and a one-shot switch. */
 void func_151A24A8(u8 *effect) {
     s16 *parameters = (s16 *)(effect + 0x50);
+    /* Capture the signed timer in each product to preserve IDO multiply operand order. */
+    s32 rampTime;
     s32 time = *(s16 *)(effect + 0x38);
 
     if (parameters[2] < time) {
@@ -1276,7 +1278,7 @@ void func_151A24A8(u8 *effect) {
         *(s16 *)(effect + 0x34) = *(s16 *)(effect + 0x36) = parameters[3] * (parameters[4] - time);
     }
     if (time < parameters[8]) {
-        effect[0x3F] = parameters[9] * time;
+        effect[0x3F] = parameters[9] * (rampTime = time);
     }
     if (time < parameters[10]) {
         /* Sample the step once. Both dimensions wrap at 16 bits. */
@@ -1294,7 +1296,7 @@ refreshTime:
 
         effect[0x2F] = 0x13;
         *(u16 *)(effect + 0x44) |= 0x101;
-        colour = parameters[7] * time;
+        colour = parameters[7] * (rampTime = time);
         *(u32 *)(effect + 0x14) = 0x00520003;
         effect[0x40] = effect[0x41] = effect[0x42] = colour;
     }
@@ -1307,6 +1309,8 @@ refreshTime:
 /* Apply lifetime ramps in order, with live size growth and a one-shot switch. */
 void func_151A25E0(u8 *effect) {
     s16 *parameters = (s16 *)(effect + 0x50);
+    /* Capture the signed timer in each product to preserve IDO multiply operand order. */
+    s32 rampTime;
     s32 time = *(s16 *)(effect + 0x38);
 
     if (parameters[2] < time) {
@@ -1316,7 +1320,7 @@ void func_151A25E0(u8 *effect) {
         *(s16 *)(effect + 0x34) = *(s16 *)(effect + 0x36) = parameters[3] * (parameters[4] - time);
     }
     if (time < parameters[8]) {
-        effect[0x3F] = parameters[9] * time;
+        effect[0x3F] = parameters[9] * (rampTime = time);
     }
     if (time < parameters[10]) {
         /* Sample the step once. Both dimensions wrap at 16 bits. */
@@ -1334,7 +1338,7 @@ refreshTime:
         parameters[12] = -9999;
         time = *(s16 *)(effect + 0x38);
     }
-    effect[0x40] = effect[0x41] = effect[0x42] = parameters[7] * time;
+    effect[0x40] = effect[0x41] = effect[0x42] = parameters[7] * (rampTime = time);
 }
 
 typedef struct {
