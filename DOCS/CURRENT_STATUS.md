@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Game owner attachment trail - 2027-01-01
+
+[Note 5384](WORKING_NOTES/5384-game-owner-trail-direct-20270101.md) removes the final two guards from func_1518C0B8.
+Guard-free C reaches 5,168 of 5,919 (87.31%). The US ledger has 66,770 rows.
+
 ## Game actor texture and palette updates - 2027-01-01
 
 [Note 5383](WORKING_NOTES/5383-game-actor-visuals-loop-20270101.md) reduces func_15061B4C from ten guards to five.

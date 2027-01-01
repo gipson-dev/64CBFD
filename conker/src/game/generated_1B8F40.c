@@ -328,7 +328,11 @@ s32 func_1518C0B8(PairTrail *trail) {
         ownerVZ = (origin.z - link->parent->previousZ[link->slot]) * invDelta;
         state->vx = worldVX + ownerVX;
         state->vz = worldVZ + ownerVZ;
-        state->mode = (state->flags & 0x17) ? 3 : 2;
+        if (state->flags & 0x17) {
+            state->mode = 3;
+        } else {
+            state->mode = 2;
+        }
     }
     return 1;
 }
