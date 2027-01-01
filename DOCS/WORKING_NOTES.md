@@ -1,5 +1,10 @@
 # Working Notes
 
+## Game actor texture and palette updates - 2027-01-01
+
+[Note 5383](WORKING_NOTES/5383-game-actor-visuals-loop-20270101.md) reduces func_15061B4C from ten guards to five.
+Guard-free C remains at 5,167 of 5,919 (87.30%). The US ledger has 66,772 rows.
+
 ## Game view scale loop - 2027-01-01
 
 [Note 5382](WORKING_NOTES/5382-game-view-scale-loop-20270101.md) reduces func_15017640 from 13 guards to 11.

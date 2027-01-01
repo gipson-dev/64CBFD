@@ -4249,8 +4249,7 @@ void func_15061B4C(void) {
 
     bzero(updated, sizeof(updated));
     /* The linker symbol after the 25 regular slots is a separate object on hosts. */
-    actor = D_800CC2D0;
-    do {
+    actor = D_800CC2D0; do {
         if (!actor->interaction_state || !actor->unk2FA) {
             continue;
         }
@@ -4381,7 +4380,11 @@ paletteDone:
                     FRAME[0] = 12;
                 }
                 if (((u32)func_150ADA20() & 3) == 0) {
-                    FRAME[0] = FRAME[0] == 21 ? 12 : 21;
+                    if (FRAME[0] == 21) {
+                        FRAME[0] = 12;
+                    } else {
+                        FRAME[0] = 21;
+                    }
                 }
             } else {
                 FRAME[0] = 13;
