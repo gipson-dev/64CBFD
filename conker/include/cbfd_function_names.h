@@ -807,6 +807,7 @@
 
 #define func_16000B14 runDebuggerLoop
 
+#define func_10010BE8 allocateSoundSlot
 #define func_1000FA64 allocatePositionalSoundRequest
 #define func_10010344 playSecondaryActorSound
 #define func_10008CE8 replacePlayerSequence

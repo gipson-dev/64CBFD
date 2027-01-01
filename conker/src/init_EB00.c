@@ -979,18 +979,16 @@ void func_10010AA8(struct127 *arg0) {
 }
 
 /* Reuse or allocate one of the sixteen generation-tagged sound slots. */
-u16 func_10010BE8(u16 arg0, s32 arg1, u16 arg2, u8 arg3, s16 arg4, u8 arg5, u8 arg6) {
+u16 func_10010BE8(u16 requestedHandle, s32 sound, u16 volume, u8 pan, s16 cents, u8 mix, u8 bus) {
     struct120 *slot;
     u16 handle;
     u16 next;
     s32 index;
-    s32 soundId;
-    u8 mix;
 
-    index = arg0 & 0xF;
+    index = requestedHandle & 0xF;
     slot = &D_800425E0[index];
 
-    if ((slot->unk0 == arg0) && (arg0 != 0)) {
+    if ((slot->unk0 == requestedHandle) && (requestedHandle != 0)) {
         if ((slot->unk8 != NULL) && (func_100173C4(&slot->unk8) != 0)) {
             func_10017594(slot->unk8);
             slot->unk8 = NULL;
@@ -1013,19 +1011,18 @@ u16 func_10010BE8(u16 arg0, s32 arg1, u16 arg2, u8 arg3, s16 arg4, u8 arg5, u8 a
         }
     }
 
-    if (arg2 < 100) {
+    if (volume < 100) {
         return 0;
     }
     if (index >= 16) {
         handle = 0;
         goto done;
     }
-    if (arg1 == 0) {
+    if (sound == 0) {
         return 0;
     }
 
-    soundId = arg1 & 0x7FFF;
-    if (soundId >= 0x6E3) {
+    if ((sound & 0x7FFF) >= 0x6E3) {
         return 0;
     }
 
@@ -1037,20 +1034,19 @@ u16 func_10010BE8(u16 arg0, s32 arg1, u16 arg2, u8 arg3, s16 arg4, u8 arg5, u8 a
         next += 0x10;
     }
     slot->unk2 = next;
-    slot->unk4 = arg1;
+    slot->unk4 = sound;
     if (slot->unk8 != NULL) {
         slot->unk8->unk54 = 5;
     }
 
-    mix = arg5;
     if (((mix & 0x7F) + (u8)D_80041FD8) < 0x80) {
         mix += (u8)D_80041FD8;
     } else {
         mix |= 0x7F;
     }
 
-    func_10017438((void *)D_8003E368, (s16)soundId, arg2, arg3,
-                  alCents2Ratio(arg4), mix, arg6, &slot->unk8);
+    func_10017438((void *)D_8003E368, (s16)(sound & 0x7FFF), volume, pan,
+                  alCents2Ratio(cents), mix, bus, &slot->unk8);
 done:
     return handle;
 }
