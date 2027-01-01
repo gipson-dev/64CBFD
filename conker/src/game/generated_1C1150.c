@@ -10,7 +10,7 @@ void func_15137610(u8 *, f32 *, f32 *, f32 *, u8, s32);
 
 void *func_151AF270(u8 *, u8, s32);
 #include "structs.h"
-s32 func_15136C3C(void *, s32, s32, s32, s32, s32, s32, s32);
+void func_15136C3C(u8 *, u8, u8, u8, u8, u8, u8, s32);
 void func_15145A50(struct127 *);
 void func_1507CD64(struct127 *, s32);
 
@@ -316,7 +316,7 @@ void func_15194B1C(u8 *arg0) {
     if (temp_v0 != 0x63) {
         func_15138120((struct102 *)arg0, temp_v0, 0);
     }
-    func_15136C3C(arg0, 1, 1, 1, 1, 1, 0xFF, 1);
+    func_15136C3C((u8 *)arg0, 1, 1, 1, 1, 1, 0xFF, 1);
     func_15194AB4(arg0);
 }
 
@@ -326,71 +326,6 @@ void func_15194B94(s32 arg0, u8 *arg1, s32 arg2) {
     } else {
         func_15194B1C(arg1);
         func_151949F4(1, arg0, arg1);
-    }
-}
-
-extern struct127 D_800CC2D0[];
-void func_15063B64(struct127 *);
-
-/* Dispatch the actor reaction and detach the linked actor for types 22 and 124. */
-void func_15194BF0(void *context, struct127 *actor, u8 *state) {
-    struct127 *linked;
-    s32 index;
-
-    switch (actor->id) {
-        case 22:
-            func_15136C3C(actor, 1, 1, 1, 1, 0, 255, 1);
-            func_15145A50(actor);
-            /* fall through */
-        case 124:
-            if (actor->unk65 != 0) {
-                index = actor->unk65 - 1;
-                linked = &D_800CC2D0[index];
-                linked->unk232 = 10;
-                linked->unk218 = NULL;
-                actor->unk65 = 0;
-                /* IDO reloads ra in the exit branch delay slot. */
-                goto detached;
-detached:
-                return;
-            }
-            break;
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-        case 17:
-        case 20:
-        case 59:
-        case 88:
-        case 90:
-        case 91:
-        case 95:
-        case 116:
-        case 117:
-        case 122:
-        case 128:
-        case 135:
-        case 136:
-        case 144:
-        case 150:
-        case 152:
-        case 156:
-        case 157:
-        case 159:
-        case 160:
-        case 176:
-        case 177:
-        case 178:
-        case 180:
-            func_15136C3C(actor, 1, 1, 1, 1, 0, 255, 1);
-            func_15145A50(actor);
-            func_1507CD64(actor, 6);
-            if (actor->unk31C != NULL && actor->unk31C->unk19B != 0) {
-                func_15063B64(actor);
-            }
-            break;
     }
 }
 
@@ -450,87 +385,9 @@ void func_15194F48(void *context, struct127 *actor, u8 *unused) {
     point.unk4 = actor->y_position + 50.0f;
     point.unk8 = actor->z_position;
     func_151C0098(&point, (HeightActor71820 *)actor, 1, 255, 1);
-    func_15136C3C(actor, 0, 0, 1, 0, 0, 255, 1);
+    func_15136C3C((u8 *)actor, 0, 0, 1, 0, 0, 255, 1);
     func_15145A50(actor);
     func_1507CD64(actor, 6);
-}
-
-void func_15190518(u8 *);
-void *func_1518F51C(void *, u8, s16, s8, s8, s8, u8, s32, u8, s32);
-void *memcpy(void *, const void *, u32);
-
-typedef struct {
-    s32 value;
-    s32 count;
-    struct127 *source;
-} PresetPayload1C1150;
-
-/* Notify the target before selecting its preset and optional source payload. */
-void func_15194FF4(struct127 *source, struct127 *target, u8 attach) {
-    u8 *created;
-    PresetPayload1C1150 payload;
-
-    func_15190518((u8 *)target);
-    switch (target->id) {
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-        case 17:
-        case 20:
-        case 22:
-        case 59:
-        case 80:
-        case 83:
-        case 88:
-        case 90:
-        case 95:
-        case 112:
-        case 116:
-        case 117:
-        case 122:
-        case 128:
-        case 135:
-        case 136:
-        case 144:
-        case 150:
-        case 152:
-        case 153:
-        case 156:
-        case 157:
-        case 159:
-        case 160:
-        case 176:
-        case 177:
-        case 178:
-        case 180:
-            if (D_800BE616 != 0) {
-                payload.value = 125;
-                payload.count = 5;
-                if (source->id == 255 && source->unk124 != 0) {
-                    payload.source = &D_800CC2D0[source->unk124 - 1];
-                } else {
-                    payload.source = source;
-                }
-                created = func_1518F51C(target, 0, 250, attach ? 0 : -1,
-                                        attach ? 0 : -1, 8, attach ? 1 : 0,
-                                        attach ? sizeof(payload) : 0, 255, 1);
-                if (created != NULL && attach) {
-                    memcpy(created + 0x90, &payload, sizeof(payload));
-                    if (target->unk31C != NULL) {
-                        ((u8 *)target->unk31C)[0x1AC] = 1;
-                        /* IDO reloads ra in the exit branch delay slot. */
-                        goto attached;
-attached:
-                        return;
-                    }
-                }
-            } else {
-                func_1518F51C(target, 0, 300, -1, -1, 8, 0, 0, 255, 1);
-            }
-            break;
-    }
 }
 
 u8 *func_1505ED34(void);
@@ -612,7 +469,7 @@ void func_15195650(u8 *arg0, s32 arg1, s32 arg2) {
 /* Dispatch zero-health actor updates, then clear the type-0x47 actor. */
 void func_15195698(struct127 *other, struct127 *actor, u8 *arg2) {
     if ((actor->health == 0) && (actor->unk127 != 0xFF)) {
-        func_15136C3C(actor, 1, 1, 1, 1, 0, 0xFF, 1);
+        func_15136C3C((u8 *)actor, 1, 1, 1, 1, 0, 0xFF, 1);
         func_15145A50(actor);
         func_1507CD64(actor, 6);
     }

@@ -63239,14 +63239,6 @@ generated_15F680,func_15133894,0x0C8,0x904C004F,0x908C004F,-,-,Use a0 instead of
 game_18D770,func_15160B74,0x130,0x10410008,0x3C190000,-,R_MIPS_HI16:D_8008B1F8,Use v0 for the signed selector and hoist table HI16 across the sentinel branch,,,false
 game_18D770,func_15160B74,0x134,0x00027880,0x10410007,-,-,Use v0 for the signed selector and hoist table HI16 across the sentinel branch,,,false
 game_18D770,func_15160B74,0x138,0x3C190000,0x00027880,R_MIPS_HI16:D_8008B1F8,-,Use v0 for the signed selector and hoist table HI16 across the sentinel branch,,,false
-generated_1C1150,func_15194BF0,0x034,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A82F0_game,Bind actor reaction switch to the retained GameData table,,,false
-generated_1C1150,func_15194BF0,0x03C,0x8C2F003C,0x8C2F0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A82F0_game,Bind actor reaction switch to the retained GameData table,,,false
-generated_1C1150,func_15194BF0,0x070,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A8464_game,Bind actor reaction switch to the retained GameData table,,,false
-generated_1C1150,func_15194BF0,0x078,0x8C3801B0,0x8C380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A8464_game,Bind actor reaction switch to the retained GameData table,,,false
-generated_1C1150,func_15194FF4,0x048,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A84C0_game,Bind preset selection to retained GameData table,,,false
-generated_1C1150,func_15194FF4,0x050,0x8C2E020C,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A84C0_game,Bind preset selection to retained GameData table,,,false
-generated_1C1150,func_15194FF4,0x068,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A86A8_game,Bind preset selection to retained GameData table,,,false
-generated_1C1150,func_15194FF4,0x070,0x8C2F03F4,0x8C2F0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A86A8_game,Bind preset selection to retained GameData table,,,false
 generated_1EF500,func_151C2734,0x0E8,0x30590007,0x3C040000,-,R_MIPS_HI16:D_800DBFF0,Schedule listener base and projectile X loads independently of flyby sample lookup,,,false
 generated_1EF500,func_151C2734,0x0EC,0x3C0A0000,0x30590007,R_MIPS_HI16:D_8008FBE8,-,Schedule listener base and projectile X loads independently of flyby sample lookup,,,false
 generated_1EF500,func_151C2734,0x0F0,0x254A0000,0x3C0A0000,R_MIPS_LO16:D_8008FBE8,R_MIPS_HI16:D_8008FBE8,Schedule listener base and projectile X loads independently of flyby sample lookup,,,false

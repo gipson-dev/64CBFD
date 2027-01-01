@@ -1,5 +1,12 @@
 # Update Log
 
+## Game actor switch tables - 2027-01-01
+
+[Note 5339](WORKING_NOTES/5339-game-actor-switch-tables-direct-20270101.md) removes all eight jump-table guards from the actor
+reaction and preset routines. Game has 60,827 guard rows across 724
+functions. The US total is 67,400 rows across 770 functions. All 5,919
+converted functions match and 5,149 are guard-free (86.99%).
+
 ## Game mode 0 region height - 2027-01-01
 
 [Note 5338](WORKING_NOTES/5338-game-region-mode-zero-height-20270101.md) removes seven guards from emitRegionModelGroupEffects.
