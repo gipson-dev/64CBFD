@@ -1,9 +1,11 @@
-"""Screen fixed-size guard groups by replaying IDO 5.3 passes on Linux.
+"""Screen guard groups by replaying IDO 5.3 passes on Linux.
 
 Run from the checkout with python3 -B scripts/screen-ido-passes.py [func_...].
 Output counts for raw instructions and relocation sites against the raw
 control with just its ledger edits applied. A zero is a lead for a fresh
 Make build, never a matching credit. No production files are written.
+Fixed groups use positional mismatch counts. Groups with length edits
+use edit distance and signed raw minus target word count (distance:delta).
 """
 import argparse
 import concurrent.futures
@@ -66,6 +68,64 @@ def body(obj, name):
     return [(int.from_bytes(code[i:i+4], "big"), tuple(refs.get(i, ()))) for i in range(start, end, 4)]
 
 
+def edit_score(target):
+    """Unit-cost word edits, treating relocation lists as part of each word."""
+    if not target:
+        return len
+    matches = {}
+    for i, token in enumerate(target):
+        matches[token] = matches.get(token, 0) | (1 << i)
+    high = 1 << (len(target) - 1)
+
+    def distance(raw):
+        # Myers bit-vector recurrence for global edit distance.
+        positive, negative, score = -1, 0, len(target)
+        for token in raw:
+            equal = matches.get(token, 0)
+            vertical = equal | negative
+            horizontal = (((equal & positive) + positive) ^ positive) | equal
+            plus = negative | ~(horizontal | positive)
+            minus = positive & horizontal
+            score += bool(plus & high) - bool(minus & high)
+            plus = (plus << 1) | 1
+            minus <<= 1
+            positive = minus | ~(vertical | plus)
+            negative = plus & vertical
+        return score
+
+    return distance
+
+
+def edited_body(raw, rows, name):
+    target = []
+    cursor = 0
+    for row in sorted(rows, key=lambda r: int(r["offset"], 0)):
+        offset = int(row["offset"], 0)
+        pos, rem = divmod(offset, 4)
+        assert not rem and cursor <= pos < len(raw), (name, offset)
+        target.extend(raw[cursor:pos])
+        word, refs = signature(row, "expected")
+        assert raw[pos][0] == word, (name, offset)
+        if refs is not None:
+            assert raw[pos][1] == refs, (name, offset)
+        cursor = pos + 1
+        if parse_optional_bool(row["omit"]):
+            assert not row["insert_after"]
+            continue
+        for field in ("replacement", "insert_after"):
+            if row[field]:
+                word, refs = signature(row, field)
+                if field == "replacement" and refs is None:
+                    refs = raw[pos][1]
+                target.append((word, refs or ()))
+    target.extend(raw[cursor:])
+    return target
+
+
+def has_length_edits(rows):
+    return any(parse_optional_bool(r["omit"]) or r["insert_after"] for r in rows)
+
+
 def screen(base, job):
     name, command, rows = job
     with tempfile.TemporaryDirectory(dir=base) as tmp:
@@ -81,17 +141,8 @@ def screen(base, job):
         def contents(path):
             return {k: v[1] for k, v in sections(path).items() if k != ".mdebug"}
         assert contents(obj) == contents(captured), name
-        target = body(obj, name)
-        for row in rows:
-            offset = int(row["offset"], 0)
-            assert offset % 4 == 0
-            for side in ("expected", "replacement"):
-                word, refs = signature(row, side)
-                value = word, refs or ()
-                if side == "expected":
-                    assert target[offset // 4] == value, (name, offset)
-                else:
-                    target[offset // 4] = value
+        target = edited_body(body(obj, name), rows, name)
+        distance = edit_score(target) if has_length_edits(rows) else None
 
         def params(stage):
             return (folder / (stage + ".args")).read_text().splitlines()
@@ -104,7 +155,10 @@ def screen(base, job):
                  "-o", obj, "-t", "symbols"], folder)
 
         def score():
-            return sum(a != b for a, b in itertools.zip_longest(target, body(obj, name)))
+            raw = body(obj, name)
+            if distance:
+                return f"{distance(raw)}:{len(raw) - len(target):+d}"
+            return sum(a != b for a, b in itertools.zip_longest(target, raw))
 
         asm = params("as1")
         assert asm[-4] == "-o" and asm[-2] == "-t" and Path(asm[-3]) == obj
@@ -133,15 +187,16 @@ def screen(base, job):
         return name, scores
 
 
-def jobs(selected, all_fixed=False):
+def jobs(selected, all_fixed=False, length_edits=False):
     profiles = {}
     with (ROOT / "DOCS/WORKING_NOTES/5364-compiler-profile-screen-20270101.csv").open() as stream:
         for row in csv.DictReader(stream):
             if row["profile"] == "control":
                 profiles[row["function"]] = row["source"], int(row["compile_index"])
-    with (ROOT / "DOCS/WORKING_NOTES/5418-large-ido-profiles-20270101.csv").open() as stream:
-        for row in csv.DictReader(stream):
-            profiles[row["function"]] = row["source"], int(row["compile_index"])
+    for file in ("5418-large-ido-profiles-20270101.csv", "5420-length-edit-profiles-20270101.csv"):
+        with (ROOT / "DOCS/WORKING_NOTES" / file).open() as stream:
+            for row in csv.DictReader(stream):
+                profiles[row["function"]] = row["source"], int(row["compile_index"])
     profiles["func_15169070"] = "src/game_1944C0.c", 0
     profiles["func_1500E5C0"] = "src/game_3BA70.c", 0
     profiles["func_1505DADC"] = "src/game_83300.c", 0
@@ -150,21 +205,26 @@ def jobs(selected, all_fixed=False):
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         for row in csv.DictReader(stream):
             groups.setdefault(row["function"], []).append(row)
-    groups = {name: rows for name, rows in groups.items()
-              if (name in selected if selected else all_fixed or len(rows) <= 12)
-              and all(not parse_optional_bool(r["omit"]) and not r["insert_after"] for r in rows)}
-    if set(selected) - groups.keys():
-        raise ValueError("Expected a guarded function without length edits")
+    if selected:
+        groups = {name: groups[name] for name in selected}
+    else:
+        groups = {name: rows for name, rows in groups.items()
+                  if has_length_edits(rows) == length_edits
+                  and (length_edits or all_fixed or len(rows) <= 12)}
     if not groups:
         return
     targets = set()
     for rows in groups.values():
         unit = rows[0]["filename"]
-        folder = "game/" if unit.startswith("generated_") else ""
+        folder = "game/" if unit == "entrypoint" or unit.startswith("generated_") else ""
         if unit.startswith("gu"):
             folder = "libultra/gu/"
         if unit == "initialize":
             folder = "libultra/os/"
+        if unit in ("n_csplayer", "init_15550"):
+            folder = "libultra/audio/"
+        if unit == "xlitob":
+            folder = "libultra/libc/"
         targets.add(f"build/src/{folder}{unit}.c.o")
     plan = subprocess.check_output(["make", "-Bn", *sorted(targets)], cwd=GAME, text=True)
     commands = {}
@@ -189,12 +249,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("functions", nargs="*")
     parser.add_argument("-j", type=int, default=5)
-    parser.add_argument("--all-fixed", action="store_true",
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--length-edits", action="store_true",
+                      help="screen groups with inserted or omitted words")
+    mode.add_argument("--all-fixed", action="store_true",
                         help="include all fixed-size groups with qualified owner profiles")
     args = parser.parse_args()
-    if args.all_fixed and args.functions:
-        parser.error("choose --all-fixed or a list of functions")
-    queue = list(jobs(args.functions, args.all_fixed))
+    if (args.all_fixed or args.length_edits) and args.functions:
+        parser.error("choose a group mode or a list of functions")
+    queue = list(jobs(args.functions, args.all_fixed, args.length_edits))
     with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
         base = Path(tmp)
         setup(base)

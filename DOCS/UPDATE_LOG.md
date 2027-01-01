@@ -1,5 +1,10 @@
 # Update Log
 
+## Length-aware compiler replay - 2027-01-01
+
+[Note 5420](WORKING_NOTES/5420-length-edit-profiles-20270101.md) covers the last 274 guarded routines. Direct compilation
+identified five candidates for reducing guard rows, led by the resource cache sweep.
+
 ## Multiline window text - 2027-01-01
 
 [Note 5419](WORKING_NOTES/5419-game-multiline-window-20270101.md) reduces func_1516C934 from 60 guards to 58.

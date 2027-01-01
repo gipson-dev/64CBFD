@@ -1,0 +1,52 @@
+"""Run under the same Python environment as screen-ido-passes.py."""
+from pathlib import Path
+import random
+import runpy
+import unittest
+
+screen = runpy.run_path(str(Path(__file__).with_name("screen-ido-passes.py")))
+
+
+def reference(left, right):
+    previous = list(range(len(right) + 1))
+    for i, a in enumerate(left, 1):
+        current = [i]
+        for j, b in enumerate(right, 1):
+            current.append(min(previous[j] + 1, current[-1] + 1, previous[j-1] + (a != b)))
+        previous = current
+    return previous[-1]
+
+
+class ReplayTests(unittest.TestCase):
+    def test_distance(self):
+        rng = random.Random(5420)
+        tokens = [(1, ()), (2, ()), (1, (("R_MIPS_26", "callee"),))]
+        for size in (0, 1, 3, 31, 64, 65, 127, 257):
+            target = rng.choices(tokens, k=size)
+            score = screen["edit_score"](target)
+            self.assertEqual(score(target), 0)
+            for length in (0, 1, 19, 65, 129):
+                raw = rng.choices(tokens, k=length)
+                self.assertEqual(score(raw), reference(target, raw))
+
+    def test_projection(self):
+        refs = screen["signature"]({"expected": "1", "expected_relocations": "R_MIPS_26:callee"},
+                                   "expected")[1]
+        raw = [(1, refs), (2, ()), (3, refs), (4, ())]
+        first = dict(offset="0", expected="1", replacement="5", expected_relocations="",
+                     replacement_relocations="", insert_after="6",
+                     insert_after_relocations="R_MIPS_26:callee", omit="false")
+        omit = dict(first, offset="4", expected="2", omit="true", insert_after="",
+                    insert_after_relocations="")
+        clear = dict(omit, offset="8", expected="3", omit="false",
+                     expected_relocations="R_MIPS_26:callee", replacement_relocations="-")
+        project = screen["edited_body"]
+        self.assertEqual(project(raw, [clear, first, omit], "test"),
+                         [(5, refs), (6, refs), (5, ()), (4, ())])
+        for change in (dict(expected="7"), dict(expected_relocations="-"), dict(offset="2")):
+            with self.assertRaises(AssertionError):
+                project(raw, [dict(first, **change)], "test")
+
+
+if __name__ == "__main__":
+    unittest.main()
