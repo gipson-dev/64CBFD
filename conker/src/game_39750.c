@@ -365,6 +365,9 @@ void func_1500DE88(u8 *region, f32 density) {
             sample = EFFECT_SAMPLE();
             tmp.y = tmp.centerY = sample * (1.0f / 65535.0f) * (span * 0.5f) + (tmp.bottom + span * 0.25f);
             upper = fabsf(tmp.centerY - tmp.top);
+#if defined(__sgi) && !defined(__GNUC__)
+measureLowerClearance:
+#endif
             lower = fabsf(tmp.centerY - tmp.bottom);
             span = lower < upper ? lower : upper;
             sample = EFFECT_SAMPLE();

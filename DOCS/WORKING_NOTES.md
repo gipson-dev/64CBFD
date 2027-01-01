@@ -1,5 +1,10 @@
 # Working Notes
 
+## Game region height selection - 2027-01-01
+
+[Note 5369](WORKING_NOTES/5369-game-region-height-20270101.md) removes four guards from func_1500DE88. 80 remain.
+Guard-free C stays at 5,162 of 5,919 (87.21%). The US ledger has 66,830 rows.
+
 ## Init audio task submission - 2027-01-01
 
 [Note 5368](WORKING_NOTES/5368-init-audio-task-stack-20270101.md) removes four guards from func_100095A0. 67 remain.
