@@ -1563,5 +1563,6 @@
 #define func_10001194 runGameStartupThread
 #define func_151B9964 updateRadialSprite
 #define func_10004074 releaseHeapBlock
+#define func_1518D6E0 updateAttachmentEmitter
 
 #endif

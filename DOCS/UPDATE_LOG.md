@@ -1,5 +1,12 @@
 # Update Log
 
+## Game attachment emitter scheduling - 2027-01-01
+
+[Note 5290](WORKING_NOTES/5290-game-attachment-emitter-20270101.md) removes four guards from updateAttachmentEmitter.
+Game has 61,141 rows across 740 functions. The US total is 67,788 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Init heap release scheduling - 2027-01-01
 
 [Note 5289](WORKING_NOTES/5289-init-heap-release-20270101.md) removes one guard from releaseHeapBlock.

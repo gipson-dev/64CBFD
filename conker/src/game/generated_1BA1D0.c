@@ -876,6 +876,10 @@ void func_1518D6E0(Emitter1518 *self) {
                                     f32 c = func_151423D8(yaw - 64);
                                     f32 d = func_151423D8(yaw);
                                     head->offset.x = radius * b * c;
+#if defined(__sgi) && !defined(__GNUC__)
+                                    /* Finish the X store before negating the radius for Y. */
+finishEmitterOffset:
+#endif
                                     head->offset.y = -radius * a;
                                     head->offset.z = radius * b * d;
                                     break;
