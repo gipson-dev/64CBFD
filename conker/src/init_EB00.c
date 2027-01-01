@@ -982,30 +982,30 @@ void func_10010AA8(struct127 *arg0) {
 u16 func_10010BE8(u16 requestedHandle, s32 sound, u16 volume, u8 pan, s16 cents, u8 mix, u8 bus) {
     u16 handle;
     u16 next;
-    struct120 *slot;
     u32 index;
 
     index = requestedHandle & 0xF;
-    slot = &D_800425E0[index];
 
-    if ((slot->unk0 == requestedHandle) && (requestedHandle != 0)) {
-        if ((slot->unk8 != NULL) && (func_100173C4(&slot->unk8) != 0)) {
-            func_10017594(slot->unk8);
-            slot->unk8 = NULL;
+    if ((D_800425E0[index].unk0 == requestedHandle) && (requestedHandle != 0)) {
+        if ((D_800425E0[index].unk8 != NULL) &&
+            (func_100173C4(&D_800425E0[index].unk8) != 0)) {
+            func_10017594(D_800425E0[index].unk8);
+            D_800425E0[index].unk8 = NULL;
         }
     } else {
-        if (((slot->unk8 != NULL) && (func_100173C4(&slot->unk8) != 0)) ||
-            ((slot->unk4 & 0x8000) != 0)) {
+        if (((D_800425E0[index].unk8 != NULL) &&
+            (func_100173C4(&D_800425E0[index].unk8) != 0)) ||
+            ((D_800425E0[index].unk4 & 0x8000) != 0)) {
             index = 0;
-            slot = &D_800425E0[0];
-            if (((slot->unk8 != NULL) && (func_100173C4(&slot->unk8) != 0)) ||
-                ((slot->unk4 & 0x8000) != 0)) {
+            if (((D_800425E0[index].unk8 != NULL) &&
+                (func_100173C4(&D_800425E0[index].unk8) != 0)) ||
+                ((D_800425E0[index].unk4 & 0x8000) != 0)) {
                 /* Slot zero is busy. Check the limit before indexing the next slot. */
 advanceSlot:
                 if (++index >= 16) goto scanComplete;
-                slot = &D_800425E0[index];
-                if (((slot->unk8 != NULL) && (func_100173C4(&slot->unk8) != 0)) ||
-                    ((slot->unk4 & 0x8000) != 0)) {
+                if (((D_800425E0[index].unk8 != NULL) &&
+                    (func_100173C4(&D_800425E0[index].unk8) != 0)) ||
+                    ((D_800425E0[index].unk4 & 0x8000) != 0)) {
                     goto advanceSlot;
                 }
             }
@@ -1028,17 +1028,16 @@ scanComplete:
         return 0;
     }
 
-    slot = &D_800425E0[index];
-    handle = slot->unk2;
+    handle = D_800425E0[index].unk2;
     next = handle + 0x10;
-    slot->unk0 = handle;
+    D_800425E0[index].unk0 = handle;
     if (next < 0x10) {
         next += 0x10;
     }
-    slot->unk2 = next;
-    slot->unk4 = sound;
-    if (slot->unk8 != NULL) {
-        slot->unk8->unk54 = 5;
+    D_800425E0[index].unk2 = next;
+    D_800425E0[index].unk4 = sound;
+    if (D_800425E0[index].unk8 != NULL) {
+        D_800425E0[index].unk8->unk54 = 5;
     }
 
     if (((mix & 0x7F) + (u8)D_80041FD8) < 0x80) {
@@ -1048,7 +1047,7 @@ scanComplete:
     }
 
     func_10017438((void *)D_8003E368, (s16)(sound & 0x7FFF), volume, pan,
-                  alCents2Ratio(cents), mix, bus, &slot->unk8);
+                  alCents2Ratio(cents), mix, bus, &D_800425E0[index].unk8);
 done:
     return handle;
 }

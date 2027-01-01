@@ -1,5 +1,12 @@
 # Working Notes
 
+## Init sound slot direct match - 2027-01-01
+
+[Note 5319](WORKING_NOTES/5319-init-sound-slot-direct-20270101.md) removes the last two guards from allocateSoundSlot.
+Init has 6,573 rows across 46 functions. The US total is 67,579 rows
+across 786 functions. All 5,919 converted functions match, including
+5,133 that need no guards.
+
 ## Init sound slot scan - 2027-01-01
 
 [Note 5318](WORKING_NOTES/5318-init-sound-slot-scan-20270101.md) removes 56 guards from allocateSoundSlot.
