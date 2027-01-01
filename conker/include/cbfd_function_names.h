@@ -42,6 +42,7 @@
 #define func_151A7D6C drawCameraFacingStrip
 #define func_150B963C updateCachedTargetImpact
 #define func_1519B4B8 drawViewFacingTrailStrip
+#define func_1519C56C buildViewFacingInterpolatedQuad
 #define func_1519A9A4 updateTrailSegmentsAndEmitChildren
 #define func_15199A10 updateParticleRingState
 #define func_15199C34 updateAttachedTrailFeed

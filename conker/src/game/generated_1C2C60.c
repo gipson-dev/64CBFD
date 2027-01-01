@@ -3081,7 +3081,6 @@ Vtx *func_1519C56C(u8 *actor, s16 view) {
     struct17 closest;
     f32 parameter, magnitude;
     u8 fresh;
-    f32 scale;
 
     func_151D5D60(actor + 0x100, view, 0x40, &cursor, &fresh);
     first = cursor;
@@ -3114,7 +3113,7 @@ Vtx *func_1519C56C(u8 *actor, s16 view) {
     offset.unk8 = delta.unk0 * ray.unk4 - ray.unk0 * delta.unk4;
     magnitude = offset.unk0 * offset.unk0 + offset.unk4 * offset.unk4 + offset.unk8 * offset.unk8;
     if (magnitude != 0.0f) {
-        scale = *(f32 *)(actor + 0x2C) / sqrtf(magnitude);
+        f32 scale = *(f32 *)(actor + 0x2C) / sqrtf(magnitude);
         offset.unk0 *= scale;
         offset.unk4 *= scale;
         offset.unk8 *= scale;

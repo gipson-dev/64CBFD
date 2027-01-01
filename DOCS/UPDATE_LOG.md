@@ -1,5 +1,12 @@
 # Update Log
 
+## Game interpolated quad - 2027-01-01
+
+[Note 5323](WORKING_NOTES/5323-game-interpolated-quad-direct-20270101.md) removes the final four guards from buildViewFacingInterpolatedQuad.
+Game has 60,988 rows across 735 functions. The US total is 67,561 rows
+across 781 functions. All 5,919 converted functions match, including
+5,138 that need no guards.
+
 ## Game four-head lookup - 2027-01-01
 
 [Note 5322](WORKING_NOTES/5322-game-four-head-lookup-direct-20270101.md) removes the final seven guards from findNodeInSelectedColumns.
