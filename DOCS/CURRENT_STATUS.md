@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game projection fade scheduling - 2027-01-01
+
+[Note 5312](WORKING_NOTES/5312-game-projection-fade-20270101.md) removes six guards from queueActorProjection.
+Game has 61,021 rows across 740 functions. The US total is 67,668 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game paired emitter sprite scheduling - 2027-01-01
 
 [Note 5311](WORKING_NOTES/5311-game-paired-emitter-sprite-20270101.md) removes two guards from emitPairedActorEffect.

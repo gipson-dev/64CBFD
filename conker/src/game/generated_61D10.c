@@ -524,6 +524,9 @@ void func_15035808(s32 mode, s32 actorIndex, f32 x, f32 y, f32 z,
     if ((f32)distanceLimit < distance) return;
     factor = 256;
     if ((f32)(distanceLimit - 200) < distance) {
+#if defined(__sgi) && !defined(__GNUC__)
+scaleProjectionFade: ;
+#endif
         factor = (s32)((((f32)distanceLimit - distance) * 256.0f) /
             (f32)(distanceLimit - 200));
     }
@@ -578,6 +581,9 @@ void func_15035808(s32 mode, s32 actorIndex, f32 x, f32 y, f32 z,
                     distanceLimit = 1;
                     if (descriptor->attachment != 0) distanceLimit = descriptor->attachment[0x3F4];
                     if (descriptor->cachedMatrices[D_800BE9C0] == 0) {
+#if defined(__sgi) && !defined(__GNUC__)
+allocateProjectionMatrices: ;
+#endif
                         descriptor->cachedMatrices[D_800BE9C0] = (Mtx *)allocate_memory(distanceLimit << 6, 1, 2, 0);
                     }
                     matrixOutput = descriptor->cachedMatrices[D_800BE9C0];
