@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check the selection pair event against the retail slot, guest model and native harness."""
 import csv
+from unittest.mock import patch
 import shutil
 from pathlib import Path
 import struct
@@ -68,18 +69,19 @@ def verify():
         assert len(raw) == len(fitted) == 224 and refs == bindings == {
             60: [("R_MIPS_26", "func_1516972C")], 200: [("R_MIPS_26", "func_1519F400")]}
         assert list(bound_blob(fitted, bindings)) == list(struct.unpack(">56I", slot))
-        assert len(guards) == 1
-        row = guards[0]
-        assert [int(row[key], 0) for key in ("offset", "expected", "replacement")] == [
-            0x80, 0x546B0014, 0x55630014]
-        assert raw[128:132] == bytes.fromhex("546b0014")
-        assert raw[:128] + bytes.fromhex("55630014") + raw[132:] == fitted
+        assert not guards and raw == fitted
+        assert raw[128:132] == bytes.fromhex("55630014")
 
         source = (GAME / SOURCE).read_text()
         start = source.index("/* Apply a matching selection event")
         body = source[start:source.index("\n}", start) + 2]
         headers = "#include <ultra64.h>\nvoid func_1516972C(u8 *);\nvoid func_1519F400(u8 *);\n"
-        native = oracle.run_native(headers + body)
+        # The old wrong-swap control relied on a removed local identity.
+        variants = oracle.controls(body)
+        variants["wrong_swap"] = body.replace("= first;", "= *(u32 *)(selection + 0x18);")
+        assert len(set(variants.values())) == 9 and body not in variants.values()
+        with patch.object(oracle, "controls", lambda selected: variants):
+            native = oracle.run_native(headers + body)
         assert native["cases"] == 2064 and native["negative_controls"] == 9
         print("native", native, flush=True)
         guest = oracle.run_suite()

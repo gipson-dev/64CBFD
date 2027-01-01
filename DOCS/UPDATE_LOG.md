@@ -1,5 +1,10 @@
 # Update Log
 
+## Game selection pair event - 2027-01-01
+
+[Note 5356](WORKING_NOTES/5356-game-selection-pair-20270101.md) removes the last branch guard from handleSelectionPairEvent.
+The US total falls to 67,036 guard rows. Guard-free C reaches 87.13%.
+
 ## Game tail reference event - 2027-01-01
 
 [Note 5355](WORKING_NOTES/5355-game-tail-reference-20270101.md) removes the last branch guard from handleTailReferenceEvent.

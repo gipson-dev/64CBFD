@@ -546,8 +546,7 @@ void func_1519F400(u8 *selection);
 
 /* Apply a matching selection event or exchange the two indexed choices. */
 void func_15158FA4(u8 *selection, u8 *event, u8 opcode) {
-    s32 first;
-    s32 current;
+    u32 first;
 
     if (opcode == 0) {
         if ((*(s32 *)(selection + 0x18) == *(s32 *)(event + 0)) ||
@@ -555,13 +554,13 @@ void func_15158FA4(u8 *selection, u8 *event, u8 opcode) {
             func_1516972C(selection);
         }
     } else if (opcode == 0x2D) {
-        first = *(s32 *)(event + 0);
-        current = *(s32 *)(selection + 0x18);
-        if (first == current) {
-            *(s32 *)(selection + 0x18) = *(s32 *)(event + 4);
+        /* Match identity bits in order so a duplicate pair takes the first tag. */
+        first = *(u32 *)(event + 0);
+        if (first == *(u32 *)(selection + 0x18)) {
+            *(u32 *)(selection + 0x18) = *(u32 *)(event + 4);
             selection[0x1C] = event[9];
-        } else if (*(s32 *)(event + 4) == current) {
-            *(s32 *)(selection + 0x18) = first;
+        } else if (*(u32 *)(event + 4) == *(u32 *)(selection + 0x18)) {
+            *(u32 *)(selection + 0x18) = first;
             selection[0x1C] = event[8];
             /* Keep the selector store before the branch to the epilogue. */
             goto finish;
