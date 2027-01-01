@@ -1493,7 +1493,7 @@ s32 func_1000E134(s32 arg0) {
 /* Preserve the three independent retail address-materialization lifetimes. */
 extern struct137 D_800419A8_pass2[12];
 extern struct137 D_800419A8_pass3[12];
-extern OSMesgQueue D_80041E58_pass1[3];
+#define D_80041E58_pass1 D_80041E58
 extern OSMesgQueue D_80041E58_pass2[3];
 extern OSMesgQueue D_80041E58_pass3[3];
 #define AUDIO_RECORD_TYPE(id) (*(s32 *)&D_8002B074[id].unk4 & ~0xF0)

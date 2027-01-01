@@ -1,5 +1,12 @@
 # Update Log
 
+## Init audio record end relocation - 2027-01-01
+
+[Note 5316](WORKING_NOTES/5316-init-audio-record-end-20270101.md) removes one relocation guard from cleanAndDispatchAudioRecords.
+Init has 6,646 rows across 47 functions. The US total is 67,652 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game coordinate window scheduling - 2027-01-01
 
 [Note 5315](WORKING_NOTES/5315-game-coordinate-window-20270101.md) removes six guards from gatherSequenceControlPoints.

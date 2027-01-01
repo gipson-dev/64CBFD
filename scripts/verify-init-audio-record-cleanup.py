@@ -25,13 +25,15 @@ def images(raw, fitted, ledger):
     code, refs = payload(raw, NAME)
     output, sites = payload(fitted, NAME)
     assert len(code) == len(output) == 376 and len(refs) == len(sites) == 15
+    assert refs[0x2C] == sites[0x2C] == [("R_MIPS_HI16", "D_80041E58")]
+    assert refs[0x34] == [("R_MIPS_LO16", "D_80041E58")]
     assert code[108:112] == output[108:112] == bytes.fromhex("56c20006")
     assert code[296:300] == output[296:300] == bytes.fromhex("56c20007")
     with ledger.open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
     changes = [i for i in range(0, 376, 4)
                if code[i:i+4] != output[i:i+4] or refs.get(i) != sites.get(i)]
-    assert len(rows) == 21 and changes == [int(r["offset"], 0) for r in rows]
+    assert len(rows) == 20 and changes == [int(r["offset"], 0) for r in rows]
     for pos, row in zip(changes, rows):
         assert row["omit"] == "false" and not row["insert_after"] and not row["insert_after_relocations"]
         for key, data, table in (("expected", code, refs), ("replacement", output, sites)):
@@ -52,7 +54,7 @@ def images(raw, fitted, ledger):
     slot = elf_slot_offset(elf, ENTRY, 376)
     retail = rom[0xE17C:0xE2F4]
     assert struct.pack(">94I", *bound_blob(output, sites, symbols)) == elf[slot:slot+376] == retail
-    for name in ("D_800419A8_pass2", "D_800419A8_pass3", "D_80041E58_pass1",
+    for name in ("D_800419A8_pass2", "D_800419A8_pass3",
                  "D_80041E58_pass2", "D_80041E58_pass3"):
         symbols[name] = symbols[name.split("_pass")[0]]
     return struct.pack(">94I", *bound_blob(code, refs, symbols)), retail
