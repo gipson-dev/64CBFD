@@ -83,5 +83,27 @@ class Boundaries(unittest.TestCase):
         self.assertEqual(first[4], {(0x15000000, "resume", 0x15000008)})
 
 
+class EntryInputs(unittest.TestCase):
+    def inputs(self, *words):
+        audit = runpy.run_path(str(Path(__file__).with_name("audit-assembly-entries.py")))
+        return audit["entry_inputs"](enumerate(words))
+
+    def test_read_before_write(self):
+        # addu t0,t0,a0 uses incoming t0 unless a preceding instruction defines it.
+        self.assertEqual(self.inputs(0x01044021), "r8")
+        self.assertEqual(self.inputs(0x24080003, 0x01044021), "")
+        self.assertEqual(self.inputs(0xAC890000), "r9")
+
+    def test_prefix_stops_before_transfer(self):
+        self.assertEqual(self.inputs(0x0C000400, 0x01044021), "")
+        self.assertEqual(self.inputs(0x03E00008, 0x01044021), "")
+
+    def test_float_sources(self):
+        # add.s f0,f2,f4 and loads into f2 and f4.
+        self.assertEqual(self.inputs(0x46041000), "f2,f4")
+        self.assertEqual(self.inputs(0xC4820000, 0xC4840004, 0x46041000), "")
+        self.assertEqual(self.inputs(0x44841000, 0x46041000), "f4")
+
+
 if __name__ == "__main__":
     unittest.main()

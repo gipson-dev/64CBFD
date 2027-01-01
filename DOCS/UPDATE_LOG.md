@@ -1,5 +1,11 @@
 # Update Log
 
+## Retained assembly review - 2027-01-01
+
+[Note 5349](WORKING_NOTES/5349-assembly-entry-screen-20270101.md) rechecks all 132 retained entries and 69,572 bytes.
+The bitmap routine remains an isolated fitting candidate. No conversion
+or guard counts changed.
+
 ## Init released-node recycler - 2027-01-01
 
 [Note 5348](WORKING_NOTES/5348-init-recycler-direct-20270101.md) removes all eight guards from recycleReleasedResourceNodes.

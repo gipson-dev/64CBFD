@@ -1,0 +1,133 @@
+symbol	section	bytes	screen	reached_bytes	incoming	returns	indirect	machine_ops	trapping_ops	interior_targets	exits	prefix_inputs	previous_class
+func_10001000	init	80	control	56	0	0	1	0	2				retain-init
+func_100038E0	init	44	inspect	44	0	1	0	0	0				review-mmio
+func_10005AB0	init	84	machine	84	0	0	1	6	0				retain-init
+func_10005B04	init	220	machine	220	2	1	0	2	0				retain-init
+func_10005BE0	init	76	inspect	76	4	1	0	0	0				review-bitmap
+func_10005C2C	init	1484	machine	1484	0	1	0	32	0		100061F0-jump-1000777C		retain-init
+func_100061F8	init	72	machine	60	3	1	0	7	1				retain-init
+func_10006240	init	28	inspect	28	6	1	0	0	0				shared-decoder
+func_1000625C	init	208	inspect	208	2	1	0	0	0				shared-decoder
+func_1000632C	init	84	inspect	84	1	1	0	0	0				shared-decoder
+func_10006380	init	164	inspect	164	1	1	0	0	0				shared-decoder
+func_10006424	init	1028	inspect	1028	1	1	0	0	0				shared-decoder
+func_10006828	init	260	registers	260	1	2	0	0	0			f16,f17,f18	shared-decoder
+func_1000692C	init	64	inspect	64	1	1	0	0	0				shared-decoder
+func_1000696C	init	1172	inspect	1164	5	2	0	0	0				shared-decoder
+func_10006E00	init	668	registers	668	2	2	0	0	0			f16,f17,f18	shared-decoder
+func_1000709C	init	308	inspect	300	1	1	0	0	0				shared-decoder
+func_100071D0	init	1512	machine	76	1	0	1	1	0	1000777C	100077B0-jump-10007A38		retain-init
+func_100077B8	init	544	machine	488	7	0	3	2	0	100078B4	100079D0-jump-10007A38		retain-init
+func_100079D8	init	76	inspect	76	8	1	0	0	0				retain-init
+func_10007A24	init	20	inspect	20	7	1	0	0	0				retain-init
+func_10007A38	init	448	machine	448	4	0	1	4	0				retain-init
+__osCleanupThread	init	124	control	124	0	1	1	0	1				shared-diagnostics
+func_10007C74	init	80	control	80	9	0	1	0	4				shared-diagnostics
+func_10007CC4	init	100	control	100	6	0	1	0	3				shared-diagnostics
+func_10007D28	init	120	registers	120	2	1	0	0	0			r10,r11,r12,r9	shared-diagnostics
+func_10007DA0	init	12	machine	4	3	0	1	1	0				retain-init
+func_10007DAC	init	884	machine	876	1	2	0	1	10				shared-diagnostics
+osMapTLBRdb	init	96	machine	88	1	1	0	8	0				retain-init
+bzero	init	160	inspect	156	125	1	0	0	0				retain-init
+__osSetSR	init	16	machine	16	2	1	0	1	0				retain-init
+__osGetSR	init	16	machine	12	2	1	0	1	0				retain-init
+__osSetFpcCsr	init	16	machine	16	2	1	0	2	0				retain-init
+osInvalICache	init	128	machine	116	4	2	0	2	0				retain-init
+osInvalDCache	init	176	machine	172	11	2	0	4	0				retain-init
+__osDisableInt	init	32	machine	32	28	1	0	2	0				retain-init
+__osRestoreInt	init	32	machine	28	32	1	0	2	0				retain-init
+bcopy	init	784	trapping	756	52	2	0	0	3				retain-init
+osWritebackDCache	init	128	machine	116	9	2	0	2	0				retain-init
+osGetCount	init	16	machine	12	99	1	0	1	0				retain-init
+osSetIntMask	init	160	machine	160	40	1	0	2	0				retain-init
+osWritebackDCacheAll	init	48	machine	40	14	1	0	1	0				retain-init
+osUnmapTLB	init	64	machine	60	2	1	0	7	0				retain-init
+osMapTLB	init	192	machine	180	1	1	0	11	0				retain-init
+sqrtf	init	16	inspect	8	12	1	0	0	0				retain-init
+__osProbeTLB	init	192	machine	184	1	1	0	9	3				retain-init
+__osSetCompare	init	16	machine	12	2	1	0	1	0				retain-init
+func_150183D0	game	304	inspect	304	1	1	0	0	0				frame-candidate
+func_15018500	game	464	control	456	1	0	1	0	0				review-exit
+func_15044660	game	624	inspect	620	1	1	0	0	0				frame-candidate
+func_150538CC	game	4108	control	3648	0	1	1	0	0				frame-candidate
+func_1505C7D8	game	2124	inspect	2112	6	1	0	0	0				frame-candidate
+func_150A3A70	game	1364	boundary	1364	13	3	0	0	15	150A3BAC,150A3F5C,150A3FBC	150A3A78-branch-150A4A94		review-entry
+func_150A3FC4	game	1052	boundary	1052	10	2	0	0	15	150A43D8	150A404C-branch-150A3FBC,150A405C-branch-150A3FBC		review-entry
+func_150A43E0	game	272	boundary	272	8	0	0	0	0		150A43E4-branch-150A43D8,150A4460-branch-150A3F5C,150A44E8-jump-150A3BAC		review-exit
+func_150A44F0	game	1556	boundary	1556	14	2	0	0	3	150A49F4,150A4A94	150A4AF4-branch-150A3F5C,150A4AFC-jump-150A3BAC		review-entry
+func_150A4B04	game	1180	inspect	1180	1	1	0	0	0				frame-candidate
+func_150A4FA0	game	288	boundary	276	3	1	0	0	0		150A5078-jump-150A3BAC		leaf-review
+func_150A50C0	game	156	boundary	156	2	0	0	0	0		150A5154-jump-150A5174		review-exit
+func_150A515C	game	540	boundary	540	1	1	0	0	0	150A5174			review-entry
+func_150A5378	game	912	boundary	908	1	0	0	0	0		150A5700-jump-150A579C		review-exit
+func_150A5708	game	288	boundary	288	15	0	0	0	0	150A579C	150A57B0-branch-150A593C,150A57C8-branch-150A59B8,150A57D0-branch-150A59EC,150A57D8-branch-150A5948,150A57E0-branch-150A595C,150A57E8-branch-150A5978,150A57F0-branch-150A5994,150A57F8-branch-150A5A20,150A5800-branch-150A5A40,150A5818-branch-150A5A48	r9	review-exit
+func_150A5828	game	656	boundary	656	13	2	0	0	0	150A593C,150A5948,150A595C,150A5978,150A5994,150A59B8,150A59EC,150A5A20,150A5A40,150A5A48	150A5940-jump-150A579C,150A5954-jump-150A579C,150A5964-branch-150A579C,150A5970-jump-150A579C,150A5980-branch-150A579C,150A598C-jump-150A579C,150A59A0-branch-150A579C,150A59A8-jump-150A579C,150A59B0-jump-150A579C,150A59E4-jump-150A579C,150A5A18-jump-150A579C,150A5A2C-branch-150A579C,150A5A38-jump-150A579C,150A5A40-jump-150A579C	r12	review-entry
+func_150A5AB8	game	216	registers	204	8	1	0	0	0			f2,f4,f6,f8,r10,r8,r9	leaf-review
+func_150A5B90	game	692	trapping	692	1	1	0	0	4				handwritten-marker
+func_150A5E44	game	760	trapping	760	1	1	0	0	4				handwritten-marker
+func_150A613C	game	212	registers	212	6	1	0	0	0			f19,r12	review-registers
+func_150A6210	game	324	boundary	324	1	0	0	0	0		150A6344-jump-150A6354,150A634C-jump-150A6354		review-registers
+func_150A6354	game	12	boundary	12	2	1	0	0	0			r9	shared-control
+func_150A6360	game	360	boundary	360	8	2	0	0	0	150A64C0			review-registers
+func_150A6538	game	48	inspect	48	0	1	0	0	0				shared-control
+func_150A6568	game	504	boundary	504	4	1	0	0	0		150A6578-branch-150A64C0		review-registers
+func_150A6860	game	1856	inspect	1848	0	1	0	0	0				frame-candidate
+func_150A6FA0	game	288	trapping	288	1	1	0	0	10				handwritten-marker
+func_150A70C0	game	264	trapping	264	1	1	0	0	10				handwritten-marker
+func_150A71C8	game	408	trapping	408	1	1	0	0	13				handwritten-marker
+func_150A7360	game	444	trapping	444	1	1	0	0	13				handwritten-marker
+func_150A751C	game	468	boundary	260	1	1	0	0	3		150A75B4-jump-150A76F0		handwritten-marker
+func_150A76F0	game	128	boundary	116	1	0	4	0	7			r12	handwritten-marker
+func_150A7770	game	32	trapping	28	0	1	0	0	2				handwritten-marker
+guMtxF2L	game	464	inspect	460	37	1	0	0	0				review-registers
+func_150A7960	game	160	boundary	160	87	1	0	0	0				review-registers
+func_150A7A00	game	20	boundary	20	6	0	0	0	0		150A7A0C-jump-150A7960		shared-control
+func_150A7A14	game	52	control	52	0	0	1	0	0			f0,f2,f4	shared-control
+func_150A7A48	game	312	inspect	304	40	1	0	0	0				review-registers
+func_150A7DF0	game	608	inspect	600	5	1	0	0	0				frame-candidate
+func_150A8050	game	336	inspect	332	71	1	0	0	0				review-registers
+func_150A81A0	game	48	boundary	48	1	1	0	0	0				review-registers
+func_150A81D0	game	1864	boundary	1864	2	0	0	0	0		150A81FC-branch-150A81A0,150A83D0-branch-150A9000,150A8874-jump-150A9400		review-registers
+func_150A8918	game	256	boundary	256	3	1	0	0	0	150A8A00	150A8A10-jump-150A8B00	r11	review-registers
+func_150A8A18	game	2756	boundary	2756	6	1	0	0	4	150A8B00,150A9000,150A9400	150A8AF8-branch-150A8A00,150A94D4-jump-150A956C	r8,r9	handwritten-marker
+func_150A94DC	game	1192	boundary	1192	1	1	1	0	0	150A956C			review-registers
+func_150A9984	game	392	inspect	392	2	1	0	0	0				review-registers
+func_150A9B0C	game	308	control	304	5	0	1	0	0				review-registers
+D_150A9C40	game	2192	boundary	2192	7	1	0	0	3	150AA470		r11,r12,r13,r8	mixed-code-data
+func_150AA4D0	game	216	registers	216	6	1	0	0	0			f0,f1,f3,f4	review-registers
+func_150AA5A8	game	156	registers	156	6	1	0	0	0			f0,f1,f2,f3,f4,f5	review-registers
+func_150AA644	game	52	control	52	6	0	1	0	0			f10,f11,f6,f7,f8,f9	review-registers
+func_150AA678	game	256	control	256	6	0	1	0	0				review-registers
+func_150AA778	game	156	registers	156	3	1	0	0	0			f10,f11,f18,f3,f4,f5,f6,f7,f8,f9	review-registers
+func_150AA814	game	396	control	376	8	0	2	0	0				mixed-code-data
+func_150AA9A0	game	128	inspect	128	14	1	0	0	0				review-registers
+func_150AAA20	game	888	control	888	0	0	2	0	0				review-registers
+func_150AAD98	game	1112	control	1104	1	0	2	0	0				review-registers
+func_150AB1F0	game	2864	boundary	540	2	0	1	0	1	150AB228	150AB320-branch-150AC2D8,150AB39C-jump-150AC2D8		review-exit
+func_150ABD20	game	1188	trapping	460	0	2	0	0	1			f19	review-entry
+func_150AC1C4	game	384	boundary	312	3	1	1	0	4	150AC2D8		f18,f6,f7,f8	review-entry
+func_150AC344	game	160	registers	160	0	1	0	0	0			f18,f19,r8	leaf-review
+func_150AC3E4	game	1484	boundary	156	1	1	0	0	0		150AC478-jump-150AB228		review-abi
+func_150AC9B0	game	16	boundary	8	0	0	0	0	0		150AC9B0-jump-150AC2D8		shared-control
+func_150AC9C0	game	2468	trapping	2468	27	1	0	0	1				handwritten-marker
+func_150AD364	game	1036	registers	1024	2	1	0	0	0			f0,r10	leaf-review
+func_150AD770	game	16	machine	4	11	0	1	1	0				syscall
+func_150AD780	game	12	boundary	12	35	0	0	0	0		150AD788-fallthrough-150AD78C		shared-control
+func_150AD78C	game	292	boundary	280	46	1	0	0	0				shared-control
+func_150AD8B0	game	240	boundary	224	30	4	0	0	6	150AD900,150AD930,150AD960			review-entry
+func_150AD9A0	game	128	trapping	128	12	1	0	0	5				handwritten-marker
+func_150ADA20	game	72	inspect	72	2033	1	0	0	0				retain-handwritten
+func_150ADA68	game	100	inspect	100	1453	1	0	0	0				retain-handwritten
+func_150ADACC	game	36	inspect	24	1	1	0	0	0				retain-handwritten
+func_150ADAF0	game	1936	boundary	236	6	1	1	0	0	150AE0AC			handwritten-marker
+func_150AE280	game	32	boundary	24	0	0	0	0	0		150AE290-branch-150AE0AC		shared-control
+func_150B1DB0	game	112	trapping	112	1	1	0	0	2				handwritten-marker
+func_150FB4C0	game	1024	trapping	1012	1	1	0	0	1				handwritten-marker
+func_151F8870	game	188	trapping	188	2	2	0	0	13			r8	handwritten-marker
+func_151F892C	game	52	trapping	52	3	1	0	0	4				handwritten-marker
+func_151F8960	game	52	trapping	52	47	1	0	0	3				handwritten-marker
+func_151F8994	game	440	trapping	440	1	1	0	0	21				handwritten-marker
+func_151F8B4C	game	420	trapping	420	1	1	0	0	18				handwritten-marker
+func_151F8CF0	game	3840	inspect	3832	2	1	0	0	0				leaf-review
+func_151F9BF0	game	1344	trapping	1332	2	1	0	0	15				handwritten-marker
+func_16003650	debugger	160	machine	152	1	1	0	6	5				retain-debugger
