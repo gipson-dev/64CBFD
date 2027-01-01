@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Init integer formatter - 2027-01-01
+
+[Note 5341](WORKING_NOTES/5341-init-integer-format-20270101.md) reduces _Litob from 157 guard rows to nine. Init
+retains 6,354 rows across 45 functions. The US total is 67,181 across 769
+functions. Guard-free C remains 5,150 of 5,919 (87.01%).
+
 ## Init audio channel index - 2027-01-01
 
 [Note 5340](WORKING_NOTES/5340-init-channel-index-20270101.md) removes 71 guards. The mixer now matches directly

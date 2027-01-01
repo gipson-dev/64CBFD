@@ -34,6 +34,9 @@ void _Litob(_Pft *px, int code) {
     int i;
     unsigned long long value;
 
+    /* Keep the wide caller ABI. IDO shares the byte conversion across the
+     * format tests when both the assignment and use-site casts are explicit. */
+    code = (unsigned char)code;
     digs = ((unsigned char)code == 'X') ? D_8002BD44 : D_8002BD30;
     base = ((unsigned char)code == 'o') ? 8
         : (((unsigned char)code != 'x' && (unsigned char)code != 'X') ? 10 : 16);
