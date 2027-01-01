@@ -1,5 +1,10 @@
 # Working Notes
 
+## Fixed-size compiler replay - 2027-01-01
+
+[Note 5418](WORKING_NOTES/5418-large-ido-profiles-20270101.md) checks 474 functions across 29,814 alternate runs.
+Fifteen yielded lower scores. The multiline text renderer passed private checks.
+
 ## Type 46 distance update - 2027-01-01
 
 [Note 5417](WORKING_NOTES/5417-game-type46-distance-20270101.md) reduces func_150C5568 from 14 guards to three.

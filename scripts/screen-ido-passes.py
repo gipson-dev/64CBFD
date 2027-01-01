@@ -133,12 +133,17 @@ def screen(base, job):
         return name, scores
 
 
-def jobs(selected):
+def jobs(selected, all_fixed=False):
     profiles = {}
     with (ROOT / "DOCS/WORKING_NOTES/5364-compiler-profile-screen-20270101.csv").open() as stream:
         for row in csv.DictReader(stream):
             if row["profile"] == "control":
                 profiles[row["function"]] = row["source"], int(row["compile_index"])
+    with (ROOT / "DOCS/WORKING_NOTES/5418-large-ido-profiles-20270101.csv").open() as stream:
+        for row in csv.DictReader(stream):
+            profiles[row["function"]] = row["source"], int(row["compile_index"])
+    profiles["func_15169070"] = "src/game_1944C0.c", 0
+    profiles["func_1500E5C0"] = "src/game_3BA70.c", 0
     profiles["func_1505DADC"] = "src/game_83300.c", 0
     profiles["func_150C5568"] = "src/game/generated_F2820.c", 1
     groups = {}
@@ -146,7 +151,7 @@ def jobs(selected):
         for row in csv.DictReader(stream):
             groups.setdefault(row["function"], []).append(row)
     groups = {name: rows for name, rows in groups.items()
-              if (name in selected if selected else len(rows) <= 12)
+              if (name in selected if selected else all_fixed or len(rows) <= 12)
               and all(not parse_optional_bool(r["omit"]) and not r["insert_after"] for r in rows)}
     if set(selected) - groups.keys():
         raise ValueError("Expected a guarded function without length edits")
@@ -158,12 +163,14 @@ def jobs(selected):
         folder = "game/" if unit.startswith("generated_") else ""
         if unit.startswith("gu"):
             folder = "libultra/gu/"
+        if unit == "initialize":
+            folder = "libultra/os/"
         targets.add(f"build/src/{folder}{unit}.c.o")
     plan = subprocess.check_output(["make", "-Bn", *sorted(targets)], cwd=GAME, text=True)
     commands = {}
     for line in plan.splitlines():
         for part in line.split(" && "):
-            if "-o32" in part and " -o " in part:
+            if "/cc -c " in part and " -o " in part:
                 args = shlex.split(part)
                 assert args[-3] == "-o" and args[0].endswith("/cc")
                 commands.setdefault(args[-1].removeprefix("build/"), []).append(args[1:])
@@ -182,8 +189,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("functions", nargs="*")
     parser.add_argument("-j", type=int, default=5)
+    parser.add_argument("--all-fixed", action="store_true",
+                        help="include all fixed-size groups with qualified owner profiles")
     args = parser.parse_args()
-    queue = list(jobs(args.functions))
+    if args.all_fixed and args.functions:
+        parser.error("choose --all-fixed or a list of functions")
+    queue = list(jobs(args.functions, args.all_fixed))
     with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
         base = Path(tmp)
         setup(base)
