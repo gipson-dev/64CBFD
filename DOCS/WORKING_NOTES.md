@@ -1,5 +1,10 @@
 # Working Notes
 
+## IDO pass replay - 2027-01-01
+
+[Note 5416](WORKING_NOTES/5416-ido-pass-screen-20270101.md) identified a three-guard compiler profile for
+func_150C5568 across 12,332 alternate runs. Matching counts are unchanged.
+
 ## Functions with one or two guards - 2027-01-01
 
 [Note 5415](WORKING_NOTES/5415-final-guards-20270101.md) checks 38 fitted functions against the linked ELF
