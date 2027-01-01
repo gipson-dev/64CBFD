@@ -1,5 +1,11 @@
 # Working Notes
 
+## Actor target exclusion - 2027-01-01
+
+[Note 5394](WORKING_NOTES/5394-game-target-excluded-slot-20270101.md) reduces func_1505DADC from 14 guards to nine.
+Guard-free C remains at 5,169 of 5,919 (87.33%). The US ledger has
+66,688 rows across 750 functions.
+
 ## Actor target sight ray - 2027-01-01
 
 [Note 5393](WORKING_NOTES/5393-game-target-sight-ray-20270101.md) reduces func_1505DADC from 28 guards to 14.

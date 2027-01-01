@@ -2769,23 +2769,28 @@ s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, u8 **, void *,
 /* Select a visible target within the horizontal and vertical aim windows. */
 s32 func_1505DADC(struct127 *actor, u16 *outHeading, s32 pitch, u8 excluded, u8 range) {
     u8 i;
-    u8 stunned = 0;
+    u8 stunned;
     u16 heading;
     struct127 *target;
-    f32 closest = D_80099534;
+    f32 closest;
     f32 distance;
     f32 horizontalSquared, height;
-    u8 best = 0xFF;
+    u8 best;
     u8 *surface;
     u32 plane[5];
     f32 x, y, z, hitDistance;
+    s32 excludedSlot;
 
+    excludedSlot = excluded;
+    closest = D_80099534;
+    stunned = 0;
+    best = 0xFF;
     if (excluded == 0xFE) closest = D_80099538;
     for (i = 0; i < 25; i++) {
         target = i + D_800CC2D0;
         if (!target->interaction_state || !target->health ||
             i == (u8)(actor - D_800CC2D0) || !(target->unkF8 & 0x40) ||
-            i == excluded || !target->unk2FA) continue;
+            i == excludedSlot || !target->unk2FA) continue;
 
         distance = func_1505DF10(actor, i, &heading, &horizontalSquared, &height, 0);
         /* An unstunned actor can replace a closer stunned target. */

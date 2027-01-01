@@ -63038,19 +63038,14 @@ game_83300,func_1505E650,0x100,0x10C3001A,0x10C2001A,-,-,Preserve actor animatio
 game_83300,func_1505E650,0x104,0x28617530,0x28417530,-,-,Preserve actor animation register allocation and entry address operand order,,,false
 game_83300,func_1505E650,0x14C,0xAFA80014,0xAFA30014,-,-,Preserve actor animation register allocation and entry address operand order,,,false
 game_83300,func_1505DADC,0x060,0x0000B025,0x0000A025,-,-,Restore target selection saved register allocation,,,false
-game_83300,func_1505DADC,0x064,0x241700FF,0x241E00FF,-,-,Restore target selection saved register allocation,,,false
-game_83300,func_1505DADC,0x06C,0x00E0F025,0x00E0B825,-,-,Restore target selection saved register allocation,,,false
 game_83300,func_1505DADC,0x090,0x2414032C,0x2416032C,-,-,Restore target selection saved register allocation,,,false
 game_83300,func_1505DADC,0x094,0x02340019,0x02360019,-,-,Restore target selection saved register allocation,,,false
 game_83300,func_1505DADC,0x09C,0x01F58021,0x02AF8021,-,-,Add the actor table base before the scaled slot index,,,false
 game_83300,func_1505DADC,0x0C0,0x0114001A,0x0116001A,-,-,Restore target selection saved register allocation,,,false
 game_83300,func_1505DADC,0x0CC,0x16800002,0x16C00002,-,-,Restore target selection saved register allocation,,,false
 game_83300,func_1505DADC,0x0DC,0x16810004,0x16C10004,-,-,Restore target selection saved register allocation,,,false
-game_83300,func_1505DADC,0x108,0x53C2005B,0x52E2005B,-,-,Restore target selection saved register allocation,,,false
 game_83300,func_1505DADC,0x160,0x52C00045,0x52800045,-,-,Restore target selection saved register allocation,,,false
 game_83300,func_1505DADC,0x264,0x92160104,0x92140104,-,-,Restore target selection saved register allocation,,,false
-game_83300,func_1505DADC,0x268,0x323700FF,0x323E00FF,-,-,Restore target selection saved register allocation,,,false
-game_83300,func_1505DADC,0x288,0x02E01025,0x03C01025,-,-,Restore target selection saved register allocation,,,false
 game_83300,func_1505E874,0x140,0x01694021,0x012B4021,-,-,Retain reaction record address operand order,,,false
 game_83300,func_1505E874,0x144,0x010C2021,0x010C1821,-,-,Normalize reaction step and animation register allocation,,,false
 game_83300,func_1505E874,0x148,0x908D000D,0x906D000D,-,-,Normalize reaction step and animation register allocation,,,false
