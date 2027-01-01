@@ -1,5 +1,9 @@
 # Working Notes
 
+## Guarded loop screen - 2027-01-01
+
+[Note 5360](WORKING_NOTES/5360-loop-continue-screen-20270101.md) ranks four leads from 120 loop trials.
+
 ## Game actor-part bursts - 2027-01-01
 
 [Note 5359](WORKING_NOTES/5359-game-actor-parts-direct-20270101.md) removes all 87 guards from four actor-part effects.
