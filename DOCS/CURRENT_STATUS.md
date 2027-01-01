@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game projected quad divisor scheduling - 2027-01-01
+
+[Note 5302](WORKING_NOTES/5302-game-projected-quad-divisor-20270101.md) removes two guards from projectQuadOntoTriangle.
+Game has 61,077 rows across 740 functions. The US total is 67,724 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game orbit offset scheduling - 2027-01-01
 
 [Note 5301](WORKING_NOTES/5301-game-orbit-offset-20270101.md) removes one guard from updateOrbitCamera.

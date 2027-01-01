@@ -1565,5 +1565,6 @@
 #define func_10004074 releaseHeapBlock
 #define func_1518D6E0 updateAttachmentEmitter
 #define func_15082A44 initializeActorFromSpawnRecord
+#define func_151725FC projectQuadOntoTriangle
 
 #endif

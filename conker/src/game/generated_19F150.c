@@ -281,6 +281,10 @@ s32 func_151725FC(Vtx *vertices, void *indirectVertices, f32 x, f32 y, f32 z,
     if (0.0f == divisor) {
         divisor = D_800A7144;
     }
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Resolve the fallback divisor before solving the second axis. */
+solveSecondAxis: ;
+#endif
     rise = slopeX * axis[1][0];
     axis[1][1] = (rise + rise) * span / divisor;
     span = 0.0f == slopeZ ? 0.0f : (axis[1][1] - rise) / slopeZ;
