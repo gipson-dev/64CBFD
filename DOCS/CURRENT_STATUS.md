@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Game activity tile coordinates - 2027-01-01
+
+[Note 5387](WORKING_NOTES/5387-game-activity-tile-coordinates-20270101.md) reduces func_150DF920 from 13 guards to two.
+Guard-free C remains at 5,168 of 5,919 (87.31%). The US ledger has 66,756 rows.
+
 ## Game session reset - 2027-01-01
 
 [Note 5386](WORKING_NOTES/5386-game-session-reset-loop-20270101.md) reduces func_1500E5C0 from 17 guards to 14.

@@ -37,8 +37,8 @@ void func_150DF920(s32 view) {
     u32 upper, word;
     s32 i, selector, effectSlot, cursor;
     struct127 *actor;
-    u32 activeOrLower;
-    s32 opcode;
+    u32 active;
+    s32 opcodeOrLower;
     Gfx *commands;
     f32 x, y, z;
     u8 *fade;
@@ -70,10 +70,9 @@ void func_150DF920(s32 view) {
     }
     /* Keep the list selected after the two actor updates for all three slots. */
     commands = (Gfx *)D_800B0E00[0];
-    fade = D_800D9950;
-    for (i = 0; i < 3; i++, fade++) {
-        activeOrLower = func_150DF8C0(i);
-        if (activeOrLower) {
+    for (fade = D_800D9950, i = 0; i < 3; i++, fade++) {
+        active = func_150DF8C0(i);
+        if (active) {
             if (*fade < 96) {
                 /* The retail fade narrows to a byte before its upper clamp. */
                 *fade = (u32)*fade + (u32)D_800BE9E4;
@@ -86,31 +85,31 @@ void func_150DF920(s32 view) {
         cursor = -1;
         do {
             cursor++;
-            opcode = (commands + cursor)->dma.cmd;
-            while (opcode != setTextureImage && opcode != (s8)G_ENDDL) {
+            opcodeOrLower = (commands + cursor)->dma.cmd;
+            while (opcodeOrLower != setTextureImage && opcodeOrLower != (s8)G_ENDDL) {
                 cursor++;
-                opcode = (commands + cursor)->dma.cmd;
+                opcodeOrLower = (commands + cursor)->dma.cmd;
             }
-            if (opcode == endList) {
+            if (opcodeOrLower == endList) {
                 cursor = -1;
                 break;
             }
         } while (commands[cursor].words.w1 !=
                  0x02000000U + ((u32)i << 24));
         if (cursor != -1) {
-            while ((opcode = (commands + cursor)->dma.cmd) != (s8)G_SETTILESIZE) cursor++;
+            while ((opcodeOrLower = (commands + cursor)->dma.cmd) != (s8)G_SETTILESIZE) cursor++;
             if (cursor != -1) {
-                /* Once activity is tested, reuse its word for the lower tile coordinate. */
-                if (activeOrLower) {
+                /* After finding the tile, reuse the command byte register for its lower coordinate. */
+                if (active) {
                     word = commands[cursor].words.w0;
+                    opcodeOrLower = commands[cursor].words.w0 & 0xFFF;
                     upper = (word >> 12) & 0xFFF;
-                    activeOrLower = word & 0xFFF;
-                    activeOrLower += (*fade / 16) * (u32)D_800BE9E4;
+                    opcodeOrLower += (*fade / 16) * (u32)D_800BE9E4;
                 } else {
-                    upper = activeOrLower = 2;
+                    upper = opcodeOrLower = 2;
                 }
                 commands[cursor].words.w0 = 0xF2000000U |
-                    ((upper & 0xFFF) << 12) | (activeOrLower & 0xFFF);
+                    ((upper & 0xFFF) << 12) | (opcodeOrLower & 0xFFF);
             }
         }
     }
