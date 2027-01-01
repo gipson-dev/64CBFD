@@ -1,5 +1,9 @@
 # Working Notes
 
+## Init and Game compiler trials - 2027-01-01
+
+[Note 5362](WORKING_NOTES/5362-init-and-split-condition-screen-20270101.md) records two Init screens and 22 Game loop comparisons.
+
 ## Game class-6 actor scan - 2027-01-01
 
 [Note 5361](WORKING_NOTES/5361-game-class6-actor-scan-20270101.md) removes 19 of 27 guards from the class-6 actor scan.
