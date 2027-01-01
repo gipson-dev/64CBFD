@@ -693,11 +693,24 @@ advanceTime:
         radius = func_150ADA68() * (size * 500.0f);
         cosine = func_151423D8((u8)(angle - 64));
         offsetX = func_151423D8((u8)angle) * radius;
+        /* These IDO boundaries finish the point before the three velocity stores. */
+#if defined(__sgi) && !defined(__GNUC__)
+setEmissionPoint:
+#endif
         point.unk0 = effect->position.unk0 + offsetX;
         point.unk4 = effect->position.unk4 + -3.5f;
         point.unk8 = effect->position.unk8 + cosine * radius;
+#if defined(__sgi) && !defined(__GNUC__)
+clearVelocityX:
+#endif
         velocity.unk0 = 0.0f;
+#if defined(__sgi) && !defined(__GNUC__)
+clearVelocityY:
+#endif
         velocity.unk4 = 0.0f;
+#if defined(__sgi) && !defined(__GNUC__)
+clearVelocityZ:
+#endif
         velocity.unk8 = 0.0f;
         lifetime = (u32)func_150ADA20() % 51 + 150;
         /* Draw the scale adjustment before the vertical change on every compiler. */

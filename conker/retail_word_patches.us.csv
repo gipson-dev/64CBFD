@@ -62807,11 +62807,6 @@ generated_113D60,func_150E8470,0x174,0xE7A000D8,0xE7A000D8,-,-,Defer the first v
 generated_113D60,func_150E8470,0x1B0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1374,Bind the particle scale multiplier to the retail literal,,,false
 generated_113D60,func_150E8470,0x1B4,0xC43C0004,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1374,Bind the particle scale multiplier to the retail literal,,,false
 generated_113D60,func_150E8470,0x1CC,0x4481A000,0x4481A000,-,-,Group the first velocity clear with the other five clears,0xE7A000D8,-,false
-game_2062D0,func_151DA368,0x1DC,0xE7B800B8,0x46065200,-,-,Schedule the last coordinate before clearing the velocity vector,,,false
-game_2062D0,func_151DA368,0x1E0,0xE7B800BC,0xE7A800CC,-,-,Schedule the last coordinate before clearing the velocity vector,,,false
-game_2062D0,func_151DA368,0x1E4,0x46065200,0xE7B800B8,-,-,Schedule the last coordinate before clearing the velocity vector,,,false
-game_2062D0,func_151DA368,0x1E8,0xE7B800C0,0xE7B800BC,-,-,Schedule the last coordinate before clearing the velocity vector,,,false
-game_2062D0,func_151DA368,0x1F0,0xE7A800CC,0xE7B800C0,-,-,Schedule the last coordinate before clearing the velocity vector,,,false
 game_2062D0,func_151DB5D0,0x298,0xAFA90028,0xAFA90020,-,-,Preserve paired random flag spill and reload at retail stack offset,,,false
 game_2062D0,func_151DB5D0,0x2A8,0x8FA90028,0x8FA90020,-,-,Preserve paired random flag spill and reload at retail stack offset,,,false
 game_2062D0,func_151DB5D0,0x2C8,0x00001025,0x00001825,-,-,Exchange lifetime and oscillation flag registers through their shared OR,,,false

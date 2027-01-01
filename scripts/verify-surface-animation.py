@@ -1,4 +1,4 @@
-"""Verify the surface animation callback's remaining store schedule and linked slot."""
+"""Verify the surface animation callback's direct compiler output and linked slot."""
 import csv
 from pathlib import Path
 import shlex
@@ -27,20 +27,9 @@ def verify(tmp):
     assert refs[0xD0] == [("R_MIPS_26", "func_150ADA68")]
     assert code[0xCC:0xD8] == struct.pack(">III", 0xE6260030, 0x0C000000, 0)
 
-    # Move the Z sum and store ahead of the three velocity clears.
-    raw = struct.unpack(">208I", code)
-    expected = list(raw)
-    offsets = (119, 120, 121, 122, 124)
-    for dst, src in zip(offsets, (121, 124, 119, 120, 122)):
-        expected[dst] = raw[src]
-    assert fitted == struct.pack(">208I", *expected)
+    assert code == fitted
     with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
-        rows = [row for row in csv.DictReader(stream) if row["function"] == NAME]
-    assert [int(row["offset"], 0) for row in rows] == [i * 4 for i in offsets]
-    for row, i in zip(rows, offsets):
-        assert int(row["expected"], 0) == raw[i] != expected[i] == int(row["replacement"], 0)
-        assert row["omit"] == "false" and not row["insert_after"]
-        assert row["expected_relocations"] == row["replacement_relocations"] == "-"
+        assert not any(row["function"] == NAME for row in csv.DictReader(stream))
 
     elf = (GAME / "build/conker.us.elf").read_bytes()
     rom = (GAME / "conker.us.bin").read_bytes()
@@ -49,7 +38,7 @@ def verify(tmp):
         pos = elf_slot_offset(elf, address, size)
         assert elf[pos:pos + size] == rom[offset:offset + size]
     assert struct.unpack_from(">I", rom, 0x22E7B0)[0] == ENTRY
-    print(f"{NAME} verified 208 words, 27 bindings, five scheduled words and callback slot 14")
+    print(f"{NAME} verified 208 words, 27 bindings, zero guards and callback slot 14")
 
 
 if __name__ == "__main__":

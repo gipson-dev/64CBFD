@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Game surface animation - 2027-01-01
+
+[Note 5375](WORKING_NOTES/5375-game-surface-animation-direct-20270101.md) removes the final five guards from func_151DA368.
+Guard-free C reaches 5,165 of 5,919 (87.26%). The US ledger has 66,812 rows.
+
 ## Game terrain scatter addresses - 2027-01-01
 
 [Note 5374](WORKING_NOTES/5374-game-terrain-scatter-addresses-20270101.md) removes three address guards from func_150E42F8.
