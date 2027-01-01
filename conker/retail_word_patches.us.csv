@@ -15829,8 +15829,6 @@ generated_11C2B0,func_150EFA4C,0x114,0x90EE001C,0x90F8001C,-,-,Normalize attachm
 generated_11C2B0,func_150EFA4C,0x118,0x24020001,0x330AFFFD,-,-,Normalize attachment callback register roles and independent schedule,,,false
 generated_11C2B0,func_150EFA4C,0x11c,0x31CFFFFD,0xA0EA001C,-,-,Normalize attachment callback register roles and independent schedule,,,false
 generated_11C2B0,func_150EFA4C,0x120,0xA0EF001C,0x24020001,-,-,Normalize attachment callback register roles and independent schedule,,,false
-generated_49D30,func_150234A4,0xc,0x3C030000,0x3C060000,R_MIPS_HI16:D_800C3D48,R_MIPS_HI16:D_800C3CA0,Normalize keyed record temporary roles and independent opening schedule,,,false
-generated_49D30,func_150234A4,0x10,0x3C060000,0x3C030000,R_MIPS_HI16:D_800C3CA0,R_MIPS_HI16:D_800C3D48,Normalize keyed record temporary roles and independent opening schedule,,,false
 generated_F2820,func_150C5568,0x14,0x31CF0001,0x2401FFFF,-,-,Normalize type46 snapshot schedule and equality operand order,,,false
 generated_F2820,func_150C5568,0x18,0x51E00045,0x31CF0001,-,-,Normalize type46 snapshot schedule and equality operand order,,,false
 generated_F2820,func_150C5568,0x1c,0x8FBF0014,0x51E00044,-,-,Normalize type46 snapshot schedule and equality operand order,,,false

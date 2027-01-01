@@ -76,16 +76,8 @@ def verify():
 
     fitted, bindings = payload(GAME / "build" / (SOURCE + ".o"), NAME)
     assert len(raw) == len(fitted) == 312 and len(refs) == len(bindings) == 13
-    sites = [i for i in range(0, 312, 4)
-             if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert sites == [12, 16] == [int(row["offset"], 0) for row in guards]
-    assert raw[12:20] == fitted[16:20] + fitted[12:16]
-    assert refs[12] == bindings[16] and refs[16] == bindings[12]
-    for offset, row in zip(sites, guards):
-        for key, code, relocs in (("expected", raw, refs), ("replacement", fitted, bindings)):
-            assert int(row[key], 0) == struct.unpack_from(">I", code, offset)[0]
-            assert row[key + "_relocations"] == ":".join(relocs[offset][0])
-        assert row["omit"] == "false" and not row["insert_after"]
+    assert not guards
+    assert (raw, refs) == (fitted, bindings)
     assert bound_blob(fitted, bindings, elf_order=True) == list(struct.unpack(">78I", slot))
     source = (GAME / SOURCE).read_text()
     start = source.index("struct163 *" + NAME + "(u32 key, s32 reset) {")

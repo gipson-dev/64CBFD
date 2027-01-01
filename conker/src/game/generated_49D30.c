@@ -2271,8 +2271,7 @@ struct163 *func_150234A4(u32 key, s32 reset) {
     key++;
     existing = NULL;
     selected = NULL;
-    end = &D_800C3D48;
-    entry = D_800C3CA0;
+    entry = D_800C3CA0; end = &D_800C3D48;
     do {
         if ((u32)(s32)entry->unk0 == key) {
             if (reset && entry->unkC != 0) {

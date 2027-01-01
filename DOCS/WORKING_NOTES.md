@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game keyed resource lookup - 2027-01-01
+
+[Note 5335](WORKING_NOTES/5335-game-keyed-record-direct-20270101.md) removes both guards from findOrClaimResourceRecord.
+Game has 60,859 guard rows across 729 functions. The US total is 67,432 rows
+across 775 functions. All 5,919 converted functions match, including
+5,144 that need no guards.
+
 ## Game linked actor contact direct match - 2027-01-01
 
 [Note 5334](WORKING_NOTES/5334-game-linked-actor-contact-direct-20270101.md) removes the final seven guards from applyLinkedActorContact.
