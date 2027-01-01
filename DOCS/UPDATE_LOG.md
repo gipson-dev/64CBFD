@@ -1,5 +1,10 @@
 # Update Log
 
+## Game tail reference event - 2027-01-01
+
+[Note 5355](WORKING_NOTES/5355-game-tail-reference-20270101.md) removes the last branch guard from handleTailReferenceEvent.
+The US total falls to 67,037 guard rows. Guard-free C reaches 87.11%.
+
 ## Game chapter selector - 2027-01-01
 
 [Note 5354](WORKING_NOTES/5354-game-chapter-state-20270101.md) removes 44 relocation guards from updateChapterSelector.

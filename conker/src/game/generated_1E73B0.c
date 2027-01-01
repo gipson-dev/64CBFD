@@ -219,12 +219,11 @@ void func_151BA468(struct132 *owner, s32 pairAddress, u8 command) {
     typedef u8 (*OwnerBytes)[];
     u8 *packet = (u8 *)pairAddress;
     OffsetReference1E73B0 *link;
-    s32 first, current;
+    s32 first;
     u8 *reference;
 
     link = (OffsetReference1E73B0 *)&(*(OwnerBytes)owner)[*(s32 *)((u8 *)owner + 0x50) + 0xF8];
-    /* Compare the stored identity as a word. Only removal needs its address. */
-    current = link->value;
+    /* Compare unsigned identity bits in packet order. Only removal dereferences the identity. */
     reference = (u8 *)*(u32 *)&link->value;
     if (command == 0) {
         if (*(s32 *)packet == (s32)reference || reference[0x3B] == packet[4]) {
@@ -233,10 +232,10 @@ void func_151BA468(struct132 *owner, s32 pairAddress, u8 command) {
     } else {
         if (command == 0x2D) {
             first = *(s32 *)packet;
-            if (first == current) {
+            if ((u32)first == *(u32 *)&link->value) {
                 link->value = *(s32 *)(packet + 4);
                 link->tag = packet[9];
-            } else if (*(s32 *)(packet + 4) == current) {
+            } else if (*(u32 *)(packet + 4) == *(u32 *)&link->value) {
                 link->value = first;
                 link->tag = packet[8];
             }

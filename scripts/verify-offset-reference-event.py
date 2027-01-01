@@ -56,15 +56,11 @@ def verify():
     fitted, bindings = payload(GAME / "build" / (SOURCE + ".o"), NAME)
     assert len(raw) == len(fitted) == 176
     assert refs == bindings == {80: [("R_MIPS_26", "func_1516972C")]}
-    assert len(guards) == 1
-    row = guards[0]
-    assert [int(row[key], 0) for key in ("offset", "expected", "replacement")] == [
-        0x8C, 0x546C0005, 0x55830005]
+    assert not guards and raw == fitted
     checks.words = list(bound_blob(fitted, bindings))
     checks.raw = list(bound_blob(raw, refs))
-    assert checks.words == checks.truth
-    assert [i for i in range(44) if checks.words[i] != checks.raw[i]] == [35]
-    assert checks.raw[35] == 0x546C0005 and checks.words[35] == 0x55830005
+    assert checks.words == checks.raw == checks.truth
+    assert checks.raw[35] == 0x55830005
 
     source = event.source
     unit = (GAME / SOURCE).read_text()
@@ -77,7 +73,13 @@ def verify():
     with tempfile.TemporaryDirectory() as tmp, patch.dict(source.SELECTED, {NAME: body}), \
             patch.object(source, "caller_owner", lambda text: text):
         checks.out = Path(tmp)
-        checks.test_05_native32_actual_root_parent_release_and_defined_controls()
+        # The historical missing-second control uses the old signed comparison.
+        variants = event.controls()
+        variants["missing_second"] = body.replace(
+            "*(u32 *)(packet + 4) == *(u32 *)&link->value", "0")
+        assert len(set(variants.values())) == len(variants) == 11
+        with patch.object(event, "controls", lambda: variants):
+            checks.test_05_native32_actual_root_parent_release_and_defined_controls()
         print("native", checks.receipt, flush=True)
     checks.test_02_byte_commands_reference_object_tags_offsets_and_aliases()
     checks.test_03_actual_retained_release_chain_late_kind_and_mutation()
