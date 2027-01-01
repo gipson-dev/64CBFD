@@ -40,7 +40,8 @@ def verify(tmp):
         return {line.split()[-1] for line in result.splitlines() if ' T ' in line}
 
     assert compile_symbols(probe) == set(names.values())
-    owners = {'generated_1A7260': ('15179DB0', '1517A1EC', '1517A3A0', '1517AB7C'),
+    owners = {'generated_1A0E60': ('151739B0',),
+              'generated_1A7260': ('15179DB0', '1517A1EC', '1517A3A0', '1517AB7C'),
               'generated_1C2C60': ('15199C34', '1519A9A4', '1519B4B8'),
               'generated_1CA420': ('1519D240', '1519D454'),
               'generated_197120': ('1516A3F4',), 'ground_contact_effect': ('15192358',)}
@@ -57,7 +58,7 @@ def verify(tmp):
         symbols = compile_symbols(GAME/'src/game'/(unit+'.c'), extra)
         for key in keys:
             assert names['func_'+key] in symbols and 'func_'+key not in symbols
-    print(len(names), 'distinct native symbols and', sum(map(len, owners.values())), 'effect definitions verified')
+    print(len(names), 'distinct native symbols and', sum(map(len, owners.values())), 'owner definitions verified')
 
 
 if __name__ == '__main__':

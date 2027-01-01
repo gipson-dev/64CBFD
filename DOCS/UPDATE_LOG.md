@@ -1,5 +1,11 @@
 # Update Log
 
+## Grouped vertex colour blend - 2027-01-01
+
+[Note 5403](WORKING_NOTES/5403-game-vertex-colour-blend-20270101.md) reduces func_151739B0 from 70 guards to 60.
+Guard-free C remains at 5,171 of 5,919 (87.36%). The US ledger has
+66,653 rows across 748 functions.
+
 ## Actor texture frame step - 2027-01-01
 
 [Note 5402](WORKING_NOTES/5402-game-actor-frame-step-20270101.md) reduces func_15061B4C from five guards to four.
