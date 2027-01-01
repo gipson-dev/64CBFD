@@ -46,14 +46,13 @@ def verify():
     assert b"".join(w.to_bytes(4, "big") for w in bound_blob(fitted, bindings, symbols)) == slot
     changed = {i for i in range(0, 380, 4)
                if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)}
-    # The selector cursor restores words 12, 13 and most of the first
-    # two address calculations. Word 84 now needs a register guard.
+    # Separating the byte-clear cursor restores words 42 and 45.
     direct = {*range(14), 15, 16, *range(22, 26), 27, *range(29, 35),
-              67, 68, 69, 80, 81, *range(85, 95)}
+              42, 45, 67, 68, 69, 80, 81, *range(85, 95)}
     assert changed == {4 * i for i in range(95) if i not in direct}
     with (GAME / "retail_word_patches.us.csv").open(newline="") as ledger:
         rows = [r for r in csv.DictReader(ledger) if r["function"] == NAME]
-    assert len(rows) == len(changed) == 53
+    assert len(rows) == len(changed) == 51
     assert changed == {int(r["offset"], 0) for r in rows}
     for row in rows:
         i = int(row["offset"], 0)
@@ -62,7 +61,7 @@ def verify():
         for key, mapping in (("expected", refs), ("replacement", bindings)):
             relocation = ";".join(f"{kind}:{name}" for kind, name in mapping.get(i, []))
             assert row[key + "_relocations"] == (relocation or "-")
-    print("Palette initializer passed caller, symbolic trace, 53 guards and 95 linked words.")
+    print("Palette initializer passed caller, symbolic trace, 51 guards and 95 linked words.")
 
 
 if __name__ == "__main__":

@@ -47,6 +47,10 @@ void func_15000940(s32 unused) {
     second = &D_800A2CEC[(*selectors++) * 3];
     third = &D_800A2D04[(*selectors) * 3];
     secondOut = D_800D9E98;
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Finish selector setup before allocating the byte-clear cursor. */
+preparePaletteClear: ;
+#endif
     zeroByte = D_800D9EB8;
 
     do {

@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game palette clear scheduling - 2027-01-01
+
+[Note 5297](WORKING_NOTES/5297-game-palette-clear-20270101.md) removes two guards from initializePaletteStateRows.
+Game has 61,088 rows across 740 functions. The US total is 67,735 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game spawn player scheduling - 2027-01-01
 
 [Note 5296](WORKING_NOTES/5296-game-spawn-player-20270101.md) removes four guards from initializeActorFromSpawnRecord.
