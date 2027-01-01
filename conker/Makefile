@@ -1204,7 +1204,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: \
 	$(PYTHON) ../tools/$(RETAIL_POOL_CHECK) $@.compact $(literal_objects)
 	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) game_161520 $@.padded.s \
 		--function-object func_15138BC0=$@.effects.compact --function-object func_15138C80=$@.effects.compact --word-patches retail_word_patches.us.csv \
-		--fixed-literal-patches func_15136404 --fixed-literal-patches func_15139D74 --fixed-literal-patches func_1513A6E0 --fixed-literal-patches func_1513ABB8 --fixed-literal-patches func_1513B0F8 --rodata-symbol $(RETAIL_RODATA_SYMBOL) $(literal_objects)
+		--fixed-literal-patches func_15136404 --rodata-symbol $(RETAIL_RODATA_SYMBOL) $(literal_objects)
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $@.effects.compact $@.padded.s $(foreach unit,$(RETAIL_LITERAL_UNITS),$@.$(unit).compact)
 

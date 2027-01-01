@@ -1,5 +1,10 @@
 # Update Log
 
+## Game actor-part bursts - 2027-01-01
+
+[Note 5359](WORKING_NOTES/5359-game-actor-parts-direct-20270101.md) removes all 87 guards from four actor-part effects.
+The US total falls to 66,943 guard rows. Guard-free C reaches 87.19%.
+
 ## Game script packet dispatch - 2027-01-01
 
 [Note 5358](WORKING_NOTES/5358-game-script-packets-20270101.md) removes three guards from each script packet dispatcher.

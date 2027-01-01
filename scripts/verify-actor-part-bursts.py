@@ -1,5 +1,6 @@
 """Verify actor-part literal pools, ordered references and the shared burst packet."""
 from pathlib import Path
+import csv
 import shlex
 import struct
 import subprocess
@@ -28,49 +29,6 @@ UNITS = (
     ('two_part_burst', 'func_1513B0F8', 0x800A49A0, 6, 311, 35),
     ('two_resource_burst', 'func_1513A5E0', 0x800A4960, 4, 64, 13),
 )
-
-# IDO assigns different saved registers for the owner, mask, slot and context.
-# Only the prologue can reorder saves. The saved register/offset pairs stay fixed.
-REGISTER_MAPS = {
-    'func_15139D74': ({21: 30, 22: 21, 23: 22, 30: 23}, 28),
-    'func_1513A6E0': ({21: 30, 22: 21, 23: 22, 30: 23}, 28),
-    'func_1513ABB8': ({22: 30, 23: 22, 30: 23}, 22),
-    'func_1513B0F8': ({21: 22, 22: 21}, 9),
-}
-
-
-def check_registers(name, body, padded, refs):
-    if name not in REGISTER_MAPS:
-        assert body == padded
-        return
-    registers, count = REGISTER_MAPS[name]
-    saves, retail_saves = [], []
-    changed = 0
-    for i, ((raw,), (retail,)) in enumerate(zip(struct.iter_unpack('>I', body),
-                                                struct.iter_unpack('>I', padded))):
-        if raw == retail:
-            continue
-        changed += 1
-        assert i * 4 not in refs
-        op = raw >> 26
-        if i < 12 and raw >> 21 == 0x57D:  # sw ..., offset(sp)
-            saves.append(raw)
-            retail_saves.append(retail)
-            continue
-        if op == 0:
-            assert raw & 63 in (0x21, 0x25)  # addu or or
-            fields = (21, 16, 11)
-        elif op == 0x31:  # lwc1 uses a floating-point destination
-            fields = (21,)
-        else:
-            assert op in (0x0C, 0x23, 0x24, 0x2B)  # andi, lw, lbu, sw
-            fields = (21, 16)
-        for shift in fields:
-            reg = raw >> shift & 31
-            raw ^= (reg ^ registers.get(reg, reg)) << shift
-        assert raw == retail, (name, i)
-    assert changed == count and sorted(saves) == sorted(retail_saves)
-
 
 HARNESS = """
 s32 D_800A4268[2];
@@ -140,6 +98,9 @@ def verify(private=None):
 
     obj = private/'game_161520.o' if private else C/'build/src/game_161520.c.o'
     if not private:
+        with (C/'retail_word_patches.us.csv').open(newline='') as ledger:
+            guarded = {r['function'] for r in csv.DictReader(ledger)}
+        assert guarded.isdisjoint(name for _, name, *_ in UNITS)
         dry = subprocess.check_output(['make', '-nB', obj.relative_to(C)], cwd=C, text=True)
     with tempfile.TemporaryDirectory(dir=C/'build') as temp, (C/'conker.us.bin').open('rb') as rom:
         tmp = Path(temp)
@@ -155,7 +116,7 @@ def verify(private=None):
             body, refs = payload(raw, name)
             padded, bindings = payload(obj, name)
             assert len(body) == len(padded) == words*4 and len(refs) == count
-            check_registers(name, body, padded, refs)
+            assert body == padded, name
             translated = {i: [(k, f'D_{base:08X}' if s == '.rodata' else s) for k, s in rows]
                           for i, rows in refs.items()}
             assert list(translated.items()) == list(bindings.items())

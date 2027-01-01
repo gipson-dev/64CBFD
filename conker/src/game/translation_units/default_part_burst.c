@@ -58,11 +58,10 @@ void func_15139D74(struct102 *source, vertex *point, struct ActorEffectSurface *
         e.first = 12;
         e.last = 21;
         for (i = 0, bit = 1; i < 3; i++, bit <<= 1) {
-            if (D_800A4218[choice] & bit) {
-                e.id = D_800A421C[i];
-                created = func_15132A4C(&e, 3, 255, 1, slot, context);
-                if (created) memcpy(created + 0x170, &tag, 1);
-            }
+            if (!(D_800A4218[choice] & bit)) continue;
+            e.id = D_800A421C[i];
+            created = func_15132A4C(&e, 3, 255, 1, slot, context);
+            if (created) memcpy(created + 0x170, &tag, 1);
         }
     }
     if (!*(void **)((u8 *)source + 0x1D4) || (((u8 *)source)[0x74] & 15) == 15) return;

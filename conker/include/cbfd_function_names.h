@@ -786,6 +786,10 @@
 #define func_151A0E40 submitFixedDebugPacket
 #define func_151A0F28 submitAlternateFixedDebugPacket
 
+#define func_15139D74 emitDefaultActorParts
+#define func_1513A6E0 emitFourActorParts
+#define func_1513ABB8 emitPairedActorParts
+#define func_1513B0F8 emitTwoActorParts
 #define func_1513A48C submitActorPointBurst
 #define func_151DCDE0 submitRaisedPointBurst
 #define func_151254F4 bindCameraTargetAndResetAngles
