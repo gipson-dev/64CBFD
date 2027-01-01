@@ -687,8 +687,8 @@ void func_1501E1B4(s32 slot) {
 void func_1501E400(s32);
 
 /* Catch up an active sequence, rechecking slot zero after each full pass. */
-void func_1501E2F8(s32 slot) {
-    for (;;) {
+/* IDO schedules the table addresses with the saves when the loop starts here. */
+void func_1501E2F8(s32 slot) { for (;;) {
         if (D_800C35EA[slot] != 1) break;
         if (D_800C35B0[slot] < D_800C3640[slot]) break;
         if (D_800C3C8C == 0) {

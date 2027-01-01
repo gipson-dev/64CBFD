@@ -1,5 +1,11 @@
 # Working Notes
 
+## Direct sequence catch-up - 2027-01-01
+
+[Note 5396](WORKING_NOTES/5396-game-sequence-catchup-direct-20270101.md) reduces func_1501E2F8 from 13 guards to zero.
+Guard-free C reached 5,170 of 5,919 (87.35%). The US ledger has
+66,675 rows across 749 functions.
+
 ## Actor target exclusion - 2027-01-01
 
 [Note 5394](WORKING_NOTES/5394-game-target-excluded-slot-20270101.md) reduces func_1505DADC from 14 guards to nine.

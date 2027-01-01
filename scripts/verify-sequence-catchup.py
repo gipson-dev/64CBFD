@@ -32,23 +32,9 @@ def verify(tmp):
     assert len(code) == len(fitted) == 264 and len(refs) == len(bindings) == 14
     assert code[:4] == bytes.fromhex("27bdffc8")
 
-    # Move each instruction with its own binding. All helper calls stay in place.
-    order = [0, 1, 2, 3, 4, 7, 8, 9, 10, 5, 6, 11, 18, 14, 15, 16, 17, 12, 13]
-    order.extend(range(19, 66))
-    assert sorted(order) == list(range(66))
-    assert b"".join(code[4*i:4*i+4] for i in order) == fitted
-    assert {4*i: refs[4*j] for i, j in enumerate(order) if 4*j in refs} == bindings
+    assert code == fitted and refs == bindings
     with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
-        rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
-    assert [int(r["offset"], 0) for r in rows] == [
-        4*i for i, j in enumerate(order) if i != j]
-    for row in rows:
-        pos = int(row["offset"], 0)
-        assert struct.unpack_from(">I", code, pos)[0] == int(row["expected"], 0)
-        assert struct.unpack_from(">I", fitted, pos)[0] == int(row["replacement"], 0)
-        for label, reloc in (("expected", refs), ("replacement", bindings)):
-            value = ";".join(":".join(pair) for pair in reloc.get(pos, ())) or "-"
-            assert row[label + "_relocations"] == value
+        assert not any(r["function"] == NAME for r in csv.DictReader(stream))
 
     rom = (GAME / "conker.us.bin").read_bytes()
     elf = (GAME / "build/conker.us.elf").read_bytes()
@@ -72,17 +58,17 @@ def verify(tmp):
             symbols[key] = 0x80200000 + (i << 16) + low
         raw = bound_blob(code, refs, symbols)
         linked = bound_blob(fitted, bindings, symbols)
-        assert [raw[j] for j in order] == linked
+        assert raw == linked
         for case in (model.Case(), model.Case(slot=1, mode=6), model.Case(flag=255)):
             suite.contract(raw, case, s=symbols)
             suite.contract(linked, case, s=symbols)
-    print("66 words, 13 guards, 576 guest cases, 2048 byte gates and four rebases passed", flush=True)
+    print("66 words, zero guards, 576 guest cases, 2048 byte gates and four rebases passed", flush=True)
     return (GAME / args[-1]).read_text()
 
 
 def native(tmp, source):
     body = re.search(r"^void func_1501E2F8\(s32 slot\) \{.*?^}", source, re.M | re.S)[0]
-    assert body in model.candidate.SELECTED
+    assert body.replace("{ for (;;) {", "{\n    for (;;) {") in model.candidate.SELECTED
     tests = [(body, opt, 0) for opt in ("-O0", "-O2", "-O3")]
     tests.extend((variant, "-O2", 1) for variant in model.controls().values())
     for text, opt, status in tests:
