@@ -140,6 +140,7 @@ def jobs(selected):
             if row["profile"] == "control":
                 profiles[row["function"]] = row["source"], int(row["compile_index"])
     profiles["func_1505DADC"] = "src/game_83300.c", 0
+    profiles["func_150C5568"] = "src/game/generated_F2820.c", 1
     groups = {}
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         for row in csv.DictReader(stream):

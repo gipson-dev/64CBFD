@@ -1,5 +1,11 @@
 # Update Log
 
+## Type 46 distance update - 2027-01-01
+
+[Note 5417](WORKING_NOTES/5417-game-type46-distance-20270101.md) reduces func_150C5568 from 14 guards to three.
+Guard-free C remains at 5,171 of 5,919 (87.36%). The US ledger has
+66,621 rows across 748 functions.
+
 ## IDO pass replay - 2027-01-01
 
 [Note 5416](WORKING_NOTES/5416-ido-pass-screen-20270101.md) identified a three-guard compiler profile for

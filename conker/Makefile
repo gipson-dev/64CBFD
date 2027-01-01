@@ -1086,6 +1086,10 @@ literal_objects = $(foreach unit,$(RETAIL_LITERAL_UNITS),--literal-object $(RETA
 # viMgrMain's function-local retrace counter starts the discarded BSS section.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_vimgr.c.o: private RETAIL_BSS_SYMBOL := D_80037E30
 
+# Only the type 46 updater needs the alternate snapshot schedule.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_F2820.c.o: private RETAIL_PAIRED_FUNCTION := func_150C5568
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_F2820.c.o: private RETAIL_PAIR_FLAGS := -Wab,-nosymregs
+
 $(STANDARD_GENERATED_SLICE_O_FILES): $(BUILD_DIR)/$(SRC_DIR)/game/generated_%.c.o: \
 		$(SRC_DIR)/game/generated_%.c $$(call generated_slice_asm,$$*) ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
 	$(CC) -c -32 $(CFLAGS) $(RETAIL_PRIMARY_FLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<

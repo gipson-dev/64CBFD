@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Type 46 distance update - 2027-01-01
+
+[Note 5417](WORKING_NOTES/5417-game-type46-distance-20270101.md) reduces func_150C5568 from 14 guards to three.
+Guard-free C remains at 5,171 of 5,919 (87.36%). The US ledger has
+66,621 rows across 748 functions.
+
 ## Path coefficient axis loop - 2027-01-01
 
 [Note 5414](WORKING_NOTES/5414-game-path-axis-loop-20270101.md) reduces func_15020388 from 136 guards to 134.
