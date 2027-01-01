@@ -970,16 +970,12 @@ init_EB00,func_10010154,0x1DC,0x01001025,0x01001025,-,-,Preserve the retail allo
 init_8180,func_10008CE8,0x040,0xAFAE0028,0xAFAE0034,-,-,Normalize sequence replacement compiler stack allocation,,,false
 init_8180,func_10008CE8,0x0F4,0x8FAB0028,0x8FAB0034,-,-,Normalize sequence replacement compiler stack allocation,,,false
 init_8180,func_10008CE8,0x198,0x8FAF0028,0x8FAF0034,-,-,Normalize sequence replacement compiler stack allocation,,,false
-init_8F90,func_100095A0,0x020,0xAFA20038,0xAFA2003C,-,-,Normalize audio task submission compiler allocation,,,false
 init_8F90,func_100095A0,0x034,0x8FA70044,0x8FA20044,-,-,Normalize audio task submission compiler allocation,,,false
-init_8F90,func_100095A0,0x038,0x8FA60038,0x8FA6003C,-,-,Normalize audio task submission compiler allocation,,,false
 init_8F90,func_100095A0,0x040,0x10E0000A,0x1040000A,-,-,Normalize audio task submission compiler allocation,,,false
 init_8F90,func_100095A0,0x048,0x84E50008,0x84450008,-,-,Normalize audio task submission compiler allocation,,,false
 init_8F90,func_100095A0,0x04C,0x8CE40004,0x8C440004,-,-,Normalize audio task submission compiler allocation,,,false
-init_8F90,func_100095A0,0x050,0xAFA60038,0xAFA6003C,-,-,Normalize audio task submission compiler allocation,,,false
 init_8F90,func_100095A0,0x060,0xAFAF0028,0xAFAF0030,-,-,Normalize audio task submission compiler allocation,,,false
 init_8F90,func_100095A0,0x064,0x8FA30028,0x8FA30030,-,-,Normalize audio task submission compiler allocation,,,false
-init_8F90,func_100095A0,0x068,0x8FA60038,0x8FA6003C,-,-,Normalize audio task submission compiler allocation,,,false
 init_8F90,func_100095A0,0x0CC,0x3C090000,0x3C080000,R_MIPS_HI16:D_8002AE4C,R_MIPS_HI16:D_8002AE4C,Normalize audio task submission compiler allocation,,,false
 init_8F90,func_100095A0,0x0D4,0x01A67021,0x00CD1021,-,-,Normalize audio task submission compiler allocation,,,false
 init_8F90,func_100095A0,0x0D8,0x31CF1FFF,0x304E1FFF,-,-,Normalize audio task submission compiler allocation,,,false

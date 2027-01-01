@@ -1,5 +1,10 @@
 # Working Notes
 
+## Init audio task submission - 2027-01-01
+
+[Note 5368](WORKING_NOTES/5368-init-audio-task-stack-20270101.md) removes four guards from func_100095A0. 67 remain.
+Guard-free C stays at 5,162 of 5,919 (87.21%). The US ledger has 66,834 rows.
+
 ## Init 64DD interrupt handler - 2027-01-01
 
 [Note 5367](WORKING_NOTES/5367-init-leo-c2-boundary-20270101.md) removes 79 guards from `__osLeoInterrupt`. 38 remain.

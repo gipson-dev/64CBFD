@@ -356,9 +356,9 @@ void func_10009400(s32 unused) {
 }
 
 s32 func_100095A0(struct50 *arg0, struct51 *arg1) {
-    Acmd *commands;
     s32 physical;
     s32 commandCount[3];
+    Acmd *commands;
     s32 samples;
 
     physical = osVirtualToPhysical(arg0->unk0);
@@ -388,8 +388,8 @@ s32 func_100095A0(struct50 *arg0, struct51 *arg1) {
     }
 
     commands = n_alAudioFrame((Acmd *)D_8003E388[D_8002AE4C],
-                              &commandCount[2], (s16 *)physical, arg0->unk8);
-    if (commandCount[2] == 0) {
+                              &commandCount[1], (s16 *)physical, arg0->unk8);
+    if (commandCount[1] == 0) {
         return 0;
     }
 
