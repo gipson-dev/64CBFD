@@ -228,7 +228,6 @@ void *func_1513264C(u8 *descriptor, s32 resource, s32 value,
     s32 i;
     s32 kind;
     s32 pool;
-    s32 remaining;
 
     if (D_800DC63C > 300) {
         return NULL;
@@ -275,9 +274,9 @@ void *func_1513264C(u8 *descriptor, s32 resource, s32 value,
             return NULL;
         }
     } else {
-        node = D_800DC460;
         /* Stop after 100 links even if the resource list cycles. */
-        remaining = 100;
+        s32 remaining = 100;
+        node = D_800DC460;
         if (*(u16 *)(descriptor + 0x56) != node->id) {
             do {
                 remaining--;
@@ -302,9 +301,9 @@ void *func_1513264C(u8 *descriptor, s32 resource, s32 value,
     *(f32 *)(result + 0x138) = 0.0f;
     *(f32 *)(result + 0x13C) = 0.0f;
     *(f32 *)(result + 0x140) = sqrtf(
-        ((*(f32 *)(descriptor + 0x34)) * (*(f32 *)(descriptor + 0x34)) +
-         (*(f32 *)(descriptor + 0x38)) * (*(f32 *)(descriptor + 0x38))) +
-        (*(f32 *)(descriptor + 0x3C)) * (*(f32 *)(descriptor + 0x3C)));
+        (((struct17 *)(descriptor + 0x34))->unk0 * ((struct17 *)(descriptor + 0x34))->unk0 +
+         ((struct17 *)(descriptor + 0x34))->unk4 * ((struct17 *)(descriptor + 0x34))->unk4) +
+        ((struct17 *)(descriptor + 0x34))->unk8 * ((struct17 *)(descriptor + 0x34))->unk8);
     result[0x148] = 0;
     *(f32 *)(result + 0x144) = 1.0f;
     if (state != NULL) {

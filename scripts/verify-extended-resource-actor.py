@@ -23,39 +23,15 @@ def relocations(table, offset):
 
 
 def schedule(raw, refs):
-    """Derive the US lookup and state-copy schedule from the compiler output."""
+    """Check the two independent argument loads and two equality comparisons."""
     words = list(struct.unpack(">256I", raw))
-    order = list(range(256))
-
-    # The likely branch executes the head load only when taken. Retail
-    # branches to that same load and leaves its delay slot empty.
-    assert words[51] >> 26 == 21 and 52 + (words[51] & 0xffff) == 134
-    assert words[52] == words[133] == 0x8CA70000
-    words[51] -= (16 << 26) + 1
-    words[52] = 0
-    order[54], order[55] = 55, 54
-    for i in (137, 143):
+    assert words[54:56] == [0x24070001, 0x24040010]
+    words[54], words[55] = words[55], words[54]
+    for i, expected in ((137, 0x11640007), (143, 0x5583FFFC)):
+        assert words[i] == expected
         diff = ((words[i] >> 21) ^ (words[i] >> 16)) & 31
         words[i] ^= (diff << 21) | (diff << 16)
-
-    # The three descriptor components use rotated floating-point registers.
-    for load, mul, old, new in ((167, 170, 12, 2), (168, 173, 14, 12), (169, 176, 2, 14)):
-        for i, shift in ((load, 16), (mul, 11), (mul, 16)):
-            assert (words[i] >> shift) & 31 == old
-            words[i] += (new - old) << shift
-    assert words[184] == 0x46085000
-    words[184] ^= (2 << 11) | (2 << 16)
-
-    # Move the default constant address to the null path. The copy loop
-    # moves as a unit, so its backward displacement is unchanged.
-    order[177:199] = [179, 183, 181, 184, 185, 186, 187, 180, 177, 182, *range(188, 199), 178]
-    assert 187 + (words[186] & 0xffff) == 199
-    assert 198 + (words[197] & 0xffff) == 206
-    words[186] += 3
-    words[197] += 1
-    assert sorted(order) == list(range(256))
-    return (struct.pack(">256I", *(words[i] for i in order)),
-            {4*j: refs[4*i] for j, i in enumerate(order) if 4*i in refs})
+    return struct.pack(">256I", *words), refs
 
 
 def verify(tmp):
@@ -72,7 +48,7 @@ def verify(tmp):
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [row for row in csv.DictReader(stream) if row["function"] == NAME]
     offsets = [i for i in range(0, 1024, 4) if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert len(offsets) == 34 and offsets == [int(row["offset"], 0) for row in rows]
+    assert len(offsets) == 4 and offsets == [int(row["offset"], 0) for row in rows]
     for i, row in zip(offsets, rows):
         assert row["filename"] == "generated_15F680"
         assert row["expected_relocations"] == relocations(refs, i)
@@ -94,7 +70,7 @@ def verify(tmp):
     for i in sites:
         caller = elf_slot_offset(elf, 0x15000000 + i - 0x2D4B0, 8)
         assert elf[caller:caller+8] == image[i:i+8]
-    print("256 words verified, 34 guards, 26 calls and delay slots")
+    print("256 words verified, 4 guards, 26 calls and delay slots")
 
 
 if __name__ == "__main__":
