@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game coordinate window scheduling - 2027-01-01
+
+[Note 5315](WORKING_NOTES/5315-game-coordinate-window-20270101.md) removes six guards from gatherSequenceControlPoints.
+Game has 61,006 rows across 740 functions. The US total is 67,653 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game segment cache scheduling - 2027-01-01
 
 [Note 5314](WORKING_NOTES/5314-game-segment-cache-20270101.md) removes eight guards from buildSequenceSegmentCache.

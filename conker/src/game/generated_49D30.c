@@ -1086,7 +1086,7 @@ s32 func_1501FFE8(f32 (*matrix)[3], u8 *keys, s32 frame, s32 count) {
         flags |= 8;
         length++;
     }
-    for (current = first; current < first + length; current++, destination++) {
+    for (current = first; current < first + length; destination++, current++) {
         matrix[destination][0] = ((SequenceFrameKey49D30 *)keys)[current].x;
         matrix[destination][1] = ((SequenceFrameKey49D30 *)keys)[current].y;
         matrix[destination][2] = ((SequenceFrameKey49D30 *)keys)[current].z;
