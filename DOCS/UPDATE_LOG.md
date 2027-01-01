@@ -1,5 +1,12 @@
 # Update Log
 
+## Game segment emitter - 2027-01-01
+
+[Note 5327](WORKING_NOTES/5327-game-attached-actor-segments-20270101.md) removes the last 12 guards from emitAttachedActorSegments.
+Game has 60,935 guard rows across 733 functions. The US total is 67,508 rows
+across 779 functions. All 5,919 converted functions match, including
+5,140 that need no guards.
+
 ## Game owner trail - 2027-01-01
 
 [Note 5326](WORKING_NOTES/5326-game-owner-trail-scheduling-20270101.md) removes three guards from updateOwnerAttachmentTrail.

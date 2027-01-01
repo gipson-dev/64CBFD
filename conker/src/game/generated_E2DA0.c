@@ -364,7 +364,6 @@ void func_150B6110(struct260 *record) {
     CompositeEffectPosition firstPoint, secondPoint;
     u8 previousState;
     u8 angle;
-    f32 width;
 
     emitter = &((SegmentRecord150B6110 *)record)->emitter;
     actor = emitter->actor;
@@ -378,12 +377,13 @@ void func_150B6110(struct260 *record) {
         randomValue = func_150ADA68();
         emitter->accumulator += (D_8009FCBC + randomValue * D_8009FCC0) * D_800BE9A4;
         if (emitter->accumulator > 1.0f) {
+            f32 width;
             packet.parameters[0] = 35.0f;
             packet.parameters[1] = 35.0f;
+            packet.zero16 = 0;
             packet.duration = 40;
             packet.step = 4;
             packet.enabled = 3;
-            packet.zero16 = 0;
             packet.count = 7;
             packet.kind = 4;
             packet.mode = 3;
