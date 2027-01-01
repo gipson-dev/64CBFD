@@ -36276,13 +36276,6 @@ game_77AD0,func_15054F74,0x1A8,0xAE1802EC,0xAE0802EC,-,-,Map projected coordinat
 game_77AD0,func_15054F74,0x20C,0x0000C012,0x0000C812,-,-,Map signed heading step registers,,,false
 game_77AD0,func_15054F74,0x210,0x0098C821,0x00994021,-,-,Map signed heading step registers,,,false
 game_77AD0,func_15054F74,0x214,0xA619007A,0xA608007A,-,-,Map signed heading step registers,,,false
-game_77AD0,func_15052F9C,0x144,0x960b007a,0x9602007a,-,-,Normalize linked actor heading register from t3 to v0,,,false
-game_77AD0,func_15052F9C,0x1e0,0x960b007a,0x9602007a,-,-,Normalize linked actor heading register from t3 to v0,,,false
-game_77AD0,func_15052F9C,0x1e8,0x960b007a,0x9602007a,-,-,Normalize linked actor heading register from t3 to v0,,,false
-game_77AD0,func_15052F9C,0x1f4,0x256c4000,0x244c4000,-,-,Normalize linked actor heading register from t3 to v0,,,false
-game_77AD0,func_15052F9C,0x208,0xa48b0076,0xa4820076,-,-,Normalize linked actor heading register from t3 to v0,,,false
-game_77AD0,func_15052F9C,0x210,0xa48b0078,0xa4820078,-,-,Normalize linked actor heading register from t3 to v0,,,false
-game_77AD0,func_15052F9C,0x214,0xa48b007a,0xa482007a,-,-,Normalize linked actor heading register from t3 to v0,,,false
 generated_AEB40,func_15084558,0x03C,0x104100F5,0x104100F6,-,-,Adjust shared resource loop branch,,,false
 generated_AEB40,func_15084558,0x04C,0x51C000F2,0x51C000F3,-,-,Adjust shared resource loop branch,,,false
 generated_AEB40,func_15084558,0x078,0x1B0000E6,0x1B0000E7,-,-,Adjust shared resource loop branch,,,false

@@ -3414,11 +3414,11 @@ void func_15052F9C(struct127 *actor, f32 height, s32 response,
                 }
             }
             /* The linked actor inherits the heading with a signed quarter-turn offset for unk40. */
-            yaw = actor->unk7A;
-            other->unk76 = yaw;
+            other->unk76 = actor->unk7A;
+            yaw = other->unk76;
             other->unk78 = yaw;
             other->unk7A = yaw;
-            other->unk40 = (s16)(other->unk7A + 0x4000) * 0.0054931640625f;
+            other->unk40 = (s16)(yaw + 0x4000) * 0.0054931640625f;
             other->unk31C->unk4E = mode;
             other->unk83 = 0;
             other->disable_run = 0;

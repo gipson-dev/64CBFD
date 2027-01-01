@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game linked actor contact direct match - 2027-01-01
+
+[Note 5334](WORKING_NOTES/5334-game-linked-actor-contact-direct-20270101.md) removes the final seven guards from applyLinkedActorContact.
+Game has 60,861 guard rows across 730 functions. The US total is 67,434 rows
+across 776 functions. All 5,919 converted functions match, including
+5,143 that need no guards.
+
 ## Game linked actor contact - 2027-01-01
 
 [Note 5333](WORKING_NOTES/5333-game-linked-actor-contact-20270101.md) reduces applyLinkedActorContact from 43 guards to seven.
