@@ -1042,14 +1042,14 @@ extern s32 D_800A9270[2];
 
 /* Search selected columns first, scanning both rows before the next column. */
 LookupNode1D92F0 *func_151AE590(u8 key) {
-    LookupNode1D92F0 *node, *next;
+    LookupNode1D92F0 *node;
     u8 outer, row;
 
     for (outer = 0; outer < 2; outer++) {
         for (row = 0; row < 2; row++) {
             node = ((LookupRow1D92F0 *)D_800DCE50)[row].cells[D_800A9270[outer]];
             while (node != NULL) {
-                next = node->next;
+                LookupNode1D92F0 *next = node->next;
                 if (node->key == key) return node;
                 node = next;
             }

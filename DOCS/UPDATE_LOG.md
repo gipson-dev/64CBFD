@@ -1,5 +1,12 @@
 # Update Log
 
+## Game four-head lookup - 2027-01-01
+
+[Note 5322](WORKING_NOTES/5322-game-four-head-lookup-direct-20270101.md) removes the final seven guards from findNodeInSelectedColumns.
+Game has 60,992 rows across 736 functions. The US total is 67,565 rows
+across 782 functions. All 5,919 converted functions match, including
+5,137 that need no guards.
+
 ## Game node chain release - 2027-01-01
 
 [Note 5321](WORKING_NOTES/5321-game-node-chain-release-20270101.md) removes the last three guards from releaseOwnerNodeChain.

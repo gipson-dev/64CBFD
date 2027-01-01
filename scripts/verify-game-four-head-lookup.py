@@ -1,4 +1,4 @@
-"""Qualify the seven remaining branch guards for the four-head lookup."""
+"""Verify the four-head lookup directly from compiler output."""
 import csv
 import shlex
 import struct
@@ -27,15 +27,8 @@ def verify(tmp):
     assert refs == bindings and len(refs) == 4
     with (GAME / 'retail_word_patches.us.csv').open() as f:
         guards = [row for row in csv.DictReader(f) if row['function'] == NAME]
-    words = list(struct.unpack('>43I', code))
-    assert [int(row['offset'], 0) for row in guards] == [92, 108, 112, 124, 128, 136, 152]
-    for row in reversed(guards):
-        i = int(row['offset'], 0) // 4
-        assert words[i] == int(row['expected'], 0)
-        words[i] = int(row['replacement'], 0)
-        if row['insert_after']:
-            words.insert(i+1, int(row['insert_after'], 0))
-    assert struct.pack('>44I', *words) == fitted
+    assert not guards
+    assert len(code) == 176 and code == fitted
     rom = (GAME / 'conker.us.bin').read_bytes()
     elf = (GAME / 'build/conker.us.elf').read_bytes()
     pos = elf_slot_offset(elf, model.source.ENTRY, 176)
