@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game short segment quad - 2027-01-01
+
+[Note 5328](WORKING_NOTES/5328-game-short-segment-quad-20270101.md) removes the last 11 guards from buildShortSegmentQuad.
+Game has 60,924 guard rows across 732 functions. The US total is 67,497 rows
+across 778 functions. All 5,919 converted functions match, including
+5,141 that need no guards.
+
 ## Game segment emitter - 2027-01-01
 
 [Note 5327](WORKING_NOTES/5327-game-attached-actor-segments-20270101.md) removes the last 12 guards from emitAttachedActorSegments.

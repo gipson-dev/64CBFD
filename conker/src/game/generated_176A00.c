@@ -484,9 +484,10 @@ Vtx *func_1514A6A0(u8 *actor, s16 view) {
     Vtx *cursor, *first;
     f32 *camera;
     struct17 end, delta, ray, offset;
-    f32 magnitude, distance, factor;
+    f32 magnitude, distance;
+    f32 endScale;
     u8 fresh;
-    f32 thresholdSquared, startScale, endScale;
+    f32 thresholdSquared, startScale;
 
     func_151D5D60(actor + 0x100, view, 0x40, &cursor, &fresh);
     first = cursor;
@@ -513,6 +514,7 @@ Vtx *func_1514A6A0(u8 *actor, s16 view) {
     distance = delta.unk0 * delta.unk0 + delta.unk4 * delta.unk4 + delta.unk8 * delta.unk8;
     thresholdSquared = *(f32 *)(actor + 0x4C) * *(f32 *)(actor + 0x4C);
     if (distance < thresholdSquared) {
+        f32 factor;
         distance = sqrtf(distance);
         factor = 1.0f - distance / *(f32 *)(actor + 0x4C);
         delta.unk0 += delta.unk0 * factor;
