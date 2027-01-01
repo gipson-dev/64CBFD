@@ -1,5 +1,9 @@
 # Working Notes
 
+## Repeated guard patterns - 2027-01-01
+
+[Note 5357](WORKING_NOTES/5357-repeated-guard-patterns-20270101.md) groups 13 Game functions with six repeated guard patterns.
+
 ## Game selection pair event - 2027-01-01
 
 [Note 5356](WORKING_NOTES/5356-game-selection-pair-20270101.md) removes the last branch guard from handleSelectionPairEvent.
