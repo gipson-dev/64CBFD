@@ -1,5 +1,10 @@
 # Working Notes
 
+## Game actor effect handle - 2027-01-01
+
+[Note 5371](WORKING_NOTES/5371-game-actor-effect-direct-20270101.md) removes the final four guards from func_1502C1A4.
+Guard-free C reaches 5,164 of 5,919 (87.24%). The US ledger has 66,824 rows.
+
 ## Game ground rebound - 2027-01-01
 
 [Note 5370](WORKING_NOTES/5370-game-ground-rebound-direct-20270101.md) removes the final two guards from func_151389A8.

@@ -332,8 +332,8 @@ void func_1502C1A4(void) {
     s32 mode, variant;
     s32 id;
 
-    actor = D_800CC2D0;
-    do {
+    /* Keep the base assignment and loop header together for IDO address scheduling. */
+    actor = D_800CC2D0; do {
         id = actor->active;
         if (id != 0) {
             id = actor->id;
