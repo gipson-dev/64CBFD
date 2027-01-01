@@ -35772,24 +35772,21 @@ generated_FF0E0,func_150D1C30,0x2EC,0x8C4C0014,0x8C4B0014,-,-,Allocate point upd
 generated_FF0E0,func_150D1C30,0x2F0,0xA1940009,0xA1740009,-,-,Allocate point update and visibility registers,,,false
 generated_FF0E0,func_150D1C30,0x300,0x8C4D0014,0x8C4C0014,-,-,Allocate point update and visibility registers,,,false
 generated_FF0E0,func_150D1C30,0x304,0xA1B40009,0xA1940009,-,-,Allocate point update and visibility registers,,,false
-generated_119370,func_150EBEC0,0x0B0,0x93AE0117,0x46105481,-,-,Schedule joint and ray setup,,,false
-generated_119370,func_150EBEC0,0x0B8,0x46105481,0x93A30117,-,-,Schedule joint and ray setup,,,false
-generated_119370,func_150EBEC0,0x0BC,0x3C0F0000,0x46062201,R_MIPS_HI16:D_800A1548,-,Schedule joint and ray setup,,,false
-generated_119370,func_150EBEC0,0x0C0,0x000EC080,0xE7B200F8,-,-,Schedule joint and ray setup,,,false
-generated_119370,func_150EBEC0,0x0C4,0x46062201,0x00036880,-,-,Schedule joint and ray setup,,,false
-generated_119370,func_150EBEC0,0x0C8,0x25EF0000,0x01A36823,R_MIPS_LO16:D_800A1548,-,Schedule joint and ray setup,,,false
-generated_119370,func_150EBEC0,0x0CC,0x3C190000,0xE7A800FC,R_MIPS_HI16:D_800A1518,-,Schedule joint and ray setup,,,false
-generated_119370,func_150EBEC0,0x0D0,0x030EC023,0x3C190000,-,R_MIPS_HI16:D_800A1548,Schedule joint and ray setup,,,false
-generated_119370,func_150EBEC0,0x0D4,0x8FAB0110,0x3C0E0000,-,R_MIPS_HI16:D_800A1518,Schedule joint and ray setup,,,false
-generated_119370,func_150EBEC0,0x0D8,0x0018C080,0x27390000,-,R_MIPS_LO16:D_800A1548,Schedule joint and ray setup,,,false
-generated_119370,func_150EBEC0,0x0DC,0x27390000,0x8FAA0110,R_MIPS_LO16:D_800A1518,-,Schedule joint and ray setup,,,false
-generated_119370,func_150EBEC0,0x0E0,0x01CF1021,0x25CE0000,-,R_MIPS_LO16:D_800A1518,Schedule joint and ray setup,,,false
-generated_119370,func_150EBEC0,0x0E4,0x90490000,0x000D6880,-,-,Schedule joint and ray setup,,,false
-generated_119370,func_150EBEC0,0x0E8,0x27AD00E8,0x00791021,-,-,Schedule joint and ray setup,,,false
-generated_119370,func_150EBEC0,0x0EC,0x03194021,0x90480000,-,-,Schedule joint and ray setup,,,false
-generated_119370,func_150EBEC0,0x0F0,0xE7B200F8,0x01AE7821,-,-,Schedule joint and ray setup,,,false
-generated_119370,func_150EBEC0,0x0F4,0xE7A800FC,0x27B800E8,-,-,Schedule joint and ray setup,,,false
-generated_119370,func_150EBEC0,0x0F8,0xAFAD00C0,0xAFAF00C4,-,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0B8,0x27AD00E8,0x93A30117,-,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0C4,0xAFAD00C0,0x00036880,-,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0C8,0xE7A800FC,0x01A36823,-,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0CC,0x93AE0117,0xE7A800FC,-,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0D0,0x3C0F0000,0x3C190000,R_MIPS_HI16:D_800A1548,R_MIPS_HI16:D_800A1548,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0D4,0x25EF0000,0x3C0E0000,R_MIPS_LO16:D_800A1548,R_MIPS_HI16:D_800A1518,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0D8,0x000EC080,0x27390000,-,R_MIPS_LO16:D_800A1548,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0DC,0x3C190000,0x8FAA0110,R_MIPS_HI16:D_800A1518,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0E0,0x030EC023,0x25CE0000,-,R_MIPS_LO16:D_800A1518,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0E4,0x8FAB0110,0x000D6880,-,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0E8,0x0018C080,0x00791021,-,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0EC,0x27390000,0x90480000,R_MIPS_LO16:D_800A1518,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0F0,0x01CF1021,0x01AE7821,-,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0F4,0x90490000,0x27B800E8,-,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0F8,0x03194021,0xAFAF00C4,-,-,Schedule joint and ray setup,,,false
 generated_119370,func_150EBEC0,0x0FC,0xAFA2008C,0xAFB800C0,-,-,Schedule joint and ray setup,,,false
 generated_119370,func_150EBEC0,0x100,0xAFA800C4,0x8D4B01D4,-,-,Schedule joint and ray setup,,,false
 generated_119370,func_150EBEC0,0x104,0x8D6C01D4,0x00084980,-,-,Schedule joint and ray setup,,,false
@@ -35831,9 +35828,8 @@ generated_119370,func_150EBEC0,0x2DC,0xAFAD0034,0xAFAC0034,-,-,Allocate effect a
 generated_119370,func_150EBEC0,0x30C,0xAFAA0068,0xAFA90068,-,-,Allocate effect arguments and random draw slots,,,false
 generated_119370,func_150EBEC0,0x314,0xAFAC0030,0xAFAB0030,-,-,Allocate effect arguments and random draw slots,,,false
 generated_119370,func_150EBEC0,0x320,0xAFAB0064,0xAFAA0064,-,-,Allocate effect arguments and random draw slots,,,false
-generated_119370,func_150EBEC0,0x324,0x240C0003,0xAFA2010C,-,-,Allocate effect arguments and random draw slots,,,false
-generated_119370,func_150EBEC0,0x328,0x240DFFFF,0x240B0003,-,-,Allocate effect arguments and random draw slots,,,false
-generated_119370,func_150EBEC0,0x32C,0xAFA2010C,0x240CFFFF,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x328,0x240C0003,0x240B0003,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x32C,0x240DFFFF,0x240CFFFF,-,-,Allocate effect arguments and random draw slots,,,false
 generated_119370,func_150EBEC0,0x330,0xA3AC00A4,0xA3AB00A4,-,-,Allocate effect arguments and random draw slots,,,false
 generated_119370,func_150EBEC0,0x338,0xA3AD00A5,0xA3AC00A5,-,-,Allocate effect arguments and random draw slots,,,false
 generated_119370,func_150EBEC0,0x354,0x00007810,0x00006810,-,-,Allocate effect arguments and random draw slots,,,false

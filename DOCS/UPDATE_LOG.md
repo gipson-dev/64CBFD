@@ -1,5 +1,12 @@
 # Update Log
 
+## Game joint ray scheduling - 2027-01-01
+
+[Note 5287](WORKING_NOTES/5287-game-joint-ray-20270101.md) removes four guards from emitJointRayEffects.
+Game has 61,146 rows across 740 functions. The US total is 67,794 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game actor orientation scheduling - 2027-01-01
 
 [Note 5286](WORKING_NOTES/5286-game-actor-orientation-20270101.md) removes four guards from updateActorYawAndPitch.

@@ -58,6 +58,10 @@ void *func_150EBEC0(struct127 *owner, u8 side, u8 channel, s32 context) {
     ray.unk4 -= origin.unk4;
     ray.unk8 -= origin.unk8;
     output = &point;
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Let IDO finish setting up the point output before the joint lookup. */
+selectAttachmentJoint:
+#endif
     joint = &D_800A1548[side];
     input = &D_800A1518[side];
     func_15145EA4(&input, &output, (u8 *)owner->unk1D4 + *joint * 64, 1);
@@ -82,6 +86,10 @@ selectAdjustedRay:
     result = func_151C229C(&point, (vertex *)direction, NULL, NULL, 0, NULL, 130.0f,
         D_800A154C, magnitude.speed * 18.0f + 29.0f, variation.spread * 400.0f + 262.0f, 100.0f, 255,
         (s32)owner, 1, 1, 0, 0, 0, 1, 3, 26, 0.0f, 255, -1, 0, channel, context);
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Start the second effect packet after the first submission. */
+prepareEffectHeader:
+#endif
     header.unk0 = 3;
     header.unk1 = -1;
     header.unk2 = (u32)func_150ADA20() % 3 + 3;

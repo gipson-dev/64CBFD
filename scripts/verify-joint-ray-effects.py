@@ -23,7 +23,7 @@ def verify(raw, fitted, ledger):
     assert len(code) == len(target) == 1300 and len(refs) == len(bindings) == 45
     before, after = (struct.unpack(">325I", data) for data in (code, target))
     changes = [i for i in range(325) if before[i] != after[i] or refs.get(i*4) != bindings.get(i*4)]
-    assert len(changes) == 112
+    assert len(changes) == 108
     with ledger.open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == FUNCTION]
     assert [int(row["offset"], 0) for row in rows] == [4*i for i in changes]
@@ -41,10 +41,10 @@ def verify(raw, fitted, ledger):
     assert elf[slot:slot+1300] == rom[0x119370:0x119884]
     assert Counter(pair for pairs in refs.values() for pair in pairs) == Counter(
         pair for pairs in bindings.values() for pair in pairs)
-    # The joint and input tables are addressed in a different order.
+    # Only the joint offset and input table address still move.
     assert {p for p in refs.keys() | bindings.keys() if refs.get(p) != bindings.get(p)} == {
-        188, 200, 204, 208, 212, 216, 220, 224}
-    assert all(i not in changes for i in (77, 78, 99, 102, 138, 147, 273, 276))
+        212, 216, 220, 224, 236}
+    assert all(i not in changes for i in (44, 47, 48, 77, 78, 99, 102, 138, 147, 201, 273, 276))
     # The adjusted direction arithmetic and stores now match before patching.
     assert before[125:130] == after[125:130]
     assert all(i not in changes for i in range(125, 130))
