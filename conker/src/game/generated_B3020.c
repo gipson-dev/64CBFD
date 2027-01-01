@@ -1602,8 +1602,12 @@ u8 func_1508907C(u8 id, u8 type, u8 excluded, u8 preferred) {
     }
     result = 0xFF;
     node = D_800D2350 + id * 0x10;
-    i = 1;
     first = node[9];
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Read the first neighbor before starting the remaining slot count. */
+beginNeighborScan: ;
+#endif
+    i = 1;
     if (first != 0xFF && first != excluded &&
         ((selectedFirst = D_800D2350 + first * 0x10, selectedFirst[0xE] == type) || type == 0xFF)) {
         result = first;

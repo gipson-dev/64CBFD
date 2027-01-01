@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game route neighbor scan scheduling - 2027-01-01
+
+[Note 5300](WORKING_NOTES/5300-game-route-neighbor-scan-20270101.md) removes five guards from selectPreferredRouteNeighbor.
+Game has 61,080 rows across 740 functions. The US total is 67,727 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game actor finalizer step scheduling - 2027-01-01
 
 [Note 5299](WORKING_NOTES/5299-game-actor-finalizer-step-20270101.md) removes two guards from finalizeActorCommands.

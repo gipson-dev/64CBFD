@@ -42,7 +42,7 @@ def verify(tmp):
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [row for row in csv.DictReader(stream) if row["function"] == NAME]
     offsets = [i for i in range(0, 364, 4) if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert len(offsets) == 42 and offsets == [int(row["offset"], 0) for row in rows]
+    assert len(offsets) == 37 and offsets == [int(row["offset"], 0) for row in rows]
     for i, row in zip(offsets, rows):
         assert row["expected_relocations"] == relocations(refs, i)
         assert row["replacement_relocations"] == relocations(bindings, i)
@@ -65,7 +65,7 @@ def verify(tmp):
         caller = elf_slot_offset(elf, site, 8)
         start = site - symbols[NAME] + 0xB652C
         assert elf[caller:caller+8] == rom[start:start+8] and elf[caller:caller+4] == jal
-    print("91 words verified, 42 guards, 4688 symbolic paths, seven calls and delay slots")
+    print("91 words verified, 37 guards, 4688 symbolic paths, seven calls and delay slots")
 
 
 if __name__ == "__main__":
