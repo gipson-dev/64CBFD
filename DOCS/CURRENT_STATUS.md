@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Init sound slot scan - 2027-01-01
+
+[Note 5318](WORKING_NOTES/5318-init-sound-slot-scan-20270101.md) removes 56 guards from allocateSoundSlot.
+Init has 6,575 rows across 47 functions. The US total is 67,581 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Init sound slot frame - 2027-01-01
 
 [Note 5317](WORKING_NOTES/5317-init-sound-slot-20270101.md) removes 15 guards from allocateSoundSlot.

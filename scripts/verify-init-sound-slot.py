@@ -32,7 +32,17 @@ def verify(tmp):
                if a[i:i+4] != b[i:i+4] or refs.get(i) != sites.get(i)]
     with (GAME / 'retail_word_patches.us.csv').open() as stream:
         rows = [r for r in csv.DictReader(stream) if r['function'] == NAME]
-    assert len(rows) == 58 and offsets == [int(r['offset'], 0) for r in rows]
+    # The only schedule-independent difference is the home of &slot->unk8
+    # around alCents2Ratio. Both streams spill and reload t2 as a pair.
+    assert refs == sites and offsets == [0x234, 0x23C]
+    assert ('R_MIPS_26', 'alCents2Ratio') in refs[0x230]
+    for data, home in ((a, 48), (b, 56)):
+        words = struct.unpack('>164I', data)
+        assert words[105] == 0x260A0008  # addiu t2,s0,8
+        assert words[141] == (0xAFAA0000 | home)
+        assert words[143] == (0x8FAA0000 | home)
+        assert words[154] == 0xAFAA001C  # eighth argument
+    assert len(rows) == 2 and offsets == [int(r['offset'], 0) for r in rows]
     for i, row in zip(offsets, rows):
         assert row['omit'] == 'false' and not row['insert_after']
         for field, data, rel in [('expected', a, refs), ('replacement', b, sites)]:

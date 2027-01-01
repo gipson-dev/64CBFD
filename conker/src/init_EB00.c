@@ -980,10 +980,10 @@ void func_10010AA8(struct127 *arg0) {
 
 /* Reuse or allocate one of the sixteen generation-tagged sound slots. */
 u16 func_10010BE8(u16 requestedHandle, s32 sound, u16 volume, u8 pan, s16 cents, u8 mix, u8 bus) {
-    struct120 *slot;
     u16 handle;
     u16 next;
-    s32 index;
+    struct120 *slot;
+    u32 index;
 
     index = requestedHandle & 0xF;
     slot = &D_800425E0[index];
@@ -1000,17 +1000,19 @@ u16 func_10010BE8(u16 requestedHandle, s32 sound, u16 volume, u8 pan, s16 cents,
             slot = &D_800425E0[0];
             if (((slot->unk8 != NULL) && (func_100173C4(&slot->unk8) != 0)) ||
                 ((slot->unk4 & 0x8000) != 0)) {
-                while (++index < 16) {
-                    slot = &D_800425E0[index];
-                    if (((slot->unk8 == NULL) || (func_100173C4(&slot->unk8) == 0)) &&
-                        ((slot->unk4 & 0x8000) == 0)) {
-                        break;
-                    }
+                /* Slot zero is busy. Check the limit before indexing the next slot. */
+advanceSlot:
+                if (++index >= 16) goto scanComplete;
+                slot = &D_800425E0[index];
+                if (((slot->unk8 != NULL) && (func_100173C4(&slot->unk8) != 0)) ||
+                    ((slot->unk4 & 0x8000) != 0)) {
+                    goto advanceSlot;
                 }
             }
         }
     }
 
+scanComplete:
     if (volume < 100) {
         return 0;
     }
