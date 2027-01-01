@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Actor view visibility setup - 2027-01-01
+
+[Note 5404](WORKING_NOTES/5404-game-actor-visibility-setup-20270101.md) reduces func_1502E4C4 from 25 guards to 23.
+Guard-free C remains at 5,171 of 5,919 (87.36%). The US ledger has
+66,651 rows across 748 functions.
+
 ## Grouped vertex colour blend - 2027-01-01
 
 [Note 5403](WORKING_NOTES/5403-game-vertex-colour-blend-20270101.md) reduces func_151739B0 from 70 guards to 60.

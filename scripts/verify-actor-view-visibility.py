@@ -21,9 +21,9 @@ def schedule(code, refs):
     order = list(range(334))
     # IDO preloads the stack limit. Retail reads it only on the zero path.
     # Both nonzero paths construct 100000 and jump to word 169.
-    assert words[159] == 0x8FB0005C
+    assert words[159:164] == [0x02A02825, 0xC7AA0074, 0x912A0197, 0x3C010000, 0x8FB0005C]
     assert words[164:169] == [0x11400004, 0x02982021, 0x3C100001, 0x10000001, 0x361086A0]
-    order[152:169] = [*range(153, 159), 152, *range(160, 169), 159]
+    order[152:169] = [*range(153, 159), 152, 159, 161, 160, 162, *range(164, 169), 163]
     # Exchange the operands of the player-record address addition.
     assert words[157] == 0x02D94021
     words[157] = 0x03364021
@@ -87,7 +87,7 @@ def verify(tmp):
     with (GAME / 'retail_word_patches.us.csv').open() as stream:
         offsets = [int(row['offset'], 0) for row in csv.DictReader(stream)
                    if row['function'] == NAME]
-    assert len(offsets) == 25 and differences == offsets
+    assert len(offsets) == 23 and differences == offsets
     elf = (GAME / 'build/conker.us.elf').read_bytes()
     rom = (GAME / 'conker.us.bin').read_bytes()
     symbols = {n: row[1] for _, n, row, _ in symbol_rows(elf) if n}
@@ -102,7 +102,7 @@ def verify(tmp):
     check_view_inputs(struct.pack('>334I', *bound_blob(code, refs, symbols, elf_order=True)))
     check_view_inputs(linked)
     print('36 raw and 36 linked projection setups passed.')
-    print('Actor visibility verified 309 direct words, 25 guards, 40 relocations and one caller.')
+    print('Actor visibility verified 311 direct words, 23 guards, 40 relocations and one caller.')
 
 
 if __name__ == '__main__':

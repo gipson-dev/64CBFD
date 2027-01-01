@@ -1344,9 +1344,8 @@ prepareViewProjection:
         camera = D_800BE628 + view * 0x180;
         matrix = D_800D9C10[view];
         hidden = 0;
-        mode = (*(u8 **)(D_800DBFF0 + view * 0x9A0 + 0x3D4))[0x197] ? 100000 : limit;
-        distance = func_150A6360(camera, matrix, actor->x,
-                                 actor->y + offset, actor->z, radius, height, D_80096F00);
+        mode = (*(u8 **)(D_800DBFF0 + view * 0x9A0 + 0x3D4))[0x197] ? 100000 : limit; distance =
+            func_150A6360(camera, matrix, actor->x, actor->y + offset, actor->z, radius, height, D_80096F00);
         if (!distance) hidden = 1;
         else {
             if (distance < 0) distance = -distance;
