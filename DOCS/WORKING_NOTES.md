@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game actor orientation scheduling - 2027-01-01
+
+[Note 5286](WORKING_NOTES/5286-game-actor-orientation-20270101.md) removes four guards from updateActorYawAndPitch.
+Game has 61,150 rows across 740 functions. The US total is 67,798 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game palette rows scheduling - 2027-01-01
 
 [Note 5285](WORKING_NOTES/5285-game-palette-rows-20270101.md) removes twelve guards from initializePaletteStateRows.

@@ -33509,27 +33509,25 @@ generated_64120,func_1503A830,0x21C,0xE4E4000C,0xE4EA000C,-,-,Schedule scalar ta
 generated_64120,func_1503A830,0x220,0xE7A800D0,0xE7A600D0,-,-,Schedule scalar target copy and rename initial temporaries,,,false
 generated_64120,func_1503A830,0x224,0xE7A800C8,0xE7A600C8,-,-,Schedule scalar target copy and rename initial temporaries,,,false
 generated_64120,func_1503A830,0x250,0x8FAB0084,0x8FAD0084,-,-,Rename orientation temporaries,,,false
-generated_64120,func_1503A830,0x258,0x92030276,0x92020276,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
-generated_64120,func_1503A830,0x25C,0x24010001,0x24090003,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
-generated_64120,func_1503A830,0x260,0x1460005B,0x3C030000,-,R_MIPS_HI16:D_800BE9E4,Schedule paired oscillation and timer and mode comparisons,,,false
-generated_64120,func_1503A830,0x264,0x00000000,0x1440005A,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
-generated_64120,func_1503A830,0x268,0x860E027A,0x24010001,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
-generated_64120,func_1503A830,0x26C,0x82190284,0x860F027A,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
-generated_64120,func_1503A830,0x270,0x860F027E,0x820C0284,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
-generated_64120,func_1503A830,0x274,0x82180285,0x860E027E,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
-generated_64120,func_1503A830,0x278,0x01D95023,0x820B0285,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
-generated_64120,func_1503A830,0x27C,0xA60A027A,0x01EC6823,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
-generated_64120,func_1503A830,0x280,0x860B027C,0xA60D027A,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
-generated_64120,func_1503A830,0x284,0x820D0286,0x8618027C,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
-generated_64120,func_1503A830,0x288,0x820A0287,0x820A0286,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
-generated_64120,func_1503A830,0x28C,0x86190280,0x820D0287,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
-generated_64120,func_1503A830,0x290,0x01F86023,0x860C0280,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
-generated_64120,func_1503A830,0x294,0x016D7023,0x01CBC823,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
-generated_64120,func_1503A830,0x298,0x032A7823,0x030A7823,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
-generated_64120,func_1503A830,0x29C,0xA60C027E,0x018D7023,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
-generated_64120,func_1503A830,0x2A0,0xA60E027C,0xA619027E,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
-generated_64120,func_1503A830,0x2A4,0xA60F0280,0xA60F027C,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
-generated_64120,func_1503A830,0x2A8,0x3C030000,0xA60E0280,R_MIPS_HI16:D_800BE9E4,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x25C,0x3C030000,0x24090003,R_MIPS_HI16:D_800BE9E4,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x260,0x24010001,0x3C030000,-,R_MIPS_HI16:D_800BE9E4,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x268,0x00000000,0x24010001,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x26C,0x860E027A,0x860F027A,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x270,0x82190284,0x820C0284,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x274,0x860F027E,0x860E027E,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x278,0x82180285,0x820B0285,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x27C,0x01D95023,0x01EC6823,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x280,0xA60A027A,0xA60D027A,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x284,0x860B027C,0x8618027C,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x288,0x820D0286,0x820A0286,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x28C,0x820A0287,0x820D0287,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x290,0x86190280,0x860C0280,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x294,0x01F86023,0x01CBC823,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x298,0x016D7023,0x030A7823,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x29C,0x032A7823,0x018D7023,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x2A0,0xA60C027E,0xA619027E,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x2A4,0xA60E027C,0xA60F027C,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x2A8,0xA60F0280,0xA60E0280,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
 generated_64120,func_1503A830,0x2B0,0x24090003,0x96020278,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
 generated_64120,func_1503A830,0x2B4,0x96020278,0x2881001E,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
 generated_64120,func_1503A830,0x2BC,0x00036080,0x0003C880,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
@@ -33592,8 +33590,6 @@ generated_64120,func_1503A830,0x3BC,0x44193000,0x440A4000,-,-,Schedule paired os
 generated_64120,func_1503A830,0x3C0,0x440F5000,0xA2190286,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
 generated_64120,func_1503A830,0x3C4,0xA2190286,0xA20A0287,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
 generated_64120,func_1503A830,0x3CC,0xA20F0287,0x96040282,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
-generated_64120,func_1503A830,0x3D0,0x1461003A,0x5441003B,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
-generated_64120,func_1503A830,0x3D4,0x00601025,0x24010002,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
 generated_64120,func_1503A830,0x3D8,0x96180278,0x960F0278,-,-,Rename orientation temporaries,,,false
 generated_64120,func_1503A830,0x3E0,0x5700000F,0x55E0000F,-,-,Rename orientation temporaries,,,false
 generated_64120,func_1503A830,0x400,0x820B0287,0x820D0287,-,-,Rename orientation temporaries,,,false

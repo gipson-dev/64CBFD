@@ -1680,7 +1680,7 @@ void func_1503A830(u8 *raw) {
     }
     if (A830_TIMER) {
         track = 0;
-        if (!A830_MODE) {
+        if (A830_MODE == 0) {
             /* Remove the previous oscillation before applying the next pair. */
             A830_YAW0 -= A830_OFFSETS0;
             A830_PITCH0 -= A830_OFFSETS1;
