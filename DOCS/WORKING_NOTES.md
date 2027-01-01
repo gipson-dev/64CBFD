@@ -1,5 +1,9 @@
 # Working Notes
 
+## Stack offset ranking - 2027-01-01
+
+[Note 5391](WORKING_NOTES/5391-stack-offset-ranking-20270101.md) documents the new --stack report and the 12 stack-only candidates.
+
 ## Game ground oscillator draws - 2027-01-01
 
 [Note 5390](WORKING_NOTES/5390-game-ground-oscillator-draws-20270101.md) reduces func_151AADF8 from 10 guards to 6.
