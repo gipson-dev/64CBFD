@@ -240,8 +240,8 @@ void *func_1513264C(u8 *descriptor, s32 resource, s32 value,
     }
 
     if (D_800DC468[*(u16 *)(descriptor + 0x56)] == 0) {
-        pool = (*(u32 *)(descriptor + 0x50) & 0x400000) ? 2 : 1;
-        node = allocate_memory(0x10, 1, 2, pool);
+        /* Keep these on one line for IDO's allocation argument order. */
+        pool = (*(u32 *)(descriptor + 0x50) & 0x400000) ? 2 : 1; node = allocate_memory(0x10, 1, 2, pool);
         if (node == NULL) {
             func_15168A9C(result);
             func_10004074(result);

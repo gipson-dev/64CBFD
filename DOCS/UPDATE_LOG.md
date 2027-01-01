@@ -1,5 +1,12 @@
 # Update Log
 
+## Game resource allocation - 2027-01-01
+
+[Note 5331](WORKING_NOTES/5331-game-resource-allocation-order-20270101.md) reduces createExtendedResourceActor from four guards to two.
+Game has 60,908 guard rows across 732 functions. The US total is 67,481 rows
+across 778 functions. All 5,919 converted functions match, including
+5,141 that need no guards.
+
 ## Game guard classification - 2027-01-01
 
 [Note 5330](WORKING_NOTES/5330-game-guard-ranking-20270101.md) separates six Game candidates by operand order,

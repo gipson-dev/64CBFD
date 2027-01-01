@@ -23,10 +23,9 @@ def relocations(table, offset):
 
 
 def schedule(raw, refs):
-    """Check the two independent argument loads and two equality comparisons."""
+    """Check direct allocation setup and the two remaining ID comparisons."""
     words = list(struct.unpack(">256I", raw))
-    assert words[54:56] == [0x24070001, 0x24040010]
-    words[54], words[55] = words[55], words[54]
+    assert words[54:56] == [0x24040010, 0x24070001]
     for i, expected in ((137, 0x11640007), (143, 0x5583FFFC)):
         assert words[i] == expected
         diff = ((words[i] >> 21) ^ (words[i] >> 16)) & 31
@@ -48,7 +47,7 @@ def verify(tmp):
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [row for row in csv.DictReader(stream) if row["function"] == NAME]
     offsets = [i for i in range(0, 1024, 4) if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert len(offsets) == 4 and offsets == [int(row["offset"], 0) for row in rows]
+    assert len(offsets) == 2 and offsets == [int(row["offset"], 0) for row in rows]
     for i, row in zip(offsets, rows):
         assert row["filename"] == "generated_15F680"
         assert row["expected_relocations"] == relocations(refs, i)
@@ -70,7 +69,7 @@ def verify(tmp):
     for i in sites:
         caller = elf_slot_offset(elf, 0x15000000 + i - 0x2D4B0, 8)
         assert elf[caller:caller+8] == image[i:i+8]
-    print("256 words verified, 4 guards, 26 calls and delay slots")
+    print("256 words verified, 2 guards, 26 calls and delay slots")
 
 
 if __name__ == "__main__":
