@@ -2069,7 +2069,8 @@ matrixSelected:
     } else if (*(Mtx **)(descriptor + 0x34) != 0) {
         matrix = *(Mtx **)(descriptor + 0x34) + D_800BE9C0;
     } else {
-        func_15145EA4(inputArgument, outputArgument, bank + descriptor[2] * 64, count);
+        /* Subtract the signed negative offset to keep the bank first in IDO. */
+        func_15145EA4(inputArgument, outputArgument, bank - (0 - descriptor[2] * 64), count);
         return 1;
     }
     if (matrix != 0) {

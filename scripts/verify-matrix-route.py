@@ -1,4 +1,4 @@
-"""Verify the matrix route's one commutative addition and all dispatch paths."""
+"""Verify direct matrix route compilation and all dispatch paths."""
 import csv
 import runpy
 from pathlib import Path
@@ -51,14 +51,11 @@ def verify(folder):
     checks.rom = (GAME / "conker.us.bin").read_bytes()
     checks.retail = list(struct.unpack_from(">120I", checks.rom, route.ROM))
     checks.words = compile_body(folder, "selected", body)
-    assert [i for i, word in enumerate(checks.words) if word != checks.retail[i]] == [79]
+    assert checks.words == checks.retail
     assert len(checks.words) == 120 and checks.words[0] == 0x27BDFF60
-    assert checks.words[79] == 0x03233021 and checks.retail[79] == 0x00793021
+    assert checks.words[79] == 0x00793021
     with (GAME / "retail_word_patches.us.csv").open() as table:
-        row, = [r for r in csv.DictReader(table) if r["function"] == route.FUNCTION]
-    assert int(row["offset"], 0) == 316 and not row["insert_after"] and row["omit"] == "false"
-    assert int(row["expected"], 0) == checks.words[79]
-    assert int(row["replacement"], 0) == checks.retail[79]
+        assert not any(r["function"] == route.FUNCTION for r in csv.DictReader(table))
 
     cmd = compiler()
     raw = folder / "owner.o"
@@ -67,7 +64,7 @@ def verify(folder):
     assert (code, refs) == payload(folder / "selected.o", route.FUNCTION)
     fitted, bindings = payload(GAME / OBJ, route.FUNCTION)
     assert refs == bindings and len(refs) == 9 and 316 not in refs
-    assert code[:316] + bytes.fromhex("00793021") + code[320:] == fitted
+    assert code == fitted
     elf = (GAME / "build/conker.us.elf").read_bytes()
     base, game = runpy.run_path(str(ROOT / "scripts/verify-assembly-inventory.py"))["read_elf"](elf)[0][".game"]
     jal = 0x0C000000 | ((0x1514654C >> 2) & 0x03FFFFFF)

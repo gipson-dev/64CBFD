@@ -14593,7 +14593,6 @@ generated_AC030,func_1507FEA0,0x0BC,0x00435823,0x00435023,-,-,Normalize actor ch
 generated_AC030,func_1507FEA0,0x0C4,0xA4AB0066,0xA4AA0066,-,-,Normalize actor child-state finisher compiler allocation and schedule,,,false
 generated_AC030,func_1507FEA0,0x0D4,0x8CC5031C,0x8CCB031C,-,-,Normalize actor child-state finisher compiler allocation and schedule,,,false
 generated_AC030,func_1507FEA0,0x0D8,0xA4A00066,0xA5600066,-,-,Normalize actor child-state finisher compiler allocation and schedule,,,false
-game_16EE20,func_1514654C,0x13C,0x03233021,0x00793021,-,-,Use retail commutative delegated bank and index operand order,,,false
 game_14FF90,func_15123070,0x050,0xC4E4037C,0x44811000,-,-,Normalize camera heading float-register scheduling,,,false
 game_14FF90,func_15123070,0x054,0x46002081,0xC4E4037C,-,-,Normalize camera heading float-register scheduling,,,false
 game_14FF90,func_15123070,0x058,0xE4E20390,0x46002181,-,-,Normalize camera heading float-register scheduling,,,false

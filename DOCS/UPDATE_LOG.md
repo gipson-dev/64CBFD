@@ -1,5 +1,11 @@
 # Update Log
 
+## Direct matrix route - 2027-01-01
+
+[Note 5400](WORKING_NOTES/5400-game-matrix-route-direct-20270101.md) removes the last guard from func_1514654C.
+Guard-free C reached 5,171 of 5,919 (87.36%). The US ledger has
+66,665 rows across 748 functions.
+
 ## Attached point effect setup - 2027-01-01
 
 [Note 5399](WORKING_NOTES/5399-game-point-effect-setup-20270101.md) reduces func_15193660 from nine guards to eight.
