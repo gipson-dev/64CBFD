@@ -2898,6 +2898,10 @@ void func_15051558(struct127 *actor, f32 x, f32 z, u16 angle) {
         dx = x - actor->old_x_position;
         dy = actor->y_position - actor->old_y_position;
         dz = z - actor->old_z_position;
+#if defined(__sgi) && !defined(__GNUC__)
+        /* Finish all three displacement components before measuring speed. */
+measureActorSpeed: ;
+#endif
         speed = sqrtf(dx * dx + dy * dy + dz * dz) * 2.0f * D_800BE9A8;
         if (MOTION_LATCH(actor) != previous) {
             if (MOTION_LATCH(actor)) {

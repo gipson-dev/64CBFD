@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game actor speed scheduling - 2027-01-01
+
+[Note 5304](WORKING_NOTES/5304-game-actor-speed-20270101.md) removes five guards from updateActorMovementAndTilt.
+Game has 61,070 rows across 740 functions. The US total is 67,717 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game type-4 quad corners scheduling - 2027-01-01
 
 [Note 5303](WORKING_NOTES/5303-game-type4-quad-corners-20270101.md) removes two guards from emitType4Quad.
