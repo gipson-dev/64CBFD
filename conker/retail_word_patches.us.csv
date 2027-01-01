@@ -24878,7 +24878,6 @@ game_EF410,func_150C1F60,0x2F4,0x27A40020,0xAFA80010,-,-,Restore band setup inst
 game_EF410,func_150C1F60,0x2F8,0x00003025,0x93A700F3,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
 game_EF410,func_150C1F60,0x2FC,0xE7A0005C,0x27A40020,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
 game_EF410,func_150C1F60,0x300,0xE7A00064,0x00003025,-,-,Restore band setup instruction order and temporary registers after the second spray,,,false
-generated_F5800,func_150C88D0,0x040,0x01D27821,0x024E7821,-,-,Normalize ring header setup scheduling and one commutative allocation add,,,false
 generated_F5800,func_150C88D0,0x128,0x18800013,0xE64A0048,-,-,Normalize ring header setup scheduling and one commutative allocation add,,,false
 generated_F5800,func_150C88D0,0x12C,0xE64A0048,0x18800012,-,-,Normalize ring header setup scheduling and one commutative allocation add,,,false
 generated_F5800,func_150C8A68,0x048,0x3C190000,0x3C040000,R_MIPS_HI16:D_800BE9E4,R_MIPS_HI16:D_800BE9A4,Normalize ring updater opening control/address scheduling and bind three audited float literals,,,false

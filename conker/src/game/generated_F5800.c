@@ -198,7 +198,9 @@ void *func_150C88D0(RingDescriptor150C88D0 *descriptor,s32 extraBytes,u8 priorit
     s32 offset;
     f32 angle;
     f32 value;
-    effect = func_15167A68(0x31,group,extraBytes + (descriptor->count << 3) + (descriptor->count * 5 << 5) + 0x408,1,priority,1);
+    /* Keep extraBytes first in the IDO addition for the eight-byte lookup entries. */
+    effect = func_15167A68(0x31, group, extraBytes - (0 - descriptor->count * 8)
+                           + (descriptor->count * 5 << 5) + 0x408, 1, priority, 1);
     bands = 5;
     if (effect == 0) return 0;
     memcpy(&effect->descriptor,descriptor,0x30);

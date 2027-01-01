@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Ring effect allocation - 2027-01-01
+
+[Note 5401](WORKING_NOTES/5401-game-ring-allocation-20270101.md) reduces func_150C88D0 from three guards to two.
+Guard-free C remains at 5,171 of 5,919 (87.36%). The US ledger has
+66,664 rows across 748 functions.
+
 ## Direct matrix route - 2027-01-01
 
 [Note 5400](WORKING_NOTES/5400-game-matrix-route-direct-20270101.md) removes the last guard from func_1514654C.

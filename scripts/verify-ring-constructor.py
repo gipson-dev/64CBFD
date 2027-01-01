@@ -33,7 +33,8 @@ def verify(tmp):
     with (GAME / 'retail_word_patches.us.csv').open() as stream:
         rows = [r for r in csv.DictReader(stream) if r['function'] == NAME]
     offsets = [int(r['offset'], 0) for r in rows]
-    assert offsets == [0x40, 0x128, 0x12C]
+    assert raw[0x40:0x44] == fitted[0x40:0x44] == bytes.fromhex('024e7821')
+    assert offsets == [0x128, 0x12C]
     assert offsets == [i for i in range(0, 408, 4) if raw[i:i+4] != fitted[i:i+4]]
     normalized = bytearray(raw)
     for row, offset in zip(rows, offsets):
