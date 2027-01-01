@@ -1567,5 +1567,6 @@
 #define func_15082A44 initializeActorFromSpawnRecord
 #define func_151725FC projectQuadOntoTriangle
 #define func_15166268 emitType4Quad
+#define func_150B37C8 emitActorPositionAndPayloadEffects
 
 #endif

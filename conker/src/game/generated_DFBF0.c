@@ -549,6 +549,10 @@ s32 func_150B37C8(u8 *actor,f32 previousX,f32 previousY,f32 previousZ,
     byteDraw=func_150ADA20();
     parity=func_150ADA20();
     parity=(func_150ADA20()&1)+(parity&1);
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Finish both random draws for parity before staging the submission. */
+submitActorDescriptor: ;
+#endif
     func_1513C73C((s32)&descriptor,1,0,(s32)parameter,positions[*(s8 *)(actor+0x2D)].x,height,positions[*(s8 *)(actor+0x2D)].z,range,range,
         byteDraw&255,parity,0,actor[0x0C],actor[1]);
     render.field00=0;
