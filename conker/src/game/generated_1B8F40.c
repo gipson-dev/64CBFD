@@ -179,11 +179,11 @@ void func_1518BD60(OwnerPairRecord *record) {
     f32 fraction;
     OwnerPairRender render;
     f32 speed;
-    f32 threshold = D_800A7440;
+    f32 threshold;
     u32 angle;
-    u8 index = 0;
+    u8 index;
     u8 *owner;
-    do {
+    for (threshold = D_800A7440, index = 0; index < 2; index++) {
         record->timers[index] = (u32)record->timers[index] - (u32)D_800BE9E4;
         owner = record->owner;
         if (owner != NULL && *(s32 *)owner != 0 && *(s32 *)(owner + 0x1D4) != 0 &&
@@ -232,8 +232,7 @@ void func_1518BD60(OwnerPairRecord *record) {
             record->previousX[index] = *(s16 *)(owner + index * 6 + 0x1AC);
             record->previousZ[index] = *(s16 *)(record->owner + index * 6 + 0x1B0);
         }
-        index++;
-    } while (index < 2);
+    }
 }
 
 typedef struct { f32 x, y, z; } PairVec;

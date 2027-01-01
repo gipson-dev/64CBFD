@@ -1,5 +1,11 @@
 # Working Notes
 
+## Paired owner effects - 2027-01-01
+
+[Note 5405](WORKING_NOTES/5405-game-owner-paired-effects-20270101.md) reduces func_1518BD60 from 58 guards to 55.
+Guard-free C remains at 5,171 of 5,919 (87.36%). The US ledger has
+66,648 rows across 748 functions.
+
 ## Actor view visibility setup - 2027-01-01
 
 [Note 5404](WORKING_NOTES/5404-game-actor-visibility-setup-20270101.md) reduces func_1502E4C4 from 25 guards to 23.

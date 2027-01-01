@@ -919,6 +919,7 @@
 #define func_150E3738 updateSlotEffect27
 
 #define func_1518BBF4 releaseRecordsForOwner
+#define func_1518BD60 updateOwnerPairedEffects
 
 #define func_151DD9E4 validateMenuSettings
 #define func_151E2404 saveSelectedChapterSettings

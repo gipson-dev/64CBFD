@@ -40,7 +40,8 @@ def verify(tmp):
         return {line.split()[-1] for line in result.splitlines() if ' T ' in line}
 
     assert compile_symbols(probe) == set(names.values())
-    owners = {'generated_1A0E60': ('151739B0',),
+    owners = {'generated_1B8F40': ('1518BD60',),
+              'generated_1A0E60': ('151739B0',),
               'generated_1A7260': ('15179DB0', '1517A1EC', '1517A3A0', '1517AB7C'),
               'generated_1C2C60': ('15199C34', '1519A9A4', '1519B4B8'),
               'generated_1CA420': ('1519D240', '1519D454'),
@@ -55,6 +56,10 @@ def verify(tmp):
             extra = ('-Wno-error=implicit-function-declaration', '-Wno-error=return-type',
                      '-Wno-error=maybe-uninitialized',
                      '-Wno-error=unused-variable', '-fno-strict-aliasing')
+        if unit == 'generated_1B8F40':
+            # The adjacent owner lookup retains an unreachable case -1
+            # for its nine-entry retail table. Supply the SDK memcpy prototype.
+            extra = ('-include', 'string.h', '-Wno-error=switch-outside-range')
         symbols = compile_symbols(GAME/'src/game'/(unit+'.c'), extra)
         for key in keys:
             assert names['func_'+key] in symbols and 'func_'+key not in symbols
