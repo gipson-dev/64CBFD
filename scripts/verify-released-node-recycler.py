@@ -78,40 +78,33 @@ def guest(tmp):
     assert len(code) == 204 and refs == bindings and len(refs) == 2
     with (GAME / "retail_word_patches.us.csv").open() as ledger:
         rows = [r for r in csv.DictReader(ledger) if r["function"] == NAME]
-    assert [int(row["offset"], 0) for row in rows] == [0x8C, 0x90, 0x94, 0x98, 0x9C, 0xA0, 0xA4, 0xAC]
-    patched = bytearray(code)
-    for row in rows:
-        at = int(row["offset"], 0)
-        assert struct.unpack_from(">I", code, at)[0] == int(row["expected"], 0)
-        struct.pack_into(">I", patched, at, int(row["replacement"], 0))
-    assert patched == fitted
+    assert not rows, "The recycler must match without word guards"
+    assert code == fitted
     rom = (GAME / "conker.us.bin").read_bytes()
     elf = (GAME / "build/conker.us.elf").read_bytes()
     at = elf_slot_offset(elf, CALLER, 0x114)
     assert elf[at:at+0x114] == rom[0xA30C:0xA420]
     assert [i*4 for i, (w,) in enumerate(struct.iter_unpack(">I", rom)) if w == 0x0C0028D2] == [0xA320]
-    for body in (code, fitted):
-        linked = struct.pack(">51I", *bound_blob(body, refs, elf_order=True))
-        if body == fitted:
-            assert linked == rom[0xA348:0xA414]
-        cpu = Uc(UC_ARCH_MIPS, UC_MODE_BIG_ENDIAN | UC_MODE_MIPS32)
-        cpu.mem_map(0, 0x100000)
-        cpu.mem_map(ENTRY & ~4095, 4096)
-        cpu.mem_write(CALLER, rom[0xA30C:0xA348]+linked)
-        for case in cases():
-            initial = fixture(*case, False)
-            expected = fixture(*case, True)
-            for flag in (0, 1, 0xFFFFFFFF):
-                cpu.mem_write(BASE & 0x1FFFFFFF, initial)
-                cpu.mem_write(0x3E384, struct.pack(">I", flag))
-                cpu.reg_write(reg.UC_MIPS_REG_SP, 0x80000)
-                cpu.mem_write(0x80024, struct.pack(">I", 0x90000))
-                cpu.emu_start(CALLER, 0x90000, count=500)
-                assert cpu.reg_read(reg.UC_MIPS_REG_PC) == 0x90000
-                assert cpu.reg_read(reg.UC_MIPS_REG_SP) == 0x80078
-                assert cpu.mem_read(0x3E384, 4) == bytes(4)
-                assert cpu.mem_read(BASE & 0x1FFFFFFF, len(initial)) == (expected if flag else initial), case
-    print(3*len(list(cases())), "caller cases per MIPS body")
+    linked = struct.pack(">51I", *bound_blob(code, refs, elf_order=True))
+    assert linked == rom[0xA348:0xA414]
+    cpu = Uc(UC_ARCH_MIPS, UC_MODE_BIG_ENDIAN | UC_MODE_MIPS32)
+    cpu.mem_map(0, 0x100000)
+    cpu.mem_map(ENTRY & ~4095, 4096)
+    cpu.mem_write(CALLER, rom[0xA30C:0xA348]+linked)
+    for case in cases():
+        initial = fixture(*case, False)
+        expected = fixture(*case, True)
+        for flag in (0, 1, 0xFFFFFFFF):
+            cpu.mem_write(BASE & 0x1FFFFFFF, initial)
+            cpu.mem_write(0x3E384, struct.pack(">I", flag))
+            cpu.reg_write(reg.UC_MIPS_REG_SP, 0x80000)
+            cpu.mem_write(0x80024, struct.pack(">I", 0x90000))
+            cpu.emu_start(CALLER, 0x90000, count=500)
+            assert cpu.reg_read(reg.UC_MIPS_REG_PC) == 0x90000
+            assert cpu.reg_read(reg.UC_MIPS_REG_SP) == 0x80078
+            assert cpu.mem_read(0x3E384, 4) == bytes(4)
+            assert cpu.mem_read(BASE & 0x1FFFFFFF, len(initial)) == (expected if flag else initial), case
+    print(3*len(list(cases())), "MIPS caller cases")
 
 
 def native(tmp):

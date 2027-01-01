@@ -1053,12 +1053,14 @@ void func_1000A348(void) {
                 current->unk0 = insertAfter->unk0;
                 current->unk4 = insertAfter;
                 successor = insertAfter->unk0;
-                if (successor == NULL) {
-                    freeHead->unk0 = current;
-                } else {
+                if (successor != NULL) {
                     successor->unk4 = current;
-                    freeHead->unk0 = current;
                 }
+                insertAfter->unk0 = current;
+                /* IDO folds this boundary into the splice's exit branch. */
+                goto finishSplice;
+finishSplice:
+                ;
             } else {
                 D_800406A0.unk10 = current;
                 current->unk0 = NULL;

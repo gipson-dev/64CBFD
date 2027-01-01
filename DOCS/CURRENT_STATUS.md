@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Init released-node recycler - 2027-01-01
+
+[Note 5348](WORKING_NOTES/5348-init-recycler-direct-20270101.md) removes all eight guards from recycleReleasedResourceNodes.
+Init reaches 448 of 492 guard-free functions (91.06%). The US total reaches
+5,153 of 5,919 (87.06%) with 67,140 guard rows.
+
 ## US clean build - 2027-01-01
 
 [Note 5347](WORKING_NOTES/5347-us-clean-build-audit-20270101.md) verifies the complete US ROM from a clean export of

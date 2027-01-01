@@ -198,14 +198,6 @@ init_8F90,func_10009BE4,0x0A8,0xAC640004,0xAC440000,-,-,Install the released nod
 init_8F90,func_10009BE4,0x0AC,0x10000006,0xACA40004,-,-,Link a nonnull successor back to the released node,,,false
 init_8F90,func_10009BE4,0x0B4,0x10000004,0x10000005,-,-,Share retail's reusable-list splice return branch,,,false
 init_8F90,func_10009BE4,0x0B8,0xAC440000,0x8FBF0014,-,-,Restore ra in the reusable-list splice return delay slot,,,false
-init_8F90,func_1000A348,0x08C,0xAC4A0000,0x00802825,-,-,Preserve the free-list head in retail's a1 lifetime,,,false
-init_8F90,func_1000A348,0x090,0x8C860000,0xAC4A0000,-,-,Store the old successor in the recycled node,,,false
-init_8F90,func_1000A348,0x094,0x54C00004,0x8C860000,-,-,Reread the old successor through retail's a2 lifetime,,,false
-init_8F90,func_1000A348,0x098,0xACC20004,0x50C00003,-,-,Use retail's null-successor branch-likely schedule,,,false
-init_8F90,func_1000A348,0x09C,0x10000007,0xACA20000,-,-,Install the recycled node in the null-successor delay slot,,,false
-init_8F90,func_1000A348,0x0A0,0xAC820000,0xACC20004,-,-,Link a nonnull successor back to the recycled node,,,false
-init_8F90,func_1000A348,0x0A4,0xACC20004,0xACA20000,-,-,Install the recycled node after a nonnull successor,,,false
-init_8F90,func_1000A348,0x0AC,0xAC820000,0x00000000,-,-,Preserve retail's free-list splice branch delay slot,,,false
 game_161520,func_15135480,0x048,0x54590005,0x57220005,-,-,Use loaded event value as first branch operand,
 game_161520,func_15135480,0x0AC,0x10490005,0x11220005,-,-,Use loaded event value as first branch operand,
 game_83300,func_15058F24,0x154,0x44814000,0x44815000,-,-,Materialize the settle gravity constant through retail's f10 lifetime,,,false
