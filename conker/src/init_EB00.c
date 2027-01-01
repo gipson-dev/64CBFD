@@ -528,23 +528,24 @@ u16 func_1000FA64(u16 sound, s16 x, s16 y, s16 z, s32 volume,
         }
     }
 
-    *(u16 *)((u8 *)entry + 0x0) = sound;
-    *(s16 *)((u8 *)entry + 0x2) = x;
-    *(s16 *)((u8 *)entry + 0x4) = y;
-    *(s16 *)((u8 *)entry + 0x6) = z;
-    *(u16 *)((u8 *)entry + 0x8) = maximum;
-    *(s16 *)((u8 *)entry + 0xA) = minimum;
-    entry->unkC = volume;
-    entry->unk14 = callback;
-    entry->unk18 = (s32)context;
-    entry->unk1C = ownerId;
-    entry->unk24 = 0;
-    *((u8 *)entry + 0x23) = 0;
-    *((u8 *)entry + 0x22) = 0;
-    *(f32 *)&entry->unk2C = alCents2Ratio(cents);
-    entry->unk26 = 0;
-    *(s16 *)((u8 *)entry + 0x20) = cents;
-    *(s16 *)((u8 *)entry + 0x28) = 0;
+    /* Index the reserved request directly so IDO groups the argument loads. */
+    *(u16 *)((u8 *)&D_80041FE0[index] + 0x0) = sound;
+    *(s16 *)((u8 *)&D_80041FE0[index] + 0x2) = x;
+    *(s16 *)((u8 *)&D_80041FE0[index] + 0x4) = y;
+    *(s16 *)((u8 *)&D_80041FE0[index] + 0x6) = z;
+    *(u16 *)((u8 *)&D_80041FE0[index] + 0x8) = maximum;
+    *(s16 *)((u8 *)&D_80041FE0[index] + 0xA) = minimum;
+    D_80041FE0[index].unkC = volume;
+    D_80041FE0[index].unk14 = callback;
+    D_80041FE0[index].unk18 = (s32)context;
+    D_80041FE0[index].unk1C = ownerId;
+    D_80041FE0[index].unk24 = 0;
+    *((u8 *)&D_80041FE0[index] + 0x23) = 0;
+    *((u8 *)&D_80041FE0[index] + 0x22) = 0;
+    *(f32 *)&D_80041FE0[index].unk2C = alCents2Ratio(cents);
+    D_80041FE0[index].unk26 = 0;
+    *(s16 *)((u8 *)&D_80041FE0[index] + 0x20) = cents;
+    *(s16 *)((u8 *)&D_80041FE0[index] + 0x28) = 0;
 
     /* Processing can discard the request and change the active count. */
     count = D_80042760;

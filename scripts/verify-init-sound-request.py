@@ -33,12 +33,8 @@ def images(tmp):
     assert code[:4] == bytes.fromhex("27bdffd8")
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
-    changed = [i for i in range(0, 436, 4) if code[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert len(rows) == 35 and changed == [int(r["offset"], 0) for r in rows]
-    for row, i in zip(rows, changed):
-        for field, data, rel in [("expected", code, refs), ("replacement", fitted, bindings)]:
-            assert int(row[field], 0) == struct.unpack_from(">I", data, i)[0]
-            assert row[field+"_relocations"] == (";".join("%s:%s" % p for p in rel.get(i, [])) or "-")
+    assert not rows, "The positional sound request must remain guard-free"
+    assert code == fitted and refs == bindings
     elf = (GAME / "build/conker.us.elf").read_bytes()
     rom = (GAME / "conker.us.bin").read_bytes()
     symbols = {n: r[1] for _, n, r, _ in symbol_rows(elf) if n}

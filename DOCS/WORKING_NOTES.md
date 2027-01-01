@@ -1,5 +1,11 @@
 # Working Notes
 
+## Init positional sound request - 2027-01-01
+
+[Note 5392](WORKING_NOTES/5392-init-positional-sound-direct-20270101.md) removes all 35 guards from func_1000FA64.
+Guard-free C reaches 5,169 of 5,919 (87.33%), including 449 of 492
+Init routines. The US ledger has 66,707 rows across 750 functions.
+
 ## Stack offset ranking - 2027-01-01
 
 [Note 5391](WORKING_NOTES/5391-stack-offset-ranking-20270101.md) documents the new --stack report and the 12 stack-only candidates.

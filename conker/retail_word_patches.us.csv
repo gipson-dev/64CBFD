@@ -718,41 +718,6 @@ init_B1B0,func_1000E17C,0x104,0x26100000,0x26100000,R_MIPS_LO16:D_800419A8_pass3
 init_B1B0,func_1000E17C,0x114,0x026B6021,0x028B6021,-,-,Normalize the closed record-cleanup register allocation,,,false
 init_B1B0,func_1000E17C,0x11C,0x01B41024,0x01B51024,-,-,Normalize the closed record-cleanup register allocation,,,false
 init_B1B0,func_1000E17C,0x120,0x52A20004,0x52620004,-,-,Normalize the closed record-cleanup register allocation,,,false
-init_EB00,func_1000FA64,0x0D8,0xA6180000,0x87B9002E,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x0DC,0x87B9002E,0x87A80032,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x0E0,0xA6190002,0x87A90036,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x0E4,0x87A80032,0x97AA003E,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x0E8,0xA6080004,0x87AB0042,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x0EC,0x87A90036,0x8FAC0038,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x0F0,0xA6090006,0x8FAD0044,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x0F4,0x97AA003E,0x8FAE0048,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x0F8,0xA60A0008,0x8FAF004C,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x0FC,0x87AB0042,0xA6000024,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x100,0xA60B000A,0xA2000023,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x104,0x8FAC0038,0xA2000022,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x108,0xAE0C000C,0x8FA40054,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x10C,0x8FAD0044,0xAFA60020,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x110,0xAE0D0014,0xA6180000,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x114,0x8FAE0048,0xA6190002,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x118,0xAE0E0018,0xA6080004,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x11C,0x8FAF004C,0xA6090006,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x120,0xA6000024,0xA60A0008,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x124,0xA2000023,0xA60B000A,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x128,0xA2000022,0xAE0C000C,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x12C,0xAE0F001C,0xAE0D0014,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x130,0xAFA60020,0xAE0E0018,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x138,0x8FA40054,0xAE0F001C,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x13C,0x8FA60020,0x3C050000,-,R_MIPS_HI16:D_80042760,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x140,0xE600002C,0x24A50000,-,R_MIPS_LO16:D_80042760,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x144,0xA6000026,0x8FA60020,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x14C,0x3C050000,0x8CB90000,R_MIPS_HI16:D_80042760,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x150,0x24A50000,0x3C040000,R_MIPS_LO16:D_80042760,R_MIPS_HI16:D_80041FE0,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x154,0xA6000028,0xE600002C,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x158,0xA6180020,0xA6000026,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x15C,0x8CB90000,0xA6000028,-,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x160,0x3C040000,0x24840000,R_MIPS_HI16:D_80041FE0,R_MIPS_LO16:D_80041FE0,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x164,0x24840000,0x24C70001,R_MIPS_LO16:D_80041FE0,-,Normalize Init sound request field stores and return scheduling,,,false
-init_EB00,func_1000FA64,0x168,0x24C70001,0xA6180020,-,-,Normalize Init sound request field stores and return scheduling,,,false
 init_3C40,func_10004074,0x000,0x27BDFFC8,0x27BDFFD0,-,-,Normalize Init allocator free coalescing compiler allocation,,,false
 init_3C40,func_10004074,0x008,0x00803825,0x00803025,-,-,Normalize Init allocator free coalescing compiler allocation,,,false
 init_3C40,func_10004074,0x00C,0x10E0006F,0x10C0006F,-,-,Normalize Init allocator free coalescing compiler allocation,,,false
