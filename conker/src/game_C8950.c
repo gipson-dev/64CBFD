@@ -358,10 +358,11 @@ s32 func_1509BE40(s32 count, ...) {
     register s32 flags;
     va_start(args, count);
     flags = va_arg(args, s32);
-    key = va_arg(args, s32);
+    /* Decode the provider and selector before consuming the key word. */
     previous = D_800D3840;
     type = ((flags & 0xf000) >> 12) - 1;
     flags &= 0xfff;
+    key = va_arg(args, s32);
     selector = flags;
     D_800D2F60[0] = selector;
     D_800D2F60[1] = key;
@@ -381,10 +382,11 @@ s32 func_1509BFB0(s32 count, ...) {
     register s32 flags;
     va_start(args, count);
     flags = va_arg(args, s32);
-    key = va_arg(args, s32);
+    /* Decode the provider and selector before consuming the key word. */
     previous = D_800D3840;
     type = ((flags & 0xf000) >> 12) - 1;
     flags &= 0xfff;
+    key = va_arg(args, s32);
     selector = flags;
     D_800D2F60[0] = selector;
     D_800D2F60[1] = key;

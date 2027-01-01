@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Game script packet dispatch - 2027-01-01
+
+[Note 5358](WORKING_NOTES/5358-game-script-packets-20270101.md) removes three guards from each script packet dispatcher.
+The US total falls to 67,030 guard rows. Guard-free C remains at 87.13%.
+
 ## Game selection pair event - 2027-01-01
 
 [Note 5356](WORKING_NOTES/5356-game-selection-pair-20270101.md) removes the last branch guard from handleSelectionPairEvent.

@@ -16904,21 +16904,18 @@ generated_10EA20,func_150E1570,0x200,0x448D8000,0x448D5000,-,-,Normalize traject
 generated_10EA20,func_150E1570,0x204,0xC60A0018,0xC6120018,-,-,Normalize trajectory scan register allocation and scheduling,,,false
 generated_10EA20,func_150E1570,0x20c,0x468084A0,0x46805420,-,-,Normalize trajectory scan register allocation and scheduling,,,false
 generated_10EA20,func_150E1570,0x22c,0x46125380,0x46128380,-,-,Normalize trajectory scan register allocation and scheduling,,,false
-game_C8950,func_1509BE40,0x30,0x244f0007,0x24590007,-,-,Restore retail argument homes and packet scheduling,,,false
-game_C8950,func_1509BE40,0x34,0x1e43024,0x3243024,-,-,Restore retail argument homes and packet scheduling,,,false
-game_C8950,func_1509BE40,0x38,0x8cd80000,0x8ccc0000,-,-,Restore retail argument homes and packet scheduling,,,false
 game_C8950,func_1509BE40,0x40,0x8d690000,0x30eaf000,-,-,Restore retail argument homes and packet scheduling,,,false
 game_C8950,func_1509BE40,0x44,0x3c010000,0x8d690000,R_MIPS_HI16:D_800D2F60,-,Restore retail argument homes and packet scheduling,,,false
-game_C8950,func_1509BE40,0x48,0x30ec0fff,0xa7b03,-,-,Restore retail argument homes and packet scheduling,,,false
-game_C8950,func_1509BE40,0x4c,0xac2c0000,0x3c010000,R_MIPS_LO16:D_800D2F60,R_MIPS_HI16:D_800D2F60,Restore retail argument homes and packet scheduling,,,false
+game_C8950,func_1509BE40,0x48,0x30F80FFF,0xa7b03,-,-,Restore retail argument homes and packet scheduling,,,false
+game_C8950,func_1509BE40,0x4c,0xAC380000,0x3c010000,R_MIPS_LO16:D_800D2F60,R_MIPS_HI16:D_800D2F60,Restore retail argument homes and packet scheduling,,,false
 game_C8950,func_1509BE40,0x50,0x30eaf000,0x30f80fff,-,-,Restore retail argument homes and packet scheduling,,,false
-game_C8950,func_1509BE40,0x54,0xacb03,0x25eaffff,-,-,Restore retail argument homes and packet scheduling,,,false
+game_C8950,func_1509BE40,0x54,0x000A7B03,0x25eaffff,-,-,Restore retail argument homes and packet scheduling,,,false
 game_C8950,func_1509BE40,0x58,0x3c010000,0x00000000,R_MIPS_HI16:D_800D2F60,-,Omit duplicate packet-base high relocation,,,true
-game_C8950,func_1509BE40,0x5c,0x24c30004,0x3003825,-,-,Restore retail argument homes and packet scheduling,,,false
-game_C8950,func_1509BE40,0x60,0x272affff,0x24c30004,-,-,Restore retail argument homes and packet scheduling,,,false
-game_C8950,func_1509BE40,0x64,0x1803825,0xac380000,-,R_MIPS_LO16:D_800D2F60,Restore retail argument homes and packet scheduling,,,false
-game_C8950,func_1509BE40,0x6c,0xafb80028,0xafac0038,-,-,Restore retail argument homes and packet scheduling,,,false
-game_C8950,func_1509BE40,0x74,0xac380004,0xac2c0000,R_MIPS_LO16:D_800D2F60,R_MIPS_LO16:D_800D2F64,Restore retail argument homes and packet scheduling,,,false
+game_C8950,func_1509BE40,0x5c,0x25EAFFFF,0x3003825,-,-,Restore retail argument homes and packet scheduling,,,false
+game_C8950,func_1509BE40,0x60,0x03003825,0x24c30004,-,-,Restore retail argument homes and packet scheduling,,,false
+game_C8950,func_1509BE40,0x64,0x24C30004,0xac380000,-,R_MIPS_LO16:D_800D2F60,Restore retail argument homes and packet scheduling,,,false
+game_C8950,func_1509BE40,0x6c,0xAFAC0028,0xafac0038,-,-,Restore retail argument homes and packet scheduling,,,false
+game_C8950,func_1509BE40,0x74,0xAC2C0004,0xac2c0000,R_MIPS_LO16:D_800D2F60,R_MIPS_LO16:D_800D2F64,Restore retail argument homes and packet scheduling,,,false
 game_C8950,func_1509BE40,0x150,0x8fa50028,0x8fa50038,-,-,Restore retail argument homes and packet scheduling,,,false
 generated_C9EC0,func_1509DBBC,0x40,0x14c10042,0x14c1003f,-,-,Restore retail list traversal and branch scheduling,,,false
 generated_C9EC0,func_1509DBBC,0x48,0x15c20040,0x15c2003d,-,-,Restore retail list traversal and branch scheduling,,,false
@@ -64216,21 +64213,18 @@ generated_100810,func_150D4300,0x660,0x8C6F0004,0x8C6E0004,-,-,Normalize trail v
 generated_100810,func_150D4300,0x664,0xADCF0004,0xAF2E0004,-,-,Normalize trail vertex registers and branch delay and display list scheduling,,,false
 generated_100810,func_150D4300,0x66C,0xADC10008,0xAF210008,-,-,Normalize trail vertex registers and branch delay and display list scheduling,,,false
 generated_100810,func_150D4300,0x67C,0x5482FF6E,0x5482FF6D,-,-,Normalize trail vertex registers and branch delay and display list scheduling,,,false
-game_C8950,func_1509BFB0,0x030,0x244F0007,0x24590007,-,-,Restore command argument home and packet scheduling,,,false
-game_C8950,func_1509BFB0,0x034,0x01E43024,0x03243024,-,-,Restore command argument home and packet scheduling,,,false
-game_C8950,func_1509BFB0,0x038,0x8CD80000,0x8CCC0000,-,-,Restore command argument home and packet scheduling,,,false
 game_C8950,func_1509BFB0,0x040,0x8D690000,0x30EAF000,-,-,Restore command argument home and packet scheduling,,,false
 game_C8950,func_1509BFB0,0x044,0x3C010000,0x8D690000,R_MIPS_HI16:D_800D2F60,-,Restore command argument home and packet scheduling,,,false
-game_C8950,func_1509BFB0,0x048,0x30EC0FFF,0x000A7B03,-,-,Restore command argument home and packet scheduling,,,false
-game_C8950,func_1509BFB0,0x04C,0xAC2C0000,0x3C010000,R_MIPS_LO16:D_800D2F60,R_MIPS_HI16:D_800D2F60,Restore command argument home and packet scheduling,,,false
+game_C8950,func_1509BFB0,0x048,0x30F80FFF,0x000A7B03,-,-,Restore command argument home and packet scheduling,,,false
+game_C8950,func_1509BFB0,0x04C,0xAC380000,0x3C010000,R_MIPS_LO16:D_800D2F60,R_MIPS_HI16:D_800D2F60,Restore command argument home and packet scheduling,,,false
 game_C8950,func_1509BFB0,0x050,0x30EAF000,0x30F80FFF,-,-,Restore command argument home and packet scheduling,,,false
-game_C8950,func_1509BFB0,0x054,0x000ACB03,0x25EAFFFF,-,-,Restore command argument home and packet scheduling,,,false
+game_C8950,func_1509BFB0,0x054,0x000A7B03,0x25EAFFFF,-,-,Restore command argument home and packet scheduling,,,false
 game_C8950,func_1509BFB0,0x058,0x3C010000,0x00000000,R_MIPS_HI16:D_800D2F60,-,Omit duplicate packet-base high relocation,,,true
-game_C8950,func_1509BFB0,0x05C,0x24C30004,0x03003825,-,-,Restore command argument home and packet scheduling,,,false
-game_C8950,func_1509BFB0,0x060,0x272AFFFF,0x24C30004,-,-,Restore command argument home and packet scheduling,,,false
-game_C8950,func_1509BFB0,0x064,0x01803825,0xAC380000,-,R_MIPS_LO16:D_800D2F60,Restore command argument home and packet scheduling,,,false
-game_C8950,func_1509BFB0,0x06C,0xAFB80028,0xAFAC0038,-,-,Restore command argument home and packet scheduling,,,false
-game_C8950,func_1509BFB0,0x074,0xAC380004,0xAC2C0000,R_MIPS_LO16:D_800D2F60,R_MIPS_LO16:D_800D2F64,Restore command argument home and packet scheduling,,,false
+game_C8950,func_1509BFB0,0x05C,0x25EAFFFF,0x03003825,-,-,Restore command argument home and packet scheduling,,,false
+game_C8950,func_1509BFB0,0x060,0x03003825,0x24C30004,-,-,Restore command argument home and packet scheduling,,,false
+game_C8950,func_1509BFB0,0x064,0x24C30004,0xAC380000,-,R_MIPS_LO16:D_800D2F60,Restore command argument home and packet scheduling,,,false
+game_C8950,func_1509BFB0,0x06C,0xAFAC0028,0xAFAC0038,-,-,Restore command argument home and packet scheduling,,,false
+game_C8950,func_1509BFB0,0x074,0xAC2C0004,0xAC2C0000,R_MIPS_LO16:D_800D2F60,R_MIPS_LO16:D_800D2F64,Restore command argument home and packet scheduling,,,false
 game_C8950,func_1509BFB0,0x150,0x8FA50028,0x8FA50038,-,-,Restore command argument home and packet scheduling,,,false
 game_16EE20,func_15145740,0x018,0x90830004,0x90830004,-,-,Hoist forward distance and preserve retail pitch multiply delay,0x3C0544FA,-,false
 game_16EE20,func_15145740,0x0CC,0xC4300000,0x3104FFFF,R_MIPS_LO16:D_800A56B4,-,Normalize actor axis floating registers and load scheduling,,,false
