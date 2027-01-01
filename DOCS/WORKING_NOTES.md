@@ -1,5 +1,10 @@
 # Working Notes
 
+## Game chapter selector - 2027-01-01
+
+[Note 5354](WORKING_NOTES/5354-game-chapter-state-20270101.md) removes 44 relocation guards from updateChapterSelector.
+The US total falls to 67,038 guard rows. Guard-free C reaches 87.09%.
+
 ## Scheduling follow-up - 2027-01-01
 
 [Note 5353](WORKING_NOTES/5353-scheduling-follow-up-20270101.md) records 4,880 unsuccessful Game and Init trials.

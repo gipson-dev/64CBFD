@@ -1,5 +1,10 @@
 # Update Log
 
+## Game chapter selector - 2027-01-01
+
+[Note 5354](WORKING_NOTES/5354-game-chapter-state-20270101.md) removes 44 relocation guards from updateChapterSelector.
+The US total falls to 67,038 guard rows. Guard-free C reaches 87.09%.
+
 ## Game matrix route - 2027-01-01
 
 [Note 5352](WORKING_NOTES/5352-game-matrix-route-20270101.md) reduces transformDescriptorPointList from 12 guards to 1.

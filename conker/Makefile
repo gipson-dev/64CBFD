@@ -628,6 +628,8 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_14EE80.c.o: RETAIL_RODATA_SYMBOL := D_800
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_11F780.c.o: Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_19E040.c.o: Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_209B50.c.o: RETAIL_RODATA_SYMBOL := D_800AB528
+# The primary object starts its initialized data at the chapter selector state.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_20AE20.c.o: private RETAIL_DATA_SYMBOL := D_8008FF24
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_20AE20.c.o: private RETAIL_ORDERED_FUNCTIONS := func_151DD9E4
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_20AE20.c.o: private RETAIL_LITERAL_UNITS := settings_menu chapter_settings_save
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_20AE20.c.o: private RETAIL_LITERAL_chapter_settings_save := jtbl_800AB9BC
@@ -1093,7 +1095,7 @@ $(STANDARD_GENERATED_SLICE_O_FILES): $(BUILD_DIR)/$(SRC_DIR)/game/generated_%.c.
 	$(if $(RETAIL_LITERAL_UNITS),$(foreach unit,$(RETAIL_LITERAL_UNITS),$(CC) -c -32 $(CFLAGS) $(RETAIL_PRIMARY_FLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.$(unit).compact $(SRC_DIR)/game/$(unit).c &&) :)
 	$(if $(RETAIL_EFFECT_POOL),$(PYTHON) ../scripts/verify-game-effect-pools.py $(RETAIL_RODATA_SYMBOL) $@.compact)
 	$(if $(RETAIL_POOL_CHECK),$(PYTHON) ../tools/$(RETAIL_POOL_CHECK) $@.compact $(literal_objects))
-	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,$*) $@.padded.s --word-patches retail_word_patches.us.csv --filename $(basename $(notdir $<)) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL)) $(if $(RETAIL_BSS_SYMBOL),--bss-symbol $(RETAIL_BSS_SYMBOL)) $(foreach fn,$(RETAIL_UNROLLED_FUNCTIONS),--function-object $(fn)=$@.unrolled.compact) $(if $(RETAIL_PAIRED_FUNCTION),--function-object $(RETAIL_PAIRED_FUNCTION)=$@.paired.compact) $(foreach fn,$(RETAIL_ORDERED_FUNCTIONS),--preserve-relocation-order $(fn))$(if $(RETAIL_BRANCH_FUNCTION), --function-object $(RETAIL_BRANCH_FUNCTION)=$@.branch.compact) $(literal_objects)
+	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,$*) $@.padded.s --word-patches retail_word_patches.us.csv --filename $(basename $(notdir $<)) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL)) $(if $(RETAIL_BSS_SYMBOL),--bss-symbol $(RETAIL_BSS_SYMBOL)) $(if $(RETAIL_DATA_SYMBOL),--data-symbol $(RETAIL_DATA_SYMBOL)) $(foreach fn,$(RETAIL_UNROLLED_FUNCTIONS),--function-object $(fn)=$@.unrolled.compact) $(if $(RETAIL_PAIRED_FUNCTION),--function-object $(RETAIL_PAIRED_FUNCTION)=$@.paired.compact) $(foreach fn,$(RETAIL_ORDERED_FUNCTIONS),--preserve-relocation-order $(fn))$(if $(RETAIL_BRANCH_FUNCTION), --function-object $(RETAIL_BRANCH_FUNCTION)=$@.branch.compact) $(literal_objects)
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $@.padded.s $(if $(RETAIL_UNROLLED_FUNCTIONS),$@.unrolled.compact) $(if $(RETAIL_PAIRED_FUNCTION),$@.paired.compact)$(if $(RETAIL_BRANCH_FUNCTION), $@.branch.compact) $(foreach unit,$(RETAIL_LITERAL_UNITS),$@.$(unit).compact)
 
