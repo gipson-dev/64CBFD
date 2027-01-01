@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Game vertex copy - 2027-01-01
+
+[Note 5344](WORKING_NOTES/5344-game-vertex-copy-direct-20270101.md) removes the five remaining guards from copyObjectPositionToVertex.
+Game has 4,524 guard-free functions and 60,810 guard rows across 722 functions.
+The US total is 5,152 guard-free functions (87.04%) and 67,164 rows across 767.
+
 ## Game effect audio callback - 2027-01-01
 
 [Note 5343](WORKING_NOTES/5343-game-effect-audio-callback-20270101.md) removes all 12 guards from submitEffectAudioContribution.

@@ -261,11 +261,6 @@ game_A28B0,func_1507A3E8,0x028,0x01F94025,0x03095025,-,-,Merge the first two pac
 game_A28B0,func_1507A3E8,0x02C,0x00095200,0x000C6A00,-,-,Shift the third packed byte from t4 into t5,
 game_A28B0,func_1507A3E8,0x030,0x010A5825,0x014D7025,-,-,Merge the first three packed bytes into t6,
 game_A28B0,func_1507A3E8,0x034,0x016C1025,0x01D91025,-,-,Merge the fourth packed byte into the return value,
-game_16DC80,func_1514143C,0x004,0x24820110,0x11C0000B,-,-,Schedule the record advance after the null branch and load the destination before X,,,false
-game_16DC80,func_1514143C,0x008,0x11C0000A,0x00000000,-,-,Schedule the record advance after the null branch and load the destination before X,,,false
-game_16DC80,func_1514143C,0x00C,0x00000000,0x24820110,-,-,Schedule the record advance after the null branch and load the destination before X,,,false
-game_16DC80,func_1514143C,0x010,0xC4840034,0x8C4F0044,-,-,Schedule the record advance after the null branch and load the destination before X,,,false
-game_16DC80,func_1514143C,0x014,0x8C4F0044,0xC4840034,-,-,Schedule the record advance after the null branch and load the destination before X,,,false
 game_D5030,func_150A7B80,0x000,0x24020001,0x24080001,-,-,Use retail diagonal constant register t0,,,false
 game_D5030,func_150A7B80,0x024,0xA4820000,0xA4880000,-,-,Use retail diagonal constant register t0,,,false
 game_D5030,func_150A7B80,0x028,0xA482000A,0xA488000A,-,-,Use retail diagonal constant register t0,,,false

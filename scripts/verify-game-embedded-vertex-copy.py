@@ -48,10 +48,7 @@ def guest(raw, fitted):
                 count += 1
                 for index, words in enumerate((raw, fitted)):
                     m = TimingOracle(words, mem.copy(), phase=phase, entry=ENTRY, arguments=(obj,)).run()
-                    order = accesses.copy()
-                    if not index and dest:
-                        order[1], order[2] = order[2], order[1]
-                    assert m.events == order and m.memory == expected and not m.calls, (m.events, order)
+                    assert m.events == accesses and m.memory == expected and not m.calls, (m.events, accesses)
                     assert all(m.r[j] == m.before[j] for j in (*range(16, 24), 28, 29, 30, 31))
                     seen[index].update(m.visits)
     assert all(len(s) == 15 for s in seen)
@@ -69,19 +66,13 @@ def verify(tmp):
     assert len(code) == len(fitted) == 60 and not refs and not bindings
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         guards = [row for row in csv.DictReader(stream) if row["function"] == NAME]
-    assert [int(row["offset"], 0) for row in guards] == [4, 8, 12, 16, 20]
-    words = list(struct.unpack(">15I", code))
-    for row in guards:
-        i = int(row["offset"], 0) // 4
-        assert not row["insert_after"] and row["omit"] == "false"
-        assert words[i] == int(row["expected"], 0) != int(row["replacement"], 0)
-        words[i] = int(row["replacement"], 0)
+    assert not guards and code == fitted
     elf = (GAME / "build/conker.us.elf").read_bytes()
     rom = (GAME / "conker.us.bin").read_bytes()
     pos = elf_slot_offset(elf, ENTRY, 60)
     assert struct.unpack_from(">I", rom, 0x22E82C)[0] == ENTRY
-    assert struct.pack(">15I", *words) == fitted == elf[pos:pos+60] == rom[0x16E8EC:0x16E928]
-    guest(struct.unpack(">15I", code), words)
+    assert code == fitted == elf[pos:pos+60] == rom[0x16E8EC:0x16E928]
+    guest(struct.unpack(">15I", code), struct.unpack(">15I", fitted))
 
     source = (GAME / cmd[-1]).read_text()
     start = source.index("void " + NAME + "(")
@@ -120,5 +111,7 @@ static int run(void) {
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Assertions required")
     with tempfile.TemporaryDirectory(dir="/tmp") as scratch:
         verify(Path(scratch))

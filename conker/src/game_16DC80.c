@@ -294,13 +294,19 @@ void func_151412BC(void) {
 }
 
 void func_1514143C(struct210 *object) {
-    u8 *record = (u8 *)object;
+    u8 *record;
     vertex **destination;
 
     if (object->unk154 != NULL) {
-        /* Reload the destination between components, as the stores can overlap the object. */
-        record += 0x110;
+        /* IDO folds both jumps, keeping the block calculation after the null branch
+         * and the first pointer reload before the X load. */
+        goto locateVertexBlock;
+    locateVertexBlock:
+        record = (u8 *)object + 0x110;
+        goto locateVertexSlot;
+    locateVertexSlot:
         destination = (vertex **)(record + 0x44);
+        /* A store may overlap the pointer slot. Reload it for each component. */
         (*destination)->x = object->unk34;
         (*destination)->y = object->unk38;
         (*destination)->z = object->unk3C;
