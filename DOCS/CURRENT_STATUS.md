@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Game HUD sprite addresses - 2027-01-01
+
+[Note 5372](WORKING_NOTES/5372-game-hud-sprite-addresses-20270101.md) removes two address guards from drawHudSprites.
+Guard-free C remains at 5,164 of 5,919 (87.24%). The US ledger has 66,822 rows.
+
 ## Game actor effect handle - 2027-01-01
 
 [Note 5371](WORKING_NOTES/5371-game-actor-effect-direct-20270101.md) removes the final four guards from func_1502C1A4.

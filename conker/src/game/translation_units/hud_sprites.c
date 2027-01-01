@@ -64,8 +64,8 @@ Gfx *func_15090630(Gfx *cursor) {
 
     /* D_800D24C0 marks the end of the six 16-byte records. */
     first = 1;
-    sprite = (HudSprite *)D_800D2460;
-    do {
+    /* Keep the first loop header with its base for IDO address scheduling. */
+    sprite = (HudSprite *)D_800D2460; do {
         if (sprite->kind == 1 || sprite->kind == 2) {
             if (first) {
                 /* Preload the second texture before binding the first one. */
