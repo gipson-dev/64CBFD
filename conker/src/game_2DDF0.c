@@ -14,7 +14,8 @@ void func_15000940(s32);
 
 /* Initialize four palette-state rows from the selected RGB presets. */
 void func_15000940(s32 unused) {
-    u8 *selectors;
+    s32 presetIndex;
+    const u8 *selectors;
     u8 *first;
     u8 *second;
     u8 *third;
@@ -36,14 +37,15 @@ void func_15000940(s32 unused) {
     u8 firstValue;
     u8 secondValue;
 
-    selectors = D_800A2CD0[D_800B0DF0->unk29];
+    presetIndex = D_800B0DF0->unk29;
+    selectors = D_800A2CD0[presetIndex];
     /* Set up independent palette pointers in IDO allocation order. */
     zeroHalf = D_800D9E70;
     firstOut = D_800D9E88;
-    first = &D_800A2CE8[selectors[0] * 3];
+    first = &D_800A2CE8[(*selectors++) * 3];
     thirdOut = D_800D9EA8;
-    second = &D_800A2CEC[selectors[1] * 3];
-    third = &D_800A2D04[selectors[2] * 3];
+    second = &D_800A2CEC[(*selectors++) * 3];
+    third = &D_800A2D04[(*selectors) * 3];
     secondOut = D_800D9E98;
     zeroByte = D_800D9EB8;
 

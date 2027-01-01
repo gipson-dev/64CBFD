@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game palette rows scheduling - 2027-01-01
+
+[Note 5285](WORKING_NOTES/5285-game-palette-rows-20270101.md) removes twelve guards from initializePaletteStateRows.
+Game has 61,154 rows across 740 functions. The US total is 67,802 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game radial sprite scheduling - 2027-01-01
 
 [Note 5284](WORKING_NOTES/5284-game-radial-sprite-20270101.md) removes five guards from updateRadialSprite.
