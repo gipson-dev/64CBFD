@@ -1,5 +1,11 @@
 # Update Log
 
+## Game matrix batch - 2027-01-01
+
+[Note 5345](WORKING_NOTES/5345-game-matrix-batch-guards-20270101.md) reduces drawMatrixBatchWithOpacityRamp from 30 guards to 14.
+Game now has 60,794 guard rows across 722 functions. The US total is 67,148
+rows across 767 functions. Guard-free C remains at 5,152 of 5,919 (87.04%).
+
 ## Game vertex copy - 2027-01-01
 
 [Note 5344](WORKING_NOTES/5344-game-vertex-copy-direct-20270101.md) removes the five remaining guards from copyObjectPositionToVertex.

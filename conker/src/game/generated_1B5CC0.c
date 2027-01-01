@@ -526,10 +526,10 @@ Gfx *func_151897A4(Gfx *cursor, DescriptorDraw151897A4 *draw, s16 viewIndex) {
     s32 index;
     s32 opacity;
     u32 current;
-    u8 count;
+    s32 count;
     s32 increment;
     Gfx *next;
-    u8 step;
+    s32 step;
     s32 start;
     s32 savedOpacity;
     s32 initialCount;
@@ -538,15 +538,19 @@ Gfx *func_151897A4(Gfx *cursor, DescriptorDraw151897A4 *draw, s16 viewIndex) {
     if (initialCount == 0) {
         return cursor;
     }
-    start = D_800BE9C0 * draw->stride;
-    current = start;
+    start = draw->stride;
+    index = 0;
+    start = D_800BE9C0 * start;
     step = draw->step;
     opacity = step * 96;
-    index = 0;
     savedOpacity = draw->descriptor[0x8A];
+    current = start;
+    /* Keep the loop setup in a separate IDO block with a word-sized count. */
+    goto prepareBatch;
+prepareBatch:
     increment = step << 5;
-    count = initialCount;
-    if (initialCount > 0) {
+    count = (u32)initialCount & ~0U;
+    if (count > 0) {
         do {
             draw->descriptor[0x8A] = opacity >> 8;
             next = func_151137D4(cursor, draw->descriptor,
