@@ -59,7 +59,7 @@ def summary(lines, stats):
     if not lines[0].startswith(heading) or len(lines) != len(stats) + 2:
         raise ValueError("Unexpected byte-exact table")
     headers = [cell.strip() for cell in lines[0].split("|")]
-    if headers[-3:] != ["Address drift", "Still different", ""] or headers[3:-3] not in (
+    if headers[-1] != "" or headers[3:-1] not in (
         [], [column], [column, "Guard rows"]
     ):
         raise ValueError("Unexpected guard columns")
@@ -70,7 +70,7 @@ def summary(lines, stats):
         parts = line.split("|")
         if len(parts) != len(headers) or parts[1].strip() != name:
             raise ValueError(f"Unexpected byte-exact row for {name}")
-        parts[3:-3] = [f" {cell} ", f" {rows} "]
+        parts[3:-1] = [f" {cell} ", f" {rows} "]
         yield "|".join(parts)
 
 
