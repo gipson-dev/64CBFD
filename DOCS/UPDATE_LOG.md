@@ -1,5 +1,11 @@
 # Update Log
 
+## US clean build - 2027-01-01
+
+[Note 5347](WORKING_NOTES/5347-us-clean-build-audit-20270101.md) verifies the complete US ROM from a clean export of
+`2849f170a`. US extraction now preserves maintained assembly and generates
+39 missing collision fragments. All 5,919 linked functions match.
+
 ## Game matrix batch - 2027-01-01
 
 [Note 5345](WORKING_NOTES/5345-game-matrix-batch-guards-20270101.md) reduces drawMatrixBatchWithOpacityRamp from 30 guards to 14.

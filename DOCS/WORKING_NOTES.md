@@ -1,5 +1,11 @@
 # Working Notes
 
+## US clean build - 2027-01-01
+
+[Note 5347](WORKING_NOTES/5347-us-clean-build-audit-20270101.md) verifies the complete US ROM from a clean export of
+`2849f170a`. US extraction now preserves maintained assembly and generates
+39 missing collision fragments. All 5,919 linked functions match.
+
 ## Two-word scheduling screen - 2027-01-01
 
 [Note 5346](WORKING_NOTES/5346-two-word-scheduling-screen-20270101.md) records 6,976 compiler trials across three Game functions and one Init function. No guards changed.
