@@ -1,5 +1,12 @@
 # Update Log
 
+## Game scene bounds spill scheduling - 2027-01-01
+
+[Note 5309](WORKING_NOTES/5309-game-scene-bounds-spill-20270101.md) removes 16 guards from loadScenePlacements.
+Game has 61,031 rows across 740 functions. The US total is 67,678 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game particle extents scheduling - 2027-01-01
 
 [Note 5308](WORKING_NOTES/5308-game-particle-extents-20270101.md) removes two guards from drawProjectedParticle.

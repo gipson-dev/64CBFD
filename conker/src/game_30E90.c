@@ -117,6 +117,10 @@ void func_150039E0(s32 scene, s32 unused) {
     if (!D_800DBEF4) {
         D_800DBEF0 = 0;
         D_800DBF98 = 0;
+#if defined(__sgi) && !defined(__GNUC__)
+        /* Reset the primary count after the combined and supplemental counts. */
+clearPrimaryCount: ;
+#endif
         D_800DBF00 = 0;
         return;
     }
@@ -131,7 +135,6 @@ void func_150039E0(s32 scene, s32 unused) {
         if (i == D_800DBF00) placements = (ScenePlacement *)((-i * (s32)sizeof(*supplement)) + (u32)supplement);
         active = placements;
         src = &active[i];
-        boundsPlacement = src;
         record = &SCENE_RECORDS[i];
         record->rotation[0] = src->rotation[0];
         record->rotation[1] = src->rotation[1];
@@ -140,6 +143,7 @@ void func_150039E0(s32 scene, s32 unused) {
         record->position[1] = src->position[1];
         record->position[2] = src->position[2];
         record->scale[0] = src->scale[0];
+        boundsPlacement = src;
         record->scale[1] = src->scale[1];
         record->scale[2] = src->scale[2];
         record->commands = (s8 *)src->kind;
