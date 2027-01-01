@@ -1,5 +1,11 @@
 # Working Notes
 
+## Game reference event - 2027-01-01
+
+[Note 5350](WORKING_NOTES/5350-game-reference-event-direct-20270101.md) removes seven guards from handleReferenceEvent.
+Game reaches 4,525 guard-free functions. The US total is 5,154 of 5,919
+(87.08%) with 67,133 guard rows across 765 functions.
+
 ## Retained assembly review - 2027-01-01
 
 [Note 5349](WORKING_NOTES/5349-assembly-entry-screen-20270101.md) rechecks all 132 retained entries and 69,572 bytes.

@@ -658,6 +658,10 @@ void func_150DA50C(u8 *owner, s32 payload, u8 command) {
     if (command == 0x44) {
         if (*(s32 *)state == *(s32 *)event || state[4] == event[4]) {
             *(f32 *)(state + 0x3C) = *(f32 *)(event + 8);
+            /* Keep the float store before the common return branch in IDO. */
+            goto valueStored;
+valueStored:
+            ;
         }
         return;
     }
@@ -666,9 +670,7 @@ void func_150DA50C(u8 *owner, s32 payload, u8 command) {
         if (key == *(s32 *)state || event[4] == state[4]) {
             func_1516972C((struct102 *)owner);
         }
-        return;
-    }
-    if (command == 0x2D) {
+    } else if (command == 0x2D) {
         if (*(s32 *)event == *(s32 *)state) {
             *(s32 *)state = *(s32 *)(event + 4);
             state[4] = event[9];
