@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Multiline window text - 2027-01-01
+
+[Note 5419](WORKING_NOTES/5419-game-multiline-window-20270101.md) reduces func_1516C934 from 60 guards to 58.
+Guard-free C remains at 5,171 of 5,919 (87.36%). The US ledger has
+66,619 rows across 748 functions.
+
 ## Type 46 distance update - 2027-01-01
 
 [Note 5417](WORKING_NOTES/5417-game-type46-distance-20270101.md) reduces func_150C5568 from 14 guards to three.
