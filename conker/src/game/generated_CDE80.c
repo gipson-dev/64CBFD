@@ -167,6 +167,7 @@ void func_150A0D14(GeneratedCDE80TrigRecord *record) {
 }
 
 /* Submit effects for actors accepted by active class-6 records. */
+/* Scan class-6 effect records. Callbacks can replace the table, so reload its base after each query. */
 void func_150A0D8C(void) {
     extern struct127 D_800CC2D0[26];
     u32 index;
@@ -188,28 +189,28 @@ void func_150A0D8C(void) {
         scale = D_8009F5A8;
 #endif
         do {
-            record = (GeneratedCDE80Record *)(offset + (u32)D_800D3098);
+            record = (GeneratedCDE80Record *)((u32)D_800D3098 + offset);
             if (record->disabled == 0 && (record->flags >> 2) == 6) {
                 for (actor = D_800CC2D0, actorIndex = 0; actorIndex != 25; actorIndex++, actor++) {
-                    if (actor->interaction_state != 0 && (actor->unk5 == 0 || actor->unk5 == 1)) {
-                        if (func_150A1DA0(actor, offset + (u32)D_800D3098, 1) == 0) {
-                            record = (GeneratedCDE80Record *)(offset + (u32)D_800D3098);
-                            yDelta = (s16)(actor->y_position - record->origin1);
-                            if (record->field17 == 0) {
-                                distance = func_150AD9A0((s16)(actor->x_position - record->origin0),
-                                    yDelta, (s16)(actor->z_position - record->origin2));
-                                record = (GeneratedCDE80Record *)(offset + (u32)D_800D3098);
-                                if (distance < record->radius) {
-                                    inner = (f32)record->radius * scale;
-                                    if (inner > 100.0f) inner = 100.0f;
-                                    func_15035808(2, actorIndex, record->origin0, record->origin1,
-                                        record->origin2, 0.0f, record->parameter10,
-                                        (f32)record->radius - inner, (f32)record->radius, 255.0f);
-                                }
-                            } else {
-                                func_15035808(1, actorIndex, actor->x_position, actor->unk180,
-                                    actor->z_position, 0.0f, 0.0f, 100.0f, 150.0f, 255.0f);
+                    if (!actor->interaction_state) continue;
+                    if (actor->unk5 != 0 && actor->unk5 != 1) continue;
+                    if (func_150A1DA0(actor, offset + (u32)D_800D3098, 1) == 0) {
+                        record = (GeneratedCDE80Record *)((u32)D_800D3098 + offset);
+                        yDelta = (s16)(actor->y_position - record->origin1);
+                        if (record->field17 == 0) {
+                            distance = func_150AD9A0((s16)(actor->x_position - record->origin0),
+                                yDelta, (s16)(actor->z_position - record->origin2));
+                            record = (GeneratedCDE80Record *)((u32)D_800D3098 + offset);
+                            if (distance < record->radius) {
+                                inner = (f32)record->radius * scale;
+                                if (inner > 100.0f) inner = 100.0f;
+                                func_15035808(2, actorIndex, record->origin0, record->origin1,
+                                    record->origin2, 0.0f, record->parameter10,
+                                    (f32)record->radius - inner, (f32)record->radius, 255.0f);
                             }
+                        } else {
+                            func_15035808(1, actorIndex, actor->x_position, actor->unk180,
+                                actor->z_position, 0.0f, 0.0f, 100.0f, 150.0f, 255.0f);
                         }
                     }
                 }

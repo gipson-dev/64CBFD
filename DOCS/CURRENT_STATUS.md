@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Game class-6 actor scan - 2027-01-01
+
+[Note 5361](WORKING_NOTES/5361-game-class6-actor-scan-20270101.md) removes 19 of 27 guards from the class-6 actor scan.
+The US total falls to 66,924 guard rows. Guard-free C remains at 87.19%.
+
 ## Game actor-part bursts - 2027-01-01
 
 [Note 5359](WORKING_NOTES/5359-game-actor-parts-direct-20270101.md) removes all 87 guards from four actor-part effects.
