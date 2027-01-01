@@ -40,7 +40,8 @@ def verify(tmp):
         return {line.split()[-1] for line in result.splitlines() if ' T ' in line}
 
     assert compile_symbols(probe) == set(names.values())
-    owners = {'generated_126F60': ('150FA520',),
+    owners = {'generated_1A89B0': ('1517D7B0',),
+              'generated_126F60': ('150FA520',),
               'generated_1B8F40': ('1518BD60',),
               'generated_1A0E60': ('151739B0',),
               'generated_1A7260': ('15179DB0', '1517A1EC', '1517A3A0', '1517AB7C'),

@@ -316,7 +316,7 @@ void func_1517BBAC(s32 x, s32 y, s32 z, s32 radius, f32 angle, s32 viewX, s32 vi
         D_800DDD10[D_800BE9C0] = NULL;
         return;
     }
-    for (count = 0; count < D_800DDD0C && WITHIN; i += step) {
+    for (count = 0; (u32)count < D_800DDD0C && WITHIN; i += step) {
         distance = func_150AD9A0(REC.position[0] - x, REC.position[1] - y, REC.position[2] - z);
         if (distance < radius) {
             channel = REC.channelFlags & 15;
@@ -662,7 +662,8 @@ void func_1517D7B0(Gfx **dl, s32 pass) {
     if (D_800DDD58 == 0) return;
     gSPDisplayList((*dl)++, D_8008CFA0);
     *dl = func_1510CDB8(*dl, 255, 255, 0);
-    for (base = 0; base < D_800DDD58; base += 4) {
+    base = 0;
+    while ((u32)base < D_800DDD58) {
         count = D_800DDD58 - base > 4 ? 16 : (D_800DDD58 - base) * 4;
         /* One bit per quad, indexed by its first vertex. */
         mask = 0;
@@ -705,6 +706,7 @@ void func_1517D7B0(Gfx **dl, s32 pass) {
                 }
             }
         }
+        base += 4;
     }
     gSPSetGeometryMode((*dl)++, G_SHADING_SMOOTH);
     gDPPipeSync((*dl)++);

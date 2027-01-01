@@ -170,6 +170,7 @@
 #define func_1503F964 selectNextFlaggedActor
 #define func_151D8718 integrateVerticalMotion
 #define func_1517D690 drawQueuedPositions
+#define func_1517D7B0 drawTexturedQuadBatches
 #define func_15003668 collectObjectResourceRanges
 #define func_151770C8 drawParticleForView
 

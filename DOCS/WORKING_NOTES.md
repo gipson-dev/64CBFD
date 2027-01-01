@@ -1,5 +1,11 @@
 # Working Notes
 
+## Textured quad batch loop - 2027-01-01
+
+[Note 5411](WORKING_NOTES/5411-game-quad-batch-loop-20270101.md) reduces func_1517D7B0 from 13 guards to 11.
+Guard-free C remains at 5,171 of 5,919 (87.36%). The US ledger has
+66,638 rows across 748 functions.
+
 ## EEPROM payload copy loop - 2027-01-01
 
 [Note 5410](WORKING_NOTES/5410-game-save-payload-loop-20270101.md) reduces func_15006BEC from 124 guards to 122.
