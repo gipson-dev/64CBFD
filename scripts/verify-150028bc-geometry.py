@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Compare model geometry expansion at both retail call sites."""
+import csv
 import itertools
 from pathlib import Path
 import struct
@@ -191,7 +192,9 @@ def main():
     linked = (GAME / "build/conker.us.bin").read_bytes()
     offset = ENTRY - 0x15000000 + 0x2D4B0
     code = retail[offset:offset+417*4]
-    assert code == linked[offset:offset+417*4]
+    assert raw == code == linked[offset:offset+417*4]
+    with (GAME / "retail_word_patches.us.csv").open(newline="") as ledger:
+        assert not any(row["function"] == "func_150028BC" for row in csv.DictReader(ledger))
     expected = exercise(retail, code)
     assert len(expected) == 1560
     assert exercise(retail, raw) == expected

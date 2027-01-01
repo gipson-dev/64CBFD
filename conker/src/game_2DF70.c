@@ -722,10 +722,8 @@ s32 func_150028BC(s32 id) {
     j = 0;
     do {
         list = D_800C4488[id][j];
-        i = 0;
-        while (*(s8 *)&list[i] != -33) {
+        for (i = 0; *(s8 *)&list[i] != -33; i++) {
             if (*(s8 *)&list[i] == 1) count++;
-            i++;
         }
     } while (++j < lists);
     D_800C5C08[id] = allocate_memory(count * sizeof(VertexRun150028BC), 1, 0, 2);
@@ -764,8 +762,12 @@ s32 func_150028BC(s32 id) {
                 } else {
                     RUNS(id)[runCount].address = (u32)(vertices + vertex * 16);
                     RUNS(id)[runCount].matrix = matrix;
-                    ++runCount;
-                    RUNS(id)[runCount - 1].count = count;
+                    RUNS(id)[runCount++].count = count;
+#if defined(__sgi) && !defined(__GNUC__)
+                    /* IDO reloads the display list in the branch delay slot. */
+finishVertexRun:
+#endif
+                    goto advanceGeometryCommand;
                 }
             } else if (op == 0xDA) {
                 matrix = cmd->words[1];
@@ -811,6 +813,7 @@ s32 func_150028BC(s32 id) {
                     triangle++;
                 }
             }
+advanceGeometryCommand:
             i++;
         }
     }

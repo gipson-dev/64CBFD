@@ -1,5 +1,10 @@
 # Working Notes
 
+## Game model geometry - 2027-01-01
+
+[Note 5377](WORKING_NOTES/5377-game-model-geometry-direct-20270101.md) removes the final six guards from func_150028BC.
+Guard-free C reaches 5,166 of 5,919 (87.28%). The US ledger has 66,800 rows.
+
 ## Game player storage cursors - 2027-01-01
 
 [Note 5376](WORKING_NOTES/5376-game-player-storage-cursors-20270101.md) removes six guards from setupPlayerStorage.
