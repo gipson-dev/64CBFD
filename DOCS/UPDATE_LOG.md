@@ -1,5 +1,10 @@
 # Update Log
 
+## Guard scheduling report - 2027-01-01
+
+[Note 5342](WORKING_NOTES/5342-relocation-aware-shift-ranking-20270101.md) adds an optional report of contiguous instruction
+moves. It identified 151 Game and nine Init candidates. Counts are unchanged.
+
 ## Init integer formatter - 2027-01-01
 
 [Note 5341](WORKING_NOTES/5341-init-integer-format-20270101.md) reduces _Litob from 157 guard rows to nine. Init
