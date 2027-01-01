@@ -3371,7 +3371,6 @@ void func_15052F9C(struct127 *actor, f32 height, s32 response,
     s32 followUp;
     u8 *node;
     u16 yaw;
-    s32 mode;
 
     followUp = 0;
     type = -1;
@@ -3393,9 +3392,10 @@ void func_15052F9C(struct127 *actor, f32 height, s32 response,
         other->unk76 = actor->unk7A;
         other->unk31C->unk30 = 0;
         if (actor->interaction_state == 0x20) {
+            s32 mode = 2;
+
             other->y_velocity = 0.0f;
             actor->y_velocity = 0.0f;
-            mode = 2;
             if (actor->id == 0x48) {
                 if (type == 0x7A) {
                     actor->unk65 = (actor->unk124 + 1);
@@ -3418,21 +3418,21 @@ void func_15052F9C(struct127 *actor, f32 height, s32 response,
             other->unk76 = yaw;
             other->unk78 = yaw;
             other->unk7A = yaw;
-            other->unk40 = (s16) (yaw + 0x4000) * 0.0054931640625f;
+            other->unk40 = (s16)(other->unk7A + 0x4000) * 0.0054931640625f;
             other->unk31C->unk4E = mode;
             other->unk83 = 0;
             other->disable_run = 0;
         } else {
             other->unk65 = D_800C3E78 + 1;
             other->unk5C = response;
-            other->disable_run = 0;
             other->unk101 |= flags;
+            other->disable_run = 0;
         }
         other->immune = immunity;
         other->unk239 = linkedAction;
         other->unk31C->unk27 = 0;
-        actor->unk218 = 0;
         actor->unk232 = action;
+        actor->unk218 = 0;
         if (applyEffect != 0) {
             func_1506160C(other, 1, 0, 0, 0);
             other->unk101 = (u8) (other->unk101 | 0x40);

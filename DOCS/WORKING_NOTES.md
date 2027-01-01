@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game linked actor contact - 2027-01-01
+
+[Note 5333](WORKING_NOTES/5333-game-linked-actor-contact-20270101.md) reduces applyLinkedActorContact from 43 guards to seven.
+Game has 60,868 guard rows across 731 functions. The US total is 67,441 rows
+across 777 functions. All 5,919 converted functions match, including
+5,142 that need no guards.
+
 ## Game weighted target selection - 2027-01-01
 
 [Note 5332](WORKING_NOTES/5332-game-weighted-target-direct-20270101.md) removes the last four guards from selectWeightedTarget.
