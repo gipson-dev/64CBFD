@@ -202,9 +202,8 @@ void func_15005290(s32 resourceKey, volatile s32 setupMode) {
     /* End the temporary pointer lifetime before initializing the player cursors. */
 startPlayerRecords:
 #endif
-    index = 0;
-    byteOffset = 0;
-    do {
+    /* Keep both cursor initializers with the loop header for IDO scheduling. */
+    index = 0; byteOffset = 0; do {
         record = (struct108 *)((u8 *)D_800DBFF0 + byteOffset);
         D_800BE2B0[index] = (void *)allocate_memory(
             (s32)((u32)D_800BE620 << 1), 1, 2, 0);

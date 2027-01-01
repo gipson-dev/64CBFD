@@ -1,5 +1,10 @@
 # Working Notes
 
+## Game player storage cursors - 2027-01-01
+
+[Note 5376](WORKING_NOTES/5376-game-player-storage-cursors-20270101.md) removes six guards from setupPlayerStorage.
+Guard-free C remains at 5,165 of 5,919 (87.26%). The US ledger has 66,806 rows.
+
 ## Game surface animation - 2027-01-01
 
 [Note 5375](WORKING_NOTES/5375-game-surface-animation-direct-20270101.md) removes the final five guards from func_151DA368.

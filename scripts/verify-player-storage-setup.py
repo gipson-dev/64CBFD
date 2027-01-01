@@ -31,14 +31,11 @@ def schedule(code, refs):
     # Materialize all three pointers and the signed resource key before
     # setting the index and byte offset to zero.
     assert words[77:83] == [
-        0x00008025, 0x00008825, 0x26D60000, 0x26730000, 0x26520000, 0x0320A825,
+        0x26D60000, 0x26730000, 0x26520000, 0x0320A825, 0x00008025, 0x00008825,
     ]
-    order = list(range(141))
-    order[77:83] = [79, 80, 81, 82, 77, 78]
-    moved = {4*i: refs[4*j] for i, j in enumerate(order) if 4*j in refs}
     assert words[91] == 0x0111A021
     words[91] = 0x0228A021  # record base + byte offset, operands exchanged
-    return struct.pack('>141I', *(words[j] for j in order)), moved
+    return struct.pack('>141I', *words), refs
 
 
 def verify(tmp):
@@ -56,7 +53,7 @@ def verify(tmp):
     with (GAME / 'retail_word_patches.us.csv').open() as stream:
         offsets = [int(row['offset'], 0) for row in csv.DictReader(stream)
                    if row['function'] == NAME]
-    assert len(offsets) == 11 and differences == offsets
+    assert len(offsets) == 5 and differences == offsets
     elf = (GAME / 'build/conker.us.elf').read_bytes()
     rom = (GAME / 'conker.us.bin').read_bytes()
     symbols = {n: row[1] for _, n, row, _ in symbol_rows(elf) if n}
@@ -68,7 +65,7 @@ def verify(tmp):
     assert [i for i in range(0x2D4B0, 0x2275E0, 4) if rom[i:i+4] == jal] == [0x35390]
     call = elf_slot_offset(elf, 0x15007EE0, 8)
     assert elf[call:call+8] == rom[0x35390:0x35398]
-    print('Player storage verified 130 direct words, 11 guards, 32 relocations and one caller.')
+    print('Player storage verified 136 direct words, 5 guards, 32 relocations and one caller.')
 
 
 if __name__ == '__main__':

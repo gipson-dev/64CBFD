@@ -28153,12 +28153,6 @@ game_32740,func_15005290,0xfc,0x3c100000,0x3c120000,R_MIPS_HI16:D_800DC2A0,R_MIP
 game_32740,func_15005290,0x100,0x26100000,0x26520000,R_MIPS_LO16:D_800DC2A0,R_MIPS_LO16:D_800DC2A0,Use s2 for the temporary player buffer table,,,false
 game_32740,func_15005290,0x104,0xae020000,0xae420000,-,-,Use s2 for the temporary player buffer table,,,false
 game_32740,func_15005290,0x11c,0xae020004,0xae420004,-,-,Use s2 for the temporary player buffer table,,,false
-game_32740,func_15005290,0x134,0x00008025,0x26d60000,-,R_MIPS_LO16:D_800BE620,Schedule player table pointers before zeroing both cursors,,,false
-game_32740,func_15005290,0x138,0x00008825,0x26730000,-,R_MIPS_LO16:D_800DBFF4,Schedule player table pointers before zeroing both cursors,,,false
-game_32740,func_15005290,0x13c,0x26d60000,0x26520000,R_MIPS_LO16:D_800BE620,R_MIPS_LO16:D_800BE2B0,Schedule player table pointers before zeroing both cursors,,,false
-game_32740,func_15005290,0x140,0x26730000,0x0320a825,R_MIPS_LO16:D_800DBFF4,-,Schedule player table pointers before zeroing both cursors,,,false
-game_32740,func_15005290,0x144,0x26520000,0x00008025,R_MIPS_LO16:D_800BE2B0,-,Schedule player table pointers before zeroing both cursors,,,false
-game_32740,func_15005290,0x148,0x0320a825,0x00008825,-,-,Schedule player table pointers before zeroing both cursors,,,false
 game_32740,func_15005290,0x16c,0x0111a021,0x0228a021,-,-,Exchange operands of the player record address addition,,,false
 game_32740,func_150054C4,0x78,0x3c050000,0x3c030000,R_MIPS_HI16:D_800BE624,R_MIPS_HI16:D_800BE624,Normalize proved player-record setup GP/FP register and independent store scheduling,,,false
 game_32740,func_150054C4,0x7c,0x24a50000,0x24630000,R_MIPS_LO16:D_800BE624,R_MIPS_LO16:D_800BE624,Normalize proved player-record setup GP/FP register and independent store scheduling,,,false
