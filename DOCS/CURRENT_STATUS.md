@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Game text line formatter - 2027-01-01
+
+[Note 5381](WORKING_NOTES/5381-game-text-line-direct-20270101.md) removes all 16 guards from func_15042ECC.
+Guard-free C reaches 5,167 of 5,919 (87.30%). The US ledger has 66,779 rows.
+
 ## Game route record setup - 2027-01-01
 
 [Note 5377](WORKING_NOTES/5379-game-route-record-loop-20270101.md) reduces func_150870D0 from 15 guards to 12.

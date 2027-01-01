@@ -1,5 +1,10 @@
 # Working Notes
 
+## Game text line formatter - 2027-01-01
+
+[Note 5381](WORKING_NOTES/5381-game-text-line-direct-20270101.md) removes all 16 guards from func_15042ECC.
+Guard-free C reaches 5,167 of 5,919 (87.30%). The US ledger has 66,779 rows.
+
 ## Init stack and channel screens - 2027-01-01
 
 [Note 5380](WORKING_NOTES/5380-init-stack-and-channel-screens-20270101.md) records the remaining spill and scheduling

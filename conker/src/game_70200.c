@@ -143,9 +143,14 @@ void func_15042ECC(u8 *format, s32 *args) {
                         length = -1;
                         break;
                     }
+                    /* Keep both conversion boundaries for IDO register allocation. */
+                    goto advanceSpecifier;
+advanceSpecifier:
                     length++;
                     format++;
                 } while (length);
+                goto finishSpecifier;
+finishSpecifier: ;
             } else if (*format == '#') {
                 savedLine->highlight = args[index++];
                 format += 2;
@@ -159,8 +164,9 @@ void func_15042ECC(u8 *format, s32 *args) {
                 out++;
                 *out = 0;
             }
+            /* Retail reloads the saved line on every pass before testing done. */
+            line = savedLine;
         } while (!done);
-        line = savedLine;
         line->flags = D_800CBD74;
         line->anchor = D_800CBD78;
         if (line->anchor) {
