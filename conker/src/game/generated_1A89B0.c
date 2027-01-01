@@ -341,6 +341,9 @@ void func_1517BBAC(s32 x, s32 y, s32 z, s32 radius, f32 angle, s32 viewX, s32 vi
                                               D_800DDA90[channel].alignedSize, 1);
                                 D_800DDA90[channel].state = 1;
                                 frameSpan = D_80095CE2[D_800DDBC0[channel] * 5];
+#if defined(__sgi) && !defined(__GNUC__)
+populateChannelFrames: ;
+#endif
                                 for (viewDistanceOrIndex = 1; viewDistanceOrIndex != 26;
                                      viewDistanceOrIndex++)
                                     CHANNEL_FRAMES(channel)
@@ -452,6 +455,9 @@ copyBillboardAlpha: ;
                     }
                 } else {
                     speed = D_800BE9E4 * 48;
+#if defined(__sgi) && !defined(__GNUC__)
+advanceBillboardPhases: ;
+#endif
                     viewDistanceOrIndex = (u32)i << 2;
                     count = 0;
                     do {

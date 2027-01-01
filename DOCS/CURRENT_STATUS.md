@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game billboard phase scheduling - 2027-01-01
+
+[Note 5294](WORKING_NOTES/5294-game-billboard-phases-20270101.md) removes three guards from buildPositionBillboards.
+Game has 61,095 rows across 740 functions. The US total is 67,742 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game billboard alpha scheduling - 2027-01-01
 
 [Note 5293](WORKING_NOTES/5293-game-billboard-alpha-20270101.md) removes five guards from buildPositionBillboards.
