@@ -186,6 +186,7 @@ void func_151B9964(SpriteFrameState *base) {
         value = (&angle)[0];
         record->width = (s32)((wave + 3.0f) * radius * D_800AA588);
         record->height = (s32)((func_150489B0((u8)value) + 3.0f) * radius * D_800AA58C);
+        settings = record->renderSettings;
     } else {
         settings = record->renderSettings;
         minimumWidth = settings >> 16;
@@ -198,7 +199,6 @@ void func_151B9964(SpriteFrameState *base) {
             record->width = record->height = value;
         }
     }
-    settings = record->renderSettings;
     value = (s16)settings;
     if (value >= record->y) {
         record->remaining = 0;

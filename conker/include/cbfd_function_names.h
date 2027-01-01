@@ -1561,5 +1561,6 @@
 #define func_1515C388 updateRingMotionPoints
 #define func_150B1484 updateActorFlightHeight
 #define func_10001194 runGameStartupThread
+#define func_151B9964 updateRadialSprite
 
 #endif

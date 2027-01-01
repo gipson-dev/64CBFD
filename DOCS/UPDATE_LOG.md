@@ -1,5 +1,12 @@
 # Update Log
 
+## Game radial sprite scheduling - 2027-01-01
+
+[Note 5284](WORKING_NOTES/5284-game-radial-sprite-20270101.md) removes five guards from updateRadialSprite.
+Game has 61,166 rows across 740 functions. The US total is 67,814 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Init startup payload - 2026-12-31
 
 [Note 5283](WORKING_NOTES/5283-init-startup-payload-20261231.md) removes one guard from runGameStartupThread.
