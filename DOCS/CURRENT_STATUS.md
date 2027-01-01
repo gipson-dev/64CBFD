@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Game owner trail - 2027-01-01
+
+[Note 5326](WORKING_NOTES/5326-game-owner-trail-scheduling-20270101.md) removes three guards from updateOwnerAttachmentTrail.
+Game has 60,947 rows across 734 functions. The US total is 67,520 rows
+across 780 functions. All 5,919 converted functions match, including
+5,139 that need no guards.
+
 ## Game extended resource actor - 2027-01-01
 
 [Note 5325](WORKING_NOTES/5325-game-extended-resource-actor-20270101.md) retires 30 guards from createExtendedResourceActor.

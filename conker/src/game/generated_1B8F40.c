@@ -263,9 +263,8 @@ s32 func_1518C0B8(PairTrail *trail) {
     PairVec *offset = state->offset;
     s32 i = trail->head;
     PairVec origin;
-    f32 dx, dz, lengthSquared, invLength, dirX, dirZ;
+    f32 dx, dz, lengthSquared, dirX, dirZ;
     u16 angle, step;
-    f32 ownerVX, ownerVZ, worldVX, invDelta, worldVZ;
 
     /* A reused owner address is only valid while its tag still matches. */
     if (!link->parent->owner || !*(s32 *)link->parent->owner ||
@@ -280,7 +279,7 @@ s32 func_1518C0B8(PairTrail *trail) {
     dz = *(s8 *)(link->parent->owner + 0x1BA) * (1.0f / 256);
     lengthSquared = dx * dx + dz * dz;
     if (lengthSquared != 0) {
-        invLength = 1.0f / sqrtf(lengthSquared);
+        f32 invLength = 1.0f / sqrtf(lengthSquared);
         dirX = dx * invLength;
         dirZ = dz * invLength;
     } else {
@@ -321,6 +320,7 @@ s32 func_1518C0B8(PairTrail *trail) {
         }
     } else {
         /* At capacity, inherit the attachment velocity and release the trail. */
+        f32 ownerVX, ownerVZ, worldVX, invDelta, worldVZ;
         invDelta = 1.0f / D_800BE9A4;
         worldVX = state->vx * dirZ + state->vz * dirX;
         worldVZ = state->vz * dirZ - state->vx * dirX;
