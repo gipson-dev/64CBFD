@@ -701,9 +701,7 @@ init_B1B0,func_1000B3D4,0x02C,0x8FA3003C,0x8FAE003C,-,-,Match the channel pointe
 init_B1B0,func_1000B3D4,0x038,0x10600012,0x11C00012,-,-,Match the channel pointer register at entry,,,false
 init_B1B0,func_1000B3D4,0x040,0x8C620060,0x8DC20060,-,-,Match the channel pointer register at entry,,,false
 init_B1B0,func_1000E17C,0x028,0x3C130000,0x3C140000,R_MIPS_HI16:D_8002B074,R_MIPS_HI16:D_8002B074,Normalize the closed record-cleanup register allocation,,,false
-init_B1B0,func_1000E17C,0x030,0x26100000,0x24630000,R_MIPS_LO16:D_800419A8,R_MIPS_LO16:D_80041E58,Complete the first end address before the retained table and record bases,,,false
-init_B1B0,func_1000E17C,0x034,0x24630000,0x26940000,R_MIPS_LO16:D_80041E58,R_MIPS_LO16:D_8002B074,Complete the retained definition table after the first end address,,,false
-init_B1B0,func_1000E17C,0x038,0x26730000,0x26100000,R_MIPS_LO16:D_8002B074,R_MIPS_LO16:D_800419A8,Complete the first record base in retail schedule,,,false
+init_B1B0,func_1000E17C,0x034,0x26730000,0x26940000,R_MIPS_LO16:D_8002B074,R_MIPS_LO16:D_8002B074,Preserve the definition table base register,,,false
 init_B1B0,func_1000E17C,0x040,0x24150001,0x2415FF0F,-,-,Normalize the closed record-cleanup register allocation,,,false
 init_B1B0,func_1000E17C,0x044,0x2414FF0F,0x24130001,-,-,Normalize the closed record-cleanup register allocation,,,false
 init_B1B0,func_1000E17C,0x058,0x026E7821,0x028E7821,-,-,Normalize the closed record-cleanup register allocation,,,false

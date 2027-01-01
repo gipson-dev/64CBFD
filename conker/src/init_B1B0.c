@@ -1519,8 +1519,8 @@ void func_1000E17C(void) {
     s32 typeThree = 3;
 
     /* Invalidate records without a runtime slot before examining links. */
-    entry = D_800419A8;
-    do {
+    /* Keep the first loop header with its base for IDO address scheduling. */
+    entry = D_800419A8; do {
         if (entry->unk4 > 0) {
             type = AUDIO_RECORD_TYPE(entry->unk4);
             if (((typeOne == type) || (typeThree == type)) && (entry->unk0 == -1)) {
