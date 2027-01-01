@@ -28,7 +28,7 @@ def verify(tmp, source=GAME / 'src/game/generated_1FA770.c', ledger=GAME / 'reta
         rows = [row for row in csv.DictReader(stream) if row['function'] == NAME]
     offsets = [i for i in range(0, 1956, 4)
                if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert len(rows) == 346 and offsets == [int(row['offset'], 0) for row in rows]
+    assert len(rows) == 338 and offsets == [int(row['offset'], 0) for row in rows]
     for row, i in zip(rows, offsets):
         assert row['omit'] == 'false' and not row['insert_after'] and not row['insert_after_relocations']
         for key, data, table in [('expected', raw, refs), ('replacement', fitted, bindings)]:
@@ -55,6 +55,10 @@ def verify(tmp, source=GAME / 'src/game/generated_1FA770.c', ledger=GAME / 'reta
     assert pool[116:] == linked(0x800AB050, 28) == rom[0x24FB10:0x24FB2C]
     pairs = [pos for pos, entries in refs.items() if entries[0][1] == '.rodata']
     assert len(pairs) == 14
+    # The opposite-edge calculation delays the literal load until the cursor advances.
+    assert 0x4E0 in pairs and 0x434 not in pairs
+    for pos in (0x438, 0x43C, 0x440, 0x448, 0x450, 0x46C, 0x47C, 0x498):
+        assert pos not in offsets
     for i in range(7):
         hi, lo = pairs[2*i:2*i+2]
         assert refs[hi] == [('R_MIPS_HI16', '.rodata')]
@@ -68,7 +72,7 @@ def verify(tmp, source=GAME / 'src/game/generated_1FA770.c', ledger=GAME / 'reta
     assert words[224:226] == (0x45000003, 0xE7A800EC)
     assert truth[224:226] == (0x45020004, 0x44814000)
     assert words[0] == truth[0] == 0x27BDFEB8
-    print('Verified actor ribbon, 489 words, 346 guards and seven literals')
+    print('Verified actor ribbon, 489 words, 338 guards and seven literals')
 
     # Resolve the compact pool against the seven verified US addresses.
     fixed, relocated = bytearray(raw), dict(refs)

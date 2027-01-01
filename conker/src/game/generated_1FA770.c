@@ -2257,6 +2257,10 @@ s32 func_151D014C(s32 commands, struct260 *record, s16 view) {
         v->v.tc[1] = nearT;
         v++;
         second = v;
+#if defined(__sgi) && !defined(__GNUC__)
+        /* Finish the first edge before projecting the opposite ribbon edge. */
+projectOppositeEdge: ;
+#endif
         second->v.ob[0] = position.x - edge.x * startScale;
         second->v.ob[1] = position.y - edge.y * startScale;
         second->v.ob[2] = position.z - edge.z * startScale;
