@@ -265,11 +265,9 @@ void func_15006BEC(s32 slot) {
     /* Finish the five header bytes before loading the payload address. */
 copySavePayload: ;
 #endif
-    i = 0;
-    do {
+    for (i = 0; (i < 27) != 0; i++) {
         *out++ = ((u8 *)D_800D2E4C)[i];
-        i++;
-    } while ((i < 27) != 0);
+    }
     p = D_800D2E60;
     do {
         *out++ = *p++;

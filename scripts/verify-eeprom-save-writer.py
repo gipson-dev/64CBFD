@@ -35,10 +35,13 @@ def verify(tmp):
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [row for row in csv.DictReader(stream) if row["function"] == NAME]
     offsets = [i for i in range(0, 1168, 4) if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert len(offsets) == 124 and offsets == [int(row["offset"], 0) for row in rows]
+    assert len(offsets) == 122 and offsets == [int(row["offset"], 0) for row in rows]
     # The payload address now follows the five header stores and cursor advance.
     assert 0x198 not in offsets and 0x180 not in refs
     assert refs[0x198] == [("R_MIPS_HI16", "D_800D2E4C")]
+    # The address low half now precedes the copy index initialization.
+    assert raw[0x19C:0x1A4] == fitted[0x19C:0x1A4] == bytes.fromhex("24420000 0000A825")
+    assert refs[0x19C] == bindings[0x19C] == [("R_MIPS_LO16", "D_800D2E4C")]
     for i, row in zip(offsets, rows):
         assert row["expected_relocations"] == relocations(refs, i)
         assert row["replacement_relocations"] == relocations(bindings, i)
@@ -64,7 +67,7 @@ def verify(tmp):
         run = engine(code)
         for case in itertools.product(range(3), range(2), range(2), patterns, range(4)):
             run(case)
-    print("292 words, 124 guards, 192 simulations per raw and linked writer")
+    print("292 words, 122 guards, 192 simulations per raw and linked writer")
 
 
 if __name__ == "__main__":
