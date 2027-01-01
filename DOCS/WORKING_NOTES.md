@@ -1,5 +1,11 @@
 # Working Notes
 
+## Attached point effect setup - 2027-01-01
+
+[Note 5399](WORKING_NOTES/5399-game-point-effect-setup-20270101.md) reduces func_15193660 from nine guards to eight.
+Guard-free C remains at 5,170 of 5,919 (87.35%). The US ledger has
+66,666 rows across 749 functions.
+
 ## Render-list descriptor setup - 2027-01-01
 
 [Note 5398](WORKING_NOTES/5398-game-render-list-setup-20270101.md) removes eight descriptor setup guards across two Game routines.

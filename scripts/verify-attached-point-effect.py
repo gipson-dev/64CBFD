@@ -35,7 +35,8 @@ def streams(tmp, rom, elf):
     with (GAME / 'retail_word_patches.us.csv').open() as stream:
         guards = [(int(r['offset'], 0), int(r['expected'], 0), int(r['replacement'], 0))
                   for r in csv.DictReader(stream) if r['function'] == NAME]
-    assert [off for off, _, _ in guards] == [4*i for i in (18, 33, 42, 43, 44, 84, 85, 91, 92)]
+    assert [off for off, _, _ in guards] == [4*i for i in (18, 33, 42, 44, 84, 85, 91, 92)]
+    assert raw[172:176] == fitted[172:176] == bytes.fromhex("240e0021")
     proof = prove_roles(raw, fitted, refs, bindings, guards)
     assert proof['ordered_observations'] == 63
     retail = rom[0x1C0B10:0x1C0CA4]

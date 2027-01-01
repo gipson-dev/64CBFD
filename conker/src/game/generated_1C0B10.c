@@ -51,8 +51,7 @@ void func_15193660(u8 *owner, s32 mode, s32 extra) {
             payload.field34 = 160;
             payload.field38 = 19;
             payload.field3C = 0;
-            payload.field70 = 33;
-            payload.colors[0] = 255;
+            payload.field70 = 33; payload.colors[0] = 255;
             payload.colors[1] = 255;
             payload.colors[2] = 255;
             payload.colors[3] = 255;

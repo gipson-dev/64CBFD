@@ -14408,8 +14408,7 @@ game_305D0,func_15003570,0x0C4,0x1655FFE4,0x1675FFE4,-,-,Restore bounded metadat
 game_305D0,func_15003570,0x0C8,0x02048021,0x02188021,-,-,Restore bounded metadata cursor/temporary roles and independent address or integer schedule,,,false
 generated_1C0B10,func_15193660,0x048,0xC4200000,0xC42E0000,R_MIPS_LO16:D_800A81C4,R_MIPS_LO16:D_800A81C4,Normalize floating register roles and independent address setup in point effect payload,,,false
 generated_1C0B10,func_15193660,0x084,0x44807000,0x44800000,-,-,Normalize floating register roles and independent address setup in point effect payload,,,false
-generated_1C0B10,func_15193660,0x0A8,0x240E0021,0x3C010000,-,R_MIPS_HI16:D_800A81E0,Normalize floating register roles and independent address setup in point effect payload,,,false
-generated_1C0B10,func_15193660,0x0AC,0x240F00FF,0x240E0021,-,-,Normalize floating register roles and independent address setup in point effect payload,,,false
+generated_1C0B10,func_15193660,0x0A8,0x240F00FF,0x3C010000,-,R_MIPS_HI16:D_800A81E0,Normalize floating register roles and independent address setup in point effect payload,,,false
 generated_1C0B10,func_15193660,0x0B0,0x3C010000,0x240F00FF,R_MIPS_HI16:D_800A81E0,-,Normalize floating register roles and independent address setup in point effect payload,,,false
 generated_1C0B10,func_15193660,0x150,0xE7A00084,0xE7AE0084,-,-,Normalize floating register roles and independent address setup in point effect payload,,,false
 generated_1C0B10,func_15193660,0x154,0xE7A0007C,0xE7AE007C,-,-,Normalize floating register roles and independent address setup in point effect payload,,,false
