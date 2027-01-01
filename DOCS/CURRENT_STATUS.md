@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Attachment point emitter - 2027-01-01
+
+[Note 5408](WORKING_NOTES/5408-game-point-emitter-pairs-20270101.md) reduces func_150FA520 from 30 guards to 25.
+Guard-free C remains at 5,171 of 5,919 (87.36%). The US ledger has
+66,643 rows across 748 functions.
+
 ## Paired owner effects - 2027-01-01
 
 [Note 5405](WORKING_NOTES/5405-game-owner-paired-effects-20270101.md) reduces func_1518BD60 from 58 guards to 55.
