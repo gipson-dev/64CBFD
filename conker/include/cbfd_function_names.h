@@ -1546,6 +1546,7 @@
 #define func_151DF574 updateChapterSelector
 #define func_151B5E94 updateTimedScale
 #define func_15175390 spawnConfigurableParticles
+#define func_15183D28 updateLiveRecordGeometry
 #define func_15183290 dispatchPooledEffect
 #define func_1509C440 dispatchSceneScript
 #define func_15166118 spawnDoubleQuadEffect

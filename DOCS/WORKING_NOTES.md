@@ -1,5 +1,10 @@
 # Working Notes
 
+## Game live record flags - 2027-01-01
+
+[Note 5351](WORKING_NOTES/5351-game-live-record-flags-20270101.md) reduces updateLiveRecordGeometry from 66 guards to 26.
+The US total falls to 67,093 guard rows. Guard-free C remains at 87.08%.
+
 ## Game reference event - 2027-01-01
 
 [Note 5350](WORKING_NOTES/5350-game-reference-event-direct-20270101.md) removes seven guards from handleReferenceEvent.

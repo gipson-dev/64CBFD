@@ -336,7 +336,17 @@ void func_15183D28(void) {
     }
     /* Positive flags become 0, then age through -1 to expired (-2). */
     for (age = 0; age < 11; age++) {
-        if (D_800DDF68[age] > 0) { D_800DDF68[age] = 0; } else if (D_800DDF68[age] >= -1) { (D_800DDF68[age])--; }
+        /* IDO folds both boundaries into the unrolled flag update. */
+        goto ageFlag;
+ageFlag:
+        if (D_800DDF68[age] > 0) {
+            D_800DDF68[age] = 0;
+        } else if (D_800DDF68[age] >= -1) {
+            D_800DDF68[age]--;
+        }
+        goto nextFlag;
+nextFlag:
+        ;
     }
 }
 
