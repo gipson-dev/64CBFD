@@ -27,8 +27,8 @@ void func_150E42F8(s32 attempts) {
     triangleAddress = 0;
     iteration = 0;
     if (attempts > 0) {
-        noHeight = D_800A1060;
-        do {
+        /* Keep the sentinel load and loop header together for IDO scheduling. */
+        noHeight = D_800A1060; do {
             x = func_150ADA20() % 500 + centerX;
             z = func_150ADA20() % 500 + centerZ;
             y = func_1510F8D8(x, 10000, z, &triangleAddress);
