@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game resource ribbon midpoint scheduling - 2027-01-01
+
+[Note 5310](WORKING_NOTES/5310-game-resource-ribbon-midpoint-20270101.md) removes two guards from drawResourceRibbon.
+Game has 61,029 rows across 740 functions. The US total is 67,676 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game scene bounds spill scheduling - 2027-01-01
 
 [Note 5309](WORKING_NOTES/5309-game-scene-bounds-spill-20270101.md) removes 16 guards from loadScenePlacements.

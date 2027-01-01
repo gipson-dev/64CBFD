@@ -43371,22 +43371,20 @@ generated_1E26F0,func_151B5328,0x288,0xE7A000F0,0xE7A200F0,-,-,Align cross produ
 generated_1E26F0,func_151B5328,0x28C,0x46065701,0x46065781,-,-,Align cross product register allocation and zero constant schedule,,,false
 generated_1E26F0,func_151B5328,0x290,0xE7BA00F4,0xE7BC00F4,-,-,Align cross product register allocation and zero constant schedule,,,false
 generated_1E26F0,func_151B5328,0x29C,0xE7BC00F8,0xE7BE00F8,-,-,Align cross product register allocation and zero constant schedule,,,false
-generated_1E26F0,func_151B5328,0x2B8,0xC7BA00F4,0xC7BC00F4,-,-,Align cross product register allocation and zero constant schedule,,,false
-generated_1E26F0,func_151B5328,0x2BC,0x3C010000,0x44806000,R_MIPS_HI16:D_800AA41C,-,Align cross product register allocation and zero constant schedule,,,false
-generated_1E26F0,func_151B5328,0x2C0,0x27A90108,0x3C010000,-,R_MIPS_HI16:D_800AA41C,Align cross product register allocation and zero constant schedule,,,false
-generated_1E26F0,func_151B5328,0x2C4,0x460A2180,0x27AB0108,-,-,Align cross product register allocation and zero constant schedule,,,false
-generated_1E26F0,func_151B5328,0x2C8,0xC6840000,0x460A2180,-,-,Align cross product register allocation and zero constant schedule,,,false
-generated_1E26F0,func_151B5328,0x2CC,0x46043381,0xC6840000,-,-,Align cross product register allocation and zero constant schedule,,,false
-generated_1E26F0,func_151B5328,0x2D0,0x4602D182,0x46043501,-,-,Align cross product register allocation and zero constant schedule,,,false
-generated_1E26F0,func_151B5328,0x2D4,0xC7A4010C,0x4602E182,-,-,Align cross product register allocation and zero constant schedule,,,false
-generated_1E26F0,func_151B5328,0x2D8,0x46043180,0xC7A4010C,-,-,Align cross product register allocation and zero constant schedule,,,false
-generated_1E26F0,func_151B5328,0x2DC,0xC6840004,0x46043180,-,-,Align cross product register allocation and zero constant schedule,,,false
-generated_1E26F0,func_151B5328,0x2E0,0xE7A80080,0xC6840004,-,-,Align cross product register allocation and zero constant schedule,,,false
-generated_1E26F0,func_151B5328,0x2E4,0xC7A80110,0xE7A80080,-,-,Align cross product register allocation and zero constant schedule,,,false
-generated_1E26F0,func_151B5328,0x2E8,0x46043501,0xC7A80110,-,-,Align cross product register allocation and zero constant schedule,,,false
-generated_1E26F0,func_151B5328,0x2EC,0xC7A600F8,0x46043581,-,-,Align cross product register allocation and zero constant schedule,,,false
-generated_1E26F0,func_151B5328,0x2F0,0xC7A00080,0xC7A600F8,-,-,Align cross product register allocation and zero constant schedule,,,false
-generated_1E26F0,func_151B5328,0x2F8,0x44801000,0xC7A20080,-,-,Align cross product register allocation and zero constant schedule,,,false
+generated_1E26F0,func_151B5328,0x2A0,0xE7A000CC,0x3C013F00,-,-,Schedule ribbon segment length and midpoint calculation,,,false
+generated_1E26F0,func_151B5328,0x2A4,0x3C013F00,0x44811000,-,-,Schedule ribbon segment length and midpoint calculation,,,false
+generated_1E26F0,func_151B5328,0x2A8,0x44810000,0xC7A800F0,-,-,Schedule ribbon segment length and midpoint calculation,,,false
+generated_1E26F0,func_151B5328,0x2AC,0xC7A800F0,0xC7AA0108,-,-,Schedule ribbon segment length and midpoint calculation,,,false
+generated_1E26F0,func_151B5328,0x2B0,0xC7AA0108,0xE7A000CC,-,-,Schedule ribbon segment length and midpoint calculation,,,false
+generated_1E26F0,func_151B5328,0x2B4,0xC7BA00F4,0x46024102,-,-,Schedule ribbon segment length and midpoint calculation,,,false
+generated_1E26F0,func_151B5328,0x2B8,0x46004102,0xC7BC00F4,-,-,Schedule ribbon segment length and midpoint calculation,,,false
+generated_1E26F0,func_151B5328,0x2BC,0x44801000,0x44806000,-,-,Schedule ribbon segment length and midpoint calculation,,,false
+generated_1E26F0,func_151B5328,0x2C4,0x27A90108,0x27AB0108,-,-,Schedule ribbon segment length and midpoint calculation,,,false
+generated_1E26F0,func_151B5328,0x2D0,0x46043381,0x46043501,-,-,Schedule ribbon segment length and midpoint calculation,,,false
+generated_1E26F0,func_151B5328,0x2D4,0x4600D182,0x4602E182,-,-,Schedule ribbon segment length and midpoint calculation,,,false
+generated_1E26F0,func_151B5328,0x2EC,0x46043501,0x46043581,-,-,Schedule ribbon segment length and midpoint calculation,,,false
+generated_1E26F0,func_151B5328,0x2F4,0x46003102,0x46023102,-,-,Schedule ribbon segment length and midpoint calculation,,,false
+generated_1E26F0,func_151B5328,0x2F8,0xC7A00080,0xC7A20080,-,-,Schedule ribbon segment length and midpoint calculation,,,false
 generated_1E26F0,func_151B5328,0x304,0x46082581,0x46082601,-,-,Align cross product register allocation and zero constant schedule,,,false
 generated_1E26F0,func_151B5328,0x308,0x4616D202,0x4618E202,-,-,Align cross product register allocation and zero constant schedule,,,false
 generated_1E26F0,func_151B5328,0x310,0x4606A102,0x4606B102,-,-,Align cross product register allocation and zero constant schedule,,,false

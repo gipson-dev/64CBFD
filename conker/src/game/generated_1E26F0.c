@@ -115,6 +115,10 @@ Gfx *func_151B5328(Gfx *out, u8 *owner, s16 view) {
         delta.y = end.y - start.y;
         delta.z = end.z - start.z;
         length = func_15143E64(&delta);
+#if defined(__sgi) && !defined(__GNUC__)
+        /* Finish the segment length before forming the eye-to-midpoint vector. */
+computeRibbonMidpoint: ;
+#endif
         x = delta.x * 0.5f + start.x - eye->x;
         y = delta.y * 0.5f + start.y - eye->y;
         z = delta.z * 0.5f + start.z - eye->z;
