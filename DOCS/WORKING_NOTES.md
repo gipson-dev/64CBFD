@@ -1,5 +1,10 @@
 # Working Notes
 
+## Game guard classification - 2027-01-01
+
+[Note 5330](WORKING_NOTES/5330-game-guard-ranking-20270101.md) separates six Game candidates by operand order,
+stack locations and address displacements. Guard counts are unchanged.
+
 ## Game line effect dispatcher - 2027-01-01
 
 [Note 5329](WORKING_NOTES/5329-game-line-effect-dispatch-20270101.md) reduces dispatchLineEffectSamples from 35 guards to 21.
