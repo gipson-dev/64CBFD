@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Render-list descriptor setup - 2027-01-01
+
+[Note 5398](WORKING_NOTES/5398-game-render-list-setup-20270101.md) removes eight descriptor setup guards across two Game routines.
+Guard-free C remains at 5,170 of 5,919 (87.35%). The US ledger has
+66,667 rows across 749 functions.
+
 ## Direct sequence catch-up - 2027-01-01
 
 [Note 5396](WORKING_NOTES/5396-game-sequence-catchup-direct-20270101.md) reduces func_1501E2F8 from 13 guards to zero.

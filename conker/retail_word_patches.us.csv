@@ -15635,10 +15635,6 @@ game_1944C0,func_15169070,0x064,0x004E082A,0x006E082A,-,-,Normalize closed walke
 game_1944C0,func_15169070,0x06C,0x01E27823,0x01E37823,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
 game_1944C0,func_15169070,0x074,0x01E27821,0x01E37821,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
 game_1944C0,func_15169070,0x080,0x0002C880,0x0003C880,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x08C,0x01F8B021,0x26940000,-,R_MIPS_LO16:D_800DD190,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x090,0xAFB90040,0x26B50000,-,R_MIPS_LO16:D_800DD198,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x094,0x26940000,0xAFB90040,R_MIPS_LO16:D_800DD190,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
-game_1944C0,func_15169070,0x098,0x26B50000,0x01F8B021,R_MIPS_LO16:D_800DD198,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
 game_1944C0,func_15169070,0x188,0x3C0A0000,0x3C0A0000,R_MIPS_HI16:D_800DCE50,R_MIPS_HI16:D_800DD190,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
 game_1944C0,func_15169070,0x18C,0x254A0000,0x254A0000,R_MIPS_LO16:D_800DCE50,R_MIPS_LO16:D_800DD190,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
 game_1944C0,func_15169070,0x194,0x254B0340,0x17CAFFC5,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
@@ -23644,10 +23640,6 @@ game_1944C0,func_15168118,0x520,0x00003025,0x00002825,-,-,"Normalize compact spr
 game_1944C0,func_15168118,0x524,0x00002825,0x00003825,-,-,"Normalize compact sprite renderer register roles, private-object homes and independent schedule; coalesce four proved argument copies",,,false
 game_1944C0,func_15168118,0x530,0xAFAD0014,0xAFAE0014,-,-,"Normalize compact sprite renderer register roles, private-object homes and independent schedule; coalesce four proved argument copies",,,false
 game_1944C0,func_15168118,0x53C,0x27A50090,0x27A50094,-,-,"Normalize compact sprite renderer register roles, private-object homes and independent schedule; coalesce four proved argument copies",,,false
-game_1944C0,func_151674F8,0x0AC,0x012AA021,0x26B50000,-,R_MIPS_LO16:D_800DD190,Normalize render-list parent closed GPR roles and four independent setup words,,,false
-game_1944C0,func_151674F8,0x0B0,0xAFA2008C,0x26F70000,-,R_MIPS_LO16:D_800DD198,Normalize render-list parent closed GPR roles and four independent setup words,,,false
-game_1944C0,func_151674F8,0x0B4,0x26B50000,0x012AA021,R_MIPS_LO16:D_800DD190,-,Normalize render-list parent closed GPR roles and four independent setup words,,,false
-game_1944C0,func_151674F8,0x0B8,0x26F70000,0xAFA2008C,R_MIPS_LO16:D_800DD198,-,Normalize render-list parent closed GPR roles and four independent setup words,,,false
 game_1944C0,func_151674F8,0x2C0,0x82B90000,0x82A90000,-,-,Normalize render-list parent closed GPR roles and four independent setup words,,,false
 game_1944C0,func_151674F8,0x2E0,0x8E820008,0x8E990008,-,-,Normalize render-list parent closed GPR roles and four independent setup words,,,false
 game_1944C0,func_151674F8,0x300,0x0040F809,0x0320F809,-,-,Normalize render-list parent closed GPR roles and four independent setup words,,,false

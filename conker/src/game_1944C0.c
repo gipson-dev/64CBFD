@@ -286,9 +286,7 @@ Gfx *func_151674F8(Gfx *output, s32 selector, s16 view, s32 row) {
     gSPMatrix(output++, &D_80089470, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
     func_15168F84(selector, &first, &last);
     if (first < last) {
-        descriptor = (ListRenderDescriptor *)(void *)D_8008B4A8 + first;
-        column = first;
-        do {
+        descriptor = (ListRenderDescriptor *)(void *)D_8008B4A8 + first; column = first; do {
             if (descriptor->draw != NULL) {
                 if (*(ListNode **)(void *)(D_800DCE50 + row * 0x1A0 + column * 4) != NULL) {
                     D_8003C8E0 = (column & 0xFFFFFF) | 0x07000000;
@@ -1031,9 +1029,7 @@ void func_15169070(s32 first, s32 last, s32 payload, u8 opcode) {
 
     func_15143D18(&first, &last, 2, 0x68);
     if (first < last) {
-        descriptor = &D_8008B4A8[first];
-        column = first * 4;
-        do {
+        descriptor = &D_8008B4A8[first]; column = first * 4; do {
             /* IDO folds this jump and preserves the retail instruction order. */
             goto scanColumnRows;
 scanColumnRows:
