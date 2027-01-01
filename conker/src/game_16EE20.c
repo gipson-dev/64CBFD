@@ -2026,7 +2026,8 @@ void func_15146508(struct127 *arg0, struct127 *arg1) {
     tmp.unk9 = arg1->unique_id;
     func_15169040(&tmp, 45, arg0, arg1);
 }
-/* Matched with guarded branch/load scheduling normalization; see Working Note 2036. */
+/* Transform points using the attachment, resolved joint, or actor matrix bank.
+ * Only the final bank-offset addition still needs an operand-order guard. */
 s32 func_1514654C(struct127 *actor, u8 *descriptor, s32 index,
     struct17 **inputArgument, struct17 **outputArgument, s32 count) {
     Mtx *matrix;
@@ -2048,7 +2049,8 @@ s32 func_1514654C(struct127 *actor, u8 *descriptor, s32 index,
         }
         matrix = ((Mtx **)(attachment + 0x3E8))[D_800BE9C0] + index;
     } else if (*(u16 *)(descriptor + 0x1E) != 0) {
-        input = (struct17 **)func_1503195C(actor, *(u16 *)(descriptor + 0x1E), 0);
+        /* XOR with zero keeps the 16-bit key in v0 until IDO passes it in a1. */
+        input = (struct17 **)func_1503195C(actor, (u32)*(u16 *)(descriptor + 0x1E) ^ 0U, 0);
         if (input == 0) {
             return 0;
         }
@@ -2059,6 +2061,10 @@ s32 func_1514654C(struct127 *actor, u8 *descriptor, s32 index,
             matrix = lookupMatrix + *(u16 *)(descriptor + 0x20);
         } else {
             matrix = lookupMatrix;
+            /* IDO folds this boundary after the primary matrix load. */
+            goto matrixSelected;
+matrixSelected:
+            ;
         }
     } else if (*(Mtx **)(descriptor + 0x34) != 0) {
         matrix = *(Mtx **)(descriptor + 0x34) + D_800BE9C0;

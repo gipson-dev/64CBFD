@@ -1,5 +1,10 @@
 # Working Notes
 
+## Game matrix route - 2027-01-01
+
+[Note 5352](WORKING_NOTES/5352-game-matrix-route-20270101.md) reduces transformDescriptorPointList from 12 guards to 1.
+The US total falls to 67,082 guard rows. Guard-free C remains at 87.08%.
+
 ## Game live record flags - 2027-01-01
 
 [Note 5351](WORKING_NOTES/5351-game-live-record-flags-20270101.md) reduces updateLiveRecordGeometry from 66 guards to 26.

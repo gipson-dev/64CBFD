@@ -1586,6 +1586,7 @@
 #define func_150B37C8 emitActorPositionAndPayloadEffects
 #define func_15070300 runCommand61ActorEffect
 #define func_150DA50C handleReferenceEvent
+#define func_1514654C transformDescriptorPointList
 #define func_151B5328 drawResourceRibbon
 
 #endif
