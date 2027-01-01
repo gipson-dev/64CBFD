@@ -2703,7 +2703,6 @@ s32 func_1508B9BC(void) {
     f32 weight;
     f32 distanceSquared;
     f32 weightScale;
-    f32 dx;
     /* Reuse the target scale register for the Z difference after selection. */
     f32 scaleOrDz;
 
@@ -2748,6 +2747,8 @@ s32 func_1508B9BC(void) {
     }
     *(s32 *)((u8 *)D_800D23B0 + current * 4 + 0x49C) = selected;
     if (selected != -1) {
+        f32 dx;
+
         actor = D_800CC2D0 + current * 0x32C;
         target = D_800CC2D0 + selected * 0x32C;
         dx = *(f32 *)(actor + 0x14) - *(f32 *)(target + 0x14);

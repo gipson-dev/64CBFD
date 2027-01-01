@@ -1,5 +1,12 @@
 # Update Log
 
+## Game weighted target selection - 2027-01-01
+
+[Note 5332](WORKING_NOTES/5332-game-weighted-target-direct-20270101.md) removes the last four guards from selectWeightedTarget.
+Game has 60,904 guard rows across 731 functions. The US total is 67,477 rows
+across 777 functions. All 5,919 converted functions match, including
+5,142 that need no guards.
+
 ## Game resource allocation - 2027-01-01
 
 [Note 5331](WORKING_NOTES/5331-game-resource-allocation-order-20270101.md) reduces createExtendedResourceActor from four guards to two.

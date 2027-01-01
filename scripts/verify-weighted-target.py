@@ -24,29 +24,15 @@ def verify(tmp, source, raw, fitted, table):
     code, refs = payload(raw, NAME)
     output, bindings = payload(fitted, NAME)
     assert len(code) == 612 and len(output) == 612 and len(refs) == len(bindings) == 16
-    assert hashlib.sha256(code).hexdigest() == "570f6961ff6fb45cc090ab095d2d6e9613840ea47cab0a4c6b04192121259f74"
+    assert hashlib.sha256(code).hexdigest() == "a521bc0baa55a1a9a66a4a75a516a1bb598870415084ad4f03ca425bca75b306"
     with table.open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
-    assert [int(r["offset"], 0)//4 for r in rows] == [112, 113, 114, 115]
-    assert all(row["omit"] == "false" for row in rows)
+    assert not rows
+    assert (code, refs) == (output, bindings)
     # Both distance stores and their separate returns now come from IDO.
     words = list(struct.unpack(">153I", code))
     assert words[110] == 0x13E7001E
     assert words[136:141] == [0x44194000, 0, 0xADF9045C, 0x10000006, 0x00001025]
-    words[112:116] = words[114:116] + words[112:114]
-    assert struct.pack(">153I", *words) == output
-    moved = {i-8 if i in (456, 460) else i: v for i, v in refs.items()}
-    assert moved == bindings
-    def describe(records):
-        return ";".join(f"{kind}:{symbol}" for kind, symbol in records) or "-"
-
-    for row in rows:
-        offset = int(row["offset"], 0)
-        assert struct.unpack_from(">I", code, offset)[0] == int(row["expected"], 0)
-        assert row["expected_relocations"] == describe(refs.get(offset, []))
-        assert row["replacement_relocations"] == describe(bindings.get(offset, []))
-        assert int(row["replacement"], 0) == words[offset//4]
-        assert not row["insert_after"] and not row["insert_after_relocations"]
 
     elf = (GAME / "build/conker.us.elf").read_bytes()
     symbols = {n: row[1] for _, n, row, _ in symbol_rows(elf) if n}
@@ -57,7 +43,7 @@ def verify(tmp, source, raw, fitted, table):
     case.words = list(bound_blob(code, refs, symbols))
     case.normalized_words = list(bound_blob(output, bindings, symbols))
     case.retail = list(struct.unpack_from(">153I", case.rom, 0xB8E6C))
-    assert case.normalized_words == case.retail
+    assert case.words == case.normalized_words == case.retail
     for addr, size in [(ENTRY, 612), (0x1509E12C, 16), (0x1509E3CC, 16)]:
         pos = elf_slot_offset(elf, addr, size)
         start = addr - 0x15000000 + 0x2D4B0
@@ -76,6 +62,8 @@ def verify(tmp, source, raw, fitted, table):
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Assertions required")
     plan = subprocess.check_output(["make", "-Bn", OBJECT], cwd=GAME, text=True).splitlines()
     cmd, = [shlex.split(line) for line in plan if f" -o {OBJECT}.compact " in line]
     prep, = [line for line in plan if line.endswith(" > " + cmd[-1])]
