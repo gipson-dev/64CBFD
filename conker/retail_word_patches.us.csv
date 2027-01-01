@@ -858,7 +858,6 @@ init_3C40,func_10004074,0x13C,0xAC450010,0xACA00010,-,-,Normalize Init allocator
 init_3C40,func_10004074,0x140,0x10000012,0xAC650010,-,-,Normalize Init allocator free coalescing compiler allocation,,,false
 init_3C40,func_10004074,0x144,0xAC650000,0x10000011,-,-,Normalize Init allocator free coalescing compiler allocation,,,false
 init_3C40,func_10004074,0x148,0x00401825,0xAC450000,-,-,Normalize Init allocator free coalescing compiler allocation,,,false
-init_3C40,func_10004074,0x14C,0x8C42000C,0x8C62000C,-,-,Normalize Init allocator free coalescing compiler allocation,,,false
 init_3C40,func_10004074,0x150,0x10400009,0x14400005,-,-,Normalize Init allocator free coalescing compiler allocation,,,false
 init_3C40,func_10004074,0x158,0x54200008,0xACA0000C,-,-,Normalize Init allocator free coalescing compiler allocation,,,false
 init_3C40,func_10004074,0x15C,0xACA2000C,0xACA30010,-,-,Normalize Init allocator free coalescing compiler allocation,,,false

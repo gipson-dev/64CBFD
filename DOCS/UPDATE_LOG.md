@@ -1,5 +1,12 @@
 # Update Log
 
+## Init heap release scheduling - 2027-01-01
+
+[Note 5289](WORKING_NOTES/5289-init-heap-release-20270101.md) removes one guard from releaseHeapBlock.
+Init has 6,647 rows across 47 functions. The US total is 67,792 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game animation sound scheduling - 2027-01-01
 
 [Note 5288](WORKING_NOTES/5288-game-animation-sound-20270101.md) removes one guard from dispatchAnimationSound.

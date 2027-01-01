@@ -223,7 +223,12 @@ void func_10004074(void *arg0) {
     freeBlock = block;
     merged = 0;
     mask = osSetIntMask(1);
+    /* The allocation tag occupies the high byte of the size word. */
+#if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+    block->unk8 &= 0x00FFFFFF;
+#else
     *((u8 *)block + 8) = 0;
+#endif
 
     previous = block->unk4;
     if ((previous != NULL) && ((previous->unk8 >> 24) == 0)) {
@@ -276,6 +281,10 @@ void func_10004074(void *arg0) {
             D_800380B8 = freeBlock;
         } else {
             previous = next;
+#if defined(__sgi) && !defined(__GNUC__)
+            /* IDO follows the next link through the saved predecessor. */
+scanFreeList:
+#endif
             next = (struct54 *)previous->unkC;
             while ((next != NULL) && (next <= freeBlock)) {
                 previous = next;
