@@ -34,7 +34,9 @@ def check(folder):
     differences = {i for i in range(0, len(code), 4)
                    if code[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)}
     assert {int(r["offset"], 0) for r in guards} == differences
-    assert len(guards) == len(differences) == 26
+    assert len(guards) == len(differences) == 23
+    assert code[0x9C:0xA8] == fitted[0x9C:0xA8]
+    assert all(refs[i] == bindings[i] for i in (0x9C, 0xA0, 0xA4))
     assert all(r["omit"] == "false" and not r["insert_after"] for r in guards)
 
     checks = suite.RecordDispatchTests()

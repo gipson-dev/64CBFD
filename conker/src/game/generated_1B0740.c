@@ -289,8 +289,7 @@ void func_15183D28(void) {
         if (i >= 11) break;
     }
     /* Four byte timers use the current signed frame-tick decrement. */
-    timer = D_800DDF60;
-    do {
+    timer = D_800DDF60; do {
         if (*timer > 0) {
             remaining = *timer - D_800BE9E4;
             if (remaining < 0) {

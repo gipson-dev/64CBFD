@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Game live record timers - 2027-01-01
+
+[Note 5388](WORKING_NOTES/5388-game-live-record-timers-20270101.md) reduces func_15183D28 from 26 guards to 23.
+Guard-free C remains at 5,168 of 5,919 (87.31%). The US ledger has 66,753 rows.
+
 ## Game activity tile coordinates - 2027-01-01
 
 [Note 5387](WORKING_NOTES/5387-game-activity-tile-coordinates-20270101.md) reduces func_150DF920 from 13 guards to two.
