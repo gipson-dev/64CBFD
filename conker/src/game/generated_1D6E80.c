@@ -653,6 +653,7 @@ void func_151AADF8(u8 *owner) {
     GroundLinkPayload151AADF8 payload;
     f32 scale;
     u8 selector;
+    u32 third;
     u32 second;
     u32 first;
 
@@ -703,10 +704,11 @@ notified:
             descriptor.mode = 6;
             first = (u32)func_150ADA20();
             second = (u32)func_150ADA20();
+            third = (u32)func_150ADA20();
             links = (GroundLinkSlot151AADF8 *)(owner + 0x58);
             links->effect = func_1513C73C((s32)&descriptor, 7, 1, (s32)(owner + 0x38),
                 position[0], position[1], position[2], scale, scale,
-                first & 255, (((u32)func_150ADA20() & 1) << 1) + (second & 1),
+                first & 255, ((third & 1) << 1) + (second & 1),
                 32, 255, 1);
             if (links->effect != NULL) memcpy(links->effect + 0xB0, &payload, 32);
         }

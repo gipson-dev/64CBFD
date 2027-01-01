@@ -1,5 +1,10 @@
 # Working Notes
 
+## Game ground oscillator draws - 2027-01-01
+
+[Note 5390](WORKING_NOTES/5390-game-ground-oscillator-draws-20270101.md) reduces func_151AADF8 from 10 guards to 6.
+Guard-free C remains at 5,168 of 5,919 (87.31%). The US ledger has 66,742 rows.
+
 ## Game actor pose loop - 2027-01-01
 
 [Note 5389](WORKING_NOTES/5389-game-actor-pose-loop-20270101.md) reduces func_1502DF38 from 41 guards to 34.
