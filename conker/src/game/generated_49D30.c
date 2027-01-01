@@ -1139,7 +1139,8 @@ void func_15020388(s32 index, s32 group) {
                 func_1501FFE8(points, D_800C3868[group][index], frame, count);
                 ((f32 *)D_800C3A50[group][index].items)[frame] = total;
                 if (flag == 0) {
-                    for (axis = 0; axis < 3; axis++) {
+                    axis = 0;
+                    while (axis < 3) {
                         cubic[axis] = points[3][axis] * 0.5f +
                             ((points[0][axis] * -0.5f + points[1][axis] * 1.5f) +
                              points[2][axis] * -1.5f);
@@ -1148,6 +1149,7 @@ void func_15020388(s32 index, s32 group) {
                             ((points[0][axis] + points[1][axis] * -2.5f) +
                              (points[2][axis] + points[2][axis]));
                         base[axis] = points[1][axis];
+                        axis++;
                     }
                     for (axis = 0; axis < 3; axis++) {
                         positions[!sample][axis] = base[axis];

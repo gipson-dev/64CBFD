@@ -1,5 +1,11 @@
 # Update Log
 
+## Path coefficient axis loop - 2027-01-01
+
+[Note 5414](WORKING_NOTES/5414-game-path-axis-loop-20270101.md) reduces func_15020388 from 136 guards to 134.
+Guard-free C remains at 5,171 of 5,919 (87.36%). The US ledger has
+66,632 rows across 748 functions.
+
 ## Actor context loop - 2027-01-01
 
 [Note 5413](WORKING_NOTES/5413-game-actor-context-loop-20270101.md) reduces func_1504ADD0 from 38 guards to 37.

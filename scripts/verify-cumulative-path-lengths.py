@@ -31,20 +31,21 @@ def verify(tmp):
     subprocess.run([*cmd[:-2], obj, cmd[-1]], cwd=GAME, check=True)
     raw, refs = payload(obj, NAME)
     fitted, bindings = payload(GAME / OWNER, NAME)
-    # Pin the compiler output exercised by the path and caller tests in Note 4949.
-    assert hashlib.sha256(raw).hexdigest() == "413fd5260ed9a762bf1bd459fd52e75f7d88002117fd71b039f90ed468ac40ba"
+    # Pin the compiler output exercised by the path and caller tests in Note 5414.
+    assert hashlib.sha256(raw).hexdigest() == "8943fb4223c3fe0659608efea7bdf7d431cf66630f73dadd1f1449a6db10889d"
+    assert raw[:4] == fitted[:4] == bytes.fromhex("27bdfea0")
     assert refs == {
         280: [("R_MIPS_26", "func_1501FFE8")],
         **{site: [(kind, symbol)]
            for hi, lo, symbol in [(68, 72, "D_800C35C8"), (92, 104, "D_800C3A50"),
                                   (192, 196, "D_800C3868"), (340, 344, ".rodata"),
-                                  (712, 716, ".rodata"), (764, 984, ".rodata")]
+                                  (708, 712, ".rodata"), (928, 984, ".rodata")]
            for site, kind in [(hi, "R_MIPS_HI16"), (lo, "R_MIPS_LO16")]}
     }
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [row for row in csv.DictReader(stream) if row["function"] == NAME]
     offsets = [i for i in range(0, 1264, 4) if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert len(offsets) == 158 and offsets == [int(row["offset"], 0) for row in rows]
+    assert len(offsets) == 134 and offsets == [int(row["offset"], 0) for row in rows]
     for i, row in zip(offsets, rows):
         assert row["expected_relocations"] == relocations(refs, i)
         assert row["replacement_relocations"] == relocations(bindings, i)
@@ -61,7 +62,7 @@ def verify(tmp):
     caller = elf_slot_offset(elf, 0x1501D9E0, 4)
     jal = 0x0C000000 | ((symbols[NAME] >> 2) & 0x03FFFFFF)
     assert struct.unpack_from(">I", elf, caller)[0] == jal
-    print("316 words verified, 158 guards, 352-byte frame, controller call at 0x1501D9E0")
+    print("316 words verified, 134 guards, 352-byte frame, controller call at 0x1501D9E0")
 
 
 if __name__ == "__main__":

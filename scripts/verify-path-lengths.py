@@ -22,7 +22,7 @@ def verify(raw, fitted, ledger):
     code, refs = payload(raw, NAME)
     output, bindings = payload(fitted, NAME)
     assert len(code) == len(output) == 1264 and len(refs) == len(bindings) == 13
-    assert hashlib.sha256(code).hexdigest() == "56ffe1759026b9b7eb440f835fdd2a47937fbe28512e1e992f556180a27f108e"
+    assert hashlib.sha256(code).hexdigest() == "8943fb4223c3fe0659608efea7bdf7d431cf66630f73dadd1f1449a6db10889d"
 
     def ref(entries, pos):
         return ";".join(":".join(pair) for pair in entries.get(pos, [])) or "-"
@@ -31,7 +31,7 @@ def verify(raw, fitted, ledger):
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
     changed = [i for i in range(0, len(code), 4)
                if code[i:i+4] != output[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert len(rows) == 136 and [int(r["offset"], 0) for r in rows] == changed
+    assert len(rows) == 134 and [int(r["offset"], 0) for r in rows] == changed
     for pos, row in zip(changed, rows):
         assert not row["insert_after_relocations"] and not row["insert_after"] and row["omit"] == "false"
         for key, data, entries in (("expected", code, refs), ("replacement", output, bindings)):
@@ -55,9 +55,9 @@ def verify(raw, fitted, ledger):
     assert elf[literal:literal+12] == pool[:12]
     symbols[".rodata"] = address
     original = bound_blob(code, refs, symbols)
-    assert sum(a != b for a, b in zip(original, truth)) == 133
+    assert sum(a != b for a, b in zip(original, truth)) == 131
     assert sum(row["expected"] == row["replacement"] for row in rows) == 3
-    print("316 fitted words, 133 modifying guards and 3 relocation-only checks verified")
+    print("316 fitted words, 131 modifying guards and 3 relocation-only checks verified")
 
 
 if __name__ == "__main__":
