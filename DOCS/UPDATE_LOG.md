@@ -1,5 +1,10 @@
 # Update Log
 
+## Game menu selection reset - 2027-01-01
+
+[Note 5377](WORKING_NOTES/5378-game-menu-reset-loop-20270101.md) reduces func_15007778 from 14 guards to 12.
+Guard-free C remains at 5,166 of 5,919 (87.28%). The US ledger has 66,798 rows.
+
 ## Game model geometry - 2027-01-01
 
 [Note 5377](WORKING_NOTES/5377-game-model-geometry-direct-20270101.md) removes the final six guards from func_150028BC.

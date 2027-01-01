@@ -35,7 +35,7 @@ def controls():
         "short_indirect": ("i < 27", "i < 26"),
         "short_direct": ("D_800D2E60 + 9", "D_800D2E60 + 8"),
         "lost_sentinel": ("D_800BE3D8.byte0 = ", ""),
-        "clobbered_padding": ("i = 0;", "i = 0; ((u8 *)&D_800BE3F8)[0] = 0;"),
+        "clobbered_padding": ("for (i = 0;;)", "((u8 *)&D_800BE3F8)[0] = 0; for (i = 0;;)"),
     }
     assert all(body.count(old) == 1 for old, new in mutations.values())
     return {key: body.replace(old, new) for key, (old, new) in mutations.items()}
@@ -51,7 +51,7 @@ def verify(tmp):
     fitted, bindings = slot(GAME / obj)
     with (GAME / "retail_word_patches.us.csv").open() as ledger:
         rows = [r for r in csv.DictReader(ledger) if r["function"] == NAME]
-    assert [int(r["offset"], 0)//4 for r in rows] == [17, 18, 25, 26, 27, *range(33, 42)]
+    assert [int(r["offset"], 0)//4 for r in rows] == [25, 26, 27, *range(33, 42)]
     patched = bytearray(code)
     relocated = refs.copy()
     for row in rows:

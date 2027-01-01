@@ -547,8 +547,7 @@ void func_15007778(void) {
     D_80082BC0 = 1;
 
     /* Reload the menu buffer for each byte, including when the write aliases its pointer. */
-    i = 0;
-    for (;;) {
+    for (i = 0;;) {
         ((u8 *)D_800D2E4C)[i++] = 0;
         if (i < 27) {
             continue;
