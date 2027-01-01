@@ -1,5 +1,12 @@
 # Update Log
 
+## Game command 61 state scheduling - 2027-01-01
+
+[Note 5307](WORKING_NOTES/5307-game-command-61-state-20270101.md) removes one guard from runCommand61ActorEffect.
+Game has 61,049 rows across 740 functions. The US total is 67,696 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game dual emitter scheduling - 2027-01-01
 
 [Note 5306](WORKING_NOTES/5306-game-dual-emitter-20270101.md) removes four guards from emitActorPositionAndPayloadEffects.

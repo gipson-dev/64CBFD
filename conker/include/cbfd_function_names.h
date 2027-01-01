@@ -1568,5 +1568,6 @@
 #define func_151725FC projectQuadOntoTriangle
 #define func_15166268 emitType4Quad
 #define func_150B37C8 emitActorPositionAndPayloadEffects
+#define func_15070300 runCommand61ActorEffect
 
 #endif

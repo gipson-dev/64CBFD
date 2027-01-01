@@ -2176,6 +2176,10 @@ void func_15070300(s32 unused) {
     } else if (D_800D154C->id == 0x28) {
         actor = func_1507515C(D_800D154C);
         mode = 0;
+#if defined(__sgi) && !defined(__GNUC__)
+        /* Select linked-actor mode before reading the linked state. */
+readLinkedState: ;
+#endif
         active = actor->unk31C->pad196[1] ? 1 : 0;
     } else {
         return;
