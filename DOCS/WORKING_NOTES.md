@@ -1,5 +1,9 @@
 # Working Notes
 
+## Scheduling follow-up - 2027-01-01
+
+[Note 5353](WORKING_NOTES/5353-scheduling-follow-up-20270101.md) records 4,880 unsuccessful Game and Init trials.
+
 ## Game matrix route - 2027-01-01
 
 [Note 5352](WORKING_NOTES/5352-game-matrix-route-20270101.md) reduces transformDescriptorPointList from 12 guards to 1.
