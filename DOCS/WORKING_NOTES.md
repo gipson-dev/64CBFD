@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game linked actor timers - 2027-01-01
+
+[Note 5324](WORKING_NOTES/5324-game-linked-timers-direct-20270101.md) removes the last eight guards from updateLinkedActorEffectTimers.
+Game has 60,980 rows across 734 functions. The US total is 67,553 rows
+across 780 functions. All 5,919 converted functions match, including
+5,139 that need no guards.
+
 ## Game interpolated quad - 2027-01-01
 
 [Note 5323](WORKING_NOTES/5323-game-interpolated-quad-direct-20270101.md) removes the final four guards from buildViewFacingInterpolatedQuad.

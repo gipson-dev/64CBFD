@@ -284,7 +284,6 @@ void func_150DFEFC(struct260 *base) {
     u8 color[4];
     u32 random1, random2;
     f32 sample;
-    s8 count;
 
     if (actor->interaction_state == 0 || actor->unique_id != state->selector) {
         base->unkE = -1;
@@ -299,16 +298,16 @@ void func_150DFEFC(struct260 *base) {
         header.unk1 = -1;
         header.unk2 = (u32)func_150ADA20() % 11U + 5;
         header.unk4 = 0;
-        random0 = func_150ADA20();
+        random2 = func_150ADA20();
         /* Record header bytes 1 and C carry this record's context and priority. */
-        func_151602C0(&header, &position, random0 % 121U + 50,
+        func_151602C0(&header, &position, random2 % 121U + 50,
                       255, 255, 255, 255, 0, 0,
                       base->pad0[0xC], base->pad0[1]);
         state->firstDelay = (u32)func_150ADA20() % 81U + 69;
     }
     state->burstDelay = (u32)state->burstDelay - (u32)D_800BE9E4;
     if (state->burstDelay < 0) {
-        count = (u32)func_150ADA20() % 3U + 2;
+        s8 count = (u32)func_150ADA20() % 3U + 2;
         do {
             color[0] = 174;
             color[1] = 210;
