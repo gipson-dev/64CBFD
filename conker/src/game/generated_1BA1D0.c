@@ -796,6 +796,10 @@ void func_1518D6E0(Emitter1518 *self) {
                         motion->velocity.z = 10.0f;
                     else if (motion->velocity.z < -10.0f)
                         motion->velocity.z = -10.0f;
+#if defined(__sgi) && !defined(__GNUC__)
+                    /* Keep the Y reset after both horizontal velocity clamps. */
+releaseEmitterChild: ;
+#endif
                     motion->velocity.y = 0;
                     func_1513F680((struct171 *)slot->child, motion->preset->release[0],
                                   motion->preset->release[1], motion->preset->release[2],

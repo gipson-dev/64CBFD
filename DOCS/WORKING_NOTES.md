@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game emitter velocity scheduling - 2027-01-01
+
+[Note 5291](WORKING_NOTES/5291-game-emitter-velocity-20270101.md) removes 30 guards from updateAttachmentEmitter.
+Game has 61,111 rows across 740 functions. The US total is 67,758 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game attachment emitter scheduling - 2027-01-01
 
 [Note 5290](WORKING_NOTES/5290-game-attachment-emitter-20270101.md) removes four guards from updateAttachmentEmitter.
