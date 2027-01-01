@@ -29,9 +29,9 @@ def verify(tmp, source, raw, fitted, table):
     assert code[:4] == bytes.fromhex("27bdffa0")
     with table.open() as stream:
         guards = [r for r in csv.DictReader(stream) if r["function"] == guest.FN]
-    assert [int(r["offset"], 0) for r in guards] == [440, 444]
-    assert code[440:448] == bytes.fromhex("4480100030c800ff")
-    assert code[:440] + code[444:448] + code[440:444] + code[448:] == target
+    assert not guards, "Ground rebound must compile without guards"
+    assert code == target
+    assert code[440:448] == bytes.fromhex("30c800ff44801000")
 
     symbols = guest.SYMBOLS
     assert symbols[guest.FN] == guest.ENTRY

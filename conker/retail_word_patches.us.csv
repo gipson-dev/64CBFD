@@ -63077,8 +63077,6 @@ game_161520,func_15138C80,0x124,0x10000038,0x10000037,-,-,Keep branch destinatio
 game_161520,func_15138C80,0x148,0x1000002F,0x1000002E,-,-,Keep branch destination after sharing the surface argument,,,false
 game_161520,func_15138C80,0x170,0x10000025,0x10000024,-,-,Keep branch destination after sharing the surface argument,,,false
 game_161520,func_15138C80,0x184,0x27A70038,0x27A70038,-,-,Share the surface argument across the two switch arms,,,true
-game_161520,func_151389A8,0x1B8,0x44801000,0x30C800FF,-,-,Schedule the emitter byte mask before clearing the floating zero register,,,false
-game_161520,func_151389A8,0x1BC,0x30C800FF,0x44801000,-,-,Schedule the emitter byte mask before clearing the floating zero register,,,false
 game_161520,func_151356D4,0x24C,0x104000A2,0x104000A4,-,-,Keep the original loop and allocation exit destinations,,,false
 game_161520,func_151356D4,0x28C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A45C4,Bind blood spray scale literal to its retail address,,,false
 game_161520,func_151356D4,0x290,0xC4320260,0xC4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A45C4,Bind blood spray scale literal to its retail address,,,false

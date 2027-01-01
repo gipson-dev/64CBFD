@@ -1739,8 +1739,8 @@ s32 func_151389A8(ReboundEffect161520 *state, f32 previousX, f32 previousY,
         kind = state->mode ? 1 : 0;
         noise = func_150ADA68();
         first = (u32)func_150ADA20();
-        second = (u32)func_150ADA20();
-        func_151D9B8C((u8)kind,
+        /* Keep the draw and emitter call together for IDO delay-slot scheduling. */
+        second = (u32)func_150ADA20(); func_151D9B8C((u8)kind,
             (noise * D_800A486C + D_800A4870) *
                 ((state->firstExtent + state->secondExtent) * 0.5f),
             (u8)(first % 101U + 100U), surfaceAddress, &point,
