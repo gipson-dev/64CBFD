@@ -577,6 +577,10 @@ s32 func_15082A44(u8 *record, s32 index, s32 variant, s32 context, s32 requested
         (*(u8 *)((*(u8 **)(actor + 0x31C)) + 0x84)) = 1;
         actor[0x232] = 1U;
     }
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Complete the slot override before reading the player index. */
+initializeSpawnPlayer: ;
+#endif
     if (actor[0x127] != 0xFF) {
         actor[0x128] = func_151E5F64(actor[0x127]);
         (*(u8 *)((*(u8 **)(actor + 0x31C)) + 0x19A)) = (s8) D_800D2130;

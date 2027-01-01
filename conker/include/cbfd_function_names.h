@@ -1564,5 +1564,6 @@
 #define func_151B9964 updateRadialSprite
 #define func_10004074 releaseHeapBlock
 #define func_1518D6E0 updateAttachmentEmitter
+#define func_15082A44 initializeActorFromSpawnRecord
 
 #endif

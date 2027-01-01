@@ -36518,10 +36518,6 @@ generated_AEB40,func_15084558,0x364,0x11000007,0x8F240000,-,-,Schedule secondary
 generated_AEB40,func_15084558,0x368,0x2504FFF0,0x10800007,-,-,Schedule secondary release arguments and preserve null branch delay slot,0x00000000,,false
 generated_AEB40,func_15084558,0x370,0x24050003,0x2484FFF0,-,-,Schedule secondary release arguments and preserve null branch delay slot,,,false
 generated_AEB40,func_15084558,0x40C,0x56AEFF27,0x56AEFF26,-,-,Adjust shared resource loop branch,,,false
-generated_AEB40,func_15082A44,0x36C,0x92060127,0x24070001,-,-,Schedule player read and constant on both likely branch paths,,,false
-generated_AEB40,func_15082A44,0x380,0x92060127,0x24070001,-,-,Schedule player read and constant on both likely branch paths,,,false
-generated_AEB40,func_15082A44,0x384,0x240100FF,0x92060127,-,-,Schedule player read and constant on both likely branch paths,,,false
-generated_AEB40,func_15082A44,0x388,0x24070001,0x240100FF,-,-,Schedule player read and constant on both likely branch paths,,,false
 generated_AEB40,func_15082A44,0x3D4,0x240C0001,0x24180001,-,-,Allocate actor initialization temporaries,,,false
 generated_AEB40,func_15082A44,0x3F8,0x91A3000F,0x91AE000F,-,-,Allocate actor initialization temporaries,,,false
 generated_AEB40,func_15082A44,0x3FC,0xA20C0221,0xA2180221,-,-,Allocate actor initialization temporaries,,,false

@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game spawn player scheduling - 2027-01-01
+
+[Note 5296](WORKING_NOTES/5296-game-spawn-player-20270101.md) removes four guards from initializeActorFromSpawnRecord.
+Game has 61,090 rows across 740 functions. The US total is 67,737 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game save payload scheduling - 2027-01-01
 
 [Note 5295](WORKING_NOTES/5295-game-save-payload-20270101.md) removes one guard from writeEepromSaveSlot.
