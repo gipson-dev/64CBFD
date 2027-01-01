@@ -188,6 +188,10 @@ void func_150F9BB0(struct127 *owner, u8 channel, s32 context) {
         settings.first.event = 0;
         settings.first.extra = 0;
         settings.first.color[0] = 255;
+#if defined(__sgi) && !defined(__GNUC__)
+        /* Keep the first color byte with the attachment header stores. */
+fillRemainingColor: ;
+#endif
         settings.first.color[1] = 255;
         settings.first.color[2] = 255;
         settings.first.color[3] = 255;
@@ -197,10 +201,10 @@ void func_150F9BB0(struct127 *owner, u8 channel, s32 context) {
         settings.first.axes[1] = 1.0f;
         settings.first.axes[2] = 1.0f;
         settings.first.optionsMask = 0x40EC0000;
+        settings.first.parameters[0] = 0;
         settings.first.parameters[1] = 255;
         settings.first.parameters[2] = 0;
         settings.first.parameters[3] = 7;
-        settings.first.parameters[0] = 0;
         settings.first.options = 0;
         for (primary.index = 0; primary.index < 2; primary.index++) {
             payload->first[primary.index] = func_1513D2F0(&settings.first, (s32)D_800A4AA0, 0, 37, 0, 29,

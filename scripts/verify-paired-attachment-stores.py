@@ -18,7 +18,7 @@ GAME = ROOT / "conker"
 SOURCE = "src/game/generated_1E73B0.c"
 # Retail entry, words, raw relocation sites and stores that must compile directly.
 CASES = (
-    (0x151BD828, 345, 41, (*range(0x3C0, 0x3D8, 4), 0xD4, 0xD8, 0xF0, 0xF4, 0xF8, 0x230)),
+    (0x151BD828, 345, 41, (*range(0x3C0, 0x3D8, 4), 0xD4, 0xD8, 0xF0, 0xF4, 0xF8, 0x13C, *range(0x17C, 0x190, 4), *range(0x220, 0x248, 4))),
     (0x151BEEE0, 122, 8, (0x74, 0x88)),
     (0x151BF340, 311, 20, (0x1D8,)),
 )
@@ -35,7 +35,7 @@ def main():
         (0x150D3360, 450, 35, (0x318, 0x31C, 0x3BC, 0x3C0, 0x3C4, 0x408, 0x414, 0x4A4)),
     ), rows, symbols, base, game)
     check_owner("src/game/generated_126F60.c", (
-        (0x150F9BB0, 386, 45, (0xD8, 0xDC, 0xF4, 0xF8, 0xFC, 0x234)),
+        (0x150F9BB0, 386, 45, (0xD8, 0xDC, 0xF4, 0xF8, 0xFC, 0x140, *range(0x180, 0x194, 4), *range(0x224, 0x24C, 4))),
     ), rows, symbols, base, game)
 
 
@@ -53,6 +53,16 @@ def check_owner(source, cases, rows, symbols, base, game):
             guards = {int(row["offset"], 0) for row in rows if row["function"] == name}
             if guards.intersection(stores):
                 raise ValueError(f"{name} lost a direct instruction")
+            if entry in (0x151BD828, 0x150F9BB0):
+                raw, refs = payload(target, name)
+                fitted, bindings = payload(GAME / obj, name)
+                for row in (r for r in rows if r["function"] == name):
+                    pos = int(row["offset"], 0)
+                    for key, code, table in (("expected", raw, refs), ("replacement", fitted, bindings)):
+                        reloc = "|".join(":".join(pair) for pair in table.get(pos, ())) or "-"
+                        if (int(row[key], 0) != struct.unpack_from(">I", code, pos)[0]
+                                or row[key + "_relocations"] != reloc):
+                            raise ValueError(f"{name} stale {key} guard at {pos:#x}")
             start = entry - base
             verify(target, obj, name, entry, words, sites, guards, symbols, game[start:start + words * 4])
 
@@ -81,7 +91,7 @@ def verify(target, obj, name, entry, words, sites, guards, symbols, linked):
                 or any(word >> 21 != (57 << 5 | 29) for word in stores)
                 or {word & 0xFFFF for word in stores} != set(range(0x44, 0x6C, 4))):
             raise ValueError("Actor hit descriptor stores changed")
-    if len(delta) > {0x151BD828: 98, 0x151BEEE0: 9, 0x150F9BB0: 107, 0x150D3360: 74}.get(entry, words):
+    if len(delta) > {0x151BD828: 90, 0x151BEEE0: 9, 0x150F9BB0: 99, 0x150D3360: 74}.get(entry, words):
         raise ValueError("Paired attachment guard count increased")
     if delta != guards:
         raise ValueError(f"Guard offsets disagree with the compiler at {sorted(delta ^ guards)}")

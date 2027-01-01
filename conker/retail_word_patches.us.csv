@@ -34308,50 +34308,42 @@ generated_126F60,func_150F9BB0,0x0C4,0x4481A000,0x3C013F00,-,-,Schedule independ
 generated_126F60,func_150F9BB0,0x0C8,0x46062200,0x44815000,-,-,Schedule independent primary descriptor initialization,,,false
 generated_126F60,func_150F9BB0,0x0CC,0x3C013F00,0x46062200,-,-,Schedule independent primary descriptor initialization,,,false
 generated_126F60,func_150F9BB0,0x0D0,0x44815000,0xAFB601AC,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x140,0x3C030000,0x8FA90224,R_MIPS_HI16:D_800A5480,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x144,0x8FA90224,0x8C610000,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x148,0x24630000,0x240A005F,R_MIPS_LO16:D_800A5480,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x14C,0x8C610000,0x240B0008,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x150,0x240A005F,0x240C2203,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x154,0x240B0008,0x240D012C,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x158,0x240C2203,0x240E00FF,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x15C,0x240D012C,0x240F00FF,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x160,0x240E00FF,0x241800FF,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x164,0x240F00FF,0x241900FF,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x168,0x241800FF,0xA3A801B0,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x16C,0x241900FF,0xE7A001D0,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x170,0xA3A801B0,0xE7A001D4,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x174,0xA3AA0154,0xE7A001E4,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x178,0xA3AB0155,0xE7A00168,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x17C,0xA7AC0156,0xE7A0016C,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x180,0xA7AD0158,0xE7A001E8,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x184,0xAFA0015C,0xE7B401F4,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x188,0xAFA00160,0xE7B401EC,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x18C,0xA3AE0164,0xE7B401F8,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x190,0xA3AF0165,0xE7B401F0,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x194,0xA3B80166,0xA3AA0154,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x198,0xA3B90167,0xA3AB0155,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x19C,0x27A80170,0xA7AC0156,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x1A0,0xE7A001D0,0xA7AD0158,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x1A4,0xE7A001D4,0xAFA0015C,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x1A8,0xE7A001E4,0xAFA00160,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x1AC,0xE7A001E8,0xA3AE0164,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x1B0,0xE7B401F4,0xA3AF0165,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x1B4,0xE7B401EC,0xA3B80166,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x1B8,0xE7B401F8,0xA3B90167,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x1BC,0xE7B401F0,0x27A80170,-,-,Schedule independent primary descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x144,0x240A005F,0x8C610000,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x148,0x240B0008,0x240A005F,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x14C,0x240C2203,0x240B0008,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x150,0x240D012C,0x240C2203,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x154,0x240E00FF,0x240D012C,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x158,0xA3AA0154,0x240E00FF,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x15C,0xA3AB0155,0x240F00FF,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x160,0xA7AC0156,0x241800FF,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x164,0xA7AD0158,0x241900FF,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x168,0xAFA0015C,0xA3A801B0,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x16C,0xAFA00160,0xE7A001D0,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x170,0xA3AE0164,0xE7A001D4,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x174,0xE7A001D0,0xE7A001E4,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x178,0xE7A001D4,0xE7A00168,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x17C,0xE7A001E4,0xE7A0016C,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x194,0xA3A801B0,0xA3AA0154,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x198,0xE7AA01C0,0xA3AB0155,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x19C,0xE7B001CC,0xA7AC0156,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x1A0,0xE7B201C8,0xA7AD0158,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x1A4,0xE7A401D8,0xAFA0015C,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x1A8,0xE7A601DC,0xAFA00160,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x1AC,0xE7A801E0,0xA3AE0164,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x1B0,0xAFA901FC,0xA3AF0165,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x1B4,0x3C030000,0xA3B80166,R_MIPS_HI16:D_800A5480,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x1B8,0x24630000,0xA3B90167,R_MIPS_LO16:D_800A5480,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x1BC,0x8C610000,0x27A80170,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x1C0,0x240F00FF,0xE7AA01C0,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x1C4,0x241800FF,0xE7B001CC,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x1C8,0x241900FF,0xE7B201C8,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x1CC,0xA3AF0165,0xE7A401D8,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x1D0,0xA3B80166,0xE7A601DC,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x1D4,0xA3B90167,0xE7A801E0,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_126F60,func_150F9BB0,0x1D8,0x27A80170,0xAFA901FC,-,-,Schedule primary attachment color and descriptor initialization,,,false
 generated_126F60,func_150F9BB0,0x1F8,0x3C130000,0x3C120000,R_MIPS_HI16:D_800A4AA0,R_MIPS_HI16:D_800A4AA0,Exchange primary table and state pointer registers,,,false
 generated_126F60,func_150F9BB0,0x204,0x26730000,0x26520000,R_MIPS_LO16:D_800A4AA0,R_MIPS_LO16:D_800A4AA0,Exchange primary table and state pointer registers,,,false
 generated_126F60,func_150F9BB0,0x208,0x27B201AC,0x27B301AC,-,-,Exchange primary table and state pointer registers,,,false
-generated_126F60,func_150F9BB0,0x224,0xAFB80194,0xE7B40188,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x228,0xA3B90199,0xE7B4018C,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x22C,0xA3A0019A,0xE7B40190,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x230,0xA3AA019B,0xAFB80194,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x238,0xAFA0019C,0xA3B90199,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x23C,0xA3A001B1,0xA3A0019A,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x240,0xE7B40188,0xA3AA019B,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x244,0xE7B4018C,0xAFA0019C,-,-,Schedule independent primary descriptor initialization,,,false
-generated_126F60,func_150F9BB0,0x248,0xE7B40190,0xA3A001B1,-,-,Schedule independent primary descriptor initialization,,,false
 generated_126F60,func_150F9BB0,0x284,0x02602825,0x02402825,-,-,Exchange primary table and state pointer registers,,,false
 generated_126F60,func_150F9BB0,0x2AC,0x02402825,0x02602825,-,-,Exchange primary table and state pointer registers,,,false
 generated_126F60,func_150F9BB0,0x2F0,0x8FA90224,0x3C010000,-,R_MIPS_HI16:D_800A1D80,Schedule independent secondary descriptor initialization,,,false
@@ -63634,50 +63626,42 @@ generated_1E73B0,func_151BD828,0x0C0,0x4481A000,0x3C013F00,-,-,Schedule primary 
 generated_1E73B0,func_151BD828,0x0C4,0x46062200,0x44815000,-,-,Schedule primary quad initialization,,,false
 generated_1E73B0,func_151BD828,0x0C8,0x3C013F00,0x46062200,-,-,Schedule primary quad initialization,,,false
 generated_1E73B0,func_151BD828,0x0CC,0x44815000,0xAFB60194,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x13C,0x3C030000,0x8FA8020C,R_MIPS_HI16:D_800A5480,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x140,0x8FA8020C,0x8C610000,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x144,0x24630000,0x2409005F,R_MIPS_LO16:D_800A5480,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x148,0x8C610000,0x240A0008,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x14C,0x2409005F,0x240B2203,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x150,0x240A0008,0x240C012C,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x154,0x240B2203,0x240D00FF,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x158,0x240C012C,0x240E00FF,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x15C,0x240D00FF,0x240F00FF,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x160,0x240E00FF,0x241800FF,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x164,0x240F00FF,0xA3B90198,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x168,0x241800FF,0xE7A001B8,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x16C,0xA3B90198,0xE7A001BC,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x170,0xA3A9013C,0xE7A001CC,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x174,0xA3AA013D,0xE7A00150,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x178,0xA7AB013E,0xE7A00154,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x17C,0xA7AC0140,0xE7A001D0,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x180,0xAFA00144,0xE7B401DC,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x184,0xAFA00148,0xE7B401D4,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x188,0xA3AD014C,0xE7B401E0,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x18C,0xA3AE014D,0xE7B401D8,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x190,0xA3AF014E,0xA3A9013C,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x194,0xA3B8014F,0xA3AA013D,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x198,0x27B90158,0xA7AB013E,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x19C,0xE7A001B8,0xA7AC0140,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x1A0,0xE7A001BC,0xAFA00144,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x1A4,0xE7A001CC,0xAFA00148,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x1A8,0xE7A001D0,0xA3AD014C,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x1AC,0xE7B401DC,0xA3AE014D,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x1B0,0xE7B401D4,0xA3AF014E,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x1B4,0xE7B401E0,0xA3B8014F,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x1B8,0xE7B401D8,0x27B90158,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x140,0x2409005F,0x8C610000,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x144,0x240A0008,0x2409005F,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x148,0x240B2203,0x240A0008,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x14C,0x240C012C,0x240B2203,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x150,0x240D00FF,0x240C012C,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x154,0xA3A9013C,0x240D00FF,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x158,0xA3AA013D,0x240E00FF,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x15C,0xA7AB013E,0x240F00FF,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x160,0xA7AC0140,0x241800FF,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x164,0xAFA00144,0xA3B90198,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x168,0xAFA00148,0xE7A001B8,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x16C,0xA3AD014C,0xE7A001BC,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x170,0xE7A001B8,0xE7A001CC,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x174,0xE7A001BC,0xE7A00150,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x178,0xE7A001CC,0xE7A00154,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x190,0xA3B90198,0xA3A9013C,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x194,0xE7AA01A8,0xA3AA013D,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x198,0xE7B001B4,0xA7AB013E,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x19C,0xE7B201B0,0xA7AC0140,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x1A0,0xE7A401C0,0xAFA00144,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x1A4,0xE7A601C4,0xAFA00148,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x1A8,0xE7A801C8,0xA3AD014C,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x1AC,0xAFA801E4,0xA3AE014D,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x1B0,0x3C030000,0xA3AF014E,R_MIPS_HI16:D_800A5480,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x1B4,0x24630000,0xA3B8014F,R_MIPS_LO16:D_800A5480,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x1B8,0x8C610000,0x27B90158,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x1BC,0x240E00FF,0xE7AA01A8,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x1C0,0x240F00FF,0xE7B001B4,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x1C4,0x241800FF,0xE7B201B0,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x1C8,0xA3AE014D,0xE7A401C0,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x1CC,0xA3AF014E,0xE7A601C4,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x1D0,0xA3B8014F,0xE7A801C8,-,-,Schedule primary attachment color and descriptor initialization,,,false
+generated_1E73B0,func_151BD828,0x1D4,0x27B90158,0xAFA801E4,-,-,Schedule primary attachment color and descriptor initialization,,,false
 generated_1E73B0,func_151BD828,0x1F4,0x3C130000,0x3C120000,R_MIPS_HI16:D_800A4AA0,R_MIPS_HI16:D_800A4AA0,Exchange s2 and s3 in first attachment loop,,,false
 generated_1E73B0,func_151BD828,0x200,0x26730000,0x26520000,R_MIPS_LO16:D_800A4AA0,R_MIPS_LO16:D_800A4AA0,Exchange s2 and s3 in first attachment loop,,,false
 generated_1E73B0,func_151BD828,0x204,0x27B20194,0x27B30194,-,-,Exchange s2 and s3 in first attachment loop,,,false
-generated_1E73B0,func_151BD828,0x220,0xAFAF017C,0xE7B40170,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x224,0xA3B80181,0xE7B40174,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x228,0xA3A00182,0xE7B40178,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x22C,0xA3A90183,0xAFAF017C,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x234,0xAFA00184,0xA3B80181,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x238,0xA3A00199,0xA3A00182,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x23C,0xE7B40170,0xA3A90183,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x240,0xE7B40174,0xAFA00184,-,-,Schedule primary quad initialization,,,false
-generated_1E73B0,func_151BD828,0x244,0xE7B40178,0xA3A00199,-,-,Schedule primary quad initialization,,,false
 generated_1E73B0,func_151BD828,0x280,0x02602825,0x02402825,-,-,Exchange s2 and s3 in first attachment loop,,,false
 generated_1E73B0,func_151BD828,0x2A8,0x02402825,0x02602825,-,-,Exchange s2 and s3 in first attachment loop,,,false
 generated_1E73B0,func_151BD828,0x2EC,0x8FA8020C,0x3C010000,-,R_MIPS_HI16:D_800AA888,Schedule secondary attachment settings,,,false

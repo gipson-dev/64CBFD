@@ -1,5 +1,12 @@
 # Update Log
 
+## Game attachment parameters scheduling - 2027-01-01
+
+[Note 5305](WORKING_NOTES/5305-game-attachment-parameters-20270101.md) removes 16 guards across two attachment constructors.
+Game has 61,054 rows across 740 functions. The US total is 67,701 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game actor speed scheduling - 2027-01-01
 
 [Note 5304](WORKING_NOTES/5304-game-actor-speed-20270101.md) removes five guards from updateActorMovementAndTilt.
