@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Resource cache sweep - 2027-01-01
+
+[Note 5421](WORKING_NOTES/5421-game-resource-sweep-20270101.md) reduces func_15114A1C from 92 guards to 34.
+Guard-free C remains at 5,171 of 5,919 (87.36%). The US ledger has
+66,561 rows across 748 functions.
+
 ## Multiline window text - 2027-01-01
 
 [Note 5419](WORKING_NOTES/5419-game-multiline-window-20270101.md) reduces func_1516C934 from 60 guards to 58.
