@@ -1505,9 +1505,11 @@ void func_151E1744(void) {
         if (secondCap && i >= 1) limit[i] = secondCap;
     }
 
-    for (i = 0; i < D_800E0BB0; i++) {
+    i = 0;
+    while (i < D_800E0BB0) {
         count[i] = 0;
         row[i] = 110;
+        i++;
     }
     for (i = 0; i < D_8008FE40; i++) count[D_800E0C00[i]]++;
     for (i = D_8008FE40; i < 16; i++) D_8008FE44[i] = -1;

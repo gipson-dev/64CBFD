@@ -62,6 +62,7 @@
 #define func_15020EC4 applySequenceChannels
 #define func_15021DB8 querySequenceActorFocus
 #define func_151E43DC updateMultiplayerResultsMenu
+#define func_151E1744 updateTeamSetupMenu
 #define func_1517BBAC buildPositionBillboards
 #define func_15051558 updateActorMovementAndTilt
 #define func_1508A6FC advanceActorSlotStates

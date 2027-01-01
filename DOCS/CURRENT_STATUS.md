@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Team setup occupancy loop - 2027-01-01
+
+[Note 5412](WORKING_NOTES/5412-game-team-setup-loop-20270101.md) reduces func_151E1744 from 125 guards to 122.
+Guard-free C remains at 5,171 of 5,919 (87.36%). The US ledger has
+66,635 rows across 748 functions.
+
 ## Textured quad batch loop - 2027-01-01
 
 [Note 5411](WORKING_NOTES/5411-game-quad-batch-loop-20270101.md) reduces func_1517D7B0 from 13 guards to 11.

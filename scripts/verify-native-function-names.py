@@ -40,7 +40,8 @@ def verify(tmp):
         return {line.split()[-1] for line in result.splitlines() if ' T ' in line}
 
     assert compile_symbols(probe) == set(names.values())
-    owners = {'generated_1A89B0': ('1517D7B0',),
+    owners = {'generated_20AE20': ('151E1744',),
+              'generated_1A89B0': ('1517D7B0',),
               'generated_126F60': ('150FA520',),
               'generated_1B8F40': ('1518BD60',),
               'generated_1A0E60': ('151739B0',),
@@ -62,6 +63,11 @@ def verify(tmp):
             # The adjacent owner lookup retains an unreachable case -1
             # for its nine-entry retail table. Supply the SDK memcpy prototype.
             extra = ('-include', 'string.h', '-Wno-error=switch-outside-range')
+        if unit == 'generated_20AE20':
+            # Other menus retain stack padding, legacy calls and retail comparisons.
+            # The team setup fixture compiles the isolated routine with strict flags.
+            extra = ('-Wno-error=implicit-function-declaration', '-Wno-error=unused-variable',
+                     '-Wno-error=type-limits', '-Wno-error=sign-compare')
         if unit == 'generated_126F60':
             # Neighboring legacy effects call three undeclared helpers.
             # The point emitter has its own strict SDK32 harness.
