@@ -1,5 +1,12 @@
 # Working Notes
 
+## Game particle extents scheduling - 2027-01-01
+
+[Note 5308](WORKING_NOTES/5308-game-particle-extents-20270101.md) removes two guards from drawProjectedParticle.
+Game has 61,047 rows across 740 functions. The US total is 67,694 rows
+across 787 functions. All 5,919 converted functions match, including
+5,132 that need no guards.
+
 ## Game command 61 state scheduling - 2027-01-01
 
 [Note 5307](WORKING_NOTES/5307-game-command-61-state-20270101.md) removes one guard from runCommand61ActorEffect.

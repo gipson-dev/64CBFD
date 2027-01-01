@@ -298,6 +298,10 @@ Gfx *func_15130A9C(Gfx *dl, ParticleDraw15D730 *p, s16 view) {
 
         if (func_15144CEC(&pos, screen, &z, &w, &reciprocal, view)) {
             scale = D_800A37FC;
+#if defined(__sgi) && !defined(__GNUC__)
+            /* Load the projection scale before computing the screen extents. */
+computeParticleExtents: ;
+#endif
             halfWidth = p->width * reciprocal * D_800BE628[view].scaleX * scale;
             halfHeight = p->height * reciprocal * D_800BE628[view].scaleY * scale;
             if (p->flags & 0x200000) {
