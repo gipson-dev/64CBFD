@@ -1347,7 +1347,11 @@ $(TARGET).bin: $(TARGET).elf
 
 # extract
 $(BUILD_DIR)/splat: check $(BASENAME).$(VERSION).yaml
+ifeq ($(VERSION),us)
+	$(PYTHON) ../scripts/extract-us-code.py
+else
 	$(PYTHON) ../tools/n64splat/split.py $(BASENAME).$(VERSION).yaml
+endif
 
 %.ok: %.bin
 	@echo "$$(cat $(BASENAME).$(VERSION).sha1)  $<" | sha1sum --check
