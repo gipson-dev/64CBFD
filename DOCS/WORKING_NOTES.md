@@ -1,5 +1,10 @@
 # Working Notes
 
+## Init stack and channel screens - 2027-01-01
+
+[Note 5380](WORKING_NOTES/5380-init-stack-and-channel-screens-20270101.md) records the remaining spill and scheduling
+differences in func_10008CE8 and func_1000E934. Both baselines remain unchanged.
+
 ## Game route record setup - 2027-01-01
 
 [Note 5377](WORKING_NOTES/5379-game-route-record-loop-20270101.md) reduces func_150870D0 from 15 guards to 12.
