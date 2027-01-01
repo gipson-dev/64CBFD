@@ -1,5 +1,10 @@
 # Working Notes
 
+## Game script record update - 2027-01-01
+
+[Note 5365](WORKING_NOTES/5365-game-script-record-direct-20270101.md) removes the final three guards from updateScriptRecord.
+Guard-free C reaches 5,162 of 5,919 (87.21%). The US ledger has 66,921 rows.
+
 ## Compiler profile screen - 2027-01-01
 
 [Note 5364](WORKING_NOTES/5364-compiler-profile-screen-20270101.md) compares six IDO options across 204 guarded Game and Init functions.

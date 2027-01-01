@@ -1,5 +1,10 @@
 # Update Log
 
+## Game script record update - 2027-01-01
+
+[Note 5365](WORKING_NOTES/5365-game-script-record-direct-20270101.md) removes the final three guards from updateScriptRecord.
+Guard-free C reaches 5,162 of 5,919 (87.21%). The US ledger has 66,921 rows.
+
 ## Game route projection - 2027-01-01
 
 [Note 5363](WORKING_NOTES/5363-game-route-projection-20270101.md) reduces route projection modifications by 37 while retaining all 335 checks.

@@ -16,7 +16,7 @@ from tools.tests import test_game_script_record_update as update
 OBJ = "build/src/game/generated_CBDB0.c.o"
 
 
-def check_unit(tmp, plan, kind, model, table, offsets):
+def check_unit(tmp, plan, kind, model, table):
     unit = "script_record_" + kind
     name = f"func_{model.ENTRY:08X}"
     cmd, = [shlex.split(part) for line in plan.splitlines() for part in line.split(" && ")
@@ -32,13 +32,8 @@ def check_unit(tmp, plan, kind, model, table, offsets):
             for pc, pairs in refs.items()} == bindings
     with (GAME / "retail_word_patches.us.csv").open() as ledger:
         rows = [r for r in csv.DictReader(ledger) if r["function"] == name]
-    assert tuple(int(r["offset"], 0) for r in rows) == offsets
-    actual = bytearray(code)
-    for at, row in zip(offsets, rows):
-        assert at not in refs and not row["insert_after"] and row["omit"] == "false"
-        assert struct.unpack_from(">I", code, at)[0] == int(row["expected"], 0)
-        struct.pack_into(">I", actual, at, int(row["replacement"], 0))
-    assert actual == fitted
+    assert not rows, f"{name} must compile without guards"
+    assert code == fitted
 
     # Check the compiler's table itself, including its section-relative relocations.
     section = tmp / (unit + ".bin")
@@ -63,8 +58,8 @@ def check_unit(tmp, plan, kind, model, table, offsets):
 if __name__ == "__main__":
     plan = subprocess.check_output(["make", "-Bn", OBJ], cwd=GAME, text=True)
     with tempfile.TemporaryDirectory(dir="/tmp") as folder:
-        check_unit(Path(folder), plan, "query", query, "jtbl_8009F43C_game", ())
-        check_unit(Path(folder), plan, "update", update, "jtbl_8009F3F0_game", (0x150, 0x160, 0x164))
+        check_unit(Path(folder), plan, "query", query, "jtbl_8009F43C_game")
+        check_unit(Path(folder), plan, "update", update, "jtbl_8009F3F0_game")
     suite = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromModule(m) for m in (query, update))
     assert suite.countTestCases() == 6
     if not unittest.TextTestRunner().run(suite).wasSuccessful():

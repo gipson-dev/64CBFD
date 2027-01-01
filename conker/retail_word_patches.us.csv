@@ -33661,9 +33661,6 @@ game_BC510,func_15090630,0xC0,0x26100000,0x27DE0000,R_MIPS_LO16:D_800D2460,R_MIP
 game_BC510,func_15090630,0xC4,0x27DE0000,0x26100000,R_MIPS_LO16:D_80091840,R_MIPS_LO16:D_800D2460,Schedule independent HUD sprite constant and address loads,,,false
 game_BC510,func_15090630,0x164,0x46024282,0x46081282,-,-,Restore HUD sprite extent multiply operand order,,,false
 game_BC510,func_15090630,0x188,0x46022182,0x46041182,-,-,Restore HUD sprite extent multiply operand order,,,false
-generated_CBDB0,func_1509E900,0x150,0x3C014780,0x00000000,-,-,Schedule scale load in branch delay slot and share next argument fetch,,,false
-generated_CBDB0,func_1509E900,0x160,0x45030006,0x45010005,-,-,Schedule scale load in branch delay slot and share next argument fetch,,,false
-generated_CBDB0,func_1509E900,0x164,0x8E0A000C,0x3C014780,-,-,Schedule scale load in branch delay slot and share next argument fetch,,,false
 generated_111670,func_150E4928,0x000,0x27BDFED8,0x27BDFEE0,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
 generated_111670,func_150E4928,0x074,0xA7AF0126,0xA7AF011E,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
 generated_111670,func_150E4928,0x07C,0xAFA0011C,0xAFA00114,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false

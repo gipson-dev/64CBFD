@@ -72,6 +72,10 @@ s32 func_1509E900(s32 id, s32 command, s32 *args) {
             unchanged = (f32)0x78000000;
             scale = 65536.0f;
             if ((f32)args[2] != unchanged) {
+#if defined(__sgi) && !defined(__GNUC__)
+                /* Keep the scale load in the sentinel branch delay slot. */
+writeFixedX:
+#endif
                 *(f32 *)(record + 0x7C) = (f32)args[2] / scale;
             }
             if ((f32)args[3] != unchanged) {
