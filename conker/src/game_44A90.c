@@ -40,8 +40,9 @@ void func_15017640(void) {
     D_800D2428[2] = D_8009DCB4[2];
     D_800D2444 = 0;
     D_800D245C = 0;
-    for (scale = D_800D2410; scale < D_800D2410 + 6; scale++) {
-        *scale = 1.0f;
+    scale = D_800D2410;
+    while (scale < D_800D2410 + 6) {
+        *scale++ = 1.0f;
     }
     for (index = 0; index < 6; index++) {
         D_800D2460[index][13] = 0;

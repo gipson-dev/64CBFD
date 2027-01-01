@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Game view scale loop - 2027-01-01
+
+[Note 5382](WORKING_NOTES/5382-game-view-scale-loop-20270101.md) reduces func_15017640 from 13 guards to 11.
+Guard-free C remains at 5,167 of 5,919 (87.30%). The US ledger has 66,777 rows.
+
 ## Game text line formatter - 2027-01-01
 
 [Note 5381](WORKING_NOTES/5381-game-text-line-direct-20270101.md) removes all 16 guards from func_15042ECC.
