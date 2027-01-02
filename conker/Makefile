@@ -811,7 +811,7 @@ $(BUILD_DIR)/$(SRC_DIR)/init_3920.c.o: OPT_FLAGS := -O2
 
 # Schedule the last diagonal store in the return delay slot. The fixed
 # identity matrix also needs MIPS III for its eight doubleword clears.
-$(BUILD_DIR)/$(SRC_DIR)/game_D5030.c.o: OPT_FLAGS := -O2
+$(BUILD_DIR)/$(SRC_DIR)/game_D5030.c.o: OPT_FLAGS := -O2 -Wo,-nordstore
 $(BUILD_DIR)/$(SRC_DIR)/game_D5030.c.o: MIPSBIT := -mips3 -o32
 $(BUILD_DIR)/$(SRC_DIR)/game_D5250.c.o: OPT_FLAGS := -O2
 

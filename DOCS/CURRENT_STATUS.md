@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Fixed identity matrix - 2027-01-02
+
+[Note 5475](WORKING_NOTES/5475-game-fixed-identity-direct-20270102.md) removes all five guards from func_150A7B80.
+Guard-free C reaches 5,194 of 5,919 (87.75%) with 66,032 guard rows.
+Game has 4,563 guard-free functions and 683 guarded functions.
+All linked functions and the complete US ROM match.
+
 ## Init memory clear - 2027-01-02
 
 [Note 5474](WORKING_NOTES/5474-init-memory-clear-direct-20270102.md) removes all six guards from func_10001420.

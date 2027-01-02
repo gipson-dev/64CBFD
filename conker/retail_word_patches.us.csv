@@ -232,11 +232,6 @@ game_77AD0,func_1504BA38,0x064,0x44834000,0x44824000,-,-,Move record byte one fr
 game_77AD0,func_1504BA38,0x068,0x80490000,0x80690000,-,-,Load record byte zero through the v1 pointer,
 game_77AD0,func_1504BA38,0x074,0x44834000,0x44824000,-,-,Move nonzero record byte one from v0 into f8,
 game_77AD0,func_1504BA38,0x078,0x804A0000,0x806A0000,-,-,Load record byte zero through the v1 pointer for scaling,
-game_D5030,func_150A7B80,0x000,0x24020001,0x24080001,-,-,Use retail diagonal constant register t0,,,false
-game_D5030,func_150A7B80,0x024,0xA4820000,0xA4880000,-,-,Use retail diagonal constant register t0,,,false
-game_D5030,func_150A7B80,0x028,0xA482000A,0xA488000A,-,-,Use retail diagonal constant register t0,,,false
-game_D5030,func_150A7B80,0x02C,0xA4820014,0xA4880014,-,-,Use retail diagonal constant register t0,,,false
-game_D5030,func_150A7B80,0x034,0xA482001E,0xA488001E,-,-,Use retail diagonal constant register t0,,,false
 game_D5160,func_150A7CB0,0x040,0xAC800038,0xE484003C,-,-,Store the homogeneous scale identity before the return,,,false
 game_D5160,func_150A7CB0,0x048,0xE484003C,0xAC800038,-,-,Clear the last off-diagonal element in the return delay slot,,,false
 game_D5250,func_150A7DA0,0x004,0x44810000,0x44812000,-,-,Use retail diagonal constant register f4,,,false
