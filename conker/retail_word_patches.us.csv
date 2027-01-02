@@ -32756,10 +32756,6 @@ generated_E3C90,func_150B67E0,0x200,0x5720FFED,0x5601FFED,-,-,Stop after three s
 generated_EE710,func_150C1260,0x60,0x8E4401D4,0x8E4301D4,-,-,Keep model in v1 and share the null exit return-address reload,,,false
 generated_EE710,func_150C1260,0x68,0x508000D7,0x106000D6,-,-,Keep model in v1 and share the null exit return-address reload,,,false
 generated_EE710,func_150C1260,0x6C,0x8FBF0074,0x00602025,-,-,Keep model in v1 and share the null exit return-address reload,,,false
-generated_EE710,func_150C1260,0x29C,0xC7B0012C,0xC7B2012C,-,-,Exchange f16 and f18 for the ring offsets and attachment coordinates,,,false
-generated_EE710,func_150C1260,0x2A4,0x46160482,0x46160402,-,-,Exchange f16 and f18 for the ring offsets and attachment coordinates,,,false
-generated_EE710,func_150C1260,0x2BC,0x46180482,0x46180402,-,-,Exchange f16 and f18 for the ring offsets and attachment coordinates,,,false
-generated_EE710,func_150C1260,0x2C0,0xC7B00134,0xC7B20134,-,-,Exchange f16 and f18 for the ring offsets and attachment coordinates,,,false
 generated_C1D70,func_15094AB8,0x3DC,0x00000000,0x00000000,-,-,Preserve the second retail return after the rotation epilogue,0x03E00008,,false
 generated_11C2B0,func_150F16DC,0x044,0x3C0A0000,0x27A20080,R_MIPS_HI16:D_800A1810,-,Schedule mask destination before the owner type branch,,,false
 generated_11C2B0,func_150F16DC,0x04C,0x254A0000,0x3C0A0000,R_MIPS_LO16:D_800A1810,R_MIPS_HI16:D_800A1810,Schedule mask destination before the owner type branch,,,false

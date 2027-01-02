@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Attachment ring - 2027-01-02
+
+[Note 5552](WORKING_NOTES/5552-game-attachment-ring-20270102.md) records four fewer guards in `emitAttachmentRing`. Three model-exit guards remain.
+
 ## Attachment scatter - 2027-01-02
 
 [Note 5550](WORKING_NOTES/5550-game-attachment-scatter-20270102.md) records the direct 253-word match for `emitAttachmentScatter`. All four guards are gone. Direct matches reach 5,230 of 5,919.

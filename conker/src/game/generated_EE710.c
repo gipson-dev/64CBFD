@@ -28,7 +28,11 @@ f32 func_151423D8(u8);
 
 /* Both script entries supply a live actor and choose attachment 13 or 17. */
 void func_150C1260(struct127 *actor, u8 side) {
-    f32 point[3];
+    /* The attachment helper writes XYZ. The ring uses X and Z with ground height. */
+    union {
+        struct { f32 x, y, z; } axis;
+        f32 values[3];
+    } point;
     s32 joint;
     f32 scale = (actor->xz_scale + actor->y_scale) * 0.5f;
     BurstDescriptor124 p;
@@ -42,10 +46,10 @@ void func_150C1260(struct127 *actor, u8 side) {
             case 0: joint = 13; break;
             case 1: joint = 17; break;
         }
-        func_15142314((u8 *)actor->unk1D4, joint, point);
+        func_15142314((u8 *)actor->unk1D4, joint, point.values);
         radius = scale * 80.0f;
-        func_1514C2F0(point[0], actor->unk180, point[2], radius, 0, 16, 16, 0, 0, radius * 4.0f, 0, 255);
-        func_15165F80(-1, (s32)point[0], (s32)actor->unk180 + 2.0f, (s32)point[2], 11, 19, 0, 255, 0);
+        func_1514C2F0(point.axis.x, actor->unk180, point.axis.z, radius, 0, 16, 16, 0, 0, radius * 4.0f, 0, 255);
+        func_15165F80(-1, (s32)point.axis.x, (s32)actor->unk180 + 2.0f, (s32)point.axis.z, 11, 19, 0, 255, 0);
 
         /* Prepare the common descriptor before sampling the ring. */
         p.resource = 5;
@@ -78,9 +82,9 @@ void func_150C1260(struct127 *actor, u8 side) {
             x = func_151423D8(angle - 64);
             z = func_151423D8(angle);
             p.duration = (func_150ADA20() & 31) + 15;
-            p.position.x = radius * x + point[0];
+            p.position.x = radius * x + point.axis.x;
             p.position.y = actor->unk180 + 2.0f;
-            p.position.z = radius * z + point[2];
+            p.position.z = radius * z + point.axis.z;
             p.velocity.x = speed * x;
             p.velocity.y = speed;
             p.velocity.z = speed * z;

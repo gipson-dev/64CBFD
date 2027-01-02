@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5552](WORKING_NOTES/5552-game-attachment-ring-20270102.md) records four fewer guards in `emitAttachmentRing`. Three model-exit guards remain.
+
 [Note 5550](WORKING_NOTES/5550-game-attachment-scatter-20270102.md) records the direct 253-word match for `emitAttachmentScatter`. All four guards are gone. Direct matches reach 5,230 of 5,919.
 
 [Note 5548](WORKING_NOTES/5548-game-type46-distance-20270102.md) records the direct 79-word match for `updateType46Distance`. All three guards are gone. Direct matches reach 5,229 of 5,919.
