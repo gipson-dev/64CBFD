@@ -206,13 +206,15 @@ void func_1507E73C(struct127 *owner) {
 void func_1507E7E4(u8 *actor, u8 channel, u8 priority, u16 duration, s32 amount) {
     u8 *definition;
     u8 *animations;
-    s32 oldChannel = actor[0x6F];
+    s32 requested;
 
-    if (oldChannel == channel && actor[0x71] == priority &&
-        *(u16 *)(actor + 0x72) == duration) {
+    /* Compare each requested field in order before considering a preemption. */
+    if (actor[0x6F] == (requested = channel) &&
+        actor[0x71] == (requested = priority) &&
+        *(u16 *)(actor + 0x72) == (requested = duration)) {
         return;
     }
-    if (priority == 3 || actor[0x70] == oldChannel || channel == oldChannel ||
+    if (priority == 3 || actor[0x70] == actor[0x6F] || channel == actor[0x6F] ||
         *(u16 *)(actor + 0x72) == 0 || actor[0x71] < priority) {
         if (channel < func_1507E968(actor)) {
             definition = func_1507E908(actor, actor[0x6F]);

@@ -24,6 +24,7 @@
 #define func_151B65D4 updateActorTrailPoints
 #define func_15093B58 drawRadarViewports
 #define func_15081E78 resolveTraceImpact
+#define func_1507E7E4 requestActorAnimationChannel
 #define func_1507E2B0 updatePairedAnimationTimer
 #define func_150EFA4C updateAttachmentPositionDelta
 #define func_150F887C handleLinkedRecordEvent
