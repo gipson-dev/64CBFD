@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Motion ring integration - 2027-01-02
+
+[Note 5519](WORKING_NOTES/5519-game-motion-ring-20270102.md) removes 50 guards from the Game motion integrator.
+Direct matches reached 5,217 of 5,919 (88.14%). Game has 4,582 direct and 664 guarded routines. The ledger contains 64,912 rows. All linked functions and the US ROM match.
+
 ## Timed ring update - 2027-01-02
 
 [Note 5517](WORKING_NOTES/5517-game-timed-ring-20270102.md) removes 29 guards from the Game ring updater.

@@ -1,4 +1,4 @@
-"""Verify the motion sampler and ground emitter against the US build and SDK32."""
+"""Verify motion ring literals, the sampler and ground emitter against the US build and SDK32."""
 import csv
 import struct
 import subprocess
@@ -29,7 +29,8 @@ def verify(private=None):
     obj = private/'generated_1FA770.o' if private else C/'build/src/game/generated_1FA770.c.o'
     with (private/'guards.csv' if private else C/'retail_word_patches.us.csv').open() as ledger:
         guards = {row['function'] for row in csv.DictReader(ledger)}
-    for unit, entry, count, address, size in UNITS:
+    ring = ('motion_ring', 0x151CD674, 82, 0x800AAFC0, 2)
+    for unit, entry, count, address, size in [ring, *UNITS]:
         name, base = f'func_{entry:08X}', f'D_{address:08X}'
         assert name not in guards and syms[name] == entry and syms[base] == address
         data, refs = payload(obj, name)
