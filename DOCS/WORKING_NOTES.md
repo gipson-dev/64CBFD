@@ -1,5 +1,11 @@
 # Working Notes
 
+## Map actor mask - 2027-01-02
+
+[Note 5473](WORKING_NOTES/5473-game-map-actor-mask-20270102.md) removes the mask comparison guard from func_15104A80.
+Guard-free C remains at 5,192 of 5,919 (87.72%) with 66,043 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Framebuffer and trail guards - 2027-01-02
 
 [Note 5472](WORKING_NOTES/5472-game-effect-and-trail-guards-20270102.md) removes one guard each from func_1515FDA0 and func_151B65D4.

@@ -13,6 +13,7 @@
 #define func_1510D0EC resolveCachedResource
 #define func_15145CD0 transformPointList
 #define func_1503F800 querySpatialCategory
+#define func_15104A80 dispatchMapRecordToActor
 #define func_1515FDA0 runFramebufferEffectLists
 #define func_151B65D4 updateActorTrailPoints
 #define func_15093B58 drawRadarViewports

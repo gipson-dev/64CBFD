@@ -22321,7 +22321,6 @@ game_131F30,func_15104A80,0x38,0x00001025,0x00004880,-,-,Normalize proven map-re
 game_131F30,func_15104A80,0x3C,0x10A00018,0x01204823,-,-,Normalize proven map-record opening address and zero schedule,,,false
 game_131F30,func_15104A80,0x40,0x00004880,0x10A00017,-,-,Normalize proven map-record opening address and zero schedule,,,false
 game_131F30,func_15104A80,0x44,0x01204823,0x00001025,-,-,Normalize proven map-record opening address and zero schedule,,,false
-game_131F30,func_15104A80,0x78,0x01A57024,0x00AD7024,-,-,Preserve commutative mask-test AND operand order,,,false
 game_131F30,func_15104A80,0xA0,0x90820072,0x240300F9,-,-,Normalize proven map-record kind initialization schedule,,,false
 game_131F30,func_15104A80,0xA4,0x240300F9,0x90820072,-,-,Normalize proven map-record kind initialization schedule,,,false
 game_131F30,func_15104A80,0xBC,0x54410035,0x54410038,-,-,Retarget map-record branch across proved inserted setup,,,false

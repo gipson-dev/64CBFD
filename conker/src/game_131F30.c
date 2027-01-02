@@ -14,7 +14,7 @@ typedef struct {
     u8 *sequence;
     struct127 *actor;
 } MapPacket131F30;
-extern u32 *D_800DBF94;
+extern s32 *D_800DBF94;
 extern MapSequence131F30 D_800A2380, D_800A238C, D_800A2398;
 
 /* Dispatch the map record's sequence or actor pointer to its first active actor. */
@@ -22,7 +22,7 @@ void func_15104A80(struct131 *record) {
     void *command;
     s32 index;
     s32 i;
-    u32 mask;
+    s32 mask;
     MapPacket131F30 packet;
     MapSequence131F30 first, second, third;
     struct127 *actorOnly;
