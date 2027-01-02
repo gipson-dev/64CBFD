@@ -1,5 +1,7 @@
 """Run under the same Python environment as screen-ido-passes.py."""
 from pathlib import Path
+import csv
+import io
 import random
 import runpy
 import unittest
@@ -30,6 +32,35 @@ class ReplayTests(unittest.TestCase):
             self.assertNotIn("", settings)
         with self.assertRaises(ValueError):
             passes(True, True)
+
+    def test_length_leads(self):
+        score = screen["candidate_score"]
+        slot = [(0, ()), (1, (("R_MIPS_HI16", "table"),)), (2, ())]
+        self.assertEqual(score(slot, slot, 1), 0)
+        self.assertIsNone(score(slot, slot[:-1], 20))
+        self.assertIsNone(score(slot, slot + [(0, ())], 20))
+        changed = list(slot)
+        changed[1] = (1, (("R_MIPS_HI16", "other"),))
+        self.assertEqual(score(slot, changed, 2), 1)
+        self.assertIsNone(score(slot, changed, 1))
+        shifted = slot[1:] + slot[:1]
+        self.assertEqual(screen["edit_score"](slot)(shifted), 2)
+        self.assertIsNone(score(slot, shifted, 3))
+
+    def test_check_only_rows_do_not_inflate_savings(self):
+        check = dict(expected="1", replacement="1", expected_relocations="-",
+                     replacement_relocations="-", omit="false", insert_after="")
+        insert = dict(check, insert_after="2")
+        binding = dict(check, replacement_relocations="R_MIPS_26:target")
+        groups = {"a": [check, check, insert], "b": [insert, binding], "c": [insert]}
+        results = [("a", 3, 1, "1:-1", [(2, "first")]),
+                   ("b", 2, 2, "2:-1", [(0, "second")]),
+                   ("c", 1, 1, "1:-1", [])]
+        stream = io.StringIO()
+        screen["write_ranking"](csv.writer(stream), results, groups)
+        rows = list(csv.DictReader(stream.getvalue().splitlines()))
+        self.assertEqual([(r["function"], r["modifying_saved"]) for r in rows],
+                         [("b", "2"), ("a", "-1"), ("c", "")])
 
     def test_distance(self):
         rng = random.Random(5420)

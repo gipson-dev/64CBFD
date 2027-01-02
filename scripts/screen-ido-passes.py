@@ -6,6 +6,9 @@ control with just its ledger edits applied. A zero is a lead for a fresh
 Make build, never a matching credit. No production files are written.
 Fixed groups use positional mismatch counts. Groups with length edits
 use edit distance and signed raw minus target word count (distance:delta).
+--rank-length-edits compares positional differences at the target length.
+Positive modifying_saved values indicate possible reductions. Repeated
+function rows represent distinct outputs of the same trials.
 """
 import argparse
 import concurrent.futures
@@ -13,6 +16,7 @@ import csv
 import itertools
 import os
 from pathlib import Path
+import runpy
 import shlex
 import shutil
 import subprocess
@@ -148,9 +152,22 @@ def passes(allocation=False, assembler_extra=False):
     return AS, OPT, GEN
 
 
-def screen(base, job, allocation=False, assembler_extra=False):
+def candidate_score(target, raw, rows):
+    """Only equal-length outputs with fewer differing sites can reduce the ledger."""
+    if len(raw) != len(target):
+        return None
+    sites = sum(a != b for a, b in zip(target, raw))
+    return sites if sites < rows else None
+
+
+def screen(base, job, allocation=False, assembler_extra=False, rank=False):
     assembler, optimizer, generator = passes(allocation, assembler_extra)
     name, command, rows = job
+    if rank:
+        assert has_length_edits(rows)
+        assembler = list(dict.fromkeys([f for f in AS if "-r" not in f] + ASSEMBLER_EXTRA))
+        optimizer = OPT + ALLOCATION
+        generator = []
     with tempfile.TemporaryDirectory(dir=base) as tmp:
         folder = Path(tmp)
         obj = folder / "trial.o"
@@ -177,8 +194,19 @@ def screen(base, job, allocation=False, assembler_extra=False):
             run([base / "as1.orig", *asm[:-5], *flags.split(), binary,
                  "-o", obj, "-t", "symbols"], folder)
 
-        def score():
+        candidates = {}
+
+        def score(flag):
             raw = body(obj, name)
+            if rank and flag:
+                sites = candidate_score(target, raw, len(rows))
+                if sites is not None:
+                    # Several pass settings can generate the same instructions.
+                    # Keep one reproducible driver command per distinct output.
+                    option = ("-Wab," if flag in assembler else "-Wo,") + flag.replace(" ", ",")
+                    key = tuple(raw)
+                    if key not in candidates or len(option) < len(candidates[key][1]):
+                        candidates[key] = sites, option
             if distance:
                 return f"{distance(raw)}:{len(raw) - len(target):+d}"
             return sum(a != b for a, b in itertools.zip_longest(target, raw))
@@ -191,7 +219,7 @@ def screen(base, job, allocation=False, assembler_extra=False):
             assemble(saved("as1", asm[-5]), flag)
             if not flag:
                 assert obj.read_bytes() == original, name
-            scores[flag or "control"] = score()
+            scores[flag or "control"] = score(flag)
         if (folder / "uopt.args").exists():
             opt, gen = params("uopt"), params("ugen")
             assert opt[-3] == "-t" and gen[-6::2] == ["-o", "-t", "-temp"]
@@ -206,7 +234,14 @@ def screen(base, job, allocation=False, assembler_extra=False):
                 if not flag:
                     assert obj.read_bytes() == original, name
                 else:
-                    scores[flag] = score()
+                    scores[flag] = score(flag)
+        if rank:
+            leads = []
+            for expected, (sites, option) in candidates.items():
+                run(["../ido/ido5.3_recomp/cc", *command[:-3], option, "-o", obj, command[-1]], GAME)
+                assert tuple(body(obj, name)) == expected, (name, option)
+                leads.append((sites, option))
+            return name, len(rows), len(scores) - 1, scores["control"], sorted(leads)
         return name, scores
 
 
@@ -269,6 +304,22 @@ def jobs(selected, all_fixed=False, length_edits=False):
         yield name, command, groups[name]
 
 
+def write_ranking(writer, results, groups):
+    # Use the README's definition so dropping check-only rows earns no savings.
+    modifies = runpy.run_path(str(ROOT / "scripts/verify-guard-counts.py"))["modifies"]
+    writer.writerow(["function", "rows", "modifying", "trials", "control",
+                     "sites", "modifying_saved", "driver_option"])
+    entries = []
+    for name, count, trials, control, leads in results:
+        assert count == len(groups[name])
+        baseline = sum(map(modifies, groups[name]))
+        for sites, option in leads or [(None, "")]:
+            saved = None if sites is None else baseline - sites
+            entries.append((name, count, baseline, trials, control, sites, saved, option))
+    entries.sort(key=lambda row: (row[6] is None, -(row[6] or 0), row[0], row[7]))
+    writer.writerows(entries)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Assertions required")
@@ -285,19 +336,29 @@ if __name__ == "__main__":
                       help="screen groups with inserted or omitted words")
     mode.add_argument("--all-fixed", action="store_true",
                         help="include all fixed-size groups with qualified owner profiles")
+    mode.add_argument("--rank-length-edits", action="store_true",
+                      help="rank distinct equal-length reductions under native CPU assembler "
+                           "and optimizer settings, verifying each via the IDO driver")
     args = parser.parse_args()
+    if args.rank_length_edits and (args.allocation or args.assembler_extra):
+        parser.error("ranking already includes both extra pass families")
     if (args.all_fixed or args.length_edits) and args.functions:
         parser.error("choose a group mode or a list of functions")
-    queue = list(jobs(args.functions, args.all_fixed, args.length_edits))
+    queue = list(jobs(args.functions, args.all_fixed, args.length_edits or args.rank_length_edits))
+    if args.rank_length_edits and any(not has_length_edits(job[2]) for job in queue):
+        parser.error("ranking requires functions with length edits")
     family_args = (args.allocation, args.assembler_extra)
     with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
         base = Path(tmp)
         setup(base)
         with concurrent.futures.ThreadPoolExecutor(args.j) as pool:
-            results = list(pool.map(lambda job: screen(base, job, *family_args), queue))
+            results = list(pool.map(lambda job: screen(base, job, *family_args, rank=args.rank_length_edits), queue))
     assembler, optimizer, generator = passes(*family_args)
     fields = ["control", *assembler[1:], *optimizer, *generator]
     writer = csv.writer(sys.stdout, lineterminator="\n")
+    if args.rank_length_edits:
+        write_ranking(writer, results, {name: rows for name, _, rows in queue})
+        sys.exit(0)
     writer.writerow(["function", *fields])
     for name, scores in results:
         writer.writerow([name, *(scores.get(field, "") for field in fields)])

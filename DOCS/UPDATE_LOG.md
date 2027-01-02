@@ -1,5 +1,10 @@
 # Update Log
 
+## Equal-length IDO candidates - 2027-01-01
+
+[Note 5427](WORKING_NOTES/5427-ido-length-ranking-20270101.md) ranks 271 functions. Five have potential guard reductions.
+No new guard-free functions were credited.
+
 ## Column walker register allocation - 2027-01-01
 
 [Note 5426](WORKING_NOTES/5426-game-column-walker-20270101.md) reduces func_15169070 from 16 guards to 10.
