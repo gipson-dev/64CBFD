@@ -118,7 +118,13 @@ void func_15075650(void) {
             if (selection != excluded) {
                 D_800D154C->unk21E = selection;
                 actor = D_800D154C;
+#if defined(__sgi) && !defined(__GNUC__)
+                /* Keep the selection live across the actor reload. IDO folds
+                 * the product to zero without another memory access. */
+                actor->unk223 = D_800D154C->unk21E * 0;
+#else
                 actor->unk223 = 0;
+#endif
                 goto finish_selection;
             }
         }

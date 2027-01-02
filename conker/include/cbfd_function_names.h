@@ -836,6 +836,7 @@
 
 #define func_15019F20 updateFrameTiming
 #define func_1501A220 initializeViewProjections
+#define func_15075650 applyActorByteSelection
 #define func_1501B22C buildViewFrustumSidePlanes
 #define func_1501A39C initializeDisplayListRows
 

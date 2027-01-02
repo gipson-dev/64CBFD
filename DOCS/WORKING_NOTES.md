@@ -1,5 +1,12 @@
 # Working Notes
 
+## Actor byte selection - 2027-01-02
+
+[Note 5483](WORKING_NOTES/5483-game-actor-selection-direct-20270102.md) removes both guards from func_15075650 and adds
+a register ranking report. Guard-free C reaches 5,198 of 5,919 (87.82%)
+with 66,020 guard rows. Game has 4,567 guard-free functions and 679
+guarded functions. All linked functions and the complete US ROM match.
+
 ## View frustum side planes - 2027-01-02
 
 [Note 5481](WORKING_NOTES/5481-game-frustum-direct-20270102.md) removes all four guards from func_1501B22C.

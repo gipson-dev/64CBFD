@@ -1,0 +1,56 @@
+rank,moved_sites,registers,rows,bytes,section,filename,function,class,closed,mapping
+1,0,1,2,976,game,game_18D770,func_15162B28,register fields,0,r6->r3
+2,0,1,3,336,game,generated_B3020,func_1508B2A8,register fields,0,r2->r3
+3,0,1,3,372,init,init_B1B0,func_1000B3D4,register fields,0,r3->r14
+4,0,1,3,548,game,generated_1C2C60,func_15199A10,register fields,0,r5->r6
+5,0,1,3,668,game,generated_13D350,func_15111858,register fields,0,r3->r4
+6,0,1,3,848,game,generated_1E37D0,func_151B7328,register fields,0,r3->r7
+7,0,1,3,1212,game,generated_1B6DB0,func_15189A00,mixed,0,r5->r3
+8,0,1,4,1112,game,generated_48FD0,func_1501BBB8,register fields,0,r2->r3
+9,0,1,5,80,game,game_D5250,func_150A7DA0,mixed,0,f0->f4
+10,0,1,5,80,game,guMtxIdentF,guMtxIdentF,mixed,0,f0->f4
+11,0,1,6,1008,game,generated_1ED0F0,func_151C1180,register fields,0,r2->r3
+12,0,2,2,144,game,generated_1E37D0,func_151B70B4,register fields,1,r3->r7 r7->r3
+13,0,2,2,284,game,generated_1C2C60,func_15195868,reversed comparison,1,r2->r9 r9->r2
+14,0,2,2,548,game,game_83300,func_1505A3A8,permutation,1,f14->f20 f20->f14
+15,0,2,2,688,game,generated_10CD70,func_150DF920,reversed comparison,1,r3->r17 r17->r3
+16,0,2,3,308,game,generated_13BB20,func_1510E670,mixed,0,f4->f0 f6->f4
+17,0,2,3,924,game,generated_200930,func_151D4DAC,register fields,1,r2->r3 r3->r2
+18,0,2,4,408,game,generated_C1D70,func_150958B0,register fields,0,r2->r3 r9->r10
+19,0,2,4,540,game,generated_111670,func_150E42F8,mixed,1,r17->r18 r18->r17
+20,0,2,4,1012,game,generated_EEE70,func_150C1A40,mixed,1,f16->f18 f18->f16
+21,0,2,5,640,game,game_A28B0,func_150768DC,register fields,1,r22->r23 r23->r22
+22,0,2,6,448,game,game_221290,func_151F86B0,register fields,1,r8->r10 r10->r8
+23,0,2,9,272,game,generated_6E770,func_15042C40,register fields,0,r6->r4 r7->r6
+24,0,3,5,564,game,game_32740,func_15005290,register fields,0,r8->r17 r16->r18 r17->r8
+25,0,3,6,356,game,generated_AEB40,func_15083568,register fields,0,r3->r8 r6->r2 r8->r3
+26,0,3,6,456,game,game_981E0,func_15071FDC,register fields,0,r2->r14 r14->r15 r15->r24
+27,0,3,7,676,game,generated_1A7260,func_1517A3A0,register fields,0,r13->r24 r15->r10 r24->r9
+28,0,3,7,688,game,generated_113D60,func_150E6B84,mixed,1,f12->f16 f14->f12 f16->f14
+29,0,3,9,1708,game,generated_1A89B0,func_1517D7B0,register fields,1,r15->r25 r24->r15 r25->r24
+30,0,3,19,1840,game,generated_1570E0,func_15129C30,mixed,1,f2->f16 f12->f2 f16->f12
+31,0,4,2,236,game,game_33990,func_1500707C,register fields,0,r4->r17 r17->r4 r19->r21 r21->r2
+32,0,4,5,436,game,generated_1E37D0,func_151B6420,mixed,0,f2->f14 f4->f18 f6->f4 f18->f2
+33,0,4,9,716,game,game_83300,func_1505DADC,register fields,1,r15->r21 r20->r22 r21->r15 r22->r20
+34,0,5,7,1468,game,generated_CCD00,func_1509F850,register fields,0,r3->r9 r8->r12 r9->r3 r13->r25 r25->r8
+35,0,5,19,376,game,generated_13D350,func_15114A1C,register fields,0,r16->r17 r17->r16 r19->r20 r20->r22 r22->r23
+36,0,6,3,316,game,generated_F2820,func_150C5568,FP operand swap,1,f0->f10 f2->f16 f10->f0 f12->f18 f16->f2 f18->f12
+37,0,6,31,384,game,game_16DC80,func_151412BC,mixed,1,r2->r4 r3->r2 r4->r3 r6->r10 r8->r6 r10->r8
+38,0,7,14,276,game,generated_CDE80,func_150A24C0,register fields,0,r3->r15 r12->r24 r13->r2 r14->r13 r15->r14 r24->r25 r25->r12
+39,0,8,15,1024,game,generated_183640,func_151564F8,register fields,0,r2->r14 r8->r9 r9->r10 r11->r12 r14->r15 r15->r24 r24->r25 r25->r8
+40,0,8,31,716,game,generated_1BF090,func_1519203C,register fields,0,r8->r10 r9->r15 r10->r12 r11->r9 r13->r8 r14->r24 r15->r13 r24->r11
+41,0,10,84,1360,game,generated_1DF510,func_151B2974,mixed,1,r8->r11 r9->r13 r10->r15 r11->r12 r12->r25 r13->r24 r14->r9 r15->r14 r24->r8 r25->r10
+42,2,1,5,1700,game,game_981E0,func_15073FA0,mixed,0,r5->r3
+43,2,2,8,404,game,generated_1C0B10,func_15193660,mixed,1,f0->f14 f14->f0
+44,2,2,14,3836,game,generated_11FF10,func_150F34F4,mixed,1,r8->r9 r9->r8
+45,2,2,17,444,game,generated_1AC2F0,func_1517F564,mixed,1,f10->f18 f18->f10
+46,2,3,8,740,game,generated_1C2C60,func_1519897C,mixed,0,r12->r11 r19->r20 r20->r19
+47,2,3,16,3304,game,generated_50D80,func_15029BB8,mixed,0,r2->r3 r3->r8 r8->r9
+48,4,2,32,1340,game,generated_1E73B0,func_151BB0E0,mixed,1,r3->r8 r8->r3
+49,4,3,8,284,game,generated_AE1D0,func_15081574,mixed,1,r20->r21 r21->r22 r22->r20
+50,6,2,22,360,game,generated_121A20,func_150F48D0,mixed,0,r3->r2 r5->r3
+51,6,3,19,688,game,generated_126F60,func_150FA1B8,mixed,1,r3->r5 r4->r3 r5->r4
+52,8,1,9,488,game,generated_1E73B0,func_151BEEE0,mixed,0,r2->r19
+53,8,3,14,832,game,game_BC510,func_150911F4,mixed,1,f0->f12 f2->f0 f12->f2
+54,12,2,13,1152,game,generated_11FF10,func_150F2D14,mixed,1,r2->r9 r9->r2
+55,50,2,55,1908,game,generated_DFBF0,func_150B2740,mixed,1,r18->r19 r19->r18
