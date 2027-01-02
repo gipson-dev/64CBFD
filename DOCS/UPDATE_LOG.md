@@ -1,5 +1,11 @@
 # Update Log
 
+## Line callback dispatcher - 2027-01-01
+
+[Note 5448](WORKING_NOTES/5448-game-line-dispatch-20270101.md) removes all 21 guards from func_1514C470.
+Guard-free C reached 5,181 of 5,919 (87.53%) with 66,294 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Radial callback dispatcher - 2027-01-01
 
 [Note 5447](WORKING_NOTES/5447-game-radial-dispatch-20270101.md) removes all 17 guards from func_1514C2F0.
