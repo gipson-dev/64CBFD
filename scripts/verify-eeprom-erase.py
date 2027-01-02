@@ -19,15 +19,6 @@ GAME = ROOT / 'conker'
 OWNER = 'build/src/game_33990.c.o'
 
 
-def normalize(raw):
-    words = list(struct.unpack('>59I', raw))
-    # The second write always runs. Retail saves the ignored return in s1
-    # before moving the queue into a0. IDO copies the next block into s1.
-    assert words[40:42] == [0x02A02025, 0x02608825]
-    words[40:42] = [0x00408825, words[40]]
-    return struct.pack('>59I', *words)
-
-
 def verify(tmp):
     target = GAME / OWNER
     plan = subprocess.check_output(['make', '-Bn', OWNER], cwd=GAME, text=True)
@@ -37,16 +28,12 @@ def verify(tmp):
     subprocess.run(cmd[:-2] + [obj, cmd[-1]], cwd=GAME, check=True)
     raw, refs = oracle.source.payload(obj)
     fitted, bindings = oracle.source.payload(target)
-    assert normalize(raw) == fitted and refs == bindings and len(refs) == 11
+    assert raw == fitted and refs == bindings and len(refs) == 11
     with (GAME / 'retail_word_patches.us.csv').open() as stream:
         rows = [r for r in csv.DictReader(stream) if r['function'] == oracle.F]
-    offsets = [i for i in range(0, 236, 4) if raw[i:i+4] != fitted[i:i+4]]
-    assert offsets == [160, 164] and [int(r['offset'], 0) for r in rows] == offsets
-    for row, i in zip(rows, offsets):
-        assert row['omit'] == 'false' and not row['insert_after']
-        for field, code in [('expected', raw), ('replacement', fitted)]:
-            assert int(row[field], 0) == int.from_bytes(code[i:i+4], 'big')
-            assert row[field + '_relocations'] == (';'.join(':'.join(ref) for ref in refs.get(i, [])) or '-')
+    assert not rows
+    # Preserve the first result before setting up the second queue argument.
+    assert struct.unpack_from('>2I', raw, 160) == (0x00408825, 0x02A02025)
 
     rom = GAME / 'conker.us.bin'
     elf = (GAME / 'build/conker.us.elf').read_bytes()
@@ -56,13 +43,12 @@ def verify(tmp):
     (tmp / 'before-conker_conker.us.bin').symlink_to(rom)
 
     def images(label, entry=oracle.ENTRY, s=oracle.SYMS):
-        # Cross-check both relocation paths on raw and normalized code.
+        # Cross-check both relocation paths on raw and fitted code.
         linked = oracle.linked(target, label + '-linked', entry, s)
         plain = oracle.linked(obj, label + '-raw', entry, s)
         assert plain == bound_blob(raw, refs, s)
         roots = [linked, bound_blob(fitted, bindings, s),
-                 bound_blob(normalize(raw), refs, s),
-                 list(struct.unpack('>59I', normalize(struct.pack('>59I', *plain))))]
+                 bound_blob(raw, refs, s), plain]
         assert all(words == linked for words in roots)
         return roots, plain
 

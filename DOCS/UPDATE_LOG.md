@@ -1,5 +1,9 @@
 # Update Log
 
+## EEPROM slot erase - 2027-01-02
+
+[Note 5556](WORKING_NOTES/5556-game-eeprom-erase-direct-20270102.md) records all 59 words of `eraseEepromSaveSlot` matching directly. Guard-free C reaches 5,232 of 5,919.
+
 ## Direct attachment ring - 2027-01-02
 
 [Note 5554](WORKING_NOTES/5554-game-attachment-ring-direct-20270102.md) records all 254 words of `emitAttachmentRing` matching directly. Guard-free C reaches 5,231 of 5,919.
