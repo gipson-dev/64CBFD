@@ -98,6 +98,7 @@
 #define func_15167C58 drawAnimatedTexturePacket
 #define func_151787AC updateTrackerMotionAndVisibility
 #define func_10001AA8 layoutInitFloatingPointDigits
+#define func_100020D0 emitInitFormattedOutput
 #define func_10001550 formatInitFloatingPoint
 #define func_15197148 drawAttachmentHistoryStrip
 #define func_15034F30 reflectMatricesAndFade

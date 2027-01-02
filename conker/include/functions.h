@@ -15,7 +15,7 @@ void func_10001050(void);
 void func_100010F8(s32 arg0);
 void func_10001444(void);
 void func_100014A0(void);
-s32  func_10002070(s32 arg0, s32 arg1, s32 arg2);
+s32  func_10002070(s32 state, u8 *bytes, s32 count);
 void func_1000349C(s32 arg0);
 s32  func_1000390C(void);
 void func_10003930(void);
@@ -880,7 +880,6 @@ void func_100014C4(s32 arg0);
 void func_10001550(struct246 *arg0, u8 arg1);
 // s16  func_100019F0(s16 *arg0, struct05 *arg1);
 //func_10001AA8
-// s32  func_100020D0(s32 *arg0, s32 arg1, s32 *arg2, s32 arg3);
 //func_10002718
 // s32  func_10002DB0(s32 arg0, s32 arg1);
 //func_10002E50

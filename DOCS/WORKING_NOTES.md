@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5500](WORKING_NOTES/5500-init-output-direct-20270102.md) removes 266 guards from the Init output parser.
+
 [Note 5499](WORKING_NOTES/5499-init-float-direct-20270102.md) removes 73 guards from the Init floating-point formatter and ranks whole-function references.
 
 [Note 5498](WORKING_NOTES/5498-game-random-targets-20270102.md) removes the last two guards from func_1518F1A0 and lists guard-free references for 172 other functions.

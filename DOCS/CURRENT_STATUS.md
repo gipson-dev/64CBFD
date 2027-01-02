@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Init formatted output - 2027-01-02
+
+[Note 5500](WORKING_NOTES/5500-init-output-direct-20270102.md) removes 266 guards from the Init output parser.
+Guard-free C reaches 5,206 of 5,919 (87.95%). Init has 452 direct matches and 40 guarded functions. The ledger has 65,661 rows. All linked functions and the US ROM match.
+
 ## Init floating-point formatting - 2027-01-02
 
 [Note 5499](WORKING_NOTES/5499-init-float-direct-20270102.md) removes 73 guards from the Init floating-point formatter and ranks whole-function references.
