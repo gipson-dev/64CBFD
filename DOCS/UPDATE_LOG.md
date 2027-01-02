@@ -1,5 +1,9 @@
 # Update Log
 
+## Weighted endpoint motion - 2027-01-02
+
+[Note 5532](WORKING_NOTES/5532-game-weighted-endpoints-20270102.md) records the direct 67-word match for `advanceWeightedEndpoints`. All seven guards are gone. Direct matches reach 5,221 of 5,919.
+
 ## Byte angle quad projection - 2027-01-02
 
 [Note 5530](WORKING_NOTES/5530-game-byte-angle-quad-20270102.md) removes the Z multiply guard from `buildByteAngleQuadVertices`. Two phase guards remain. Direct matches stay at 5,220 of 5,919.

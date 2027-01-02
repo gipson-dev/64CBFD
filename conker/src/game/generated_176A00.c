@@ -450,29 +450,34 @@ s32 func_1514A4EC(u8 *actor) {
 s32 func_1514A594(u8 *owner) {
     f32 *record = (f32 *)owner;
     f32 dx, yComponent, zComponent;
-    f32 weight;
-    f32 firstX;
+    /* Retail stores the weight at sp+4 and reloads it for each axis. */
+    volatile f32 weight;
+    f32 firstX, damping, step, base;
 
-    *(f32 *)(owner + 0x130) *= *(f32 *)(owner + 0x140);
+    damping = record[0x140 / 4];
+    *(f32 *)(owner + 0x130) *= damping;
     *(f32 *)(owner + 0x134) += *(f32 *)(owner + 0x13C) * D_800BE9A4;
-    *(f32 *)(owner + 0x138) *= *(f32 *)(owner + 0x140);
-    dx = record[0x130 / 4] * D_800BE9A4;
-    yComponent = record[0x134 / 4] * D_800BE9A4;
-    zComponent = record[0x138 / 4] * D_800BE9A4;
+    *(f32 *)(owner + 0x138) *= damping;
+    /* Read the live timestep again after applying acceleration. */
+    step = D_800BE9A4;
+    dx = record[0x130 / 4] * step;
+    yComponent = record[0x134 / 4] * step;
+    zComponent = record[0x138 / 4] * step;
     record[0x34 / 4] += dx;
     record[0x38 / 4] += yComponent;
     record[0x3C / 4] += zComponent;
     record[0x40 / 4] += dx;
     record[0x44 / 4] += yComponent;
     record[0x48 / 4] += zComponent;
+    /* Snapshot X before the weight store, even when the record overlaps sp+4. */
     firstX = record[0x34 / 4];
     weight = record[0x54 / 4];
-    /* The finished Y/Z steps can now hold the first-point coordinates. */
-    yComponent = record[0x38 / 4];
-    zComponent = record[0x3C / 4];
-    record[0x40 / 4] = firstX + (record[0x40 / 4] - firstX) * weight;
-    record[0x44 / 4] = yComponent + (record[0x44 / 4] - yComponent) * weight;
-    record[0x48 / 4] = zComponent + (record[0x48 / 4] - zComponent) * weight;
+    /* Reuse damping and step for the first point Y and Z coordinates. */
+    damping = record[0x38 / 4];
+    step = record[0x3C / 4];
+    record[0x40 / 4] = (record[0x40 / 4] - firstX) * weight + (base = firstX);
+    record[0x44 / 4] = (record[0x44 / 4] - damping) * weight + (base = damping);
+    record[0x48 / 4] = (record[0x48 / 4] - step) * weight + (base = step);
     return 1;
 }
 

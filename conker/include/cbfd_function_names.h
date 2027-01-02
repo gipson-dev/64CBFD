@@ -258,6 +258,7 @@
 #define func_151D7A38 sampleActorTrail
 #define func_151D7CD0 shapeActorTrail
 #define func_1518E73C buildByteAngleQuadVertices
+#define func_1514A594 advanceWeightedEndpoints
 #define func_1518EF54 advanceBlendedEndpoints
 #define func_15191980 dispatchOwnerTimerEvent
 #define func_15191A84 dispatchOwnerReleaseEvent
