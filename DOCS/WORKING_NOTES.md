@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5554](WORKING_NOTES/5554-game-attachment-ring-direct-20270102.md) records all 254 words of `emitAttachmentRing` matching directly. Guard-free C reaches 5,231 of 5,919.
+
 [Note 5552](WORKING_NOTES/5552-game-attachment-ring-20270102.md) records four fewer guards in `emitAttachmentRing`. Three model-exit guards remain.
 
 [Note 5550](WORKING_NOTES/5550-game-attachment-scatter-20270102.md) records the direct 253-word match for `emitAttachmentScatter`. All four guards are gone. Direct matches reach 5,230 of 5,919.

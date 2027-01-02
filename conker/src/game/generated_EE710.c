@@ -46,7 +46,12 @@ void func_150C1260(struct127 *actor, u8 side) {
             case 0: joint = 13; break;
             case 1: joint = 17; break;
         }
+        /* IDO keeps the tested model address in v1 until the branch delay slot. */
+#if defined(_WIN64) || defined(__LP64__)
         func_15142314((u8 *)actor->unk1D4, joint, point.values);
+#else
+        func_15142314((u8 *)(u32)actor->unk1D4, joint, point.values);
+#endif
         radius = scale * 80.0f;
         func_1514C2F0(point.axis.x, actor->unk180, point.axis.z, radius, 0, 16, 16, 0, 0, radius * 4.0f, 0, 255);
         func_15165F80(-1, (s32)point.axis.x, (s32)actor->unk180 + 2.0f, (s32)point.axis.z, 11, 19, 0, 255, 0);

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Direct attachment ring - 2027-01-02
+
+[Note 5554](WORKING_NOTES/5554-game-attachment-ring-direct-20270102.md) records all 254 words of `emitAttachmentRing` matching directly. Guard-free C reaches 5,231 of 5,919.
+
 ## Attachment ring - 2027-01-02
 
 [Note 5552](WORKING_NOTES/5552-game-attachment-ring-20270102.md) records four fewer guards in `emitAttachmentRing`. Three model-exit guards remain.
