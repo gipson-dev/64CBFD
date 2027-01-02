@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5561](WORKING_NOTES/5561-game-actor-axes-pitch-20270102.md) records three fewer guards for `buildActorAxes`. The ledger now has 64,794 rows.
+
 [Note 5559](WORKING_NOTES/5559-game-cyclic-weights-direct-20270102.md) records all 189 words of `buildCyclicWeightProfiles` matching directly. Guard-free C reaches 5,233 of 5,919.
 
 [Note 5558](WORKING_NOTES/5558-attachment-sample-screen-20270102.md) records the 1,920 attachment sample variants and the remaining width offset.

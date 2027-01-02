@@ -2,10 +2,14 @@
 """Check func_15145740 on both US images and optionally a raw IDO object."""
 
 import argparse
+import csv
 import itertools
 import math
 from pathlib import Path
+import shlex
 import struct
+import subprocess
+import tempfile
 import sys
 
 from unicorn import Uc, UC_ARCH_MIPS, UC_HOOK_CODE, UC_MODE_BIG_ENDIAN, UC_MODE_MIPS32
@@ -158,14 +162,42 @@ def execute(image, candidate=None):
     return results
 
 
+def check_installed(reference, expected):
+    """The early distance insertion shifts the pitch reload by one word."""
+    base = GAME / "build/src/game_16EE20.c.o"
+    target = str(base.relative_to(GAME))
+    plan = subprocess.check_output(["make", "-Bn", target], cwd=GAME, text=True)
+    command, = [shlex.split(line) for line in plan.splitlines()
+                if "/cc -c " in line and f" -o {target}.compact " in line]
+    with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
+        obj = Path(tmp) / "axes.o"
+        subprocess.run([*command[:-2], obj, command[-1]], cwd=GAME, check=True)
+        raw = relocated(obj)
+    fitted = relocated(base)
+    start = TARGET - 0x15000000 + 0x2D4B0
+    require(fitted == reference[start:start + 564], "fitted slot differs from retail")
+    require(len(raw) == 560, "review raw layout and pitch reload offsets")
+    require(raw[0x114:0x120] == fitted[0x118:0x124], "pitch reload or branch drift")
+    with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
+        for row in csv.DictReader(stream):
+            if row["function"] == "func_15145740":
+                require(not 0x114 <= int(row["offset"], 0) < 0x120, "pitch guards returned")
+    require(execute(reference, raw) == expected, "installed raw output drift")
+    print(f"Installed raw object passed {len(expected)} cases and pitch schedule check")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--object", type=Path, help="also compare a compact or padded MIPS object")
+    parser.add_argument("--check-installed", action="store_true",
+                        help="check the US compact and fitted actor axis objects")
     args = parser.parse_args()
     reference = (GAME / "conker.us.bin").read_bytes()
     expected = execute(reference)
     require(execute((GAME / "build/conker.us.bin").read_bytes()) == expected, "linked output drift")
     print(f"Retail and linked images passed {len(expected)} cases each")
+    if args.check_installed:
+        check_installed(reference, expected)
     if args.object:
         code = relocated(args.object)
         require(execute(reference, code) == expected, "candidate output drift")

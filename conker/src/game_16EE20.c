@@ -1645,7 +1645,7 @@ void func_15145740(struct127 *actor, struct17 *forward, struct17 *up, struct17 *
     s16 pitch;
     /* Preserve the single-precision stack round trips used by IDO. */
     volatile f32 pitchDegrees;
-    f32 shifted;
+    f32 axisPitch;
     volatile f32 horizontal;
     f32 degrees;
     f32 radius = 1000.0f;
@@ -1668,16 +1668,18 @@ void func_15145740(struct127 *actor, struct17 *forward, struct17 *up, struct17 *
     degrees = pitchDegrees;
     pitchAngle = degrees * D_800A56B4;
     func_1505A184(yaw, 2000.0f, degrees, &forward->unk0, &forward->unk8, &forward->unk4);
+    /* Retail reloads the pitch even for forward-only callers. */
+    axisPitch = pitchAngle;
     if (up != NULL) {
-        up->unk4 = cosf(pitchAngle) * radius;
+        up->unk4 = cosf(axisPitch) * radius;
         horizontal = sinf(pitchAngle) * radius;
         yawAngle = yaw * D_800A56B8;
         up->unk0 = cosf(yawAngle) * horizontal;
         up->unk8 = sinf(yawAngle) * -horizontal;
         if (third != NULL) {
-            shifted = pitchAngle + offset;
-            third->unk4 = cosf(shifted) * radius;
-            horizontal = sinf(shifted) * radius;
+            axisPitch = pitchAngle + offset;
+            third->unk4 = cosf(axisPitch) * radius;
+            horizontal = sinf(axisPitch) * radius;
             third->unk0 = cosf(yawAngle) * horizontal;
             third->unk8 = sinf(yawAngle) * -horizontal;
         }
