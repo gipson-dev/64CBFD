@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5489](WORKING_NOTES/5489-weighted-return-contract-20270102.md) verifies the weighted callbacks and caller cursor contract.
+
 [Note 5488](WORKING_NOTES/5488-ido-profile-bindings-20270102.md) corrects four compiler selections in the guard screen.
 
 ## Audio frame dispatch - 2027-01-02
