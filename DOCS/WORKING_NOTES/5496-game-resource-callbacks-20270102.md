@@ -36,3 +36,11 @@ Production Make preserved all 1,454 mapped object hashes plus the 48
 extra paths from the older incremental comparison. The ELF, map, code
 and progress CSV were unchanged. All 5,919 C slots and the full US ROM
 match. SHA-1 is 4cbadd3c4e0729dec46af64ad018050eada4f47a.
+
+## Independent reproduction
+
+A [fresh build of 12fd5ea73](5497-clean-us-reproduction-20270102.json)
+from Git archives regenerated all five streams and matched the entire
+67,108,864-byte US ROM. The clean ELF, code image, progress CSV and ROM
+hashes agree with the pre-change receipt in Note 5494. This used locally
+available Git objects and the private US reference.
