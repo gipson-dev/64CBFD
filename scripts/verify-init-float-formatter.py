@@ -115,9 +115,8 @@ static int run(void) {
 def native(tmp, source, rows):
     start = source.index("void " + NAME + "(")
     body = source[start:source.index("\n}", start)+2]
-    start = source.index("s32 func_10001AA8(arg0,")
-    layout = "static void func_10001AA8(struct246 *arg0, u8 arg1, u8 *arg2, s16 arg3, s16 arg4)\n"
-    layout += source[source.index("{", start):source.index("\n}", start)+2]
+    start = source.index("void func_10001AA8(struct246 *arg0,")
+    layout = "static " + source[start:source.index("\n}", start)+2]
     layout = layout.replace("scientific_format:", "")
     vectors = []
     for (number, mode, precision, flags), expected in zip(cases(), rows, strict=True):
@@ -140,15 +139,8 @@ def verify(tmp, raw, fitted, ledger, source):
     assert len(code) == len(target) == 1184 and len(refs) == len(bindings) == 14
     with ledger.open() as stream:
         guards = [r for r in csv.DictReader(stream) if r["function"] == NAME]
-    changed = [i for i in range(0, 1184, 4)
-               if code[i:i+4] != target[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert len(guards) == 73 and changed == [int(r["offset"], 0) for r in guards]
-    for i, row in zip(changed, guards):
-        assert row["omit"] == "false" and not row["insert_after"] and not row["insert_after_relocations"]
-        for field, data, links in (("expected", code, refs), ("replacement", target, bindings)):
-            assert int(row[field], 0) == struct.unpack_from(">I", data, i)[0]
-            sites = "|".join(f"{kind}:{name}" for kind, name in links.get(i, [])) or "-"
-            assert sites == row[field + "_relocations"]
+    assert not guards, "Init floating-point formatting must match directly"
+    assert code == target and refs == bindings
     elf = (GAME / "build/conker.us.elf").read_bytes()
     symbols = {name: row[1] for _, name, row, _ in symbol_rows(elf) if name}
     assert symbols[NAME] == ENTRY
@@ -159,6 +151,7 @@ def verify(tmp, raw, fitted, ledger, source):
     assert elf[pos:pos+1184] == retail == struct.pack(">296I", *bound_blob(target, bindings, symbols))
     rows = replay(retail)
     direct = struct.pack(">296I", *bound_blob(code, refs, symbols))
+    assert direct == retail
     assert replay(direct) == rows
     print(len(rows), "raw IDO and retail cases matched")
     native(tmp, source.read_text(), rows)

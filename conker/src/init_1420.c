@@ -5,10 +5,9 @@
 #include "functions.h"
 #include "variables.h"
 
-/* Generated placeholder declarations. */
-s32 func_10001AA8();
+/* Pass the format code, significant digit count and exponent at their declared widths. */
+void func_10001AA8(struct246 *, u8, u8 *, s16, s16);
 s16 func_100019F0(s16 *arg0, struct05 *arg1);
-/* End generated placeholder declarations. */
 
 /* Clear the 0xFE0-byte work area. Separate the start and cursor so IDO
  * can reuse the start address for the exclusive end calculation. */
@@ -70,17 +69,12 @@ void func_10001550(struct246 *arg0, u8 arg1) {
 
     {
     s16 exp;
-    val = arg0->unk0;
     ptr = buf;
+    val = arg0->unk0;
     zero = 0;
-#if defined(__sgi) && !defined(__GNUC__)
-    /* Split constant setup so IDO keeps the original 216-byte frame. */
-initializeFormatConstants:
-#endif
     one = 1;
     zero2 = zero;
-    /* Explicit sign test preserves IDO scheduling for default precision. */
-    if ((arg0->unk24 < 0) != 0) {
+    if (arg0->unk24 < 0) {
         arg0->unk24 = 6;
     } else if (arg0->unk24 == 0 && (arg1 == 'g' || arg1 == 'G')) {
         arg0->unk24 = 1;
@@ -221,13 +215,8 @@ s16 func_100019F0(s16 *arg0, struct05 *arg1) {
     return 0;
 }
 
-s32 func_10001AA8(arg0, arg1, arg2, arg3, arg4)
-struct246 *arg0;
-u8 arg1;
-u8 *arg2;
-s16 arg3;
-s16 arg4;
-{
+/* Lay out the generated digits and decimal or exponent fields in the output. */
+void func_10001AA8(struct246 *arg0, u8 arg1, u8 *arg2, s16 arg3, s16 arg4) {
     s32 value;
     s32 total;
     s32 precision;

@@ -1,5 +1,10 @@
 # Update Log
 
+## Init floating-point formatting - 2027-01-02
+
+[Note 5499](WORKING_NOTES/5499-init-float-direct-20270102.md) removes 73 guards from the Init floating-point formatter and ranks whole-function references.
+Guard-free C reaches 5,205 of 5,919 (87.94%). Init has 451 direct matches and 41 guarded functions. The ledger has 65,927 rows. All linked functions and the US ROM match.
+
 ## Random animation targets - 2027-01-02
 
 [Note 5498](WORKING_NOTES/5498-game-random-targets-20270102.md) removes the last two guards from func_1518F1A0 and lists guard-free references for 172 other functions.

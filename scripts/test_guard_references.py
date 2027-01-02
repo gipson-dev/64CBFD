@@ -44,5 +44,26 @@ class References(unittest.TestCase):
             list(matches({A: WORDS}, {A: {12}}, set()))
 
 
+opcode = runpy.run_path(str(Path(__file__).with_name("rank-opcode-references.py")))
+
+
+class OpcodeReferences(unittest.TestCase):
+    def test_registers_and_operands(self):
+        op = opcode["operation"]
+        self.assertEqual(op(0x8C820008), op(0x8C83000C))
+        self.assertNotEqual(op(0x46000002), op(0x46000003))
+        self.assertNotEqual(op(0), op(0x00024080))
+
+    def test_repeated_windows_and_resized_target(self):
+        slots = {A: (0x8C820000,) * 7, B: (0x8C830000,) * 6, C: (0x8C840000,) * 7}
+        rows = list(opcode["rank"](slots, {A: {0}, C: {1}}))
+        self.assertEqual(len(rows), 2)
+        for row in rows:
+            self.assertEqual((row[0], row[5], row[8]), (92.31, "B", 6))
+
+    def test_no_shared_window(self):
+        self.assertFalse(list(opcode["rank"]({A: (0,) * 6, B: (0x8C820000,) * 6}, {A: {1}})))
+
+
 if __name__ == "__main__":
     unittest.main()
