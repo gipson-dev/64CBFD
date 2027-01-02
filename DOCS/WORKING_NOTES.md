@@ -1,5 +1,9 @@
 # Working Notes
 
+## Channel cursor and Game register lifetimes - 2027-01-01
+
+[Note 5455](WORKING_NOTES/5455-init-cursor-and-game-lifetimes-20270101.md) records source experiments on four guarded routines.
+
 ## Init register allocation - 2027-01-01
 
 [Note 5454](WORKING_NOTES/5454-init-register-profiles-20270101.md) records six Init screens. The original compiler profiles remain the closest matches.
