@@ -62324,16 +62324,12 @@ generated_AEB40,func_15081E78,0x254,0x00000000,0x914C0104,-,-,Schedule dead and 
 generated_AEB40,func_15081E78,0x258,0x914C0104,0x11800006,-,-,Schedule dead and immunity tests with ordinary and likely branch delay slots,,,false
 generated_AEB40,func_15081E78,0x25C,0x11800005,0x00000000,-,-,Schedule dead and immunity tests with ordinary and likely branch delay slots,,,false
 generated_AEB40,func_15081E78,0x260,0x00000000,0x8FAD0394,-,-,Schedule dead and immunity tests with ordinary and likely branch delay slots,,,false
-generated_AEB40,func_15081E78,0x2AC,0xAFA40034,0xAFA40030,-,-,Allocate impact state and attachment temporaries in retail order,,,false
-generated_AEB40,func_15081E78,0x2C8,0xAFA80030,0xAFA8002C,-,-,Allocate impact state and attachment temporaries in retail order,,,false
 generated_AEB40,func_15081E78,0x588,0x44814000,0x44819000,-,-,Allocate impact state and attachment temporaries in retail order,,,false
 generated_AEB40,func_15081E78,0x594,0xC7B003A8,0xC7A803A8,-,-,Allocate impact state and attachment temporaries in retail order,,,false
 generated_AEB40,func_15081E78,0x598,0xC7A403A4,0xC7B003A4,-,-,Allocate impact state and attachment temporaries in retail order,,,false
 generated_AEB40,func_15081E78,0x5A0,0x46088480,0x46124100,-,-,Allocate impact state and attachment temporaries in retail order,,,false
 generated_AEB40,func_15081E78,0x5AC,0xE7A400F4,0xE7B000F4,-,-,Allocate impact state and attachment temporaries in retail order,,,false
 generated_AEB40,func_15081E78,0x5B0,0xE7B2007C,0xE7A4007C,-,-,Allocate impact state and attachment temporaries in retail order,,,false
-generated_AEB40,func_15081E78,0x610,0x8FA70034,0x8FA70030,-,-,Allocate impact state and attachment temporaries in retail order,,,false
-generated_AEB40,func_15081E78,0x62C,0x8FAF0030,0x8FAF002C,-,-,Allocate impact state and attachment temporaries in retail order,,,false
 generated_AEB40,func_15081E78,0x630,0x3C190000,0x3C190000,R_MIPS_HI16:D_80099AC4,R_MIPS_HI16:D_80099AD1,Bind weapon 13 table entry to its named retail address,,,false
 generated_AEB40,func_15081E78,0x634,0x2739000D,0x27390000,R_MIPS_LO16:D_80099AC4,R_MIPS_LO16:D_80099AD1,Bind weapon 13 table entry to its named retail address,,,false
 game_161520,func_15138C80,0x030,0x10410074,0x10410073,-,-,Keep branch destination after sharing the surface argument,,,false

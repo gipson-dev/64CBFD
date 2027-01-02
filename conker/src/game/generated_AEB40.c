@@ -360,7 +360,7 @@ s32 func_15081E78(struct127 *owner, RayTrace *hit, s32 weapon) {
     emit = 1;
     if (owner->unk31C) owner->unk31C->unk1AA++;
     if (hit->kind == 0) return 0;
-    if (hit->kind == 1) {
+    if (hit->kind == 1U) {
         switch (weapon) {
             case 18: material = 4; break;
             case 6: material = 0; break;

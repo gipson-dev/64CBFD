@@ -1,5 +1,11 @@
 # Working Notes
 
+## Trace impact stack allocation - 2027-01-02
+
+[Note 5470](WORKING_NOTES/5470-game-trace-impact-20270102.md) removes four of 37 guard rows from func_15081E78.
+Guard-free C remains at 5,192 of 5,919 (87.72%) with 66,052 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Paired animation timer - 2027-01-02
 
 [Note 5469](WORKING_NOTES/5469-game-paired-animation-timer-20270102.md) removes two of 10 guard rows from func_1507E2B0.
