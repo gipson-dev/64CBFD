@@ -6,10 +6,6 @@
 #include "functions.h"
 #include "variables.h"
 
-/* Generated placeholder declarations. */
-s32 func_10002718();
-/* End generated placeholder declarations. */
-
 extern u8 D_8002AAF0[];
 extern u8 D_8002AB14[];
 extern u8 D_8002BF80[];
@@ -17,8 +13,11 @@ extern u8 D_8002BF84[];
 extern s32 D_8002BF8C[];
 
 typedef struct {
-    s32 unk0;
-    s32 unk4;
+    union {
+        s64 value;
+        f64 fvalue;
+        u16 halves[4];
+    } num;
     u8 *text;
     s32 prefixLength;
     s32 leadingZeroes;
@@ -33,6 +32,8 @@ typedef struct {
     u8 length;
     u8 pad35[3];
 } PrintConversion;
+
+void func_10002718(PrintConversion *, s32 **, u8, u8 *);
 
 void _Litob(PrintConversion *arg0, s32 arg1);
 
@@ -174,142 +175,108 @@ s32 func_100020D0(s32 (*emit)(s32, u8 *, s32), s32 dst, u8 *fmt, s32 *args) {
 #undef EMIT_CHUNK
 #undef READ_FORMAT_WORD
 
-s32 func_10002718(arg0, arg1, arg2, arg3)
-PrintConversion *arg0;
-s32 **arg1;
-u8 arg2;
-u8 *arg3;
-{
-    s32 *cursor;
-    s64 value;
-    void *pointer;
+/* Decode one conversion. The length modifier determines the argument
+ * alignment. Pass the low format byte through _Litob's 32-bit code ABI. */
+void func_10002718(PrintConversion *st, s32 **args, u8 code, u8 *buffer) {
+    st->prefixLength = st->leadingZeroes = st->textLength = st->middleZeroes = st->suffixLength = st->trailingZeroes = 0;
 
-    arg0->prefixLength = 0;
-    arg0->leadingZeroes = 0;
-    arg0->textLength = 0;
-    arg0->middleZeroes = 0;
-    arg0->suffixLength = 0;
-    arg0->trailingZeroes = 0;
-
-    switch (arg2) {
+    switch (code) {
         case 'c':
-            cursor = (s32 *)(((u32)*arg1 + 3) & ~3);
-            *arg1 = cursor + 1;
-            arg3[arg0->prefixLength++] = *cursor;
+            buffer[st->prefixLength++] = va_arg(*(va_list *)args, s32);
             break;
-
         case 'd':
         case 'i':
-            if (arg0->length == 'L') {
-                cursor = (s32 *)(((u32)*arg1 + 7) & ~7);
-                value = *(s64 *)cursor;
-                *arg1 = cursor + 2;
+            if (st->length == 'l') {
+                st->num.value = va_arg(*(va_list *)args, long);
+            } else if (st->length == 'L') {
+                st->num.value = va_arg(*(va_list *)args, long long);
             } else {
-                cursor = (s32 *)(((u32)*arg1 + 3) & ~3);
-                value = *cursor;
-                *arg1 = cursor + 1;
+                st->num.value = va_arg(*(va_list *)args, s32);
             }
-            if (arg0->length == 'h') {
-                value = (s16)value;
+            if (st->length == 'h') {
+                st->num.value = (s16)st->num.value;
             }
-            *(s64 *)&arg0->unk0 = value;
-            if (value < 0) {
-                arg3[arg0->prefixLength++] = '-';
-            } else if ((arg0->flags & 2) != 0) {
-                arg3[arg0->prefixLength++] = '+';
-            } else if ((arg0->flags & 1) != 0) {
-                arg3[arg0->prefixLength++] = ' ';
+            if (st->num.value < 0) {
+                buffer[st->prefixLength++] = '-';
+            } else if (st->flags & 2) {
+                buffer[st->prefixLength++] = '+';
+            } else if (st->flags & 1) {
+                buffer[st->prefixLength++] = ' ';
             }
-            arg0->text = arg3 + arg0->prefixLength;
-            _Litob(arg0, arg2);
+            st->text = &buffer[st->prefixLength];
+            _Litob(st, (u32)code & 0xFF);
             break;
-
         case 'x':
         case 'X':
         case 'u':
         case 'o':
-            if (arg0->length == 'L') {
-                cursor = (s32 *)(((u32)*arg1 + 7) & ~7);
-                value = *(s64 *)cursor;
-                *arg1 = cursor + 2;
+            if (st->length == 'l') {
+                st->num.value = va_arg(*(va_list *)args, long);
+            } else if (st->length == 'L') {
+                st->num.value = va_arg(*(va_list *)args, long long);
             } else {
-                cursor = (s32 *)(((u32)*arg1 + 3) & ~3);
-                value = *cursor;
-                *arg1 = cursor + 1;
+                st->num.value = va_arg(*(va_list *)args, int);
             }
-            if (arg0->length == 'h') {
-                value = (u16)value;
-            } else if (arg0->length == 0) {
-                value = (u32)value;
+            if (st->length == 'h') {
+                st->num.value = (u16)st->num.value;
+            } else if (st->length == 0) {
+                st->num.value = (u32)st->num.value;
             }
-            *(s64 *)&arg0->unk0 = value;
-            if ((arg0->flags & 8) != 0) {
-                arg3[arg0->prefixLength++] = '0';
-                if ((arg2 == 'x') || (arg2 == 'X')) {
-                    arg3[arg0->prefixLength++] = arg2;
+            if (st->flags & 8) {
+                buffer[st->prefixLength++] = '0';
+                if (code == 'x' || code == 'X') {
+                    buffer[st->prefixLength++] = code;
                 }
             }
-            arg0->text = arg3 + arg0->prefixLength;
-            _Litob(arg0, arg2);
+            st->text = &buffer[st->prefixLength];
+            _Litob(st, (u32)code & 0xFF);
             break;
-
         case 'e':
         case 'f':
         case 'g':
         case 'E':
         case 'G':
-            cursor = (s32 *)(((u32)*arg1 + 7) & ~7);
-            *(f64 *)&arg0->unk0 = *(f64 *)cursor;
-            *arg1 = cursor + 2;
-            if ((*(u16 *)&arg0->unk0 & 0x8000) != 0) {
-                arg3[arg0->prefixLength++] = '-';
-            } else if ((arg0->flags & 2) != 0) {
-                arg3[arg0->prefixLength++] = '+';
-            } else if ((arg0->flags & 1) != 0) {
-                arg3[arg0->prefixLength++] = ' ';
+            st->num.fvalue = st->length == 'L'
+                ? va_arg(*(va_list *)args, long double)
+                : va_arg(*(va_list *)args, double);
+            if (st->num.halves[0] & 0x8000) {
+                buffer[st->prefixLength++] = '-';
+            } else if (st->flags & 2) {
+                buffer[st->prefixLength++] = '+';
+            } else if (st->flags & 1) {
+                buffer[st->prefixLength++] = ' ';
             }
-            arg0->text = arg3 + arg0->prefixLength;
-            func_10001550((struct246 *)arg0, arg2);
+            st->text = &buffer[st->prefixLength];
+            func_10001550((struct246 *)st, code);
             break;
-
         case 'n':
-            cursor = (s32 *)(((u32)*arg1 + 3) & ~3);
-            pointer = (void *)*cursor;
-            *arg1 = cursor + 1;
-            if (arg0->length == 'h') {
-                *(u16 *)pointer = arg0->emitted;
-            } else if (arg0->length == 'L') {
-                *(u64 *)pointer = (u32)arg0->emitted;
+            if (st->length == 'h') {
+                *va_arg(*(va_list *)args, unsigned short *) = st->emitted;
+            } else if (st->length == 'l') {
+                *va_arg(*(va_list *)args, unsigned long *) = st->emitted;
+            } else if (st->length == 'L') {
+                *va_arg(*(va_list *)args, unsigned long long *) = (u64)(u32)st->emitted;
             } else {
-                *(u32 *)pointer = arg0->emitted;
+                *va_arg(*(va_list *)args, unsigned int *) = st->emitted;
             }
             break;
-
         case 'p':
-            cursor = (s32 *)(((u32)*arg1 + 3) & ~3);
-            value = *cursor;
-            *arg1 = cursor + 1;
-            *(s64 *)&arg0->unk0 = value;
-            arg0->text = arg3 + arg0->prefixLength;
-            _Litob(arg0, 'x');
+            st->num.value = (long)va_arg(*(va_list *)args, void *);
+            st->text = &buffer[st->prefixLength];
+            _Litob(st, 'x');
             break;
-
         case 's':
-            cursor = (s32 *)(((u32)*arg1 + 3) & ~3);
-            arg0->text = (u8 *)*cursor;
-            *arg1 = cursor + 1;
-            arg0->textLength = strlen((char *)arg0->text);
-            if ((arg0->precision >= 0) && (arg0->precision < arg0->textLength)) {
-                arg0->textLength = arg0->precision;
+            st->text = va_arg(*(va_list *)args, u8 *);
+            st->textLength = strlen((char *)st->text);
+            if (st->precision >= 0 && st->precision < st->textLength) {
+                st->textLength = st->precision;
             }
             break;
-
         case '%':
-            arg3[arg0->prefixLength++] = '%';
+            buffer[st->prefixLength++] = '%';
             break;
-
         default:
-            arg3[arg0->prefixLength++] = arg2;
+            buffer[st->prefixLength++] = code;
             break;
     }
 }

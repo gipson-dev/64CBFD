@@ -695,6 +695,9 @@ $(BUILD_DIR)/$(SRC_DIR)/libultra/io/pfsisplug2.c.o: OPT_FLAGS := -O1
 $(BUILD_DIR)/$(SRC_DIR)/libultra/audio/func_151F27E0.c.o: OPT_FLAGS := -O1
 $(BUILD_DIR)/$(SRC_DIR)/libultra/audio/func_151F2890.c.o: OPT_FLAGS := -O1
 
+# Bind the print conversion switch to the Init jump table.
+$(BUILD_DIR)/$(SRC_DIR)/init_2070.c.o: private RETAIL_RODATA_SYMBOL := jtbl_8002BFA4_init
+
 # Keep the BSS clear loop's address and cursor allocation local to this leaf.
 $(BUILD_DIR)/$(SRC_DIR)/init_1420.c.o: private RETAIL_PAIRED_FUNCTION := func_10001420
 $(BUILD_DIR)/$(SRC_DIR)/init_1420.c.o: private RETAIL_PAIR_FLAGS := -Wo,-no_const_in_reg,-nordstore

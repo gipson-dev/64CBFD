@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5502](WORKING_NOTES/5502-init-print-dispatch-20270102.md) removes 296 guards from Init print dispatch.
+
 [Note 5501](WORKING_NOTES/5501-init-digit-layout-20270102.md) removes 278 guards from Init floating-point digit layout.
 
 [Note 5500](WORKING_NOTES/5500-init-output-direct-20270102.md) removes 266 guards from the Init output parser.

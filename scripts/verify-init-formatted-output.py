@@ -25,6 +25,8 @@ ROM = (GAME / "conker.us.bin").read_bytes()
 def cases():
     yield "", ()
     yield "literal", ()
+    yield "%%", ()
+    yield "%%:%c:%s", (81, 0x43000)
     yield "A%cB%c!", (65, 66)
     for width in (0, 1, 2, 31, 32, 33, 34, 64, 65, 66, 99):
         for sign in ("", "-"):
@@ -34,7 +36,7 @@ def cases():
             yield "[%*.*s]", (w, 3, 0x43000)
 
 
-def replay(code):
+def replay(code, numeric=False):
     from unicorn import UC_HOOK_CODE
     cpu = Uc(UC_ARCH_MIPS, UC_MODE_BIG_ENDIAN | UC_MODE_MIPS32)
     cpu.mem_map(0x10000000, 0x30000)
@@ -55,7 +57,12 @@ def replay(code):
 
     cpu.hook_add(UC_HOOK_CODE, writer, begin=emit, end=emit)
     rows = []
-    for fmt, args in cases():
+    inputs = cases()
+    if numeric:
+        inputs = ((fmt, struct.unpack(">ii", struct.pack(">d", value)))
+                  for fmt in ("%f", "%+.2f", "%e", "%G", "% .3g")
+                  for value in (1., -1.5, 0.25, -0., 123.2))
+    for fmt, args in inputs:
         cpu.mem_write(0x41000, fmt.encode() + b"\0")
         cpu.mem_write(0x42000, b"".join(struct.pack(">i", x) for x in args) + bytes(16))
         expected = None
@@ -70,6 +77,8 @@ def replay(code):
             if not fail:
                 expected = chunks
                 values = tuple("abcdef" if x == 0x43000 else x for x in args)
+                if numeric:
+                    values = struct.unpack(">d", struct.pack(">ii", *args))
                 assert b"".join(chunks) == (fmt % values).encode() + b"\0", (fmt, args, chunks)
             else:
                 assert chunks == expected[:fail]
@@ -80,7 +89,7 @@ def replay(code):
     return rows
 
 
-# Isolate the parser from the conversion helper for native SDK32 runs.
+# Model the o32 argument cursor on SDK32. Numeric helpers are outside these output cases.
 DRIVER = r"""
 #include <ultra64.h>
 #include "string.h"
@@ -93,16 +102,14 @@ char *strchr(const char *s, s32 ch) {
     do { if (*s == ch) return (char *)s; } while (*s++);
     return NULL;
 }
-static void func_10002718(PrintConversion *p, s32 **args, u8 mode, u8 *buf) {
-    p->leadingZeroes = p->middleZeroes = p->trailingZeroes = 0;
-    p->prefixLength = p->textLength = p->suffixLength = 0;
-    s32 value = *(*args)++;
-    if (mode == 'c') buf[p->prefixLength++] = value;
-    else if (mode == 's' && value == 0x43000) {
-        p->text = (u8 *)"abcdef";
-        p->textLength = p->precision;
-    } else __builtin_trap();
-}
+typedef s32 *va_list;
+#define va_arg(ap, type) (((type *)((ap) += (sizeof(type) + 3) / 4))[-1])
+typedef PrintConversion struct246;
+static void func_10001550(struct246 *st, u8 code) { __builtin_trap(); }
+static int conversion;
+static void _Litob(PrintConversion *st, s32 code) { conversion = code; }
+size_t strlen(const char *p) { int n=0; while (p[n]) n++; return n; }
+@dispatch
 @body
 static struct vector {
     u8 fmt[24];
@@ -117,8 +124,24 @@ static s32 writer(s32 state, u8 *bytes, s32 size) {
     return ++calls == row->fail ? 0 : state + 1;
 }
 int run(void) {
+    /* Check dispatch before the 64-bit arithmetic helper runs. */
+    for (int i=0; i<4; ++i) {
+        PrintConversion st = {0};
+        u8 buf[32] = {0};
+        s32 value = -42, *cursor = &value;
+        st.flags = 8;
+        st.length = i == 2 ? 'h' : 0;
+        conversion = 0;
+        func_10002718(&st, &cursor, "dXuo"[i], buf);
+        if (conversion != "dXuo"[i] || cursor != &value + 1) return 2;
+        if (st.num.value != (i == 0 ? -42LL : i == 2 ? 65494LL : 4294967254LL)) return 3;
+        if (buf[0] != (i == 0 ? '-' : '0') || (i == 1 && buf[1] != 'X')) return 4;
+        if (st.text != buf + (i == 1 ? 2 : 1)) return 5;
+    }
     for (row=rows; row<rows+sizeof(rows)/sizeof(*rows); row++) {
         calls = offset = 0;
+        for (int j=0; j<4; j++)
+            if (row->args[j] == 0x43000) row->args[j] = (s32)"abcdef";
         if (func_100020D0(writer, 7, row->fmt, row->args) != row->total || calls != row->calls) return 1;
     }
     return 0;
@@ -135,7 +158,9 @@ def native(tmp, source, rows):
         data = ",".join(map(str, b"".join(chunks)))
         words = ",".join(map(str, args)) or "0"
         vectors.append(f'{{"{fmt}",{{{words}}},{fail},{len(chunks)},{n},{{{sizes}}},{{{data}}}}}')
-    driver = DRIVER.replace("@struct", layout).replace("@rows", ",\n".join(vectors))
+    start = source.index("void func_10002718(PrintConversion *st,")
+    dispatch = source[start:source.index("\n}", start)+2]
+    driver = DRIVER.replace("@dispatch", dispatch).replace("@struct", layout).replace("@rows", ",\n".join(vectors))
     path, exe = tmp / "native.c", tmp / "native"
     for opt in ("-O0", "-O2", "-O3"):
         path.write_text(driver.replace("@body", body) + START)
@@ -159,11 +184,40 @@ def verify(tmp, raw, fitted, ledger, source):
     pos = elf_slot_offset(elf, ENTRY, 1608)
     retail = ROM[0x20D0:0x2718]
     assert elf[pos:pos+1608] == retail == struct.pack(">402I", *bound_blob(target, bindings, symbols))
+    from tools.experiments.game_actor_classifier_candidates import sections
+    from tools.pad_generated_object import parse_object
+    name = "func_10002718"
+    with ledger.open() as stream:
+        assert all(row["function"] != name for row in csv.DictReader(stream))
+    body, links = payload(raw, name)
+    fitted_body, fitted_links = payload(fitted, name)
+    assert len(body) == 420 * 4 and body == fitted_body and len(links) == 7
+    table = "jtbl_8002BFA4_init"
+    assert symbols[table] == 0x8002BFA4 and symbols[name] == 0x10002718
+    for offset, kind in ((88, "R_MIPS_HI16"), (96, "R_MIPS_LO16")):
+        assert list(links[offset]) == [(kind, ".rodata")]
+        links[offset] = fitted_links[offset]
+        assert list(links[offset]) == [(kind, table)]
+    assert links == fitted_links
+    slot = elf_slot_offset(elf, symbols[name], 1688)
+    linked = struct.pack(">420I", *bound_blob(body, links, symbols))
+    assert linked + bytes(8) == ROM[0x2718:0x2DB0] == elf[slot:slot+1688]
+    assert struct.pack(">I", 0x0C0009C6) in retail
+    # The dense switch covers 'E' through 'x'. Resolve every .text offset.
+    sec = sections(raw)
+    base = symbols[name] - parse_object(raw)[1][name]["value"]
+    offsets = struct.unpack(">52I", sec[".rodata"][1])
+    assert list(struct.iter_unpack(">II", sec[".rel.rodata"][1])) == [
+        (i * 4, 0x102) for i in range(52)]
+    assert struct.pack(">52I", *(base + x for x in offsets)) == ROM[0x2BFA4:0x2C074]
     rows = replay(retail)
     direct = struct.pack(">402I", *bound_blob(code, refs, symbols))
     assert direct == retail
     assert replay(direct) == rows
     print(len(rows), "raw IDO and retail cases matched")
+    numeric = replay(retail, True)
+    assert replay(direct, True) == numeric
+    print(len(numeric), "guest float output cases matched")
     native(tmp, source.read_text(), rows)
 
 

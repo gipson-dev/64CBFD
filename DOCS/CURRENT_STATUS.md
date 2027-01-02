@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Init print dispatch - 2027-01-02
+
+[Note 5502](WORKING_NOTES/5502-init-print-dispatch-20270102.md) removes 296 guards from Init print dispatch.
+Guard-free C reaches 5,208 of 5,919 (87.99%). Init has 454 direct matches and 38 guarded functions. The ledger has 65,087 rows. All linked functions and the US ROM match.
+
 ## Init digit layout - 2027-01-02
 
 [Note 5501](WORKING_NOTES/5501-init-digit-layout-20270102.md) removes 278 guards from Init floating-point digit layout.
