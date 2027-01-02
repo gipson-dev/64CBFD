@@ -203,6 +203,7 @@ def jobs(selected, all_fixed=False, length_edits=False):
     profiles["func_150C5568"] = "src/game/generated_F2820.c", 1
     profiles["func_15114A1C"] = "src/game/generated_13D350.c", 1
     profiles["func_15102D90"] = "src/game/generated_12FDD0.c", 1
+    profiles["func_1507AA48"] = "src/game_A28B0.c", 1
     groups = {}
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         for row in csv.DictReader(stream):

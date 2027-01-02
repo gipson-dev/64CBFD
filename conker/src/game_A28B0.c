@@ -1744,7 +1744,6 @@ void func_1507A984(void) {
 void func_1507AA48(void) {
     u16 value;
     f32 angle;
-    u32 heading;
     PathNode8 *path;
     PathNode8 *first;
     PathNode8 *second;
@@ -1770,8 +1769,7 @@ void func_1507AA48(void) {
             first = &path[D_800D1890];
             angle = func_150484A0(second[1].x - first[1].x,
                 second[1].z - first[1].z);
-            heading = (u32)(angle * D_8009A20C);
-            D_800D154C->unk78 = heading + (D_800D1893 << 8) + 0x4000;
+            D_800D154C->unk78 = (u32)(angle * D_8009A20C) + (D_800D1893 << 8) + 0x4000;
             break;
         case 5:
             D_800D154C->unk78 = func_150ADA20();

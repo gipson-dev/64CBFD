@@ -1,5 +1,11 @@
 # Working Notes
 
+## Script heading selector - 2027-01-01
+
+[Note 5423](WORKING_NOTES/5423-game-script-heading-20270101.md) reduces func_1507AA48 from 62 guards to 21.
+Guard-free C remains at 5,171 of 5,919 (87.36%). The US ledger has
+66,473 rows across 748 functions.
+
 ## Linked actor transform - 2027-01-01
 
 [Note 5422](WORKING_NOTES/5422-game-linked-actor-transform-20270101.md) reduces func_15102D90 from 64 guards to 17.

@@ -1456,6 +1456,9 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_15D730.c.o: RETAIL_RODATA_SYMBOL := jtbl_
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_C98F0.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009E440
 $(BUILD_DIR)/$(SRC_DIR)/game_34F20.c.o: RETAIL_RODATA_SYMBOL := jtbl_80095A50_game
 $(BUILD_DIR)/$(SRC_DIR)/game_2D4B0.c.o: RETAIL_RODATA_SYMBOL := D_80091A30
+# Preserve the script heading selector's unsigned conversion sequence.
+$(BUILD_DIR)/$(SRC_DIR)/game_A28B0.c.o: private RETAIL_PAIRED_FUNCTION := func_1507AA48
+$(BUILD_DIR)/$(SRC_DIR)/game_A28B0.c.o: private RETAIL_PAIR_FLAGS := -Wab,-no_at_compression
 $(BUILD_DIR)/$(SRC_DIR)/game_A28B0.c.o: private RETAIL_LITERAL_UNITS := packed_scale
 $(BUILD_DIR)/$(SRC_DIR)/game_A28B0.c.o: private RETAIL_LITERAL_packed_scale := D_8009A144
 $(BUILD_DIR)/$(SRC_DIR)/game_A28B0.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
