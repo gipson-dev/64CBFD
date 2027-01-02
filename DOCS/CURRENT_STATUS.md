@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Resource sweep argument registers - 2027-01-01
+
+[Note 5425](WORKING_NOTES/5425-game-resource-registers-20270101.md) reduces func_15114A1C from 34 guards to 19.
+Guard-free C remains at 5,171 of 5,919 (87.36%). The US ledger has
+66,458 rows across 748 functions.
+
 ## Script heading selector - 2027-01-01
 
 [Note 5423](WORKING_NOTES/5423-game-script-heading-20270101.md) reduces func_1507AA48 from 62 guards to 21.

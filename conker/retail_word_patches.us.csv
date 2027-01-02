@@ -24440,40 +24440,25 @@ generated_1C2C60,func_15196B4C,0x5fc,0x8fb5005c,0x0,-,-,Closed actor ring emitte
 generated_1C2C60,func_15196B4C,0x600,0x8fb60060,0x0,-,-,Closed actor ring emitter allocation and quiet FP schedule; independent whole transfer,,,true
 generated_1C2C60,func_15196B4C,0x604,0x3e00008,0x0,-,-,Closed actor ring emitter allocation and quiet FP schedule; independent whole transfer,,,true
 generated_1C2C60,func_15196B4C,0x608,0x27bd0120,0x0,-,-,Closed actor ring emitter allocation and quiet FP schedule; independent whole transfer,,,true
-generated_13D350,func_15114A1C,0x02C,0x3C050000,0x3C040000,R_MIPS_HI16:D_800DBEF0,R_MIPS_HI16:D_800DBEF0,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x030,0x8CA50000,0x8C840000,R_MIPS_LO16:D_800DBEF0,R_MIPS_LO16:D_800DBEF0,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x034,0x00008825,0x00008025,-,-,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x038,0x00009825,0x0000A025,-,-,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x03C,0x18A00042,0x18800042,-,-,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x044,0x3C140000,0x3C160000,R_MIPS_HI16:D_800DBEF4,R_MIPS_HI16:D_800DBEF4,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x050,0x26940000,0x26D60000,R_MIPS_LO16:D_800DBEF4,R_MIPS_LO16:D_800DBEF4,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x058,0x24160003,0x24170003,-,-,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x060,0x8E8E0000,0x8ECE0000,-,-,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x064,0x01D31021,0x01D41021,-,-,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x07C,0x00118080,0x00108880,-,-,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x080,0x03304021,0x03314021,-,-,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x084,0x8D040000,0x8D050000,-,-,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x088,0x5080002C,0x50A0002C,-,-,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x08C,0x26310001,0x26100001,-,-,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x094,0x52C9000E,0x52E9000E,-,-,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x0B0,0x00000000,0x00A02025,-,-,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x0B8,0x3C050000,0x3C040000,R_MIPS_HI16:D_800DBEF0,R_MIPS_HI16:D_800DBEF0,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x0BC,0x01906821,0x01916821,-,-,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x0C8,0x8CA50000,0x8C840000,R_MIPS_LO16:D_800DBEF0,R_MIPS_LO16:D_800DBEF0,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x0D0,0x3C050000,0x3C040000,R_MIPS_HI16:D_800DBEF0,R_MIPS_HI16:D_800DBEF0,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x0D4,0x01D11021,0x01D01021,-,-,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x0EC,0x8CA50000,0x8C840000,R_MIPS_LO16:D_800DBEF0,R_MIPS_LO16:D_800DBEF0,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x0F4,0x00000000,0x00A02025,-,-,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x0FC,0x3C050000,0x3C040000,R_MIPS_HI16:D_800DBEF0,R_MIPS_HI16:D_800DBEF0,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x100,0x0310C821,0x0311C821,-,-,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x10C,0x8CA50000,0x8C840000,R_MIPS_LO16:D_800DBEF0,R_MIPS_LO16:D_800DBEF0,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x11C,0x26310001,0x26100001,-,-,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x124,0x00115880,0x00105880,-,-,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x128,0x3C050000,0x3C040000,R_MIPS_HI16:D_800DBEF0,R_MIPS_HI16:D_800DBEF0,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x134,0x8CA50000,0x8C840000,R_MIPS_LO16:D_800DBEF0,R_MIPS_LO16:D_800DBEF0,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x138,0x26310001,0x26100001,-,-,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x13C,0x0225082A,0x0204082A,-,-,Restore resource sweep live registers and release argument moves,,,false
-generated_13D350,func_15114A1C,0x144,0x267300A0,0x269400A0,-,-,Restore resource sweep live registers and release argument moves,,,false
+generated_13D350,func_15114A1C,0x034,0x00008825,0x00008025,-,-,Restore resource sweep saved register roles,,,false
+generated_13D350,func_15114A1C,0x038,0x00009825,0x0000A025,-,-,Restore resource sweep saved register roles,,,false
+generated_13D350,func_15114A1C,0x044,0x3C140000,0x3C160000,R_MIPS_HI16:D_800DBEF4,R_MIPS_HI16:D_800DBEF4,Restore resource sweep saved register roles,,,false
+generated_13D350,func_15114A1C,0x050,0x26940000,0x26D60000,R_MIPS_LO16:D_800DBEF4,R_MIPS_LO16:D_800DBEF4,Restore resource sweep saved register roles,,,false
+generated_13D350,func_15114A1C,0x058,0x24160003,0x24170003,-,-,Restore resource sweep saved register roles,,,false
+generated_13D350,func_15114A1C,0x060,0x8E8E0000,0x8ECE0000,-,-,Restore resource sweep saved register roles,,,false
+generated_13D350,func_15114A1C,0x064,0x01D31021,0x01D41021,-,-,Restore resource sweep saved register roles,,,false
+generated_13D350,func_15114A1C,0x07C,0x00118080,0x00108880,-,-,Restore resource sweep saved register roles,,,false
+generated_13D350,func_15114A1C,0x080,0x03304021,0x03314021,-,-,Restore resource sweep saved register roles,,,false
+generated_13D350,func_15114A1C,0x08C,0x26310001,0x26100001,-,-,Restore resource sweep saved register roles,,,false
+generated_13D350,func_15114A1C,0x094,0x52C9000E,0x52E9000E,-,-,Restore resource sweep saved register roles,,,false
+generated_13D350,func_15114A1C,0x0BC,0x01906821,0x01916821,-,-,Restore resource sweep saved register roles,,,false
+generated_13D350,func_15114A1C,0x0D4,0x01D11021,0x01D01021,-,-,Restore resource sweep saved register roles,,,false
+generated_13D350,func_15114A1C,0x100,0x0310C821,0x0311C821,-,-,Restore resource sweep saved register roles,,,false
+generated_13D350,func_15114A1C,0x11C,0x26310001,0x26100001,-,-,Restore resource sweep saved register roles,,,false
+generated_13D350,func_15114A1C,0x124,0x00115880,0x00105880,-,-,Restore resource sweep saved register roles,,,false
+generated_13D350,func_15114A1C,0x138,0x26310001,0x26100001,-,-,Restore resource sweep saved register roles,,,false
+generated_13D350,func_15114A1C,0x13C,0x0224082A,0x0204082A,-,-,Restore resource sweep saved register roles,,,false
+generated_13D350,func_15114A1C,0x144,0x267300A0,0x269400A0,-,-,Restore resource sweep saved register roles,,,false
 generated_10C170,func_150DF334,0x0,0x27bdff68,0x27bdff68,-,-,"Proved escaped-buffer renaming, live owner reads and branch-delay selection",,,false
 generated_10C170,func_150DF334,0x4,0xafb00030,0xafb00030,-,-,"Proved escaped-buffer renaming, live owner reads and branch-delay selection",,,false
 generated_10C170,func_150DF334,0x8,0x808025,0x808025,-,-,"Proved escaped-buffer renaming, live owner reads and branch-delay selection",,,false

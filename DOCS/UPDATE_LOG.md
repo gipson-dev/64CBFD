@@ -1,5 +1,11 @@
 # Update Log
 
+## Resource sweep argument registers - 2027-01-01
+
+[Note 5425](WORKING_NOTES/5425-game-resource-registers-20270101.md) reduces func_15114A1C from 34 guards to 19.
+Guard-free C remains at 5,171 of 5,919 (87.36%). The US ledger has
+66,458 rows across 748 functions.
+
 ## IDO register allocation and assembler replay - 2027-01-01
 
 [Note 5424](WORKING_NOTES/5424-ido-allocation-screen-20270101.md) records 22,896 additional trials across 480 functions.

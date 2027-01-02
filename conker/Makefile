@@ -595,7 +595,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_12FDD0.c.o: private RETAIL_BRANCH_FLAGS :
 
 # Keep the resource sweep's retail frame and both call delay slots.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_13D350.c.o: private RETAIL_BRANCH_FUNCTION := func_15114A1C
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_13D350.c.o: private RETAIL_BRANCH_FLAGS := -Wo,-no_r23
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_13D350.c.o: private RETAIL_BRANCH_FLAGS := -Wo,-no_r23,-noprecolor
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_13D350.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A2E00_game
 # The map emitter and constructor share the same packet ABI.
 $(BUILD_DIR)/$(SRC_DIR)/game_131F30.c.o: RETAIL_RODATA_SYMBOL := D_800A23F4
