@@ -43,7 +43,7 @@ def verify(tmp):
             kind = "R_MIPS_HI16" if index == 180 else "R_MIPS_LO16"
             assert refs[pos] == [(kind, ".rodata")]
             assert bindings[pos] == [(kind, "jtbl_80099540_game")]
-            assert old - new == (0 if index == 180 else 12)
+            assert old - new == (0 if index == 180 else 8)
         elif index == 80:
             assert (old, new) == (0x01694021, 0x012B4021)
         else:
@@ -65,7 +65,7 @@ def verify(tmp):
     table = tmp / "switch.bin"
     subprocess.run(["mips-linux-gnu-objcopy", "-j", ".rodata", "-O", "binary", raw, table], check=True)
     start = parse_object(raw)[1][name]["value"]
-    addresses = [0x1505E874 + value - start for value in struct.unpack_from(">59I", table.read_bytes(), 12)]
+    addresses = [0x1505E874 + value - start for value in struct.unpack_from(">59I", table.read_bytes(), 8)]
     assert all(0x1505E874 <= pc < 0x1505ED34 and pc % 4 == 0 for pc in addresses)
     rom = (GAME / "conker.us.bin").read_bytes()
     elf = (GAME / "build/conker.us.elf").read_bytes()

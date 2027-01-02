@@ -131,9 +131,7 @@ def verify(tmp, sources, guards):
     with guards.open() as stream:
         rows = list(csv.reader(stream))
         assert NAME not in {row[1] for row in rows}
-        binding, = [r for r in rows if r[1] == 'func_15055E50' and int(r[2], 0) == 0x124]
-        assert binding[3:7] == ['0xC43A0008', '0xC43A0000', 'R_MIPS_LO16:.rodata',
-                                'R_MIPS_LO16:D_8009943C']
+        assert 'func_15055E50' not in {row[1] for row in rows}
     source = (sources / 'game_83300.c').read_text()
     obj, _ = compile_owner(ROOT, tmp, source, NAME)
     pool = sections(obj)['.rodata'][1]
@@ -141,11 +139,8 @@ def verify(tmp, sources, guards):
     constants = data[POOL-base-4:POOL-base+8]
     assert constants == bytes.fromhex('3dcccccd3d4ccccd3d4ccccd')
     assert pool[:8] == constants[4:]
-    assert pool[8:12] == data[0x8009943C-base:0x80099440-base]
+    assert data[0x8009943C-base:0x80099440-base] == constants[:4]
     assert symbols[NAME] == ENTRY and symbols['D_800994E0'] == POOL
-    boundary, refs = payload(obj, 'func_15055E50')
-    assert boundary[0x124:0x128] == bytes.fromhex('c43a0008')
-    assert refs[0x124] == [('R_MIPS_LO16', '.rodata')]
     raw = struct.pack('>143I', *bound_blob(*payload(obj, NAME), {**symbols, '.rodata': POOL}))
     for addr, length in ((ENTRY, 572), (0x15055E50, 768)):
         off = elf_slot_offset(elf, addr, length)

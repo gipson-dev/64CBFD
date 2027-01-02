@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Actor boundary constraint - 2027-01-01
+
+[Note 5452](WORKING_NOTES/5452-game-actor-boundary-20270101.md) removes all 20 guards from func_15055E50.
+Guard-free C reached 5,183 of 5,919 (87.57%) with 66,210 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Commanded angle motion - 2027-01-01
 
 [Note 5451](WORKING_NOTES/5451-game-angle-motion-20270101.md) removes all six guards from func_1511E780.

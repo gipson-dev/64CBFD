@@ -103,6 +103,7 @@
 #define func_15008340 sampleRegionBounds
 #define func_151AADF8 notifyOrCreateGroundOscillator
 #define func_15054F74 updateActorResponseAndCountdown
+#define func_15055E50 constrainActorToBoundaryGroup
 #define func_1503CB98 buildChainSegmentMatrices
 #define func_150E4CBC updateTimedEffectFade
 #define func_151BE850 createSurfaceLaunchEffect

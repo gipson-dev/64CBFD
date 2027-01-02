@@ -76,7 +76,7 @@ EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/paired_oscillations.c \
                           $(SRC_DIR)/game/script_effect_matrix13.c $(SRC_DIR)/game/script_effect_matrix9.c $(SRC_DIR)/game/actor_distance_scale.c
 SCRIPT_RECORD_UNITS := script_record_query script_record_update
 SCRIPT_RECORD_SOURCES := $(addprefix $(SRC_DIR)/game/,$(addsuffix .c,$(SCRIPT_RECORD_UNITS)))
-C_FILES   = $(filter-out $(SCRIPT_RECORD_SOURCES) $(SRC_DIR)/game/linked_emission.c $(SRC_DIR)/game/ground_collision.c $(SRC_DIR)/game/reverse_effect_a.c $(SRC_DIR)/game/reverse_effect_b.c $(RADIAL_LITERAL_SOURCES) $(EMITTER_LITERAL_SOURCES) $(SRC_DIR)/game/actor_visibility.c $(SRC_DIR)/game/actor_defaults.c $(SRC_DIR)/game/path_steering.c $(SRC_DIR)/game/mode_angle_pair.c $(SRC_DIR)/game/fixed_span_points.c $(SRC_DIR)/game/directed_model.c $(SRC_DIR)/game/settings_menu.c $(SRC_DIR)/game/chapter_settings_save.c $(SRC_DIR)/game/scene_sound.c $(SRC_DIR)/game/wave_surface.c $(SRC_DIR)/game/angle_motion.c $(SRC_DIR)/game/object_setup_mode.c $(SRC_DIR)/game/sliding_object.c $(SRC_DIR)/game/menu_particle_burst.c,$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
+C_FILES   = $(filter-out $(SCRIPT_RECORD_SOURCES) $(SRC_DIR)/game/linked_emission.c $(SRC_DIR)/game/ground_collision.c $(SRC_DIR)/game/reverse_effect_a.c $(SRC_DIR)/game/reverse_effect_b.c $(RADIAL_LITERAL_SOURCES) $(EMITTER_LITERAL_SOURCES) $(SRC_DIR)/game/actor_visibility.c $(SRC_DIR)/game/actor_boundary.c $(SRC_DIR)/game/actor_defaults.c $(SRC_DIR)/game/path_steering.c $(SRC_DIR)/game/mode_angle_pair.c $(SRC_DIR)/game/fixed_span_points.c $(SRC_DIR)/game/directed_model.c $(SRC_DIR)/game/settings_menu.c $(SRC_DIR)/game/chapter_settings_save.c $(SRC_DIR)/game/scene_sound.c $(SRC_DIR)/game/wave_surface.c $(SRC_DIR)/game/angle_motion.c $(SRC_DIR)/game/object_setup_mode.c $(SRC_DIR)/game/sliding_object.c $(SRC_DIR)/game/menu_particle_burst.c,$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
 H_FILES   = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.h))
 BIN_FILES = $(foreach dir,$(BIN_DIRS),$(wildcard $(dir)/*.bin))
 
@@ -285,10 +285,11 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_DC6B0.c.o: private RETAIL_LITERAL_UNITS :
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_DC6B0.c.o: $(SRC_DIR)/game/directed_model.c ../scripts/verify-game-math-pools.py Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_DC6B0.c.o: private RETAIL_LITERAL_directed_model := D_8009F7D8
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_DC6B0.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
-$(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: private RETAIL_LITERAL_UNITS := actor_visibility actor_defaults path_steering
+$(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: private RETAIL_LITERAL_UNITS := actor_visibility actor_defaults path_steering actor_boundary
+$(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: private RETAIL_LITERAL_actor_boundary := D_8009943C
 $(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: private RETAIL_LITERAL_path_steering := D_8009968C
 $(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: private RETAIL_LITERAL_actor_visibility := D_80099694
-$(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: $(SRC_DIR)/game/actor_visibility.c $(SRC_DIR)/game/actor_defaults.c $(SRC_DIR)/game/path_steering.c ../scripts/verify-game-math-pools.py Makefile
+$(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: $(SRC_DIR)/game/actor_visibility.c $(SRC_DIR)/game/actor_boundary.c $(SRC_DIR)/game/actor_defaults.c $(SRC_DIR)/game/path_steering.c ../scripts/verify-game-math-pools.py Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: RETAIL_RODATA_SYMBOL := D_800994E0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_124920.c.o: private RETAIL_LITERAL_UNITS := owner_position_effect
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_124920.c.o: private RETAIL_LITERAL_owner_position_effect := D_800A1BDC
