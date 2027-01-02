@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5509](WORKING_NOTES/5509-game-region-models-20270102.md) removes 18 guards from the Game region model emitter.
+
 [Clean build 5508](WORKING_NOTES/5508-clean-us-reproduction-20270102.json) reproduced the full US ROM from 6c8c3553a and tools 13b681c4. All 1,454 objects were rebuilt. The linked ELF, code, progress and ROM hashes agree with audit 5503.
 
 [Note 5507](WORKING_NOTES/5507-game-map-emitters-20270102.md) removes 40 guards from three Game particle emitters.

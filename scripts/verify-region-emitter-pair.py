@@ -1,12 +1,11 @@
-"""Check direct modes 3 and 4, the mode 0 height calculation and all three emitters."""
+"""Check direct modes 3 and 4, direct mode 0 and all three emitters."""
 import csv
-import shlex
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
-from verify_ido_slots import GAME, check_compiler, payload
+from verify_ido_slots import GAME, check_compiler, compile_literal_slot, payload
 from tools.tests.test_game_projected_packet_draw import native_command
 from tools.tests.test_game_row_destination_fill import START
 from tools.tests import test_game_region_emission as oracle
@@ -17,21 +16,13 @@ SLOTS = [('func_1500D3AC', 1308, 39), ('func_1500D8C8', 1472, 45)]
 
 def check_mode_zero(tmp):
     name = 'func_1500C2F0'
-    plan = subprocess.check_output(['make', '-Bn', OBJ], cwd=GAME, text=True)
-    cmd, = [shlex.split(line) for line in plan.splitlines() if f' -o {OBJ}.compact ' in line]
-    raw = tmp / 'region.o'
-    subprocess.run(cmd[:-2] + [raw, cmd[-1]], cwd=GAME, check=True)
-    code, refs = payload(raw, name)
-    fitted, bindings = payload(GAME / OBJ, name)
-    assert len(code) == 1500 and len(fitted) == 1504
-    assert len(refs) == len(bindings) == 45
-    # The height stores and nearest-bound branch precede the clock delay slot.
-    assert code[0x1B0:0x1D8] == fitted[0x1B0:0x1D8]
+    values = (2e-6, 1/65535, 3.1415927, 0.013, 0.00500000035, 1.6, 1.6)
+    code, refs = compile_literal_slot(tmp, OBJ, 'region_models', 'D_80096120',
+                                      values, 0x1500C2F0, 1504)
+    assert len(code) == 1504 and len(refs) == 45
+    assert (code, refs) == payload(GAME / OBJ, name)
     with (GAME / 'retail_word_patches.us.csv').open(newline='') as stream:
-        rows = [r for r in csv.DictReader(stream) if r['function'] == name]
-    expected = {0x44, 0x48, 0x78, 0x90, 0xEC, 0x238, 0x23C, 0x274, 0x278,
-                0x2C0, 0x2C4, 0x2C8, 0x2CC, 0x3E0, 0x3E4, 0x428, 0x42C, 0x5A8}
-    assert len(rows) == 18 and {int(r['offset'], 0) for r in rows} == expected
+        assert all(r['function'] != name for r in csv.DictReader(stream))
 
 
 def native(source, tmp):
@@ -39,6 +30,7 @@ def native(source, tmp):
     body = text[text.index('void func_15008340('):text.index('#include "libc/string.h"')]
     start = text.index('/* Full products select')
     body += text[start:text.index('#endif', start) + 6]
+    text = (GAME / 'src/game/translation_units/region_models.c').read_text()
     start = text.index('typedef struct { u16 ids[9]; } RegionModels0;')
     body += '\n' + text[start:text.index('\n}', start) + 2]
     program = r'''

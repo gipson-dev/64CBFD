@@ -244,6 +244,11 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1A6360.c.o: RETAIL_RODATA_SYMBOL := jtbl_
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1B81D0.c.o: RETAIL_RODATA_SYMBOL := D_800A73E0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_61D10.c.o: RETAIL_RODATA_SYMBOL := D_80097D74
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_A9260.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009B4A0_game
+# Mode 0 has a contiguous seven-float pool before the main region literals.
+$(BUILD_DIR)/$(SRC_DIR)/game_39750.c.o: private RETAIL_LITERAL_UNITS := region_models
+$(BUILD_DIR)/$(SRC_DIR)/game_39750.c.o: private RETAIL_LITERAL_region_models := D_80096120
+$(BUILD_DIR)/$(SRC_DIR)/game_39750.c.o: $(SRC_DIR)/game/translation_units/region_models.c ../scripts/verify-game-math-pools.py Makefile
+$(BUILD_DIR)/$(SRC_DIR)/game_39750.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game_39750.c.o: RETAIL_RODATA_SYMBOL := D_8009616C
 $(BUILD_DIR)/$(SRC_DIR)/game_30E90.c.o: RETAIL_RODATA_SYMBOL := D_800959D0
 $(BUILD_DIR)/$(SRC_DIR)/game_30E90.c.o: OPT_FLAGS := -O2 -g3 -Wo,-noheurAB

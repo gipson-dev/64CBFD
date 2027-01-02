@@ -1,5 +1,10 @@
 # Update Log
 
+## Mode 0 region model emission - 2027-01-02
+
+[Note 5509](WORKING_NOTES/5509-game-region-models-20270102.md) removes 18 guards from the Game region model emitter.
+5,212 of 5,919 functions (88.06%) now match directly. Game has 4,577 direct matches and 669 guarded functions. The ledger has 65,029 rows. All linked functions and the US ROM match.
+
 ## Guard-free C reaches 88% - 2027-01-02
 
 [Note 5507](WORKING_NOTES/5507-game-map-emitters-20270102.md) removes 40 guards from three Game particle emitters.
