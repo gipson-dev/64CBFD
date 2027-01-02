@@ -1,5 +1,10 @@
 # Update Log
 
+## Scene display list relocation - 2027-01-02
+
+[Note 5513](WORKING_NOTES/5513-game-scene-relocation-20270102.md) removes nine guards from the Game scene display list relocator.
+5,214 of 5,919 functions (88.09%) now match directly. Game has 4,579 direct matches and 667 guarded functions. The ledger has 65,007 rows. All linked functions and the US ROM match.
+
 ## Actor trail motion - 2027-01-02
 
 [Note 5511](WORKING_NOTES/5511-game-ring-motion-20270102.md) removes 13 guards from the Game trail motion updater.

@@ -274,15 +274,6 @@ generated_215960,func_151E966C,0x3D8,0x8FAD00E0,0x8FAF00E4,-,-,Schedule cached c
 generated_215960,func_151E966C,0x3DC,0x8FAC0060,0x8FAD00E0,-,-,Schedule cached count cursor and player icon center updates,,,false
 generated_215960,func_151E966C,0x3E8,0x01EDC021,0x258E0002,-,-,Schedule cached count cursor and player icon center updates,,,false
 generated_215960,func_151E966C,0x3EC,0x258E0002,0x01EDC021,-,-,Schedule cached count cursor and player icon center updates,,,false
-game_30E90,func_15004CE0,0x004,0x2408FFDF,0x2407FFDF,-,-,Keep the end-command sentinel in retail's a3 lifetime,,,false
-game_30E90,func_15004CE0,0x014,0x110E0013,0x10EE0013,-,-,Test the initial opcode against the retail sentinel lifetime,,,false
-game_30E90,func_15004CE0,0x018,0x3C0B8000,0x3C0A8000,-,-,Keep the physical-address limit in retail's t2 lifetime,,,false
-game_30E90,func_15004CE0,0x020,0x240A000E,0x2409000E,-,-,Keep the move-word index in retail's t1 lifetime,,,false
-game_30E90,func_15004CE0,0x024,0x2409FFDC,0x2408FFDC,-,-,Keep the move-word opcode in retail's t0 lifetime,,,false
-game_30E90,func_15004CE0,0x028,0x14A90009,0x15050009,-,-,Test the opcode through retail's t0 and a1 lifetimes,,,false
-game_30E90,func_15004CE0,0x034,0x554F0007,0x552F0007,-,-,Test the move-word index through retail's t1 lifetime,,,false
-game_30E90,func_15004CE0,0x040,0x00AB082B,0x00AA082B,-,-,Compare the payload against retail's t2 address limit,,,false
-game_30E90,func_15004CE0,0x05C,0x14A8FFF2,0x14E5FFF2,-,-,Test the refreshed opcode against retail's a3 sentinel lifetime,,,false
 game_1944C0,func_15168B44,0x000,0x8C820014,0x8C830014,-,-,Schedule sprite counter registers and decrement the masked low half before merging,,,false
 game_1944C0,func_15168B44,0x004,0x3C01FFFF,0x2418001E,-,-,Schedule sprite counter registers and decrement the masked low half before merging,,,false
 game_1944C0,func_15168B44,0x008,0x240F001E,0x3C01FFFF,-,-,Schedule sprite counter registers and decrement the masked low half before merging,,,false

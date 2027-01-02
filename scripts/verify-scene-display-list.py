@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check scene display-list relocation, including the unguarded cursor addition."""
+"""Check scene display-list relocation, including the complete unguarded IDO body."""
 import csv
 from pathlib import Path
 import struct
@@ -48,13 +48,7 @@ def verify():
         subprocess.run(["../ido/ido5.3_recomp/cc", *flags, "-o", obj, SOURCE], cwd=GAME, check=True)
         raw, refs = payload(GAME / obj, NAME)
     assert not refs and len(raw) == 108
-    assert len(guards) == 9 and raw[84:88] == slot[84:88] == bytes.fromhex("03241821")
-    patched = bytearray(raw)
-    for row in guards:
-        offset = int(row["offset"], 0)
-        assert offset != 84 and struct.unpack_from(">I", patched, offset)[0] == int(row["expected"], 0)
-        struct.pack_into(">I", patched, offset, int(row["replacement"], 0))
-    assert patched == slot
+    assert not guards and raw == slot
     assert payload(GAME / "build" / (SOURCE + ".o"), NAME) == (slot, {})
 
     guest = Uc(UC_ARCH_MIPS, UC_MODE_MIPS32 | UC_MODE_BIG_ENDIAN)
@@ -98,24 +92,24 @@ def verify():
 
 def verify_native():
     source = (GAME / SOURCE).read_text()
-    start = source.index("void func_15004CE0(s8 *commands")
-    body = source[start:source.index("\n}", start) + 2]
+    start = source.rindex("typedef struct {", 0, source.index("} SceneDisplayCommand;"))
+    body = source[start:source.index("\n}", source.index("void func_15004CE0(s8 *commands", start)) + 2]
     types = "typedef signed char s8; typedef unsigned char u8; typedef int s32; typedef unsigned int u32;\n"
     harness = r"""
 static int run(void) {
-    struct { u8 op, a, b, index; u32 word; } list[10];
+    SceneDisplayCommand list[10];
     for (int seed = 0; seed < 256; seed++) {
         int n = seed % 9;
         for (int i = 0; i < 10; i++) {
-            list[i].op = i == n ? 0xdf : (i == 2 ? 0xdd : 0xdc);
-            list[i].index = i == 3 ? 0xf : 0xe;
-            list[i].word = i == 4 ? 0x80000000u : seed + i;
+            list[i].opcode = i == n ? 0xdf : (i == 2 ? 0xdd : 0xdc);
+            list[i].selector = i == 3 ? 0xf : 0xe;
+            list[i].address = i == 4 ? 0x80000000u : seed + i;
         }
         func_15004CE0((s8 *)list, -32);
         for (int i = 0; i < 10; i++) {
             u32 expected = i == 4 ? 0x80000000u : seed + i;
             if (i < n && i != 2 && i != 3 && i != 4) expected -= 32;
-            if (list[i].word != expected) return 1;
+            if (list[i].address != expected) return 1;
         }
     }
     return 0;

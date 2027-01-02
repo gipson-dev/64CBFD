@@ -513,21 +513,26 @@ s32 func_15004BF0(s32 descending) {
     }
     return id;
 }
+typedef struct {
+    s8 opcode;
+    u8 reserved[2];
+    u8 selector;
+    u32 address;
+} SceneDisplayCommand;
+
 void func_15004CE0(s8 *commands, s32 assetBase) {
-    u32 i = 0;
-    s8 *cur = commands;
-    s32 opcode;
+    SceneDisplayCommand *command;
+    u32 index = 0;
 
     /* Retail reads the opening opcode twice for a nonempty list. */
-    if (cur[0] != -0x21) {
-        opcode = *(volatile s8 *)cur;
+    if (*commands != -0x21) {
         do {
-            if ((opcode == -0x24) && ((u8)cur[3] == 0xE) && (*(u32 *)(cur + 4) < 0x80000000U)) {
-                *(u32 *)(cur + 4) += assetBase;
+            command = (SceneDisplayCommand *)((index << 3) + commands);
+            if (command->opcode == -0x24 && command->selector == 0xE &&
+                command->address < 0x80000000U) {
+                command->address += (u32)assetBase;
             }
-            i++;
-            cur = (i << 3) + commands;
-            opcode = cur[0];
-        } while (opcode != -0x21);
+            index++;
+        } while (((SceneDisplayCommand *)((index << 3) + commands))->opcode != -0x21);
     }
 }

@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5513](WORKING_NOTES/5513-game-scene-relocation-20270102.md) removes nine guards from the Game scene display list relocator.
+
 [Note 5511](WORKING_NOTES/5511-game-ring-motion-20270102.md) removes 13 guards from the Game trail motion updater.
 
 [Clean build 5510](WORKING_NOTES/5510-clean-us-reproduction-20270102.json) rebuilt c79763f58 with tools 13b681c4. Its ELF matches production. Code, progress and whole-ROM hashes agree with audit 5508.
