@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5492](WORKING_NOTES/5492-hud-extent-order-20270102.md) rules out reversing the HUD extent multiplications under the current IDO profile.
+
 [Note 5491](WORKING_NOTES/5491-init-actor-sound-volume-20270102.md) removes one Init guard by correcting the positional sound volume width.
 
 [Note 5490](WORKING_NOTES/5490-init-actor-volume-width-20270102.md) checks the actor sound volume width and records two affected Game routines.
