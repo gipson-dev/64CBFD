@@ -652,7 +652,6 @@ void func_10009BE4(struct54 *arg0) {
     struct54 *free;
     struct54 *free_head;
     struct54 *free_next;
-    u32 *release;
 
     manager = &D_800406A0;
 
@@ -662,8 +661,11 @@ void func_10009BE4(struct54 *arg0) {
         return;
     }
 
-    release = (u32 *)arg0->unkC;
-    *release = arg0->unk8;
+    /* Return the retained value before unlinking the active node. */
+    {
+        u32 *release = (u32 *)arg0->unkC;
+        *release = arg0->unk8;
+    }
     if (arg0 == (struct54 *)manager->unk4) {
         D_800406A4 = arg0->unk0;
     }

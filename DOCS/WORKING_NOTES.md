@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5566](WORKING_NOTES/5566-init-node-recycler-20270102.md) records ten fewer guards for `func_10009BE4`. The ledger now has 64,781 rows.
+
 [Note 5563](WORKING_NOTES/5563-game-callback-particle-direct-20270102.md) records a direct match for `createCallbackParticleRecord`. Guard-free C reached 5,234 of 5,919 (88.43%).
 
 [Note 5561](WORKING_NOTES/5561-game-actor-axes-pitch-20270102.md) records three fewer guards for `buildActorAxes`. The ledger now has 64,794 rows.

@@ -166,18 +166,8 @@ generated_D3040,func_150A6500,0x30,0x00000000,0x03E00008,-,-,Return at the retai
 generated_1BA1D0,func_151904BC,0x28,0x8CA60010,0x3C040000,-,R_MIPS_HI16:func_1518E298,Begin callback address setup before independent owner and resource loads,,,false
 generated_1BA1D0,func_151904BC,0x2C,0x24AF0030,0x8CA60010,-,-,Load the unregister owner before deriving the resource pointer,,,false
 generated_1BA1D0,func_151904BC,0x30,0x3C040000,0x24AF0030,R_MIPS_HI16:func_1518E298,-,Derive the resource pointer after loading the unregister owner,,,false
-init_8F90,func_10009BE4,0x00C,0x11C00007,0x11C00008,-,-,Extend the sentinel branch over retail's retained manager address word,,,false
-init_8F90,func_10009BE4,0x010,0x3C0F0F00,0x3C050000,-,R_MIPS_HI16:D_800406A0,Materialize the manager address in the sentinel branch delay slot,,,false
-init_8F90,func_10009BE4,0x014,0x35EF0004,0x3C0F0F00,-,-,Materialize the sentinel high half after the manager address,,,false
-init_8F90,func_10009BE4,0x018,0x3C010000,0x35EF0004,R_MIPS_HI16:D_8003C8E0,-,Complete the sentinel value before its destination address,,,false
-init_8F90,func_10009BE4,0x01C,0x0C000000,0x3C010000,R_MIPS_26:func_150AD770,R_MIPS_HI16:D_8003C8E0,Materialize the sentinel destination immediately before the call,,,false
-init_8F90,func_10009BE4,0x020,0xAC2F0000,0x0C000000,R_MIPS_LO16:D_8003C8E0,R_MIPS_26:func_150AD770,Move the sentinel callback into retail's call slot,,,false
-init_8F90,func_10009BE4,0x024,0x10000029,0xAC2F0000,-,R_MIPS_LO16:D_8003C8E0,Write the sentinel value in the callback delay slot,,,false
-init_8F90,func_10009BE4,0x028,0x8FBF0014,0x10000028,-,-,Move the sentinel return branch after its delay-slot store,,,false
-init_8F90,func_10009BE4,0x02C,0x8C82000C,0x8FBF0014,-,-,Restore ra in the sentinel return branch delay slot,,,false
-init_8F90,func_10009BE4,0x030,0x8C980008,0x24A50000,-,R_MIPS_LO16:D_800406A0,Complete the retained manager address on the normal path,,,false
-init_8F90,func_10009BE4,0x034,0x3C030000,0x8C82000C,R_MIPS_HI16:D_800406A0,-,Load the release pointer after completing the manager address,,,false
-init_8F90,func_10009BE4,0x038,0x24630000,0x8C980008,R_MIPS_LO16:D_800406A0,-,Load the retained value after the release pointer,,,false
+init_8F90,func_10009BE4,0x010,0x3C030000,0x3C050000,R_MIPS_HI16:D_800406A0,R_MIPS_HI16:D_800406A0,Keep the manager base in a1 instead of v1,,,false
+init_8F90,func_10009BE4,0x030,0x24630000,0x24A50000,R_MIPS_LO16:D_800406A0,R_MIPS_LO16:D_800406A0,Keep the manager base in a1 instead of v1,,,false
 init_8F90,func_10009BE4,0x040,0x8C790004,0x8CB90004,-,-,Load the active-list head through retail's a1 manager base,,,false
 init_8F90,func_10009BE4,0x078,0x8C620010,0x8CA30010,-,-,Load the reusable-list head through retail's a1 manager base,,,false
 init_8F90,func_10009BE4,0x084,0x8C620010,0x8CA30010,-,-,Reload the reusable-list head through retail's a1 manager base,,,false
