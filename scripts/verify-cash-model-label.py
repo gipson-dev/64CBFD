@@ -32,34 +32,13 @@ def verify(tmp):
             if line.endswith(" " + SOURCE) and "/cc -c " in line]
     obj = tmp / "cash.o"
     subprocess.run(cmd[:-2] + [obj, SOURCE], cwd=GAME, check=True)
-    raw = stream(obj, 152)
+    raw = stream(obj, 153)
     fitted = stream(GAME / OBJ, 153)
     assert raw[0] == (0x27BDFF58, ()) and raw[120] == (0x03030019, ())
-    expected = raw.copy()
-    # Actor load and text address, then the actor store and fade constant.
-    for i in (87, 90):
-        expected[i], expected[i+1] = raw[i+1], raw[i]
-    # Retail has one NOP after the quotient store. Correct only branches crossing it.
-    assert raw[127] == (0xAFA80044, ())
-    expected.insert(128, (0, ()))
-    for i, target in ((104, 130), (112, 131), (116, 131), (118, 131)):
-        word, refs = raw[i]
-        assert not refs and word >> 26 == 4 and i+1+(word & 65535) == target
-        expected[i] = (word+1, ())
-    assert expected == fitted
+    assert raw == fitted
+    assert raw[127:129] == [(0xAFA80044, ()), (0, ())]
     with (GAME / "retail_word_patches.us.csv").open() as f:
-        rows = [row for row in csv.DictReader(f) if row["function"] == NAME]
-    assert [int(r["offset"], 0)//4 for r in rows] == [87, 88, 90, 91, 104, 112, 116, 118, 127]
-    for row in rows:
-        offset = int(row["offset"], 0)
-        assert not offset % 4 and row["omit"] == "false"
-        i = offset//4
-        for field, words in (("expected", raw), ("replacement", fitted)):
-            word, refs = words[i]
-            assert int(row[field], 0) == word
-            assert row[field+"_relocations"] == ("+".join(k+":"+v for k, v in refs) or "-")
-        assert (row["insert_after"], row["insert_after_relocations"]) == (
-            ("0x0", "-") if i == 127 else ("", ""))
+        assert all(row["function"] != NAME for row in csv.DictReader(f))
     elf = (GAME / "build/conker.us.elf").read_bytes()
     rom = (GAME / "conker.us.bin").read_bytes()
     symbols = {n: fields[1] for _, n, fields, _ in symbol_rows(elf)}
@@ -71,7 +50,7 @@ def verify(tmp):
     pos = elf_slot_offset(elf, CALL, 8)
     assert elf[pos:pos+8] == rom[CALL-BASE:CALL-BASE+8] == call
     assert [p for p in range(0x2D4B0, 0x2275E0, 4) if rom[p:p+4] == call[:4]] == [CALL-BASE]
-    print("Cash model and label verified across 153 words, 9 relocations and 9 guards")
+    print("Cash model and label verified across 153 words, 9 relocations and zero guards")
     return struct.unpack(">153I", retail), tuple(bound_blob(*payload(obj, NAME), symbols))
 
 

@@ -1,5 +1,11 @@
 # Working Notes
 
+## Cash model and label - 2027-01-02
+
+[Note 5461](WORKING_NOTES/5461-game-cash-model-label-20270102.md) removes all nine guards from func_151D6BFC.
+Guard-free C reached 5,190 of 5,919 (87.68%) with 66,112 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Point particle callback - 2027-01-02
 
 [Note 5460](WORKING_NOTES/5460-game-point-particle-20270102.md) removes all six guards from func_150E8470.

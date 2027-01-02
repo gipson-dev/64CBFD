@@ -28011,15 +28011,6 @@ generated_203E20,func_151D69B4,0x204,0xAFB80010,0xE7A00064,-,-,Schedule band ini
 generated_203E20,func_151D69B4,0x208,0x27A40028,0xA3A00068,-,-,Schedule band initialization and align count and source Z registers,,,false
 generated_203E20,func_151D69B4,0x20C,0x27A50030,0xE7A0006C,-,-,Schedule band initialization and align count and source Z registers,,,false
 generated_203E20,func_151D69B4,0x210,0x27A600BC,0xAFB80010,-,-,Schedule band initialization and align count and source Z registers,,,false
-generated_203E20,func_151D6BFC,0x15C,0x3C0A0000,0x8FA300A8,R_MIPS_HI16:D_800AB250,-,Schedule cash label actor and text loads,,,false
-generated_203E20,func_151D6BFC,0x160,0x8FA300A8,0x3C0A0000,-,R_MIPS_HI16:D_800AB250,Schedule cash label actor and text loads,,,false
-generated_203E20,func_151D6BFC,0x168,0x240D0008,0xAFA3003C,-,-,Schedule cash label actor and text loads,,,false
-generated_203E20,func_151D6BFC,0x16C,0xAFA3003C,0x240D0008,-,-,Schedule cash label actor and text loads,,,false
-generated_203E20,func_151D6BFC,0x1A0,0x10400019,0x1040001A,-,-,Retarget branch across retail division padding,,,false
-generated_203E20,func_151D6BFC,0x1C0,0x10000012,0x10000013,-,-,Retarget branch across retail division padding,,,false
-generated_203E20,func_151D6BFC,0x1D0,0x1000000E,0x1000000F,-,-,Retarget branch across retail division padding,,,false
-generated_203E20,func_151D6BFC,0x1D8,0x1020000C,0x1020000D,-,-,Retarget branch across retail division padding,,,false
-generated_203E20,func_151D6BFC,0x1FC,0xAFA80044,0xAFA80044,-,-,Retain retail NOP after signed quotient store,0x0,-,false
 generated_EB340,func_150BDF0C,0x28,0x0723007f,0x7230082,-,-,Restore timed effect owner pointer and timer access,,,false
 generated_EB340,func_150BDF0C,0x178,0xa3aa00d5,0xa3aa00d5,-,-,Restore timed effect owner pointer and timer access,0x26030028,-,false
 generated_EB340,func_150BDF0C,0x17c,0x8e0b0028,0x8c6b0000,-,-,Restore timed effect owner pointer and timer access,,,false

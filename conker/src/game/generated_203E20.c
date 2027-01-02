@@ -185,7 +185,6 @@ void func_151D6BFC(u8 *actor, u8 channel, s32 owner) {
     u8 *event;
     u8 *created;
     u32 amount;
-    s32 state;
 
     model.flags = 0x27;
     model.firstTick = -1;
@@ -221,6 +220,10 @@ void func_151D6BFC(u8 *actor, u8 channel, s32 owner) {
     model.fadeRate = 31;
     func_15157010((s32)&model, 0, 1.0f, 0, 0, 0, channel, owner);
 
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Separate label setup from model submission for IDO scheduling. */
+setupCashLabel:
+#endif
     text.payload.actor = actor;
     /* The retail four-byte word contains the terminated string "500". */
     text.textWord = D_800AB250;
@@ -231,6 +234,8 @@ void func_151D6BFC(u8 *actor, u8 channel, s32 owner) {
     text.payload.amount = amount;
     event = (u8 *)func_1509B570(0x83);
     if (event != NULL) {
+        s32 state;
+
         /* Preserve the retail low-word increment and signed comparison. */
         state = (s32)((u32)*(s32 *)(event + 0x64) + 1U);
         if (state == 255) {
