@@ -30,11 +30,7 @@ def guest(raw, obj, ledger):
     assert len(refs) == 29 and list(translated.items()) == list(bindings.items())
     with ledger.open() as stream:
         rows = [r for r in csv.DictReader(stream) if r['function'] == NAME]
-    changes = [i for i in range(0, 1232, 4) if code[i:i+4] != installed[i:i+4]]
-    assert changes == [252, 280, 284, 292, 340, 356] == [int(r['offset'], 0) for r in rows]
-    for i, row in zip(changes, rows):
-        assert code[i:i+4] == bytes.fromhex(row['expected'][2:])
-        assert installed[i:i+4] == bytes.fromhex(row['replacement'][2:])
+    assert not rows and len(code) == 1232 and code == installed
     elf = (GAME / 'build/conker.us.elf').read_bytes()
     symbols = {name: row[1] for _, name, row, _ in symbol_rows(elf)}
     assert symbols[TABLE] == 0x800A331C
@@ -43,7 +39,8 @@ def guest(raw, obj, ledger):
     assert struct.pack('>308I', *bound_blob(installed, bindings, symbols)) == retail
     direct = struct.pack('>308I', *bound_blob(code, translated, symbols))
     AngleMotionTests().test_motion()
-    # Replay the identical retail oracle with only the six register choices changed.
+    assert direct == retail
+    # Exercise the raw object through the same guest harness as the linked slot.
     writes = []
 
     original_write = unicorn.Uc.mem_write

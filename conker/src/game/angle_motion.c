@@ -29,7 +29,7 @@ typedef struct {
 /* Apply a commanded turn or oscillation and preserve the upper flag bits. */
 void func_1511E780(AngleMotion1511E780 *actor) {
     f32 step, extent, speed;
-    s32 phase, mode, direction, sound;
+    s32 phase, direction, sound;
 
     phase = actor->flags & 3;
     direction = -1;
@@ -57,10 +57,9 @@ void func_1511E780(AngleMotion1511E780 *actor) {
     }
 
     step *= D_800BE9E4;
-    mode = actor->control >> 16;
     extent = 70.0f;
     speed = 6.0f;
-    switch (mode) {
+    switch (actor->control >> 16) {
         case 6:
             speed = 3.0f;
             extent = 82.0f;
@@ -71,7 +70,7 @@ void func_1511E780(AngleMotion1511E780 *actor) {
             break;
     }
 
-    switch (mode) {
+    switch (actor->control >> 16) {
         case 0:
             if (!actor->initialized) actor->origin = actor->angle[2];
             actor->angle[2] -= step * speed;

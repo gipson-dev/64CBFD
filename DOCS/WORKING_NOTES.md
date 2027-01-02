@@ -1,5 +1,11 @@
 # Working Notes
 
+## Commanded angle motion - 2027-01-01
+
+[Note 5451](WORKING_NOTES/5451-game-angle-motion-20270101.md) removes all six guards from func_1511E780.
+Guard-free C reached 5,182 of 5,919 (87.55%) with 66,230 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Tapered triangle renderer - 2027-01-01
 
 [Note 5450](WORKING_NOTES/5450-game-tapered-triangle-20270101.md) reduces func_151564F8 from 37 guards to 15.
