@@ -1,5 +1,12 @@
 # Working Notes
 
+## Actor target speed - 2027-01-02
+
+[Note 5485](WORKING_NOTES/5485-game-actor-speed-direct-20270102.md) removes both guards from func_1505A3A8.
+Guard-free C reaches 5,199 of 5,919 (87.84%) with 66,018 guard rows.
+Game has 4,568 guard-free functions and 678 guarded functions.
+All linked functions and the complete US ROM match.
+
 ## Actor byte selection - 2027-01-02
 
 [Note 5484](WORKING_NOTES/5484-register-source-screen-20270102.md) records four Game and Init register screens with no guard changes.

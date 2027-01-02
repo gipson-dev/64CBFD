@@ -1602,9 +1602,12 @@ void func_1505A250(f32 target_x, f32 target_z, f32 rate, f32 *x, f32 *z) {
 /* Approach the actor target speed using state-dependent acceleration and braking. */
 void func_1505A3A8(f32 target_speed, void *actor_pointer, f32 acceleration, f32 deceleration, u8 magnitude) {
     struct127 *actor = actor_pointer;
+    f32 braking = deceleration;
+    f32 timeScale = D_800D1550;
 
-    deceleration *= D_800D1550;
-    acceleration *= D_800D1550;
+    braking *= timeScale;
+    acceleration *= timeScale;
+    deceleration = braking;
     if (D_800CC27C != 0 && actor->unk28 < 5.0f && actor->interaction_state != 30) {
         acceleration = 0.0f;
     }

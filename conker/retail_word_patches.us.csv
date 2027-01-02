@@ -15546,8 +15546,6 @@ game_A28B0,func_150768DC,0x088,0x26D60000,0x26F70000,R_MIPS_LO16:D_800D1C90,R_MI
 game_A28B0,func_150768DC,0x090,0x24170019,0x24160019,-,-,Normalize proximity-cone table base and loop bound register allocation,,,false
 game_A28B0,func_150768DC,0x140,0x02C94021,0x02E94021,-,-,Normalize proximity-cone table base and loop bound register allocation,,,false
 game_A28B0,func_150768DC,0x1AC,0x1677FFBA,0x1676FFBA,-,-,Normalize proximity-cone table base and loop bound register allocation,,,false
-game_83300,func_1505A3A8,0x020,0x46007382,0x4600A502,-,-,Normalize two independent motion-rate multiplies,,,false
-game_83300,func_1505A3A8,0x028,0x4600A502,0x46007382,-,-,Normalize two independent motion-rate multiplies,,,false
 game_2DDF0,func_15000940,0x38,0x91C20029,0x91CA0029,-,-,"Normalize closed palette cursor register roles, invariant end addresses and equivalent pointer-update schedule",,,false
 game_2DDF0,func_15000940,0x44,0x00027880,0x000A7880,-,-,"Normalize closed palette cursor register roles, invariant end addresses and equivalent pointer-update schedule",,,false
 game_2DDF0,func_15000940,0x48,0x01E27823,0x01EA7823,-,-,"Normalize closed palette cursor register roles, invariant end addresses and equivalent pointer-update schedule",,,false
