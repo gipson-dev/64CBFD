@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5488](WORKING_NOTES/5488-ido-profile-bindings-20270102.md) corrects four compiler selections in the guard screen.
+
 ## Audio frame dispatch - 2027-01-02
 
 [Note 5487](WORKING_NOTES/5487-game-codec-frame-direct-20270102.md) removes six guards from func_151F86B0.

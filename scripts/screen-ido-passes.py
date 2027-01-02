@@ -272,6 +272,39 @@ def screen(base, job, allocation=False, assembler_extra=False, rank=False):
         return name, scores
 
 
+def function_objects(plan):
+    """Read explicit function bindings from the expanded padder recipes."""
+    bindings = {}
+    for line in plan.splitlines():
+        if "--function-object" not in line:
+            continue
+        args = shlex.split(line)
+        for i, arg in enumerate(args):
+            if arg == "--function-object":
+                if i + 1 == len(args):
+                    raise ValueError("Missing function object")
+                value = args[i + 1]
+            elif arg.startswith("--function-object="):
+                value = arg.split("=", 1)[1]
+            else:
+                continue
+            name, _, obj = value.partition("=")
+            if not name or not obj or bindings.setdefault(name, obj) != obj:
+                raise ValueError(f"Invalid or conflicting function object: {value}")
+    return bindings
+
+
+def select_command(name, candidates, index, bindings):
+    if name not in bindings:
+        return candidates[index].copy()
+    # A matching control alone cannot identify the selected profile. Two
+    # profiles can emit identical control words but differ on a source edit.
+    matches = [args for args in candidates if args[-2] == bindings[name]]
+    if len(matches) != 1:
+        raise ValueError(f"Expected one compiler command for {name}: {bindings[name]}")
+    return matches[0].copy()
+
+
 def jobs(selected, all_fixed=False, length_edits=False):
     profiles = {}
     with (ROOT / "DOCS/WORKING_NOTES/5364-compiler-profile-screen-20270101.csv").open() as stream:
@@ -317,6 +350,8 @@ def jobs(selected, all_fixed=False, length_edits=False):
             folder = "libultra/libc/"
         targets.add(f"build/src/{folder}{unit}.c.o")
     plan = subprocess.check_output(["make", "-Bn", *sorted(targets)], cwd=GAME, text=True)
+    plan = plan.replace("\\\n", " ")
+    bindings = function_objects(plan)
     commands = {}
     for line in plan.splitlines():
         for part in line.split(" && "):
@@ -328,7 +363,7 @@ def jobs(selected, all_fixed=False, length_edits=False):
         if name not in profiles:
             raise ValueError(f"Qualify a source and compile index for {name} first")
         source, index = profiles[name]
-        command = commands[source][index].copy()
+        command = select_command(name, commands[source], index, bindings)
         command[-1] = source
         yield name, command, groups[name]
 

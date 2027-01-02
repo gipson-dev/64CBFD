@@ -19,6 +19,28 @@ def reference(left, right):
     return previous[-1]
 
 
+class ProfileTests(unittest.TestCase):
+    def test_live_binding_overrides_old_index(self):
+        plan = ("pad --function-object foo=unit.o.paired.compact "
+                "--function-object=bar=unit.o.input.compact")
+        bindings = screen["function_objects"](plan)
+        commands = [["-o", "unit.o." + suffix, "src/unit.c"]
+                    for suffix in ("compact", "input.compact", "paired.compact")]
+        for name, expected in (("foo", 2), ("bar", 1), ("other", 0)):
+            command = screen["select_command"](name, commands, 0, bindings)
+            self.assertEqual(command, commands[expected])
+            self.assertIsNot(command, commands[expected])
+
+    def test_ambiguous_or_missing_profile_fails(self):
+        for plan in ("pad --function-object", "pad --function-object foo",
+                     "pad --function-object foo=a --function-object foo=b"):
+            with self.assertRaises(ValueError):
+                screen["function_objects"](plan)
+        for commands in ([], [["-o", "a", "c"]] * 2):
+            with self.assertRaises(ValueError):
+                screen["select_command"]("foo", commands, 0, {"foo": "a"})
+
+
 class ReplayTests(unittest.TestCase):
     def test_pass_families(self):
         passes = screen["passes"]
