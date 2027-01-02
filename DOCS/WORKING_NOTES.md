@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5493](WORKING_NOTES/5493-assembly-inputs-20270102.md) rechecks 132 assembly decisions and verifies the extra decoder arguments at five call sites.
+
 [Note 5492](WORKING_NOTES/5492-hud-extent-order-20270102.md) rules out reversing the HUD extent multiplications under the current IDO profile.
 
 [Note 5491](WORKING_NOTES/5491-init-actor-sound-volume-20270102.md) removes one Init guard by correcting the positional sound volume width.
