@@ -14,6 +14,26 @@ from tools.tests import game_attachment_1518a094_native as native
 from tools.tests import game_attachment_1518a094_oracle as guest
 
 
+def context_trace(machine, slot):
+    """Check the private context spill across calls that clobber v1."""
+    frame = machine.before[29] - 0x50
+    events = []
+    trace = []
+    for op, addr, size, value in machine.trace:
+        if addr < frame + 0x40 and addr + size > frame + 0x38:
+            assert (addr - frame, size, value) == (slot, 4, guest.OBJ + 0x170)
+            events.append(op)
+            addr = frame + 0x3C
+        trace.append((op, addr, size, value))
+    # Lookup, subtype callback and the first transform each need a pair.
+    # The second transform has no subsequent use of the context.
+    targets = [target for target, _ in machine.calls]
+    needed = tuple(t for t in (guest.LOOK, guest.CB, guest.TRANS) if t in targets)
+    assert targets.count(guest.TRANS) in (0, 2)
+    assert events == ["W", "R"] * len(needed)
+    return needed, trace
+
+
 def verify(tmp):
     game = owner.root / "conker"
     obj = "build/src/" + owner.OWNER + ".c.o"
@@ -47,16 +67,23 @@ def verify(tmp):
 
     binary = (0, 1)
     cases = itertools.product(*([binary]*4), (-2, -1, 0, 1), binary, binary, binary, range(4))
+    paths = set()
     for i, values in enumerate(cases):
         case = guest.Case(*values, phase=(i & 1)*8, seed=i % 3)
-        for words in (original, candidate):
+        traces = []
+        for words, slot in ((original, 0x3C), (candidate, 0x38)):
             machine = guest.Oracle(words, case)
             machine.run()
+            traces.append(context_trace(machine, slot))
             expected, calls, value = guest.reference(case, machine.initial)
             assert guest.public(machine.memory) == guest.public(expected), case
             assert guest.normalize(machine.calls) == calls and machine.r[2] == value, case
             assert machine.r[16:24] == machine.before[16:24] and machine.r[28:] == machine.before[28:]
             assert machine.f[20:] == machine.before_f[20:]
+        assert traces[0] == traces[1], case
+        paths.add(traces[0][0])
+    assert len(paths) == 8, paths
+    print("All eight context spill paths matched")
     assert i + 1 == 2048
     print("2048 guest fixtures passed for retail and raw IDO")
     with (game / "conker.us.bin").open("rb") as stream:
