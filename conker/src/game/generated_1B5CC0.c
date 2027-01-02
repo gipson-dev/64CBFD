@@ -548,8 +548,8 @@ Gfx *func_151897A4(Gfx *cursor, DescriptorDraw151897A4 *draw, s16 viewIndex) {
     /* Keep the loop setup in a separate IDO block with a word-sized count. */
     goto prepareBatch;
 prepareBatch:
-    increment = step << 5;
     count = (u32)initialCount & ~0U;
+    increment = step << 5;
     if (count > 0) {
         do {
             draw->descriptor[0x8A] = opacity >> 8;

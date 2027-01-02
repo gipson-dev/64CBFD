@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Matrix batch loop registers - 2027-01-01
+
+[Note 5432](WORKING_NOTES/5432-game-matrix-batch-20270101.md) reduces func_151897A4 from 14 guards to 12.
+Guard-free C remains at 5,171 of 5,919 (87.36%). The US ledger has
+66,425 rows across 748 functions.
+
 ## Descriptor sampler angles - 2027-01-01
 
 [Note 5431](WORKING_NOTES/5431-game-descriptor-angles-20270101.md) reduces func_1514470C from four guards to two.
