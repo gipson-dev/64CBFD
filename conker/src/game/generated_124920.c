@@ -351,11 +351,17 @@ void func_150F892C(struct260 *owner);
 /* Select the final linked record or forward a matching reference event. */
 void func_150F887C(struct260 *owner, s32 packetAddress, u8 command) {
     LinkedRecordGroup124920 *group;
-    u8 i;
 
     if (command == 0x42) {
         group = (LinkedRecordGroup124920 *)((u8 *)owner + 0x28);
-        if (((u8 *)packetAddress)[4] == group->tag) {
+#if defined(__sgi) && !defined(__GNUC__)
+        /* Keep the group address live across the tag comparison in IDO. */
+checkRecordTag:
+#endif
+        /* Both tag bytes are at offset four in their respective headers. */
+        if (((u8 *)packetAddress)[4] == ((u8 *)group)[4]) {
+            u8 i;
+
             for (i = 0; i < 7; i++) {
                 group->records[i][0x6E] = 1;
             }

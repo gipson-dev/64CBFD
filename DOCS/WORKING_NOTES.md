@@ -1,5 +1,11 @@
 # Working Notes
 
+## Linked record event - 2027-01-02
+
+[Note 5463](WORKING_NOTES/5463-game-linked-record-event-20270102.md) removes all nine guards from func_150F887C.
+Guard-free C reached 5,192 of 5,919 (87.72%) with 66,086 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Semicircle spray - 2027-01-02
 
 [Note 5462](WORKING_NOTES/5462-game-semicircle-spray-20270102.md) removes all 17 guards from func_1518CD20.

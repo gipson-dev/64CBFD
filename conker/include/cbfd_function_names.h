@@ -13,6 +13,7 @@
 #define func_1510D0EC resolveCachedResource
 #define func_15145CD0 transformPointList
 #define func_1503F800 querySpatialCategory
+#define func_150F887C handleLinkedRecordEvent
 #define func_1518CD20 emitSemicircleSpray
 #define func_1518AD20 scatterFragmentsOnFloorImpact
 #define func_15113C88 updateRecordResources
