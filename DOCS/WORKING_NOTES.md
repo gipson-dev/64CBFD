@@ -1,5 +1,9 @@
 # Working Notes
 
+## Init register allocation - 2027-01-01
+
+[Note 5454](WORKING_NOTES/5454-init-register-profiles-20270101.md) records six Init screens. The original compiler profiles remain the closest matches.
+
 ## Stage threshold factory - 2027-01-01
 
 [Note 5453](WORKING_NOTES/5453-game-stage-threshold-20270101.md) removes all 23 guards from func_1516295C.
