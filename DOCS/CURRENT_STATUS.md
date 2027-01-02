@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Actor resource callbacks - 2027-01-02
+
+[Note 5496](WORKING_NOTES/5496-game-resource-callbacks-20270102.md) removes six guards from two Game resource callbacks.
+Guard-free C reaches 5,203 of 5,919 (87.90%). Game has 4,572 direct matches and 674 guarded functions. The ledger has 66,002 rows. All linked functions and the US ROM match.
+
 ## Assembly review and clean US build - 2027-01-02
 
 [Note 5493](WORKING_NOTES/5493-assembly-inputs-20270102.md) retains all 132 assembly slots after checking incoming registers.

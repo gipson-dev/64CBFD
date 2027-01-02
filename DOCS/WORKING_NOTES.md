@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5496](WORKING_NOTES/5496-game-resource-callbacks-20270102.md) removes six guards from two Game resource callbacks.
+
 [Note 5495](WORKING_NOTES/5495-ido-ordering-stages-20270102.md) traces scale matrix and HUD ordering through three IDO stages.
 
 [Note 5494](WORKING_NOTES/5494-clean-us-reproduction-20270102.md) verifies a clean US build at 014344033 with 1,454 linked objects, 5,919 linked C matches and complete ROM identity.

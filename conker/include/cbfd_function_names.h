@@ -10,6 +10,8 @@
 #define func_15020878 buildSequenceSegmentCache
 #define func_1501FFE8 gatherSequenceControlPoints
 #define func_1502F490 transferJointTrianglePoint
+#define func_15101090 retireActorAndOwnedResources
+#define func_15101148 releaseActorOwnedResourcesAndDestroy
 #define func_1510D0EC resolveCachedResource
 #define func_15145CD0 transformPointList
 #define func_1503F800 querySpatialCategory

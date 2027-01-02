@@ -19,10 +19,14 @@ typedef struct {
 extern void func_1513CA6C();
 
 typedef struct {
-    u8 pad0[0x110];
     ActorOwnedResources101148 resources;
     u8 pad148[0x58];
     u16 handle1A0;
+} ActorRetirementState101090;
+
+typedef struct {
+    u8 pad0[0x110];
+    ActorRetirementState101090 state;
 } ActorResourceOwner101090;
 
 extern struct127 D_800CC2D0[];
@@ -365,46 +369,41 @@ s32 func_15100600(struct127 *owner, f32 *start, f32 *end, u8 variant, s16 lifeti
 }
 
 /* Stop the unsigned handle, retire each owned object, then retire the actor. */
-void func_15101090(ActorResourceOwner101090 *volatile actor) {
+void func_15101090(ActorResourceOwner101090 *actor) {
     extern void func_100111C8(u16 handle);
     extern void func_1516972C(struct102 *resource);
-    u16 handle;
-    ActorOwnedResources101148 *resources;
+    ActorRetirementState101090 *state = &actor->state;
 
-    handle = actor->handle1A0;
-    if (handle != 0) {
-        func_100111C8(handle);
+    if (state->handle1A0 != 0) {
+        func_100111C8(state->handle1A0);
     }
-    resources = &actor->resources;
-    if (resources->resource28 != NULL) {
-        func_1516972C(resources->resource28);
+    /* A callback can change the remaining slots. Read each just before use. */
+    if (state->resources.resource28 != NULL) {
+        func_1516972C(state->resources.resource28);
     }
-    if (resources->resource2C != NULL) {
-        func_1516972C(resources->resource2C);
+    if (state->resources.resource2C != NULL) {
+        func_1516972C(state->resources.resource2C);
     }
-    if (resources->resource24 != NULL) {
-        func_1516972C(resources->resource24);
+    if (state->resources.resource24 != NULL) {
+        func_1516972C(state->resources.resource24);
     }
-    if (resources->resource30 != NULL) {
-        func_1516972C(resources->resource30);
+    if (state->resources.resource30 != NULL) {
+        func_1516972C(state->resources.resource30);
     }
-    if (resources->resource34 != NULL) {
-        func_1516972C(resources->resource34);
+    if (state->resources.resource34 != NULL) {
+        func_1516972C(state->resources.resource34);
     }
     func_1513CA6C((struct210 *)actor);
 }
 
 /* Release owned objects in retail order, then destroy their actor. */
-void func_15101148(struct210 *volatile actor) {
+void func_15101148(struct210 *actor) {
     extern void func_1516979C(struct102 *resource);
-    struct102 *resource;
-    ActorOwnedResources101148 *resources;
+    ActorOwnedResources101148 *resources = (ActorOwnedResources101148 *)((u8 *)actor + 0x110);
 
-    resource = *(struct102 **)((u8 *)actor + 0x138);
-    if (resource != NULL) {
-        func_1516979C(resource);
+    if (resources->resource28 != NULL) {
+        func_1516979C(resources->resource28);
     }
-    resources = (ActorOwnedResources101148 *)((u8 *)actor + 0x110);
     if (resources->resource2C != NULL) {
         func_1516979C(resources->resource2C);
     }
