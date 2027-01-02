@@ -217,139 +217,104 @@ s16 func_100019F0(s16 *arg0, struct05 *arg1) {
 
 /* Lay out the generated digits and decimal or exponent fields in the output. */
 void func_10001AA8(struct246 *arg0, u8 arg1, u8 *arg2, s16 arg3, s16 arg4) {
-    s32 value;
-    s32 total;
-    s32 precision;
-    s32 leading;
-    s32 exponent;
-    u8 *output;
+    u8 point = '.';
 
     if (arg3 <= 0) {
         arg2 = D_8002BF70;
         arg3 = 1;
     }
-
-    if (arg1 == 'f') {
-        goto fixed_format;
-    }
-    if ((arg1 == 'g') || (arg1 == 'G')) {
-        if ((arg4 >= -4) && (arg4 < arg0->unk24)) {
-fixed_format:
-            arg4++;
-            if (arg1 != 'f') {
-                precision = arg0->unk24;
-                if (((arg0->unk30 & 8) == 0) && (arg3 < arg0->unk24)) {
-                    arg0->unk24 = arg3;
-                    precision = arg3;
-                }
-                arg0->unk24 = precision - arg4;
-                if (arg0->unk24 < 0) {
-                    arg0->unk24 = 0;
-                }
+    if (arg1 == 'f' || ((arg1 == 'g' || arg1 == 'G') && (-4 <= arg4) && (arg4 < arg0->unk24))) {
+        ++arg4;
+        if (arg1 != 'f') {
+            if (!(arg0->unk30 & 8) && (arg3 < arg0->unk24)) {
+                arg0->unk24 = arg3;
             }
-
-            if (arg4 <= 0) {
-                arg0->unk8[arg0->unk14++] = '0';
-                if ((arg0->unk24 > 0) || ((arg0->unk30 & 8) != 0)) {
-                    arg0->unk8[arg0->unk14++] = '.';
-                }
-                leading = -arg4;
-                if (arg0->unk24 < leading) {
-                    leading = arg0->unk24;
-                    arg4 = -arg0->unk24;
-                }
-                arg0->unk18 = leading;
-                arg0->unk24 += arg4;
-                if (arg0->unk24 < arg3) {
-                    arg3 = arg0->unk24;
-                }
-                arg0->unk1C = arg3;
-                memcpy(arg0->unk8 + arg0->unk14, arg2, arg3);
-                arg0->unk20 = arg0->unk24 - arg3;
-            } else if (arg3 < arg4) {
-                memcpy(arg0->unk8 + arg0->unk14, arg2, arg3);
-                arg0->unk14 += arg3;
-                arg0->unk18 = arg4 - arg3;
-                if ((arg0->unk24 > 0) || ((arg0->unk30 & 8) != 0)) {
-                    arg0->unk8[arg0->unk14] = '.';
-                    arg0->unk1C++;
-                }
-                arg0->unk20 = arg0->unk24;
-            } else {
-                memcpy(arg0->unk8 + arg0->unk14, arg2, arg4);
-                arg0->unk14 += arg4;
-                if ((arg0->unk24 > 0) || ((arg0->unk30 & 8) != 0)) {
-                    arg0->unk8[arg0->unk14++] = '.';
-                }
-                arg3 -= arg4;
-                if (arg0->unk24 < arg3) {
-                    arg3 = arg0->unk24;
-                }
-                memcpy(arg0->unk8 + arg0->unk14, arg2 + arg4, arg3);
-                arg0->unk14 += arg3;
-                arg0->unk18 = arg0->unk24 - arg3;
+            if ((arg0->unk24 -= arg4) < 0) {
+                arg0->unk24 = 0;
             }
-            goto finish;
         }
-    }
-
-scientific_format:
-    if ((arg1 == 'g') || (arg1 == 'G')) {
-        precision = arg0->unk24;
-        if (arg3 < precision) {
-            arg0->unk24 = arg3;
-            precision = arg3;
+        if (arg4 <= 0) {
+            arg0->unk8[arg0->unk14++] = '0';
+            if ((0 < arg0->unk24) || (arg0->unk30 & 8)) {
+                arg0->unk8[arg0->unk14++] = point;
+            }
+            if (arg0->unk24 < -arg4) {
+                arg4 = -arg0->unk24;
+            }
+            arg0->unk18 = -arg4;
+            arg0->unk24 += arg4;
+            if (arg0->unk24 < arg3) {
+                arg3 = arg0->unk24;
+            }
+            memcpy(&arg0->unk8[arg0->unk14], arg2, arg0->unk1C = arg3);
+            arg0->unk20 = arg0->unk24 - arg3;
+        } else if (arg3 < arg4) {
+            memcpy(&arg0->unk8[arg0->unk14], arg2, arg3);
+            arg0->unk14 += arg3;
+            arg0->unk18 = arg4 - arg3;
+            if ((0 < arg0->unk24) || (arg0->unk30 & 8)) {
+                arg0->unk8[arg0->unk14] = point, ++arg0->unk1C;
+            }
+            arg0->unk20 = arg0->unk24;
+        } else {
+            memcpy(&arg0->unk8[arg0->unk14], arg2, arg4);
+            arg0->unk14 += arg4;
+            arg3 -= arg4;
+            if ((0 < arg0->unk24) || (arg0->unk30 & 8)) {
+                arg0->unk8[arg0->unk14++] = point;
+            }
+            if (arg0->unk24 < arg3) {
+                arg3 = arg0->unk24;
+            }
+            memcpy(&arg0->unk8[arg0->unk14], arg2 + arg4, arg3);
+            arg0->unk14 += arg3;
+            arg0->unk18 = arg0->unk24 - arg3;
         }
-        arg0->unk24 = precision - 1;
-        if (arg0->unk24 < 0) {
-            arg0->unk24 = 0;
-        }
-        arg1 = (arg1 == 'g') ? 'e' : 'E';
-    }
-
-    arg0->unk8[arg0->unk14++] = *arg2++;
-    if ((arg0->unk24 > 0) || ((arg0->unk30 & 8) != 0)) {
-        arg0->unk8[arg0->unk14++] = '.';
-    }
-    if (arg0->unk24 > 0) {
-        arg3--;
-        if (arg0->unk24 < arg3) {
-            arg3 = arg0->unk24;
-        }
-        memcpy(arg0->unk8 + arg0->unk14, arg2, arg3);
-        arg0->unk14 += arg3;
-        arg0->unk18 = arg0->unk24 - arg3;
-    }
-
-    output = arg0->unk8 + arg0->unk14;
-    *output++ = arg1;
-    if (arg4 >= 0) {
-        *output++ = '+';
-        exponent = arg4;
     } else {
-        *output++ = '-';
-        exponent = -arg4;
-    }
-    if (exponent >= 100) {
-        if (exponent >= 1000) {
-            *output++ = (exponent / 1000) + '0';
-            exponent %= 1000;
+        if (arg1 == 'g' || arg1 == 'G') {
+            if (arg3 < arg0->unk24) {
+                arg0->unk24 = arg3;
+            }
+            if (--arg0->unk24 < 0) {
+                arg0->unk24 = 0;
+            }
+            arg1 = (arg1 == 'g') ? 'e' : 'E';
         }
-        *output++ = (exponent / 100) + '0';
-        exponent %= 100;
+        arg0->unk8[arg0->unk14++] = *arg2++;
+        if ((0 < arg0->unk24) || (arg0->unk30 & 8)) {
+            arg0->unk8[arg0->unk14++] = point;
+        }
+        if (0 < arg0->unk24) {
+            if (arg0->unk24 < --arg3) {
+                arg3 = arg0->unk24;
+            }
+            memcpy(&arg0->unk8[arg0->unk14], arg2, arg3);
+            arg0->unk14 += arg3;
+            arg0->unk18 = arg0->unk24 - arg3;
+        }
+        arg2 = &arg0->unk8[arg0->unk14];
+        *arg2++ = arg1;
+        if (0 <= arg4) {
+            *arg2++ = '+';
+        } else {
+            *arg2++ = '-';
+            arg4 = -arg4;
+        }
+        if (100 <= arg4) {
+            if (1000 <= arg4) {
+                *arg2++ = arg4 / 1000 + '0', arg4 %= 1000;
+            }
+            *arg2++ = arg4 / 100 + '0', arg4 %= 100;
+        }
+        *arg2++ = arg4 / 10 + '0', arg4 %= 10;
+        *arg2++ = arg4 + '0';
+        arg0->unk1C = arg2 - &arg0->unk8[arg0->unk14];
     }
-    output[0] = (exponent / 10) + '0';
-    output[1] = (exponent % 10) + '0';
-    output += 2;
-    arg0->unk1C = (output - arg0->unk8) - arg0->unk14;
-
-finish:
     if ((arg0->unk30 & 0x14) == 0x10) {
-        value = arg0->unk28;
-        total = arg0->unkC + arg0->unk14 + arg0->unk18 + arg0->unk1C +
-                arg0->unk20;
-        if (total < value) {
-            arg0->unk10 = value - total;
+        s32 total = arg0->unkC + arg0->unk14 + arg0->unk18 + arg0->unk1C + arg0->unk20;
+
+        if (total < arg0->unk28) {
+            arg0->unk10 = arg0->unk28 - total;
         }
     }
 }

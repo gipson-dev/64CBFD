@@ -117,7 +117,6 @@ def native(tmp, source, rows):
     body = source[start:source.index("\n}", start)+2]
     start = source.index("void func_10001AA8(struct246 *arg0,")
     layout = "static " + source[start:source.index("\n}", start)+2]
-    layout = layout.replace("scientific_format:", "")
     vectors = []
     for (number, mode, precision, flags), expected in zip(cases(), rows, strict=True):
         bits, = struct.unpack(">Q", struct.pack(">d", number))
@@ -149,6 +148,18 @@ def verify(tmp, raw, fitted, ledger, source):
     pos = elf_slot_offset(elf, ENTRY, 1184)
     retail = ROM[0x1550:0x19F0]
     assert elf[pos:pos+1184] == retail == struct.pack(">296I", *bound_blob(target, bindings, symbols))
+    # The last four bytes of the retail slot align the next object.
+    layout = "func_10001AA8"
+    digits, links = payload(raw, layout)
+    assert len(digits) == 369 * 4 and len(links) == 7
+    assert payload(fitted, layout) == (digits, links)
+    with ledger.open() as stream:
+        assert all(row["function"] != layout for row in csv.DictReader(stream))
+    assert symbols[layout] == 0x10001AA8
+    slot = elf_slot_offset(elf, symbols[layout], 1480)
+    direct_layout = struct.pack(">369I", *bound_blob(digits, links, symbols))
+    assert elf[slot:slot+1480] == ROM[0x1AA8:0x2070] == direct_layout + bytes(4)
+    assert struct.pack(">I", 0x0C0006AA) in retail
     rows = replay(retail)
     direct = struct.pack(">296I", *bound_blob(code, refs, symbols))
     assert direct == retail
