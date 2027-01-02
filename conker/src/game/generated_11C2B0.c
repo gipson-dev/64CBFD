@@ -1151,7 +1151,6 @@ void func_150F1170(struct260 *record) {
     AttachedEffectDescriptor150F0BEC particle;
     TrailExtra150F1170 extra;
     u8 *created;
-    u32 firstFlag;
     f32 t;
 
     state = (EffectPositionPayload *)((u8 *)record + 0x28);
@@ -1204,25 +1203,32 @@ void func_150F1170(struct260 *record) {
             particle.position.x = dx * t + previous.x;
             particle.position.y = dy * t + previous.y;
             particle.position.z = dz * t + previous.z;
-            particle.acceleration.x = dx * D_800BE9A8 * 0.3330000043f;
-            particle.acceleration.y = dy * D_800BE9A8 * 0.3330000043f;
-            particle.acceleration.z = dz * D_800BE9A8 * 0.3330000043f;
-            extra.first = func_150ADA20() & 255;
-            extra.second = func_150ADA20() & 255;
-            extra.width = func_150ADA20() % 5U + 4;
-            extra.height = func_150ADA20() % 5U + 4;
-            extra.offsetX = func_150ADA68() * 39.0f;
-            extra.offsetY = func_150ADA68() * 39.0f;
-            particle.field54 = func_150ADA68() * 0.5139999986f + 0.6560000181f;
-            particle.renderFlags &= ~0xC0U;
-            firstFlag = (func_150ADA20() & 1U) ? 0x80 : 0;
-            particle.renderFlags |= ((func_150ADA20() & 1U) ? 0x40 : 0) | firstFlag;
-            particle.color1B = func_150ADA20() % 71U + 80;
-            particle.lifetime = func_150ADA20() % 31U + 60;
-            particle.width = particle.height = func_150ADA68() * 514.0f + 404.0f;
-            created = func_15130280(&particle, 1, NULL, sizeof(extra), record->pad0[12], record->pad0[1]);
-            if (created != NULL) {
-                memcpy(created + 0xA8, &extra, sizeof(extra));
+            {
+                /* Use one speed sample for all three acceleration components. */
+                f32 speed = D_800BE9A8;
+                s32 secondFlag, firstFlag;
+
+                particle.acceleration.x = dx * speed * 0.3330000043f;
+                particle.acceleration.y = dy * speed * 0.3330000043f;
+                particle.acceleration.z = dz * speed * 0.3330000043f;
+                extra.first = func_150ADA20() & 255;
+                extra.second = func_150ADA20() & 255;
+                extra.width = func_150ADA20() % 5U + 4;
+                extra.height = func_150ADA20() % 5U + 4;
+                extra.offsetX = func_150ADA68() * 39.0f;
+                extra.offsetY = func_150ADA68() * 39.0f;
+                particle.field54 = func_150ADA68() * 0.5139999986f + 0.6560000181f;
+                particle.renderFlags &= ~0xC0U;
+                firstFlag = (func_150ADA20() & 1U) ? 0x80 : 0;
+                secondFlag = (func_150ADA20() & 1U) ? 0x40 : 0;
+                particle.renderFlags |= secondFlag | firstFlag;
+                particle.color1B = func_150ADA20() % 71U + 80;
+                particle.lifetime = func_150ADA20() % 31U + 60;
+                particle.width = particle.height = func_150ADA68() * 514.0f + 404.0f;
+                created = func_15130280(&particle, 1, NULL, sizeof(extra), record->pad0[12], record->pad0[1]);
+                if (created != NULL) {
+                    memcpy(created + 0xA8, &extra, sizeof(extra));
+                }
             }
             state->value -= 1.0f;
         } while (state->value > 1.0f);

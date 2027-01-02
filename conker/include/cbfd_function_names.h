@@ -250,6 +250,7 @@
 #define func_150837D4 applyActorResource
 #define func_1502FBE8 applyActorAnimationRequest
 #define func_151B9408 updateScaledSegmentEndpoints
+#define func_150F1170 emitSourceTrailParticles
 #define func_151D792C updateActorTrailMotion
 #define func_151D7A38 sampleActorTrail
 #define func_151D7CD0 shapeActorTrail

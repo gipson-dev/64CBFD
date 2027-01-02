@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Source trail particle emission - 2027-01-02
+
+[Note 5515](WORKING_NOTES/5515-game-source-trail-20270102.md) removes 16 guards from the Game source trail emitter.
+5,215 of 5,919 functions (88.11%) now match directly. Game has 4,580 direct matches and 666 guarded functions. The ledger has 64,991 rows. All linked functions and the US ROM match.
+
 ## Scene display list relocation - 2027-01-02
 
 [Note 5513](WORKING_NOTES/5513-game-scene-relocation-20270102.md) removes nine guards from the Game scene display list relocator.

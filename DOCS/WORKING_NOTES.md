@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5515](WORKING_NOTES/5515-game-source-trail-20270102.md) removes 16 guards from the Game source trail emitter.
+
 [Note 5513](WORKING_NOTES/5513-game-scene-relocation-20270102.md) removes nine guards from the Game scene display list relocator.
 
 [Note 5511](WORKING_NOTES/5511-game-ring-motion-20270102.md) removes 13 guards from the Game trail motion updater.

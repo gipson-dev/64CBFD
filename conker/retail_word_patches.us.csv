@@ -32345,22 +32345,6 @@ generated_1BA1D0,func_1518D1C0,0x10C,0x8C2C0488,0x8C2C0000,R_MIPS_LO16:.rodata,R
 generated_1BA1D0,func_1518E73C,0x0D8,0x46124102,0x46089102,-,-,Preserve projected Z multiply operand order,,,false
 generated_1BA1D0,func_1518E73C,0x1D0,0xA3AA003E,0xAFAA0038,-,-,Use retail masked phase spill and reload,,,false
 generated_1BA1D0,func_1518E73C,0x1DC,0x93A4003E,0x8FA40038,-,-,Use retail masked phase spill and reload,,,false
-generated_11C2B0,func_150F1170,0x08C,0x100000EA,0x100000EC,-,-,Retarget branch across two multiply hazard nops,,,false
-generated_11C2B0,func_150F1170,0x164,0x450200B5,0x450200B7,-,-,Retarget branch across two multiply hazard nops,,,false
-generated_11C2B0,func_150F1170,0x244,0xC6820000,0x46088280,-,-,Order position writes before the independent acceleration multiplies,,,false
-generated_11C2B0,func_150F1170,0x248,0x46088280,0x4600E402,-,-,Order position writes before the independent acceleration multiplies,,,false
-generated_11C2B0,func_150F1170,0x24C,0x4600E402,0xC7A8012C,-,-,Order position writes before the independent acceleration multiplies,,,false
-generated_11C2B0,func_150F1170,0x250,0xC7A8012C,0x46049180,-,-,Order position writes before the independent acceleration multiplies,,,false
-generated_11C2B0,func_150F1170,0x254,0x46049180,0xE7AA00D8,-,-,Order position writes before the independent acceleration multiplies,,,false
-generated_11C2B0,func_150F1170,0x258,0x4602C482,0xE7A600DC,-,-,Order position writes before the independent acceleration multiplies,,,false
-generated_11C2B0,func_150F1170,0x25C,0xE7AA00D8,0x46088280,-,-,Order position writes before the independent acceleration multiplies,,,false
-generated_11C2B0,func_150F1170,0x260,0xE7A600DC,0xE7AA00E0,-,-,Order position writes before the independent acceleration multiplies,,,false
-generated_11C2B0,func_150F1170,0x264,0x46088280,0xC6820000,-,-,Order position writes before the independent acceleration multiplies,,,false
-generated_11C2B0,func_150F1170,0x268,0x46149102,0x4602C482,-,-,Separate consecutive VR4300 floating multiplies,0x00000000,-,false
-generated_11C2B0,func_150F1170,0x26C,0xE7AA00E0,0x46149102,-,-,Separate consecutive VR4300 floating multiplies,0x00000000,-,false
-generated_11C2B0,func_150F1170,0x368,0x01826825,0x00506825,-,-,Reassociate the same three flag operands across the two OR instructions,,,false
-generated_11C2B0,func_150F1170,0x36C,0x01B0C025,0x018DC025,-,-,Reassociate the same three flag operands across the two OR instructions,,,false
-generated_11C2B0,func_150F1170,0x430,0x4501FF7E,0x4501FF7C,-,-,Retarget branch across two multiply hazard nops,,,false
 generated_FFBA0,func_150D2924,0x00C,0xAFB20070,0xAFB30074,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
 generated_FFBA0,func_150D2924,0x01C,0x00809025,0x00809825,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
 generated_FFBA0,func_150D2924,0x038,0xAFB30074,0xAFB20070,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
