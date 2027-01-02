@@ -1,4 +1,4 @@
-"""Check the recursive matrix resolver's success path and remaining key move."""
+"""Check the recursive matrix resolver's direct instructions, bindings and behavior."""
 import csv
 import json
 from pathlib import Path
@@ -28,25 +28,13 @@ def verify(tmp):
     subprocess.run([*cmd[:-2], obj, cmd[-1]], cwd=GAME, check=True)
     raw, refs = payload(obj, NAME)
     fitted, links = payload(GAME / TARGET, NAME)
-    assert len(raw) == 336 and len(fitted) == 340
-    assert {i + (4 if i >= 192 else 0): r for i, r in refs.items()} == links
+    assert len(raw) == len(fitted) == 340 and raw == fitted
+    assert len(refs) == 6 and refs == links
     with (GAME / "retail_word_patches.us.csv").open() as stream:
-        rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
-    assert [int(r["offset"], 0)//4 for r in rows] == [15, 27, 42, 44, 45, 47]
-    words = list(struct.unpack(">84I", raw))
-    for row in rows:
-        offset = int(row["offset"], 0)
-        assert row["omit"] == "false" and offset not in refs
-        assert row["expected_relocations"] == row["replacement_relocations"] == "-"
-        assert words[offset//4] == int(row["expected"], 0)
-        words[offset//4] = int(row["replacement"], 0)
-        if offset == 188:
-            assert int(row["insert_after"], 0) == 0x00402825
-            assert row["insert_after_relocations"] == "-"
-            words.insert(48, 0x00402825)
-        else:
-            assert not row["insert_after"] and not row["insert_after_relocations"]
-    assert struct.pack(">85I", *words) == fitted
+        assert not any(row["function"] == NAME for row in csv.DictReader(stream))
+    words = list(struct.unpack(">85I", raw))
+    assert words[44:46] == [0x9622001E, 0x5040001A]
+    assert words[48] == 0x00402825
     assert words[68:71] == [0xAE0F0000, 0x1000000A, 0x24020001]
     rom = (GAME / "conker.us.bin").read_bytes()
     elf = (GAME / "build/conker.us.elf").read_bytes()

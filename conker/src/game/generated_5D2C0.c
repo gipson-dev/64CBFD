@@ -681,7 +681,7 @@ s32 func_15031070(u8 *node, u8 *actor, Mtx **primary, Mtx **secondary) {
     } else if (*(u8 **)(node + 0x34) != 0) {
         *primary = *(Mtx **)(node + 0x34) + D_800BE9C0;
         *secondary = node[2] + *(Mtx **)(actor + 0x1D4);
-    } else if (*(u16 *)(node + 0x1E) != 0) {
+    } else if ((u32)*(u16 *)(node + 0x1E) != 0) {
         parent = (u8 *)func_1503195C(actor, *(u16 *)(node + 0x1E), 0);
         if (parent == 0) {
             return 0;

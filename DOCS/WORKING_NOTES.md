@@ -1,5 +1,11 @@
 # Working Notes
 
+## Recursive matrix pair resolver - 2027-01-01
+
+[Note 5444](WORKING_NOTES/5444-game-matrix-pair-20270101.md) removes all six guards from func_15031070.
+Guard-free C reached 5,179 of 5,919 (87.50%) with 66,342 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Script mask packing - 2027-01-01
 
 [Note 5443](WORKING_NOTES/5443-game-script-mask-20270101.md) removes 63 guards from four Game routines.
