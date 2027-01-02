@@ -112,8 +112,8 @@ void func_1519582C(void) {
 /* Find a texture occurrence and count its paired tile-size commands. */
 s32 func_15195868(u8 *displayList, s32 assetId, s32 occurrence, s32 *tileCount) {
     s32 index;
-    s32 opcode;
-    s32 next;
+    s32 command;
+    s32 stopOpcode, imageKey;
     s32 second;
     s8 setTextureImage;
     s8 endList;
@@ -122,38 +122,42 @@ s32 func_15195868(u8 *displayList, s32 assetId, s32 occurrence, s32 *tileCount) 
     *tileCount = 0;
     index = -1;
     endList = (s8)G_ENDDL;
+    /* Keep the search key while assetId later holds a signed command byte. */
+    imageKey = assetId;
     for (;;) {
         index++;
-        opcode = *(s8 *)(displayList + (index << 3));
-        while (opcode != setTextureImage && opcode != (s8)G_ENDDL) {
+        command = *(s8 *)(displayList + (index << 3));
+        /* Capture the stop opcode here for the retail branch operand order. */
+        while (command != setTextureImage && command != (stopOpcode = endList)) {
             index++;
-            opcode = *(s8 *)(displayList + (index << 3));
+            command = *(s8 *)(displayList + (index << 3));
         }
-        if (opcode == endList) {
+        if (command == endList) {
             return -1;
         }
         /* Read the image address even for wildcard asset zero. */
-        if (*(s32 *)(displayList + index * 8 + 4) == D_800B0E58[assetId] || assetId == 0) {
+        if (*(s32 *)(displayList + index * 8 + 4) == D_800B0E58[imageKey] || assetId == 0) {
             if (occurrence-- <= 0) {
                 break;
             }
         }
     }
     /* Check the current command before advancing to the first tile size. */
-    second = (s8)opcode;
+    second = (s8)command;
     if ((s8)G_SETTILESIZE != second) {
         do {
             index++;
             assetId = *(s8 *)(displayList + (index << 3));
         } while (assetId != (s8)G_SETTILESIZE);
     }
-    next = index;
+    /* Reuse the command temporary as a cursor over tile pairs. */
+    command = index;
     do {
         *tileCount += 1;
-        next++;
-        assetId = *(s8 *)(displayList + (next << 3));
-        next++;
-        second = *(s8 *)(displayList + (next << 3));
+        command++;
+        assetId = *(s8 *)(displayList + (command << 3));
+        command++;
+        second = *(s8 *)(displayList + (command << 3));
     } while (assetId == (s8)G_SETTILE && second == (s8)G_SETTILESIZE);
     return index;
 }

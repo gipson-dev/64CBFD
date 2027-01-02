@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Texture tile scan - 2027-01-02
+
+[Note 5536](WORKING_NOTES/5536-game-texture-tile-scan-20270102.md) records the direct 71-word match for `findTextureTileRun`. Both branch guards are gone. Direct matches reach 5,223 of 5,919.
+
 ## Activity tile origins - 2027-01-02
 
 [Note 5534](WORKING_NOTES/5534-game-activity-tile-origins-20270102.md) records the direct 172-word match for `updateActivityTileOrigins`. Both branch guards are gone. Direct matches reach 5,222 of 5,919.

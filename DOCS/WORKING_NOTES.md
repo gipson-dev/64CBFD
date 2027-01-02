@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5536](WORKING_NOTES/5536-game-texture-tile-scan-20270102.md) records the direct 71-word match for `findTextureTileRun`. Both branch guards are gone. Direct matches reach 5,223 of 5,919.
+
 [Note 5534](WORKING_NOTES/5534-game-activity-tile-origins-20270102.md) records the direct 172-word match for `updateActivityTileOrigins`. Both branch guards are gone. Direct matches reach 5,222 of 5,919.
 
 [Note 5532](WORKING_NOTES/5532-game-weighted-endpoints-20270102.md) records the direct 67-word match for `advanceWeightedEndpoints`. All seven guards are gone. Direct matches reach 5,221 of 5,919.

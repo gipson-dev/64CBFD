@@ -15,10 +15,10 @@ from tools.experiments.game_actor_state_tick_integration import elf_slot_offset
 match = suite.match
 GAME = suite.ROOT / "conker"
 UNIT = "src/game/generated_1C2C60.c"
-RAW_SHA = "14e2d9f066e62d0b35773eaf0cdc27d232b95af5b16c4f77925c509c17e1fc96"
-# Only operand order differs in two end-list comparisons. No register remapping.
+RAW_SHA = "8b9df50896645240452fff968021efca24c446546a412254d14ad7c47522e70b"
+# Require direct IDO output for the entire command scan.
 ROLES = {}
-SWAPS = (17, 25)
+SWAPS = ()
 
 
 def verify(tmp, out):
@@ -35,14 +35,8 @@ def verify(tmp, out):
     assert (normalized, bindings) == match.function_blob(fitted)
     with (GAME / "retail_word_patches.us.csv").open() as ledger:
         rows = [r for r in csv.DictReader(ledger) if r["function"] == match.FUNCTION]
-    assert len(rows) == 2
-    assert all(r["expected_relocations"] == r["replacement_relocations"] == "-"
-               and r["omit"] == "false" and not r["insert_after"]
-               and not r["insert_after_relocations"] for r in rows)
-    assert [(int(r["offset"], 0), int(r["expected"], 0), int(r["replacement"], 0))
-            for r in rows] == [(i, struct.unpack_from(">I", code, i)[0],
-                                 struct.unpack_from(">I", normalized, i)[0])
-                                for i in range(0, 284, 4) if code[i:i+4] != normalized[i:i+4]]
+    assert not rows
+    assert (code, refs) == (normalized, bindings)
     test = suite.TextureTileScanTests()
     test.out = out
     test.prepared = dict(qualified_owner=fitted, qualified_compact=raw)
@@ -51,7 +45,7 @@ def verify(tmp, out):
     symbols = dict(D_800B0E58=suite.g.GLOBAL)
     test.words = match.bound_blob(normalized, bindings, symbols)
     test.raw = match.bound_blob(code, refs, symbols)
-    assert test.words == test.retail
+    assert test.raw == test.words == test.retail
     elf = (GAME / "build/conker.us.elf").read_bytes()
     at = elf_slot_offset(elf, match.ENTRY, 284)
     assert elf[at:at+284] == test.rom[match.ROM:match.ROM+284]
