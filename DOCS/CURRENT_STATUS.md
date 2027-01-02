@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Blended endpoint additions - 2027-01-02
+
+[Note 5528](WORKING_NOTES/5528-game-blended-endpoints-20270102.md) records the direct 65-word match for `advanceBlendedEndpoints`. All three addition guards are gone. Direct matches reach 5,220 of 5,919.
+
 ## HUD sprite scales - 2027-01-02
 
 [Note 5526](WORKING_NOTES/5526-game-hud-sprite-scales-20270102.md) records the direct 195-word match for `drawHudSprites`. Both multiply guards are gone. Direct matches reach 5,219 of 5,919.

@@ -1263,7 +1263,7 @@ s32 func_1518EF54(BlendedDualPointMotion1518EF54 *motion) {
     } *payload = (void *)((u8 *)motion + 0x110);
     f32 x, y, z;
     f32 damping = motion->damping;
-    f32 step;
+    f32 step, base;
     f32 dx, dy, dz;
 
     motion->velocity[0] *= damping;
@@ -1283,11 +1283,12 @@ s32 func_1518EF54(BlendedDualPointMotion1518EF54 *motion) {
     /* Blend from the advanced position. Y and Z first recover the retail FPR allocation. */
     y = motion->position[1];
     z = motion->position[2];
-    /* Keep the X read and blend together for the retail load order. */
+    /* Keep the X read with its blend. Assigning the base coordinate in each
+     * addition keeps it as the second operand in the retail IDO output. */
     x = motion->position[0],
-        motion->endPoint[0] = x + (motion->endPoint[0] - x) * motion->blend;
-    motion->endPoint[1] = y + (motion->endPoint[1] - y) * payload->blend;
-    motion->endPoint[2] = z + (motion->endPoint[2] - z) * payload->blend;
+        motion->endPoint[0] = (motion->endPoint[0] - x) * motion->blend + (base = x);
+    motion->endPoint[1] = (motion->endPoint[1] - y) * payload->blend + (base = y);
+    motion->endPoint[2] = (motion->endPoint[2] - z) * payload->blend + (base = z);
     return 1;
 }
 
