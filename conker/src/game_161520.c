@@ -1905,7 +1905,11 @@ void func_1513A24C(Position161520 *position, s32 *selectors, f32 *scales,
 }
 void func_1513A594(struct127 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
     func_1513A5E0((Position161520 *)arg1, arg3, arg4);
-    (void) *(struct255 *volatile *) &arg0->unk1D4;
+    /* Retail reads the link after dispatch. The redundant second test
+     * preserves the branch to the next instruction. arg0 must be valid. */
+    if (*(struct255 *volatile *) &arg0->unk1D4 != NULL && arg0 != NULL) {
+        return;
+    }
 }
 
 

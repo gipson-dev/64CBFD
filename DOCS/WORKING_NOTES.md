@@ -1,5 +1,12 @@
 # Working Notes
 
+## Actor point effect forwarding - 2027-01-02
+
+[Note 5476](WORKING_NOTES/5476-game-actor-point-forward-20270102.md) removes all three guards from func_1513A594.
+Guard-free C reaches 5,195 of 5,919 (87.77%) with 66,029 guard rows.
+Game has 4,564 guard-free functions and 682 guarded functions.
+All linked functions and the complete US ROM match.
+
 ## Fixed identity matrix - 2027-01-02
 
 [Note 5475](WORKING_NOTES/5475-game-fixed-identity-direct-20270102.md) removes all five guards from func_150A7B80.

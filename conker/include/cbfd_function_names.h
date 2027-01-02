@@ -16,6 +16,7 @@
 #define func_15104A80 dispatchMapRecordToActor
 #define func_10001420 clearInitWorkArea
 #define func_150A7B80 buildFixedIdentityMatrix
+#define func_1513A594 forwardActorPointEffect
 #define func_1515FDA0 runFramebufferEffectLists
 #define func_151B65D4 updateActorTrailPoints
 #define func_15093B58 drawRadarViewports
