@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Assembly eligibility review - 2027-01-02
+
+[Note 5525](WORKING_NOTES/5525-assembly-floating-inputs-20270102.md) rechecks all 132 assembly entries and records possible incoming floating-point reads in 28. No new conversion was cleared. Direct matches remain at 5,218 of 5,919 (88.16%).
+
 ## Actor trail interpolation - 2027-01-02
 
 [Note 5523](WORKING_NOTES/5523-game-trail-interpolation-20270102.md) reduces the Game trail interpolator from 65 guards to 16 and removes all three insertions.

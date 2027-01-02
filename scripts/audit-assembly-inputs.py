@@ -53,15 +53,15 @@ def operands(w):
     return None
 
 
-def trace(start, words):
+def trace(start, words, inputs=TEMPS, decode=operands):
     """Union possible unmodified inputs at each PC. Calls kill temporaries."""
-    pending = deque([(start, TEMPS)])
+    pending = deque([(start, inputs)])
     seen = {}
     reads, unknown = set(), set()
     end = start + 4 * len(words)
 
     def step(pc, live):
-        pair = operands(words[(pc - start) // 4])
+        pair = decode(words[(pc - start) // 4])
         if pair is None:
             unknown.add(pc)
             return frozenset()
@@ -120,7 +120,7 @@ def decoder_calls(base, data):
             raise ValueError(f"Changed decoder arguments at {pc:08X}")
 
 
-def report():
+def report(inputs=TEMPS, decode=operands, names=NAMES):
     game = stack["game"]
     sections, _ = inventory["read_elf"]((game / "build/conker.us.elf").read_bytes())
     decoder_calls(*sections[".init"])
@@ -130,8 +130,8 @@ def report():
         start = int(row[-2], 16)
         _, end = inventory["MIXED_CODE"].get(name, (start, start + size))
         words = struct.unpack_from(f">{(end-start)//4}I", data, start - base)
-        reads, unknown = trace(start, words)
-        sites = ",".join(f"{pc:08X}:" + NAMES.get(reg, f"r{reg}") for pc, reg in sorted(reads))
+        reads, unknown = trace(start, words, inputs, decode)
+        sites = ",".join(f"{pc:08X}:" + names.get(reg, f"r{reg}") for pc, reg in sorted(reads))
         yield (name, section, size, screen, group, sites,
                ",".join(f"{pc:08X}" for pc in sorted(unknown)), row[-1])
 
