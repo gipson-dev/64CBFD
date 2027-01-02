@@ -14201,7 +14201,6 @@ generated_124920,func_150F887C,0x034,0x15F80018,0x24030001,-,-,Derive linked-rec
 generated_124920,func_150F887C,0x038,0x24030001,0x55F8001A,-,-,Derive linked-record setup lifetime and split shared return restoration,0x8FBF0014,-,false
 generated_124920,func_150F887C,0x06C,0x1000000A,0xA08C0008,-,-,Derive linked-record setup lifetime and split shared return restoration,,,false
 generated_124920,func_150F887C,0x070,0xA08C0008,0x1000000B,-,-,Derive linked-record setup lifetime and split shared return restoration,0x8FBF0014,-,false
-game_DBA60,func_150AEDF8,0x050,0x54990013,0x57240013,-,-,Preserve retail operand order for the second identity comparison,,,false
 game_33990,func_15007778,0x064,0x3C020000,0x3C030000,R_MIPS_HI16:D_800D2E60,R_MIPS_HI16:D_800D2E60,Schedule the menu cursor and bind its one-past-end address,,,false
 game_33990,func_15007778,0x068,0x3C030000,0x3C020000,R_MIPS_HI16:D_800D2E60,R_MIPS_HI16:D_800D2E69,Schedule the menu cursor and bind its one-past-end address,,,false
 game_33990,func_15007778,0x06C,0x24420009,0x24420000,R_MIPS_LO16:D_800D2E60,R_MIPS_LO16:D_800D2E69,Schedule the menu cursor and bind its one-past-end address,,,false

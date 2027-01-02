@@ -32,13 +32,8 @@ def verify(tmp):
     assert len(code) == len(fitted) == 172
     with (GAME / "retail_word_patches.us.csv").open() as ledger:
         rows = [r for r in csv.DictReader(ledger) if r["function"] == NAME]
-    offsets = [i for i in range(0, 172, 4)
-               if code[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert [int(row["offset"], 0) for row in rows] == offsets
-    assert offsets == [0x50] and refs == bindings
-    assert code[80:84].hex() == rows[0]["expected"][2:].lower() == "54990013"
-    assert fitted[80:84].hex() == rows[0]["replacement"][2:].lower() == "57240013"
-    assert rows[0]["expected_relocations"] == rows[0]["replacement_relocations"] == "-"
+    assert not rows and code == fitted and refs == bindings
+    assert code[80:84].hex() == "57240013"
     test = suite.InlineOwnerIdentityTests()
     test.out = tmp
     test.receipt = {}
@@ -70,12 +65,13 @@ def verify(tmp):
     body = text[start:text.index('\n}', start)+2]
     with patch.object(source, 'SELECTED', body):
         controls = suite.controls()
-        controls["missing_second"] = body.replace("*(s32 *)(event + 4) == currentIdentity", "0")
+        controls["wrong_release"] = body.replace("commandOrIdentity == 0)", "commandOrIdentity == 1)")
+        controls["missing_second"] = body.replace("(currentIdentity = *(s32 *)(event + 4) ^ currentIdentity) == 0", "0")
         controls["wrong_replacement"] = body.replace("state->value = *(s32 *)(event + 4);",
-                                                     "state->value = firstIdentity;")
-        controls["wrong_priority"] = body.replace("if (firstIdentity == currentIdentity)",
-            "if (firstIdentity == currentIdentity && *(s32 *)(event + 4) != currentIdentity)")
-        controls["half_word"] = body.replace("firstIdentity = *(s32 *)event;", "firstIdentity = *(s16 *)event;")
+                                                     "state->value = commandOrIdentity;")
+        controls["wrong_priority"] = body.replace("if (commandOrIdentity == currentIdentity)",
+            "if (commandOrIdentity == currentIdentity && *(s32 *)(event + 4) != currentIdentity)")
+        controls["half_word"] = body.replace("commandOrIdentity = *(s32 *)event;", "commandOrIdentity = *(s16 *)event;")
         assert len(set(controls.values())) == 12 and body not in controls.values()
         with patch.object(suite, 'controls', return_value=controls):
             test.test_05_native32_actual_C_release_and_typed_dispatch()

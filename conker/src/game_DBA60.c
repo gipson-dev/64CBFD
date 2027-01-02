@@ -274,22 +274,22 @@ void func_150AEDF8(struct260 *record, s32 eventAddress, u8 command) {
     u8 *owner = (u8 *)record;
     InlineOwnerIdentityDBA60 *state = (InlineOwnerIdentityDBA60 *)(owner + 0x28);
     u8 *event = (u8 *)eventAddress;
-    s32 code = command;
-    s32 firstIdentity;
+    /* Reuse the command slot for the first ID and the current ID for the XOR test. */
+    s32 commandOrIdentity = command;
 
     if (command == 0x2D) {
         s32 currentIdentity = state->value;
-        firstIdentity = *(s32 *)event;
-        if (firstIdentity == currentIdentity) {
+        commandOrIdentity = *(s32 *)event;
+        if (commandOrIdentity == currentIdentity) {
             state->value = *(s32 *)(event + 4);
             state->key = event[9];
-        } else if (*(s32 *)(event + 4) == currentIdentity) {
-            state->value = firstIdentity;
+        } else if ((currentIdentity = *(s32 *)(event + 4) ^ currentIdentity) == 0) {
+            state->value = commandOrIdentity;
             state->key = event[8];
         }
-    } else if (code == 0) {
-        firstIdentity = *(s32 *)event;
-        if (firstIdentity == state->value || state->key == event[4]) {
+    } else if (commandOrIdentity == 0) {
+        commandOrIdentity = *(s32 *)event;
+        if (commandOrIdentity == state->value || state->key == event[4]) {
             func_1516972C((struct102 *)owner);
         }
     }

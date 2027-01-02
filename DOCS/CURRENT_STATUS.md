@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Inline owner identity - 2027-01-01
+
+[Note 5436](WORKING_NOTES/5436-game-inline-owner-20270101.md) removes the last guard from func_150AEDF8.
+Guard-free C reaches 5,173 of 5,919 (87.40%), with 66,422 guard rows
+remaining. All linked functions and the complete US ROM match.
+
 ## Game event dispatch - 2027-01-01
 
 [Note 5435](WORKING_NOTES/5435-game-event-dispatch-20270101.md) removes both guards from func_15135480.
