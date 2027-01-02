@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5570](WORKING_NOTES/5570-game-multiline-window-registers-20270102.md) records twelve fewer guards for `drawMultilineWindowText`. The ledger now has 64,755 rows.
+
 [Note 5568](WORKING_NOTES/5568-game-region-motion-callback-20270102.md) records fourteen fewer guards for `func_150C79BC`. The ledger now has 64,767 rows.
 
 [Note 5566](WORKING_NOTES/5566-init-node-recycler-20270102.md) records ten fewer guards for `func_10009BE4`. The ledger now has 64,781 rows.

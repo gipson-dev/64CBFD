@@ -346,11 +346,11 @@ extern Gfx *func_150417AC(Gfx *, f32, f32, u8 *, u8, u8, u8, u8, f32, f32, s32);
 
 /* Skip leading newlines, then measure and draw each line, including empty ones.
  * The fixed buffer requires at most 79 bytes per line plus the terminator. */
-Gfx *func_1516C934(Gfx *list, TextDrawWindow *window, u8 red, u8 green, u8 blue, u8 alpha) {
+Gfx *func_1516C934(Gfx *list, TextDrawWindow *windowInput, u8 red, u8 green, u8 blue, u8 alpha) {
     Gfx *start = list;
     u8 *text;
     u8 line[80];
-    TextDrawWindow *scanWindow = window;
+    TextDrawWindow *window = windowInput;
     s32 i;
     s32 length;
     f32 x, y;
@@ -368,7 +368,7 @@ initializeLineScan:
     x = window->x - window->halfWidth;
     y = window->y - window->halfHeight;
     gSPDisplayList(list++, D_800859A0);
-    while (scanWindow->text[i] == '\n') i++;
+    while (window->text[i] == '\n') i++;
     text = window->text;
     first = 1;
     do {

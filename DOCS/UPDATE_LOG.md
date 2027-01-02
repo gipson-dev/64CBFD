@@ -1,5 +1,9 @@
 # Update Log
 
+## Multiline window text - 2027-01-02
+
+[Note 5570](WORKING_NOTES/5570-game-multiline-window-registers-20270102.md) records twelve fewer guards for `drawMultilineWindowText`. The ledger now has 64,755 rows.
+
 ## Region motion callback - 2027-01-02
 
 [Note 5568](WORKING_NOTES/5568-game-region-motion-callback-20270102.md) records fourteen fewer guards for `func_150C79BC`. The ledger now has 64,767 rows.
