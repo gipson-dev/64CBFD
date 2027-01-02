@@ -471,7 +471,10 @@ s32 func_1505D024(struct127 *, s32, u16, s32);
 void func_151D4DAC(struct127 *target, struct127 *owner, struct17 *point, struct17 *normal,
                    ProjectileContact *hit, s32 damage, struct17 *direction, u8 view, s32 detail) {
     s32 dead;
-    s32 health;
+    u32 health;
+#if defined(__sgi) && !defined(__GNUC__)
+    s32 initialHealth;
+#endif
     u16 heading;
 
     if (target->id == 9 || target->id == 15 || target->id == 16 || target->id == 18 ||
@@ -489,16 +492,24 @@ void func_151D4DAC(struct127 *target, struct127 *owner, struct17 *point, struct1
         func_151C2050(owner, point, direction, 9, hit ? hit->distance : 0.0f);
     }
     /* Snapshot health before the priority hit can change it. */
+#if defined(__sgi) && !defined(__GNUC__)
+    /* IDO folds these expressions into one byte load. Preserve the signed
+     * promotion and copy so the threshold and decrement use retail registers. */
+    health = (s32)target->health;
+    initialHealth = target->health;
+    if (!(health = initialHealth)) {
+#else
     health = target->health;
     if (!health) {
+#endif
         dead = 1;
     } else {
         dead = 0;
     }
     damage |= 0x60000;
     if (hit && hit->kind == 3 && hit->priority == 10) {
-        if (target->health >= 3) {
-            target->health = health - 1;
+        if ((s32)health >= 3) {
+            target->health--;
         } else {
             target->health = 0;
             func_1507DE4C(target);

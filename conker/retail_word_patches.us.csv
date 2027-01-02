@@ -63779,9 +63779,6 @@ game_981E0,func_1506C460,0x934,0x8C39007C,0x8C2C0000,R_MIPS_LO16:.rodata,R_MIPS_
 game_981E0,func_1506C460,0x938,0x03200008,0x01800008,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
 game_981E0,func_1506C460,0x990,0x240907D0,0x240D07D0,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
 game_981E0,func_1506C460,0x994,0xAFA90010,0xAFAD0010,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
-generated_200930,func_151D4DAC,0x1D8,0x91E301CA,0x91E201CA,-,-,Normalize health load and branch register pair through the delay-slot copy,,,false
-generated_200930,func_151D4DAC,0x1DC,0x14600003,0x14400003,-,-,Normalize health load and branch register pair through the delay-slot copy,,,false
-generated_200930,func_151D4DAC,0x1E0,0x00601025,0x00401825,-,-,Normalize health load and branch register pair through the delay-slot copy,,,false
 generated_133190,func_151067B8,0x80,0x1000017D,0x10000180,-,-,Account for the renderer frame spills on the empty path,,,false
 generated_133190,func_151067B8,0x140,0x3C010008,0x3C010008,-,-,Fold blend mode constant into ORI and schedule table loads,,,true
 generated_133190,func_151067B8,0x14c,0x34212CA0,0x3C010008,-,-,Fold blend mode constant into ORI and schedule table loads,,,false
