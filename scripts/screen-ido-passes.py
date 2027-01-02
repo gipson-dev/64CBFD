@@ -34,6 +34,17 @@ OPT = ["-moremotion", "-docodehoist", "-do_opt_saved_regs", "-no_const_in_reg",
        "-createbb", "-strictIEEE", "-no_r23", "-notail", "-norecur",
        "-nomultibbunroll", "-domtag", "-nordstore", "-noheurAB -nordstore"]
 GEN = ["-nooffsetopt", "-notailopt", "-nounsignedconv"]
+ASSEMBLER_EXTRA = [""] + [
+    " ".join(filter(None, pair)) for pair in itertools.product(
+        ("-nopeep", "-nobopt", "-no_lui_opts", "-no_const_opts", "-no_div_rem_opts", "-noswpipe"),
+        ("", "-noxbb", "-nosymregs", "-no_at_compression"))
+]
+ALLOCATION = [
+    "-nogenvreg", "-noprecolor", "-norlodrstropt", "-doassoc", "-docopy",
+    "-noprecolor -nordstore",
+    *(f"-rege {n}" for n in range(1, 10)),
+    *(f"-regr {n}" for n in (1, 2, 4, 6, 8, 10, 12, 14, 16)),
+]
 WRAPPER = r"""#!/bin/bash
 set -eu
 stage=$(basename "$0")
@@ -126,7 +137,19 @@ def has_length_edits(rows):
     return any(parse_optional_bool(r["omit"]) or r["insert_after"] for r in rows)
 
 
-def screen(base, job):
+def passes(allocation=False, assembler_extra=False):
+    # Always replay the unchanged assembler and optimizer controls.
+    if allocation and assembler_extra:
+        raise ValueError("Choose one replay family")
+    if allocation:
+        return [""], ALLOCATION, []
+    if assembler_extra:
+        return ASSEMBLER_EXTRA, [], []
+    return AS, OPT, GEN
+
+
+def screen(base, job, allocation=False, assembler_extra=False):
+    assembler, optimizer, generator = passes(allocation, assembler_extra)
     name, command, rows = job
     with tempfile.TemporaryDirectory(dir=base) as tmp:
         folder = Path(tmp)
@@ -163,7 +186,7 @@ def screen(base, job):
         asm = params("as1")
         assert asm[-4] == "-o" and asm[-2] == "-t" and Path(asm[-3]) == obj
         scores = {}
-        for flag in AS:
+        for flag in assembler:
             shutil.copyfile(saved("as1", asm[-1]), folder / "symbols")
             assemble(saved("as1", asm[-5]), flag)
             if not flag:
@@ -173,11 +196,11 @@ def screen(base, job):
             opt, gen = params("uopt"), params("ugen")
             assert opt[-3] == "-t" and gen[-6::2] == ["-o", "-t", "-temp"]
             assert opt[-4] == gen[-7] and gen[-5] == asm[-5]
-            for flag in ["", *OPT, *GEN]:
+            for flag in ["", *optimizer, *generator]:
                 shutil.copyfile(saved("uopt", opt[-2]), folder / "symbols")
-                run([base / "uopt.orig", *opt[:-5], *(flag.split() if flag in OPT else []),
+                run([base / "uopt.orig", *opt[:-5], *(flag.split() if flag in optimizer else []),
                      saved("uopt", opt[-5]), "opt", "-t", "symbols", "temp"], folder)
-                run([base / "ugen.orig", *gen[:-7], *(flag.split() if flag in GEN else []),
+                run([base / "ugen.orig", *gen[:-7], *(flag.split() if flag in generator else []),
                      "opt", "-o", "binary", "-t", "symbols", "-temp", "scratch"], folder)
                 assemble("binary", "")
                 if not flag:
@@ -252,6 +275,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("functions", nargs="*")
     parser.add_argument("-j", type=int, default=5)
+    family = parser.add_mutually_exclusive_group()
+    family.add_argument("--assembler-extra", action="store_true",
+                        help="only replay extra assembler optimization settings")
+    family.add_argument("--allocation", action="store_true",
+                        help="only replay extra optimizer and register allocation settings")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--length-edits", action="store_true",
                       help="screen groups with inserted or omitted words")
@@ -261,12 +289,14 @@ if __name__ == "__main__":
     if (args.all_fixed or args.length_edits) and args.functions:
         parser.error("choose a group mode or a list of functions")
     queue = list(jobs(args.functions, args.all_fixed, args.length_edits))
+    family_args = (args.allocation, args.assembler_extra)
     with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
         base = Path(tmp)
         setup(base)
         with concurrent.futures.ThreadPoolExecutor(args.j) as pool:
-            results = list(pool.map(lambda job: screen(base, job), queue))
-    fields = ["control", *AS[1:], *OPT, *GEN]
+            results = list(pool.map(lambda job: screen(base, job, *family_args), queue))
+    assembler, optimizer, generator = passes(*family_args)
+    fields = ["control", *assembler[1:], *optimizer, *generator]
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow(["function", *fields])
     for name, scores in results:

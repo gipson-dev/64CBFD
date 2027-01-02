@@ -18,6 +18,19 @@ def reference(left, right):
 
 
 class ReplayTests(unittest.TestCase):
+    def test_pass_families(self):
+        passes = screen["passes"]
+        self.assertEqual(passes(), (screen["AS"], screen["OPT"], screen["GEN"]))
+        for options in ((True, False), (False, True)):
+            assembler, optimizer, generator = passes(*options)
+            self.assertEqual(assembler[0], "")
+            settings = assembler[1:] + optimizer + generator
+            self.assertEqual(len(settings), 24)
+            self.assertEqual(len(set(settings)), 24)
+            self.assertNotIn("", settings)
+        with self.assertRaises(ValueError):
+            passes(True, True)
+
     def test_distance(self):
         rng = random.Random(5420)
         tokens = [(1, ()), (2, ()), (1, (("R_MIPS_26", "callee"),))]

@@ -1,5 +1,10 @@
 # Update Log
 
+## IDO register allocation and assembler replay - 2027-01-01
+
+[Note 5424](WORKING_NOTES/5424-ido-allocation-screen-20270101.md) records 22,896 additional trials across 480 functions.
+The resource sweep retained 19 differences under the best same-length profile.
+
 ## Script heading selector - 2027-01-01
 
 [Note 5423](WORKING_NOTES/5423-game-script-heading-20270101.md) reduces func_1507AA48 from 62 guards to 21.
