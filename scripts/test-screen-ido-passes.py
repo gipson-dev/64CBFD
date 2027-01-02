@@ -53,14 +53,28 @@ class ReplayTests(unittest.TestCase):
         insert = dict(check, insert_after="2")
         binding = dict(check, replacement_relocations="R_MIPS_26:target")
         groups = {"a": [check, check, insert], "b": [insert, binding], "c": [insert]}
-        results = [("a", 3, 1, "1:-1", [(2, "first")]),
-                   ("b", 2, 2, "2:-1", [(0, "second")]),
+        results = [("a", 3, 1, "1:-1", [(2, "first", 2)]),
+                   ("b", 2, 2, "2:-1", [(0, "second", 0)]),
                    ("c", 1, 1, "1:-1", [])]
         stream = io.StringIO()
         screen["write_ranking"](csv.writer(stream), results, groups)
         rows = list(csv.DictReader(stream.getvalue().splitlines()))
         self.assertEqual([(r["function"], r["modifying_saved"]) for r in rows],
                          [("b", "2"), ("a", "-1"), ("c", "")])
+
+        self.assertEqual([r["distance_saved"] for r in rows], ["2", "-1", ""])
+
+    def test_rank_rewards_closer_instruction_streams(self):
+        change = dict(expected="1", replacement="2", expected_relocations="-",
+                      replacement_relocations="-", omit="false", insert_after="")
+        results = [("impact", 368, 1, "192:-1", [(277, "extra-copy", 195)]),
+                   ("closer", 5, 1, "4:-1", [(3, "schedule", 3)])]
+        stream = io.StringIO()
+        screen["write_ranking"](csv.writer(stream), results,
+                                {"impact": [change] * 368, "closer": [change] * 5})
+        rows = list(csv.DictReader(stream.getvalue().splitlines()))
+        self.assertEqual([(r["function"], r["distance_saved"]) for r in rows],
+                         [("closer", "1"), ("impact", "-3")])
 
     def test_distance(self):
         rng = random.Random(5420)

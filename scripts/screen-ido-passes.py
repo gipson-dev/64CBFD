@@ -7,7 +7,8 @@ Make build, never a matching credit. No production files are written.
 Fixed groups use positional mismatch counts. Groups with length edits
 use edit distance and signed raw minus target word count (distance:delta).
 --rank-length-edits compares positional differences at the target length.
-Positive modifying_saved values indicate possible reductions. Repeated
+Positive modifying_saved values indicate possible guard reductions. Positive
+distance_saved values indicate fewer word edits against the target. Repeated
 function rows represent distinct outputs of the same trials.
 """
 import argparse
@@ -240,7 +241,7 @@ def screen(base, job, allocation=False, assembler_extra=False, rank=False):
             for expected, (sites, option) in candidates.items():
                 run(["../ido/ido5.3_recomp/cc", *command[:-3], option, "-o", obj, command[-1]], GAME)
                 assert tuple(body(obj, name)) == expected, (name, option)
-                leads.append((sites, option))
+                leads.append((sites, option, distance(expected)))
             return name, len(rows), len(scores) - 1, scores["control"], sorted(leads)
         return name, scores
 
@@ -308,15 +309,25 @@ def write_ranking(writer, results, groups):
     # Use the README's definition so dropping check-only rows earns no savings.
     modifies = runpy.run_path(str(ROOT / "scripts/verify-guard-counts.py"))["modifies"]
     writer.writerow(["function", "rows", "modifying", "trials", "control",
-                     "sites", "modifying_saved", "driver_option"])
+                     "sites", "modifying_saved", "driver_option", "distance", "distance_saved"])
     entries = []
     for name, count, trials, control, leads in results:
         assert count == len(groups[name])
         baseline = sum(map(modifies, groups[name]))
-        for sites, option in leads or [(None, "")]:
+        original = int(control.split(":")[0])
+        for sites, option, edits in leads or [(None, "", None)]:
             saved = None if sites is None else baseline - sites
-            entries.append((name, count, baseline, trials, control, sites, saved, option))
-    entries.sort(key=lambda row: (row[6] is None, -(row[6] or 0), row[0], row[7]))
+            gain = None if edits is None else original - edits
+            entries.append((name, count, baseline, trials, control, sites, saved, option, edits, gain))
+    # Prefer candidates that improve both the ledger and the instruction stream.
+    def priority(row):
+        name, _, _, _, _, _, saved, option, _, gain = row
+        if saved is None:
+            return (3, name)
+        tier = 0 if saved > 0 and gain > 0 else 1 if saved > 0 else 2
+        return (tier, -gain, -saved, name, option)
+
+    entries.sort(key=priority)
     writer.writerows(entries)
 
 

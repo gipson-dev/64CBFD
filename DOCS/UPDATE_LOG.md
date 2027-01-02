@@ -1,5 +1,10 @@
 # Update Log
 
+## IDO edit-distance ranking - 2027-01-01
+
+[Note 5429](WORKING_NOTES/5429-ido-edit-distance-20270101.md) identifies func_151AE0E4 as the only candidate
+improving both measures in the focused replay. No new matching credit.
+
 ## Owner payload float scheduling - 2027-01-01
 
 [Note 5428](WORKING_NOTES/5428-game-owner-payload-20270101.md) reduces func_150CE150 from 12 guards to 5.
