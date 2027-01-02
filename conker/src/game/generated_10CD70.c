@@ -86,7 +86,9 @@ void func_150DF920(s32 view) {
         do {
             cursor++;
             opcodeOrLower = (commands + cursor)->dma.cmd;
-            while (opcodeOrLower != setTextureImage && opcodeOrLower != (s8)G_ENDDL) {
+            /* The actor selector is dead. Reuse it to keep the signed end opcode
+             * first in both IDO comparisons without changing the scan order. */
+            while (opcodeOrLower != setTextureImage && opcodeOrLower != (selector = endList)) {
                 cursor++;
                 opcodeOrLower = (commands + cursor)->dma.cmd;
             }

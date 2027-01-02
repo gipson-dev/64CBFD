@@ -1,5 +1,9 @@
 # Update Log
 
+## Activity tile origins - 2027-01-02
+
+[Note 5534](WORKING_NOTES/5534-game-activity-tile-origins-20270102.md) records the direct 172-word match for `updateActivityTileOrigins`. Both branch guards are gone. Direct matches reach 5,222 of 5,919.
+
 ## Weighted endpoint motion - 2027-01-02
 
 [Note 5532](WORKING_NOTES/5532-game-weighted-endpoints-20270102.md) records the direct 67-word match for `advanceWeightedEndpoints`. All seven guards are gone. Direct matches reach 5,221 of 5,919.

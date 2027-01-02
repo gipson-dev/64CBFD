@@ -18,7 +18,7 @@ NAME = 'func_150DF920'
 
 
 def verify_schedule(raw, refs, fitted, bindings):
-    """Derive every allowed difference independently of the CSV."""
+    """Check the direct frame, spills and signed opcode comparisons."""
     words = list(struct.unpack('>172I', raw))
     # The 112-byte frame and both pointer spills must now compile directly.
     assert (words[0], words[171]) == (0x27BDFF90, 0x27BD0070)
@@ -26,13 +26,8 @@ def verify_schedule(raw, refs, fitted, bindings):
     assert (words[72], words[75]) == (0xAFA70038, 0x8FA70038)
     assert refs == bindings
 
-    # Signed command equality tests accept exchanged register operands.
-    for i in (96, 104):
-        word = words[i]
-        assert word >> 26 in (4, 5, 20, 21)
-        words[i] = (word & ~0x03ff0000) | ((word >> 16 & 31) << 21) | ((word >> 21 & 31) << 16)
-
-    assert struct.pack('>172I', *words) == fitted
+    assert (words[96], words[104]) == (0x12230009, 0x5623FFFA)
+    assert raw == fitted
 
 
 def verify(tmp):
@@ -61,17 +56,7 @@ def verify(tmp):
     verify_schedule(raw, refs, fitted, bindings)
     with (GAME / 'retail_word_patches.us.csv').open() as stream:
         rows = [row for row in csv.DictReader(stream) if row['function'] == NAME]
-    offsets = [i for i in range(0, 688, 4)
-               if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
-    guarded_words = [96, 104]
-    assert offsets == [4 * word for word in guarded_words]
-    assert offsets == [int(row['offset'], 0) for row in rows]
-    for i, row in zip(offsets, rows):
-        assert not row['insert_after'] and row['omit'] == 'false'
-        for key, code, sites in [('expected', raw, refs), ('replacement', fitted, bindings)]:
-            assert int(row[key], 0) == struct.unpack_from('>I', code, i)[0]
-            labels = '|'.join(f'{kind}:{name}' for kind, name in sites.get(i, []))
-            assert row[key + '_relocations'] == (labels or '-')
+    assert not rows
 
     rom = (GAME / 'conker.us.bin').read_bytes()
     elf = (GAME / 'build/conker.us.elf').read_bytes()
@@ -84,7 +69,7 @@ def verify(tmp):
     streams = (struct.unpack('>172I', (tmp / 'original-target.bin').read_bytes()),
                tuple(bound_blob(raw, refs, target.SYMBOLS)),
                tuple(bound_blob(fitted, bindings, target.SYMBOLS)))
-    assert streams[0] == streams[2]
+    assert streams[0] == streams[1] == streams[2]
     with patch.object(guest, 'streams', return_value=streams):
         guest.main()
         caller.main()
