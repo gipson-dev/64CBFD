@@ -1,5 +1,10 @@
 # Working Notes
 
+## Game and Init source screen - 2027-01-02
+
+[Note 5465](WORKING_NOTES/5465-game-init-source-screen-20270102.md) compares 10,230 private variants across 302 routines.
+Seven label changes improved full-file comparisons. None matched directly.
+
 ## Horizontal camera radius - 2027-01-02
 
 [Note 5464](WORKING_NOTES/5464-game-camera-radius-20270102.md) removes 26 of 30 guard rows from func_1512C20C.
