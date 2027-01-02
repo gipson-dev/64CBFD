@@ -1,0 +1,12 @@
+function,edits,raw_overlap_sites,retail_overlap_sites,status
+func_1514470C,2,,,no direct overlap
+func_150C29F0,2,,,no direct overlap
+func_151B9690,2,,0x78 0x7c,overlap
+func_151C5280,2,,,no direct overlap
+func_150380C0,2,,,no direct overlap
+func_10008CE8,3,,,no direct overlap
+func_150311C4,5,,,no direct overlap
+func_1518A094,6,,,no direct overlap
+func_15095D34,6,0x218,,overlap
+func_1517FB9C,11,,,no direct overlap
+func_150EFEC8,63,,,address arithmetic

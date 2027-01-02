@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5504](WORKING_NOTES/5504-stack-overlap-20270102.md) checks stack overlap across eleven remaining candidates.
+
 [Note 5503](WORKING_NOTES/5503-clean-us-reproduction-20270102.md) verifies a clean build of 7562dfb85 against the complete US ROM and accounts for both ELF symbol-size changes.
 
 [Note 5502](WORKING_NOTES/5502-init-print-dispatch-20270102.md) removes 296 guards from Init print dispatch.
