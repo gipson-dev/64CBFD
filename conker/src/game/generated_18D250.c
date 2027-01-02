@@ -39,7 +39,7 @@ s32 func_1517EF00(s32);
 void func_1515FDA0(void *framebuffer) {
     u8 group;
     FrameEffectNode1515FDA0 *node;
-    s32 run;
+    u8 run;
     void **cursor;
 
     for (group = 0; group < 2; group++) {

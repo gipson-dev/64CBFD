@@ -228,7 +228,7 @@ s32 func_151B65D4(TrailOwner151B65D4 *owner) {
             owner->head++;
             if (owner->head == owner->capacity) owner->head = 0;
             owner->count++;
-            if (owner->tail == owner->head) {
+            if (owner->head == owner->tail) {
                 owner->tail++;
                 if (owner->tail == owner->capacity) owner->tail = 0;
                 owner->count--;

@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Framebuffer and trail guards - 2027-01-02
+
+[Note 5472](WORKING_NOTES/5472-game-effect-and-trail-guards-20270102.md) removes one guard each from func_1515FDA0 and func_151B65D4.
+Guard-free C remains at 5,192 of 5,919 (87.72%) with 66,044 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Radar register allocation - 2027-01-02
 
 [Note 5471](WORKING_NOTES/5471-game-radar-guard-removals-20270102.md) removes six of 77 guard rows from func_15093B58.
