@@ -38253,10 +38253,8 @@ generated_13D350,func_15111AF4,0x704,0x15180003,0x15380003,-,-,Preserve axis and
 generated_13D350,func_15111AF4,0x710,0x24090079,0x24080079,-,-,Preserve axis and face coordinate register assignment,,,false
 generated_13D350,func_15111AF4,0x74C,0x44883000,0x44893000,-,-,Preserve axis and face coordinate register assignment,,,false
 generated_13D350,func_15111AF4,0x7F0,0xAFA90030,0xAFA80030,-,-,Preserve axis and face coordinate register assignment,,,false
-game_16EE20,func_1514470C,0x2C0,0xE7A0002C,0xE7A00028,-,-,Move the two spherical sample spills down one word,,,false
-game_16EE20,func_1514470C,0x2C8,0xE7A00030,0xE7A0002C,-,-,Move the two spherical sample spills down one word,,,false
-game_16EE20,func_1514470C,0x2D4,0xC7A8002C,0xC7A80028,-,-,Move the two spherical sample spills down one word,,,false
-game_16EE20,func_1514470C,0x2D8,0xC7AA0030,0xC7AA002C,-,-,Move the two spherical sample spills down one word,,,false
+game_16EE20,func_1514470C,0x2C0,0xE7A00030,0xE7A00028,-,-,Keep the first spherical angle in its retail stack slot,,,false
+game_16EE20,func_1514470C,0x2D4,0xC7A80030,0xC7A80028,-,-,Keep the first spherical angle in its retail stack slot,,,false
 generated_6E770,func_150428D4,0x078,0x92420000,0x92440000,-,-,Keep the zero-extended byte in A0 and carry its copy in V0 through the control test,0x00801025,-,false
 generated_6E770,func_150428D4,0x088,0x10000082,0x10000081,-,-,Keep the zero-extended byte in A0 and carry its copy in V0 through the control test,,,false
 generated_6E770,func_150428D4,0x094,0x304400FF,0x00000000,-,-,Keep the zero-extended byte in A0 and carry its copy in V0 through the control test,,,false

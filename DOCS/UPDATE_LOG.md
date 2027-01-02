@@ -1,5 +1,11 @@
 # Update Log
 
+## Descriptor sampler angles - 2027-01-01
+
+[Note 5431](WORKING_NOTES/5431-game-descriptor-angles-20270101.md) reduces func_1514470C from four guards to two.
+Guard-free C remains at 5,171 of 5,919 (87.36%). The US ledger has
+66,427 rows across 748 functions.
+
 ## Strip attachment point count - 2027-01-01
 
 [Note 5430](WORKING_NOTES/5430-game-strip-attachment-20270101.md) reduces func_151AE0E4 from 49 guards to 33.

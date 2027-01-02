@@ -1299,8 +1299,8 @@ diskSampled:
         case 1: {
             vertex point;
             f32 radius;
-            f32 angle1;
             f32 angle0;
+            f32 angle1;
             angle0 = func_150ADA68();
             angle1 = func_150ADA68();
             radius = func_150ADA68();
