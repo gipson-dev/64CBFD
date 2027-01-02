@@ -2,6 +2,8 @@
 
 ## Actor byte selection - 2027-01-02
 
+[Note 5484](WORKING_NOTES/5484-register-source-screen-20270102.md) records four Game and Init register screens with no guard changes.
+
 [Note 5483](WORKING_NOTES/5483-game-actor-selection-direct-20270102.md) removes both guards from func_15075650 and adds
 a register ranking report. Guard-free C reaches 5,198 of 5,919 (87.82%)
 with 66,020 guard rows. Game has 4,567 guard-free functions and 679
