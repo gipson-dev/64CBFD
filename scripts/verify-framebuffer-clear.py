@@ -32,7 +32,8 @@ def compile_owner(tmp):
     with (GAME / 'retail_word_patches.us.csv').open() as stream:
         rows = [r for r in csv.DictReader(stream) if r['function'] == NAME]
     delta = {i for i in range(0, 256, 4) if raw[i:i+4] != fitted[i:i+4]}
-    assert len(rows) == len(delta) == 43 and delta == {int(r['offset'], 0) for r in rows}
+    assert len(rows) == len(delta) == 7 and delta == {int(r['offset'], 0) for r in rows}
+    assert delta == {0x18, 0x2C, 0x30, 0x34, 0x38, 0x6C, 0x74}
     return [struct.pack('>64I', *bound_blob(code, refs)) for code in (raw, fitted)]
 
 
@@ -71,6 +72,21 @@ def guest(code, init):
                 # Even a remainder store over the pointer must not redirect the bulk loop.
                 assert cpu.mem_read(0x2aaec, 2*count+2) == fill + b'ZZ'
 
+
+    # The first two pixels straddle the pointer slots. The second store
+    # redirects the next fill from 0x80100002 to 0x80110002.
+    cpu.mem_write(0x2aae8, struct.pack('>II', 0x8002AAEA, 0x80100002))
+    cpu.mem_write(0xbe620, struct.pack('>ii', 2, 1))
+    for addr in (0x100000, 0x110000):
+        cpu.mem_write(addr, b'Z' * 8)
+    for i, x in enumerate((128, 0, 64)):
+        cpu.reg_write(reg.UC_MIPS_REG_A0 + i, x)
+    cpu.reg_write(reg.UC_MIPS_REG_RA, 0x10001000)
+    cpu.emu_start(ENTRY, 0x10001000, count=124)
+    assert cpu.reg_read(reg.UC_MIPS_REG_PC) == 0x10001000
+    assert cpu.mem_read(0x2aaec, 4) == struct.pack('>I', 0x80110002)
+    assert cpu.mem_read(0x100000, 8) == b'Z' * 8
+    assert cpu.mem_read(0x110000, 8) == b'ZZ' + struct.pack('>HH', 0x8011, 0x8011) + b'ZZ'
 
     # Replay the video setup call, including its blue-channel delay slot.
     cpu.mem_write(0x10003a4c, init[0x2a4c:0x2a5c])
@@ -135,4 +151,4 @@ if __name__ == '__main__':
     assert init[0x2acc:0x2bd0] == fitted + bytes(4)
     for code in (raw, fitted):
         guest(code, init)
-    print('64 words, 43 guards, 209 cases per guest image, 52 native pairs per profile')
+    print('64 words, 7 guards, 210 cases per guest image, 52 native pairs per profile')

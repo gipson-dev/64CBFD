@@ -1,5 +1,11 @@
 # Update Log
 
+## Init framebuffer clear - 2027-01-01
+
+[Note 5449](WORKING_NOTES/5449-init-framebuffer-clear-20270101.md) reduces func_10003ACC from 43 guards to seven.
+Guard-free C remains at 5,181 of 5,919 (87.53%) with 66,258 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Line callback dispatcher - 2027-01-01
 
 [Note 5448](WORKING_NOTES/5448-game-line-dispatch-20270101.md) removes all 21 guards from func_1514C470.

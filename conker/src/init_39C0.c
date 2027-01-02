@@ -26,26 +26,28 @@ void func_100039C0(void) {
 
 /* Clear both video buffers to an opaque RGBA5551 color. */
 void func_10003ACC(s32 red, s32 green, s32 blue) {
-    s16 *framebuffer;
+    s16 *firstBuffer;
+    s16 *cursor;
     s32 pixelCount, byteCount, i;
 
     byteCount = (s32)((u32)D_800BE620 * (u32)D_800BE624 * 2u);
+    firstBuffer = (s16 *)D_8002AAE8[0];
     pixelCount = byteCount >> 1;
-    framebuffer = (s16 *)D_8002AAE8[0];
+    cursor = firstBuffer;
     i = 0;
-    if (framebuffer != NULL) {
+    if (cursor != NULL) {
         for (; i < pixelCount; i++) {
-            *framebuffer++ = (((u32)red << 8) & 0xF800) |
-                             (((u32)green << 3) & 0x07C0) |
-                             ((blue >> 2) & 0x003E) | 1;
+            *cursor++ = (((u32)red << 8) & 0xF800) |
+                         (((u32)green << 3) & 0x07C0) |
+                         ((blue >> 2) & 0x003E) | 1;
         }
 
         /* Snapshot the second buffer after filling the first. */
-        framebuffer = (s16 *)D_8002AAE8[1];
-        for (i = 0; i < (byteCount >> 1); i++) {
-            framebuffer[i] = (((u32)red << 8) & 0xF800) |
-                             (((u32)green << 3) & 0x07C0) |
-                             ((blue >> 2) & 0x003E) | 1;
+        cursor = (s16 *)D_8002AAE8[1];
+        for (i = 0; i < pixelCount; i++) {
+            cursor[i] = (((u32)red << 8) & 0xF800) |
+                         (((u32)green << 3) & 0x07C0) |
+                         ((blue >> 2) & 0x003E) | 1;
         }
     }
 }
