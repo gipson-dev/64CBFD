@@ -1,5 +1,11 @@
 # Working Notes
 
+## Extended resource lookup - 2027-01-01
+
+[Note 5437](WORKING_NOTES/5437-game-resource-id-20270101.md) reduces func_1513264C from two guards to one.
+Guard-free C stays at 5,173 of 5,919 (87.40%) with 66,421 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Inline owner identity - 2027-01-01
 
 [Note 5436](WORKING_NOTES/5436-game-inline-owner-20270101.md) removes the last guard from func_150AEDF8.

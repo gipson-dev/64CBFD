@@ -37660,7 +37660,6 @@ game_77AD0,func_1505528C,0x74C,0xC610001C,0xC60A001C,-,-,Normalize projectile mo
 game_77AD0,func_1505528C,0x758,0x4600810D,0x4600540D,-,-,Normalize projectile motion scheduling and register allocation,,,false
 game_77AD0,func_1505528C,0x75C,0x440B2000,0x440B8000,-,-,Normalize projectile motion scheduling and register allocation,,,false
 generated_15F680,func_1513264C,0x224,0x11640007,0x108B0007,-,-,Normalize shared resource lookup and state copy scheduling,,,false
-generated_15F680,func_1513264C,0x23C,0x5583FFFC,0x546CFFFC,-,-,Normalize shared resource lookup and state copy scheduling,,,false
 generated_58F80,func_1502F490,0x044,0x8FA40148,0x8FAF0148,-,-,Normalize joint triangle register allocation and vertex address scheduling,,,false
 generated_58F80,func_1502F490,0x050,0x00047880,0x000FC080,-,-,Normalize joint triangle register allocation and vertex address scheduling,,,false
 generated_58F80,func_1502F490,0x06C,0x01E47823,0x030FC023,-,-,Normalize joint triangle register allocation and vertex address scheduling,,,false

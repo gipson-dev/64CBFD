@@ -284,7 +284,8 @@ void *func_1513264C(u8 *descriptor, s32 resource, s32 value,
                 if (remaining <= 0) {
                     break;
                 }
-            } while (*(u16 *)(descriptor + 0x56) != node->id);
+                /* Reuse the later slot index for the ID difference to keep IDO's branch order. */
+            } while ((i = *(u16 *)(descriptor + 0x56) ^ node->id) != 0);
         }
         if (remaining <= 0) {
             func_15168A9C(result);

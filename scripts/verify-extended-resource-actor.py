@@ -23,14 +23,78 @@ def relocations(table, offset):
 
 
 def schedule(raw, refs):
-    """Check direct allocation setup and the two remaining ID comparisons."""
+    """Check direct allocation setup and the remaining initial ID comparison."""
     words = list(struct.unpack(">256I", raw))
     assert words[54:56] == [0x24040010, 0x24070001]
-    for i, expected in ((137, 0x11640007), (143, 0x5583FFFC)):
-        assert words[i] == expected
-        diff = ((words[i] >> 21) ^ (words[i] >> 16)) & 31
-        words[i] ^= (diff << 21) | (diff << 16)
+    assert words[143] == 0x546CFFFC
+    assert words[137] == 0x11640007
+    diff = ((words[137] >> 21) ^ (words[137] >> 16)) & 31
+    words[137] ^= (diff << 21) | (diff << 16)
     return struct.pack(">256I", *words), refs
+
+
+def check_lookup(code):
+    """Execute the lookup through its exit test with a controlled list head."""
+    from unicorn import Uc, UC_ARCH_MIPS, UC_MODE_BIG_ENDIAN, UC_MODE_MIPS32
+    from unicorn.mips_const import (UC_MIPS_REG_A0, UC_MIPS_REG_A1, UC_MIPS_REG_A3,
+                                    UC_MIPS_REG_PC, UC_MIPS_REG_V0)
+
+    cpu = Uc(UC_ARCH_MIPS, UC_MODE_BIG_ENDIAN | UC_MODE_MIPS32)
+    cpu.mem_map(0x10000, 0x30000)
+    start, head, nodes = 0x10000, 0x20000, 0x30000
+    cpu.mem_write(start, code[133*4:145*4])
+    cpu.mem_write(head, struct.pack(">I", nodes))
+    for n in range(100):
+        cpu.mem_write(nodes + 16*n + 4, struct.pack(">I", nodes + 16*((n+1) % 100)))
+    for key in (0, 1, 0x7FFF, 0x8000, 0xFFFF):
+        for n in range(100):
+            cpu.mem_write(nodes + 16*n + 12, struct.pack(">H", key ^ 1))
+        for distance in range(101):
+            if distance < 100:
+                cpu.mem_write(nodes + 16*distance + 12, struct.pack(">H", key))
+            cpu.reg_write(UC_MIPS_REG_A0, key)
+            cpu.reg_write(UC_MIPS_REG_A1, head)
+            cpu.emu_start(start, start+48, count=800)
+            assert cpu.reg_read(UC_MIPS_REG_PC) == start+48
+            assert cpu.reg_read(UC_MIPS_REG_A3) == nodes + 16*(distance % 100)
+            assert cpu.reg_read(UC_MIPS_REG_V0) == 100-distance
+            if distance < 100:
+                cpu.mem_write(nodes + 16*distance + 12, struct.pack(">H", key ^ 1))
+
+
+def check_native(tmp):
+    text = (GAME / 'src/game/generated_15F680.c').read_text()
+    start = text.index('s32 remaining = 100;', text.index('void *func_1513264C('))
+    lookup = text[start:text.index('\n        if (remaining <= 0)', start)]
+    program = """
+#include <stdint.h>
+typedef uint16_t u16;
+typedef int32_t s32;
+typedef struct Node { struct Node *next; u16 id; } Node;
+int main(void) {
+    Node nodes[100], *node, *D_800DC460 = nodes;
+    u16 keys[] = {0, 1, 32767, 32768, 65535}, storage[44];
+    unsigned char *descriptor = (unsigned char *)storage;
+    int i;
+    for (int k = 0; k < 5; ++k) {
+        storage[43] = keys[k];
+        for (int d = 0; d <= 100; ++d) {
+            for (int j = 0; j < 100; ++j) {
+                nodes[j].next = &nodes[(j + 1) % 100];
+                nodes[j].id = keys[k] ^ (j != d);
+            }
+            @lookup
+            if (remaining != 100 - d || node != &nodes[d % 100]) return 1;
+        }
+    }
+    return 0;
+}
+"""
+    for opt in ('-O0', '-O2', '-O3'):
+        exe = tmp / 'lookup'
+        subprocess.run(['gcc', opt, '-x', 'c', '-', '-o', exe], text=True,
+                       input=program.replace('@lookup', lookup), check=True)
+        subprocess.run([exe], timeout=5, check=True)
 
 
 def verify(tmp):
@@ -42,12 +106,16 @@ def verify(tmp):
     raw, refs = payload(obj, NAME)
     fitted, bindings = payload(GAME / OWNER, NAME)
     assert len(raw) == len(fitted) == 1024 and len(refs) == len(bindings) == 37
+    check_lookup(raw)
+    check_lookup(fitted)
+    check_native(tmp)
+    print("505 lookup cases per MIPS stream and native profile")
     assert schedule(raw, refs) == (fitted, bindings)
     assert sorted(refs.values()) == sorted(bindings.values())
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [row for row in csv.DictReader(stream) if row["function"] == NAME]
     offsets = [i for i in range(0, 1024, 4) if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert len(offsets) == 2 and offsets == [int(row["offset"], 0) for row in rows]
+    assert offsets == [0x224] and offsets == [int(row["offset"], 0) for row in rows]
     for i, row in zip(offsets, rows):
         assert row["filename"] == "generated_15F680"
         assert row["expected_relocations"] == relocations(refs, i)
@@ -69,7 +137,7 @@ def verify(tmp):
     for i in sites:
         caller = elf_slot_offset(elf, 0x15000000 + i - 0x2D4B0, 8)
         assert elf[caller:caller+8] == image[i:i+8]
-    print("256 words verified, 2 guards, 26 calls and delay slots")
+    print("256 words verified, 1 guard, 26 calls and delay slots")
 
 
 if __name__ == "__main__":
