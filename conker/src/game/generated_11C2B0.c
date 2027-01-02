@@ -494,16 +494,20 @@ s32 func_150EFA4C(u8 *effect) {
             *(f32 *)(effect + 0x4C) -= *(f32 *)(effect + 0x34);
             *(f32 *)(effect + 0x50) -= *(f32 *)(effect + 0x38);
             effect[0x1C] |= 2;
-            /* IDO folds this boundary into the return branch's delay slot. */
+            /* Keep each exit separate so IDO schedules its own return value. */
             goto attachmentUpdated;
 attachmentUpdated:
             return 1;
         } else {
             effect[0x1C] &= ~2;
+            goto missingAttachmentMatrix;
+missingAttachmentMatrix:
             return 1;
         }
     } else {
         effect[0x1C] &= ~2;
+        goto attachmentDisabled;
+attachmentDisabled:
         return 1;
     }
 }

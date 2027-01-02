@@ -1,5 +1,11 @@
 # Working Notes
 
+## Attachment callback exits - 2027-01-02
+
+[Note 5466](WORKING_NOTES/5466-game-attachment-delta-20270102.md) removes two of 29 guard rows from func_150EFA4C.
+Guard-free C remains at 5,192 of 5,919 (87.72%) with 66,058 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Game and Init source screen - 2027-01-02
 
 [Note 5465](WORKING_NOTES/5465-game-init-source-screen-20270102.md) compares 10,230 private variants across 302 routines.

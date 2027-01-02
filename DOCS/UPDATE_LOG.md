@@ -1,5 +1,11 @@
 # Update Log
 
+## Attachment callback exits - 2027-01-02
+
+[Note 5466](WORKING_NOTES/5466-game-attachment-delta-20270102.md) removes two of 29 guard rows from func_150EFA4C.
+Guard-free C remains at 5,192 of 5,919 (87.72%) with 66,058 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Horizontal camera radius - 2027-01-02
 
 [Note 5464](WORKING_NOTES/5464-game-camera-radius-20270102.md) removes 26 of 30 guard rows from func_1512C20C.

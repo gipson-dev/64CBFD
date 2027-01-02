@@ -15203,13 +15203,11 @@ generated_11C2B0,func_150EFA4C,0xe0,0x90EA001C,0x90ED001C,-,-,Normalize attachme
 generated_11C2B0,func_150EFA4C,0xec,0x354B0002,0x35AC0002,-,-,Normalize attachment callback register roles and independent schedule,,,false
 generated_11C2B0,func_150EFA4C,0xf0,0xA0EB001C,0xA0EC001C,-,-,Normalize attachment callback register roles and independent schedule,,,false
 generated_11C2B0,func_150EFA4C,0x100,0x90EC001C,0x90EE001C,-,-,Normalize attachment callback register roles and independent schedule,,,false
-generated_11C2B0,func_150EFA4C,0x104,0x24020001,0x31CFFFFD,-,-,Normalize attachment callback register roles and independent schedule,,,false
-generated_11C2B0,func_150EFA4C,0x108,0x318DFFFD,0xA0EF001C,-,-,Normalize attachment callback register roles and independent schedule,,,false
-generated_11C2B0,func_150EFA4C,0x110,0xA0ED001C,0x24020001,-,-,Normalize attachment callback register roles and independent schedule,,,false
+generated_11C2B0,func_150EFA4C,0x104,0x318DFFFD,0x31CFFFFD,-,-,Normalize attachment callback register roles and independent schedule,,,false
+generated_11C2B0,func_150EFA4C,0x108,0xA0ED001C,0xA0EF001C,-,-,Normalize attachment callback register roles and independent schedule,,,false
 generated_11C2B0,func_150EFA4C,0x114,0x90EE001C,0x90F8001C,-,-,Normalize attachment callback register roles and independent schedule,,,false
-generated_11C2B0,func_150EFA4C,0x118,0x24020001,0x330AFFFD,-,-,Normalize attachment callback register roles and independent schedule,,,false
-generated_11C2B0,func_150EFA4C,0x11c,0x31CFFFFD,0xA0EA001C,-,-,Normalize attachment callback register roles and independent schedule,,,false
-generated_11C2B0,func_150EFA4C,0x120,0xA0EF001C,0x24020001,-,-,Normalize attachment callback register roles and independent schedule,,,false
+generated_11C2B0,func_150EFA4C,0x118,0x31CFFFFD,0x330AFFFD,-,-,Normalize attachment callback register roles and independent schedule,,,false
+generated_11C2B0,func_150EFA4C,0x11c,0xA0EF001C,0xA0EA001C,-,-,Normalize attachment callback register roles and independent schedule,,,false
 generated_F2820,func_150C5568,0xd0,0x460A0032,0x46005032,-,-,Preserve type 46 distance comparison operand order,,,false
 generated_F2820,func_150C5568,0xe4,0x46101032,0x46028032,-,-,Preserve type 46 distance comparison operand order,,,false
 generated_F2820,func_150C5568,0xf4,0x46126032,0x460C9032,-,-,Preserve type 46 distance comparison operand order,,,false
