@@ -1,5 +1,11 @@
 # Update Log
 
+## Radial callback dispatcher - 2027-01-01
+
+[Note 5447](WORKING_NOTES/5447-game-radial-dispatch-20270101.md) removes all 17 guards from func_1514C2F0.
+Guard-free C reached 5,180 of 5,919 (87.51%) with 66,315 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Owner burst emitter - 2027-01-01
 
 [Note 5446](WORKING_NOTES/5446-game-owner-burst-20270101.md) reduces func_150F2D14 from 20 guards to 13.

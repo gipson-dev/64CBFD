@@ -15666,23 +15666,6 @@ game_2DDF0,func_15000940,0x13C,0x25EF0000,0x24420003,R_MIPS_LO16:D_800D9EC4,-,"N
 game_2DDF0,func_15000940,0x148,0x254A0003,0x24A50003,-,-,"Normalize closed palette cursor register roles, invariant end addresses and equivalent pointer-update schedule",,,false
 game_2DDF0,func_15000940,0x14C,0x144FFFDA,0x1457FFDE,-,-,"Normalize closed palette cursor register roles, invariant end addresses and equivalent pointer-update schedule",,,false
 game_2DDF0,func_15000940,0x150,0x24E70003,0x24C60003,-,-,"Normalize closed palette cursor register roles, invariant end addresses and equivalent pointer-update schedule",,,false
-generated_176A00,func_1514C2F0,0x4,0xF7B80058,0xF7BC0068,-,-,Normalize radial callback saved-float and loop temporary register roles,,,false
-generated_176A00,func_1514C2F0,0x14,0xF7BC0068,0xF7BA0060,-,-,Normalize radial callback saved-float and loop temporary register roles,,,false
-generated_176A00,func_1514C2F0,0x18,0xF7BA0060,0xF7B80058,-,-,Normalize radial callback saved-float and loop temporary register roles,,,false
-generated_176A00,func_1514C2F0,0x20,0x4486C000,0x4486E000,-,-,Normalize radial callback saved-float and loop temporary register roles,,,false
-generated_176A00,func_1514C2F0,0x24,0x46006686,0x46007606,-,-,Normalize radial callback saved-float and loop temporary register roles,,,false
-generated_176A00,func_1514C2F0,0x28,0x46007706,0x46006686,-,-,Normalize radial callback saved-float and loop temporary register roles,,,false
-generated_176A00,func_1514C2F0,0xC8,0x46182080,0x461C2080,-,-,Normalize radial callback saved-float and loop temporary register roles,,,false
-generated_176A00,func_1514C2F0,0xD0,0x4407E000,0x4407C000,-,-,Normalize radial callback saved-float and loop temporary register roles,,,false
-generated_176A00,func_1514C2F0,0xDC,0xE7BC0018,0xE7B80018,-,-,Normalize radial callback saved-float and loop temporary register roles,,,false
-generated_176A00,func_1514C2F0,0xE0,0xE7B8001C,0xE7BC001C,-,-,Normalize radial callback saved-float and loop temporary register roles,,,false
-generated_176A00,func_1514C2F0,0xE4,0xAFB00020,0xAFB20020,-,-,Normalize radial callback saved-float and loop temporary register roles,,,false
-generated_176A00,func_1514C2F0,0x114,0x83A900B7,0x83AB00B7,-,-,Normalize radial callback saved-float and loop temporary register roles,,,false
-generated_176A00,func_1514C2F0,0x11C,0x00115C00,0x00114C00,-,-,Normalize radial callback saved-float and loop temporary register roles,,,false
-generated_176A00,func_1514C2F0,0x120,0x000B8C03,0x00098C03,-,-,Normalize radial callback saved-float and loop temporary register roles,,,false
-generated_176A00,func_1514C2F0,0x124,0x02498021,0x024B8021,-,-,Normalize radial callback saved-float and loop temporary register roles,,,false
-generated_176A00,func_1514C2F0,0x128,0x320A00FF,0x320C00FF,-,-,Normalize radial callback saved-float and loop temporary register roles,,,false
-generated_176A00,func_1514C2F0,0x134,0x01408025,0x01808025,-,-,Normalize radial callback saved-float and loop temporary register roles,,,false
 generated_1B74A0,func_1518A094,0x028,0xAFA30038,0xAFA3003C,-,-,Move attachment context saves and reloads from sp+0x38 to sp+0x3C,,,false
 generated_1B74A0,func_1518A094,0x02C,0x8FA30038,0x8FA3003C,-,-,Move attachment context saves and reloads from sp+0x38 to sp+0x3C,,,false
 generated_1B74A0,func_1518A094,0x08C,0xAFA30038,0xAFA3003C,-,-,Move attachment context saves and reloads from sp+0x38 to sp+0x3C,,,false
