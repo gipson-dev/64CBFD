@@ -111,7 +111,8 @@ void _start(void) {
     with tempfile.TemporaryDirectory() as tmp:
         exe = Path(tmp)/"check"
         for opt in ("-O0", "-O2", "-O3"):
-            for code, expected in ((body, 0), (body.replace("|= 8", "|= 4"), 2),
+            for code, expected in ((body, 0),
+                                   (body.replace(" ^ current", " | current"), 2), (body.replace("|= 8", "|= 4"), 2),
                                    (body.replace("pair[9]", "pair[8]"), 2),
                                    (body.replace("command == 0x2D", "command == 0x2E"), 2)):
                 subprocess.run([*native_command(opt), "-fno-strict-aliasing", "-mstackrealign",
@@ -151,14 +152,15 @@ def verify():
     fitted, bindings = payload(GAME / "build" / (SOURCE + ".o"), NAME)
     assert not refs and not bindings and fitted == slot and len(raw) == len(slot)
     changes = [i for i in range(0, 144, 4) if raw[i:i+4] != fitted[i:i+4]]
-    assert changes == [24, 32, 116] and changes == [int(row["offset"], 0) for row in guards]
+    assert raw[116:120] == slot[116:120] == bytes.fromhex("15670004")
+    assert changes == [24, 32] and changes == [int(row["offset"], 0) for row in guards]
     for row, offset in zip(guards, changes):
         assert int(row["expected"], 0) == struct.unpack_from(">I", raw, offset)[0]
         assert int(row["replacement"], 0) == struct.unpack_from(">I", slot, offset)[0]
         assert not row["insert_after"] and row["omit"] == "false"
     assert guest(slot) == guest(raw) == 12288
     native((GAME / SOURCE).read_text())
-    print("12,288 cases each for retail, raw and three native profiles. Three controls rejected.")
+    print("12,288 cases each for retail, raw and three native profiles. Four controls rejected.")
 
 
 if __name__ == "__main__":

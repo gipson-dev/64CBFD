@@ -439,7 +439,8 @@ cleared:
             link[4] = pair[9];
             return;
         }
-        if (*(s32 *)(pair + 4) == current) {
+        /* The old endpoint is dead after this XOR equality test. */
+        if ((current = *(s32 *)(pair + 4) ^ current) == 0) {
             *(u32 *)link = first;
             link[4] = pair[8];
         }

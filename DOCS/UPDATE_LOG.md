@@ -1,5 +1,11 @@
 # Update Log
 
+## Linked endpoint comparison - 2027-01-01
+
+[Note 5439](WORKING_NOTES/5439-game-linked-endpoint-20270101.md) reduces func_151B70B4 from three guards to two.
+Guard-free C remains at 5,174 of 5,919 (87.41%) with 66,419 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Extended resource actor - 2027-01-01
 
 [Note 5438](WORKING_NOTES/5438-game-resource-direct-20270101.md) removes the last guard from func_1513264C.
