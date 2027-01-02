@@ -1700,6 +1700,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E73B0.c.o: private RETAIL_LITERAL_bound_
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E73B0.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E73B0.c.o: private RETAIL_LITERAL_impact_spread := D_800AA7F4
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E73B0.c.o: $(SRC_DIR)/game/bound_quad.c include/game/bound_quad.h ../scripts/verify-game-math-pools.py $(SRC_DIR)/game/impact_spread.c include/game/impact.h include/game/trail.h
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E37D0.c.o: private RETAIL_RODATA_SYMBOL := D_800AA470
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E73B0.c.o: RETAIL_RODATA_SYMBOL := D_800AA914
 # The surface trace advances 0.1f beyond each crossing.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1ED0F0.c.o: RETAIL_RODATA_SYMBOL := D_800AA9C4

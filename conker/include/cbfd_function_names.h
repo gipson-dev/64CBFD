@@ -253,6 +253,7 @@
 #define func_150F1170 emitSourceTrailParticles
 #define func_151BC64C updateTimedRingEntries
 #define func_151CD674 integrateMotionRing
+#define func_151B6420 updateTrailDistanceFade
 #define func_151D792C updateActorTrailMotion
 #define func_151D7A38 sampleActorTrail
 #define func_151D7CD0 shapeActorTrail

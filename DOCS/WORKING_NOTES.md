@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5521](WORKING_NOTES/5521-game-trail-fade-20270102.md) removes five guards from the Game trail fade routine.
+
 [Note 5519](WORKING_NOTES/5519-game-motion-ring-20270102.md) removes 50 guards from the Game motion integrator.
 
 [Note 5517](WORKING_NOTES/5517-game-timed-ring-20270102.md) removes 29 guards from the Game ring updater.

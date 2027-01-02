@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Trail distance fade - 2027-01-02
+
+[Note 5521](WORKING_NOTES/5521-game-trail-fade-20270102.md) removes five guards from the Game trail fade routine.
+Direct matches reached 5,218 of 5,919 (88.16%). Game has 4,583 direct and 663 guarded routines. The ledger contains 64,907 rows. All linked functions and the US ROM match.
+
 ## Motion ring integration - 2027-01-02
 
 [Note 5519](WORKING_NOTES/5519-game-motion-ring-20270102.md) removes 50 guards from the Game motion integrator.

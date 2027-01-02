@@ -93,6 +93,13 @@ typedef struct {
 extern f32 D_800BE9A4;
 extern f32 D_800AA470;
 
+/* IDO emits the retail scale (0x3EFCED92) in the trail literal pool. */
+#if defined(__sgi) && !defined(__GNUC__)
+#define TRAIL_FADE_SCALE 0.49400001764f
+#else
+#define TRAIL_FADE_SCALE D_800AA470
+#endif
+
 /* Age the trail ring, fade its retained points, and copy its oldest position. */
 s32 func_151B6420(TrailFadeOwner151B6420 *owner) {
     TrailFadeRecord151B6420 *records = owner->records;
@@ -100,7 +107,7 @@ s32 func_151B6420(TrailFadeOwner151B6420 *owner) {
     s32 index;
     s32 opacity;
     f32 oldestDistance;
-    f32 factor;
+    f32 distanceDelta;
 
     if (owner->count < 2 && (owner->flags & 8)) return 0;
     index = owner->head;
@@ -120,10 +127,10 @@ s32 func_151B6420(TrailFadeOwner151B6420 *owner) {
     if (owner->count > 0) {
         oldestDistance = records[owner->tail].distance;
         index = owner->tail;
-        factor = D_800AA470;
         do {
             record = &records[index];
-            opacity = (record->distance - oldestDistance) * factor;
+            distanceDelta = record->distance - oldestDistance;
+            opacity = distanceDelta * TRAIL_FADE_SCALE;
             if (opacity > 155) record->opacity = 155;
             else record->opacity = opacity;
             index++;
@@ -138,6 +145,7 @@ s32 func_151B6420(TrailFadeOwner151B6420 *owner) {
     }
     return 1;
 }
+#undef TRAIL_FADE_SCALE
 
 
 
