@@ -717,15 +717,6 @@ void func_150CA150(struct127 *actor) {
     u32 *end;
     RingDescriptor150C88D0 ring;
     f32 forwardZ;
-    s32 pad;
-    GroundTile tile;
-    f32 size, forwardX, distance;
-    u8 angle;
-    f32 cosine, sine;
-    f32 backZ, backX;
-    GroundColor colors[4];
-    s16 duration;
-    u8 tint[3];
 
     hit = 0;
     if (actor == NULL) return;
@@ -754,83 +745,103 @@ void func_150CA150(struct127 *actor) {
     b = blue;
     func_151D5404(&point, 500.0f, 5000.0f, 0.0002f, 12, 15, 255, 0);
     ringSpan = D_800A05A0;
-    ring.growth = D_800A05A4;
-    ring.point = point;
-    ring.active = 1;
-    ring.finish = -1;
-    ring.count = 13;
-    ring.lifetime = 101;
-    ring.fadeStart = 88;
-    ring.fadeIn = ringSpan / (ring.lifetime - ring.fadeStart);
-    ring.fadeEnd = 19;
-    ring.fadeOut = ringSpan / ring.fadeEnd;
-    ring.emissionRate = D_800A05A8;
-    ring.emission = 1;
-    ring.update = 0;
-    func_150C88D0(&ring, 0, 255, 1);
-    if (!hit) return;
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Finish the span load before taking the descriptor address. */
+setupGroundRing:
+#endif
+    {
+        RingDescriptor150C88D0 *desc;
 
-    angle = -64 - (actor->unk7A >> 8);
-    sine = func_151423D8(angle);
-    cosine = func_151423D8(angle - 64);
-    size = distance = (func_150ADA68() * 96.0f + 352.0f) * 0.5f;
-    tile.kind = 0x701;
-    func_150ADA20();
-    tile.flags = 0x408;
-    tile.field08 = 0;
-    tile.field0C = 0;
-    tile.color[0] = (u32)func_150ADA20() % 41 + 180;
-    tile.color[1] = 255;
-    tile.color[2] = 255;
-    tile.color[3] = 255;
-    tile.color[4] = 255;
-    tile.color[5] = 255;
-    tile.color[6] = 0;
-    tile.mode = 0x260001;
-    tile.color[7] = 6;
-    colors[0].red = r;
-    colors[0].green = g;
-    colors[0].blue = b;
-    colors[0].alpha = 255;
-    colors[0].pad = 0;
-    colors[1].red = r;
-    colors[1].green = g;
-    colors[1].blue = b;
-    colors[1].alpha = 255;
-    colors[1].pad = 0;
-    colors[2].red = r;
-    colors[2].green = g;
-    colors[2].blue = b;
-    colors[2].alpha = 255;
-    colors[2].pad = 0;
-    colors[3].red = r;
-    colors[3].green = g;
-    colors[3].blue = b;
-    colors[3].alpha = 255;
-    colors[3].pad = 0;
-    forwardX = distance * sine;
-    forwardZ = distance * cosine;
-    tile.id = 81;
-    func_1513C5B0(&tile, colors, 12, 0, (forwardX + point.unk0) - forwardZ, point.unk4 + 10.0f,
-                  forwardX + point.unk8 + forwardZ, size, size, angle, 0, 0, 255, 0);
-    tile.id = 82;
-    backZ = -1.0f * distance * cosine;
-    backX = -1.0f * distance * sine;
-    func_1513C5B0(&tile, colors, 12, 0, (forwardX + point.unk0) - backZ, point.unk4 + 10.0f,
-                  backX + point.unk8 + forwardZ, size, size, angle, 0, 0, 255, 0);
-    tile.id = 83;
-    func_1513C5B0(&tile, colors, 12, 0, (backX + point.unk0) - forwardZ, point.unk4 + 10.0f,
-                  forwardX + point.unk8 + backZ, size, size, angle, 0, 0, 255, 0);
-    tile.id = 84;
-    func_1513C5B0(&tile, colors, 12, 0, (backX + point.unk0) - backZ, point.unk4 + 10.0f,
-                  backX + point.unk8 + backZ, size, size, angle, 0, 0, 255, 0);
-    func_150CA930(&point);
-    duration = (u32)func_150ADA20() % 21 + 10;
-    tint[0] = r;
-    tint[1] = g;
-    tint[2] = b;
-    func_1514C678(point.unk0, point.unk4, point.unk8, func_150ADA68() * 81.0f + 150.0f,
-                  0, 255, duration, 20, 0, 0.0f, tint, 255);
+        desc = &ring;
+        desc->point = point;
+        desc->growth = D_800A05A4;
+        desc->active = 1;
+        desc->finish = -1;
+        desc->count = 13;
+        desc->lifetime = 101;
+        desc->fadeStart = 88;
+        desc->fadeIn = ringSpan / (desc->lifetime - desc->fadeStart);
+        desc->fadeEnd = 19;
+        desc->fadeOut = ringSpan / desc->fadeEnd;
+        desc->emissionRate = D_800A05A8;
+        desc->emission = 1;
+        desc->update = 0;
+        func_150C88D0(desc, 0, 255, 1);
+    }
+
+    if (!hit) return;
+    {
+        GroundTile tile;
+        f32 size, forwardX, distance;
+        u8 angle;
+        f32 cosine, sine;
+        f32 backZ, backX;
+        GroundColor colors[4];
+        s16 duration;
+        u8 tint[3];
+
+        angle = -64 - (actor->unk7A >> 8);
+        sine = func_151423D8(angle);
+        cosine = func_151423D8(angle - 64);
+        size = distance = (func_150ADA68() * 96.0f + 352.0f) * 0.5f;
+        tile.kind = 0x701;
+        func_150ADA20();
+        tile.flags = 0x408;
+        tile.field08 = 0;
+        tile.field0C = 0;
+        tile.color[0] = (u32)func_150ADA20() % 41 + 180;
+        tile.color[1] = 255;
+        tile.color[2] = 255;
+        tile.color[3] = 255;
+        tile.color[4] = 255;
+        tile.color[5] = 255;
+        tile.color[6] = 0;
+        tile.mode = 0x260001;
+        tile.color[7] = 6;
+        colors[0].red = r;
+        colors[0].green = g;
+        colors[0].blue = b;
+        colors[0].alpha = 255;
+        colors[0].pad = 0;
+        colors[1].red = r;
+        colors[1].green = g;
+        colors[1].blue = b;
+        colors[1].alpha = 255;
+        colors[1].pad = 0;
+        colors[2].red = r;
+        colors[2].green = g;
+        colors[2].blue = b;
+        colors[2].alpha = 255;
+        colors[2].pad = 0;
+        colors[3].red = r;
+        colors[3].green = g;
+        colors[3].blue = b;
+        colors[3].alpha = 255;
+        colors[3].pad = 0;
+        forwardX = distance * sine;
+        forwardZ = distance * cosine;
+        tile.id = 81;
+        func_1513C5B0(&tile, colors, 12, 0, (forwardX + point.unk0) - forwardZ, point.unk4 + 10.0f,
+                      forwardX + point.unk8 + forwardZ, size, size, angle, 0, 0, 255, 0);
+        tile.id = 82;
+        backZ = -1.0f * distance * cosine;
+        backX = -1.0f * distance * sine;
+        func_1513C5B0(&tile, colors, 12, 0, (forwardX + point.unk0) - backZ, point.unk4 + 10.0f,
+                      backX + point.unk8 + forwardZ, size, size, angle, 0, 0, 255, 0);
+        tile.id = 83;
+        func_1513C5B0(&tile, colors, 12, 0, (backX + point.unk0) - forwardZ, point.unk4 + 10.0f,
+                      forwardX + point.unk8 + backZ, size, size, angle, 0, 0, 255, 0);
+        tile.id = 84;
+        func_1513C5B0(&tile, colors, 12, 0, (backX + point.unk0) - backZ, point.unk4 + 10.0f,
+                      backX + point.unk8 + backZ, size, size, angle, 0, 0, 255, 0);
+        func_150CA930(&point);
+        duration = (u32)func_150ADA20() % 21 + 10;
+        tint[0] = r;
+        tint[1] = g;
+        tint[2] = b;
+        func_1514C678(point.unk0, point.unk4, point.unk8, func_150ADA68() * 81.0f + 150.0f,
+                      0, 255, duration, 20, 0, 0.0f, tint, 255);
+    }
 }
 
 #include "structs.h"

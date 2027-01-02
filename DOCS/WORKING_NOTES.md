@@ -1,5 +1,11 @@
 # Working Notes
 
+## Ground ring and tile emission - 2027-01-01
+
+[Note 5456](WORKING_NOTES/5456-game-ground-ring-20270101.md) removes all 20 guards from func_150CA150.
+Guard-free C reached 5,185 of 5,919 (87.60%) with 66,167 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Channel cursor and Game register lifetimes - 2027-01-01
 
 [Note 5455](WORKING_NOTES/5455-init-cursor-and-game-lifetimes-20270101.md) records source experiments on four guarded routines.

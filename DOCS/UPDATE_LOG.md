@@ -1,5 +1,11 @@
 # Update Log
 
+## Ground ring and tile emission - 2027-01-01
+
+[Note 5456](WORKING_NOTES/5456-game-ground-ring-20270101.md) removes all 20 guards from func_150CA150.
+Guard-free C reached 5,185 of 5,919 (87.60%) with 66,167 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Stage threshold factory - 2027-01-01
 
 [Note 5453](WORKING_NOTES/5453-game-stage-threshold-20270101.md) removes all 23 guards from func_1516295C.
