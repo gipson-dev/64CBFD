@@ -1,5 +1,11 @@
 # Update Log
 
+## Assembly review - 2027-01-01
+
+[Note 5434](WORKING_NOTES/5434-assembly-stack-review-20270101.md) reviews all 132 assembly entries. The inventory
+keeps 36 required and 96 otherwise retained. Guard-free C remains
+at 5,171 of 5,919 (87.36%).
+
 ## Independent clean US build - 2027-01-01
 
 [Note 5433](WORKING_NOTES/5433-clean-us-reproduction-20270101.md) confirms a fresh build of 9306f24f3 matched the
