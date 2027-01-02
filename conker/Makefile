@@ -64,7 +64,7 @@ RADIAL_LITERAL_UNITS := radial_spray effect_payload
 RADIAL_LITERAL_SOURCES := $(addprefix $(SRC_DIR)/game/,$(addsuffix .c,$(RADIAL_LITERAL_UNITS)))
 EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/paired_oscillations.c \
                           $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game/surface_emitter.c \
-                          $(SRC_DIR)/game/motion_sampler.c $(SRC_DIR)/game/height_fade.c $(SRC_DIR)/game/ground_emitter.c $(SRC_DIR)/game/child_emission.c $(SRC_DIR)/game/weighted_event.c $(SRC_DIR)/game/weighted_emitter.c $(SRC_DIR)/game/point_particle.c \
+                          $(SRC_DIR)/game/motion_sampler.c $(SRC_DIR)/game/height_fade.c $(SRC_DIR)/game/ground_emitter.c $(SRC_DIR)/game/child_emission.c $(SRC_DIR)/game/weighted_event.c $(SRC_DIR)/game/weighted_emitter.c $(SRC_DIR)/game/point_particle.c $(SRC_DIR)/game/semicircle_spray.c \
                           $(SRC_DIR)/game/owner_mode.c $(SRC_DIR)/game/surface_effect.c $(SRC_DIR)/game/ground_contact_effect.c $(SRC_DIR)/game/paired_owner_effects.c $(SRC_DIR)/game/extended_owner_packet.c $(SRC_DIR)/game/owner_position_effect.c $(SRC_DIR)/game/actor_trail_effect.c $(SRC_DIR)/game/actor_trail_player_effect.c $(SRC_DIR)/game/actor_reaction.c $(SRC_DIR)/game/actor_preset.c \
                           $(SRC_DIR)/game/viewport_renderer.c $(SRC_DIR)/game/six_point_trail.c $(SRC_DIR)/game/timed_oscillation.c \
                           $(SRC_DIR)/game/resource_matrix.c $(SRC_DIR)/game/resource_effect_pair.c \
@@ -627,6 +627,10 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1AC2F0.c.o: RETAIL_RODATA_SYMBOL := D_800
 # The preset classifiers use four contiguous original jump tables.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_175250.c.o: private RETAIL_PAIRED_FUNCTION := func_15147EB8
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_175250.c.o: private RETAIL_PAIR_FLAGS := -Wo,-nordstore
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1BA1D0.c.o: private RETAIL_LITERAL_UNITS := semicircle_spray
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1BA1D0.c.o: private RETAIL_LITERAL_semicircle_spray := D_800A7450
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1BA1D0.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1BA1D0.c.o: $(SRC_DIR)/game/semicircle_spray.c ../scripts/verify-game-math-pools.py include/structs.h
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1BA1D0.c.o: private RETAIL_PAIRED_FUNCTION := func_151918BC
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1BA1D0.c.o: private RETAIL_PAIR_FLAGS := -Wo,-nordstore
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1BA1D0.c.o: private RETAIL_BRANCH_FUNCTION := func_151904BC

@@ -1,5 +1,11 @@
 # Update Log
 
+## Semicircle spray - 2027-01-02
+
+[Note 5462](WORKING_NOTES/5462-game-semicircle-spray-20270102.md) removes all 17 guards from func_1518CD20.
+Guard-free C reached 5,191 of 5,919 (87.70%) with 66,095 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Cash model and label - 2027-01-02
 
 [Note 5461](WORKING_NOTES/5461-game-cash-model-label-20270102.md) removes all nine guards from func_151D6BFC.

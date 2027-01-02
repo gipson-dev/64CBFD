@@ -139,6 +139,7 @@ def check_pool(obj, value, entry, size):
         0x150F4570: (328, 332), 0x151B6254: (4, 8), 0x151B9690: (64, 88), 0x15187D6C: (12, 28), 0x150F0A24: (4, 8), 0x150F695C: (124, 128), 0x1514EECC: (160, 168), 0x1519F4F0: (112, 128), 0x151AE984: (4, 16), 0x151AF388: (4, 16), 0x151B50F4: (4, 16),
     }.get(entry, (0, 4))
     pairs = {
+        0x1518CD20: [(256, 260), (424, 428), (432, 436), (596, 664)],
         0x15139D74: PART_RELOCS,
         0x1513A6E0: PART_RELOCS,
         0x1513ABB8: [(hi + 12, lo + 12) for hi, lo in PART_RELOCS],
@@ -238,6 +239,7 @@ def check_bindings(owner, args):
                "game_16DC80.c.o.compact": [("primary", "D_800A51F8", 0.0001, 0x151408A4, 2304)],
                "generated_1E73B0.c.o.compact": [("primary", "D_800AA914", 0.30100003, 0x151BF340, 1244),
                                                ("bound_quad", "D_800AA8A4", 0.650000036, 0x151BE210, 680)],
+               "generated_1BA1D0.c.o.compact": [("semicircle_spray", "D_800A7450", (3.1415927, 1.040569, 0.853381, 0.001), 0x1518CD20, 1184)],
                "generated_113D60.c.o.compact": [("point_particle", "D_800A1374", 0.001, 0x150E8470, 948),
                                                ("weighted_event", "D_800A13B8", (99999.9, 0.31401, 0.19324, 1960000.0), 0x150E9178, 612),
                                                ("weighted_emitter", "D_800A1384", (1.04651, 0.31712, 3240000.0), 0x150E8B1C, 576)],
