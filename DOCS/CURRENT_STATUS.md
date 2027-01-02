@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Game event dispatch - 2027-01-01
+
+[Note 5435](WORKING_NOTES/5435-game-event-dispatch-20270101.md) removes both guards from func_15135480.
+Guard-free C reaches 5,172 of 5,919 (87.38%), with 66,423 guard rows
+remaining. All linked functions and the complete US ROM match.
+
 ## Assembly review - 2027-01-01
 
 [Note 5434](WORKING_NOTES/5434-assembly-stack-review-20270101.md) reviews all 132 assembly entries. The inventory

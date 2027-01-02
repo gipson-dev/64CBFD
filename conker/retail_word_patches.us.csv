@@ -198,8 +198,6 @@ init_8F90,func_10009BE4,0x0A8,0xAC640004,0xAC440000,-,-,Install the released nod
 init_8F90,func_10009BE4,0x0AC,0x10000006,0xACA40004,-,-,Link a nonnull successor back to the released node,,,false
 init_8F90,func_10009BE4,0x0B4,0x10000004,0x10000005,-,-,Share retail's reusable-list splice return branch,,,false
 init_8F90,func_10009BE4,0x0B8,0xAC440000,0x8FBF0014,-,-,Restore ra in the reusable-list splice return delay slot,,,false
-game_161520,func_15135480,0x048,0x54590005,0x57220005,-,-,Use loaded event value as first branch operand,
-game_161520,func_15135480,0x0AC,0x10490005,0x11220005,-,-,Use loaded event value as first branch operand,
 game_83300,func_15058F24,0x154,0x44814000,0x44815000,-,-,Materialize the settle gravity constant through retail's f10 lifetime,,,false
 game_83300,func_15058F24,0x158,0x46066382,0x46066202,-,-,Scale the settle correction through retail's f8 lifetime,,,false
 game_83300,func_15058F24,0x164,0xE4880024,0xE48A0024,-,-,Store settle gravity from retail's f10 lifetime,,,false

@@ -606,6 +606,7 @@ void func_15135424(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 // Matched with guarded branch-operand normalization.
 void func_15135480(struct102 *arg0, s32 *arg1, u8 arg2) {
     s32 v1;
+    /* Reuse the event ID for each XOR equality test to preserve IDO branch order. */
     s32 v0;
     if (arg2 == 0x2D) {
         v1 = arg1[0];
@@ -614,7 +615,7 @@ void func_15135480(struct102 *arg0, s32 *arg1, u8 arg2) {
             *(s32*)((u8*)arg0 + 0x1C) = arg1[1];
             *(u8*)((u8*)arg0 + 0x18) = *(u8*)((u8*)arg1 + 9);
         } else {
-            if (arg1[1] == v0) {
+            if ((v0 = arg1[1] ^ v0) == 0) {
                 *(s32*)((u8*)arg0 + 0x1C) = v1;
                 *(u8*)((u8*)arg0 + 0x18) = *(u8*)((u8*)arg1 + 8);
             }
@@ -633,7 +634,7 @@ void func_15135480(struct102 *arg0, s32 *arg1, u8 arg2) {
                 break;
             }
             v0 = *(s32*)((u8*)arg0 + 0x1C);
-            if (arg1[0] != v0) {
+            if ((v0 = arg1[0] ^ v0) != 0) {
                 if (*(u8*)((u8*)arg1 + 4) != *(u8*)((u8*)arg0 + 0x18)) {
                     break;
                 }

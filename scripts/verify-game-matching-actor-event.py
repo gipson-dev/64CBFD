@@ -44,8 +44,65 @@ def images(tmp):
 
     assert checked(ENTRY, 160) == struct.pack('>40I', *bound_blob(code, refs, symbols))
     caller = checked(0x15135480, 0xDC)
+    dispatcher = 'func_15135480'
+    raw, bindings = payload(tmp / 'raw.o', dispatcher)
+    assert (raw, bindings) == payload(GAME / obj, dispatcher)
+    assert caller == struct.pack('>55I', *bound_blob(raw, bindings, symbols))
+    with (GAME / 'retail_word_patches.us.csv').open() as stream:
+        assert not any(r['function'] == dispatcher for r in csv.DictReader(stream))
     assert struct.unpack('>55I', caller).count(0x0C000000 | ((ENTRY >> 2) & 0x3FFFFFF)) == 1
     return checked
+
+
+def dispatch(checked):
+    entry = 0x15135480
+    cpu = Uc(UC_ARCH_MIPS, UC_MODE_BIG_ENDIAN | UC_MODE_MIPS32)
+    cpu.mem_map(0, 0x100000)
+    cpu.mem_map(0x15130000, 0x40000)
+    actor, event, sp, end = 0x40000, 0x50000, 0x70000, 0x80000
+    cpu.mem_write(entry, checked(entry, 220))
+    calls = []
+
+    def visit(machine, pc, size, user):
+        calls.append((pc, *(machine.reg_read(reg.UC_MIPS_REG_A0 + i)
+                            for i in range(1 if pc == FOLLOW else 3))))
+
+    handlers = {1: ENTRY, 2: 0x1513555C}
+    for addr in [*handlers.values(), FOLLOW]:
+        cpu.mem_write(addr, struct.pack('>II', 0x03E00008, 0))
+        cpu.hook_add(UC_HOOK_CODE, visit, begin=addr, end=addr)
+
+    ids = (0, 1, 0xFFFFFFFF, 0x80000000, 0x7FFFFFFF, 0x12345678)
+    count = 0
+    for left, right, current, mode, code, flag in itertools.product(
+            ids, ids, ids, range(4), (0, 45, 1, 255), range(2)):
+        data = struct.pack('>III', left, right, 0x12345678)
+        expected = bytearray(128)
+        expected[80] = mode
+        expected[24] = data[4] ^ flag
+        struct.pack_into('>I', expected, 28, current)
+        cpu.mem_write(actor, bytes(expected))
+        cpu.mem_write(event, data)
+        if code == 45 and current in (left, right):
+            first = current == left
+            expected[24] = data[9 if first else 8]
+            struct.pack_into('>I', expected, 28, right if first else left)
+        want = []
+        if mode in handlers:
+            want.append((handlers[mode], actor, event, code))
+        elif not code and (current == left or not flag):
+            want.append((FOLLOW, actor))
+        calls.clear()
+        for register, value in [(reg.UC_MIPS_REG_A0, actor), (reg.UC_MIPS_REG_A1, event),
+                                (reg.UC_MIPS_REG_A2, code), (reg.UC_MIPS_REG_SP, sp),
+                                (reg.UC_MIPS_REG_RA, end)]:
+            cpu.reg_write(register, value)
+        cpu.emu_start(entry, end, count=100)
+        assert cpu.reg_read(reg.UC_MIPS_REG_PC) == end and cpu.reg_read(reg.UC_MIPS_REG_SP) == sp
+        assert calls == want and cpu.mem_read(actor, 128) == expected
+        assert cpu.mem_read(event, 12) == data
+        count += 1
+    print(count, 'dispatcher cases passed')
 
 
 def guest(checked):
@@ -132,5 +189,7 @@ def native(tmp):
 
 if __name__ == '__main__':
     with tempfile.TemporaryDirectory(dir='/tmp') as directory:
-        guest(images(Path(directory)))
+        checked = images(Path(directory))
+        dispatch(checked)
+        guest(checked)
         native(Path(directory))
