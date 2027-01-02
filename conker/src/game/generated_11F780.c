@@ -79,17 +79,20 @@ s32 func_150F2480(u8 *actor) {
     return 1;
 }
 
-s32 func_150F2518(u8 *arg0, s32 arg1) {
+s32 func_150F2518(u8 *record, s32 unused) {
     f32 matrix[4][4];
     u8 *entry;
 
-    entry = arg0 + *(s32 *)(arg0 + 0x50) + 0xF8;
+    /* The entry offset is relative to the record. Each matrix page is 64 bytes. */
+    entry = record;
+    entry += *(s32 *)(record + 0x50);
+    entry += 0xF8;
     func_150A8050(matrix, *(f32 *)(entry + 0x24), 0.0f,
                    *(f32 *)(entry + 0x28));
     matrix[3][0] = *(f32 *)(entry + 0x18);
     matrix[3][1] = *(f32 *)(entry + 0x1C);
     matrix[3][2] = *(f32 *)(entry + 0x20);
-    guMtxF2L(matrix, (Mtx *)(arg0 + (D_800BE9C0 << 6) + 0x78));
+    guMtxF2L(matrix, (Mtx *)((record + 0x78) + (D_800BE9C0 << 6)));
     return 1;
 }
 

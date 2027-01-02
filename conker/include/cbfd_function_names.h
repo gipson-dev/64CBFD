@@ -28,6 +28,7 @@
 #define func_1507E7E4 requestActorAnimationChannel
 #define func_1507E2B0 updatePairedAnimationTimer
 #define func_150EFA4C updateAttachmentPositionDelta
+#define func_150F2518 buildObjectEntryMatrix
 #define func_150F887C handleLinkedRecordEvent
 #define func_1518CD20 emitSemicircleSpray
 #define func_1518AD20 scatterFragmentsOnFloorImpact

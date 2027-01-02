@@ -1,5 +1,9 @@
 # Update Log
 
+## Object entry matrix - 2027-01-02
+
+[Note 5544](WORKING_NOTES/5544-game-object-entry-matrix-20270102.md) records the direct 34-word match for `buildObjectEntryMatrix`. All seven guards are gone. Direct matches reach 5,227 of 5,919.
+
 ## Command glyph lookup - 2027-01-02
 
 [Note 5542](WORKING_NOTES/5542-game-command-glyph-20270102.md) records the direct 65-word match for `lookupCommandGlyph`. All nine guards are gone. Direct matches reach 5,226 of 5,919.
