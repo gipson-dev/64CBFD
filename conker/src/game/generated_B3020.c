@@ -2778,8 +2778,8 @@ void func_1508BC20(void) {
     /* The divisor shares its local with the loop index. */
     s32 i = count >> 1;
     s32 position;
-    /* Preserve the division and step store even when no rows are active. */
-    volatile s32 step;
+    /* Compute the shared step before starting the row scan. */
+    s32 step;
     s32 direction;
     s32 value;
     s32 delta;
@@ -2791,10 +2791,10 @@ void func_1508BC20(void) {
     step = 170 / i;
     countScale = (f32)count;
     for (row = 0; row < count; row++, weights += 16) {
-        delta = step;
+        for (i = 0; i != 16; ++i) { used[i] = 0; }
         direction = -1;
         value = 85;
-        for (i = 0; i != 16; ++i) { used[i] = 0; }
+        delta = step;
         /* The inclusive RNG endpoint is used without an initial index clamp. */
         position = (s32)(func_150ADA68() * countScale);
         if (func_150ADA68() > 0.5f) {

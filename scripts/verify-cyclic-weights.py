@@ -24,21 +24,15 @@ def images(raw, fitted, table):
     code, refs = payload(raw, NAME)
     output, bindings = payload(fitted, NAME)
     assert len(code) == len(output) == 756 and refs == bindings and len(refs) == 6
-    assert hashlib.sha256(code).hexdigest() == "0c217ff7f1b6e9b4a815df18f18f34ae1778ec06b5723451035769626c564d3a"
+    assert hashlib.sha256(code).hexdigest() == "d679333ccc0f40f736ec6bb2092f3346336763b6263f96f35f0d88053a754666"
     with table.open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
-    assert [int(r["offset"], 0) for r in rows] == [172, 184]
-    # Only the independent step reload and scratch pointer setup can move.
-    assert code[172:176] == output[184:188] and code[184:188] == output[172:176]
+    assert not rows and code == output
+    # The scratch cursor precedes the per-row step reload.
+    assert struct.unpack_from(">I", code, 172)[0] == 0x27A20050
+    assert struct.unpack_from(">I", code, 184)[0] == 0x8FB2006C
     assert struct.unpack_from(">I", code, 168)[0] == 0xE7A60048
     assert struct.unpack_from(">I", code, 220)[0] == 0xC7A80048
-    patched = bytearray(code)
-    for row in rows:
-        i = int(row["offset"], 0)
-        assert i not in refs and row["omit"] == "false" and not row["insert_after"]
-        assert int(row["expected"], 0) == struct.unpack_from(">I", code, i)[0]
-        struct.pack_into(">I", patched, i, int(row["replacement"], 0))
-    assert patched == output
     symbols = {"D_8008FD8C": oracle.COUNT, "D_800D23B0": oracle.CONTEXT, "func_150ADA68": oracle.RANDOM}
     programs = [list(bound_blob(blob, refs, symbols)) for blob in (code, output)]
     rom = (GAME / "conker.us.bin").read_bytes()
