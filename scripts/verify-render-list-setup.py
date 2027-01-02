@@ -13,7 +13,7 @@ OWNER = "build/src/game_1944C0.c.o"
 # Entry, ROM offset, words, frame, remaining guards, direct setup offset.
 ROUTINES = (
     (0x151674F8, 0x1949A8, 348, 144, 87, 0xAC),
-    (0x15169070, 0x196520, 124, 88, 16, 0x8C),
+    (0x15169070, 0x196520, 124, 88, 10, 0x8C),
 )
 
 
@@ -23,13 +23,18 @@ def verify(folder):
             if f" -o {OWNER}.compact " in line]
     fresh = folder / "lists.o"
     subprocess.run([*cmd[:-2], fresh, cmd[-1]], cwd=GAME, check=True)
+    walker_cmd, = [shlex.split(line) for line in plan.splitlines()
+                   if f" -o {OWNER}.paired.compact " in line]
+    assert "-Wo,-regr,8" in walker_cmd
+    walker = folder / "walker.o"
+    subprocess.run([*walker_cmd[:-2], walker, walker_cmd[-1]], cwd=GAME, check=True)
     with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
         rows = [r for r in csv.DictReader(stream) if r["filename"] == "game_1944C0"]
     elf = (GAME / "build/conker.us.elf").read_bytes()
     rom = (GAME / "conker.us.bin").read_bytes()
     for entry, offset, words, frame, count, setup in ROUTINES:
         name = f"func_{entry:08X}"
-        raw, refs = payload(fresh, name)
+        raw, refs = payload(walker if entry == 0x15169070 else fresh, name)
         fitted, bindings = payload(GAME / OWNER, name)
         size = words * 4
         assert len(raw) == len(fitted) == size

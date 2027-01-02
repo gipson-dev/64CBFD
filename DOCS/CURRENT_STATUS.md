@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Column walker register allocation - 2027-01-01
+
+[Note 5426](WORKING_NOTES/5426-game-column-walker-20270101.md) reduces func_15169070 from 16 guards to 10.
+Guard-free C remains at 5,171 of 5,919 (87.36%). The US ledger has
+66,452 rows across 748 functions.
+
 ## Resource sweep argument registers - 2027-01-01
 
 [Note 5425](WORKING_NOTES/5425-game-resource-registers-20270101.md) reduces func_15114A1C from 34 guards to 19.

@@ -220,7 +220,7 @@ def jobs(selected, all_fixed=False, length_edits=False):
         with (ROOT / "DOCS/WORKING_NOTES" / file).open() as stream:
             for row in csv.DictReader(stream):
                 profiles[row["function"]] = row["source"], int(row["compile_index"])
-    profiles["func_15169070"] = "src/game_1944C0.c", 0
+    profiles["func_15169070"] = "src/game_1944C0.c", 1
     profiles["func_1500E5C0"] = "src/game_3BA70.c", 0
     profiles["func_1505DADC"] = "src/game_83300.c", 0
     profiles["func_150C5568"] = "src/game/generated_F2820.c", 1
