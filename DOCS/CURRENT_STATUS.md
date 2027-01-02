@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Independent clean US build - 2027-01-01
+
+[Note 5433](WORKING_NOTES/5433-clean-us-reproduction-20270101.md) confirms a fresh build of 9306f24f3 matched the
+entire 64 MiB US ROM and all 5,919 linked functions. Guard-free C stays
+at 5,171 of 5,919 (87.36%).
+
 ## Matrix batch loop registers - 2027-01-01
 
 [Note 5432](WORKING_NOTES/5432-game-matrix-batch-20270101.md) reduces func_151897A4 from 14 guards to 12.
