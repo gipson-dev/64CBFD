@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5505](WORKING_NOTES/5505-scene-node-light-spill-20270102.md) verifies the scene-node light-buffer stack trace and restores native test coverage.
+
 [Note 5504](WORKING_NOTES/5504-stack-overlap-20270102.md) checks stack overlap across eleven remaining candidates.
 
 [Note 5503](WORKING_NOTES/5503-clean-us-reproduction-20270102.md) verifies a clean build of 7562dfb85 against the complete US ROM and accounts for both ELF symbol-size changes.
