@@ -92,6 +92,27 @@ def check(folder, plan, source, name, offsets):
             assert inputs["as1"] == original["as1"], label
         print(name, label, "changed inputs", changed, "raw differences", offsets)
 
+    if not matrix:
+        # Stage both scale factors before the packet stores. This fixes the
+        # multiply operands but expands the frame and moves the packet.
+        text = (GAME / source).read_text()
+        text = text.replace("f32 wave, size;", "f32 wave, size, scaleX, scaleY;")
+        text = text.replace(
+            "packet.extentX = size * (0.2f * wave + 1.0f);\n"
+            "            packet.extentY = size * (-0.2f * wave + 1.0f);",
+            "scaleX = 0.2f * wave + 1.0f;\n"
+            "            scaleY = -0.2f * wave + 1.0f;\n"
+            "            packet.extentX = size * scaleX;\n"
+            "            packet.extentY = size * scaleY;")
+        _, trial = capture(folder, command, name, text)
+        assert len(trial) == len(target)
+        differences = [i for i in range(len(target)) if trial[i] != target[i]]
+        assert differences == [0, 16, 17, 51, 99, 106, 125, 127, 141, 194], differences
+        for i in differences:
+            word, bindings = target[i]
+            assert trial[i] == (word + (-8 if i == 0 else 8), bindings)
+        print(name, "staged scales match both multiplies, frame grows by 8 bytes")
+
 
 if __name__ == "__main__":
     if not __debug__:
