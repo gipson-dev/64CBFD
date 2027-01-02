@@ -62014,9 +62014,6 @@ generated_AB760,func_1507E2B0,0x9C,0x10000018,0x10000017,-,-,Hoist state constan
 generated_AB760,func_1507E2B0,0xAC,0x50CC0015,0x50CC0014,-,-,Hoist state constant before timer comparison and adjust branches,,,false
 generated_AB760,func_1507E2B0,0xBC,0x24020001,0x24020001,-,-,Hoist state constant before timer comparison and adjust branches,,,true
 generated_AB760,func_1507E2B0,0xFC,0xA082006E,0xA085006E,-,-,Allocate gate constant in a2 and state constant in a1,,,false
-generated_15F680,func_15133894,0x0B8,0x8E020130,0x8E040130,-,-,Use a0 instead of v0 for the floor surface pointer,,,false
-generated_15F680,func_15133894,0x0C0,0x10400007,0x10800007,-,-,Use a0 instead of v0 for the floor surface pointer,,,false
-generated_15F680,func_15133894,0x0C8,0x904C004F,0x908C004F,-,-,Use a0 instead of v0 for the floor surface pointer,,,false
 game_18D770,func_15160B74,0x130,0x10410008,0x3C190000,-,R_MIPS_HI16:D_8008B1F8,Use v0 for the signed selector and hoist table HI16 across the sentinel branch,,,false
 game_18D770,func_15160B74,0x134,0x00027880,0x10410007,-,-,Use v0 for the signed selector and hoist table HI16 across the sentinel branch,,,false
 game_18D770,func_15160B74,0x138,0x3C190000,0x00027880,R_MIPS_HI16:D_8008B1F8,-,Use v0 for the signed selector and hoist table HI16 across the sentinel branch,,,false

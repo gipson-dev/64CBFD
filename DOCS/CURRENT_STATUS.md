@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Motion and floor callback - 2027-01-02
+
+[Note 5478](WORKING_NOTES/5478-game-motion-floor-20270102.md) removes all three guards from func_15133894.
+Guard-free C reaches 5,196 of 5,919 (87.79%) with 66,026 guard rows.
+Game has 4,565 guard-free functions and 681 guarded functions.
+All linked functions and the complete US ROM match.
+
 ## Actor point effect forwarding - 2027-01-02
 
 [Note 5476](WORKING_NOTES/5476-game-actor-point-forward-20270102.md) removes all three guards from func_1513A594.

@@ -763,7 +763,7 @@ s32 func_15133894(u8 *object) {
     Position old;
     f32 query[3];
     Motion15F680 *actor = (Motion15F680 *)object;
-    s32 skip;
+    s32 contact;
     u8 *surface;
 
     old = *(Position *)actor->position;
@@ -772,14 +772,17 @@ s32 func_15133894(u8 *object) {
         query[0] = actor->position[0];
         query[1] = actor->radius + old.y;
         query[2] = actor->position[2];
-        if (func_15046C80(query, 0, actor->position[1] - actor->radius,
-                          (struct HeightResult71820 *)&actor->height)) {
+        contact = func_15046C80(query, 0, actor->position[1] - actor->radius,
+                          (struct HeightResult71820 *)&actor->height);
+        if (contact) {
             surface = *(u8 **)(object + 0x130);
-            skip = 0;
+            /* Reuse the hit result as the suppression flag. Multiplying by
+             * zero keeps it live through the surface load in IDO. */
+            contact *= 0;
             if (surface && (surface[0x4F] & 0x60) == 0x40) {
-                skip = 1;
+                contact = 1;
             }
-            if (!skip) {
+            if (!contact) {
                 result = D_80089934[actor->floorCallback](
                     actor, old.x, old.y, old.z, actor->height, &actor->vertices);
             }
