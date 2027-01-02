@@ -95,17 +95,20 @@ void *func_15130280(RandomParticleDefinitionDF260 *, u8, void *, s32, u8, s32);
 
 /* Accumulate the slot 73 emission rate and attach the extra packet to kind-one particles. */
 void func_150B1F90(struct260 *record) {
-    f32 randomValue;
+    f32 value;
     RandomParticleDefinitionDF260 definition;
     RandomParticleExtraDF260 extra;
     register RandomParticleEmitterDF260 *emitter;
     u8 *effect;
-    u32 firstFlag;
 
     emitter = (RandomParticleEmitterDF260 *)((u8 *)record + 0x28);
-    randomValue = func_150ADA68();
-    emitter->accumulator += (0.0786f + randomValue * 0.0346f) * D_800BE9A4;
+    value = func_150ADA68();
+    emitter->accumulator += (0.0786f + value * 0.0346f) * D_800BE9A4;
     if (emitter->accumulator > 1.0f) {
+        u8 firstFlag;
+
+        /* Reuse the sampled value's slot for the zero motion components. */
+        value = 0.0f;
         extra.first = 0;
         extra.second = 0;
         extra.depth = 0.979401f;
@@ -135,12 +138,12 @@ void func_150B1F90(struct260 *record) {
         definition.value1C = 255;
         definition.scale = 1.016479f;
         definition.position = emitter->position;
-        definition.velocity.x = 0.0f;
-        definition.velocity.y = 0.0f;
-        definition.velocity.z = 0.0f;
-        definition.acceleration.x = 0.0f;
-        definition.acceleration.y = 0.0f;
-        definition.acceleration.z = 0.0f;
+        definition.velocity.x = value;
+        definition.velocity.y = value;
+        definition.velocity.z = value;
+        definition.acceleration.x = value;
+        definition.acceleration.y = value;
+        definition.acceleration.z = value;
         do {
             extra.width = func_150ADA20() % 5U + 4;
             extra.height = func_150ADA20() % 5U + 4;
@@ -149,7 +152,7 @@ void func_150B1F90(struct260 *record) {
             definition.parameter = func_150ADA68() * 0.209f + 0.135f;
             definition.flags58 &= ~0xC0U;
             firstFlag = (func_150ADA20() & 1U) ? 0x80 : 0;
-            definition.flags58 = (((func_150ADA20() & 1U) ? 0x40 : 0) | firstFlag) | definition.flags58;
+            definition.flags58 |= ((func_150ADA20() & 1U) ? 0x40 : 0) | firstFlag;
             definition.rgba18[3] = func_150ADA20() % 101U + 100;
             definition.lifetime = func_150ADA20() % 78U + 126;
             definition.extentX = definition.extentY = func_150ADA68() * 503.0f + 405.0f;

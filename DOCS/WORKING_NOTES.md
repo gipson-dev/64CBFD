@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5507](WORKING_NOTES/5507-game-map-emitters-20270102.md) removes 40 guards from three Game particle emitters.
+
 [Note 5506](WORKING_NOTES/5506-attachment-context-traces-20270102.md) traces the attachment context across all eight call paths.
 
 [Note 5505](WORKING_NOTES/5505-scene-node-light-spill-20270102.md) verifies the scene-node light-buffer stack trace and restores native test coverage.

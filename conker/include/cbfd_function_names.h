@@ -1537,6 +1537,9 @@
 #define func_15114F44 validatePointerListsAndPublishValues
 #define func_15007558 writeEepromSettingsPacket
 #define func_1515AA84 spawnRandomLifetimeEffect
+#define func_150B1F90 emitKindOneMapParticles
+#define func_150AF328 emitOrangeMapParticles
+#define func_150EC6B0 emitGreenMapParticles
 #define func_150E8470 emitParticlesAtSavedPoint
 #define func_150E8B1C emitWeightedEvents
 #define func_151BA084 projectMeshTextureCoordinates

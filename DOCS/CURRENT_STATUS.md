@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Guard-free C reaches 88% - 2027-01-02
+
+[Note 5507](WORKING_NOTES/5507-game-map-emitters-20270102.md) removes 40 guards from three Game particle emitters.
+5,211 of 5,919 functions (88.04%) now match directly. Game has 4,576 direct matches and 670 guarded functions. The ledger has 65,047 rows. All linked functions and the US ROM match.
+
 ## Clean US reproduction - 2027-01-02
 
 [Note 5503](WORKING_NOTES/5503-clean-us-reproduction-20270102.md) verifies a clean build of 7562dfb85 against the complete US ROM and accounts for both ELF symbol-size changes.

@@ -87,17 +87,20 @@ void *func_15130280(RandomParticleDefinition1199D0 *, u8, void *, s32, u8, s32);
 
 /* Accumulate randomized particles and attach the extra packet after allocation. */
 void func_150EC6B0(struct260 *record) {
-    f32 randomValue;
+    f32 value;
     RandomParticleDefinition1199D0 definition;
     RandomParticleExtra1199D0 extra;
     register RandomParticleEmitter1199D0 *emitter;
     u8 *effect;
-    u32 firstFlag;
 
     emitter = (RandomParticleEmitter1199D0 *)((u8 *)record + 0x28);
-    randomValue = func_150ADA68();
-    emitter->accumulator += (1352.0f + randomValue * 1698.0f) * 0.0001f * D_800BE9A4;
+    value = func_150ADA68();
+    emitter->accumulator += (1352.0f + value * 1698.0f) * 0.0001f * D_800BE9A4;
     if (emitter->accumulator > 1.0f) {
+        u8 firstFlag;
+
+        /* Reuse the sampled value's slot for the zero motion components. */
+        value = 0.0f;
         extra.first = 0;
         extra.second = 0;
         extra.depth = 0.9704700112f;
@@ -127,12 +130,12 @@ void func_150EC6B0(struct260 *record) {
         definition.value1C = 255;
         definition.scale = 1.021028996f;
         definition.position = emitter->position;
-        definition.velocity.x = 0.0f;
-        definition.velocity.y = 0.0f;
-        definition.velocity.z = 0.0f;
-        definition.acceleration.x = 0.0f;
-        definition.acceleration.y = 0.0f;
-        definition.acceleration.z = 0.0f;
+        definition.velocity.x = value;
+        definition.velocity.y = value;
+        definition.velocity.z = value;
+        definition.acceleration.x = value;
+        definition.acceleration.y = value;
+        definition.acceleration.z = value;
         do {
             extra.width = func_150ADA20() % 5U + 4;
             extra.height = func_150ADA20() % 5U + 4;
@@ -141,12 +144,10 @@ void func_150EC6B0(struct260 *record) {
             definition.parameter = func_150ADA68() * 0.1720000058f + 0.09800000489f;
             definition.flags58 &= ~0xC0U;
             firstFlag = (func_150ADA20() & 1U) ? 0x80 : 0;
-            definition.flags58 = (((func_150ADA20() & 1U) ? 0x40 : 0) | firstFlag) | definition.flags58;
+            definition.flags58 |= ((func_150ADA20() & 1U) ? 0x40 : 0) | firstFlag;
             definition.rgba18[3] = func_150ADA20() % 101U + 100;
             definition.lifetime = func_150ADA20() % 51U + 80;
-            randomValue = func_150ADA68() * 80.0f + 92.0f;
-            definition.extentY = randomValue;
-            definition.extentX = randomValue;
+            definition.extentX = definition.extentY = func_150ADA68() * 80.0f + 92.0f;
             effect = func_15130280(&definition, 0, 0, sizeof(extra), ((u8 *)record)[0xC], ((u8 *)record)[1]);
             if (effect != 0) {
                 memcpy(effect + 0xA8, &extra, sizeof(extra));
