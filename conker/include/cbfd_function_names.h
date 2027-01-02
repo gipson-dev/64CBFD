@@ -37,6 +37,7 @@
 #define func_15035808 queueActorProjection
 #define func_15114188 dispatchPendingRecordActors
 #define func_1513DB00 drawViewDependentQuad
+#define func_150C1A40 emitAttachmentScatter
 #define func_150C5568 updateType46Distance
 #define func_150C56A4 drawType46Strip
 #define func_150A00F0 resetTimerRecords

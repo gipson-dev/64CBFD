@@ -32869,10 +32869,6 @@ generated_124920,func_150F81BC,0x1FC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R
 generated_124920,func_150F81BC,0x230,0xC4380014,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1BF4,Bind verified trail literal,,,false
 generated_124920,func_150F81BC,0x384,0xC7A8014C,0xC7A80094,-,-,Contract trail frame and relocate age step spill,,,false
 generated_124920,func_150F81BC,0x3E0,0x27BD0158,0x27BD0150,-,-,Contract trail frame and relocate age step spill,,,false
-generated_EEE70,func_150C1A40,0x294,0xC7B00124,0xC7B20124,-,-,Exchange independent position and product registers f16 and f18,,,false
-generated_EEE70,func_150C1A40,0x29C,0x46160482,0x46160402,-,-,Exchange independent position and product registers f16 and f18,,,false
-generated_EEE70,func_150C1A40,0x2B4,0x46180482,0x46180402,-,-,Exchange independent position and product registers f16 and f18,,,false
-generated_EEE70,func_150C1A40,0x2B8,0xC7B0012C,0xC7B2012C,-,-,Exchange independent position and product registers f16 and f18,,,false
 generated_1E6260,func_151B8DB0,0x1F4,0xAFA0010C,0xAFA30108,-,-,Schedule independent oscillator link and segment setup,,,false
 generated_1E6260,func_151B8DB0,0x1F8,0xAFA30108,0xAFA0010C,-,-,Schedule independent oscillator link and segment setup,,,false
 generated_1E6260,func_151B8DB0,0x258,0x8FAC0044,0x3C0142C8,-,-,Schedule independent oscillator link and segment setup,,,false

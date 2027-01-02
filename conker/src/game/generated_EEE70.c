@@ -48,7 +48,11 @@ void func_15165F80(s32, s32, s32, s32, s32, s32, s32, u8, s32);
 /* Effect slot 7. The dispatcher passes side 1 or 2 for the attachment lookup.
  * Keep the height truncation before the two-unit offset for the second ring. */
 void func_150C1A40(u8 *actor, s32 side, s32 unused) {
-    f32 position[3];
+    /* The attachment helper writes XYZ. The scatter uses X and Z with ground height. */
+    union {
+        struct { f32 x, y, z; } axis;
+        f32 values[3];
+    } position;
     f32 scale;
     StepParticle150C1A40 d;
     u8 angle;
@@ -61,13 +65,13 @@ void func_150C1A40(u8 *actor, s32 side, s32 unused) {
 
     if (*(u8 **)(actor + 0x1D4)) {
         scale = (*(f32 *)(actor + 0x150) + *(f32 *)(actor + 0x14C)) * 0.5f;
-        func_150C19C0(position, actor, side);
+        func_150C19C0(position.values, actor, side);
         angle = (*(u16 *)(actor + 0x76) >> 8) + 64;
         radius = scale * 70.0f;
-        func_1514C2F0(position[0], *(f32 *)(actor + 0x180), position[2], radius,
+        func_1514C2F0(position.axis.x, *(f32 *)(actor + 0x180), position.axis.z, radius,
                       angle, side == 1 ? 16 : -16, 8, 0, 0, radius * 4.04f, 0, 255);
-        func_15165F80(-1, (s32)position[0], (s32)(*(f32 *)(actor + 0x180)) + 2.0f,
-                      (s32)position[2], 8, 21, 0, 255, 0);
+        func_15165F80(-1, (s32)position.axis.x, (s32)(*(f32 *)(actor + 0x180)) + 2.0f,
+                      (s32)position.axis.z, 8, 21, 0, 255, 0);
         d.resource = 5;
         d.flags = 0x29E9;
         d.field58 = 0;
@@ -99,9 +103,9 @@ void func_150C1A40(u8 *actor, s32 side, s32 unused) {
             x = func_151423D8((u8)(theta - 64));
             z = func_151423D8(theta);
             d.duration = (func_150ADA20() & 15) + 30;
-            d.position[0] = radius * x + position[0];
+            d.position[0] = radius * x + position.axis.x;
             d.position[1] = *(f32 *)(actor + 0x180) + 2.0f;
-            d.position[2] = radius * z + position[2];
+            d.position[2] = radius * z + position.axis.z;
             d.velocity[0] = speed * x;
             d.velocity[1] = speed + speed;
             d.velocity[2] = speed * z;
