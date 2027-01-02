@@ -1,5 +1,10 @@
 # Working Notes
 
+## Game and Init comparison trials - 2027-01-02
+
+[Note 5468](WORKING_NOTES/5468-game-init-comparison-screen-20270102.md)
+records five full-file comparisons and the next actor timer experiment.
+
 ## Init sequence table offset - 2027-01-02
 
 [Note 5467](WORKING_NOTES/5467-init-sequence-table-offset-20270102.md)
