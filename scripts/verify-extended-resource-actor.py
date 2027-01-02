@@ -18,21 +18,6 @@ NAME = "func_1513264C"
 OWNER = "build/src/game/generated_15F680.c.o"
 
 
-def relocations(table, offset):
-    return "|".join(f"{kind}:{symbol}" for kind, symbol in table.get(offset, ())) or "-"
-
-
-def schedule(raw, refs):
-    """Check direct allocation setup and the remaining initial ID comparison."""
-    words = list(struct.unpack(">256I", raw))
-    assert words[54:56] == [0x24040010, 0x24070001]
-    assert words[143] == 0x546CFFFC
-    assert words[137] == 0x11640007
-    diff = ((words[137] >> 21) ^ (words[137] >> 16)) & 31
-    words[137] ^= (diff << 21) | (diff << 16)
-    return struct.pack(">256I", *words), refs
-
-
 def check_lookup(code):
     """Execute the lookup through its exit test with a controlled list head."""
     from unicorn import Uc, UC_ARCH_MIPS, UC_MODE_BIG_ENDIAN, UC_MODE_MIPS32
@@ -75,7 +60,7 @@ int main(void) {
     Node nodes[100], *node, *D_800DC460 = nodes;
     u16 keys[] = {0, 1, 32767, 32768, 65535}, storage[44];
     unsigned char *descriptor = (unsigned char *)storage;
-    int i;
+    int i, context;
     for (int k = 0; k < 5; ++k) {
         storage[43] = keys[k];
         for (int d = 0; d <= 100; ++d) {
@@ -106,23 +91,13 @@ def verify(tmp):
     raw, refs = payload(obj, NAME)
     fitted, bindings = payload(GAME / OWNER, NAME)
     assert len(raw) == len(fitted) == 1024 and len(refs) == len(bindings) == 37
+    assert (raw, refs) == (fitted, bindings)
     check_lookup(raw)
-    check_lookup(fitted)
     check_native(tmp)
-    print("505 lookup cases per MIPS stream and native profile")
-    assert schedule(raw, refs) == (fitted, bindings)
-    assert sorted(refs.values()) == sorted(bindings.values())
+    print("505 lookup cases on MIPS and per native profile")
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [row for row in csv.DictReader(stream) if row["function"] == NAME]
-    offsets = [i for i in range(0, 1024, 4) if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert offsets == [0x224] and offsets == [int(row["offset"], 0) for row in rows]
-    for i, row in zip(offsets, rows):
-        assert row["filename"] == "generated_15F680"
-        assert row["expected_relocations"] == relocations(refs, i)
-        assert row["replacement_relocations"] == relocations(bindings, i)
-        assert row["omit"] == "false" and not row["insert_after"] and not row["insert_after_relocations"]
-        assert int(row["expected"], 0) == struct.unpack_from(">I", raw, i)[0]
-        assert int(row["replacement"], 0) == struct.unpack_from(">I", fitted, i)[0]
+    assert not rows
 
     elf = (GAME / "build/conker.us.elf").read_bytes()
     symbols = {name: row[1] for _, name, row, _ in symbol_rows(elf) if name}
@@ -137,7 +112,7 @@ def verify(tmp):
     for i in sites:
         caller = elf_slot_offset(elf, 0x15000000 + i - 0x2D4B0, 8)
         assert elf[caller:caller+8] == image[i:i+8]
-    print("256 words verified, 1 guard, 26 calls and delay slots")
+    print("256 words verified, 0 guards, 26 calls and delay slots")
 
 
 if __name__ == "__main__":

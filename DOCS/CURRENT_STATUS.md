@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Extended resource actor - 2027-01-01
+
+[Note 5438](WORKING_NOTES/5438-game-resource-direct-20270101.md) removes the last guard from func_1513264C.
+Guard-free C reaches 5,174 of 5,919 (87.41%) with 66,420 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Extended resource lookup - 2027-01-01
 
 [Note 5437](WORKING_NOTES/5437-game-resource-id-20270101.md) reduces func_1513264C from two guards to one.

@@ -276,8 +276,10 @@ void *func_1513264C(u8 *descriptor, s32 resource, s32 value,
     } else {
         /* Stop after 100 links even if the resource list cycles. */
         s32 remaining = 100;
+        /* After allocation, reuse context for the unsigned 16-bit resource ID. */
+        context = *(u16 *)(descriptor + 0x56);
         node = D_800DC460;
-        if (*(u16 *)(descriptor + 0x56) != node->id) {
+        if (context != node->id) {
             do {
                 remaining--;
                 node = node->next;
@@ -285,7 +287,7 @@ void *func_1513264C(u8 *descriptor, s32 resource, s32 value,
                     break;
                 }
                 /* Reuse the later slot index for the ID difference to keep IDO's branch order. */
-            } while ((i = *(u16 *)(descriptor + 0x56) ^ node->id) != 0);
+            } while ((i = context - node->id) != 0);
         }
         if (remaining <= 0) {
             func_15168A9C(result);
