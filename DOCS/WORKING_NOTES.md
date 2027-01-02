@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5568](WORKING_NOTES/5568-game-region-motion-callback-20270102.md) records fourteen fewer guards for `func_150C79BC`. The ledger now has 64,767 rows.
+
 [Note 5566](WORKING_NOTES/5566-init-node-recycler-20270102.md) records ten fewer guards for `func_10009BE4`. The ledger now has 64,781 rows.
 
 [Note 5563](WORKING_NOTES/5563-game-callback-particle-direct-20270102.md) records a direct match for `createCallbackParticleRecord`. Guard-free C reached 5,234 of 5,919 (88.43%).
