@@ -1,5 +1,11 @@
 # Working Notes
 
+## Joint spray model checks - 2027-01-01
+
+[Note 5441](WORKING_NOTES/5441-game-joint-spray-20270101.md) reduces func_150AE790 from 38 guards to 34.
+Guard-free C remains at 5,174 of 5,919 (87.41%) with 66,413 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Quad shading mask - 2027-01-01
 
 [Note 5440](WORKING_NOTES/5440-game-quad-shading-20270101.md) reduces func_1517D7B0 from 11 guards to nine.
