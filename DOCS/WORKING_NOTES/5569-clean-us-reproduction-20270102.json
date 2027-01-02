@@ -1,0 +1,30 @@
+{
+  "revisions": {
+    ".": "a8445ca3c8dfb1e06b134378d8a50bfaed1e3cd6",
+    "tools": "9853a84b6ae255877e10658b44ffa48a744a4b56",
+    "tools/n64splat": "d6ae99292fe07539a87ce696df24ae3d12ff4702",
+    "tools/asm-processor": "b29ff12bf1d7cd1f49bf9a47b03e3ff3972ed973",
+    "tools/CBFD_rabbitizer": "724a49a5b4dbfb99f1a9e6992e63964fd29c90c8"
+  },
+  "linked_objects": 1454,
+  "matched": {
+    "total": 5919,
+    "init": 492,
+    "game": 5246,
+    "debugger": 181
+  },
+  "linked_elf_sha256": "bb643d948b214f0111d01379d1f8369871287f15dfb57ee84a355e6a6bfce080",
+  "code_sha256": "f2ce85ad021adccf773bc62f847b4818bca5227bfdd5d14433231f8c663fd382",
+  "code_bytes": 2467288,
+  "progress_sha256": "13e1f39d3bb3df8b6feb357eeae5753e2946b962acb2849af529a4651c763218",
+  "rebuilt_streams": [
+    "header.us",
+    "boot.us",
+    "init.us",
+    "game.us.rzip",
+    "debugger.us"
+  ],
+  "rom_bytes": 67108864,
+  "rom_sha1": "4cbadd3c4e0729dec46af64ad018050eada4f47a",
+  "rom_sha256": "32e6a8b970ec12ac5f782344945aa0c98a193832eefb687529d03bab6948714b"
+}
