@@ -1,5 +1,11 @@
 # Update Log
 
+## Assembly review and clean US build - 2027-01-02
+
+[Note 5493](WORKING_NOTES/5493-assembly-inputs-20270102.md) retains all 132 assembly slots after checking incoming registers.
+[Note 5494](WORKING_NOTES/5494-clean-us-reproduction-20270102.md) verifies a clean US build at 014344033 with 1,454 linked objects, 5,919 linked C matches and complete ROM identity.
+Guard-free C remains at 5,201 of 5,919 (87.87%).
+
 ## Positional sound volume - 2027-01-02
 
 [Note 5491](WORKING_NOTES/5491-init-actor-sound-volume-20270102.md) removes one Init guard by correcting the positional sound volume width.

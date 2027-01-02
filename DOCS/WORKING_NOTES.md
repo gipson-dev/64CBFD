@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5494](WORKING_NOTES/5494-clean-us-reproduction-20270102.md) verifies a clean US build at 014344033 with 1,454 linked objects, 5,919 linked C matches and complete ROM identity.
+
 [Note 5493](WORKING_NOTES/5493-assembly-inputs-20270102.md) rechecks 132 assembly decisions and verifies the extra decoder arguments at five call sites.
 
 [Note 5492](WORKING_NOTES/5492-hud-extent-order-20270102.md) rules out reversing the HUD extent multiplications under the current IDO profile.
