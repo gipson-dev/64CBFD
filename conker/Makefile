@@ -1230,11 +1230,14 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_10EF60.c.o: \
 		$(RETAIL_LAYOUT) ../tools/pad_c_object.py ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.wrappers.compact $(SRC_DIR)/game/translation_units/10EF60_wrappers.c
+	# Only the quad update uses the shared count reload after emission.
+	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) -Wo,-norlodrstropt $(MIPSBIT) -o $@.paired.compact $<
 	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) generated_10EF60 $@.padded.s \
 		--function-object func_150E2DB4=$@.wrappers.compact --function-object func_150E2EA4=$@.wrappers.compact \
+		--function-object func_150E1D14=$@.paired.compact \
 		--word-patches retail_word_patches.us.csv
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
-	rm -f $@.compact $@.wrappers.compact $@.padded.s
+	rm -f $@.compact $@.wrappers.compact $@.paired.compact $@.padded.s
 
 # This generated slice crosses an original object-profile boundary:
 # func_151733D8 is the non-debug identity helper immediately before a -g3

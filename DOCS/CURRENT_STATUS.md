@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Linked quad count reload - 2027-01-01
+
+[Note 5442](WORKING_NOTES/5442-game-quad-count-20270101.md) reduces func_150E1D14 from 88 guards to 86.
+Guard-free C remains at 5,174 of 5,919 (87.41%) with 66,411 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Joint spray model checks - 2027-01-01
 
 [Note 5441](WORKING_NOTES/5441-game-joint-spray-20270101.md) reduces func_150AE790 from 38 guards to 34.
