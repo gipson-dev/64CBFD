@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Clean US reproduction - 2027-01-02
+
+[Note 5503](WORKING_NOTES/5503-clean-us-reproduction-20270102.md) verifies a clean build of 7562dfb85 against the complete US ROM and accounts for both ELF symbol-size changes.
+
 ## Init print dispatch - 2027-01-02
 
 [Note 5502](WORKING_NOTES/5502-init-print-dispatch-20270102.md) removes 296 guards from Init print dispatch.
