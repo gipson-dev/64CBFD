@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Timed ring update - 2027-01-02
+
+[Note 5517](WORKING_NOTES/5517-game-timed-ring-20270102.md) removes 29 guards from the Game ring updater.
+Direct matches reached 5,216 of 5,919 (88.12%). Game has 4,581 direct and 665 guarded routines. The ledger contains 64,962 rows. All linked functions and the US ROM match.
+
 ## Source trail particle emission - 2027-01-02
 
 [Note 5515](WORKING_NOTES/5515-game-source-trail-20270102.md) removes 16 guards from the Game source trail emitter.

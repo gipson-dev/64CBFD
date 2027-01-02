@@ -949,37 +949,32 @@ typedef struct {
 /* Age ring entries, discard expired entries, and publish the current values. */
 s32 func_151BC64C(RingOwner151BC64C *owner) {
     RingEntry151BC64C *entries = owner->entries;
-    s32 count = owner->count;
-    s32 index, current;
+    s32 index;
     RingEntry151BC64C *entry;
     s32 timer, shade;
-    if (count < 2 && (owner->flags & 8)) return 0;
+    if (owner->count < 2 && (owner->flags & 8)) return 0;
     index = owner->end;
-    current = owner->current;
-    while (index != current) {
+    while (index != owner->current) {
         index--;
         if (index < 0) index = owner->capacity - 1;
-        entry = &entries[index];
+        entry = entries + index;
         entry->timer = (s16)((u32)(s32)entry->timer - (u32)D_800BE9E4);
         timer = entry->timer;
         if (timer < 0) {
-            while (index != current) {
-                owner->current = current + 1;
-                current = owner->current;
-                if (current == owner->capacity) {
+            while (index != owner->current) {
+                owner->current++;
+                if (owner->current == owner->capacity) {
                     owner->current = 0;
-                    current = owner->current;
                 }
-                owner->count = owner->count - 1;
+                owner->count--;
             }
         } else if (timer < 10) {
             shade = timer * 25;
             if (shade < entry->fade) entry->fade = shade;
         }
-        current = owner->current;
     }
     if (owner->count > 0) {
-        owner->output = entries[current].values;
+        owner->output = entries[owner->current].values;
     } else {
         owner->output.first = 0.0f;
         owner->output.second = 0.0f;

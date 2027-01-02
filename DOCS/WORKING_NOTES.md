@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5517](WORKING_NOTES/5517-game-timed-ring-20270102.md) removes 29 guards from the Game ring updater.
+
 [Note 5515](WORKING_NOTES/5515-game-source-trail-20270102.md) removes 16 guards from the Game source trail emitter.
 
 [Note 5513](WORKING_NOTES/5513-game-scene-relocation-20270102.md) removes nine guards from the Game scene display list relocator.
