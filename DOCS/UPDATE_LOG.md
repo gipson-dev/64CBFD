@@ -1,5 +1,9 @@
 # Update Log
 
+## Attachment trail update - 2027-01-02
+
+[Note 5572](WORKING_NOTES/5572-game-attachment-trail-20270102.md) records thirteen fewer guards for `func_151C6A28`. The ledger now has 64,742 rows.
+
 ## Multiline window text - 2027-01-02
 
 [Note 5570](WORKING_NOTES/5570-game-multiline-window-registers-20270102.md) records twelve fewer guards for `drawMultilineWindowText`. The ledger now has 64,755 rows.

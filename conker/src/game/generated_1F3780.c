@@ -194,14 +194,13 @@ void func_151C6A28(u8 *actor, u8 side, volatile u8 slot, s32 context) {
 
     TrailRecord151C6A28 *trail;
     f32 x, y, z;
-    TrailRecord151C6A28 copy;
     if (!actor) goto done;
     if (side >= 2) goto done;
     if (func_15142A5C((s32 *)actor)) goto done;
     func_151D5148(actor);
-    matrix = *(u8 **)(actor + 0x1D4);
-    if (!matrix) goto done;
-    matrix = D_800AAB00[side] + matrix;
+    state = *(u8 **)(actor + 0x1D4);
+    if (!state) goto done;
+    matrix = D_800AAB00[side] + state;
     in[0] = &D_800AAB08[side];
     in[1] = &D_800AAB38[side];
     in[2] = &D_800AAB50[side];
@@ -236,10 +235,13 @@ void func_151C6A28(u8 *actor, u8 side, volatile u8 slot, s32 context) {
     } else {
         end = trail->start;
     }
-    copy = *trail;
-    copy.end = end;
-    func_150F7470((struct17 *)&origin, NULL, NULL, NULL, 0, &copy, D_800AAC08, D_800AAC0C, 500.0f,
-                  (struct127 *)actor, 0, trail->count >= 2 ? 0 : 1, 1, 0, 26, -1, 0, 1, slot, context);
+    /* Submit a private copy without changing the stored endpoint. */
+    {
+        TrailRecord151C6A28 copy = *trail;
+        copy.end = end;
+        func_150F7470((struct17 *)&origin, NULL, NULL, NULL, 0, &copy, D_800AAC08, D_800AAC0C, 500.0f,
+                      (struct127 *)actor, 0, trail->count >= 2 ? 0 : 1, 1, 0, 26, -1, 0, 1, slot, context);
+    }
 done:
     return;
 }
