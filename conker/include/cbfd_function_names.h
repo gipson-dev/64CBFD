@@ -70,6 +70,7 @@
 #define func_150DD640 drawEffectTrail
 #define func_150642AC selectPlayerAction
 #define func_150FB8C0 emitPairedActorEffect
+#define func_150FCFD4 createActorSurfaceEffect
 #define func_15110CFC drawSkyTileBatch
 #define func_150417AC drawTextAndInlineIcons
 #define func_151A3BE4 drawCameraFacingRingRibbon

@@ -1,5 +1,11 @@
 # Update Log
 
+## Actor surface effect - 2027-01-01
+
+[Note 5457](WORKING_NOTES/5457-game-surface-decal-20270101.md) removes all 15 guards from func_150CA150.
+Guard-free C reached 5,186 of 5,919 (87.62%) with 66,152 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Ground ring and tile emission - 2027-01-01
 
 [Note 5456](WORKING_NOTES/5456-game-ground-ring-20270101.md) removes all 20 guards from func_150CA150.

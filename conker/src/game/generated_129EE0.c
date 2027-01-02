@@ -211,7 +211,6 @@ void func_150FCFD4(struct127 *actor, u8 slot, s32 context) {
     u8 *effect;
     struct { u8 kind, mode; u16 life; u8 size; } child;
     s32 point[3];
-    SurfaceEffectRequest decal;
 
     if (actor->unk7 < 255) {
         return;
@@ -286,10 +285,13 @@ void func_150FCFD4(struct127 *actor, u8 slot, s32 context) {
         point[1] = origin.y;
         point[2] = origin.z;
         stored->objects[0] = func_1516284C(&child, point, 255, 0, 0, 255, 0, 0, 23, slot, context);
-        /* IDO folds this jump and preserves the retail instruction order. */
-        goto checkGround;
+#if defined(__sgi) && !defined(__GNUC__)
+        /* Keep the ground test separate from the first child submission. */
 checkGround:
+#endif
         if (grounded) {
+            SurfaceEffectRequest decal;
+
             decal.kind = 3;
             decal.mode = 0;
             decal.type = 0x3103;
