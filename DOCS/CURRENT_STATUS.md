@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Script mask packing - 2027-01-01
+
+[Note 5443](WORKING_NOTES/5443-game-script-mask-20270101.md) removes 63 guards from four Game routines.
+Guard-free C reached 5,178 of 5,919 (87.48%) with 66,348 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Linked quad count reload - 2027-01-01
 
 [Note 5442](WORKING_NOTES/5442-game-quad-count-20270101.md) reduces func_150E1D14 from 88 guards to 86.

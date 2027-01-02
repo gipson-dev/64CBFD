@@ -19,14 +19,14 @@ from tools.experiments.game_actor_state_tick_integration import elf_slot_offset
 from tools.experiments.game_paired_ground_constructor_match import payload
 from tools.experiments.game_path_heading_turn_roles import bound_blob
 
-# Entry, table index (None for the reader), instruction count and guards.
+# Entry, table index (None for the reader), instruction count.
 CASES = [
-    (0x15076624, 0x41, 21, 0),
-    (0x15076678, 0x64, 22, 0),
-    (0x1507A3E8, None, 16, 13),
-    (0x1507A428, 0xCE, 21, 16),
-    (0x1507A47C, 0xCF, 22, 18),
-    (0x1507A4D4, 0xD0, 21, 16),
+    (0x15076624, 0x41, 21),
+    (0x15076678, 0x64, 22),
+    (0x1507A3E8, None, 16),
+    (0x1507A428, 0xCE, 21),
+    (0x1507A47C, 0xCF, 22),
+    (0x1507A4D4, 0xD0, 21),
 ]
 
 
@@ -34,7 +34,7 @@ def native(temp):
     src = (GAME / SOURCE).read_text()
     macro = src[src.index("#define SCRIPT_MASK_WORD"):].split("\n\n", 1)[0]
     functions = []
-    for entry, opcode, _, _ in CASES:
+    for entry, opcode, _ in CASES:
         result = "s32" if opcode is None else "void"
         functions.append(re.search(rf"^{result} func_{entry:X}\(void\) \{{.*?^}}", src, re.S | re.M)[0])
     fixture = """#include <ultra64.h>
@@ -82,12 +82,16 @@ void _start(void) {
         -Isrc/libultra/os -Isrc/libultra/audio -Isrc/libultra/io
     """.split()
     binary = temp / "test"
+    # Mutate each packing expression independently so both paths are tested.
+    split = fixture.index("#define SCRIPT_OPERAND_WORD")
+    shifted_f8 = fixture[:split].replace("<< 24", "<< 23", 1) + fixture[split:]
+    shifted_reader = fixture[:split] + fixture[split:].replace("<< 24", "<< 23", 1)
     for opt in ("-O0", "-O2", "-O3"):
-        for text, expected in [(fixture, 0), (fixture.replace("<< 24", "<< 23"), 1)]:
+        for text, expected in [(fixture, (0,)), (shifted_reader, (1,)), (shifted_f8, (2, 3))]:
             subprocess.run(["gcc", *flags, opt, "-x", "c", "-", "-o", binary],
                            cwd=GAME, input=text.encode(), check=True)
-            assert subprocess.run([binary], timeout=10).returncode == expected
-    print("SDK32 passed 4096 cases per function and rejected the shifted-byte control at O0/O2/O3")
+            assert subprocess.run([binary], timeout=10).returncode in expected
+    print("SDK32 passed 4096 cases per function and rejected both shifted-byte controls at O0/O2/O3")
 
 
 def guest(obj):
@@ -100,36 +104,26 @@ def guest(obj):
     u.mem_map(0x15000000, 0x100000)
     u.mem_write(0xD154C, struct.pack(">I", 0x80100000))
     stop = 0x15090000
-    for entry, opcode, words, guards in CASES:
+    for entry, opcode, words in CASES:
         if opcode is not None:
             slot = elf_slot_offset(elf, 0x80086730 + opcode * 4, 4)
             assert struct.unpack_from(">I", elf, slot)[0] == entry
         name = f"func_{entry:X}"
         manifest = [r for r in rows if r["function"] == name]
-        assert len(manifest) == guards
+        assert not manifest, name
         offset = elf_slot_offset(elf, entry, words * 4)
         retail = rom[entry - 0x15000000 + 0x2D4B0:][:words * 4]
         assert elf[offset:offset + words * 4] == retail
         for path in (obj, GAME / "build" / (SOURCE + ".o")):
             code, refs = payload(path, name)
-            schedule = [(word, "+".join(f"{kind}:{symbol}" for kind, symbol in refs.get(4*i, ())) or "-")
-                        for i, (word,) in enumerate(struct.iter_unpack(">I", code))]
             if path == obj:
-                original = schedule
+                original = code, refs
             else:
-                changed = {i for i in range(words) if original[i] != schedule[i]}
-                for row in manifest:
-                    index, remainder = divmod(int(row["offset"], 0), 4)
-                    assert not remainder and not row["insert_after"] and row["omit"] in (None, "", "false")
-                    changed.remove(index)
-                    assert original[index] == (int(row["expected"], 0), row["expected_relocations"])
-                    assert schedule[index] == (int(row["replacement"], 0), row["replacement_relocations"])
-                assert not changed
+                assert (code, refs) == original, name
             symbols = {sym: int(sym[2:], 16) for items in refs.values() for _, sym in items}
             assert len(refs) == (8 if opcode is None else 10)
             data = struct.pack(f">{words}I", *bound_blob(code, refs, symbols))
-            if not guards or path != obj:
-                assert data == retail
+            assert data == retail, name
             u.mem_write(entry, data)
             u.ctl_remove_cache(entry, entry + len(data))
             for i in range(1024):

@@ -471,6 +471,10 @@ void func_15076608(void) {
 /* Script operands are big-endian. Shift unsigned bytes so bit 31 is defined. */
 #define SCRIPT_MASK_WORD() \
     (((u32)D_800D1890 << 24) | ((u32)D_800D1891 << 16) | ((u32)D_800D1892 << 8) | D_800D1893)
+/* Explicit byte masks keep the address and value registers separate in IDO. */
+#define SCRIPT_OPERAND_WORD() \
+    (((D_800D1890 & 0xFFU) << 24) | ((D_800D1891 & 0xFFU) << 16) | \
+     ((D_800D1892 & 0xFFU) << 8) | (D_800D1893 & 0xFFU))
 
 void func_15076624(void) {
     u32 mask = SCRIPT_MASK_WORD();
@@ -1591,25 +1595,28 @@ void func_1507A3CC(void) {
 }
 
 s32 func_1507A3E8(void) {
-    return (s32)SCRIPT_MASK_WORD();
+    return (s32)SCRIPT_OPERAND_WORD();
 }
 
 void func_1507A428(void) {
-    D_800D154C->unk94 = ~(SCRIPT_MASK_WORD() | 1U);
+    u32 mask = SCRIPT_OPERAND_WORD();
+
+    D_800D154C->unk94 = ~(mask | 1U);
 }
 
 void func_1507A47C(void) {
-    u32 mask = SCRIPT_MASK_WORD();
+    u32 mask = SCRIPT_OPERAND_WORD();
 
     D_800D154C->unk94 &= ~mask;
 }
 
 void func_1507A4D4(void) {
-    u32 mask = SCRIPT_MASK_WORD();
+    u32 mask = SCRIPT_OPERAND_WORD();
 
     D_800D154C->unk94 |= mask;
 }
 
+#undef SCRIPT_OPERAND_WORD
 #undef SCRIPT_MASK_WORD
 
 // Matches after recovering D_800D2108 as a pointer-owned path-count table.
