@@ -229,7 +229,7 @@ void func_150F2D14(u8 *actor) {
             savedData->value = 0.0f;
         }
         savedData->state = owner[0x222];
-        if (owner[0x222] != 0) {
+        if ((u32)owner[0x222] != 0) {
             func_1502EA98(D_800CC2D0 + owner[0x222] * 0x32C,
                            255, 0, 0, 0x50, 0, 15);
         }

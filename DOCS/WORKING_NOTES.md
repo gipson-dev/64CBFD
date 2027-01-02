@@ -1,5 +1,11 @@
 # Working Notes
 
+## Owner burst emitter - 2027-01-01
+
+[Note 5446](WORKING_NOTES/5446-game-owner-burst-20270101.md) reduces func_150F2D14 from 20 guards to 13.
+Guard-free C remains at 5,179 of 5,919 (87.50%) with 66,332 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Zone neighbor visitor - 2027-01-01
 
 [Note 5445](WORKING_NOTES/5445-game-neighbor-visit-20270101.md) reduces func_1508B2A8 from six guards to three.
