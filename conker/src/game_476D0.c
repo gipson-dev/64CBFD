@@ -355,31 +355,36 @@ void func_1501B0A0(s32 index, s32 reference) {
 /* Build the selected view's four half-FOV side-plane normals. */
 void func_1501B22C(s32 index) {
     struct259 *view = (struct259 *)(index * 0x180 + (char *)D_800BE628);
-    f32 value, verticalCosine, horizontalCosine, negativeVerticalCosine;
-    f32 halfVertical, verticalAngle, horizontalValue;
+    f32 halfHorizontal, cosine, negativeHorizontalCosine, negativeVerticalCosine, halfVertical, angle, verticalSine;
 
-    value = view->unk74 * 0.5f;
-    horizontalValue = -value;
+    halfHorizontal = view->unk74 * 0.5f;
+    angle = -halfHorizontal;
     halfVertical = view->unk78 * 0.5f;
-    horizontalValue *= D_80096900;
-    horizontalCosine = cosf(horizontalValue);
-    horizontalValue = sinf(horizontalValue);
-    view->unk9C = horizontalValue;
-    view->unk90 = horizontalValue;
-    horizontalCosine = -horizontalCosine;
-    view->unk88 = -horizontalCosine;
-    view->unk94 = horizontalCosine;
+    angle *= D_80096900;
+    cosine = cosf(angle);
+    angle = sinf(angle);
+    negativeHorizontalCosine = -cosine;
+    view->unk88 = -negativeHorizontalCosine;
+    view->unk9C = angle;
+    view->unk90 = angle;
+    view->unk94 = negativeHorizontalCosine;
     view->unk98 = 0.0f;
+    /* IDO folds this boundary and reuses the angle and cosine slots. */
+#if defined(__sgi) && !defined(__GNUC__)
+    goto finishHorizontal;
+finishHorizontal:
+#endif
     view->unk8C = 0.0f;
-    verticalAngle = halfVertical * D_80096904;
-    verticalCosine = cosf(verticalAngle);
-    value = sinf(verticalAngle);
-    negativeVerticalCosine = -verticalCosine;
-    value = -value;
+
+    angle = halfVertical * D_80096904;
+    cosine = cosf(angle);
+    verticalSine = sinf(angle);
+    negativeVerticalCosine = -cosine;
+    verticalSine = -verticalSine;
     view->unkA0 = 0.0f;
     view->unkB0 = -negativeVerticalCosine;
-    view->unkA8 = value;
-    view->unkB4 = value;
+    view->unkA8 = verticalSine;
+    view->unkB4 = verticalSine;
     view->unkAC = 0.0f;
     view->unkA4 = negativeVerticalCosine;
 }
