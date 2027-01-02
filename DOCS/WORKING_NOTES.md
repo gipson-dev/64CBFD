@@ -1,5 +1,7 @@
 # Working Notes
 
+[Clean build 5510](WORKING_NOTES/5510-clean-us-reproduction-20270102.json) rebuilt c79763f58 with tools 13b681c4. Its ELF matches production. Code, progress and whole-ROM hashes agree with audit 5508.
+
 [Note 5509](WORKING_NOTES/5509-game-region-models-20270102.md) removes 18 guards from the Game region model emitter.
 
 [Clean build 5508](WORKING_NOTES/5508-clean-us-reproduction-20270102.json) reproduced the full US ROM from 6c8c3553a and tools 13b681c4. All 1,454 objects were rebuilt. The linked ELF, code, progress and ROM hashes agree with audit 5503.
