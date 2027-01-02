@@ -42,18 +42,14 @@ def images(obj, model, count, sites):
     assert all(model.p.SYMBOLS[n] == SYMS[n] for rows in refs.values() for _, n in rows)
     with (GAME / 'retail_word_patches.us.csv').open() as stream:
         guards = [r for r in csv.DictReader(stream) if r['function'] == name]
-    changed = [i for i in range(0, len(raw), 4) if raw[i:i+4] != fitted[i:i+4]]
-    assert changed == [int(r['offset'], 0) for r in guards]
-    if model is actor:
-        assert not changed
-    else:
-        assert changed == [0xD4, 0xD8, 0xDC]
-        assert raw[0xD4:0xE0].hex() == '8fa300d024640010ac640004'
-        assert fitted[0xD4:0xE0].hex() == '8fa700d024e40010ace40004'
+    assert not guards and raw == fitted
+    if model is callback:
+        # Reload the header in a3 and publish the address just past its 16 bytes.
+        assert raw[0xD4:0xE0].hex() == '8fa700d024e40010ace40004'
     words = bound_blob(fitted, refs, SYMS)
     assert struct.pack('>%dI' % count, *words) == linked(model.ENTRY, len(raw))
     direct = bound_blob(raw, refs, SYMS)
-    return [direct, words] if changed else [direct]
+    return [direct, words] if model is callback else [direct]
 
 
 def exercise(model, parent, programs):

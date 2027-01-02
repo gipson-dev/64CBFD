@@ -25682,9 +25682,6 @@ generated_215960,func_151EDBDC,0x32c,0xAC4B0004,0xAC4E0004,-,-,Normalize proved 
 generated_215960,func_151EDBDC,0x330,0x922C0014,0x922F0014,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
 generated_215960,func_151EDBDC,0x33c,0x006C082A,0x006F082A,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
 generated_215960,func_151EDBDC,0x350,0xAC6D0004,0xAC780004,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
-generated_1E37D0,func_151B7328,0xd4,0x8FA300D0,0x8FA700D0,-,-,Use a3 for the saved header pointer between the two copies,,,false
-generated_1E37D0,func_151B7328,0xd8,0x24640010,0x24E40010,-,-,Use a3 for the saved header pointer between the two copies,,,false
-generated_1E37D0,func_151B7328,0xdc,0xAC640004,0xACE40004,-,-,Use a3 for the saved header pointer between the two copies,,,false
 generated_1E37D0,func_151B65D4,0x11c,0x46064280,0x27A40084,-,-,Schedule trail point address before fraction branch and use retail accumulator register,,,false
 generated_1E37D0,func_151B65D4,0x120,0xE4CA0014,0x46064280,-,-,Schedule trail point address before fraction branch and use retail accumulator register,,,false
 generated_1E37D0,func_151B65D4,0x124,0xC4280000,0xE4CA0014,R_MIPS_LO16:D_800AA478,-,Schedule trail point address before fraction branch and use retail accumulator register,,,false

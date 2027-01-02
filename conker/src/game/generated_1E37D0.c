@@ -583,7 +583,12 @@ u8 *func_151B7328(const void *payload, u8 callbackIndex, s32 payloadBytes,
         saved = *(CallbackPayload151B7328 **)(record + 0x98);
         memcpy(saved, &initial, 12);
         saved->payload = (u8 *)saved + 16;
+#if defined(__sgi) && !defined(__GNUC__)
+        /* Pass the destination as an o32 address so IDO keeps the header in a3. */
+        memcpy((void *)(u32)saved->payload, payload, payloadBytes);
+#else
         memcpy(saved->payload, payload, payloadBytes);
+#endif
         if (D_8008FB90[callbackIndex](record,
                 (ActorPosition151B6320 *)(record + 0x10)) == 0) {
             func_1516972C(record);

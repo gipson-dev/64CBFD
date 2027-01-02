@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Callback particle record - 2027-01-02
+
+[Note 5563](WORKING_NOTES/5563-game-callback-particle-direct-20270102.md) records a direct match for `createCallbackParticleRecord`. Guard-free C reached 5,234 of 5,919 (88.43%).
+
 ## Actor axes pitch reload - 2027-01-02
 
 [Note 5561](WORKING_NOTES/5561-game-actor-axes-pitch-20270102.md) records three fewer guards for `buildActorAxes`. The ledger now has 64,794 rows.
