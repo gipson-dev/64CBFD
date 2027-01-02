@@ -256,8 +256,8 @@ extern f32 D_800A12FC;
 extern f32 D_800A1300;
 
 /* Build one directional effect from the current descriptor and live callback points. */
-void func_150E68B0(struct127 *actor, s32 unusedSelector, void *unusedRecord, u8 index) {
-    void *record;
+void func_150E68B0(struct127 *actor, s32 unusedSelector, void *record, u8 index) {
+    f32 horizontal;
     EffectPoint113D60 target;
     EffectPoint113D60 origin;
     EffectPoint113D60 direction;
@@ -283,10 +283,11 @@ void func_150E68B0(struct127 *actor, s32 unusedSelector, void *unusedRecord, u8 
         origin.coordinates[1] = 0.0f;
         origin.coordinates[2] = 0.0f;
     }
-    direction.coordinates[0] = target.coordinates[0] - origin.coordinates[0];
+    /* Skip vertical directions. Only test Z when X is zero. */
+    horizontal = direction.coordinates[0] = target.coordinates[0] - origin.coordinates[0];
     direction.coordinates[1] = target.coordinates[1] - origin.coordinates[1];
     direction.coordinates[2] = target.coordinates[2] - origin.coordinates[2];
-    if (direction.coordinates[0] == 0 && direction.coordinates[2] == 0) return;
+    if (horizontal == 0 && (horizontal = direction.coordinates[2]) == 0) return;
 
     if (descriptor->basis != -1) {
         /* These first two callback slots carry unused O32 pointer words. */
@@ -308,6 +309,7 @@ void func_150E68B0(struct127 *actor, s32 unusedSelector, void *unusedRecord, u8 
     payload.size0 = descriptor->size0;
     payload.size1 = descriptor->size1;
     payload.kind = descriptor->kind;
+    /* The incoming record is unused. Attach the payload to the new effect. */
     record = func_151491F4((s16)(func_150ADA68() * 70.0f + 30.0f),
         -1, 15, 1, 11, sizeof(payload), 255, 1);
     if (record != NULL) memcpy((u8 *)record + 0x28, &payload, sizeof(payload));
