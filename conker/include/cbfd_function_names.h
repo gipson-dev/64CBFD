@@ -41,6 +41,7 @@
 #define func_151EC3E8 drawSelectedRecordHud
 #define func_151EC648 drawMultiplayerMenuPanel
 #define func_15120158 updateActorViewCamera
+#define func_1512C490 buildCameraViewMatrix
 #define func_151C0698 launchTracedProjectile
 #define func_15180580 drawViewportMask
 #define func_151A7D6C drawCameraFacingStrip

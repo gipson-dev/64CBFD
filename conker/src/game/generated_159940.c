@@ -53,7 +53,6 @@ void func_1512C490(struct108 *camera) {
     f32 padB0[2];
     ViewPoint axis;
     f32 matrix[4][4];
-    f32 yaw, pitch;
 
     gain = D_800BE628[SLOT][33];
     gain = (1.0f - gain) * 0.5f + gain;
@@ -110,30 +109,42 @@ void func_1512C490(struct108 *camera) {
     *(ViewPoint *)(STATE+0x148) = at;
     *(ViewPoint *)(STATE+0x13C) = eye;
     DIR = direction;
-    func_15047B80(VIEW, &D_800D9B90[D_800BE9C0], eye.x, eye.y, eye.z, at.x, at.y, at.z, 0.0f, 1.0f, 0.0f);
-    if (MODE & 0x80000) {
-        func_1512D070((u8 *)camera);
-        func_1512D368((s32)camera);
-        return;
-    }
-    if (MODE == 0x40000) {
-        func_150A7DF0(&rotate, 0.0f, 0.0f, F(0x5EC));
-        guMtxCatL(VIEW, &rotate, VIEW);
-        func_1512D070((u8 *)camera);
-        return;
-    }
-    /* Each 24-byte sample holds translation first and rotation second. */
-    if (STATE[0x197]) {
-        if (FIELD(u8,0x84D) == 2) {
-            ViewOffset *sample;
-            ViewOffset *samples = (ViewOffset *)D_800DC280[FIELD(s32,0x850)];
-            sample = FIELD(u8,0x84E) + samples;
-            SHAKE.x += sample->rotation.x;
-            SHAKE.y += sample->rotation.y;
-            SHAKE.z += sample->rotation.z;
-            SHIFT.x += sample->position.x;
-            SHIFT.y += sample->position.y;
-            SHIFT.z += sample->position.z;
+    {
+        f32 yaw, pitch;
+
+        func_15047B80(VIEW, &D_800D9B90[D_800BE9C0], eye.x, eye.y, eye.z, at.x, at.y, at.z, 0.0f, 1.0f, 0.0f);
+        if (MODE & 0x80000) {
+            func_1512D070((u8 *)camera);
+            func_1512D368((s32)camera);
+            return;
+        }
+        if (MODE == 0x40000) {
+            func_150A7DF0(&rotate, 0.0f, 0.0f, F(0x5EC));
+            guMtxCatL(VIEW, &rotate, VIEW);
+            func_1512D070((u8 *)camera);
+            return;
+        }
+        /* Each 24-byte sample holds translation first and rotation second. */
+        if (STATE[0x197]) {
+            if (FIELD(u8,0x84D) == 2) {
+                ViewOffset *sample;
+                ViewOffset *samples = (ViewOffset *)D_800DC280[FIELD(s32,0x850)];
+                sample = FIELD(u8,0x84E) + samples;
+                SHAKE.x += sample->rotation.x;
+                SHAKE.y += sample->rotation.y;
+                SHAKE.z += sample->rotation.z;
+                SHIFT.x += sample->position.x;
+                SHIFT.y += sample->position.y;
+                SHIFT.z += sample->position.z;
+            } else {
+                SHAKE.x -= SHAKE.x * 0.08f;
+                SHAKE.y -= SHAKE.y * 0.08f;
+                SHAKE.z -= SHAKE.z * 0.08f;
+                SHIFT.x -= SHIFT.x * 0.08f;
+                SHIFT.y -= SHIFT.y * 0.08f;
+                SHIFT.z -= SHIFT.z * 0.08f;
+            }
+            func_1512D2F8((u8 *)camera);
         } else {
             SHAKE.x -= SHAKE.x * 0.08f;
             SHAKE.y -= SHAKE.y * 0.08f;
@@ -142,75 +153,67 @@ void func_1512C490(struct108 *camera) {
             SHIFT.y -= SHIFT.y * 0.08f;
             SHIFT.z -= SHIFT.z * 0.08f;
         }
-        func_1512D2F8((u8 *)camera);
-    } else {
-        SHAKE.x -= SHAKE.x * 0.08f;
-        SHAKE.y -= SHAKE.y * 0.08f;
-        SHAKE.z -= SHAKE.z * 0.08f;
-        SHIFT.x -= SHIFT.x * 0.08f;
-        SHIFT.y -= SHIFT.y * 0.08f;
-        SHIFT.z -= SHIFT.z * 0.08f;
-    }
-    F(0x5EC) += SHAKE.x * gain;
-    func_150A7DF0(&rotate, -SHAKE.y * gain, SHAKE.z * gain, SHAKE.x * gain);
-    guMtxCatL(VIEW, &rotate, VIEW);
-    if (STATE) {
-        yaw = func_15048FC8(&DIR) - 180.0f;
-        pitch = -func_150484A0(DIR.y, sqrtf(DIR.z * DIR.z + DIR.x * DIR.x)) * 57.295776f;
-        func_150A8050(matrix, pitch - SHAKE.y * gain, yaw - SHAKE.z * gain, 0.0f);
-        guMtxXFMF(matrix, 0.0f, 0.0f, 1.0f, &axis.x, &axis.y, &axis.z);
-        DIR.x = axis.x;
-        DIR.y = axis.y;
-        DIR.z = axis.z;
-    }
-    if (STATE[0x197]) {
-        func_150A7DF0(&rotate, OFFSET.rotation.x, OFFSET.rotation.y, OFFSET.rotation.z);
-        func_150A7D00((volatile s16 *)&translate, OFFSET.position.x, OFFSET.position.y, OFFSET.position.z);
-        guMtxCatL(&rotate, &translate, &rotate);
+        F(0x5EC) += SHAKE.x * gain;
+        func_150A7DF0(&rotate, -SHAKE.y * gain, SHAKE.z * gain, SHAKE.x * gain);
         guMtxCatL(VIEW, &rotate, VIEW);
-        return;
-    }
-    /* Reuse the pitch and side-offset temporaries for the roll controller. */
+        if (STATE) {
+            yaw = func_15048FC8(&DIR) - 180.0f;
+            pitch = -func_150484A0(DIR.y, sqrtf(DIR.z * DIR.z + DIR.x * DIR.x)) * 57.295776f;
+            func_150A8050(matrix, pitch - SHAKE.y * gain, yaw - SHAKE.z * gain, 0.0f);
+            guMtxXFMF(matrix, 0.0f, 0.0f, 1.0f, &axis.x, &axis.y, &axis.z);
+            DIR.x = axis.x;
+            DIR.y = axis.y;
+            DIR.z = axis.z;
+        }
+        if (STATE[0x197]) {
+            func_150A7DF0(&rotate, OFFSET.rotation.x, OFFSET.rotation.y, OFFSET.rotation.z);
+            func_150A7D00((volatile s16 *)&translate, OFFSET.position.x, OFFSET.position.y, OFFSET.position.z);
+            guMtxCatL(&rotate, &translate, &rotate);
+            guMtxCatL(VIEW, &rotate, VIEW);
+            return;
+        }
+        /* Reuse the pitch and side-offset temporaries for the roll controller. */
 #define targetRoll pitch
 #define rollAcceleration dz
-    if (((MODE & 0x80) || FIELD(u8 *,0x3D0)[0x102]) && FIELD(s16,0x298)) {
-        targetRoll = *(f32 *)(FIELD(u8 *,0x3D0)+0xC4) * 0.25f;
-    } else if ((FIELD(u32,0x5F0) & 0x80) && MODE != 64) {
-        targetRoll = *(f32 *)(FIELD(u8 *,0x3D0)+0xC4) * 0.5f;
-    } else {
-        targetRoll = 0.0f;
-    }
-    if (!(MODE & 0x40000)) {
-        if ((FIELD(u32,0x5F0) & 0x80) || FIELD(u8 *,0x3D0)[0x102]) {
-            rollAcceleration = 2.0f;
-            rollLimit = 4.0f;
+        if (((MODE & 0x80) || FIELD(u8 *,0x3D0)[0x102]) && FIELD(s16,0x298)) {
+            targetRoll = *(f32 *)(FIELD(u8 *,0x3D0)+0xC4) * 0.25f;
+        } else if ((FIELD(u32,0x5F0) & 0x80) && MODE != 64) {
+            targetRoll = *(f32 *)(FIELD(u8 *,0x3D0)+0xC4) * 0.5f;
         } else {
-            rollAcceleration = 4.0f;
-            rollLimit = 8.0f;
+            targetRoll = 0.0f;
         }
-        func_150495B0(&F(0x5EC), targetRoll, &F(0x264), rollAcceleration, rollLimit, F(0x7B4));
-    }
+        if (!(MODE & 0x40000)) {
+            if ((FIELD(u32,0x5F0) & 0x80) || FIELD(u8 *,0x3D0)[0x102]) {
+                rollAcceleration = 2.0f;
+                rollLimit = 4.0f;
+            } else {
+                rollAcceleration = 4.0f;
+                rollLimit = 8.0f;
+            }
+            func_150495B0(&F(0x5EC), targetRoll, &F(0x264), rollAcceleration, rollLimit, F(0x7B4));
+        }
 #undef targetRoll
 #undef rollAcceleration
-    func_1512D368((s32)camera);
-    /* Mode 0x8000 reuses the shake rotation already in rotate. */
-    if (MODE != 0x8000) {
-        if (MODE == 1) {
-            F(0x388) -= F(0x5D0);
-            F(0x398) = F(0x388) * 0.017453292f;
+        func_1512D368((s32)camera);
+        /* Mode 0x8000 reuses the shake rotation already in rotate. */
+        if (MODE != 0x8000) {
+            if (MODE == 1) {
+                F(0x388) -= F(0x5D0);
+                F(0x398) = F(0x388) * 0.017453292f;
+            }
+            func_150A7DF0(&rotate, (F(0x5D0) + F(0x3A8) + F(0x38C)) + OFFSET.rotation.x,
+                F(0x5E8) + OFFSET.rotation.y, (F(0x5EC) + D_800DC2C0[SLOT][24] * 0.5f) + OFFSET.rotation.z);
+            if (MODE == 0x40000) {
+                func_150A7DF0(&rotate, 0.0f, 0.0f, F(0x5EC));
+            }
         }
-        func_150A7DF0(&rotate, (F(0x5D0) + F(0x3A8) + F(0x38C)) + OFFSET.rotation.x,
-            F(0x5E8) + OFFSET.rotation.y, (F(0x5EC) + D_800DC2C0[SLOT][24] * 0.5f) + OFFSET.rotation.z);
-        if (MODE == 0x40000) {
-            func_150A7DF0(&rotate, 0.0f, 0.0f, F(0x5EC));
+        guMtxCatL(VIEW, &rotate, VIEW);
+        func_1512D070((u8 *)camera);
+        if (!(MODE & 0x40000)) {
+            func_150A7D00((volatile s16 *)&translate, D_800DC2C0[SLOT][21] + OFFSET.position.x,
+                D_800DC2C0[SLOT][22] + OFFSET.position.y, D_800DC2C0[SLOT][23] + OFFSET.position.z);
+            guMtxCatL(VIEW, &translate, VIEW);
         }
-    }
-    guMtxCatL(VIEW, &rotate, VIEW);
-    func_1512D070((u8 *)camera);
-    if (!(MODE & 0x40000)) {
-        func_150A7D00((volatile s16 *)&translate, D_800DC2C0[SLOT][21] + OFFSET.position.x,
-            D_800DC2C0[SLOT][22] + OFFSET.position.y, D_800DC2C0[SLOT][23] + OFFSET.position.z);
-        guMtxCatL(VIEW, &translate, VIEW);
     }
 }
 #undef SHIFT
