@@ -26,8 +26,8 @@ def main():
     with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
         guards = {int(row["offset"], 0) for row in csv.DictReader(stream)
                   if row["function"] == NAME}
-    if guards.intersection(range(0x34)):
-        raise ValueError("The ASCII fold must compile directly")
+    if guards:
+        raise ValueError("All 65 glyph lookup words must compile directly")
     plan = subprocess.check_output(["make", "-Bn", OBJECT], cwd=GAME, text=True)
     command, = [shlex.split(line) for line in plan.splitlines()
                 if "/cc -c " in line and line.endswith(" -o " + OBJECT + ".compact " + SOURCE)]

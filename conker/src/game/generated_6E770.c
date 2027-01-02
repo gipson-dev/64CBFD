@@ -595,14 +595,14 @@ void func_150428D4(u8 *text, s32 *width, s32 *height, s32 *offset) {
 }
 
 s32 func_15042C40(u8 character) {
-    u8 original = character;
+    s32 original = character;
     u8 normalized;
-    s32 index;
+    s32 index = character;
     u8 *cursor;
 
     /* Fold ASCII lowercase for lookup only. A miss returns the original byte. */
-    normalized = character >= 'a' && character <= 'z' ? character - ('a' - 'A') : character;
-    if (character == 0x20) {
+    normalized = index >= 'a' && index <= 'z' ? index - ('a' - 'A') : index;
+    if (original == 0x20) {
         return 0x60;
     }
     if (D_80085930 == normalized) {

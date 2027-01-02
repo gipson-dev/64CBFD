@@ -7494,15 +7494,6 @@ generated_6B320,func_1503E5F8,0x150,0xC6080008,0xC6040004,-,-,Normalize complete
 generated_6B320,func_1503E5F8,0x154,0x26100010,0xC6080008,-,-,Normalize complete matrix decomposer compiler allocation and scheduling,,,false
 generated_6B320,func_1503E5F8,0x164,0x0211082B,0x26100010,-,-,Normalize complete matrix decomposer compiler allocation and scheduling,,,false
 generated_6B320,func_1503E5F8,0x170,0x1420FFF5,0x1602FFF6,-,-,Normalize complete matrix decomposer compiler allocation and scheduling,,,false
-generated_6E770,func_15042C40,0x08C,0x24060003,0x24040003,-,-,Normalize glyph lookup cached byte and closed scratch allocation,,,false
-generated_6E770,func_15042C40,0x098,0x2407005F,0x2406005F,-,-,Normalize glyph lookup cached byte and closed scratch allocation,,,false
-generated_6E770,func_15042C40,0x0AC,0x00C01025,0x00801025,-,-,Normalize glyph lookup cached byte and closed scratch allocation,,,false
-generated_6E770,func_15042C40,0x0C0,0x24C20001,0x24820001,-,-,Normalize glyph lookup cached byte and closed scratch allocation,,,false
-generated_6E770,func_15042C40,0x0D4,0x24C20002,0x24820002,-,-,Normalize glyph lookup cached byte and closed scratch allocation,,,false
-generated_6E770,func_15042C40,0x0E0,0x24C60004,0x24840004,-,-,Normalize glyph lookup cached byte and closed scratch allocation,,,false
-generated_6E770,func_15042C40,0x0E8,0x24C20003,0x24820003,-,-,Normalize glyph lookup cached byte and closed scratch allocation,,,false
-generated_6E770,func_15042C40,0x0EC,0x24C60004,0x24840004,-,-,Normalize glyph lookup cached byte and closed scratch allocation,,,false
-generated_6E770,func_15042C40,0x0F0,0x14C7FFEA,0x1486FFEA,-,-,Normalize glyph lookup cached byte and closed scratch allocation,,,false
 generated_61490,func_150341BC,0x2C,0x000E7880,0x000E7080,-,-,Restore command cursor split and closed scratch GPR cycle with branch relocation,,,false
 generated_61490,func_150341BC,0x30,0x00EF1021,0x00EE1021,-,-,Restore command cursor split and closed scratch GPR cycle with branch relocation,,,false
 generated_61490,func_150341BC,0x38,0x5060002B,0x5060002C,-,-,Restore command cursor split and closed scratch GPR cycle with branch relocation,,,false

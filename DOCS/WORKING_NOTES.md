@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5542](WORKING_NOTES/5542-game-command-glyph-20270102.md) records the direct 65-word match for `lookupCommandGlyph`. All nine guards are gone. Direct matches reach 5,226 of 5,919.
+
 [Note 5540](WORKING_NOTES/5540-game-triangle-facing-20270102.md) records the direct 77-word match for `trianglePassesFacingTest`. All three guards are gone. Direct matches reach 5,225 of 5,919.
 
 [Note 5538](WORKING_NOTES/5538-game-actor-animation-channel-20270102.md) records the direct 73-word match for `requestActorAnimationChannel`. All five guards are gone. Direct matches reach 5,224 of 5,919.
