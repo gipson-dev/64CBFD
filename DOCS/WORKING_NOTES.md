@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5548](WORKING_NOTES/5548-game-type46-distance-20270102.md) records the direct 79-word match for `updateType46Distance`. All three guards are gone. Direct matches reach 5,229 of 5,919.
+
 [Note 5546](WORKING_NOTES/5546-game-directional-emitter-20270102.md) records the direct 181-word match for `emitDirectionalEffectFromCallbacks`. Both guards are gone. Direct matches reach 5,228 of 5,919.
 
 [Note 5544](WORKING_NOTES/5544-game-object-entry-matrix-20270102.md) records the direct 34-word match for `buildObjectEntryMatrix`. All seven guards are gone. Direct matches reach 5,227 of 5,919.

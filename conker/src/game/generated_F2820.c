@@ -101,7 +101,11 @@ void func_150C5568(u8 *owner) {
     f32 oldZ;
     f32 oldY;
     f32 oldX;
-    f32 delta[3];
+    /* Compare named axes and pass the same three floats to the length helper. */
+    union {
+        struct { f32 x, y, z; } axis;
+        f32 values[3];
+    } delta;
     s32 selector;
 
     if (record->active & 1) {
@@ -115,11 +119,11 @@ void func_150C5568(u8 *owner) {
             }
         }
         if (!remove) {
-            delta[0] = record->payload.first[0] - record->payload.second[0];
-            delta[1] = record->payload.first[1] - record->payload.second[1];
-            delta[2] = record->payload.first[2] - record->payload.second[2];
-            if (delta[0] != oldX || delta[1] != oldY || delta[2] != oldZ) {
-                record->distance = func_15143E64(delta);
+            delta.axis.x = record->payload.first[0] - record->payload.second[0];
+            delta.axis.y = record->payload.first[1] - record->payload.second[1];
+            delta.axis.z = record->payload.first[2] - record->payload.second[2];
+            if (delta.axis.x != oldX || delta.axis.y != oldY || delta.axis.z != oldZ) {
+                record->distance = func_15143E64(delta.values);
             }
         }
         if (remove) {
