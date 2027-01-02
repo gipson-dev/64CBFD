@@ -64,16 +64,16 @@ s32 func_1510E670(s32 index) {
     u32 *offsets;
     u8 *vertices;
     f32 edgeA[3], edgeB[3], normal[3];
+    f32 normalY;
     struct TriangleEntry1510E670 {
         s32 unused;
         u32 *offsets;
         u8 *vertices;
         s32 unusedC;
     };
-    struct TriangleEntry1510E670 *entry = (struct TriangleEntry1510E670 *)&D_800D3300 + index;
 
-    offsets = entry->offsets;
-    vertices = entry->vertices;
+    offsets = ((struct TriangleEntry1510E670 *)D_800D3300)[index].offsets;
+    vertices = ((struct TriangleEntry1510E670 *)D_800D3300)[index].vertices;
     if (offsets != NULL) {
         first = (s16 *)(vertices + offsets[0]);
         second = (s16 *)(vertices + offsets[1]);
@@ -85,7 +85,9 @@ s32 func_1510E670(s32 index) {
         edgeB[1] = third[1] - first[1];
         edgeB[2] = third[2] - first[2];
         func_150AD8B0(edgeA, edgeB, normal);
-        if (normal[1] < 0.0f) {
+        /* A horizontal normal passes. Only a negative Y component fails. */
+        normalY = normal[1];
+        if (normalY < 0.0f) {
             return 0;
         } else {
             return 1;

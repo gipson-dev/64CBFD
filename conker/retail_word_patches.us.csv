@@ -13961,9 +13961,6 @@ game_169510,func_1513F114,0x2F8,0x8FB9008C,0x46124282,-,-,Normalize proved upper
 game_169510,func_1513F114,0x300,0x46141282,0x46140282,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
 game_169510,func_1513F114,0x338,0xC7AA003C,0xC7AA0040,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
 game_169510,func_1513F114,0x34C,0x46121182,0x46120182,-,-,Normalize proved upper-corner FP spill and allocation schedule,,,false
-generated_13BB20,func_1510E670,0x0F8,0xC7A40024,0xC7A00024,-,-,Normalize closed final normal-Y floating register roles,,,false
-generated_13BB20,func_1510E670,0x0FC,0x44803000,0x44802000,-,-,Normalize closed final normal-Y floating register roles,,,false
-generated_13BB20,func_1510E670,0x104,0x4606203C,0x4604003C,-,-,Normalize closed final normal-Y floating register roles,,,false
 generated_CDE80,func_150A0D8C,0x224,0x8E260014,0x02402825,-,-,Normalize closed actor scan roles and independent address or argument schedule,,,false
 generated_CDE80,func_150A0D8C,0x228,0x8E270180,0x8E260014,-,-,Normalize closed actor scan roles and independent address or argument schedule,,,false
 generated_CDE80,func_150A0D8C,0x22c,0xE7B80024,0x8E270180,-,-,Normalize closed actor scan roles and independent address or argument schedule,,,false

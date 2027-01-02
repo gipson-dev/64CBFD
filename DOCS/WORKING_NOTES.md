@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5540](WORKING_NOTES/5540-game-triangle-facing-20270102.md) records the direct 77-word match for `trianglePassesFacingTest`. All three guards are gone. Direct matches reach 5,225 of 5,919.
+
 [Note 5538](WORKING_NOTES/5538-game-actor-animation-channel-20270102.md) records the direct 73-word match for `requestActorAnimationChannel`. All five guards are gone. Direct matches reach 5,224 of 5,919.
 
 [Note 5536](WORKING_NOTES/5536-game-texture-tile-scan-20270102.md) records the direct 71-word match for `findTextureTileRun`. Both branch guards are gone. Direct matches reach 5,223 of 5,919.
