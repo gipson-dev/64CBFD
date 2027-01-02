@@ -1436,7 +1436,7 @@ extern s32 D_800AB0B0[], D_800AB110[];
 extern f32 D_800AB0E0[], D_800AB114[];
 extern f32 D_800AB118, D_800AB11C, D_800AB120, D_800AB124, D_800AB128;
 extern f32 D_800AB12C, D_800AB130, D_800AB134, D_800AB138, D_800AB13C;
-s32 func_10010154(u16, void *, u16, s16, u16);
+s32 func_10010154(u16, void *, s32, s16, u16);
 void func_10010A3C(struct127 *);
 void func_1515C244(struct127 *, struct17 *, f32 *, f32 *);
 void func_1515080C(ExtendedPointConfiguration161520 *, s32 *, f32 *, s32,

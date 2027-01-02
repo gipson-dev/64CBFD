@@ -1,5 +1,10 @@
 # Update Log
 
+## Positional sound volume - 2027-01-02
+
+[Note 5491](WORKING_NOTES/5491-init-actor-sound-volume-20270102.md) removes one Init guard by correcting the positional sound volume width.
+Guard-free C remains at 5,201 of 5,919 (87.87%). Init now has 6,183 guard rows and the project has 66,008. All linked C functions and the US ROM match.
+
 ## Audio frame dispatch - 2027-01-02
 
 [Note 5487](WORKING_NOTES/5487-game-codec-frame-direct-20270102.md) removes six guards from func_151F86B0.

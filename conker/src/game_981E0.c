@@ -672,7 +672,8 @@ selectSurfaceSound:
         speed += .5f;
         volume *= speed;
         if (surface == 8) {
-            func_10010630(sound, D_800D154C, volume, 500, 2500);
+            /* Read the scaled halfword after the surface helper may have changed it. */
+            func_10010630(sound, D_800D154C, *(volatile u16 *)&volume, 500, 2500);
             return;
         }
         /* fall through */

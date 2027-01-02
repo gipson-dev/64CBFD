@@ -174,7 +174,7 @@ extern void func_15058EA4(RideActor *, f32, f32, f32, f32, f32, f32);
 extern void func_1506B100(s32, f32, f32);
 extern void func_100109D0(RideActor *);
 extern s32 func_100107F8(RideActor *);
-extern void func_10010154(s32, RideActor *, s32, s32, s32);
+s32 func_10010154(u16, void *, s32, s16, u16);
 extern void func_1001091C(RideActor *, s32);
 extern void func_15052490(RideActor *, u16, f32, f32);
 extern void func_150535F4(RideActor *);

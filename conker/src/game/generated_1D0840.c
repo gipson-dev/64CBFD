@@ -61,7 +61,7 @@ extern f32 D_800A8D50, D_800A8D54;
 u8 *func_151A3504(void *, u8);
 void func_151A4590(u8 * volatile, u8);
 void func_151A499C(void *, u8);
-s32 func_10010154(u16, void *, u16, s16, u16);
+s32 func_10010154(u16, void *, s32, s16, u16);
 struct225 *func_15160A58(u8 *, u8, void *, u8, s16, s32, s32, s32, s32, s32, s32, s8, s32, u8, u8, s32);
 
 /* Submit the owner descriptor, companion presets, sound and vector effect. */

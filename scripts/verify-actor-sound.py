@@ -32,8 +32,9 @@ def images(folder):
     assert len(code) == 500 and len(fitted) == 496 and refs == bindings and len(refs) == 7
     with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
-    assert [int(r["offset"], 0) for r in rows] == [64, 92, 104, 148, 360, 476]
+    assert [int(r["offset"], 0) for r in rows] == [64, 92, 104, 148, 476]
     words = list(struct.unpack(">125I", code))
+    assert words[19] == 0x97A6005A and words[90] == 0x8FAB0058
     for row in rows:
         i = int(row["offset"], 0) // 4
         assert words[i] == int(row["expected"], 0)
@@ -53,10 +54,9 @@ def images(folder):
 
 
 def guest(code, raw, volume_word=0xF123):
-    # Only zero-extended arguments belong to the public u16 interface.
-    # Probe the full incoming a2 separately to distinguish the two loads.
+    # Direct playback takes the low half. Positional playback uses the whole word.
     direct_volume = volume_word & 0xFFFF
-    positional_volume = direct_volume if raw else volume_word
+    positional_volume = volume_word
     cpu = Uc(UC_ARCH_MIPS, UC_MODE_BIG_ENDIAN | UC_MODE_MIPS32)
     cpu.mem_map(0, 0x100000)
     cpu.mem_map(0x10000000, 0x30000)
@@ -148,7 +148,7 @@ void func_1000FD38(s32 cb, s32 owner, s32 key) {
     if (retire) actor.interaction_state = 0;
 }
 u16 func_10010BE8(u16 old, s32 sound, u16 volume, u8 pan, s16 pitch, u8 mix, u8 priority) {
-    CHECK(!calls && old == 0xF124 && sound == 0x628 && volume == volumeIn);
+    CHECK(!calls && old == 0xF124 && sound == 0x628 && volume == (u16)volumeIn);
     CHECK(pan == 64 && !pitch && mix == 96 && priority == 37);
     calls++;
     return 0xA521;
@@ -180,7 +180,7 @@ void _start(void) {
                 actor.unk8E = 0xF124;
                 actor.id = kind;
                 actor.unk13C = extra;
-                volumeIn = extra ? 0xF123 : 0x36B0;
+                volumeIn = extra ? 0x1234F123 : ((kind & 1) ? -3805 : 0x36B0);
                 expectedFlags = (kind == 5 || kind == 0x4F || kind == 0x83) ? 4 :
                                 (extra && (kind == 0x8A || kind == 0x23)) ? 256 : 0;
                 distance = kind == 0x16 ? 800 : 600;
@@ -212,5 +212,5 @@ if __name__ == "__main__":
         print("504 cases per guest stream passed, including the retirement return distinction")
         for word in (0x00010000, 0x1234F123, 0xFFFFF123):
             assert guest(retail, False, word) == guest(raw, True, word) == 504
-        print("1,512 additional upper-bit probes per stream passed outside the u16 contract")
+        print("1,512 additional upper-bit probes per stream passed with full positional volume")
         native(folder, (GAME / SOURCE).read_text())

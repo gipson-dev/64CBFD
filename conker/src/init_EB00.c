@@ -714,7 +714,8 @@ void func_100100E0(s32 callback, s32 owner, s32 key, s32 newCallback, s32 newOwn
         } while (current < &D_80041FE0[limit]);
     }
 }
-s32 func_10010154(u16 sound, void *input, u16 volume, s16 minimum, u16 maximum) {
+/* Positional playback takes the full volume word. Direct playback narrows it to u16. */
+s32 func_10010154(u16 sound, void *input, s32 volume, s16 minimum, u16 maximum) {
     s32 handle;
     u32 flags;
     struct127 *actor = input;

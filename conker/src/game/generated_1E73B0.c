@@ -515,7 +515,7 @@ u16 func_151BB044(struct127 *actor) {
 
 s32 func_1000F568(s32, u32);
 s32 func_10010894(struct127 *);
-s32 func_10010154(u16, void *, u16, s16, u16);
+s32 func_10010154(u16, void *, s32, s16, u16);
 void func_100111C8(u16);
 s32 func_150ADA20(void);
 f32 fabsf(f32);
@@ -534,6 +534,7 @@ s32 func_151BB0E0(struct15 *record, s32 *value, s32 *volume, s32 *pan,
     s32 gain;
     s32 timer;
     s32 rising;
+    u16 playbackVolume = 28000;
 
     actor = (struct127 *)record->unk18;
     if (actor && actor->health) {
@@ -559,7 +560,7 @@ s32 func_151BB0E0(struct15 *record, s32 *value, s32 *volume, s32 *pan,
             if (changed) {
                 if ((changed & 2) && (mode & 2)) next = 0x4A5;
                 else next = func_1000F568(0x4A3, 4);
-                if (!func_10010894(actor)) func_10010154(next, actor, 28000, 300, 1800);
+                if (!func_10010894(actor)) func_10010154(next, actor, playbackVolume, 300, 1800);
                 next = 0;
             }
         }

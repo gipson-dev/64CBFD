@@ -46,7 +46,7 @@ extern struct131 *D_800DBEF4;
 extern u32 *D_800DBF94;
 u8 *func_151149AC(u8);
 void func_151951E0(u8 *);
-s32 func_10010154(u16,void *,u16,s16,u16);
+s32 func_10010154(u16, void *, s32, s16, u16);
 s32 func_15136C3C(void *,s32,s32,s32,s32,s32,s32,s32);
 void func_15145A50(struct127 *);
 void func_1507CD64(struct127 *, s32);

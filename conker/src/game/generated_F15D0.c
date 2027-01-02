@@ -145,7 +145,7 @@ extern s32 D_800BE9F0;
 extern f32 D_800BE9A4, D_800A03B8, D_800A03BC, D_800A03C0, D_800A03C4, D_800A03C8;
 extern f32 D_800A03D0, D_800A03D4, D_800A03D8, D_800A03DC, D_800A03E0;
 void func_1504715C(BindingGround *, struct127 *);
-s32 func_10010154(u16, void *, u16, s16, u16);
+s32 func_10010154(u16, void *, s32, s16, u16);
 s32 func_1503195C(u8 *, s32, u32);
 s32 func_1514654C(struct127 *, u8 *, s32, struct17 **, struct17 **, s32);
 void func_15143134(f32 *, f32 *, u8 *);

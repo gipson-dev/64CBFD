@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5491](WORKING_NOTES/5491-init-actor-sound-volume-20270102.md) removes one Init guard by correcting the positional sound volume width.
+
 [Note 5490](WORKING_NOTES/5490-init-actor-volume-width-20270102.md) checks the actor sound volume width and records two affected Game routines.
 
 [Note 5489](WORKING_NOTES/5489-weighted-return-contract-20270102.md) verifies the weighted callbacks and caller cursor contract.

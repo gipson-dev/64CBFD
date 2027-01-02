@@ -63,7 +63,7 @@ void func_151717FC(u8 *actor, f32 halfWidth, f32 halfDepth, f32 offsetX,
 void func_150AEEB0(u8 *actor, u8 flags);
 void func_150BD740(u8 *actor, u8 flags, s32 mode);
 void func_150CDBB0(u8 *actor, u8 flags, s32 mode);
-s32 func_10010154(u16 sound, void *actor, u16 volume, s16 minimum, u16 maximum);
+s32 func_10010154(u16, void *, s32, s16, u16);
 
 extern s32 D_800BE9F0;
 
