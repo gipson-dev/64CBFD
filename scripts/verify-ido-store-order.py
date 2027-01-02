@@ -82,28 +82,31 @@ def check(folder, plan, source, name, offsets):
             obj = folder / "original.o"
             subprocess.run([*command[:-2], obj, source], cwd=GAME, check=True)
             assert raw == screen["body"](obj, name)
-        assert code == raw, (name, label)
+        expected = list(raw)
+        if not matrix:
+            for axis, index in (("X", 89), ("Y", 98)):
+                if axis in label:
+                    word, bindings = raw[index]
+                    assert word & 0xffe0003f == 0x46000002
+                    swap = ((word >> 11 ^ word >> 16) & 31) * 0x10800
+                    expected[index] = (word ^ swap, bindings)
+        assert list(code) == expected, (name, label)
         changed = [stage for stage in STAGES if inputs[stage] != original[stage]]
         if matrix:
             assert stores(inputs["as1"]) == ([56, 60] if label == "control" else [60, 56])
             assert [code[i][0] for i in (16, 17, 18)] == [0xAC800038, 0x03E00008, 0xE484003C]
         else:
-            assert inputs["ugen"] == original["ugen"], label
-            assert inputs["as1"] == original["as1"], label
-        print(name, label, "changed inputs", changed, "raw differences", offsets)
+            assert changed == ([] if label == "control" else list(STAGES)), label
+        print(name, label, "changed inputs", changed, "raw differences", [i for i, word in enumerate(code) if word != target[i]])
 
     if not matrix:
         # Stage both scale factors before the packet stores. This fixes the
         # multiply operands but expands the frame and moves the packet.
         text = (GAME / source).read_text()
-        text = text.replace("f32 wave, size;", "f32 wave, size, scaleX, scaleY;")
-        text = text.replace(
-            "packet.extentX = size * (0.2f * wave + 1.0f);\n"
-            "            packet.extentY = size * (-0.2f * wave + 1.0f);",
-            "scaleX = 0.2f * wave + 1.0f;\n"
-            "            scaleY = -0.2f * wave + 1.0f;\n"
-            "            packet.extentX = size * scaleX;\n"
-            "            packet.extentY = size * scaleY;")
+        text = text.replace("s16 first;", "s32 first;")
+        text = text.replace("f32 wave, size, scaleX;", "f32 wave, size, scaleX, scaleY;")
+        text = text.replace("wave = -0.2f * wave", "scaleY = -0.2f * wave")
+        text = text.replace("packet.extentY = size * wave;", "packet.extentY = size * scaleY;")
         _, trial = capture(folder, command, name, text)
         assert len(trial) == len(target)
         differences = [i for i in range(len(target)) if trial[i] != target[i]]
@@ -123,4 +126,4 @@ if __name__ == "__main__":
         folder = Path(tmp)
         screen["setup"](folder)
         check(folder, plan, "src/game_D5160.c", "func_150A7CB0", [16, 18])
-        check(folder, plan, "src/game/translation_units/hud_sprites.c", "func_15090630", [89, 98])
+        check(folder, plan, "src/game/translation_units/hud_sprites.c", "func_15090630", [])

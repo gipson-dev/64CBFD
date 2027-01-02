@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## HUD sprite scales - 2027-01-02
+
+[Note 5526](WORKING_NOTES/5526-game-hud-sprite-scales-20270102.md) records the direct 195-word match for `drawHudSprites`. Both multiply guards are gone. Direct matches reach 5,219 of 5,919.
+
 ## Assembly eligibility review - 2027-01-02
 
 [Note 5525](WORKING_NOTES/5525-assembly-floating-inputs-20270102.md) rechecks all 132 assembly entries and records possible incoming floating-point reads in 28. No new conversion was cleared. Direct matches remain at 5,218 of 5,919 (88.16%).

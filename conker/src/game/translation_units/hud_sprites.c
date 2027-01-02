@@ -49,9 +49,9 @@ Gfx *func_15090630(Gfx *cursor) {
     ProjectedPacket95B08 packet;
     HudSprite *sprite;
     s16 x, y, side;
-    s32 first;
+    s16 first;
     u32 flags;
-    f32 wave, size;
+    f32 wave, size, scaleX;
     s32 extent;
 
     packet.alpha = 255;
@@ -78,8 +78,11 @@ Gfx *func_15090630(Gfx *cursor) {
             x = sprite->x;
             y = sprite->y;
             size = sprite->size;
-            packet.extentX = size * (0.2f * wave + 1.0f);
-            packet.extentY = size * (-0.2f * wave + 1.0f);
+            /* Reuse the wave sample for the vertical scale after computing X. */
+            scaleX = 0.2f * wave + 1.0f;
+            wave = -0.2f * wave + 1.0f;
+            packet.extentX = size * scaleX;
+            packet.extentY = size * wave;
             cursor = func_15095A48(cursor, &packet, x, y);
         }
         sprite++;

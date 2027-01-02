@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5526](WORKING_NOTES/5526-game-hud-sprite-scales-20270102.md) records the direct 195-word match for `drawHudSprites`. Both multiply guards are gone. Direct matches reach 5,219 of 5,919.
+
 [Note 5525](WORKING_NOTES/5525-assembly-floating-inputs-20270102.md) rechecks all 132 assembly entries and records possible incoming floating-point reads in 28. No new conversion was cleared. Direct matches remain at 5,218 of 5,919 (88.16%).
 
 [Note 5523](WORKING_NOTES/5523-game-trail-interpolation-20270102.md) reduces the Game trail interpolator from 65 guards to 16 and removes all three insertions.
