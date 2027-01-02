@@ -59,98 +59,96 @@ s32 func_1518AD20(FragmentSource *source) {
     s16 count;
     u8 angle, pitch;
     f32 speed, dx, dz, rise, horizontal, size;
-    Func1518B1D8Object *child;
     f32 *floor = &source->floor;
     s32 paletteIndex;
     u8 color;
 
-    /* The separate return keeps the no-impact value in the branch delay slot. */
-    if (!(source->position.y < source->floor)) {
-        goto noImpact;
-    }
-    p.resource = source->resource;
-    p.duration = 50;
-    p.scale.z = p.scale.y = p.scale.x = 1.0f;
-    p.flags = 0x9E8;
-    p.field04 = D_800A73D0;
-    p.angularVelocity.z = 0.0f;
-    p.field4C = D_800A73D4;
-    p.position.x = source->position.x;
-    p.position.y = *floor;
-    p.position.z = source->position.z;
-    p.field58 = 0;
-    p.spatialLeaf = NULL;
-    p.field60 = 255;
-    p.field61 = 1;
-    p.field63 = 0;
-    p.field64 = 0;
-    p.field65 = 0;
-    p.field66 = 0;
-    p.field67 = 0;
-    p.field68 = 0;
-    p.field6A = 2;
-    p.field6C = 0;
-    p.field70 = 0;
-    p.field72 = 1;
-    p.field74 = 255;
+    /* Only scatter fragments strictly below the floor. */
+    if (source->position.y < source->floor) {
+        Func1518B1D8Object *child;
 
-    count = (func_150ADA20() & 3) + 4;
-    while (count > 0) {
-        size = func_150ADA68() * (source->size * 0.5f) + D_800A73D8;
-        angle = func_150ADA20() & 255;
-        pitch = -32 - (func_150ADA20() & 31);
-        speed = func_150ADA68() * 10.0f + 5.0f;
-        dx = func_151423D8(angle - 64);
-        dz = func_151423D8(angle);
-        rise = func_151423D8(pitch - 64);
-        horizontal = func_151423D8(pitch);
-        p.velocity.x = speed * horizontal * dx;
-        p.velocity.y = -speed * rise;
-        p.velocity.z = speed * horizontal * dz;
-        p.field0C = p.field08 = p.field00 = size;
-        p.rotation.x = func_150ADA68() * 360.0f;
-        p.rotation.y = func_150ADA68() * 360.0f;
-        p.rotation.z = func_150ADA68() * 360.0f;
-        p.angularVelocity.x = 25.0f - func_150ADA68() * 50.0f;
-        p.angularVelocity.y = 25.0f - func_150ADA68() * 50.0f;
-        if (size > 0.25f) {
-            p.field62 = 2;
-        } else {
-            p.field62 = 4;
-        }
-        child = func_15132A4C(&p, 3, 255, 4, source->slot, source->context);
-        if (child) {
-            child->unk170 = *floor;
-        }
-        count--;
-    }
-    switch (source->resource) {
-        case 4: color = 1; break;
-        case 5: color = 0; break;
-        default: color = 0; break;
-    }
-    paletteIndex = color;
-    descriptor.position.x = source->position.x;
-    descriptor.position.y = *floor;
-    descriptor.position.z = source->position.z;
-    descriptor.value18 = descriptor.value16 = (s32)(source->size * 200.0f);
-    descriptor.value1C = descriptor.value1A = (s32)((func_150ADA68() * 10.0f + 20.0f) * source->size);
-    descriptor.value1E = 0;
-    descriptor.value20 = 0;
-    descriptor.value22 = (u32)func_150ADA20() % 201 + 300;
-    descriptor.value24 = 0;
-    descriptor.value26 = 600;
-    func_151429E0(paletteIndex, &descriptor.firstRGB[0], &descriptor.firstRGB[1], &descriptor.firstRGB[2]);
-    func_151429E0(paletteIndex, &descriptor.secondRGB[0], &descriptor.secondRGB[1], &descriptor.secondRGB[2]);
-    descriptor.alpha = 255;
-    intensity = (s32)(source->size * D_800A73DC);
-    descriptor.value2F = intensity > 255.0f ? 255 : intensity;
-    descriptor.value30 = 10;
-    descriptor.flags = 0;
-    func_1518CA80(&descriptor, 1);
-    return 0;
+        p.resource = source->resource;
+        p.duration = 50;
+        p.scale.x = p.scale.y = p.scale.z = 1.0f;
+        p.flags = 0x9E8;
+        p.field04 = D_800A73D0;
+        p.angularVelocity.z = 0.0f;
+        p.field4C = D_800A73D4;
+        p.position.x = source->position.x;
+        p.position.y = *floor;
+        p.position.z = source->position.z;
+        p.field58 = 0;
+        p.spatialLeaf = NULL;
+        p.field60 = 255;
+        p.field61 = 1;
+        p.field63 = 0;
+        p.field64 = 0;
+        p.field65 = 0;
+        p.field66 = 0;
+        p.field67 = 0;
+        p.field68 = 0;
+        p.field6A = 2;
+        p.field6C = 0;
+        p.field70 = 0;
+        p.field72 = 1;
+        p.field74 = 255;
 
-noImpact:
+        count = (func_150ADA20() & 3) + 4;
+        while (count > 0) {
+            size = func_150ADA68() * (source->size * 0.5f) + D_800A73D8;
+            angle = func_150ADA20() & 255;
+            pitch = -32 - (func_150ADA20() & 31);
+            speed = func_150ADA68() * 10.0f + 5.0f;
+            dx = func_151423D8(angle - 64);
+            dz = func_151423D8(angle);
+            rise = func_151423D8(pitch - 64);
+            horizontal = func_151423D8(pitch);
+            p.velocity.x = speed * horizontal * dx;
+            p.velocity.y = -speed * rise;
+            p.velocity.z = speed * horizontal * dz;
+            p.field0C = p.field08 = p.field00 = size;
+            p.rotation.x = func_150ADA68() * 360.0f;
+            p.rotation.y = func_150ADA68() * 360.0f;
+            p.rotation.z = func_150ADA68() * 360.0f;
+            p.angularVelocity.x = 25.0f - func_150ADA68() * 50.0f;
+            p.angularVelocity.y = 25.0f - func_150ADA68() * 50.0f;
+            if (size > 0.25f) {
+                p.field62 = 2;
+            } else {
+                p.field62 = 4;
+            }
+            child = func_15132A4C(&p, 3, 255, 4, source->slot, source->context);
+            if (child) {
+                child->unk170 = *floor;
+            }
+            count--;
+        }
+        switch (source->resource) {
+            case 4: color = 1; break;
+            case 5: color = 0; break;
+            default: color = 0; break;
+        }
+        paletteIndex = color;
+        descriptor.position.x = source->position.x;
+        descriptor.position.y = *floor;
+        descriptor.position.z = source->position.z;
+        descriptor.value18 = descriptor.value16 = (s32)(source->size * 200.0f);
+        descriptor.value1C = descriptor.value1A = (s32)((func_150ADA68() * 10.0f + 20.0f) * source->size);
+        descriptor.value1E = 0;
+        descriptor.value20 = 0;
+        descriptor.value22 = (u32)func_150ADA20() % 201 + 300;
+        descriptor.value24 = 0;
+        descriptor.value26 = 600;
+        func_151429E0(paletteIndex, &descriptor.firstRGB[0], &descriptor.firstRGB[1], &descriptor.firstRGB[2]);
+        func_151429E0(paletteIndex, &descriptor.secondRGB[0], &descriptor.secondRGB[1], &descriptor.secondRGB[2]);
+        descriptor.alpha = 255;
+        intensity = (s32)(source->size * D_800A73DC);
+        descriptor.value2F = intensity > 255.0f ? 255 : intensity;
+        descriptor.value30 = 10;
+        descriptor.flags = 0;
+        func_1518CA80(&descriptor, 1);
+        return 0;
+    }
     return 1;
 }
 

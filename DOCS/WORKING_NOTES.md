@@ -1,5 +1,11 @@
 # Working Notes
 
+## Floor impact fragment callback - 2027-01-01
+
+[Note 5458](WORKING_NOTES/5458-game-floor-impact-20270101.md) removes all 8 guards from func_150CA150.
+Guard-free C reached 5,187 of 5,919 (87.63%) with 66,144 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Actor surface effect - 2027-01-01
 
 [Note 5457](WORKING_NOTES/5457-game-surface-decal-20270101.md) removes all 15 guards from func_150CA150.

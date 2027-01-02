@@ -1,4 +1,4 @@
-"""Verify the floor-impact callback's raw return paths and eight setup guards."""
+"""Verify the floor-impact callback directly against its retail slot."""
 import csv
 from pathlib import Path
 import shlex
@@ -111,14 +111,8 @@ def verify(tmp):
     assert len(raw) == len(fitted) == 1164
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [row for row in csv.DictReader(stream) if row["function"] == NAME]
-    changed = [i for i in range(0, 1164, 4)
-               if raw[i:i+4] != fitted[i:i+4] or refs.get(i) != bindings.get(i)]
-    assert changed == [int(row["offset"], 0) for row in rows] == [96, 100, 104, 128, 132, 136, 140, 144]
-    for i, row in zip(changed, rows):
-        for key, code, rel in (("expected", raw, refs), ("replacement", fitted, bindings)):
-            assert struct.unpack_from(">I", code, i)[0] == int(row[key], 0)
-            assert row[key + "_relocations"] == ("|".join(":".join(x) for x in rel.get(i, ())) or "-")
-        assert row["omit"] == "false" and not row["insert_after"]
+    assert not rows
+    assert raw == fitted and refs == bindings and len(refs) == 28
     elf = (GAME / "build/conker.us.elf").read_bytes()
     symbols = {name: row[1] for _, name, row, _ in symbol_rows(elf) if name}
     assert symbols[NAME] == ENTRY
@@ -128,12 +122,22 @@ def verify(tmp):
     guest(retail, struct.pack(">291I", *bound_blob(raw, refs, symbols)))
     source = (GAME / UNIT).read_text()
     unit = tmp / "floor.c"
-    unit.write_text(source[:source.index("\n}", source.index("s32 " + NAME + "(")) + 2] + HARNESS)
+    body = source[:source.index("\n}", source.index("s32 " + NAME + "(")) + 2]
+    unit.write_text(body + HARNESS)
     for opt in ("-O0", "-O2", "-O3"):
         exe = tmp / "floor"
         subprocess.run(native_command(opt) + [unit, "-o", exe], cwd=ROOT, check=True)
         subprocess.run([exe], check=True)
-    print("291 words, 8 guards, 288 guest runs, 576 native runs")
+    for old, new, expected in (
+        ("source->position.y < source->floor", "source->position.y <= source->floor", 1),
+        ("p.scale.z = 1.0f", "p.scale.z = 2.0f", 1),
+        ("child->unk170 = *floor", "child->unk170 = 0.0f", 3),
+    ):
+        assert body.count(old) == 1
+        unit.write_text(body.replace(old, new) + HARNESS)
+        subprocess.run(native_command("-O2") + [unit, "-o", exe], cwd=ROOT, check=True)
+        assert subprocess.run([exe], timeout=5).returncode == expected
+    print("291 direct words, 28 bindings, 288 guest runs, 576 native runs, 3 negative controls")
 
 
 if __name__ == "__main__":

@@ -38613,14 +38613,6 @@ generated_48FD0,func_1501BBB8,0x26C,0x94C20000,0x94C30000,-,-,Normalize controll
 generated_48FD0,func_1501BBB8,0x278,0x01E2C024,0x01E3C024,-,-,Normalize controller polling register allocation,,,false
 generated_48FD0,func_1501BBB8,0x280,0xA4E20000,0xA4E30000,-,-,Normalize controller polling register allocation,,,false
 generated_48FD0,func_1501BBB8,0x288,0xA5020000,0xA5030000,-,-,Normalize controller polling register allocation,,,false
-generated_1B81D0,func_1518AD20,0x060,0x966E0066,0x44810000,-,-,Preserve fragment descriptor initialization order,,,false
-generated_1B81D0,func_1518AD20,0x064,0x44810000,0x3C010000,-,R_MIPS_HI16:D_800A73D0,Preserve fragment descriptor initialization order,,,false
-generated_1B81D0,func_1518AD20,0x068,0x3C010000,0x966E0066,R_MIPS_HI16:D_800A73D0,-,Preserve fragment descriptor initialization order,,,false
-generated_1B81D0,func_1518AD20,0x080,0xAFB80128,0xE7A000F4,-,-,Preserve fragment descriptor initialization order,,,false
-generated_1B81D0,func_1518AD20,0x084,0xA7AE012E,0xE7A000F8,-,-,Preserve fragment descriptor initialization order,,,false
-generated_1B81D0,func_1518AD20,0x088,0xE7A000F4,0xE7A000FC,-,-,Preserve fragment descriptor initialization order,,,false
-generated_1B81D0,func_1518AD20,0x08C,0xE7A000F8,0xAFB80128,-,-,Preserve fragment descriptor initialization order,,,false
-generated_1B81D0,func_1518AD20,0x090,0xE7A000FC,0xA7AE012E,-,-,Preserve fragment descriptor initialization order,,,false
 generated_1B6DB0,func_15189A00,0x05C,0x86050060,0x86030060,-,-,Normalize the countdown register from a1 to v1 through the sign test and delay slot,,,false
 generated_1B6DB0,func_15189A00,0x060,0x04A1002F,0x0461002F,-,-,Normalize the countdown register from a1 to v1 through the sign test and delay slot,,,false
 generated_1B6DB0,func_15189A00,0x064,0x24B90032,0x24790032,-,-,Normalize the countdown register from a1 to v1 through the sign test and delay slot,,,false
