@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Actor trail motion - 2027-01-02
+
+[Note 5511](WORKING_NOTES/5511-game-ring-motion-20270102.md) removes 13 guards from the Game trail motion updater.
+5,213 of 5,919 functions (88.07%) now match directly. Game has 4,578 direct matches and 668 guarded functions. The ledger has 65,016 rows. All linked functions and the US ROM match.
+
 ## Mode 0 region model emission - 2027-01-02
 
 [Note 5509](WORKING_NOTES/5509-game-region-models-20270102.md) removes 18 guards from the Game region model emitter.

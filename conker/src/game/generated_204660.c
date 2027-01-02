@@ -326,27 +326,34 @@ void func_151D7830(u8 *owner) {
 }
 
 s32 func_151D792C(u8 *owner) {
+    typedef struct {
+        RingPosition151D792C position;
+        f32 velocity;
+        u8 remaining[12];
+    } RingRecord151D792C;
     s32 state;
-    u8 *records;
-    s32 cursor;
+    RingRecord151D792C *records;
 
     state = *(s8 *)(owner + 0x2C);
-    records = *(u8 **)(owner + 0x94);
+    records = *(RingRecord151D792C **)(owner + 0x94);
     if (state < 2 && (*(u16 *)(owner + 0x1E) & 8)) {
         return 0;
     }
-    cursor = *(s8 *)(owner + 0x2E);
-    while (cursor != *(s8 *)(owner + 0x2D)) {
-        cursor--;
-        if (cursor < 0) {
-            cursor = owner[0x25] - 1;
+
+    /* Walk backward from the next free slot, checking the live tail after each update. */
+    {
+        s32 cursor = *(s8 *)(owner + 0x2E);
+        while (cursor != *(s8 *)(owner + 0x2D)) {
+            cursor--;
+            if (cursor < 0) {
+                cursor = owner[0x25] - 1;
+            }
+            func_151D8718((f32 *)&records[cursor].position,
+                          &records[cursor].velocity, D_800BE9A4);
         }
-        func_151D8718((f32 *)(records + cursor * 0x1C),
-                     (f32 *)(records + cursor * 0x1C + 0xC), D_800BE9A4);
     }
     if (*(s8 *)(owner + 0x2C) > 0) {
-        RingPosition151D792C *position = (RingPosition151D792C *)(records + *(s8 *)(owner + 0x2D) * 0x1C);
-        *(RingPosition151D792C *)(owner + 0x54) = *position;
+        *(RingPosition151D792C *)(owner + 0x54) = records[*(s8 *)(owner + 0x2D)].position;
     } else {
         *(f32 *)(owner + 0x54) = 0.0f;
         *(f32 *)(owner + 0x58) = 0.0f;

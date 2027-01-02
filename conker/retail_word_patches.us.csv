@@ -5771,19 +5771,6 @@ generated_5D2C0,func_15031FC8,0x4F8,0x100002F9,0x100002FA,-,-,Normalize closed a
 generated_5D2C0,func_15031FC8,0x500,0x100002F7,0x100002F8,-,-,Normalize closed attachment-selection scheduling and branch targets,,,false
 generated_5D2C0,func_15031FC8,0x504,0x24060002,0x24060002,-,-,Normalize closed attachment-selection scheduling and branch targets,0x8FAE0048,-,false
 generated_5D2C0,func_15031FC8,0xF20,0x14810005,0x14610005,-,-,Normalize closed attachment-selection scheduling and branch targets,,,false
-generated_204660,func_151D792C,0xA0,0x1860000C,0x2413001C,-,-,Normalize closed final XYZ copy registers and branch-likely zero delay schedule,,,false
-generated_204660,func_151D792C,0xA4,0x2413001C,0x5860000C,-,-,Normalize closed final XYZ copy registers and branch-likely zero delay schedule,,,false
-generated_204660,func_151D792C,0xA8,0x00530019,0x44800000,-,-,Normalize closed final XYZ copy registers and branch-likely zero delay schedule,,,false
-generated_204660,func_151D792C,0xAC,0x0000C812,0x00530019,-,-,Normalize closed final XYZ copy registers and branch-likely zero delay schedule,,,false
-generated_204660,func_151D792C,0xB0,0x03341821,0x0000C812,-,-,Normalize closed final XYZ copy registers and branch-likely zero delay schedule,,,false
-generated_204660,func_151D792C,0xB4,0x8C610000,0x02994021,-,-,Normalize closed final XYZ copy registers and branch-likely zero delay schedule,,,false
-generated_204660,func_151D792C,0xB8,0xAE210054,0x8D010000,-,-,Normalize closed final XYZ copy registers and branch-likely zero delay schedule,,,false
-generated_204660,func_151D792C,0xBC,0x8C690004,0xAE210054,-,-,Normalize closed final XYZ copy registers and branch-likely zero delay schedule,,,false
-generated_204660,func_151D792C,0xC0,0xAE290058,0x8D0A0004,-,-,Normalize closed final XYZ copy registers and branch-likely zero delay schedule,,,false
-generated_204660,func_151D792C,0xC4,0x8C610008,0xAE2A0058,-,-,Normalize closed final XYZ copy registers and branch-likely zero delay schedule,,,false
-generated_204660,func_151D792C,0xC8,0xAE21005C,0x8D010008,-,-,Normalize closed final XYZ copy registers and branch-likely zero delay schedule,,,false
-generated_204660,func_151D792C,0xCC,0x10000007,0x10000006,-,-,Normalize closed final XYZ copy registers and branch-likely zero delay schedule,,,false
-generated_204660,func_151D792C,0xD0,0x24020001,0xAE21005C,-,-,Normalize closed final XYZ copy registers and branch-likely zero delay schedule,,,false
 generated_204660,func_151D7A38,0x06C,0x3C080000,0x3C040000,R_MIPS_HI16:D_800BE9A4,R_MIPS_HI16:D_800BE9A4,Allocate actor trail sample and signed ring cursor registers,,,false
 generated_204660,func_151D7A38,0x074,0x8C590034,0x8C480034,-,-,Allocate actor trail sample and signed ring cursor registers,,,false
 generated_204660,func_151D7A38,0x078,0x25080000,0x24840000,R_MIPS_LO16:D_800BE9A4,R_MIPS_LO16:D_800BE9A4,Allocate actor trail sample and signed ring cursor registers,,,false
