@@ -589,6 +589,10 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_138520.c.o: private RETAIL_LITERAL_UNITS 
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_138520.c.o: private RETAIL_LITERAL_viewport_renderer := jtbl_800A2C2C
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_138520.c.o: $(SRC_DIR)/game/viewport_renderer.c
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_138520.c.o: RETAIL_RODATA_SYMBOL := D_800A2CC0
+# Keep the linked actor's descriptor and matrix paths separate.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_12FDD0.c.o: private RETAIL_BRANCH_FUNCTION := func_15102D90
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_12FDD0.c.o: private RETAIL_BRANCH_FLAGS := -Wab,-noxbb
+
 # Keep the resource sweep's retail frame and both call delay slots.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_13D350.c.o: private RETAIL_BRANCH_FUNCTION := func_15114A1C
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_13D350.c.o: private RETAIL_BRANCH_FLAGS := -Wo,-no_r23

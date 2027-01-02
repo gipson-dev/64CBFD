@@ -174,28 +174,39 @@ void func_15102D50(u8 *arg0, s32 arg1, u8 arg2) {
     func_15169850(arg1, arg2, (s32) (arg0 + 0x110), (s32) (arg0 + 0x114), (s32) arg0);
 }
 
-typedef struct { u8 pad00[0x34]; struct17 input[2]; u8 pad4C[0xC4]; struct127 *actor; u8 identity; u8 pad115[3]; s32 matrixOffset; s16 descriptorId; u8 pad11E[2]; s32 descriptorIndex; u8 flags; u8 pad125[3]; struct17 output[2]; } LinkOwner15102D90;
+typedef struct {
+    u8 pad00[0x34];
+    struct17 input[2];
+    u8 pad4C[0xC4];
+    ActorLink12FDD0 link; /* The constructor copies the link to +0x110. */
+} LinkOwner15102D90;
+
 struct126 *func_1503195C(struct127 *, s32, s32);
 s32 func_1514654C(struct127 *, u8 *, s32, struct17 **, struct17 **, s32);
 void func_15145EA4(struct17 **, struct17 **, u8 *, s32);
 /* Validate the linked actor and transform two input vectors into the owner. */
 s32 func_15102D90(LinkOwner15102D90 *owner) {
-    struct127 *actor = owner->actor;
+    ActorLink12FDD0 *link;
+    struct127 *actor;
     struct17 *input[2], *output[2];
     struct126 *descriptor;
-    owner->flags &= ~1;
-    if (owner->identity != actor->unique_id || actor->interaction_state == 0) return 0;
+
+    link = &owner->link;
+    actor = link->actor;
+    link->flags &= ~1;
+    if (actor->unique_id != link->identity || actor->interaction_state == 0) return 0;
     if (actor->unk1D4 == 0 || (actor->unk74 & 0xF) == 0xF) return 1;
+
     input[0] = &owner->input[0]; input[1] = &owner->input[1];
-    output[0] = &owner->output[0]; output[1] = &owner->output[1];
-    if (owner->descriptorId != -1) {
-        descriptor = func_1503195C(actor, owner->descriptorId, 0);
+    output[0] = &link->output[0]; output[1] = &link->output[1];
+    if (link->descriptorId != -1) {
+        descriptor = func_1503195C(actor, link->descriptorId, 0);
         if (descriptor == 0) return 0;
-        if (!func_1514654C(actor, (u8 *)descriptor, owner->descriptorIndex, input, output, 2)) return 0;
+        if (!func_1514654C(actor, (u8 *)descriptor, link->descriptorIndex, input, output, 2)) return 0;
     } else {
-        func_15145EA4(input, output, (u8 *)actor->unk1D4 + owner->matrixOffset, 2);
+        func_15145EA4(input, output, (u8 *)actor->unk1D4 + link->matrixOffset, 2);
     }
-    owner->flags |= 1;
+    link->flags |= 1;
     return 1;
 }
 

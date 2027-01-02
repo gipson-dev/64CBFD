@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Linked actor transform - 2027-01-01
+
+[Note 5422](WORKING_NOTES/5422-game-linked-actor-transform-20270101.md) reduces func_15102D90 from 64 guards to 17.
+Guard-free C remains at 5,171 of 5,919 (87.36%). The US ledger has
+66,514 rows across 748 functions.
+
 ## Resource cache sweep - 2027-01-01
 
 [Note 5421](WORKING_NOTES/5421-game-resource-sweep-20270101.md) reduces func_15114A1C from 92 guards to 34.
