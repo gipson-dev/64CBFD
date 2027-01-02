@@ -1105,8 +1105,10 @@ Vtx *func_1518E73C(u8 *actor, s16 view) {
     v = D_800DD1D8[view];
     u = D_800DD1E8[view];
     reverse = -1;
+    /* Reuse along for the view axis before computing the vertex offsets.
+     * The assignment keeps the Z delta first in the IDO multiply. */
     projection = ((*(f32 *)(actor + 0x40) - *(f32 *)(actor + 0x34)) * u -
-                  (*(f32 *)(actor + 0x48) - *(f32 *)(actor + 0x3C)) * v) * D_800BE9A8;
+                  (*(f32 *)(actor + 0x48) - *(f32 *)(actor + 0x3C)) * (along = v)) * D_800BE9A8;
     if (projection < 0.0f) {
         projection = -projection;
         reverse = 0;

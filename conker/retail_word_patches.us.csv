@@ -32204,7 +32204,6 @@ generated_1BA1D0,func_1518D1C0,0x0DC,0x1420FFDC,0x5629FFDD,-,-,Schedule row adva
 generated_1BA1D0,func_1518D1C0,0x0E0,0xA2480000,0x824F0000,-,-,Schedule row advance and depth decrement around the one-past row address and branch-likely reload,,,false
 generated_1BA1D0,func_1518D1C0,0x104,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A7B14,Bind the new descriptor switch to its own retail table,,,false
 generated_1BA1D0,func_1518D1C0,0x10C,0x8C2C0488,0x8C2C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A7B14,Bind the new descriptor switch to its own retail table,,,false
-generated_1BA1D0,func_1518E73C,0x0D8,0x46124102,0x46089102,-,-,Preserve projected Z multiply operand order,,,false
 generated_1BA1D0,func_1518E73C,0x1D0,0xA3AA003E,0xAFAA0038,-,-,Use retail masked phase spill and reload,,,false
 generated_1BA1D0,func_1518E73C,0x1DC,0x93A4003E,0x8FA40038,-,-,Use retail masked phase spill and reload,,,false
 generated_FFBA0,func_150D2924,0x00C,0xAFB20070,0xAFB30074,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false

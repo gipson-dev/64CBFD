@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Byte angle quad projection - 2027-01-02
+
+[Note 5530](WORKING_NOTES/5530-game-byte-angle-quad-20270102.md) removes the Z multiply guard from `buildByteAngleQuadVertices`. Two phase guards remain. Direct matches stay at 5,220 of 5,919.
+
 ## Blended endpoint additions - 2027-01-02
 
 [Note 5528](WORKING_NOTES/5528-game-blended-endpoints-20270102.md) records the direct 65-word match for `advanceBlendedEndpoints`. All three addition guards are gone. Direct matches reach 5,220 of 5,919.
