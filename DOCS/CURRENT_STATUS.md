@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Zone neighbor visitor - 2027-01-01
+
+[Note 5445](WORKING_NOTES/5445-game-neighbor-visit-20270101.md) reduces func_1508B2A8 from six guards to three.
+Guard-free C remains at 5,179 of 5,919 (87.50%) with 66,339 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Recursive matrix pair resolver - 2027-01-01
 
 [Note 5444](WORKING_NOTES/5444-game-matrix-pair-20270101.md) removes all six guards from func_15031070.

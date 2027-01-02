@@ -2520,7 +2520,7 @@ void func_1508B2A8(u8 id, NeighborVisitQueryB3020 *query) {
         for (i = 0, walk = node; i < 5; i++) {
             id = walk[9];
             if (id != 0xFF) {
-                s32 neighbor = id & 0xFF;
+                s32 neighbor = (u32)id & 0xFF;
                 if (!(query->visited[neighbor >> 3] & (1 << (neighbor & 3)))) {
                     func_1508B2A8(id, query);
                 }

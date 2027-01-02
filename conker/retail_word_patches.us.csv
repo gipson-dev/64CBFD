@@ -6457,9 +6457,6 @@ generated_58F80,func_1502F3C8,0x080,0xC60C0180,0xC6000180,-,-,Use f0 for the ref
 generated_58F80,func_1502F3C8,0x084,0x460C103C,0x4600103C,-,-,Use f0 for the refreshed height bound,,,false
 generated_58F80,func_1502F3C8,0x098,0xE60C0018,0xE6000018,-,-,Use f0 for the refreshed height bound,,,false
 generated_58F80,func_1502F3C8,0x0A4,0x5630FFE4,0x5611FFE4,-,-,Compare the next actor against the sentinel in retail operand order,,,false
-generated_B3020,func_1508B2A8,0x030,0x024F1021,0x024F1821,-,-,Normalize complete visitor bitmap pointer temporary from v0 to v1,,,false
-generated_B3020,func_1508B2A8,0x034,0x90580036,0x90780036,-,-,Normalize complete visitor bitmap pointer temporary from v0 to v1,,,false
-generated_B3020,func_1508B2A8,0x048,0xA04A0036,0xA06A0036,-,-,Normalize complete visitor bitmap pointer temporary from v0 to v1,,,false
 generated_B3020,func_1508B2A8,0x0F8,0x308200FF,0x308300FF,-,-,Normalize complete visitor masked neighbor temporary from v0 to v1,,,false
 generated_B3020,func_1508B2A8,0x0FC,0x000258C3,0x000358C3,-,-,Normalize complete visitor masked neighbor temporary from v0 to v1,,,false
 generated_B3020,func_1508B2A8,0x108,0x304E0003,0x306E0003,-,-,Normalize complete visitor masked neighbor temporary from v0 to v1,,,false
