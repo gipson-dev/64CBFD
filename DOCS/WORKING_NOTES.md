@@ -1,5 +1,11 @@
 # Working Notes
 
+## Init sequence table offset - 2027-01-02
+
+[Note 5467](WORKING_NOTES/5467-init-sequence-table-offset-20270102.md)
+identifies the three guarded accesses in func_10008CE8 and checks the
+two neighboring stack values on each path.
+
 ## Attachment callback exits - 2027-01-02
 
 [Note 5466](WORKING_NOTES/5466-game-attachment-delta-20270102.md) removes two of 29 guard rows from func_150EFA4C.

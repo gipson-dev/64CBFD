@@ -31,10 +31,15 @@ def images(tmp):
     fitted, bindings = payload(GAME / obj, NAME)
     assert len(code) == len(fitted) == 504 and len(refs) == 26 and refs == bindings
     with (GAME / "retail_word_patches.us.csv").open() as stream:
-        offsets = [int(row[2], 0) for row in csv.reader(stream) if row[1] == NAME]
-    assert offsets == [0x40, 0xF4, 0x198]
+        rows = [row for row in csv.DictReader(stream) if row["function"] == NAME]
+    offsets = [0x40, 0xF4, 0x198]
+    assert [int(row["offset"], 0) for row in rows] == offsets
     assert [i for i in range(504) if code[i] != fitted[i]] == [i+3 for i in offsets]
-    assert all(code[i+3] == 40 and fitted[i+3] == 52 for i in offsets)
+    for row, offset, op in zip(rows, offsets, (0xAFAE0000, 0x8FAB0000, 0x8FAF0000)):
+        assert int(row["expected"], 0) == struct.unpack_from(">I", code, offset)[0] == op + 0x28
+        assert int(row["replacement"], 0) == struct.unpack_from(">I", fitted, offset)[0] == op + 0x34
+        assert row["expected_relocations"] == row["replacement_relocations"] == "-"
+        assert row["omit"] == "false" and not row["insert_after"] and not row["insert_after_relocations"]
     elf = (GAME / "build/conker.us.elf").read_bytes()
     rom = (GAME / "conker.us.bin").read_bytes()
     symbols = {name: r[1] for _, name, r, _ in symbol_rows(elf) if name}
@@ -46,7 +51,7 @@ def images(tmp):
     return struct.pack(">126I", *bound_blob(code, refs, symbols)), retail, symbols
 
 
-def simulate(code, symbols, idx, size, reuse, old, fail, busy):
+def simulate(code, symbols, spill, idx, size, reuse, old, fail, busy):
     cpu = Uc(UC_ARCH_MIPS, UC_MODE_BIG_ENDIAN | UC_MODE_MIPS32)
     cpu.mem_map(0, 0x100000)
     cpu.mem_map(0x10000000, 0x30000)
@@ -62,6 +67,28 @@ def simulate(code, symbols, idx, size, reuse, old, fail, busy):
     cpu.mem_write(0x3001C, struct.pack(">I", 0x123456))
     cpu.mem_write(slot, struct.pack(">I", initial))
     cpu.mem_write(key, struct.pack(">H", 3 if reuse else 2))
+    # The saved word is the byte offset into two pointer tables. The
+    # sequence ID pointer and replacement source have separate lifetimes.
+    frame = 0x70000 - 0x40
+    cpu.mem_write(frame, bytes([0xA5]) * 0x40)
+    accesses = []
+
+    def stack_access(machine, pc, size, data):
+        word = struct.unpack_from(">I", code, pc - ENTRY)[0]
+        opcode, base, offset = word >> 26, (word >> 21) & 31, word & 0xFFFF
+        if base != 29 or offset not in (0x28, 0x2C, 0x30, 0x34, 0x3C):
+            return
+        assert machine.reg_read(reg.UC_MIPS_REG_SP) == frame
+        if opcode == 0x2B:  # sw
+            value = machine.reg_read(reg.UC_MIPS_REG_0 + ((word >> 16) & 31))
+            operation = "store"
+        else:
+            assert opcode == 0x23  # lw
+            value = int.from_bytes(machine.mem_read(frame + offset, 4), "big")
+            operation = "load"
+        accesses.append((pc - ENTRY, operation, offset, value))
+
+    cpu.hook_add(UC_HOOK_CODE, stack_access, begin=ENTRY, end=ENTRY + len(code) - 1)
     calls = []
     remaining = busy
 
@@ -100,6 +127,17 @@ def simulate(code, symbols, idx, size, reuse, old, fail, busy):
     if not failed:
         expected.extend([("n_alCSeqNew", sequence, dest), ("func_10018CB0", player, sequence),
                          ("func_10017B30", player)])
+    expected_stack = [(0x40, "store", spill, idx * 4),
+                      (0xDC, "store", 0x2C, 0x80000000 + key),
+                      (0xF4, "load", spill, idx * 4)]
+    if not reuse:
+        expected_stack.append((0x150, "store", 0x3C, 0x123456))
+        if not failed:
+            expected_stack.extend([(0x16C, "load", 0x3C, 0x123456),
+                                   (0x18C, "load", 0x2C, 0x80000000 + key)])
+    if not failed:
+        expected_stack.append((0x198, "load", spill, idx * 4))
+    assert accesses == expected_stack, (accesses, expected_stack)
     assert calls == expected
     assert cpu.reg_read(reg.UC_MIPS_REG_PC) == 0x60000
     assert cpu.reg_read(reg.UC_MIPS_REG_SP) == 0x70000
@@ -112,8 +150,23 @@ def simulate(code, symbols, idx, size, reuse, old, fail, busy):
 def guest(tmp):
     raw, retail, symbols = images(tmp)
     for case in itertools.product(range(3), (15, 16, 17, 65535), range(2), range(2), range(2), (0, 3)):
-        assert simulate(raw, symbols, *case) == simulate(retail, symbols, *case)
-    print("192 paired raw and retail cases passed")
+        assert simulate(raw, symbols, 0x28, *case) == simulate(retail, symbols, 0x34, *case)
+    # Relocating the entire lifetime preserves public results. The trace
+    # must still distinguish that change from the compiler's actual slot.
+    shifted = bytearray(raw)
+    for pc in (0x40, 0xF4, 0x198):
+        shifted[pc + 3] = 0x30
+    case = (2, 17, False, True, False, 3)
+    assert simulate(bytes(shifted), symbols, 0x30, *case) == simulate(retail, symbols, 0x34, *case)
+    try:
+        simulate(bytes(shifted), symbols, 0x28, *case)
+    except AssertionError as exc:
+        observed, expected = exc.args[0]
+        assert observed[0] == (0x40, "store", 0x30, 8)
+        assert expected[0] == (0x40, "store", 0x28, 8)
+    else:
+        raise AssertionError("Missed shifted table offset")
+    print("192 paired raw and retail cases and the shifted stack control passed")
 
 
 DRIVER = r"""
@@ -197,6 +250,8 @@ def native(tmp):
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Assertions required")
     with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
         native(Path(tmp))
         guest(Path(tmp))
