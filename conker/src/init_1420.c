@@ -10,11 +10,18 @@ s32 func_10001AA8();
 s16 func_100019F0(s16 *arg0, struct05 *arg1);
 /* End generated placeholder declarations. */
 
+/* Clear the 0xFE0-byte work area. Separate the start and cursor so IDO
+ * can reuse the start address for the exclusive end calculation. */
 void func_10001420(void) {
-    u32 base = (u32)&D_80043B40;
-    u32 *cursor = (u32 *)base;
-    u32 *end = (u32 *)(base + 0xFE0);
+    u32 *base;
+    u32 *start;
+    u32 *cursor;
+    u32 *end;
 
+    base = (u32 *)&D_80043B40;
+    start = base;
+    end = (u32 *)((u32)&D_80043B40 + 0xFE0);
+    cursor = start;
     do {
         *cursor++ = 0;
     } while (cursor < end);

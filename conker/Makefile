@@ -695,6 +695,10 @@ $(BUILD_DIR)/$(SRC_DIR)/libultra/io/pfsisplug2.c.o: OPT_FLAGS := -O1
 $(BUILD_DIR)/$(SRC_DIR)/libultra/audio/func_151F27E0.c.o: OPT_FLAGS := -O1
 $(BUILD_DIR)/$(SRC_DIR)/libultra/audio/func_151F2890.c.o: OPT_FLAGS := -O1
 
+# Keep the BSS clear loop's address and cursor allocation local to this leaf.
+$(BUILD_DIR)/$(SRC_DIR)/init_1420.c.o: private RETAIL_PAIRED_FUNCTION := func_10001420
+$(BUILD_DIR)/$(SRC_DIR)/init_1420.c.o: private RETAIL_PAIR_FLAGS := -Wo,-no_const_in_reg,-nordstore
+
 # __osDevMgrMain's message switch emits the retail device-manager jump table.
 $(BUILD_DIR)/$(SRC_DIR)/init_2E50.c.o: RETAIL_RODATA_SYMBOL := jtbl_8002C080_init
 

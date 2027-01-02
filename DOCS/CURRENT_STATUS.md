@@ -1,5 +1,12 @@
 # Current Decomp Status
 
+## Init memory clear - 2027-01-02
+
+[Note 5474](WORKING_NOTES/5474-init-memory-clear-direct-20270102.md) removes all six guards from func_10001420.
+Guard-free C reaches 5,193 of 5,919 (87.73%) with 66,037 guard rows.
+Init has 450 guard-free functions and 42 guarded functions.
+All linked functions and the complete US ROM match.
+
 ## Map actor mask - 2027-01-02
 
 [Note 5473](WORKING_NOTES/5473-game-map-actor-mask-20270102.md) removes the mask comparison guard from func_15104A80.
