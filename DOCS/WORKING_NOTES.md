@@ -1,5 +1,11 @@
 # Working Notes
 
+## Point particle callback - 2027-01-02
+
+[Note 5460](WORKING_NOTES/5460-game-point-particle-20270102.md) removes all six guards from func_150E8470.
+Guard-free C reached 5,189 of 5,919 (87.67%) with 66,121 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Camera view matrix - 2027-01-01
 
 [Note 5459](WORKING_NOTES/5459-game-camera-view-20270101.md) removes all 17 guards from func_1512C490.

@@ -1513,6 +1513,7 @@
 #define func_15114F44 validatePointerListsAndPublishValues
 #define func_15007558 writeEepromSettingsPacket
 #define func_1515AA84 spawnRandomLifetimeEffect
+#define func_150E8470 emitParticlesAtSavedPoint
 #define func_150E8B1C emitWeightedEvents
 #define func_151BA084 projectMeshTextureCoordinates
 #define func_1515A78C queryEffectFloorAndEmitContact

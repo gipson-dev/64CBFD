@@ -64,7 +64,7 @@ RADIAL_LITERAL_UNITS := radial_spray effect_payload
 RADIAL_LITERAL_SOURCES := $(addprefix $(SRC_DIR)/game/,$(addsuffix .c,$(RADIAL_LITERAL_UNITS)))
 EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/paired_oscillations.c \
                           $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game/surface_emitter.c \
-                          $(SRC_DIR)/game/motion_sampler.c $(SRC_DIR)/game/height_fade.c $(SRC_DIR)/game/ground_emitter.c $(SRC_DIR)/game/child_emission.c $(SRC_DIR)/game/weighted_event.c $(SRC_DIR)/game/weighted_emitter.c \
+                          $(SRC_DIR)/game/motion_sampler.c $(SRC_DIR)/game/height_fade.c $(SRC_DIR)/game/ground_emitter.c $(SRC_DIR)/game/child_emission.c $(SRC_DIR)/game/weighted_event.c $(SRC_DIR)/game/weighted_emitter.c $(SRC_DIR)/game/point_particle.c \
                           $(SRC_DIR)/game/owner_mode.c $(SRC_DIR)/game/surface_effect.c $(SRC_DIR)/game/ground_contact_effect.c $(SRC_DIR)/game/paired_owner_effects.c $(SRC_DIR)/game/extended_owner_packet.c $(SRC_DIR)/game/owner_position_effect.c $(SRC_DIR)/game/actor_trail_effect.c $(SRC_DIR)/game/actor_trail_player_effect.c $(SRC_DIR)/game/actor_reaction.c $(SRC_DIR)/game/actor_preset.c \
                           $(SRC_DIR)/game/viewport_renderer.c $(SRC_DIR)/game/six_point_trail.c $(SRC_DIR)/game/timed_oscillation.c \
                           $(SRC_DIR)/game/resource_matrix.c $(SRC_DIR)/game/resource_effect_pair.c \
@@ -559,12 +559,13 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_117490.c.o: RETAIL_RODATA_SYMBOL := D_800
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1D6E80.c.o: RETAIL_RODATA_SYMBOL := D_800A8FF4
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_F3270.c.o: RETAIL_RODATA_SYMBOL := D_800A041C
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_F3BA0.c.o: RETAIL_RODATA_SYMBOL := D_800A045C
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_113D60.c.o: private RETAIL_LITERAL_UNITS := child_emission weighted_event weighted_emitter
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_113D60.c.o: private RETAIL_LITERAL_UNITS := child_emission weighted_event weighted_emitter point_particle
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_113D60.c.o: private RETAIL_LITERAL_point_particle := D_800A1374
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_113D60.c.o: private RETAIL_LITERAL_weighted_emitter := D_800A1384
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_113D60.c.o: private RETAIL_LITERAL_weighted_event := D_800A13B8
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_113D60.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_113D60.c.o: private RETAIL_LITERAL_child_emission := D_800A1390
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_113D60.c.o: $(SRC_DIR)/game/weighted_event.c $(SRC_DIR)/game/weighted_emitter.c ../scripts/verify-game-math-pools.py $(SRC_DIR)/game/child_emission.c include/game/event_payload.h include/structs.h
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_113D60.c.o: $(SRC_DIR)/game/weighted_event.c $(SRC_DIR)/game/weighted_emitter.c $(SRC_DIR)/game/point_particle.c ../scripts/verify-game-math-pools.py $(SRC_DIR)/game/child_emission.c include/game/event_payload.h include/structs.h
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_113D60.c.o: RETAIL_RODATA_SYMBOL := D_800A1350
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1B8B60.c.o: RETAIL_RODATA_SYMBOL := D_800A7400
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_EE710.c.o: RETAIL_RODATA_SYMBOL := D_800A01D0

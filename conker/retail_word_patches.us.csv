@@ -33135,28 +33135,28 @@ generated_113D60,func_150E6B84,0x0CC,0x46005402,0x46005382,-,-,Keep duration in 
 generated_113D60,func_150E6B84,0x0D4,0x46027202,0x46026202,-,-,Keep duration in f16 and directional increments in f12 and f14 before emission,,,false
 generated_113D60,func_150E6B84,0x0DC,0x46028102,0x46027102,-,-,Keep duration in f16 and directional increments in f12 and f14 before emission,,,false
 generated_113D60,func_150E93DC,0x0A0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A13C8,Bind the extended emitter float at compact offset 0x28 to its retail address,,,false
-generated_113D60,func_150E93DC,0x0D4,0xC43E0008,0xC43E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A13C8,Bind the extended emitter float at compact offset 0x28 to its retail address,,,false
+generated_113D60,func_150E93DC,0x0D4,0xC43E0004,0xC43E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A13C8,Bind the extended emitter float at compact offset 0x28 to its retail address,,,false
 generated_113D60,func_150E93DC,0x0E0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A13CC,Bind the extended emitter float at compact offset 0x2C to its retail address,,,false
-generated_113D60,func_150E93DC,0x148,0xC438000C,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A13CC,Bind the extended emitter float at compact offset 0x2C to its retail address,,,false
+generated_113D60,func_150E93DC,0x148,0xC4380008,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A13CC,Bind the extended emitter float at compact offset 0x2C to its retail address,,,false
 generated_113D60,func_150E93DC,0x164,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A13D0,Bind the extended emitter float at compact offset 0x30 to its retail address,,,false
-generated_113D60,func_150E93DC,0x168,0xC42A0010,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A13D0,Bind the extended emitter float at compact offset 0x30 to its retail address,,,false
+generated_113D60,func_150E93DC,0x168,0xC42A000C,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A13D0,Bind the extended emitter float at compact offset 0x30 to its retail address,,,false
 generated_113D60,func_150E93DC,0x188,0x46122202,0x46049202,-,-,Restore the extended emitter multiply operand order,,,false
 generated_113D60,func_150E93DC,0x1C4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A13D4,Bind the extended emitter float at compact offset 0x34 to its retail address,,,false
-generated_113D60,func_150E93DC,0x1C8,0xC4240014,0xC4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A13D4,Bind the extended emitter float at compact offset 0x34 to its retail address and exchange f4 and f18,,,false
+generated_113D60,func_150E93DC,0x1C8,0xC4240010,0xC4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A13D4,Bind the extended emitter float at compact offset 0x34 to its retail address and exchange f4 and f18,,,false
 generated_113D60,func_150E93DC,0x1CC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A13D8,Bind the extended emitter float at compact offset 0x38 to its retail address,,,false
-generated_113D60,func_150E93DC,0x1D0,0xC4280018,0xC4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A13D8,Bind the extended emitter float at compact offset 0x38 to its retail address,,,false
+generated_113D60,func_150E93DC,0x1D0,0xC4280014,0xC4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A13D8,Bind the extended emitter float at compact offset 0x38 to its retail address,,,false
 generated_113D60,func_150E93DC,0x1D4,0x46040482,0x46120102,-,-,Exchange f4 and f18 in the extended emitter,,,false
 generated_113D60,func_150E93DC,0x1D8,0x46089280,0x46082280,-,-,Exchange f4 and f18 in the extended emitter,,,false
 generated_113D60,func_150E93DC,0x1F8,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A13DC,Bind the extended emitter float at compact offset 0x3C to its retail address,,,false
-generated_113D60,func_150E93DC,0x1FC,0xC424001C,0xC4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A13DC,Bind the extended emitter float at compact offset 0x3C to its retail address and exchange f4 and f18,,,false
+generated_113D60,func_150E93DC,0x1FC,0xC4240018,0xC4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A13DC,Bind the extended emitter float at compact offset 0x3C to its retail address and exchange f4 and f18,,,false
 generated_113D60,func_150E93DC,0x200,0x46043480,0x46123100,-,-,Exchange f4 and f18 in the extended emitter,,,false
 generated_113D60,func_150E93DC,0x204,0x46189202,0x46182202,-,-,Exchange f4 and f18 in the extended emitter,,,false
 generated_113D60,func_150E93DC,0x214,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A13E0,Bind the extended emitter float at compact offset 0x40 to its retail address,,,false
-generated_113D60,func_150E93DC,0x218,0xC4300020,0xC4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A13E0,Bind the extended emitter float at compact offset 0x40 to its retail address,,,false
+generated_113D60,func_150E93DC,0x218,0xC430001C,0xC4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A13E0,Bind the extended emitter float at compact offset 0x40 to its retail address,,,false
 generated_113D60,func_150E93DC,0x220,0x46183102,0x46183482,-,-,Exchange f4 and f18 in the extended emitter,,,false
 generated_113D60,func_150E93DC,0x228,0xE7A400F0,0xE7B200F0,-,-,Exchange f4 and f18 in the extended emitter,,,false
 generated_113D60,func_150E93DC,0x23C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A13E4,Bind the extended emitter float at compact offset 0x44 to its retail address,,,false
-generated_113D60,func_150E93DC,0x240,0xC4220024,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A13E4,Bind the extended emitter float at compact offset 0x44 to its retail address,,,false
+generated_113D60,func_150E93DC,0x240,0xC4220020,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A13E4,Bind the extended emitter float at compact offset 0x44 to its retail address,,,false
 generated_113D60,func_150E93DC,0x248,0x44819000,0x44812000,-,-,Exchange f4 and f18 in the extended emitter,,,false
 generated_113D60,func_150E93DC,0x25C,0x46120202,0x46040202,-,-,Exchange f4 and f18 in the extended emitter,,,false
 generated_113D60,func_150E93DC,0x274,0xC7A400D4,0xC7B200D4,-,-,Exchange f4 and f18 in the extended emitter,,,false
@@ -62161,12 +62161,6 @@ generated_1EF500,func_151C4B0C,0x704,0x13000008,0x13000008,-,-,Retain normal rel
 generated_1EF500,func_151C4B0C,0x708,0x00000000,0x00000000,-,-,Retain normal reload on the fallback direction path,,,true
 generated_1EF500,func_151C4B0C,0x720,0x1000000C,0x1000000D,-,-,Adjust trace branch span for retail delay slots,,,false
 generated_1EF500,func_151C4B0C,0x724,0xAE010040,0xAE010040,-,-,Retain normal reload on the fallback direction path,0x8FAB0158,-,false
-generated_113D60,func_150E8470,0x0D0,0x450200A6,0x450200A7,-,-,Keep the accumulator exit target after the coprocessor delay nop,,,false
-generated_113D60,func_150E8470,0x0D8,0x44800000,0x44800000,-,-,Restore the coprocessor delay after loading floating zero,0x00000000,-,false
-generated_113D60,func_150E8470,0x174,0xE7A000D8,0xE7A000D8,-,-,Defer the first velocity clear until the remaining vector clears,,,true
-generated_113D60,func_150E8470,0x1B0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1374,Bind the particle scale multiplier to the retail literal,,,false
-generated_113D60,func_150E8470,0x1B4,0xC43C0004,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1374,Bind the particle scale multiplier to the retail literal,,,false
-generated_113D60,func_150E8470,0x1CC,0x4481A000,0x4481A000,-,-,Group the first velocity clear with the other five clears,0xE7A000D8,-,false
 game_2062D0,func_151DB5D0,0x298,0xAFA90028,0xAFA90020,-,-,Preserve paired random flag spill and reload at retail stack offset,,,false
 game_2062D0,func_151DB5D0,0x2A8,0x8FA90028,0x8FA90020,-,-,Preserve paired random flag spill and reload at retail stack offset,,,false
 game_2062D0,func_151DB5D0,0x2C8,0x00001025,0x00001825,-,-,Exchange lifetime and oscillation flag registers through their shared OR,,,false

@@ -129,6 +129,7 @@ def check_pool(obj, value, entry, size):
     text, symbols, refs = parse_object(obj)
     fn = symbols[f"func_{entry:08X}"]
     hi, lo = {
+        0x150E8470: (432, 436),
         0x1519EB8C: (12, 32), 0x151A0E40: (4, 8), 0x151A0F28: (4, 8),
         0x150E5AE0: (844, 848), 0x150EBC80: (300, 304),
         0x1513A48C: (4, 8), 0x151DCDE0: (4, 8), 0x151254F4: (4, 8),
@@ -237,7 +238,8 @@ def check_bindings(owner, args):
                "game_16DC80.c.o.compact": [("primary", "D_800A51F8", 0.0001, 0x151408A4, 2304)],
                "generated_1E73B0.c.o.compact": [("primary", "D_800AA914", 0.30100003, 0x151BF340, 1244),
                                                ("bound_quad", "D_800AA8A4", 0.650000036, 0x151BE210, 680)],
-               "generated_113D60.c.o.compact": [("weighted_event", "D_800A13B8", (99999.9, 0.31401, 0.19324, 1960000.0), 0x150E9178, 612),
+               "generated_113D60.c.o.compact": [("point_particle", "D_800A1374", 0.001, 0x150E8470, 948),
+                                               ("weighted_event", "D_800A13B8", (99999.9, 0.31401, 0.19324, 1960000.0), 0x150E9178, 612),
                                                ("weighted_emitter", "D_800A1384", (1.04651, 0.31712, 3240000.0), 0x150E8B1C, 576)],
                "generated_E7970.c.o.compact": [("primary", "D_8009FE30", EMITTER_FACTORS, 0x150BA55C, 916)],
                "generated_1E6B40.c.o.compact": [("primary", "D_800AA580", 0.01745329238, 0x151B9690, 724)],

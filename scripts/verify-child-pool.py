@@ -15,6 +15,7 @@ from tools.tests.test_game_child_emission_callback import ChildMatchTests
 
 C = ROOT / 'conker'
 UNITS = [
+    ('point_particle', 0x150E8470, 237, 0x800A1374, 1),
     ('weighted_emitter', 0x150E8B1C, 144, 0x800A1384, 3),
     ('child_emission', 0x150E8D5C, 224, 0x800A1390, 8),
     ('weighted_event', 0x150E9178, 153, 0x800A13B8, 4),
@@ -60,7 +61,7 @@ def verify(private=None):
                 actual = ((moved[hi//4] & 65535) << 16) + ((moved[lo//4] & 65535) ^ 32768) - 32768
                 assert actual == address + int.from_bytes(data[lo+2:lo+4], 'big')
         print(name, 'and literal bindings verified')
-    for index, target in ((51, 0x150E8B1C), (52, 0x150E8D5C), (55, 0x150E93DC)):
+    for index, target in ((40, 0x150E8470), (51, 0x150E8B1C), (52, 0x150E8D5C), (55, 0x150E93DC)):
         at = elf_slot_offset(elf, 0x8008A4E8 + 4*index, 4)
         assert struct.unpack_from('>I', elf, at)[0] == target
     for addr, size in ((0x15149264, 180), (0x150E8B1C, 576), (0x150E93DC, 832)):
