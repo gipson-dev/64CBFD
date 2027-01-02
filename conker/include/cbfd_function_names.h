@@ -839,6 +839,7 @@
 #define func_15075650 applyActorByteSelection
 #define func_1505A3A8 approachActorTargetSpeed
 #define func_151D4DAC applyProjectileImpact
+#define func_151F86B0 decodeNextAudioFrame
 #define func_1501B22C buildViewFrustumSidePlanes
 #define func_1501A39C initializeDisplayListRows
 

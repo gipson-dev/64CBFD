@@ -1171,6 +1171,9 @@ void *func_151F85C4(s32 arg0, s32 arg1, s32 arg2) {
 
 /* Advance frame decoding, publish its buffers, and dispatch optional metadata. */
 s32 func_151F86B0(void *decoder, void **outputBuffer, s32 *bufferCount) {
+#if defined(__sgi) && !defined(__GNUC__)
+    typedef u8 AudioFrameStride[1160];
+#endif
     void *context;
     s32 decoded;
     u8 metadata[0x100];
@@ -1193,7 +1196,12 @@ s32 func_151F86B0(void *decoder, void **outputBuffer, s32 *bufferCount) {
         goto end;
     }
 
+#if defined(__sgi) && !defined(__GNUC__)
+    /* The decoder rotates through six 1,160-byte frames starting at 0x2070. */
+    *outputBuffer = ((AudioFrameStride *)((char *)context + 0x2070))[*(s32 *)((char *)context + 0x3BA0)];
+#else
     *outputBuffer = (char *)context + *(s32 *)((char *)context + 0x3BA0) * 1160 + 0x2070;
+#endif
     *bufferCount = *(s32 *)((char *)context + 0x3F8C);
 
     if (*(s32 *)((char *)context + 0x3BC8) != 0) {

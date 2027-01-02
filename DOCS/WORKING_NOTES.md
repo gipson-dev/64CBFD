@@ -1,5 +1,12 @@
 # Working Notes
 
+## Audio frame dispatch - 2027-01-02
+
+[Note 5487](WORKING_NOTES/5487-game-codec-frame-direct-20270102.md) removes six guards from func_151F86B0.
+Guard-free C reaches 5,201 of 5,919 (87.87%) with 66,009 guard rows.
+Game has 4,570 guard-free functions and 676 guarded functions.
+All linked functions and the complete US ROM match.
+
 ## Projectile impact - 2027-01-02
 
 [Note 5486](WORKING_NOTES/5486-game-projectile-impact-direct-20270102.md) removes three guards from func_151D4DAC.

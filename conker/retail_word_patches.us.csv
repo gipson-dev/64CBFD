@@ -8700,12 +8700,6 @@ generated_61D10,func_15034F30,0x738,0x50400007,0x53200007,-,-,Normalize certifie
 generated_61D10,func_15034F30,0x748,0xAC9101D4,0xAC8801D4,-,-,Normalize certified reflection register lifetimes and commutative operands,,,false
 generated_61D10,func_15034F30,0x74C,0x8FAF0190,0x8FA90190,-,-,Normalize certified reflection register lifetimes and commutative operands,,,false
 generated_61D10,func_15034F30,0x750,0xADF001D4,0xAD3001D4,-,-,Normalize certified reflection register lifetimes and commutative operands,,,false
-game_221290,func_151F86B0,0xDC,0x01485821,0x010A5821,-,-,Normalize codec frame dispatch commutative addition and closed metadata-call register allocation,,,false
-game_221290,func_151F86B0,0x10C,0x8FAA012C,0x8FA8012C,-,-,Normalize codec frame dispatch commutative addition and closed metadata-call register allocation,,,false
-game_221290,func_151F86B0,0x110,0x8FA80024,0x8FAA0024,-,-,Normalize codec frame dispatch commutative addition and closed metadata-call register allocation,,,false
-game_221290,func_151F86B0,0x118,0x8D590004,0x8D190004,-,-,Normalize codec frame dispatch commutative addition and closed metadata-call register allocation,,,false
-game_221290,func_151F86B0,0x124,0x8D440000,0x8D040000,-,-,Normalize codec frame dispatch commutative addition and closed metadata-call register allocation,,,false
-game_221290,func_151F86B0,0x12C,0x010B2821,0x014B2821,-,-,Normalize codec frame dispatch commutative addition and closed metadata-call register allocation,,,false
 generated_138520,func_1510B128,0x54,0x3C010000,0x460E2180,R_MIPS_HI16:D_800A2C24,-,Preserve certified sequenced projection load roles and emitted schedule,,,false
 generated_138520,func_1510B128,0x58,0x460E2180,0x46083280,-,-,Preserve certified sequenced projection load roles and emitted schedule,,,false
 generated_138520,func_1510B128,0x5C,0x46083280,0xE44A0074,-,-,Preserve certified sequenced projection load roles and emitted schedule,,,false
