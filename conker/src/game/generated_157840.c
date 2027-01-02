@@ -732,13 +732,16 @@ void func_1512C20C(CameraRadius157840 *camera) {
     struct17 pos, direction, focusDirection;
     f32 delta;
     struct17 focus;
-    f32 yaw, target;
 
     if (camera->active) {
+        f32 yaw;
+
         distance = sqrtf(CAMERA_SQUARE(camera->position.unk0 - camera->pivot.unk0) +
                          CAMERA_SQUARE(camera->position.unk8 - camera->pivot.unk8));
         pos = camera->position;
         if (distance < camera->radius) {
+            f32 target;
+
             focus = camera->focus;
             focus.unk4 = 0.0f;
             pos.unk4 = 0.0f;
@@ -769,10 +772,12 @@ void func_1512C20C(CameraRadius157840 *camera) {
             pos.unk4 = camera->position.unk4;
             camera->position = pos;
             camera->active = 0;
+            return;
         } else {
             D_800895B0 = 0.0f;
             camera->adjustedHeading = camera->heading;
             camera->active = 0;
+            return;
         }
     } else {
         D_800895B0 = 0.0f;
