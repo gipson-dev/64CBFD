@@ -1,5 +1,11 @@
 # Update Log
 
+## Tapered triangle renderer - 2027-01-01
+
+[Note 5450](WORKING_NOTES/5450-game-tapered-triangle-20270101.md) reduces func_151564F8 from 37 guards to 15.
+Guard-free C remains at 5,181 of 5,919 (87.53%) with 66,236 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Init framebuffer clear - 2027-01-01
 
 [Note 5449](WORKING_NOTES/5449-init-framebuffer-clear-20270101.md) reduces func_10003ACC from 43 guards to seven.

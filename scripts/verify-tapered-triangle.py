@@ -42,7 +42,8 @@ def verify(tmp):
     with (GAME / 'retail_word_patches.us.csv').open() as stream:
         guards = [r for r in csv.DictReader(stream) if r['function'] == name]
     differences = {i for i in range(0, 1024, 4) if raw[i:i+4] != fitted[i:i+4]}
-    assert len(guards) == len(differences) == 37
+    assert len(guards) == len(differences) == 15
+    assert min(differences) == 0xC0 and max(differences) == 0x140
     assert differences == {int(row['offset'], 16) for row in guards}
     for row in guards:
         i = int(row['offset'], 16)

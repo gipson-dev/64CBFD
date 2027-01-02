@@ -243,8 +243,8 @@ Gfx *func_15142FBC(Gfx *, u32, u32, u8 *);
 void *memcpy(void *, const void *, size_t);
 f32 sqrtf(f32);
 
-Gfx *func_151564F8(Gfx *output, TaperedTriangleOwner151564F8 *owner, s16 view) {
-    f32 length;
+Gfx *func_151564F8(Gfx *output, TaperedTriangleOwner151564F8 *source, s16 view) {
+    TaperedTriangleOwner151564F8 *owner = source;
     struct17 delta, ray, offset;
     struct17 *camera;
     f32 magnitude;
@@ -290,8 +290,8 @@ Gfx *func_151564F8(Gfx *output, TaperedTriangleOwner151564F8 *owner, s16 view) {
         offset.unk4 = 0.0f;
         offset.unk8 = 0.0f;
     } else {
-        length = sqrtf(magnitude);
-        scale = owner->width / length;
+        magnitude = sqrtf(magnitude);
+        scale = owner->width / magnitude;
         offset.unk0 = offset.unk0 * scale;
         offset.unk4 = offset.unk4 * scale;
         offset.unk8 = offset.unk8 * scale;

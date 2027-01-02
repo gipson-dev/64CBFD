@@ -25401,43 +25401,21 @@ generated_1355D0,func_15108120,0x148,0xE7B2005C,0xE7B00058,-,-,Schedule burst pa
 generated_1355D0,func_15108120,0x14C,0xE7A4006C,0xE7B2005C,-,-,Schedule burst packet stores and bind floating-point constants,,,false
 generated_1355D0,func_15108120,0x150,0xE7A60050,0xE7A4006C,-,-,Schedule burst packet stores and bind floating-point constants,,,false
 generated_1355D0,func_15108120,0x158,0xE7A80010,0xE7A60010,-,-,Schedule burst packet stores and bind floating-point constants,,,false
-generated_183640,func_151564F8,0xc0,0x96020044,0x960E0044,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0xd4,0x304EFF00,0x31CFFF00,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0xd8,0x000E7A03,0x000FC203,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0xdc,0x30980002,0x30990002,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0xe0,0xA3AF005A,0xA3B8005A,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0xe4,0x13000002,0x13200002,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0xe8,0xA3A2005B,0xA3AE005B,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0xf0,0x30990004,0x30880004,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0xf4,0x13200003,0x11000003,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0xfc,0x34680400,0x34690400,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0x100,0x01001825,0x01201825,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0x108,0x34A90005,0x34AA0005,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0x11c,0x01212825,0x01412825,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0x120,0x920B004C,0x920C004C,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0x140,0xAFAB0010,0xAFAC0010,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0x1ac,0xC6020014,0xC60C0014,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0x1b4,0xC6000010,0xC6020010,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0x1bc,0x46061201,0x46066201,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0x1c8,0x460E0401,0x460E1401,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0x1d4,0xC60C0018,0xC6000018,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0x1d8,0x46046281,0x46040281,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0x1e4,0x46060201,0x46061201,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0x1f0,0x46041281,0x46046281,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0x1f4,0xE7AA0080,0xC7AC008C,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0x1f8,0xC4660008,0xE7AA0080,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0x1fc,0xC7A40080,0xC4660008,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0x200,0xC7AA0090,0xC7A40080,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0x204,0x46066201,0xC7AA0090,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0x208,0xC7AC008C,0x46060201,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0x20c,0x460A2182,0xE7A40030,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0x210,0xE7A40030,0x460A2182,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0x214,0xE7A80084,0xE7AE003C,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0x218,0xC7A80084,0xE7A80084,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0x21c,0xE7AE0048,0xC7A80084,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0x260,0xE7A2003C,0xE7A20040,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0x2a4,0xC7A6003C,0xC7A60040,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
-generated_183640,func_151564F8,0x2c8,0xC7A80048,0xC7A8003C,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
+generated_183640,func_151564F8,0xc0,0x96020044,0x960E0044,-,-,"Normalize tapered-triangle material and render flag registers",,,false
+generated_183640,func_151564F8,0xd4,0x304EFF00,0x31CFFF00,-,-,"Normalize tapered-triangle material and render flag registers",,,false
+generated_183640,func_151564F8,0xd8,0x000E7A03,0x000FC203,-,-,"Normalize tapered-triangle material and render flag registers",,,false
+generated_183640,func_151564F8,0xdc,0x30980002,0x30990002,-,-,"Normalize tapered-triangle material and render flag registers",,,false
+generated_183640,func_151564F8,0xe0,0xA3AF005A,0xA3B8005A,-,-,"Normalize tapered-triangle material and render flag registers",,,false
+generated_183640,func_151564F8,0xe4,0x13000002,0x13200002,-,-,"Normalize tapered-triangle material and render flag registers",,,false
+generated_183640,func_151564F8,0xe8,0xA3A2005B,0xA3AE005B,-,-,"Normalize tapered-triangle material and render flag registers",,,false
+generated_183640,func_151564F8,0xf0,0x30990004,0x30880004,-,-,"Normalize tapered-triangle material and render flag registers",,,false
+generated_183640,func_151564F8,0xf4,0x13200003,0x11000003,-,-,"Normalize tapered-triangle material and render flag registers",,,false
+generated_183640,func_151564F8,0xfc,0x34680400,0x34690400,-,-,"Normalize tapered-triangle material and render flag registers",,,false
+generated_183640,func_151564F8,0x100,0x01001825,0x01201825,-,-,"Normalize tapered-triangle material and render flag registers",,,false
+generated_183640,func_151564F8,0x108,0x34A90005,0x34AA0005,-,-,"Normalize tapered-triangle material and render flag registers",,,false
+generated_183640,func_151564F8,0x11c,0x01212825,0x01412825,-,-,"Normalize tapered-triangle material and render flag registers",,,false
+generated_183640,func_151564F8,0x120,0x920B004C,0x920C004C,-,-,"Normalize tapered-triangle material and render flag registers",,,false
+generated_183640,func_151564F8,0x140,0xAFAB0010,0xAFAC0010,-,-,"Normalize tapered-triangle material and render flag registers",,,false
 generated_185560,func_15159C08,0x64,0x50400118,0x5040011a,-,-,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
 generated_185560,func_15159C08,0xe4,0x450200f8,0x450200fa,-,-,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
 generated_185560,func_15159C08,0xec,0x4480e000,0x4480e000,-,-,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,0x0,-,false
