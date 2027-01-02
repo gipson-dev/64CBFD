@@ -1,5 +1,10 @@
 # Update Log
 
+## Random animation targets - 2027-01-02
+
+[Note 5498](WORKING_NOTES/5498-game-random-targets-20270102.md) removes the last two guards from func_1518F1A0 and lists guard-free references for 172 other functions.
+Guard-free C reaches 5,204 of 5,919 (87.92%). Game has 4,573 direct matches and 673 guarded functions. The ledger has 66,000 rows. All linked functions and the US ROM match.
+
 ## Actor resource callbacks - 2027-01-02
 
 [Note 5496](WORKING_NOTES/5496-game-resource-callbacks-20270102.md) removes six guards from two Game resource callbacks.

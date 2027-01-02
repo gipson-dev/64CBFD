@@ -1625,6 +1625,7 @@
 #define func_15070300 runCommand61ActorEffect
 #define func_150DA50C handleReferenceEvent
 #define func_1514654C transformDescriptorPointList
+#define func_1518F1A0 updateRandomAnimationTargets
 #define func_151B5328 drawResourceRibbon
 #define func_151739B0 blendGroupedVertexColours
 

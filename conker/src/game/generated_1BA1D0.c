@@ -1376,11 +1376,11 @@ extern f32 D_800A7B68, D_800A7B6C, D_800A7B70;
 
 /* Refresh timer-driven float targets and the animation rate; keep the record alive. */
 s32 func_1518F1A0(u8 *record) {
-    RandomTargetTracks1518F1A0 *targets;
+    RandomTargetState1518F1A0 *state = (RandomTargetState1518F1A0 *)record;
+    RandomTargetTracks1518F1A0 *targets = &state->targets;
 
-    ((RandomTargetState1518F1A0 *)record)->targets.splitTimer -= (u32)D_800BE9E4;
-    if (((RandomTargetState1518F1A0 *)record)->targets.splitTimer < 0) {
-        targets = &((RandomTargetState1518F1A0 *)record)->targets;
+    targets->splitTimer -= (u32)D_800BE9E4;
+    if (targets->splitTimer < 0) {
         targets->splitTimer = (u32)func_150ADA20() % 6;
         if ((func_150ADA20() & 3) != 0) {
             targets->splitTarget = func_150ADA68() * (targets->splitPivot - targets->splitA)
@@ -1390,25 +1390,21 @@ s32 func_1518F1A0(u8 *record) {
                                    + targets->splitPivot;
         }
     }
-    targets = &((RandomTargetState1518F1A0 *)record)->targets;
-    /* IDO folds this boundary and schedules the following loads together. */
-    goto blendSplitTarget;
-blendSplitTarget:
-    ((RandomTargetState1518F1A0 *)record)->splitValue = ((RandomTargetState1518F1A0 *)record)->splitValue + (targets->splitTarget - ((RandomTargetState1518F1A0 *)record)->splitValue) * D_800A7B68;
+    state->splitValue += (targets->splitTarget - state->splitValue) * D_800A7B68;
     targets->firstTimer -= (u32)D_800BE9E4;
     if (targets->firstTimer < 0) {
         targets->firstTimer = (u32)func_150ADA20() % 17;
         targets->firstTarget = func_150ADA68() * (targets->firstA - targets->firstB)
                                + targets->firstB;
     }
-    ((RandomTargetState1518F1A0 *)record)->firstValue = ((RandomTargetState1518F1A0 *)record)->firstValue + (targets->firstTarget - ((RandomTargetState1518F1A0 *)record)->firstValue) * D_800A7B6C;
+    state->firstValue += (targets->firstTarget - state->firstValue) * D_800A7B6C;
     targets->rateTimer -= (u32)D_800BE9E4;
     if (targets->rateTimer < 0) {
         targets->rateTimer = (u32)func_150ADA20() % 15;
         targets->rateTarget = func_150ADA68() * (targets->rateA - targets->rateB)
                                  + targets->rateB;
     }
-    ((RandomTargetState1518F1A0 *)record)->animationRate += (u32)(s32)((targets->rateTarget - (f32)((RandomTargetState1518F1A0 *)record)->animationRate)
+    state->animationRate += (u32)(s32)((targets->rateTarget - (f32)state->animationRate)
                                 * D_800A7B70);
     return 1;
 }

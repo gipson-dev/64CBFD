@@ -24692,8 +24692,6 @@ generated_1E37D0,func_151B6420,0x114,0x46008481,0x46008081,-,-,Normalize closed 
 generated_1E37D0,func_151B6420,0x118,0x46029102,0x460E1482,-,-,Normalize closed volatile floating-register allocation in trail fade calculation,,,false
 generated_1E37D0,func_151B6420,0x11C,0x4600218D,0x4600910D,-,-,Normalize closed volatile floating-register allocation in trail fade calculation,,,false
 generated_1E37D0,func_151B6420,0x120,0x44063000,0x44062000,-,-,Normalize closed volatile floating-register allocation in trail fade calculation,,,false
-generated_1BA1D0,func_1518F1A0,0x0A8,0xC6200030,0xC6080018,-,-,Preserve retail order of the split target and current value loads,,,false
-generated_1BA1D0,func_1518F1A0,0x0AC,0xC6080018,0xC6200030,-,-,Preserve retail order of the split target and current value loads,,,false
 generated_1A6360,func_151797B0,0x120,0x94A200AE,0x94A400AE,-,-,Normalize two equivalent byte argument preparations and three commutative integer additions; no FP or memory order changes,,,false
 generated_1A6360,func_151797B0,0x128,0x00024A03,0x00045203,-,-,Normalize two equivalent byte argument preparations and three commutative integer additions; no FP or memory order changes,,,false
 generated_1A6360,func_151797B0,0x130,0x312400FF,0x314400FF,-,-,Normalize two equivalent byte argument preparations and three commutative integer additions; no FP or memory order changes,,,false

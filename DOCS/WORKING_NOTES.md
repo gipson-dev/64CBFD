@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5498](WORKING_NOTES/5498-game-random-targets-20270102.md) removes the last two guards from func_1518F1A0 and lists guard-free references for 172 other functions.
+
 [Note 5496](WORKING_NOTES/5496-game-resource-callbacks-20270102.md) removes six guards from two Game resource callbacks.
 
 [Note 5495](WORKING_NOTES/5495-ido-ordering-stages-20270102.md) traces scale matrix and HUD ordering through three IDO stages.
