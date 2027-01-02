@@ -52,7 +52,11 @@ def images(folder):
     return retail, struct.pack(">125I", *bound_blob(code, refs, symbols))
 
 
-def guest(code, raw):
+def guest(code, raw, volume_word=0xF123):
+    # Only zero-extended arguments belong to the public u16 interface.
+    # Probe the full incoming a2 separately to distinguish the two loads.
+    direct_volume = volume_word & 0xFFFF
+    positional_volume = direct_volume if raw else volume_word
     cpu = Uc(UC_ARCH_MIPS, UC_MODE_BIG_ENDIAN | UC_MODE_MIPS32)
     cpu.mem_map(0, 0x100000)
     cpu.mem_map(0x10000000, 0x30000)
@@ -89,7 +93,7 @@ def guest(code, raw):
         struct.pack_into(">I", record, 0x318, int(camera))
         cpu.mem_write(actor, bytes(record))
         cpu.mem_write((SP & 0x1FFFFFFF) + 16, struct.pack(">I", 1000))
-        for i, arg in enumerate((0x628, ACTOR, 0xF123, minimum)):
+        for i, arg in enumerate((0x628, ACTOR, volume_word, minimum)):
             cpu.reg_write(reg.UC_MIPS_REG_A0 + i, arg)
         cpu.reg_write(reg.UC_MIPS_REG_RA, RETURN)
         cpu.reg_write(reg.UC_MIPS_REG_SP, SP)
@@ -101,7 +105,7 @@ def guest(code, raw):
         if state == 1:
             result = handle
             if camera:
-                want.append((DIRECT, [0xF124, 0x628, 0xF123, 64, 0, 96, 37]))
+                want.append((DIRECT, [0xF124, 0x628, direct_volume, 64, 0, 96, 37]))
             else:
                 want.append((RETIRE, [CALLBACK, ACTOR, 0x100FE]))
                 if deactivate:
@@ -115,7 +119,7 @@ def guest(code, raw):
                     distance = minimum
                     if kind == 0x16:
                         distance = 800 if minimum * 2 > 1000 else minimum * 2
-                    want.append((POSITIONAL, [0x628, 12, 0xFFFFFFF8, 42, 0xF123, 1000,
+                    want.append((POSITIONAL, [0x628, 12, 0xFFFFFFF8, 42, positional_volume, 1000,
                                               distance, CALLBACK, ACTOR, 0x100FE, flags, 0]))
             struct.pack_into(">H", record, 0x8E, 0 if deactivate else handle)
         assert calls == want, (calls, want)
@@ -206,4 +210,7 @@ if __name__ == "__main__":
         retail, raw = images(folder)
         assert guest(retail, False) == guest(raw, True) == 504
         print("504 cases per guest stream passed, including the retirement return distinction")
+        for word in (0x00010000, 0x1234F123, 0xFFFFF123):
+            assert guest(retail, False, word) == guest(raw, True, word) == 504
+        print("1,512 additional upper-bit probes per stream passed outside the u16 contract")
         native(folder, (GAME / SOURCE).read_text())

@@ -1,5 +1,7 @@
 # Working Notes
 
+[Note 5490](WORKING_NOTES/5490-init-actor-volume-width-20270102.md) checks the actor sound volume width and records two affected Game routines.
+
 [Note 5489](WORKING_NOTES/5489-weighted-return-contract-20270102.md) verifies the weighted callbacks and caller cursor contract.
 
 [Note 5488](WORKING_NOTES/5488-ido-profile-bindings-20270102.md) corrects four compiler selections in the guard screen.
