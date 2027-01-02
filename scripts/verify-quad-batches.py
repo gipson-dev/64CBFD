@@ -28,9 +28,10 @@ def verify(folder):
     after = struct.unpack(">427I", fitted)
     # Restore the pass before the branch. Store the advanced base in its delay slot.
     assert before[397:401] == (0x8FB10054, 0x01E4082B, 0x1420FEAA, 0xAFAF0048)
-    fields = {i: (16,) for i in (402, 403, 404, 405, 406, 407, 408, 410, 411, 412, 414)}
+    assert before[406:408] == (0x3C0E0020, 0xAC4E0004)
+    fields = {i: (16,) for i in (402, 403, 404, 405, 408, 410, 411, 412, 414)}
     fields[403] = (21, 16)
-    registers = {14: 25, 25: 24, 24: 15, 15: 14}
+    registers = {15: 25, 25: 24, 24: 15}
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
     assert [int(r["offset"], 0) for r in rows] == [4*i for i in fields]
@@ -54,7 +55,7 @@ def verify(folder):
     rom = (GAME / "conker.us.bin").read_bytes()
     linked = struct.pack(">427I", *bound_blob(fitted, bindings, symbols))
     assert linked == elf[start:start+len(raw)] == rom[offset:offset+len(raw)]
-    print("Verified 427 words, 18 relocations and 11 register guards.")
+    print("Verified 427 words, 18 relocations and 9 register guards.")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,11 @@
 # Update Log
 
+## Quad shading mask - 2027-01-01
+
+[Note 5440](WORKING_NOTES/5440-game-quad-shading-20270101.md) reduces func_1517D7B0 from 11 guards to nine.
+Guard-free C remains at 5,174 of 5,919 (87.41%) with 66,417 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Linked endpoint comparison - 2027-01-01
 
 [Note 5439](WORKING_NOTES/5439-game-linked-endpoint-20270101.md) reduces func_151B70B4 from three guards to two.

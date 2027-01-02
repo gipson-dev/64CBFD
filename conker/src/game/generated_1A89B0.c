@@ -708,7 +708,11 @@ void func_1517D7B0(Gfx **dl, s32 pass) {
         }
         base += 4;
     }
-    gSPSetGeometryMode((*dl)++, G_SHADING_SMOOTH);
+    /* Retail advances the list, then writes the shading mask before the opcode. */
+    {
+        Gfx *command = (*dl)++;
+        command->words.w1 = G_SHADING_SMOOTH, command->words.w0 = _SHIFTL(G_GEOMETRYMODE, 24, 8) | _SHIFTL(~0U, 0, 24);
+    }
     gDPPipeSync((*dl)++);
 }
 
