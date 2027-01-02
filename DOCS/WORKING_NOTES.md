@@ -1,5 +1,11 @@
 # Working Notes
 
+## Owner payload float scheduling - 2027-01-01
+
+[Note 5428](WORKING_NOTES/5428-game-owner-payload-20270101.md) reduces func_150CE150 from 12 guards to 5.
+Guard-free C remains at 5,171 of 5,919 (87.36%). The US ledger has
+66,445 rows across 748 functions.
+
 ## Equal-length IDO candidates - 2027-01-01
 
 [Note 5427](WORKING_NOTES/5427-ido-length-ranking-20270101.md) ranks 271 functions. Five have potential guard reductions.

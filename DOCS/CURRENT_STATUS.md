@@ -1,5 +1,11 @@
 # Current Decomp Status
 
+## Owner payload float scheduling - 2027-01-01
+
+[Note 5428](WORKING_NOTES/5428-game-owner-payload-20270101.md) reduces func_150CE150 from 12 guards to 5.
+Guard-free C remains at 5,171 of 5,919 (87.36%). The US ledger has
+66,445 rows across 748 functions.
+
 ## Column walker register allocation - 2027-01-01
 
 [Note 5426](WORKING_NOTES/5426-game-column-walker-20270101.md) reduces func_15169070 from 16 guards to 10.

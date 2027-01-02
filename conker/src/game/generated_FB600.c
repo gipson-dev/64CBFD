@@ -40,13 +40,13 @@ void *func_150CE150(u8 *owner, s16 duration, u8 selector, s32 category) {
     if (owner == NULL) {
         return NULL;
     }
+    payload.first = D_800A07FC;
+    payload.second = D_800A07FC;
     header.active = 1;
     header.callback = 1;
     header.flags = 0;
     header.duration = duration;
     header.category = 2;
-    payload.first = D_800A07FC;
-    payload.second = D_800A07FC;
     payload.limit = 10000;
     payload.enabled = 0;
     payload.owner = owner;
