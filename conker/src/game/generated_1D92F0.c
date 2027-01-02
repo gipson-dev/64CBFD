@@ -882,6 +882,7 @@ extern f32 D_800A9290;
 void func_151AE0E4(u8 *actor, u8 key) {
     StripRecord151ACBD4 *record;
     f32 position[3];
+    s32 skippedPoints;
     f32 dx, dy, dz;
     s32 index;
 
@@ -895,8 +896,9 @@ void func_151AE0E4(u8 *actor, u8 key) {
                      (CurveProgress1D92F0 *)record,
                      *(f32 *)(actor + 0x14), *(f32 *)(actor + 0x18),
                      *(f32 *)(actor + 0x1C));
+        skippedPoints = (s32)(140.0f / record->spacing);
         index = (s32)(*(f32 *)(*(u8 **)(actor + 0x31C) + 0xA0)
-                     * (f32)(record->count - (s32)(140.0f / record->spacing) - 1));
+                     * (f32)(record->count - skippedPoints - 1));
         position[0] = record->points[index].position[0];
         position[1] = record->points[index].position[1];
         position[2] = record->points[index].position[2];

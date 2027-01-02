@@ -1,5 +1,11 @@
 # Update Log
 
+## Strip attachment point count - 2027-01-01
+
+[Note 5430](WORKING_NOTES/5430-game-strip-attachment-20270101.md) reduces func_151AE0E4 from 49 guards to 33.
+Guard-free C remains at 5,171 of 5,919 (87.36%). The US ledger has
+66,429 rows across 748 functions.
+
 ## IDO edit-distance ranking - 2027-01-01
 
 [Note 5429](WORKING_NOTES/5429-ido-edit-distance-20270101.md) identifies func_151AE0E4 as the only candidate
