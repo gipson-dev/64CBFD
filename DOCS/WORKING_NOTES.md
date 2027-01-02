@@ -1,5 +1,11 @@
 # Working Notes
 
+## Paired animation timer - 2027-01-02
+
+[Note 5469](WORKING_NOTES/5469-game-paired-animation-timer-20270102.md) removes two of 10 guard rows from func_1507E2B0.
+Guard-free C remains at 5,192 of 5,919 (87.72%) with 66,056 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Game and Init comparison trials - 2027-01-02
 
 [Note 5468](WORKING_NOTES/5468-game-init-comparison-screen-20270102.md)

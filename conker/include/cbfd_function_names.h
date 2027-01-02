@@ -13,6 +13,7 @@
 #define func_1510D0EC resolveCachedResource
 #define func_15145CD0 transformPointList
 #define func_1503F800 querySpatialCategory
+#define func_1507E2B0 updatePairedAnimationTimer
 #define func_150EFA4C updateAttachmentPositionDelta
 #define func_150F887C handleLinkedRecordEvent
 #define func_1518CD20 emitSemicircleSpray

@@ -1,5 +1,11 @@
 # Update Log
 
+## Paired animation timer - 2027-01-02
+
+[Note 5469](WORKING_NOTES/5469-game-paired-animation-timer-20270102.md) removes two of 10 guard rows from func_1507E2B0.
+Guard-free C remains at 5,192 of 5,919 (87.72%) with 66,056 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Attachment callback exits - 2027-01-02
 
 [Note 5466](WORKING_NOTES/5466-game-attachment-delta-20270102.md) removes two of 29 guard rows from func_150EFA4C.

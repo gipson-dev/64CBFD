@@ -18,6 +18,9 @@ s32 func_150ADA20(void);
 
 /* Alternate the paired animation states when the channel timer expires. */
 void func_1507E2B0(u8 *actor) {
+    s32 delta;
+    u8 ticks;
+
     if (actor[4] == 0x2B || D_800C35EA == 1) {
         return;
     }
@@ -32,8 +35,12 @@ void func_1507E2B0(u8 *actor) {
     if (actor[0x6B] >= 3) {
         actor[0x6B] = 0;
     }
-    if (actor[0x6E] >= D_800BE9E4) {
-        actor[0x6E] -= (u32)D_800BE9E4;
+
+    /* Compare signed frame time, then wrap the remaining byte on subtraction. */
+    ticks = actor[0x6E];
+    delta = D_800BE9E4;
+    if (ticks >= delta) {
+        actor[0x6E] = ticks - (u32)delta;
     } else {
         actor[0x6E] = 0;
         if (actor[0x6C] != 1) {
