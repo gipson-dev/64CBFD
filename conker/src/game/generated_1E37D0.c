@@ -191,11 +191,12 @@ s32 func_151B65D4(TrailOwner151B65D4 *owner) {
     TrailPoint151B65D4 *records = owner->records;
     TrailActor151B65D4 *actor = payload->actor;
     f32 difference[3];
-    ActorPosition151B6320 point;
     ActorPosition151B6320 step;
     TrailPoint151B65D4 *record;
-    f32 distance, reciprocal, age, ageStep, texture, textureStep;
-    f32 emittedDistance, distanceStep, textureGap;
+    ActorPosition151B6320 point;
+    f32 distance, reciprocal, age, ageStep, texture;
+    f32 emittedDistance, textureGap;
+    f32 distanceStep, amount, textureStep;
 
     if (actor->active == 0 || actor->identity != payload->identity || actor->speed < 15.0f) {
         owner->state = 0;
@@ -211,19 +212,24 @@ s32 func_151B65D4(TrailOwner151B65D4 *owner) {
     distance = func_15143E64(difference);
     payload->fraction += distance * D_800AA474 * D_800BE9A4;
     payload->textureEnd += distance * D_800AA478;
-    if (payload->fraction > 1.0f) {
+    amount = payload->fraction;
+
+    if (amount > 1.0f) {
         reciprocal = 1.0f / payload->fraction;
-        point = payload->position;
         age = payload->age + D_800BE9A4;
-        texture = payload->texture;
-        textureGap = payload->textureEnd - texture;
-        emittedDistance = payload->distance;
         ageStep = -(age * reciprocal);
+        point = payload->position;
         step.x = difference[0] * reciprocal;
         step.y = difference[1] * reciprocal;
         step.z = difference[2] * reciprocal;
+        /* Start at the saved texture coordinate, then interpolate toward the new end. */
+        textureStep = payload->texture;
+        texture = textureStep;
+        emittedDistance = payload->distance;
+        textureGap = payload->textureEnd - textureStep;
         textureStep = textureGap * reciprocal;
         distanceStep = distance * reciprocal;
+
         do {
             record = &records[owner->head];
             record->position = point;

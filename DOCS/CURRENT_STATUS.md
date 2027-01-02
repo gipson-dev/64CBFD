@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Actor trail interpolation - 2027-01-02
+
+[Note 5523](WORKING_NOTES/5523-game-trail-interpolation-20270102.md) reduces the Game trail interpolator from 65 guards to 16 and removes all three insertions.
+Direct matches remain at 5,218 of 5,919 (88.16%). Game has 4,583 direct and 663 guarded routines. The ledger contains 64,858 rows. All linked functions and the US ROM match.
+
 ## Trail distance fade - 2027-01-02
 
 [Note 5521](WORKING_NOTES/5521-game-trail-fade-20270102.md) removes five guards from the Game trail fade routine.
