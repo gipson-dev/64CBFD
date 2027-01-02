@@ -142,6 +142,32 @@ def has_length_edits(rows):
     return any(parse_optional_bool(r["omit"]) or r["insert_after"] for r in rows)
 
 
+def removable_offsets(control, trial, rows, name):
+    """Return raw byte offsets removable without changing any other row.
+
+    None indicates an incompatible edit. An empty tuple means no reduction.
+    Preserve rows that also insert or omit words, even for net-zero shifts.
+    """
+    target = edited_body(control, rows, name)
+    if len(control) != len(trial):
+        return None
+    changed = {4 * i for i, pair in enumerate(zip(control, trial)) if pair[0] != pair[1]}
+    if not changed:
+        return ()
+    keep = []
+    for row in rows:
+        offset = int(row["offset"], 0)
+        if offset not in changed:
+            keep.append(row)
+        elif has_length_edits([row]):
+            return None
+    if len(rows) - len(keep) != len(changed):
+        return None
+    if edited_body(trial, keep, name) != target:
+        return None
+    return tuple(sorted(changed))
+
+
 def passes(allocation=False, assembler_extra=False):
     # Always replay the unchanged assembler and optimizer controls.
     if allocation and assembler_extra:
@@ -352,7 +378,31 @@ if __name__ == "__main__":
     mode.add_argument("--rank-length-edits", action="store_true",
                       help="rank distinct equal-length reductions under native CPU assembler "
                            "and optimizer settings, verifying each via the IDO driver")
+    mode.add_argument("--check-removals", nargs=3, type=Path,
+                      metavar=("CONTROL", "TRIAL", "LEDGER"),
+                      help="compare raw objects against the control ledger for named functions")
     args = parser.parse_args()
+    if args.check_removals:
+        if not args.functions or args.assembler_extra or args.allocation:
+            parser.error("provide function names without compiler replay flags")
+        control, trial, ledger = args.check_removals
+        with ledger.open() as stream:
+            rows = list(csv.DictReader(stream))
+        writer = csv.writer(sys.stdout, lineterminator="\n")
+        writer.writerow(["function", "guard_rows", "removable", "raw_byte_offsets"])
+        incompatible = False
+        for name in args.functions:
+            group = [row for row in rows if row["function"] == name]
+            if len({row["filename"] for row in group}) != 1:
+                parser.error(f"{name} must have exactly one guarded owner")
+            offsets = removable_offsets(body(control, name), body(trial, name), group, name)
+            if offsets is None:
+                writer.writerow([name, len(group), "incompatible", ""])
+                incompatible = True
+            else:
+                writer.writerow([name, len(group), len(offsets),
+                                 " ".join(f"0x{x:X}" for x in offsets)])
+        sys.exit(int(incompatible))
     if args.rank_length_edits and (args.allocation or args.assembler_extra):
         parser.error("ranking already includes both extra pass families")
     if (args.all_fixed or args.length_edits) and args.functions:

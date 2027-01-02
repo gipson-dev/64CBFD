@@ -1,5 +1,11 @@
 # Update Log
 
+## Radar register allocation - 2027-01-02
+
+[Note 5471](WORKING_NOTES/5471-game-radar-guard-removals-20270102.md) removes six of 77 guard rows from func_15093B58.
+Guard-free C remains at 5,192 of 5,919 (87.72%) with 66,046 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Trace impact stack allocation - 2027-01-02
 
 [Note 5470](WORKING_NOTES/5470-game-trace-impact-20270102.md) removes four of 37 guard rows from func_15081E78.

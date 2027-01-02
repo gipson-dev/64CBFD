@@ -87,6 +87,28 @@ class ReplayTests(unittest.TestCase):
                 raw = rng.choices(tokens, k=length)
                 self.assertEqual(score(raw), reference(target, raw))
 
+    def test_removals_use_raw_offsets_and_full_bindings(self):
+        remove = screen["removable_offsets"]
+        refs = screen["signature"]({"expected": "4", "expected_relocations": "R_MIPS_26:callee"},
+                                   "expected")[1]
+        raw = [(1, ()), (2, ()), (3, ()), (4, ())]
+        first = dict(offset="0", expected="1", replacement="1", expected_relocations="-",
+                     replacement_relocations="-", insert_after="5",
+                     insert_after_relocations="-", omit="false")
+        binding = dict(first, offset="4", expected="2", replacement="4",
+                       replacement_relocations="R_MIPS_26:callee", insert_after="")
+        omit = dict(first, offset="8", expected="3", insert_after="", omit="true")
+        rows = [omit, binding, first]
+        trial = [raw[0], (4, refs), *raw[2:]]
+        self.assertEqual(remove(raw, trial, rows, "test"), (4,))
+        self.assertEqual(remove(raw, raw, rows, "test"), ())
+        for index in (0, 1, 2, 3):
+            other = trial.copy()
+            other[index] = (9, ())
+            self.assertIsNone(remove(raw, other, rows, "test"))
+        self.assertIsNone(remove(raw, [raw[0], (4, ()), *raw[2:]], rows, "test"))
+        self.assertIsNone(remove(raw, trial[:-1], rows, "test"))
+
     def test_projection(self):
         refs = screen["signature"]({"expected": "1", "expected_relocations": "R_MIPS_26:callee"},
                                    "expected")[1]

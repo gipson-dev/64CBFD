@@ -1440,6 +1440,9 @@ Gfx *func_15093B58(Gfx *cursor, s32 step, s16 *coords, u32 mode, u8 inset) {
             floor = func_15085DA8(RADAR_POS(actor, 24));
         } else {
             focus = 0;
+            /* Keep the spectator selection block separate for IDO sine/cosine allocation. */
+            goto selectSpectator;
+selectSpectator:
             if (RADAR_FIELD(u8 *, actor, 0x318) && RADAR_FIELD(u8 *, actor, 0x318)[0x23D] == 3)
                 focus = 1;
             centerX = RADAR_POS(RADAR_ACTOR(focus), 20);
