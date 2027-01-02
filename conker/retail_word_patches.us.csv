@@ -26121,29 +26121,6 @@ game_981E0,func_15071FDC,0x1a4,0x50400005,0x51C00005,-,-,Use retail camera point
 game_981E0,func_15071FDC,0x1ac,0x8C4E05F0,0x8DCF05F0,-,-,Use retail camera pointer and flag registers after the request,,,false
 game_981E0,func_15071FDC,0x1b0,0x35CF0400,0x35F80400,-,-,Use retail camera pointer and flag registers after the request,,,false
 game_981E0,func_15071FDC,0x1b4,0xAC4F05F0,0xADD805F0,-,-,Use retail camera pointer and flag registers after the request,,,false
-game_18D770,func_1516295C,0x40,0xc42e0000,0xc4220000,R_MIPS_LO16:D_800A6880,R_MIPS_LO16:D_800A6880,Normalize closed initial threshold FPR allocation,,,false
-game_18D770,func_1516295C,0x4c,0xc4300000,0xc42c0000,R_MIPS_LO16:D_800A6894,R_MIPS_LO16:D_800A6894,Normalize closed initial threshold FPR allocation,,,false
-game_18D770,func_1516295C,0x64,0xc4220000,0xc4200000,R_MIPS_LO16:D_800A68BC,R_MIPS_LO16:D_800A68BC,Normalize closed initial threshold FPR allocation,,,false
-game_18D770,func_1516295C,0x74,0x46107101,0x460c1101,-,-,Normalize closed initial threshold FPR allocation,,,false
-game_18D770,func_1516295C,0x80,0x46029000,0x46009380,-,-,Normalize closed initial threshold FPR allocation,,,false
-game_18D770,func_1516295C,0x90,0x46004300,0x460e4400,-,-,Normalize closed initial threshold FPR allocation,,,false
-game_18D770,func_1516295C,0xa0,0x4602203c,0x4600203c,-,-,Normalize closed initial threshold FPR allocation,,,false
-game_18D770,func_1516295C,0xa8,0x460c9280,0x46109280,-,-,Normalize closed initial threshold FPR allocation,,,false
-game_18D770,func_1516295C,0xb0,0xe7a00044,0xe7ae0044,-,-,Normalize closed initial threshold FPR allocation,,,false
-game_18D770,func_1516295C,0xb4,0xe7ac0048,0xe7b00048,-,-,Normalize closed initial threshold FPR allocation,,,false
-game_18D770,func_1516295C,0xbc,0xe7ae0030,0xe7a20030,-,-,Normalize closed initial threshold FPR allocation,,,false
-game_18D770,func_1516295C,0xc0,0xe7b00034,0xe7ac0034,-,-,Normalize closed initial threshold FPR allocation,,,false
-game_18D770,func_1516295C,0xc4,0xe7a20040,0xe7a00040,-,-,Normalize closed initial threshold FPR allocation,,,false
-game_18D770,func_1516295C,0xf4,0x0,0xc7a40048,-,-,Restore initialized second-threshold local read eliminated by compiler CSE,,,false
-game_18D770,func_1516295C,0xfc,0x460c503c,0x4604503c,-,-,Use the restored local second-threshold FPR value,,,false
-game_18D770,func_1516295C,0x108,0x460c503c,0x4604503c,-,-,Use the restored local second-threshold FPR value,,,false
-game_18D770,func_1516295C,0x110,0xc7a4003c,0xc7a6003c,-,-,Normalize closed last-threshold comparison FPR allocation,,,false
-game_18D770,func_1516295C,0x114,0xc7a6004c,0xc7a8004c,-,-,Normalize closed last-threshold comparison FPR allocation,,,false
-game_18D770,func_1516295C,0x11c,0x4606203c,0x4608303c,-,-,Normalize closed last-threshold comparison FPR allocation,,,false
-game_18D770,func_1516295C,0x128,0x4606203c,0x4608303c,-,-,Normalize closed last-threshold comparison FPR allocation,,,false
-game_18D770,func_1516295C,0x14c,0x44814000,0x44815000,-,-,Normalize closed reciprocal FPR allocation,,,false
-game_18D770,func_1516295C,0x158,0x46124283,0x46125103,-,-,Normalize closed reciprocal FPR allocation,,,false
-game_18D770,func_1516295C,0x194,0xe7aa0050,0xe7a40050,-,-,Normalize closed reciprocal FPR allocation,,,false
 generated_203340,func_151D61B0,0x10,0x3c020000,0x3c030000,R_MIPS_HI16:D_800BE624,R_MIPS_HI16:D_800BE624,Normalize proved independent schedule and register allocation,,,false
 generated_203340,func_151D61B0,0x14,0x8c420000,0x8c630000,R_MIPS_LO16:D_800BE624,R_MIPS_LO16:D_800BE624,Normalize proved independent schedule and register allocation,,,false
 generated_203340,func_151D61B0,0x18,0x3c030000,0x3c020000,R_MIPS_HI16:D_800BE620,R_MIPS_HI16:D_800BE620,Normalize proved independent schedule and register allocation,,,false

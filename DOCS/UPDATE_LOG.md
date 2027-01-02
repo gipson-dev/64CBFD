@@ -1,5 +1,11 @@
 # Update Log
 
+## Stage threshold factory - 2027-01-01
+
+[Note 5453](WORKING_NOTES/5453-game-stage-threshold-20270101.md) removes all 23 guards from func_1516295C.
+Guard-free C reached 5,184 of 5,919 (87.58%) with 66,187 guard rows.
+All linked functions and the complete US ROM match.
+
 ## Actor boundary constraint - 2027-01-01
 
 [Note 5452](WORKING_NOTES/5452-game-actor-boundary-20270101.md) removes all 20 guards from func_15055E50.

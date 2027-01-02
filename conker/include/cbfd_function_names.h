@@ -76,6 +76,7 @@
 #define func_151D014C drawActorRibbon
 #define func_151D80C4 drawRecordRingRibbon
 #define func_1518A094 updateAttachmentPoints
+#define func_1516295C createStageThresholdRecord
 #define func_15167C58 drawAnimatedTexturePacket
 #define func_151787AC updateTrackerMotionAndVisibility
 #define func_10001550 formatInitFloatingPoint

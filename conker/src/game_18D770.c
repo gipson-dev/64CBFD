@@ -1077,8 +1077,6 @@ struct225 *func_1516284C(Header *header, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
 struct225 *func_1516295C(struct226 *owner, u8 selector, u8 kind, u8 flags, s16 duration, s8 callback, s8 tag0, s8 tag1, s8 tag2, s8 tag3, s32 extraSize, u8 priority, s32 category) {
     struct225 *record;
     StageThresholdPayload1516295C src;
-    f32 secondThreshold;
-    f32 thresholdStep;
 
     if (selector >= 5) {
         return NULL;
@@ -1089,16 +1087,15 @@ struct225 *func_1516295C(struct226 *owner, u8 selector, u8 kind, u8 flags, s16 d
     src.unk28 = tag3;
     src.unk0 = D_800A6880[selector];
     src.unk4 = D_800A6894[selector];
-    src.unk8 = src.unk0 - src.unk4;
+    src.unk8 = D_800A6880[selector] - D_800A6894[selector];
     src.unkC = D_800A68A8[selector];
     src.unk10 = D_800A68BC[selector];
-    thresholdStep = D_800A68D0[selector];
 
-    src.unk14 = thresholdStep + src.unk10;
-    secondThreshold = D_800A68E4[selector] + (thresholdStep + src.unk10);
-    src.unk18 = secondThreshold;
-    src.unk1C = thresholdStep + secondThreshold;
-    if (src.unkC < src.unk10) {
+    /* Accumulate each threshold from the same base, preserving single-precision addition order. */
+    src.unk14 = D_800A68BC[selector] + D_800A68D0[selector];
+    src.unk18 = D_800A68BC[selector] + D_800A68D0[selector] + D_800A68E4[selector];
+    src.unk1C = D_800A68BC[selector] + D_800A68D0[selector] + D_800A68E4[selector] + D_800A68D0[selector];
+    if (src.unkC < D_800A68BC[selector]) {
         src.unk24 = 0;
     } else if (src.unkC < src.unk14) {
         src.unk24 = 1;
@@ -1113,7 +1110,7 @@ struct225 *func_1516295C(struct226 *owner, u8 selector, u8 kind, u8 flags, s16 d
     src.header.unk1 = callback;
     src.header.unk2 = duration;
     src.header.unk4 = kind;
-    src.unk20 = 1.0f / thresholdStep;
+    src.unk20 = 1.0f / D_800A68D0[selector];
     record = func_1516037C(&src.header, owner, (s32)((u32)extraSize + 0x30u), priority, category);
     if (record != NULL) {
         memcpy(&record->unk18, &src, 0x30);
